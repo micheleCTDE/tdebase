@@ -64,8 +64,8 @@ bool trinity_desktop_lock_use_sak = false;
 bool trinity_desktop_lock_hide_active_windows = false;
 bool trinity_desktop_lock_hide_cancel_button = false;
 bool trinity_desktop_lock_forced = false;
-// This is a temporary variable used till a fix for the grab issue is prepared
-bool trinity_desktop_lock_failed_grab = false;
+
+LockProcess* trinity_desktop_lock_process = NULL;
 
 bool signalled_forcelock;
 bool signalled_dontlock;
@@ -88,17 +88,17 @@ static void sigusr2_handler(int)
 	signalled_dontlock = true;
 }
 
-static void sigwinch_handler(int)
+static void sigusr3_handler(int)
 {
 	signalled_securedialog = true;
 }
 
-static void sigttin_handler(int)
+static void sigusr4_handler(int)
 {
 	signalled_blank = true;
 }
 
-static void sigttou_handler(int)
+static void sigusr5_handler(int)
 {
 	signalled_run = true;
 }
@@ -236,9 +236,9 @@ int main( int argc, char **argv )
 
 	XSetErrorHandler(trapXErrors);
 
-	MyApp *app = nullptr;
+	MyApp* app = NULL;
 
-	while (true) {
+	while (1 == 1) {
 		sigset_t new_mask;
 		sigset_t orig_mask;
 
@@ -261,7 +261,7 @@ int main( int argc, char **argv )
 
 		if (TDEGlobalSettings::isMultiHead()) {
 			Display *dpy = XOpenDisplay(NULL);
-			if (!dpy) {
+			if (! dpy) {
 				fprintf(stderr,
 					"%s: FATAL ERROR: couldn't open display '%s'\n",
 					argv[0], XDisplayName(NULL));
@@ -303,11 +303,14 @@ int main( int argc, char **argv )
 					}
 				}
 
-				env.sprintf("DISPLAY=%s.%d", display_name.data(), kdesktop_screen_number);
+				env.sprintf("DISPLAY=%s.%d", display_name.data(),
+					kdesktop_screen_number);
 				kdDebug() << "env " << env << endl;
 
 				if (putenv(strdup(env.data()))) {
-					fprintf(stderr, "%s: WARNING: unable to set DISPLAY environment variable\n", argv[0]);
+					fprintf(stderr,
+						"%s: WARNING: unable to set DISPLAY environment variable\n",
+						argv[0]);
 					perror("putenv()");
 				}
 			}
@@ -381,7 +384,7 @@ int main( int argc, char **argv )
 		tdmconfig->setGroup("X-:*-Greeter");
 
 		// Create new LockProcess, which also spawns threads inheriting the blocked signal mask
-		LockProcess lock_process;
+		trinity_desktop_lock_process = new LockProcess;
 
 		// Unblock reception of all signals in this thread
 		sigprocmask(SIG_UNBLOCK, &new_mask, NULL);
@@ -407,20 +410,20 @@ int main( int argc, char **argv )
 			sigaddset(&(act.sa_mask), SIGUSR2);
 			act.sa_flags = 0;
 			sigaction(SIGUSR2, &act, 0L);
-			// handle SIGWINCH (as custom user signal rather than its inherent meaning)
-			act.sa_handler= sigwinch_handler;
+			// handle SIGWINCH (an ersatz SIGUSR3)
+			act.sa_handler= sigusr3_handler;
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGWINCH);
 			act.sa_flags = 0;
 			sigaction(SIGWINCH, &act, 0L);
-			// handle SIGTTIN (as custom user signal rather than its inherent meaning)
-			act.sa_handler= sigttin_handler;
+			// handle SIGTTIN (an ersatz SIGUSR4)
+			act.sa_handler= sigusr4_handler;
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGTTIN);
 			act.sa_flags = 0;
 			sigaction(SIGTTIN, &act, 0L);
-			// handle SIGTTOU (as custom user signal rather than its inherent meaning)
-			act.sa_handler= sigttou_handler;
+			// handle SIGTTOU (an ersatz SIGUSR5)
+			act.sa_handler= sigusr5_handler;
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGTTOU);
 			act.sa_flags = 0;
@@ -495,47 +498,35 @@ int main( int argc, char **argv )
 			trinity_desktop_lock_forced = true;
 		}
 
-		lock_process.init(child, (args->isSet( "blank" ) || signalled_blank));
+		trinity_desktop_lock_process->init(child, (args->isSet( "blank" ) || signalled_blank));
 		if (!child) {
-			lock_process.setChildren(child_sockets);
+			trinity_desktop_lock_process->setChildren(child_sockets);
 		}
 		else {
-			lock_process.setParent(parent_connection);
+			trinity_desktop_lock_process->setParent(parent_connection);
 		}
 
-		trinity_desktop_lock_failed_grab = false;
 		bool rt;
-		if( (!child && args->isSet( "forcelock" )) || signalled_forcelock) {
-			rt = lock_process.lock();
+		if( (((!child) && (args->isSet( "forcelock" ))) || signalled_forcelock)) {
+			rt = trinity_desktop_lock_process->lock();
 		}
 		else if( child || (args->isSet( "dontlock" ) || signalled_dontlock)) {
-			rt = lock_process.dontLock();
+			rt = trinity_desktop_lock_process->dontLock();
 		}
 		else if( child || (args->isSet( "securedialog" ) || signalled_securedialog)) {
 			int retcode = tde_sak_verify_calling_process();
 			if (retcode == 0) {
-				rt = lock_process.runSecureDialog();
+				rt = trinity_desktop_lock_process->runSecureDialog();
 			}
 			else {
 				return 1;
 			}
 		}
 		else {
-			rt = lock_process.defaultSave();
+			rt = trinity_desktop_lock_process->defaultSave();
 		}
-
-		// Make sure to handle all pending responses from the X server.
-		// If we don't do this, in case of failed activation of the saver/lock screen,
-		// we will end up in a dirty state and the screen lock will no longer hide the windows
-		// on the screen due to 'm_rootPixmap' failing to load the background image.
-		// This is caused by a 'XConvertSelection' request in 'TDESharedPixmap::loadFromShared'
-		// not being handled and causing the corresponding property to become unusuable in X for
-		// subsequent lock requests.
-		XSync(tqt_xdisplay(), False);
-		app->processEvents();
-
 		if (!rt) {
-			return (trinity_desktop_lock_failed_grab ? 0 : 12);
+			return 0;
 		}
 
 		if (!in_internal_mode) {
@@ -556,6 +547,9 @@ int main( int argc, char **argv )
 				// The controlling kdesktop process probably died.  Commit suicide...
 				return 12;
 			}
+
+			delete trinity_desktop_lock_process;
+			trinity_desktop_lock_process = NULL;
 
 			// FIXME
 			// We should not have to return (restart) at all,

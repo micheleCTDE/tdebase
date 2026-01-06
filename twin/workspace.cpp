@@ -613,7 +613,6 @@ void Workspace::addClient( Client* c, allowed_t )
     {
     // waited with trans settings until window figured out if active or not ;)
 //     tqWarning("%s", (const char*)(c->resourceClass()));
-    c->setBMP(c->resourceName() == "beep-media-player" || c->decorationId() == None);
     // first check if the window has it's own opinion of it's translucency ;)
     c->getWindowOpacity();
     if (c->isDock())

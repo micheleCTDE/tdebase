@@ -333,8 +333,6 @@ class Client : public TQObject, public KDecorationDefines
         uint ruleOpacityInactive();
         uint ruleOpacityActive();
         unsigned int opacity();
-        bool isBMP();
-        void setBMP(bool b);
         bool touches(const Client* c);
         void setShapable(bool b);
         bool hasStrut() const;
@@ -611,7 +609,6 @@ class Client : public TQObject, public KDecorationDefines
         uint rule_opacity_active; //translucency rules
         uint rule_opacity_inactive; //dto.
         //int shadeOriginalHeight;
-        bool isBMP_;
         TQTimer* demandAttentionKNotifyTimer;
 
         bool activeMaximizing;
@@ -987,16 +984,6 @@ inline Window Client::moveResizeGrabWindow() const
 inline TDEShortcut Client::shortcut() const
     {
     return _shortcut;
-    }
-
-inline bool Client::isBMP()
-    {
-    return isBMP_;
-    }
-
-inline void Client::setBMP(bool b)
-    {
-    isBMP_ = b;
     }
 
 inline void Client::removeRule( Rules* rule )

@@ -151,14 +151,6 @@ Atom kde_wm_system_modal_notification = 0;
 Atom kde_wm_transparent_to_desktop = 0;
 Atom kde_wm_transparent_to_black = 0;
 
-static void segv_handler(int)
-{
-	kdError(KDESKTOP_DEBUG_ID) << "A fatal exception was encountered."
-		<< " Trapping and ignoring it so as not to compromise desktop security..."
-		<< kdBacktrace() << endl;
-	sleep(1);
-}
-
 extern Atom tqt_wm_state;
 extern bool trinity_desktop_lock_use_system_modal_dialogs;
 extern bool trinity_desktop_lock_delay_screensaver_start;
@@ -175,6 +167,21 @@ extern pid_t kdesktop_pid;
 extern TQXLibWindowList trinity_desktop_lock_hidden_window_list;
 
 bool trinity_desktop_lock_autohide_lockdlg = true;
+
+static void segv_handler(int)
+{
+	// Try to send a USR1 signal to kdesktop to make sure it does not get
+	// stuck into an `Engaging` state in case kdesktop_lock crashes.
+	// This prevents the locking mechanism from becaming unresponsive
+	// in case of exceptions.
+	kill(kdesktop_pid, SIGUSR1);
+
+	kdError(KDESKTOP_DEBUG_ID) << "A fatal exception was encountered."
+		<< " Trapping and ignoring it so as not to compromise desktop security..."
+		<< kdBacktrace() << endl;
+
+	sleep(1);
+}
 
 #define ENABLE_CONTINUOUS_LOCKDLG_DISPLAY \
 if (!mForceContinualLockDisplayTimer->isActive()) mForceContinualLockDisplayTimer->start(100, false); \
@@ -234,7 +241,9 @@ LockProcess::LockProcess()
 	m_notifyReadyRequested(false),
 	m_loginCardDevice(NULL),
 	m_maskWidget(NULL),
-	m_saverRootWindow(0)
+	m_saverRootWindow(0),
+	mControlPipeHandler(nullptr),
+	mControlPipeHandlerThread(nullptr)
 {
 #ifdef KEEP_MOUSE_UNGRABBED
 	setNFlags(WX11DisableMove|WX11DisableClose|WX11DisableShade|WX11DisableMinimize|WX11DisableMaximize);
@@ -331,8 +340,6 @@ LockProcess::~LockProcess()
 	mControlPipeHandler->terminateThread();
 	mControlPipeHandlerThread->wait();
 	delete mControlPipeHandler;
-// 	delete mControlPipeHandlerThread;
-
 	if (resizeTimer != NULL) {
 		resizeTimer->stop();
 		delete resizeTimer;
@@ -412,9 +419,7 @@ void LockProcess::init(bool child, bool useBlankOnly)
 	}
 #endif
 
-#if (TQT_VERSION-0 >= 0x030200) // XRANDR support
 	connect( kapp->desktop(), TQ_SIGNAL( resized( int )), TQ_SLOT( desktopResized()));
-#endif
 
 	if (!trinity_desktop_lock_use_system_modal_dialogs) {
 		setWFlags((WFlags)WX11BypassWM);
@@ -566,7 +571,7 @@ bool LockProcess::lock()
 	m_startupStatusDialog->setStatusMessage(i18n("Securing desktop session").append("..."));
 	m_startupStatusDialog->show();
 	m_startupStatusDialog->setActiveWindow();
-	tqApp->processEvents();
+	kapp->processEvents();
 #endif
 
 	if (startSaver(true)) {
@@ -722,7 +727,7 @@ bool LockProcess::runSecureDialog()
 	m_startupStatusDialog->setStatusMessage(i18n("Securing desktop session").append("..."));
 	m_startupStatusDialog->show();
 	m_startupStatusDialog->setActiveWindow();
-	tqApp->processEvents();
+	kapp->processEvents();
 #endif
 
 	mInSecureDialog = true;
@@ -2308,7 +2313,7 @@ bool LockProcess::x11Event(XEvent *event)
 		&& event->xkey.window != mDialogs.first()->winId()) {
 		XEvent ev2 = *event;
 		ev2.xkey.window = ev2.xkey.subwindow = mDialogs.first()->winId();
-		tqApp->x11ProcessEvent( &ev2 );
+		kapp->x11ProcessEvent( &ev2 );
 		return true;
 	}
 
@@ -2963,7 +2968,7 @@ void LockProcess::saverReady() {
 // Control pipe handler
 //
 ControlPipeHandlerObject::ControlPipeHandlerObject() : TQObject() {
-	mParent = NULL;
+	mParent = nullptr;
 	mRunning = false;
 	mTerminate = false;
 	mThreadID = 0L;
@@ -2987,7 +2992,7 @@ void ControlPipeHandlerObject::run(void) {
 	int display_number = atoi(TQString(XDisplayString(tqt_xdisplay())).replace(":","").ascii());
 
 	if (display_number < 0) {
-		printf("[kdesktop_lock] Warning: unable to create control socket.  Interactive logon modules may not function properly.\n");
+		printf("[kdesktop_lock] Warning: unable to create control socket. Interactive logon modules may not function properly.\n");
 		mRunning = false;
 		TQApplication::eventLoop()->exit(-1);
 		return;
@@ -3018,7 +3023,7 @@ void ControlPipeHandlerObject::run(void) {
 	}
 
 	if (!mParent->mPipeOpen) {
-		printf("[kdesktop_lock] Warning: unable to create control socket '%s'.  Interactive logon modules may not function properly.\n", fifo_file);
+		printf("[kdesktop_lock] Warning: unable to create control socket '%s'. Interactive logon modules may not function properly.\n", fifo_file);
 		mRunning = false;
 		TQApplication::eventLoop()->exit(-1);
 		return;

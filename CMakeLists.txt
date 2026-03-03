@@ -220,6 +220,7 @@ option( BUILD_KROOTBACKING "Build krootbacking"  ${BUILD_ALL} )
 option( BUILD_TQT3INTEGRATION "Build tqt3integration"  ${BUILD_ALL} )
 option( BUILD_CRASHTEST "Build crash test program"  ${BUILD_ALL} )
 option( BUILD_PROFILE_SHUTDOWN "Build ksmserver shutdown debugging timing markers"  OFF )
+option( BUILD_XWAYLAND "Enable XWayland on Weston support" ${BUILD_ALL} )
 
 
 ##### set PKG_CONFIG_PATH #######################
@@ -297,6 +298,7 @@ tde_conditional_add_subdirectory( BUILD_TSAK tsak )
 tde_conditional_add_subdirectory( BUILD_TDEKBDLEDSYNC tdekbdledsync )
 tde_conditional_add_subdirectory( BUILD_KROOTBACKING krootbacking )
 tde_conditional_add_subdirectory( BUILD_TQT3INTEGRATION tqt3integration )
+tde_conditional_add_subdirectory( BUILD_XWAYLAND xwayland )
 
 ##### install starttde & related stuff ##########
 

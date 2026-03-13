@@ -64,8 +64,8 @@ bool trinity_desktop_lock_use_sak = false;
 bool trinity_desktop_lock_hide_active_windows = false;
 bool trinity_desktop_lock_hide_cancel_button = false;
 bool trinity_desktop_lock_forced = false;
-
-LockProcess* trinity_desktop_lock_process = nullptr;
+// This is a temporary variable used till a fix for the grab issue is prepared
+bool trinity_desktop_lock_failed_grab = false;
 
 bool signalled_forcelock;
 bool signalled_dontlock;
@@ -381,7 +381,7 @@ int main( int argc, char **argv )
 		tdmconfig->setGroup("X-:*-Greeter");
 
 		// Create new LockProcess, which also spawns threads inheriting the blocked signal mask
-		trinity_desktop_lock_process = new LockProcess;
+		LockProcess lock_process;
 
 		// Unblock reception of all signals in this thread
 		sigprocmask(SIG_UNBLOCK, &new_mask, NULL);
@@ -495,35 +495,36 @@ int main( int argc, char **argv )
 			trinity_desktop_lock_forced = true;
 		}
 
-		trinity_desktop_lock_process->init(child, (args->isSet( "blank" ) || signalled_blank));
+		lock_process.init(child, (args->isSet( "blank" ) || signalled_blank));
 		if (!child) {
-			trinity_desktop_lock_process->setChildren(child_sockets);
+			lock_process.setChildren(child_sockets);
 		}
 		else {
-			trinity_desktop_lock_process->setParent(parent_connection);
+			lock_process.setParent(parent_connection);
 		}
 
+		trinity_desktop_lock_failed_grab = false;
 		bool rt;
 		if( (!child && args->isSet( "forcelock" )) || signalled_forcelock) {
-			rt = trinity_desktop_lock_process->lock();
+			rt = lock_process.lock();
 		}
 		else if( child || (args->isSet( "dontlock" ) || signalled_dontlock)) {
-			rt = trinity_desktop_lock_process->dontLock();
+			rt = lock_process.dontLock();
 		}
 		else if( child || (args->isSet( "securedialog" ) || signalled_securedialog)) {
 			int retcode = tde_sak_verify_calling_process();
 			if (retcode == 0) {
-				rt = trinity_desktop_lock_process->runSecureDialog();
+				rt = lock_process.runSecureDialog();
 			}
 			else {
 				return 1;
 			}
 		}
 		else {
-			rt = trinity_desktop_lock_process->defaultSave();
+			rt = lock_process.defaultSave();
 		}
 		if (!rt) {
-			return 0;
+			return (trinity_desktop_lock_failed_grab ? 0 : 12);
 		}
 
 		if (!in_internal_mode) {
@@ -544,9 +545,6 @@ int main( int argc, char **argv )
 				// The controlling kdesktop process probably died.  Commit suicide...
 				return 12;
 			}
-
-			delete trinity_desktop_lock_process;
-			trinity_desktop_lock_process = NULL;
 
 			// FIXME
 			// We should not have to return (restart) at all,

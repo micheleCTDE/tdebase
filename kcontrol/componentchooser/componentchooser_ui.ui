@@ -1,4 +1,4 @@
-<!DOCTYPE UI><UI version="3.1" stdsetdef="1">
+<!DOCTYPE UI><UI version="3.3" stdsetdef="1">
 <class>ComponentChooser_UI</class>
 <widget class="TQWidget">
     <property name="name">
@@ -20,6 +20,9 @@
             <verstretch>0</verstretch>
         </sizepolicy>
     </property>
+    <property name="caption">
+        <string>ComponentChooser_UI</string>
+    </property>
     <grid>
         <property name="name">
             <cstring>unnamed</cstring>
@@ -29,14 +32,14 @@
         </property>
         <widget class="TQGroupBox" row="1" column="1">
             <property name="name">
-                <cstring>GroupBox1</cstring>
+                <cstring>ConfigGroupBox</cstring>
             </property>
             <property name="sizePolicy">
                 <sizepolicy>
-                    <hsizetype>1</hsizetype>
-                    <vsizetype>1</vsizetype>
+                    <hsizetype>5</hsizetype>
+                    <vsizetype>5</vsizetype>
                     <horstretch>1</horstretch>
-                    <verstretch>0</verstretch>
+                    <verstretch>1</verstretch>
                 </sizepolicy>
             </property>
             <property name="title">
@@ -61,13 +64,13 @@
         </widget>
         <widget class="TQGroupBox" row="0" column="1">
             <property name="name">
-                <cstring>GroupBox2</cstring>
+                <cstring>DescriptionGroupBox</cstring>
             </property>
             <property name="sizePolicy">
                 <sizepolicy>
-                    <hsizetype>1</hsizetype>
-                    <vsizetype>1</vsizetype>
-                    <horstretch>0</horstretch>
+                    <hsizetype>5</hsizetype>
+                    <vsizetype>5</vsizetype>
+                    <horstretch>1</horstretch>
                     <verstretch>0</verstretch>
                 </sizepolicy>
             </property>
@@ -97,7 +100,7 @@
                 </widget>
             </vbox>
         </widget>
-        <widget class="TDEListBox" row="0" column="0" rowspan="2" colspan="1">
+        <widget class="ComponentChooserListBox" row="0" column="0" rowspan="2" colspan="1">
             <property name="name">
                 <cstring>ServiceChooser</cstring>
             </property>
@@ -105,12 +108,15 @@
                 <sizepolicy>
                     <hsizetype>5</hsizetype>
                     <vsizetype>3</vsizetype>
-                    <horstretch>1</horstretch>
+                    <horstretch>0</horstretch>
                     <verstretch>0</verstretch>
                 </sizepolicy>
             </property>
-            <property name="currentItem">
-                <number>-1</number>
+            <property name="minimumSize">
+                <size>
+                    <width>100</width>
+                    <height>0</height>
+                </size>
             </property>
             <property name="whatsThis" stdset="0">
                 <string>&lt;qt&gt;
@@ -121,9 +127,17 @@
         </widget>
     </grid>
 </widget>
+<customwidgets>
+    <customwidget>
+        <class>ComponentChooserListBox</class>
+        <extends>QListWidget</extends>
+        <header location="global">componentchooser.h</header>
+    </customwidget>
+</customwidgets>
 <includes>
     <include location="global" impldecl="in declaration">tdelistbox.h</include>
-    <include location="local"  impldecl="in implementation">kdialog.h</include>
+    <include location="local" impldecl="in implementation">kdialog.h</include>
+    <include location="global" impldecl="in implementation">componentchooser.h</include>
 </includes>
 <layoutdefaults spacing="3" margin="6"/>
 <layoutfunctions spacing="KDialog::spacingHint" margin="KDialog::marginHint"/>

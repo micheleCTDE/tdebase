@@ -169,5 +169,15 @@ signals:
 
 };
 
+/**
+ * A small wrapper class which redifines TQListBox's sizeHint()
+ */
+class ComponentChooserListBox: public TDEListBox
+{
+    TQ_OBJECT
+public:
+    using TDEListBox::TDEListBox;
+    TQSize sizeHint() const;
+};
 
 #endif

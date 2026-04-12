@@ -22,6 +22,7 @@
 #include <tqcheckbox.h>
 #include <tqlabel.h>
 #include <tqlayout.h>
+#include <tqstyle.h>
 #include <tqradiobutton.h>
 #include <tqwidgetstack.h>
 
@@ -417,7 +418,6 @@ void CfgBrowser::selectBrowser()
 ComponentChooser::ComponentChooser(TQWidget *parent, const char *name):
 	ComponentChooser_UI(parent,name), configWidget(0) {
 
-	ComponentChooser_UILayout->setRowStretch(1, 1);
 	somethingChanged=false;
 	latestEditedService="";
 
@@ -429,7 +429,6 @@ ComponentChooser::ComponentChooser(TQWidget *parent, const char *name):
 		ServiceChooser->insertItem(new MyListBoxItem(cfg.readEntry("Name",i18n("Unknown")),(*it)));
 
 	}
-	ServiceChooser->setFixedWidth(ServiceChooser->sizeHint().width());
 	ServiceChooser->sort();
 	connect(ServiceChooser,TQ_SIGNAL(highlighted(TQListBoxItem*)),this,TQ_SLOT(slotServiceSelected(TQListBoxItem*)));
 	ServiceChooser->setSelected(0,true);
@@ -569,4 +568,13 @@ void ComponentChooser::restoreDefault() {
 	terminalCB->setChecked(true);
 	emitChanged(false);
 */
+}
+
+// TQListBox caps its max width at 200px, which is too small for some of translations which results
+// in horizontal scrollBar to  appear even when the rest of the widget has enough space to expand.
+// So we are overriding our sizeHint()'s width to be enough to accommodate all the lines.
+TQSize ComponentChooserListBox::sizeHint() const {
+    TQSize s = TDEListBox::sizeHint();
+    s.setWidth( maxItemWidth() + 2 * style().pixelMetric( TQStyle::PM_DefaultFrameWidth ) );
+    return s;
 }

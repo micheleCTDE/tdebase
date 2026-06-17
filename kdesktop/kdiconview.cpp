@@ -2143,7 +2143,7 @@ void KDIconView::saveIconPositions()
 
     m_dotDirectory->setGroup( prefix + item->url().fileName() );
     kdDebug(1214) << "KDIconView::saveIconPositions " << item->url().fileName() << " " << it->x() << " " << it->y() << endl;
-    saveIconPosition(m_dotDirectory, it->x(), it->y());
+    if (item->isFile() || item->isDir()) saveIconPosition(m_dotDirectory, it->x(), it->y());
 
     it = it->nextItem();
   }

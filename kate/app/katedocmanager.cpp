@@ -240,8 +240,9 @@ Kate::Document *KateDocManager::openURL (const KURL& url,const TQString &encodin
 
     doc->setEncoding(encoding);
 
-    if (!loadMetaInfos(doc, url))
-      doc->openURL (url);
+    connect(doc, TQ_SIGNAL(completed()), this, TQ_SLOT(slotLoadMetaInfos()));
+    if (!restoreUrlFromMetaInfos(doc, url))
+      doc->openURL(url);
 
     if (id)
       *id=doc->documentNumber();
@@ -270,8 +271,9 @@ Kate::Document *KateDocManager::openURL (const KURL& url,const TQString &encodin
 
     doc->setEncoding(encoding.isNull() ? Kate::Document::defaultEncoding() : encoding);
 
-    if (!loadMetaInfos(doc, url))
-      doc->openURL (url);
+    connect(doc, TQ_SIGNAL(completed()), this, TQ_SLOT(slotLoadMetaInfos()));
+    if (!restoreUrlFromMetaInfos(doc, url))
+      doc->openURL(url);
   }
 
   if (id)
@@ -531,36 +533,44 @@ void KateDocManager::slotModChanged(Kate::Document *doc)
 }
 
 /**
- * Load file and file' meta-informations iif the MD5 didn't change since last time.
+ * Tries to restore the file URL from the meta-informations stored about the file.
+ * Returns true if the document was opened with the stored URL, otherwise false.
+ * In case false is returned, it is the responsibility of the caller to load
+ * the document with the original URL.
  */
-bool KateDocManager::loadMetaInfos(Kate::Document *doc, const KURL &url)
+bool KateDocManager::restoreUrlFromMetaInfos(Kate::Document *doc, const KURL &url)
+{
+  if (!m_saveMetaInfos || url.isEmpty() || !m_metaInfos->hasGroup(url.prettyURL()))
+    return false;
+
+  m_metaInfos->setGroup(url.prettyURL());
+  return doc->restoreSessionURL(m_metaInfos) && doc->url() == url;
+}
+
+/**
+ * Load file and file' meta-informations if the MD5 didn't change since last time.
+ */
+void KateDocManager::slotLoadMetaInfos()
 {
   if (!m_saveMetaInfos)
-    return false;
+    return;
 
-  if (!m_metaInfos->hasGroup(url.prettyURL()))
-    return false;
+  Kate::Document *doc = static_cast<Kate::Document*>(const_cast<TQObject*>(TQObject::sender()));
+  if (!doc || doc->url().isEmpty() || !m_metaInfos->hasGroup(doc->url().prettyURL()))
+    return;
 
-  TQCString md5;
-  bool ok = true;
+  m_metaInfos->setGroup(doc->url().prettyURL());
 
-  if (computeUrlMD5(url, md5))
+  if ((const char *)doc->digest() == m_metaInfos->readEntry("MD5"))
   {
-    m_metaInfos->setGroup(url.prettyURL());
-    TQString old_md5 = m_metaInfos->readEntry("MD5");
-
-    if ((const char *)md5 == old_md5)
-      doc->readSessionConfig(m_metaInfos);
-    else
-    {
-      m_metaInfos->deleteGroup(url.prettyURL());
-      ok = false;
-    }
-
-    m_metaInfos->sync();
+    doc->readSessionConfig(m_metaInfos);
+  }
+  else
+  {
+    m_metaInfos->deleteGroup(doc->url().prettyURL());
   }
 
-  return ok && doc->url() == url;
+  m_metaInfos->sync();
 }
 
 /**
@@ -568,43 +578,14 @@ bool KateDocManager::loadMetaInfos(Kate::Document *doc, const KURL &url)
  */
 void KateDocManager::saveMetaInfos(Kate::Document *doc)
 {
-  TQCString md5;
-
-  if (!m_saveMetaInfos)
-    return;
-
-  if (doc->isModified())
+  if (!m_saveMetaInfos || doc->url().isEmpty() || doc->isModified())
   {
-//     kdDebug (13020) << "DOC MODIFIED: no meta data saved" << endl;
     return;
   }
 
-  if (computeUrlMD5(doc->url(), md5))
-  {
-    m_metaInfos->setGroup(doc->url().prettyURL());
-    doc->writeSessionConfig(m_metaInfos);
-    m_metaInfos->writeEntry("MD5", (const char *)md5);
-    m_metaInfos->writeEntry("Time", TQDateTime::currentDateTime());
-    m_metaInfos->sync();
-  }
-}
-
-bool KateDocManager::computeUrlMD5(const KURL &url, TQCString &result)
-{
-  TQFile f(url.path());
-
-  if (f.open(IO_ReadOnly))
-  {
-    KMD5 md5;
-
-    if (!md5.update(f))
-      return false;
-
-    md5.hexDigest(result);
-    f.close();
-  }
-  else
-    return false;
-
-  return true;
+  m_metaInfos->setGroup(doc->url().prettyURL());
+  doc->writeSessionConfig(m_metaInfos);
+  m_metaInfos->writeEntry("MD5", (const char *)doc->digest());
+  m_metaInfos->writeEntry("Time", TQDateTime::currentDateTime());
+  m_metaInfos->sync();
 }

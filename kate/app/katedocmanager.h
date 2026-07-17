@@ -131,11 +131,11 @@ class KateDocManager : public TQObject
   private slots:
     void slotModifiedOnDisc (Kate::Document *doc, bool b, unsigned char reason);
     void slotModChanged(Kate::Document *doc);
+    void slotLoadMetaInfos();
 
   private:
-    bool loadMetaInfos(Kate::Document *doc, const KURL &url);
+    bool restoreUrlFromMetaInfos(Kate::Document *doc, const KURL &url);
     void saveMetaInfos(Kate::Document *doc);
-    bool computeUrlMD5(const KURL &url, TQCString &result);
 
     Kate::DocumentManager *m_documentManager;
     TQPtrList<Kate::Document> m_docList;

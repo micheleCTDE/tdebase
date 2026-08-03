@@ -1,20 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-19 16:24+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-08-02 22:22+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdebase/kicker-desktop-files/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: applets/clock/clockapplet.desktop:4
@@ -58,9 +59,8 @@ msgstr "Acesso direto às suas mídias de armazenamento"
 
 #. Name
 #: applets/menu/menuapplet.desktop:4
-#, fuzzy
 msgid "Menu"
-msgstr "Menu TDE"
+msgstr "Menu"
 
 #. Comment
 #: applets/menu/menuapplet.desktop:6
@@ -127,7 +127,7 @@ msgstr "Barra de tarefas"
 #. Comment
 #: applets/taskbar/taskbarapplet.desktop:5
 msgid "The default task bar for window management"
-msgstr "A barra de tarefas padrão para o gerenciamento de janelas."
+msgstr "A barra de tarefas padrão para o gerenciamento de janelas"
 
 #. Name
 #: applets/trash/trashapplet.desktop:3
@@ -152,7 +152,7 @@ msgstr "Extensão da barra de aplicativos embutidos."
 #. Name
 #: extensions/kasbar/kasbarextension.desktop:2
 msgid "KasBar"
-msgstr ""
+msgstr "KasBar"
 
 #. Comment
 #: extensions/kasbar/kasbarextension.desktop:4
@@ -254,7 +254,7 @@ msgstr "Extensão de painel-filho."
 #. Comment
 #: kicker/interfaces/kickoffsearchplugin.desktop:5
 msgid "A search plugin for Kickoff"
-msgstr ""
+msgstr "Um plugin de busca para o Kickoff"
 
 #. Name
 #: kicker/kcmkicker.desktop:10
@@ -371,7 +371,7 @@ msgstr "Menu para o sistema de impressão"
 #. Name
 #: menuext/tom/tom.desktop:2
 msgid "TOM"
-msgstr ""
+msgstr "TOM"
 
 #. Comment
 #: menuext/tom/tom.desktop:4

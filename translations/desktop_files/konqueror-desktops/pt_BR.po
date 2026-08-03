@@ -1,20 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-08-03 09:23+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdebase/konqueror-desktop-files/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: Home.desktop:7
@@ -46,7 +47,7 @@ msgstr "Visão Multicolunas"
 #: kfmclient_war.desktop:9 konqbrowser.desktop:7 konqueror.desktop:6
 #: konquerorsu.desktop:8
 msgid "Konqueror"
-msgstr ""
+msgstr "Konqueror"
 
 #. GenericName
 #: konqbrowser.desktop:9
@@ -75,9 +76,9 @@ msgstr "Plug-in de Conversão de Fala"
 
 #. Comment
 #: kttsplugin/tdehtmlkttsd.desktop:14
-#, fuzzy
 msgid "A plugin which enables texts to be read aloud on the web with KTTS"
-msgstr "Plug-in de Comandos do Shell para o Konqueror"
+msgstr ""
+"Um plugin que permite a leitura em voz alta de textos na web com o KTTS"
 
 #. Name
 #: listview/konq_detailedlistview.desktop:3
@@ -131,9 +132,8 @@ msgstr "Desenvolvimento do TDE"
 
 #. Name
 #: profile_midnightcommander.desktop:9
-#, fuzzy
 msgid "Midnight Commander"
-msgstr "Plug-in do Shell"
+msgstr "Midnight Commander"
 
 #. Name
 #: profile_simplebrowser.desktop:2
@@ -271,7 +271,7 @@ msgstr "Aplicativos TDE"
 #. Name
 #: sidebar/trees/init/remote/web/dot_web.desktop:4
 msgid "TDE News"
-msgstr ""
+msgstr "Notícias TDE"
 
 #. Name
 #: sidebar/trees/init/remote/web/tde_web.desktop:4
@@ -331,15 +331,13 @@ msgstr "Esta pasta permite que você acesse lugares comuns em seu computador"
 
 #. Name
 #: sidebar/trees/init/trash.desktop:9
-#, fuzzy
 msgid "Trash Folder"
-msgstr "Pasta"
+msgstr "Lixeira"
 
 #. Comment
 #: sidebar/trees/init/trash.desktop:11
-#, fuzzy
 msgid "This folder displays the contents of your Trash Bin"
-msgstr "Esta pasta contém os seus arquivos pessoais"
+msgstr "Esta pasta exibe o conteúdo da sua Lixeira"
 
 #. Name
 #: sidebar/web_module/webmodule_add.desktop:5

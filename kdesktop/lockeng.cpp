@@ -38,6 +38,7 @@
 #include <tqdbuserror.h>
 #include <tqdbusmessage.h>
 #include <tqdbusobjectpath.h>
+#include <tqdatastream.h>
 #include <tqdbusproxy.h>
 
 #include "lockeng.h"
@@ -393,6 +394,19 @@ bool SaverEngine::enable(bool e)
 }
 
 //---------------------------------------------------------------------------
+void SaverEngine::notifyIdleInhibitionChanged()
+{
+    TQByteArray data;
+    TQDataStream stream(data, IO_WriteOnly);
+
+    stream << mIdleInhibited;
+
+    emitDCOPSignal(
+            "idleInhibitionChanged(bool)",
+            data);
+}
+
+//---------------------------------------------------------------------------
 bool SaverEngine::isIdleInhibited()
 {
     return mIdleInhibited;
@@ -415,6 +429,7 @@ bool SaverEngine::setIdleInhibited(bool inhibited)
     if (!mEnabled)
     {
         mIdleInhibited = inhibited;
+        notifyIdleInhibitionChanged();
         return true;
     }
 
@@ -432,6 +447,7 @@ bool SaverEngine::setIdleInhibited(bool inhibited)
                 DontAllowExposures);
 
         mIdleInhibited = true;
+        notifyIdleInhibitionChanged();
 
         kdDebug(1204)
                 << "Saver Engine idle inhibition enabled"
@@ -463,6 +479,7 @@ bool SaverEngine::setIdleInhibited(bool inhibited)
         mXAutoLock->start();
 
         mIdleInhibited = false;
+        notifyIdleInhibitionChanged();
 
         kdDebug(1204)
                 << "Saver Engine idle inhibition disabled"

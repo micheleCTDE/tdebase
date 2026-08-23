@@ -161,6 +161,8 @@ protected:
 	xautolock_corner_t applyManualSettings(int);
 
 protected:
+	void notifyIdleInhibitionChanged();
+
 	bool mEnabled;
 	bool mIdleInhibited;
 	bool mScreenSaverActive;

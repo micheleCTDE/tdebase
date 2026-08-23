@@ -18,8 +18,8 @@
 # ugly although possibly adequate.
 
 # If KDialog is unavailable until after $HOME/.trinity exists, such
-# as after running KPersonalizer, then this script will not help.
-# Also, KPersonalizer automatically creates a skeleton profile directory
+# as after running TDEPersonalizer, then this script will not help.
+# Also, TDEPersonalizer automatically creates a skeleton profile directory
 # when launched, as does some command line tools such as tdeconf_update.
 #
 # Additionally, this script was written mainly from a command line

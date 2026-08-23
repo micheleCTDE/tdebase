@@ -1,4 +1,4 @@
-KPersonalizer - Whitepaper
+TDEPersonalizer - Whitepaper
 ===================
 
 Questions & Answers:
@@ -16,29 +16,29 @@ When the user starts KDE for the very first time the very first impression is
  might not sound very"fair" or "logical" it's the way people think and perceive
  their environment.
 
-The aim of KPersonalizer is to provide the pleasant look & feel the user expects
+The aim of TDEPersonalizer is to provide the pleasant look & feel the user expects
  on the very first startup. To determine which look and feel the user prefers he
  is guided through a minimal set of steps.
 
-What Kpersonalizer is _not_ about:
+What TDEPersonalizer is _not_ about:
 --------------------------------------------
 
-Kpersonalizer is not a wizard which configures your hardware, mount-points or
-any other distribution-related stuff. KPersonalizer is only meant to deal with
+TDEPersonalizer is not a wizard which configures your hardware, mount-points or
+any other distribution-related stuff. TDEPersonalizer is only meant to deal with
 the Look & Feel KDE provides. As soon as we would touch distribution-related
-stuff we risk that distributions might disable KPersonalizer. To encourage
+stuff we risk that distributions might disable TDEPersonalizer. To encourage
 distributions to make use of it it should easily be possible to extend or change
-the behaviour of KPersonalizer.
+the behaviour of TDEPersonalizer.
 
-KPersonalizer is not meant to be part of KControl
+TDEPersonalizer is not meant to be part of KControl
 KControl is rather a graphical registry where you can change every little
 detail in a hierarchically arranged order. One really has to know about the
 details when changing stuff and one only changes things one by one.
-KPersonalizer on the other hand asks the user very basic questions
+TDEPersonalizer on the other hand asks the user very basic questions
 that don't require much background-knowledge and tries to guess a set
 of configuration-settings which fit the users needs best.
 
-Layout: KPersonalizer consists of a window which is not set fullscreen.
+Layout: TDEPersonalizer consists of a window which is not set fullscreen.
 This has the advantage that the user sees on the fly which settings they
 have changed and can step back as they see that something doesn't fit.
 On the left of each dialog there is a decorative 170x430-pixel-bitmap which
@@ -48,14 +48,14 @@ Step 1:
 =====
 Introduction:
 The Introduction should give the user a warm welcome. It should explain
-what KPersonalizer will do during the next step and that the user will be able
+what TDEPersonalizer will do during the next step and that the user will be able
 to refine the settings  afterwards in the last step using kcontrol.
 
 Most distributions I am aware of generally set one language for all users as a
 first default. In certain situations the user might not speak the language
 of the default installation which was done by the Sysadmin.
 Therefore it makes sense to prompt the user for "his" country.
-Judging from the country Kpersonalizer will make all settings according to that
+Judging from the country TDEPersonalizer will make all settings according to that
 country (language, currency, etc.).
 As distributions might take care of this step it should stay easy to disable
 that part of the dialog.
@@ -72,7 +72,7 @@ lists the feautres of each setting:
 KDE (default):
 
 The default-setting which you would get if you would disable
-KPersonalizer.
+TDEPersonalizer.
 
 Microsoft Windows (TM):
 
@@ -204,7 +204,7 @@ There is a preview for each theme.
 
 Step 5: Refinement
 ==============
-The user is told how they can start KPersonalizer again if they change their
+The user is told how they can start TDEPersonalizer again if they change their
 mind on a certain setting later and the advanced user may launch kcontrol to
 refine certain settings.
 

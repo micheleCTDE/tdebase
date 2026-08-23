@@ -97,7 +97,7 @@ libraries. Here is an overview of the directories:
 * kpager
     Applet to show the contents of the virtual desktops.
 
-* kpersonalizer
+* tdepersonalizer
     The customization wizard you get when you first start KDE.
 
 * kreadconfig

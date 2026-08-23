@@ -10,13 +10,13 @@ o kospage:
 DONE for 3.1
 ============
 o general:
-	- center kpersonalizer on the screen (Bug #38182)
+	- center tdepersonalizer on the screen (Bug #38182)
 	- Layout-Bug on all pages if the content gets to long. Yippie! Finally!
 o kospage:
 	- make keyscheme-saving behave exactly like kcmkeys
 	- Desktop Icons are arranged after dcop-call, but we just want to align them
 o krefinepage:
-	- quit kpersonalizer, if user starts kcontrol
+	- quit tdepersonalizer, if user starts kcontrol
 o tdestylepage:
 	- don't hardcode the styles
 	- style preview

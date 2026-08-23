@@ -791,7 +791,7 @@ void KEyeCandyPage::getUserSoundScheme() {
 
 /** calls all enable functions with the state of the checkboxes. This is needed for save() only,
 as in case the user quits, we have to set these states again in saveUserDefaults to what they were
-prior to running kpersonalizer */
+prior to running tdepersonalizer */
 void KEyeCandyPage::saveCheckState(bool currSettings){ // currSettings= true -> take the checkboxes, otherwise take user values set
 	if(currSettings){
 		enableDesktopWallpaper(desktop_wallpaper->isOn());

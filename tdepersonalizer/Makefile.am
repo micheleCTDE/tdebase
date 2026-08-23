@@ -42,8 +42,8 @@ tdepersonalizer_LDFLAGS = $(all_libraries) $(KDE_RPATH) $(LIB_TQT) -lDCOP $(LIB_
 
 # Uncomment the following two lines if you add a ui.rc file for your application to make use of
 # KDE´s XML GUI builing
-#rcdir = $(kde_datadir)/kpersonalizer
-#rc_DATA = kpersonalizerui.rc
+#rcdir = $(kde_datadir)/tdepersonalizer
+#rc_DATA = tdepersonalizerui.rc
 
 messages: rc.cpp
 	LIST=`find . -name \*.h -o -name \*.cpp; \

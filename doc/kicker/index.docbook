@@ -104,7 +104,7 @@ offering for example mixers, clocks or a system monitor.</para> </listitem>
 
 <para>
 This is what you see on a freshly installed &tde;, assuming that you
-skipped <application>KPersonalizer</application>. If you are using
+skipped <application>TDEPersonalizer</application>. If you are using
 lower resolution, some of the icons may not appear immediately. To
 cater for those smaller resolutions, the screenshot below is divided
 in two parts.

@@ -1,5 +1,5 @@
 /***************************************************************************
-                          kpersonalizer.h  -  description
+                          tdepersonalizer.h  -  description
                              -------------------
     begin                : Die Mai 22 17:24:18 CEST 2001
     copyright            : (C) 2001 by Ralf Nolden
@@ -15,8 +15,8 @@
  *                                                                         *
  ***************************************************************************/
 
-#ifndef KPERSONALIZER_H
-#define KPERSONALIZER_H
+#ifndef TDEPERSONALIZER_H
+#define TDEPERSONALIZER_H
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>

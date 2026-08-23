@@ -111,7 +111,7 @@ public:
 	void enablePreview(bool currSettings);
 	/** calls all enable functions with the state of the checkboxes. This is needed for save() only,
 		as in case the user quits, we have to set these states again in saveUserDefaults to what they were
-		prior to running kpersonalizer */
+		prior to running tdepersonalizer */
 	void saveCheckState(bool currSettings);
 	/** retrieves the user's local values. In case he doesn't have these set, use the default values of TDE, level 4. */
 	void getUserDefaults();

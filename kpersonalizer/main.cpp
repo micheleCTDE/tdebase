@@ -21,7 +21,7 @@
 #include <dcopclient.h>
 #include <tdeglobal.h>
 
-#include "kpersonalizer.h"
+#include "tdepersonalizer.h"
 #include "kfindlanguage.h"
 
 static const char description[] = I18N_NOOP("KPersonalizer");
@@ -54,7 +54,7 @@ int main(int argc, char *argv[])
 	TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();
 
 	if (args->isSet("before-session"))
-		KPersonalizer::setBeforeSession();
+		TDEPersonalizer::setBeforeSession();
 
 	if (!args->isSet("r")) {	// we'll first show the first page
 		KFindLanguage *flang = new KFindLanguage();
@@ -63,7 +63,7 @@ int main(int argc, char *argv[])
 		delete flang;
 	}
 
-	KPersonalizer *kpersonalizer = new KPersonalizer();
+	TDEPersonalizer *kpersonalizer = new TDEPersonalizer();
 	// is personalizer restarted by itself?
 	if (args->isSet("r"))
 		kpersonalizer->restarted();

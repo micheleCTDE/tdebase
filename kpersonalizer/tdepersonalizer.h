@@ -35,14 +35,14 @@ class KEyeCandyPage;
 class TDEStylePage;
 class KRefinePage;
 
-/** KPersonalizer is the base class of the project */
-class KPersonalizer : public KWizard {
+/** TDEPersonalizer is the base class of the project */
+class TDEPersonalizer : public KWizard {
 	TQ_OBJECT
 public:
 	/** construtor */
-	KPersonalizer(TQWidget* parent=0, const char *name=0);
+	TDEPersonalizer(TQWidget* parent=0, const char *name=0);
 	/** destructor */
-	~KPersonalizer();
+	~TDEPersonalizer();
 
 	virtual void next();
 	virtual void back();
@@ -50,7 +50,7 @@ public:
 	/** this session is restarted, so we want to start with ospage */
 	void restarted();
 
-	/** KPersonalizer is running before Trinity is started */
+	/** TDEPersonalizer is running before Trinity is started */
 	static void setBeforeSession();
 	static bool beforeSession() { return before_session; }
 

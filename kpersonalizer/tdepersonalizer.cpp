@@ -1,5 +1,5 @@
 /***************************************************************************
-                          kpersonalizer.cpp  -  description
+                          tdepersonalizer.cpp  -  description
                              -------------------
     begin                : Die Mai 22 17:24:18 CEST 2001
     copyright            : (C) 2001 by Ralf Nolden
@@ -46,14 +46,14 @@
 #include "tdestylepage.h"
 #include "krefinepage.h"
 
-#include "kpersonalizer.h"
-#include "kpersonalizer.moc"
+#include "tdepersonalizer.h"
+#include "tdepersonalizer.moc"
 
 
 
-bool KPersonalizer::before_session = false;
+bool TDEPersonalizer::before_session = false;
 
-KPersonalizer::KPersonalizer(TQWidget *parent, const char *name)
+TDEPersonalizer::TDEPersonalizer(TQWidget *parent, const char *name)
 	: KWizard(parent, name, true) {
 
 	// first, reset the startup from true (see desktop file in share/autostart) to false
@@ -103,11 +103,11 @@ KPersonalizer::KPersonalizer(TQWidget *parent, const char *name)
 	eyecandy->klv_features->hide();
 }
 
-KPersonalizer::~KPersonalizer() {
+TDEPersonalizer::~TDEPersonalizer() {
 }
 
 
-void KPersonalizer::next() {
+void TDEPersonalizer::next() {
 	if(currentPage()==countrypage) {
 		// only restart kp, if the new language is different from the one selected in main.cpp
 		// and none of the later pages is dirty
@@ -139,16 +139,16 @@ void KPersonalizer::next() {
 	}
 }
 
-void KPersonalizer::slotNext() {
+void TDEPersonalizer::slotNext() {
     TQWizard::next();
     stylepage->switchPrevStyle();  // We need to update the preview-widget, after the page changed
 }
 
-void KPersonalizer::back() {
+void TDEPersonalizer::back() {
 	TQWizard::back();
 }
 
-bool KPersonalizer::askClose(){
+bool TDEPersonalizer::askClose(){
 	TQString text;
 	if (currentPage()==countrypage) {
 		text = i18n("<p>Are you sure you want to quit the Desktop Settings Wizard?</p>"
@@ -172,13 +172,13 @@ bool KPersonalizer::askClose(){
  *  so we have to reimplement this here to add a dialogbox to ask if we
  *  really want to quit the wizard.
  */
-void KPersonalizer::reject(){
+void TDEPersonalizer::reject(){
 	if (askClose()){
 		exit(0);
 	}
 }
 
-void KPersonalizer::closeEvent(TQCloseEvent* e){
+void TDEPersonalizer::closeEvent(TQCloseEvent* e){
 	if ( askClose() )
 		exit(0);
 	else
@@ -186,12 +186,12 @@ void KPersonalizer::closeEvent(TQCloseEvent* e){
 }
 
 /** maybe call a dialog that the wizard has finished. */
-void KPersonalizer::accept(){
+void TDEPersonalizer::accept(){
 	exit(0);
 }
 
 /** calls all save functions after resetting all features/ OS/ theme selections to Trinity default */
-void KPersonalizer::setDefaults(){
+void TDEPersonalizer::setDefaults(){
 	// KCountryPage: The user may need his native language anyway
 	if(os_dirty)
 		ospage->save(false);
@@ -202,7 +202,7 @@ void KPersonalizer::setDefaults(){
 }
 
 
-void KPersonalizer::slotCountryPageLanguageChanged()
+void TDEPersonalizer::slotCountryPageLanguageChanged()
 {
 	// Only the first page is visible at this point. The existing restart in
 	// next() will rebuild and translate the remaining pages after the choice
@@ -214,7 +214,7 @@ void KPersonalizer::slotCountryPageLanguageChanged()
 }
 
 /** restart kpersonalizer */
-void KPersonalizer::slotRestart() {
+void TDEPersonalizer::slotRestart() {
 	delete countrypage; countrypage = 0;
 	delete ospage; ospage = 0;
 	delete eyecandy; eyecandy = 0;
@@ -227,24 +227,24 @@ void KPersonalizer::slotRestart() {
 	exit(1); // exit with value 1
 }
 
-void KPersonalizer::delayedRestart() {
+void TDEPersonalizer::delayedRestart() {
 	TQTimer::singleShot(0, this, TQ_SLOT(slotRestart()));
 }
 
 /** this session is restarted, so we want to start with ospage */
-void KPersonalizer::restarted(){
+void TDEPersonalizer::restarted(){
 	showPage(ospage);
 }
 
 /** when kpersonalizer is started before Trinity session, it doesn't
 	offer a button for starting KControl, it also doesn't restart
 	itself automatically and only exits with exitcode 1 */
-void KPersonalizer::setBeforeSession(){
+void TDEPersonalizer::setBeforeSession(){
 	before_session = true;
 }
 
 /** there seems to be a bug in TQWizard, that makes this evil hack necessary */
-void KPersonalizer::setPosition() {
+void TDEPersonalizer::setPosition() {
 	TQSize hint = countrypage->sizeHint();
 	TQSize os_size = ospage->sizeHint();
 	TQSize candy_size = eyecandy->sizeHint();

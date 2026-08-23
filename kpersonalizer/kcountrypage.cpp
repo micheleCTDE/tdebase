@@ -176,7 +176,7 @@ bool KCountryPage::save(KLanguageButton *comboCountry, KLanguageButton *comboLan
 		// (we both access kdeglobals...)
 		tdeApp->dcopClient()->call( "kdesktop", "KDesktopIface", "languageChanged(TQString)", data, replyType, replyData );
 	}
-	// KPersonalizer::next() probably waits for a return-value
+	// TDEPersonalizer::next() probably waits for a return-value
 	return true;
 }
 
@@ -204,11 +204,11 @@ void KCountryPage::setLanguageChanged() {
 
 	// is the selected language the same like the one in kdeglobals from before the start?
 	b_savedLanguageChanged = (flang->getOldLang() != selectedLanguage.lower());
-	// is the selected language the same like the one we started KPersonalizer with from main.cpp?
+	// is the selected language the same like the one we started TDEPersonalizer with from main.cpp?
 	b_startedLanguageChanged = (s_oldlocale != selectedLanguage);
 
 	// Make newly evaluated i18n() calls use the language selected in the
-	// combo box. Do not write kdeglobals here: KPersonalizer::next() keeps
+	// combo box. Do not write kdeglobals here: TDEPersonalizer::next() keeps
 	// responsibility for saving the choice and restarting the wizard.
 	TQStringList languageList;
 	languageList << selectedLanguage;

@@ -37,7 +37,7 @@ tde_add_executable( kpersonalizer AUTOMOC
   SOURCES
     stylepreview.ui krefinepage.cpp tdestylepage.cpp
     keyecandypage.cpp kospage.cpp kcountrypage.cpp
-    kpersonalizer.cpp main.cpp kfindlanguage.cpp
+    tdepersonalizer.cpp main.cpp kfindlanguage.cpp
     kcountrypagedlg.ui kospagedlg.ui keyecandypagedlg.ui
     tdestylepagedlg.ui krefinepagedlg.ui ksysinfo.cpp
   LINK tdeio-shared ${KSTAT_LIBRARIES}

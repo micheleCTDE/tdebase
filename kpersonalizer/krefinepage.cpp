@@ -23,13 +23,13 @@
 #include <tdeglobal.h>
 #include <kiconloader.h>
 #include "krefinepage.h"
-#include "kpersonalizer.h"
+#include "tdepersonalizer.h"
 
 
 KRefinePage::KRefinePage(TQWidget *parent, const char *name ) : KRefinePageDlg(parent,name) {
    px_finishSidebar->setPixmap(UserIcon("step5.png"));
    connect( pb_kcontrol, TQ_SIGNAL(clicked()), TQ_SLOT(startKControl()) );
-   if( KPersonalizer::beforeSession()) {
+   if( TDEPersonalizer::beforeSession()) {
        pb_kcontrol->hide();
        lb_kcontrol->hide();
    }

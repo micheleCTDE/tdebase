@@ -87,6 +87,8 @@ public:
 	 * return true if the screensaver is enabled
 	 */
 	virtual bool isEnabled();
+	virtual bool isIdleInhibited();
+	virtual bool setIdleInhibited(bool inhibited);
 
 	/**
 	 * enable/disable the screensaver
@@ -126,6 +128,7 @@ signals:
 	void activateSaverOrLockSignal(LockType lock_type);
 	void lockScreenSignal(bool);
 	void terminateEventHandlerThread();
+	void activeChanged(bool active);
 
 public slots:
 	void handleDBusSignal(const TQT_DBusMessage&);
@@ -159,6 +162,8 @@ protected:
 
 protected:
 	bool mEnabled;
+	bool mIdleInhibited;
+	bool mScreenSaverActive;
 
 	XAutoLock *mXAutoLock;
 	int mTimeout;

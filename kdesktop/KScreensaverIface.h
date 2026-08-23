@@ -23,6 +23,8 @@ k_dcop:
 
   /** Is the screensaver enabled? */
   virtual bool isEnabled() = 0;
+  virtual bool isIdleInhibited() = 0;
+  virtual bool setIdleInhibited(bool inhibited) = 0;
 
   /**
    * Enable/disable the screensaver

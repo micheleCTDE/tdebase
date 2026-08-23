@@ -94,6 +94,9 @@ SaverEngine::SaverEngine()
 	  dBusWatch(0),
 	  systemdSession(0)
 {
+    mIdleInhibited = false;
+    mScreenSaverActive = false;
+
 	// handle SIGUSR1
 	mSignalAction.sa_handler= sigusr1_handler;
 	sigemptyset(&(mSignalAction.sa_mask));
@@ -366,9 +369,110 @@ bool SaverEngine::enable(bool e)
 		kdDebug(1204) << "Saver engine disabled" << endl;
 	}
 
-	return true;
+
+    /*
+     * Idle inhibition must not change the enabled preference.
+     * If the saver was enabled while inhibition is active, keep
+     * automatic idle activation stopped.
+     */
+    if (mEnabled && mIdleInhibited)
+    {
+        if (mXAutoLock)
+            mXAutoLock->stop();
+
+        XForceScreenSaver(tqt_xdisplay(), ScreenSaverReset);
+        XSetScreenSaver(
+                tqt_xdisplay(),
+                0,
+                mXInterval,
+                PreferBlanking,
+                DontAllowExposures);
+    }
+
+    return true;
 }
 
+//---------------------------------------------------------------------------
+bool SaverEngine::isIdleInhibited()
+{
+    return mIdleInhibited;
+}
+
+//---------------------------------------------------------------------------
+bool SaverEngine::setIdleInhibited(bool inhibited)
+{
+    if (mIdleInhibited == inhibited)
+        return true;
+
+    /*
+     * The user's enabled/disabled preference is independent of
+     * temporary idle inhibition.
+     *
+     * When the saver is disabled there is no automatic idle
+     * machinery to reconfigure. Remember the inhibition state so
+     * enable() can apply it if the saver is enabled later.
+     */
+    if (!mEnabled)
+    {
+        mIdleInhibited = inhibited;
+        return true;
+    }
+
+    if (inhibited)
+    {
+        if (mXAutoLock)
+            mXAutoLock->stop();
+
+        XForceScreenSaver(tqt_xdisplay(), ScreenSaverReset);
+        XSetScreenSaver(
+                tqt_xdisplay(),
+                0,
+                mXInterval,
+                PreferBlanking,
+                DontAllowExposures);
+
+        mIdleInhibited = true;
+
+        kdDebug(1204)
+                << "Saver Engine idle inhibition enabled"
+                << endl;
+    }
+    else
+    {
+        /*
+         * Do not change mIdleInhibited until automatic idle handling
+         * has actually been restored.
+         */
+        if (!mXAutoLock)
+        {
+            kdWarning(1204)
+                    << "Cannot resume Saver Engine: "
+                    << "XAutoLock is unavailable"
+                    << endl;
+            return false;
+        }
+
+        XForceScreenSaver(tqt_xdisplay(), ScreenSaverReset);
+        XSetScreenSaver(
+                tqt_xdisplay(),
+                mTimeout + 10,
+                mXInterval,
+                PreferBlanking,
+                mXExposures);
+
+        mXAutoLock->start();
+
+        mIdleInhibited = false;
+
+        kdDebug(1204)
+                << "Saver Engine idle inhibition disabled"
+                << endl;
+    }
+
+    return true;
+}
+
+//---------------------------------------------------------------------------
 // DCOP interface method
 bool SaverEngine::isBlanked()
 {
@@ -446,25 +550,68 @@ void SaverEngine::activateSaverOrLockGUI()
 
 void SaverEngine::stopLockProcessGUI()
 {
-	emitDCOPSignal("KDE_stop_screensaver()", TQByteArray());
+    emitDCOPSignal("KDE_stop_screensaver()", TQByteArray());
 
-	if (mEnabled)
-	{
-		if (mXAutoLock)
-		{
-			mXAutoLock->start();
-		}
-		XForceScreenSaver(tqt_xdisplay(), ScreenSaverReset);
-		XSetScreenSaver(tqt_xdisplay(), mTimeout + 10, mXInterval, PreferBlanking, mXExposures);
-	}
-	processLockTransactions();
+    /*
+     * Notify listeners only for a real active -> inactive
+     * transition.
+     */
+    if (mScreenSaverActive)
+    {
+        mScreenSaverActive = false;
+        emit activeChanged(false);
+    }
 
-	if (systemdSession && systemdSession->canSend())
-	{
-		TQValueList<TQT_DBusData> params;
-		params << TQT_DBusData::fromBool(false);
-		TQT_DBusMessage reply = systemdSession->sendWithReply("SetIdleHint", params);
-	}
+    if (mEnabled)
+    {
+        /*
+         * Finishing a manual lock must not cancel an outstanding
+         * idle inhibition.
+         */
+        if (mIdleInhibited)
+        {
+            if (mXAutoLock)
+                mXAutoLock->stop();
+
+            XForceScreenSaver(
+                    tqt_xdisplay(),
+                    ScreenSaverReset);
+
+            XSetScreenSaver(
+                    tqt_xdisplay(),
+                    0,
+                    mXInterval,
+                    PreferBlanking,
+                    DontAllowExposures);
+        }
+        else
+        {
+            if (mXAutoLock)
+                mXAutoLock->start();
+
+            XForceScreenSaver(
+                    tqt_xdisplay(),
+                    ScreenSaverReset);
+
+            XSetScreenSaver(
+                    tqt_xdisplay(),
+                    mTimeout + 10,
+                    mXInterval,
+                    PreferBlanking,
+                    mXExposures);
+        }
+    }
+
+    processLockTransactions();
+
+    if (systemdSession && systemdSession->canSend())
+    {
+        TQValueList<TQT_DBusData> params;
+        params << TQT_DBusData::fromBool(false);
+        TQT_DBusMessage reply =
+                systemdSession->sendWithReply(
+                        "SetIdleHint", params);
+    }
 }
 
 void SaverEngine::terminateTDESession()
@@ -483,28 +630,47 @@ void SaverEngine::terminateTDESession()
 
 void SaverEngine::lockProcessFullyActivatedGUI()
 {
-	if (systemdSession && systemdSession->canSend())
-	{
-		TQValueList<TQT_DBusData> params;
-		params << TQT_DBusData::fromBool(true);
-		TQT_DBusMessage reply = systemdSession->sendWithReply("SetIdleHint", params);
-	}
+    /*
+     * kdesktop_lock has confirmed that screen saving/locking
+     * is actually active.
+     */
+    if (!mScreenSaverActive)
+    {
+        mScreenSaverActive = true;
+        emit activeChanged(true);
+    }
 
-	if (mNewVTAfterLockEngage)
-	{
-		DM().startReserve();
-		mNewVTAfterLockEngage = false;
-	}
-	else if (mSwitchVTAfterLockEngage != -1)
-	{
-		DM().switchVT(mSwitchVTAfterLockEngage);
-		mSwitchVTAfterLockEngage = -1;
-	}
+    if (systemdSession && systemdSession->canSend())
+    {
+        TQValueList<TQT_DBusData> params;
+        params << TQT_DBusData::fromBool(true);
+        TQT_DBusMessage reply =
+                systemdSession->sendWithReply(
+                        "SetIdleHint", params);
+    }
+
+    if (mNewVTAfterLockEngage)
+    {
+        DM().startReserve();
+        mNewVTAfterLockEngage = false;
+    }
+    else if (mSwitchVTAfterLockEngage != -1)
+    {
+        DM().switchVT(mSwitchVTAfterLockEngage);
+        mSwitchVTAfterLockEngage = -1;
+    }
 }
 
 // XAutoLock has detected the required idle time.
 void SaverEngine::idleTimeout()
 {
+
+    if (mIdleInhibited)
+    {
+        XForceScreenSaver(tqt_xdisplay(), ScreenSaverReset);
+        return;
+    }
+
 	if (!mValidCryptoCardInserted)
 	{
 		// disable X screensaver

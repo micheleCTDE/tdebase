@@ -37,6 +37,7 @@
 #include "krootwm.h"
 #include "kdesktopsettings.h"
 #include "kdesktopapp.h"
+#include "dbus/screensaver/dbusscreensaverservice.h"
 
 #include <signal.h>
 #include <unistd.h>
@@ -286,5 +287,14 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
 
     args->clear();
     myApp->dcopClient()->setDefaultObject( "KDesktopIface" );
+
+    TDEDbusScreenSaver dbusScreenSaverInterface(saver);
+    if (!dbusScreenSaverInterface.isServiceAvailable())
+    {
+        fprintf(stderr,
+                "The org.freedesktop.ScreenSaver D-Bus service "
+                "is unavailable.\n");
+    }
+
     return myApp->exec();
 }

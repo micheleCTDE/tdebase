@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Exec=kpersonalizer -caption "%c" %i %m
-Icon=kpersonalizer
+Exec=tdepersonalizer -caption "%c" %i %m
+Icon=tdepersonalizer
 Terminal=false
 
-Name=KPersonalizer
+Name=TDEPersonalizer
 
 GenericName=Desktop Settings Wizard
 

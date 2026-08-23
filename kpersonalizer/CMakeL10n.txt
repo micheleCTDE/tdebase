@@ -4,6 +4,6 @@ tde_l10n_create_template( "kpersonalizer" )
 
 tde_l10n_create_template(
     CATALOG "desktop_files/kpersonalizer.desktop/"
-    SOURCES kpersonalizer.desktop
+    SOURCES tdepersonalizer.desktop
     DESTINATION "${CMAKE_SOURCE_DIR}/translations"
 )

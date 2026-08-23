@@ -489,7 +489,7 @@ unset DESKTOP_LOCKED # Don't want it in the environment
 # Launch splash that doesn't need any TDE libraries here, before
 # TDE libraries are loaded into memory (which may take some time
 # with cold caches). Makes the splash appear sooner.
-# If kpersonalizer needs to be run splash will be started only later.
+# If TDEPersonalizer needs to be run splash will be started only later.
 if test -z "$dl" && test "$kpersonalizerrc_general_firstlogin" != "true"; then
   case "$ksplashrc_ksplash_theme" in
     Simple)
@@ -718,19 +718,19 @@ fi
 # Detect any running Xorg composition managers.
 $TDEDIR/bin/kdetcompmgr
 
-# Run KPersonalizer before the session if this is the first TDE login.
+# Run TDEPersonalizer before the session if this is the first TDE login.
 if test "$kpersonalizerrc_general_firstlogin" = "true"; then
-  if [ ! -x $TDEDIR/bin/kpersonalizer ]; then
-    echo "[starttde] kpersonalizer not found! Please install in order to properly configure your user profile." 1>&2
+  if [ ! -x $TDEDIR/bin/tdepersonalizer ]; then
+    echo "[starttde] tdepersonalizer not found! Please install in order to properly configure your user profile." 1>&2
   else
     # Start only dcopserver, don't start whole tdeinit (takes too long).
-    echo "[starttde] Running kpersonalizer..." 1>&2
+    echo "[starttde] Running tdepersonalizer..." 1>&2
     $TDEDIR/bin/dcopserver
     $TDEDIR/bin/twin --lock &
-    $TDEDIR/bin/kpersonalizer --before-session
-    # Handle kpersonalizer restarts (language change).
+    $TDEDIR/bin/tdepersonalizer --before-session
+    # Handle TDEPersonalizer restarts (language change).
     while test $? -eq 1; do
-      $TDEDIR/bin/kpersonalizer --r --before-session
+      $TDEDIR/bin/tdepersonalizer --r --before-session
     done
     $TDEDIR/bin/dcopquit twin
     $TDEDIR/bin/dcopserver_shutdown --wait

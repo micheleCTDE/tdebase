@@ -24,7 +24,7 @@
 #include "tdepersonalizer.h"
 #include "kfindlanguage.h"
 
-static const char description[] = I18N_NOOP("KPersonalizer");
+static const char description[] = I18N_NOOP("TDEPersonalizer");
 
 static TDECmdLineOptions options[] =
 {
@@ -35,7 +35,7 @@ static TDECmdLineOptions options[] =
 
 int main(int argc, char *argv[])
 {
-	TDEAboutData aboutData( "kpersonalizer", I18N_NOOP("KPersonalizer"),
+	TDEAboutData aboutData( "tdepersonalizer", I18N_NOOP("TDEPersonalizer"),
 		VERSION, description, TDEAboutData::License_GPL,
 		"(c) 2001, Ralf Nolden", 0, 0, "nolden@kde.org");
 	aboutData.addAuthor("Ralf Nolden",0, "nolden@kde.org");
@@ -63,12 +63,12 @@ int main(int argc, char *argv[])
 		delete flang;
 	}
 
-	TDEPersonalizer *kpersonalizer = new TDEPersonalizer();
+	TDEPersonalizer *tdepersonalizer = new TDEPersonalizer();
 	// is personalizer restarted by itself?
 	if (args->isSet("r"))
-		kpersonalizer->restarted();
-	a.setMainWidget(kpersonalizer);
-	kpersonalizer->show();
+		tdepersonalizer->restarted();
+	a.setMainWidget(tdepersonalizer);
+	tdepersonalizer->show();
 
 	return a.exec();
 }

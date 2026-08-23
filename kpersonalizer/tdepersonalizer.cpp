@@ -58,10 +58,11 @@ TDEPersonalizer::TDEPersonalizer(TQWidget *parent, const char *name)
 
 	// first, reset the startup from true (see desktop file in share/autostart) to false
 	setCaption(tdeApp->caption());
-	tdeApp->config()->setGroup("General");
+	TDEConfig personalizerConfig("kpersonalizerrc");
+	personalizerConfig.setGroup("General");
 	os_dirty = eye_dirty = style_dirty=false;
-	tdeApp->config()->writeEntry("FirstLogin", false);
-	tdeApp->config()->sync();
+	personalizerConfig.writeEntry("FirstLogin", false);
+	personalizerConfig.sync();
 
 	countrypage= new KCountryPage(this);
 	addPage( countrypage, i18n( "Step 1: Introduction" ) );
@@ -213,7 +214,7 @@ void TDEPersonalizer::slotCountryPageLanguageChanged()
 	cancelButton()->setText(i18n("S&kip Wizard"));
 }
 
-/** restart kpersonalizer */
+/** restart TDEPersonalizer */
 void TDEPersonalizer::slotRestart() {
 	delete countrypage; countrypage = 0;
 	delete ospage; ospage = 0;
@@ -222,7 +223,7 @@ void TDEPersonalizer::slotRestart() {
 	delete refinepage; refinepage = 0;
 
 	if( !beforeSession() )
-		KRun::runCommand("kpersonalizer -r", "kpersonalizer", "kpersonalizer");
+		KRun::runCommand("tdepersonalizer -r", "tdepersonalizer", "tdepersonalizer");
 
 	exit(1); // exit with value 1
 }
@@ -236,7 +237,7 @@ void TDEPersonalizer::restarted(){
 	showPage(ospage);
 }
 
-/** when kpersonalizer is started before Trinity session, it doesn't
+/** when TDEPersonalizer is started before Trinity session, it doesn't
 	offer a button for starting KControl, it also doesn't restart
 	itself automatically and only exits with exitcode 1 */
 void TDEPersonalizer::setBeforeSession(){

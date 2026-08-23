@@ -27,13 +27,15 @@ link_directories(
 ##### other data ################################
 
 tde_install_icons( )
-tde_create_translated_desktop( kpersonalizer.desktop )
-install( FILES uninstall.desktop DESTINATION ${APPS_INSTALL_DIR}/System RENAME kpersonalizer.desktop )
+tde_create_translated_desktop(
+  SOURCE tdepersonalizer.desktop
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/kpersonalizer.desktop
+)
+install( FILES uninstall.desktop DESTINATION ${APPS_INSTALL_DIR}/System RENAME tdepersonalizer.desktop )
 
+##### tdepersonalizer (executable) ##############
 
-##### kpersonalizer (executable) ################
-
-tde_add_executable( kpersonalizer AUTOMOC
+tde_add_executable( tdepersonalizer AUTOMOC
   SOURCES
     stylepreview.ui krefinepage.cpp tdestylepage.cpp
     keyecandypage.cpp kospage.cpp kcountrypage.cpp

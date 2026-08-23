@@ -84,7 +84,7 @@ private:
 	static bool before_session;
 
 protected slots: // Public slots
-	/** restart kpersonalizer to run it in new language */
+	/** restart TDEPersonalizer to run it in new language */
 	void slotRestart();
 	/** refresh the visible first page after its language selection changes */
 	void slotCountryPageLanguageChanged();

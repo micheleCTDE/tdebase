@@ -34,6 +34,7 @@ class SaverEngine;
 
 #define DBUS_SCREENSAVER_SERVICE_NAME "org.freedesktop.ScreenSaver"
 #define DBUS_SCREENSAVER_SERVICE_PATH "/org/freedesktop/ScreenSaver"
+#define DBUS_SCREENSAVER_LEGACY_PATH  "/ScreenSaver"
 
 class ScreenSaverInterfaceImpl : public org::freedesktop::ScreenSaverInterface
 {
@@ -51,6 +52,9 @@ class ScreenSaverInterfaceImpl : public org::freedesktop::ScreenSaverInterface
 
 public:
     ScreenSaverInterfaceImpl(TQT_DBusConnection&, SaverEngine&);
+    ScreenSaverInterfaceImpl(
+            TQT_DBusConnection&,
+            ScreenSaverInterfaceImpl&);
     virtual ~ScreenSaverInterfaceImpl();
 
     void restoreState();
@@ -149,6 +153,14 @@ private:
 
     TQString m_currentSender;
     ScreenSaverDBusWatcher *m_dbusWatcher;
+
+    /*
+     * Compatibility-path instances delegate all D-Bus method calls to
+     * the primary interface.  This keeps one inhibition/cookie state
+     * while allowing each generated ScreenSaverNode to own a distinct
+     * interface object.
+     */
+    ScreenSaverInterfaceImpl *m_delegate;
 };
 
 #endif /* KDESKTOP_SCREENSAVERINTERFACEIMPL_H_ */

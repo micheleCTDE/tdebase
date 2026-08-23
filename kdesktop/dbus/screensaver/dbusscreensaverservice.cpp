@@ -30,6 +30,7 @@ RootNodeService::RootNodeService(TQT_DBusConnection &connection) :
         DBusBaseNode(), m_connection(connection)
 {
     addChildNode("org");
+    addChildNode("ScreenSaver");
     registerObject(m_connection, "/");
 }
 
@@ -76,22 +77,25 @@ TQT_DBusObjectBase* FreeDesktopNodeService::createInterface(const TQString &inte
 
 ScreenSaverService::ScreenSaverService(
         TQT_DBusConnection &conn,
-        SaverEngine &saverEngine) :
+        ScreenSaverInterfaceImpl *interfaceImpl,
+        const TQString &path) :
         org::freedesktop::ScreenSaverNode(),
-        screenSaverInterface(
-                new ScreenSaverInterfaceImpl(
-                        conn, saverEngine)),
+        screenSaverInterface(interfaceImpl),
         m_connection(conn)
 {
-    m_interfaces.insert("org.freedesktop.DBus.Introspectable", this);
-    m_interfaces.insert("org.freedesktop.ScreenSaver", screenSaverInterface);
-    registerObject(m_connection, DBUS_SCREENSAVER_SERVICE_PATH);
+    m_interfaces.insert(
+            "org.freedesktop.DBus.Introspectable",
+            this);
+
+    m_interfaces.insert(
+            "org.freedesktop.ScreenSaver",
+            screenSaverInterface);
+
+    registerObject(m_connection, path);
 }
 
 ScreenSaverService::~ScreenSaverService()
 {
-    if (screenSaverInterface)
-        delete screenSaverInterface;
 }
 
 TQT_DBusObjectBase* ScreenSaverService::createInterface(const TQString &interfaceName)
@@ -106,7 +110,10 @@ TDEDbusScreenSaver::TDEDbusScreenSaver(
         rootService(nullptr),
         orgService(nullptr),
         freeDesktopNodeService(nullptr),
-        screenSaverService(nullptr)
+        screenSaverInterface(nullptr),
+        legacyScreenSaverInterface(nullptr),
+        screenSaverService(nullptr),
+        legacyScreenSaverService(nullptr)
 {
     m_serviceAvailable = configureService();
 
@@ -158,18 +165,65 @@ bool TDEDbusScreenSaver::configureService()
     rootService = new RootNodeService(m_connection);
     orgService = new OrgNodeService(m_connection);
     freeDesktopNodeService = new FreeDesktopNodeService(m_connection);
-    screenSaverService = new ScreenSaverService(m_connection, m_saverEngine);
+
+    /*
+     * Generated ScreenSaverNode instances own and delete the interface
+     * returned by createInterface().  Therefore each object path needs
+     * its own interface object.
+     *
+     * The legacy interface delegates all calls to the primary modern
+     * interface, preserving one cookie namespace, one D-Bus watcher and
+     * one inhibition state across both paths.
+     */
+    screenSaverInterface =
+            new ScreenSaverInterfaceImpl(
+                    m_connection,
+                    m_saverEngine);
+
+    screenSaverService =
+            new ScreenSaverService(
+                    m_connection,
+                    screenSaverInterface,
+                    TQString(DBUS_SCREENSAVER_SERVICE_PATH));
+
+    legacyScreenSaverInterface =
+            new ScreenSaverInterfaceImpl(
+                    m_connection,
+                    *screenSaverInterface);
+
+    legacyScreenSaverService =
+            new ScreenSaverService(
+                    m_connection,
+                    legacyScreenSaverInterface,
+                    TQString(DBUS_SCREENSAVER_LEGACY_PATH));
 
     return true;
 }
 
 void TDEDbusScreenSaver::unconfigureService()
 {
+    if (screenSaverInterface)
+        screenSaverInterface->restoreState();
+
+    if (legacyScreenSaverService)
+    {
+        /*
+         * ScreenSaverNode owns its interface and deletes it from the
+         * generated node destructor.
+         */
+        delete legacyScreenSaverService;
+        legacyScreenSaverService = nullptr;
+        legacyScreenSaverInterface = nullptr;
+    }
+
     if (screenSaverService)
     {
-        screenSaverService->screenSaverInterface->restoreState();
+        /*
+         * The primary interface is owned by the modern node as well.
+         */
         delete screenSaverService;
         screenSaverService = nullptr;
+        screenSaverInterface = nullptr;
     }
 
     if (freeDesktopNodeService)

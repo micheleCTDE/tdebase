@@ -37,7 +37,10 @@ class ScreenSaverService: public org::freedesktop::ScreenSaverNode
     friend class TDEDbusScreenSaver;
 
 public:
-    ScreenSaverService(TQT_DBusConnection&, SaverEngine&);
+    ScreenSaverService(
+            TQT_DBusConnection&,
+            ScreenSaverInterfaceImpl*,
+            const TQString&);
     virtual ~ScreenSaverService();
 
 protected:
@@ -123,7 +126,11 @@ private:
     RootNodeService *rootService;
     OrgNodeService   *orgService;
     FreeDesktopNodeService *freeDesktopNodeService;
+
+    ScreenSaverInterfaceImpl *screenSaverInterface;
+    ScreenSaverInterfaceImpl *legacyScreenSaverInterface;
     ScreenSaverService *screenSaverService;
+    ScreenSaverService *legacyScreenSaverService;
 
 };
 

@@ -27,6 +27,7 @@
 
 #include <tqvaluelist.h>
 #include <tqdbusmessage.h>
+#include <tqdbusdata.h>
 
 
 static const char *const DBUS_DAEMON_PATH =
@@ -43,10 +44,23 @@ ScreenSaverInterfaceImpl::ScreenSaverInterfaceImpl(
         m_cookieCount(1),
         m_kdesktopdcoprefobj("kdesktop", "KScreensaverIface"),
         m_currentSender(TQString::null),
-        m_dbusWatcher(nullptr)
+        m_dbusWatcher(nullptr),
+        m_delegate(nullptr)
 {
     m_dbusWatcher =
             new ScreenSaverDBusWatcher(this, conn, saverEngine);
+}
+
+ScreenSaverInterfaceImpl::ScreenSaverInterfaceImpl(
+        TQT_DBusConnection &conn,
+        ScreenSaverInterfaceImpl &delegate) :
+        m_connection(&conn),
+        m_cookieCount(1),
+        m_kdesktopdcoprefobj("kdesktop", "KScreensaverIface"),
+        m_currentSender(TQString::null),
+        m_dbusWatcher(nullptr),
+        m_delegate(&delegate)
+{
 }
 
 ScreenSaverInterfaceImpl::~ScreenSaverInterfaceImpl()
@@ -95,6 +109,16 @@ bool ScreenSaverInterfaceImpl::handleSignalSend(const TQT_DBusMessage &reply)
 bool ScreenSaverInterfaceImpl::handleMethodCall(
         const TQT_DBusMessage &message)
 {
+    /*
+     * The legacy /ScreenSaver object owns a lightweight interface
+     * instance which forwards the complete method call to the primary
+     * implementation.  In particular, Inhibit reaches the primary
+     * handleMethodCall(), so the caller's unique D-Bus sender and the
+     * shared cookie space are preserved.
+     */
+    if (m_delegate)
+        return m_delegate->handleMethodCall(message);
+
     const bool inhibitCall =
             message.interface() == "org.freedesktop.ScreenSaver" &&
             message.member() == "Inhibit";
@@ -296,7 +320,25 @@ bool ScreenSaverInterfaceImpl::UnInhibit(
 void ScreenSaverInterfaceImpl::notifyActiveChanged(
         bool active)
 {
+    /*
+     * The generated interface emits on the standard modern path.
+     */
     emitActiveChanged(active);
+
+    /*
+     * Older KDE-era clients listen on /ScreenSaver.  Both object
+     * paths expose the same backend, so mirror the state signal on
+     * the compatibility path as well.
+     */
+    TQT_DBusMessage legacySignal =
+            TQT_DBusMessage::signal(
+                    TQString(DBUS_SCREENSAVER_LEGACY_PATH),
+                    "org.freedesktop.ScreenSaver",
+                    "ActiveChanged");
+
+    legacySignal << TQT_DBusData::fromBool(active);
+
+    handleSignalSend(legacySignal);
 }
 
 

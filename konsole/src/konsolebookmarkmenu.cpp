@@ -20,7 +20,6 @@
 #include <kstandarddirs.h>
 #include <tdeaction.h>
 
-#include "konsole.h"
 #include "konsolebookmarkmenu.h"
 #include "konsolebookmarkhandler.h"
 

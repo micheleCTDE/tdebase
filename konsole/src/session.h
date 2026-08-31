@@ -34,7 +34,8 @@
 class KProcIO;
 class TDEProcess;
 
-namespace Konsole {
+namespace Konsole
+{
 
 class ZModemDialog;
 

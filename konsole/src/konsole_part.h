@@ -101,6 +101,7 @@ signals:
 
  private slots:
     void emitOpenURLRequest(const TQString &url);
+    void slotOpenURL(const TQString &url);
 
     void readProperties();
     void saveProperties();

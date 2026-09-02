@@ -282,6 +282,7 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,b_sessionShortcutsMapped(false)
 ,b_matchTabWinTitle(false)
 ,b_selectAllHistory(true)
+,b_ctrlClickURLs(false)
 ,m_histSize(DEFAULT_HISTORY_SIZE)
 ,m_separator_id(-1)
 ,m_newSessionButton(0)
@@ -1624,6 +1625,7 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
      b_warnQuit=config->readBoolEntry( "WarnQuit", true );
      b_allowResize=config->readBoolEntry( "AllowResize", false);
      b_bidiEnabled = config->readBoolEntry("EnableBidi",false);
+     b_ctrlClickURLs = config->readBoolEntry("CtrlClickURLs",false);
      s_word_seps= config->readEntry("wordseps",":@-./_~");
      b_framevis = config->readBoolEntry("has frame",true);
      b_metaAsAlt = config->readBoolEntry("metaAsAltMode",false);
@@ -1648,6 +1650,7 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
        _te->setFrameStyle( b_framevis?(TQFrame::WinPanel|TQFrame::Sunken):TQFrame::NoFrame );
        _te->setBlinkingCursor(config->readBoolEntry("BlinkingCursor",false));
        _te->setCtrlDrag(config->readBoolEntry("CtrlDrag",true));
+       _te->setCtrlClickURLsEnabled(b_ctrlClickURLs);
        _te->setCutToBeginningOfLine(config->readBoolEntry("CutToBeginningOfLine",false));
        _te->setLineSpacing( config->readUnsignedNumEntry( "LineSpacing", 0 ) );
        _te->setBidiEnabled(b_bidiEnabled);
@@ -2012,6 +2015,7 @@ void KonsoleApp::initTEWidget(TEWidget* new_te, TEWidget* default_te)
   new_te->setFrameStyle(b_framevis?(TQFrame::WinPanel|TQFrame::Sunken):TQFrame::NoFrame);
   new_te->setBlinkingCursor(default_te->blinkingCursor());
   new_te->setCtrlDrag(default_te->ctrlDrag());
+  new_te->setCtrlClickURLsEnabled(default_te->ctrlClickURLsEnabled());
   new_te->setCutToBeginningOfLine(default_te->cutToBeginningOfLine());
   new_te->setLineSpacing(default_te->lineSpacing());
   new_te->setBidiEnabled(b_bidiEnabled);
@@ -2964,6 +2968,8 @@ TQString KonsoleApp::newSession(TDESimpleConfig *co, TQString program, const TQS
 
   connect( te, TQ_SIGNAL(configureRequest(TEWidget*, int, int, int)),
            this, TQ_SLOT(configureRequest(TEWidget*,int,int,int)) );
+  connect( te, TQ_SIGNAL(openURLRequest(const TQString &)),
+           this, TQ_SLOT(slotOpenURL(const TQString &)) );
   if (te_old) {
     initTEWidget(te, te_old);
   }
@@ -3839,6 +3845,8 @@ void KonsoleApp::attachSession(TESession* session)
 
   connect( te, TQ_SIGNAL(configureRequest(TEWidget*, int, int, int)),
            this, TQ_SLOT(configureRequest(TEWidget*,int,int,int)) );
+  connect( te, TQ_SIGNAL(openURLRequest(const TQString &)),
+           this, TQ_SLOT(slotOpenURL(const TQString &)) );
 
   te->resize(se_widget->size());
   te->setSize(se_widget->Columns(), se_widget->Lines());
@@ -4089,6 +4097,13 @@ void KonsoleApp::slotOpenSelection()
 void KonsoleApp::slotOpenURI(int)
 {
   (void) new KRun( m_filterData->uri() );
+}
+
+void KonsoleApp::slotOpenURL(const TQString &url)
+{
+  KURIFilterData filterData(url);
+  KURIFilter::self()->filterURI(filterData);
+  (void) new KRun(filterData.uri());
 }
 
 void KonsoleApp::slotFindNext()

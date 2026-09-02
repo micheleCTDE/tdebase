@@ -64,6 +64,7 @@
 #include <tqdragobject.h>
 #include <tqlayout.h>
 #include <tqregexp.h>
+#include <tqcursor.h>
 
 #include <math.h>
 #include <stdio.h>
@@ -75,6 +76,8 @@
 #include <assert.h>
 
 #include <krun.h>
+#include <kurl.h>
+#include <kurifilter.h>
 #include <kcursor.h>
 #include <kdebug.h>
 #include <tdelocale.h>
@@ -278,6 +281,11 @@ void TEWidget::fontChange(const TQFont &)
   emit changedFontMetricSignal( font_h, font_w );
   propagateSize();
   update();
+  if (m_ctrlClickURLsEnabled)
+  {
+    clearURLHint();
+    refreshURLHint();
+  }
 }
 
 void TEWidget::biggerFont(void) {
@@ -357,6 +365,8 @@ TEWidget::TEWidget(TQWidget *parent, const char *name)
 ,isFixedSize(false)
 ,m_drop(0)
 ,possibleTripleClick(false)
+,m_ctrlClickURLsEnabled(false)
+,m_ctrlHoverActive(false)
 ,mResizeWidget(0)
 ,mResizeLabel(0)
 ,mResizeTimer(0)
@@ -782,6 +792,39 @@ void TEWidget::drawAttrStr(TQPainter &paint, TQRect rect,
       paint.drawLine(rect.left(), rect.y()+a+1,
                      rect.right(),rect.y()+a+1 );
     }
+
+    if (!isPrinting && !m_urlHintCells.isEmpty() && m_urlHintBounds.intersects(rect))
+    {
+      TQPoint tL = contentsRect().topLeft();
+      for (TQValueVector<TQPoint>::ConstIterator it = m_urlHintCells.begin();
+           it != m_urlHintCells.end(); ++it)
+      {
+        TQRect cellRect(bX + tL.x() + font_w * (*it).x(),
+                        bY + tL.y() + font_h * (*it).y(),
+                        font_w, font_h);
+        if (rect.contains(cellRect.center()))
+        {
+          const Character &hintChar = image[loc((*it).x(), (*it).y())];
+          int hintY = cellRect.top() + a + 1;
+          if (hintChar.m_rendition & RE_UNDERLINE)
+          {
+            // Hide the terminal underline for the hovered cell, then draw
+            // the inverted indicator above the glyph. Stored rendition and
+            // underline colour remain untouched.
+            paint.setPen(bColor);
+            paint.drawLine(cellRect.left(), hintY, cellRect.right(), hintY);
+            paint.setPen(fColor);
+            paint.drawLine(cellRect.left(), cellRect.top() + 1,
+                           cellRect.right(), cellRect.top() + 1);
+          }
+          else
+          {
+            paint.setPen(fColor);
+            paint.drawLine(cellRect.left(), hintY, cellRect.right(), hintY);
+          }
+        }
+      }
+    }
   }
 }
 
@@ -814,6 +857,10 @@ void TEWidget::setCursorPos(const int curx, const int cury)
 
 void TEWidget::setImage(const Character* const newimg, int lines, int columns)
 {
+  TQValueVector<TQPoint> oldURLHintCells = m_urlHintCells;
+  m_urlHintCells.clear();
+  m_urlHintBounds = TQRect();
+
   if (!image)
      updateImageSize(); // Create image
 
@@ -861,6 +908,15 @@ void TEWidget::setImage(const Character* const newimg, int lines, int columns)
          )
       {
         dirtyMask[x] = dirtyMask[x+1] = dirtyMask[x+2] = 1;
+      }
+    }
+    for (TQValueVector<TQPoint>::ConstIterator it = oldURLHintCells.begin();
+         it != oldURLHintCells.end(); ++it)
+    {
+      if ((*it).y() == y && (*it).x() < cols)
+      {
+        int hintX = (*it).x();
+        dirtyMask[hintX] = dirtyMask[hintX+1] = dirtyMask[hintX+2] = 1;
       }
     }
     dirtyMask++; // Position correctly
@@ -944,6 +1000,9 @@ void TEWidget::setImage(const Character* const newimg, int lines, int columns)
   if (!hasBlinker && blinkT->isActive()) { blinkT->stop(); blinking = false; }
   free(dirtyMask);
   delete [] disstrU;
+
+  if (m_ctrlClickURLsEnabled && m_urlHintCells.isEmpty())
+    refreshURLHint();
 
   if (resizing && terminalSizeHint)
   {
@@ -1192,7 +1251,12 @@ void TEWidget::blinkCursorEvent()
 
 void TEWidget::resizeEvent(TQResizeEvent*)
 {
+  cancelURLClick();
+  m_urlHintCells.clear();
+  m_urlHintBounds = TQRect();
   updateImageSize();
+  if (m_ctrlClickURLsEnabled)
+    refreshURLHint();
 }
 
 void TEWidget::propagateSize()
@@ -1243,6 +1307,8 @@ void TEWidget::updateImageSize()
 void TEWidget::scrollChanged(int)
 {
   emit changedHistoryCursor(scrollbar->value()); //expose
+  if (m_ctrlClickURLsEnabled)
+    refreshURLHint();
 }
 
 void TEWidget::setScroll(int cursor, int slines)
@@ -1255,6 +1321,8 @@ void TEWidget::setScroll(int cursor, int slines)
   scrollbar->setSteps(1,lines);
   scrollbar->setValue(cursor);
   connect(scrollbar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollChanged(int)));
+  if (m_ctrlClickURLsEnabled)
+    refreshURLHint();
   //kdDebug(1211)<<"TEWidget::setScroll() done"<<endl;
 }
 
@@ -1305,6 +1373,8 @@ void TEWidget::mousePressEvent(TQMouseEvent* ev)
 {
 //printf("press [%d,%d] %d\n",ev->x()/font_w,ev->y()/font_h,ev->button());
 
+  cancelURLClick();
+
   if ( possibleTripleClick && (ev->button()==TQt::LeftButton) ) {
     mouseTripleClickEvent(ev);
     return;
@@ -1316,6 +1386,19 @@ void TEWidget::mousePressEvent(TQMouseEvent* ev)
   int    tLy = tL.y();
 
   TQPoint pos = TQPoint((ev->x()-tLx-bX+(font_w/2))/font_w,(ev->y()-tLy-bY)/font_h);
+
+  if ( ev->button() == TQt::LeftButton &&
+       m_ctrlClickURLsEnabled &&
+       (ev->state() & ControlButton) &&
+       !(ev->state() & (ShiftButton | AltButton)) )
+  {
+    TQString url = urlAt(pos);
+    if (!url.isEmpty())
+    {
+      m_urlClickURL = url;
+      m_urlClickStart = ev->pos();
+    }
+  }
 
 //printf("press top left [%d,%d] by=%d\n",tLx,tLy, bY);
   if ( ev->button() == TQt::LeftButton)
@@ -1376,7 +1459,34 @@ void TEWidget::mousePressEvent(TQMouseEvent* ev)
 void TEWidget::mouseMoveEvent(TQMouseEvent* ev)
 {
   // for auto-hiding the cursor, we need mouseTracking
-  if (ev->state() == TQt::NoButton ) return;
+  if (!(ev->state() & (TQt::LeftButton | TQt::MidButton | TQt::RightButton)))
+  {
+    if (m_ctrlClickURLsEnabled)
+    {
+      m_ctrlHoverActive = (ev->state() & ControlButton) &&
+                          !(ev->state() & (ShiftButton | AltButton));
+      updateURLHint(ev->pos(), m_ctrlHoverActive);
+      return;
+    }
+
+    if (ev->state() == TQt::NoButton)
+      return;
+  }
+
+  if (m_ctrlClickURLsEnabled)
+    clearURLHint();
+
+  if (!m_urlClickURL.isEmpty() && (ev->state() & TQt::LeftButton))
+  {
+    int distance = TDEGlobalSettings::dndEventDelay();
+    if (ev->x() > m_urlClickStart.x() + distance ||
+        ev->x() < m_urlClickStart.x() - distance ||
+        ev->y() > m_urlClickStart.y() + distance ||
+        ev->y() < m_urlClickStart.y() - distance)
+    {
+      cancelURLClick();
+    }
+  }
 
   if (dragInfo.state == diPending) {
     // we had a mouse down, but haven't confirmed a drag yet
@@ -1594,6 +1704,25 @@ void TEWidget::extendSelection( TQPoint pos )
 void TEWidget::mouseReleaseEvent(TQMouseEvent* ev)
 {
 //printf("release [%d,%d] %d\n",ev->x()/font_w,ev->y()/font_h,ev->button());
+  TQString urlToOpen;
+  if ( ev->button() == TQt::LeftButton && !m_urlClickURL.isEmpty() )
+  {
+    TQPoint tL = contentsRect().topLeft();
+    int distance = TDEGlobalSettings::dndEventDelay();
+    bool sameClick = ev->x() <= m_urlClickStart.x() + distance &&
+                     ev->x() >= m_urlClickStart.x() - distance &&
+                     ev->y() <= m_urlClickStart.y() + distance &&
+                     ev->y() >= m_urlClickStart.y() - distance;
+    TQPoint pos((ev->x() - tL.x() - bX + (font_w / 2)) / font_w,
+               (ev->y() - tL.y() - bY) / font_h);
+    if ((ev->state() & ControlButton) &&
+        !(ev->state() & (ShiftButton | AltButton)) &&
+        sameClick && dragInfo.state != diDragging &&
+        urlAt(pos) == m_urlClickURL)
+      urlToOpen = m_urlClickURL;
+    cancelURLClick();
+  }
+
   if ( ev->button() == TQt::LeftButton)
   {
     emit isBusySelecting(false); // Ok.. we can breath again.
@@ -1635,6 +1764,8 @@ void TEWidget::mouseReleaseEvent(TQMouseEvent* ev)
                       (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 2 );
     releaseMouse();
   }
+  if (!urlToOpen.isEmpty())
+    emit openURLRequest(urlToOpen);
 }
 
 void TEWidget::mouseDoubleClickEvent(TQMouseEvent* ev)
@@ -1794,6 +1925,9 @@ void TEWidget::focusInEvent( TQFocusEvent * )
 
 void TEWidget::focusOutEvent( TQFocusEvent * )
 {
+  cancelURLClick();
+  m_ctrlHoverActive = false;
+  clearURLHint();
   repaint(cursorRect, true);  // don't erase area
 }
 
@@ -1805,6 +1939,209 @@ bool TEWidget::focusNextPrevChild( bool next )
   return TQFrame::focusNextPrevChild( next );
 }
 
+
+TQString TEWidget::urlAt(const TQPoint &pos, TQValueVector<TQPoint> *urlCells) const
+{
+  if (urlCells)
+    urlCells->clear();
+
+  if (!image || pos.x() < 0 || pos.x() >= columns || pos.y() < 0 || pos.y() >= lines)
+    return TQString::null;
+
+  int firstLine = pos.y();
+  while (firstLine > 0 && m_line_wrapped[firstLine - 1])
+    --firstLine;
+
+  int lastLine = pos.y();
+  while (lastLine < lines - 1 && m_line_wrapped[lastLine])
+    ++lastLine;
+
+  TQString line;
+  TQValueVector<TQPoint> cells;
+  int clickOffset = -1;
+
+  for (int y = firstLine; y <= lastLine; ++y)
+  {
+    int lineEnd = columns;
+
+    // Screen::resizeImage() preserves the old wrap flag when a terminal is
+    // widened, while the newly added cells are filled with spaces.  Ignore
+    // that padding so a URL which was wrapped before the resize remains a
+    // single logical token.
+    if (y < lastLine && m_line_wrapped[y])
+    {
+      while (lineEnd > 0)
+      {
+        TQChar ch(image[loc(lineEnd - 1, y)].m_character);
+        if (!ch.isNull() && !ch.isSpace())
+          break;
+        --lineEnd;
+      }
+    }
+
+    for (int x = 0; x < lineEnd; ++x)
+    {
+      TQChar ch(image[loc(x, y)].m_character);
+      if (y == pos.y() && x == pos.x())
+        clickOffset = line.length();
+      line.append(ch.isNull() ? TQChar(' ') : ch);
+      cells.push_back(TQPoint(x, y));
+    }
+  }
+
+  if (clickOffset < 0 || clickOffset >= (int)line.length() || line[clickOffset].isSpace())
+    return TQString::null;
+
+  int tokenStart = clickOffset;
+  while (tokenStart > 0 && !line[tokenStart - 1].isSpace())
+    --tokenStart;
+
+  int tokenEnd = clickOffset;
+  while (tokenEnd + 1 < (int)line.length() && !line[tokenEnd + 1].isSpace())
+    ++tokenEnd;
+
+  TQString token = line.mid(tokenStart, tokenEnd - tokenStart + 1);
+  clickOffset -= tokenStart;
+
+  TQRegExp scheme("[A-Za-z][A-Za-z0-9+.-]*:");
+  scheme.setCaseSensitive(false);
+  int urlStart = scheme.search(token);
+  if (urlStart < 0 || clickOffset < urlStart)
+    return TQString::null;
+
+  TQString urlText = token.mid(urlStart);
+  while (!urlText.isEmpty())
+  {
+    TQChar last = urlText[urlText.length() - 1];
+    bool trim = (last == '.' || last == ',' || last == ';' ||
+                 last == '>' || last == '\'' || last == '"');
+
+    if (last == ')' && urlText.contains(TQChar(')')) > urlText.contains(TQChar('(')))
+      trim = true;
+    else if (last == ']' && urlText.contains(TQChar(']')) > urlText.contains(TQChar('[')))
+      trim = true;
+    else if (last == '}' && urlText.contains(TQChar('}')) > urlText.contains(TQChar('{')))
+      trim = true;
+
+    if (!trim)
+      break;
+
+    urlText.truncate(urlText.length() - 1);
+  }
+
+  if (urlText.isEmpty() || clickOffset >= urlStart + (int)urlText.length())
+    return TQString::null;
+
+  KURIFilterData filterData(urlText);
+  if (!KURIFilter::self()->filterURI(filterData) ||
+      !filterData.uri().isValid() || filterData.uri().protocol().isEmpty())
+    return TQString::null;
+
+  if (urlCells)
+  {
+    int firstCell = tokenStart + urlStart;
+    int lastCell = firstCell + urlText.length();
+    for (int i = firstCell; i < lastCell && i < (int)cells.size(); ++i)
+      urlCells->push_back(cells[i]);
+  }
+
+  return filterData.uri().url();
+}
+
+void TEWidget::updateURLHint(const TQPoint &widgetPos, bool enabled)
+{
+  TQValueVector<TQPoint> cells;
+
+  if (enabled && contentsRect().contains(widgetPos))
+  {
+    TQPoint tL = contentsRect().topLeft();
+    TQPoint pos((widgetPos.x() - tL.x() - bX + (font_w / 2)) / font_w,
+                (widgetPos.y() - tL.y() - bY) / font_h);
+    urlAt(pos, &cells);
+  }
+
+  bool changed = cells.size() != m_urlHintCells.size();
+  if (!changed)
+  {
+    for (unsigned int i = 0; i < cells.size(); ++i)
+    {
+      if (cells[i] != m_urlHintCells[i])
+      {
+        changed = true;
+        break;
+      }
+    }
+  }
+
+  if (changed)
+  {
+    m_urlHintCells = cells;
+    if (cells.isEmpty())
+      m_urlHintBounds = TQRect();
+    else
+    {
+      int left = cells[0].x();
+      int right = left;
+      int top = cells[0].y();
+      int bottom = top;
+      for (unsigned int i = 1; i < cells.size(); ++i)
+      {
+        left = TQMIN(left, cells[i].x());
+        right = TQMAX(right, cells[i].x());
+        top = TQMIN(top, cells[i].y());
+        bottom = TQMAX(bottom, cells[i].y());
+      }
+      TQPoint tL = contentsRect().topLeft();
+      m_urlHintBounds = TQRect(bX + tL.x() + font_w * left,
+                               bY + tL.y() + font_h * top,
+                               font_w * (right - left + 1),
+                               font_h * (bottom - top + 1));
+    }
+    repaint(false);
+  }
+}
+
+void TEWidget::clearURLHint()
+{
+  if (!m_urlHintCells.isEmpty())
+  {
+    m_urlHintCells.clear();
+    m_urlHintBounds = TQRect();
+    repaint(false);
+  }
+}
+
+void TEWidget::refreshURLHint()
+{
+  if (m_ctrlClickURLsEnabled)
+    updateURLHint(mapFromGlobal(TQCursor::pos()), m_ctrlHoverActive);
+}
+
+void TEWidget::updateURLHintForKeyState(int state)
+{
+  m_ctrlHoverActive = (state & ControlButton) &&
+                      !(state & (ShiftButton | AltButton));
+  refreshURLHint();
+}
+
+void TEWidget::cancelURLClick()
+{
+  m_urlClickURL = TQString::null;
+}
+
+void TEWidget::setCtrlClickURLsEnabled(bool enable)
+{
+  if (m_ctrlClickURLsEnabled == enable)
+    return;
+
+  m_ctrlClickURLsEnabled = enable;
+  if (!enable)
+  {
+    cancelURLClick();
+    m_ctrlHoverActive = false;
+    clearURLHint();
+  }
+}
 
 int TEWidget::charClass(uint16_t ch) const
 {
@@ -1941,6 +2278,18 @@ bool TEWidget::eventFilter( TQObject *obj, TQEvent *e )
   {
     TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
 
+    if (!m_urlClickURL.isEmpty() &&
+        (ke->key() == TQt::Key_Shift || ke->key() == TQt::Key_Alt))
+      cancelURLClick();
+
+    if (m_ctrlClickURLsEnabled &&
+        (ke->key() == TQt::Key_Control ||
+        ke->key() == TQt::Key_Shift ||
+        ke->key() == TQt::Key_Alt))
+    {
+      updateURLHintForKeyState(ke->stateAfter());
+    }
+
     actSel=0; // Key stroke implies a screen update, so TEWidget won't
               // know where the current selection is.
 
@@ -1958,6 +2307,15 @@ bool TEWidget::eventFilter( TQObject *obj, TQEvent *e )
   if ( e->type() == TQEvent::KeyRelease )
   {
     TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
+    if (!m_urlClickURL.isEmpty() && ke->key() == TQt::Key_Control)
+      cancelURLClick();
+    if (m_ctrlClickURLsEnabled &&
+        (ke->key() == TQt::Key_Control ||
+        ke->key() == TQt::Key_Shift ||
+        ke->key() == TQt::Key_Alt))
+    {
+      updateURLHintForKeyState(ke->stateAfter());
+    }
     emit keyReleasedSignal(ke);
     return true;
   }
@@ -1978,6 +2336,9 @@ bool TEWidget::eventFilter( TQObject *obj, TQEvent *e )
   }
   if ( e->type() == TQEvent::Leave )
   {
+    cancelURLClick();
+    m_ctrlHoverActive = false;
+    clearURLHint();
     TQObject::connect( (TQObject*)cb, TQ_SIGNAL(dataChanged()),
       this, TQ_SLOT(onClearSelection()) );
   }

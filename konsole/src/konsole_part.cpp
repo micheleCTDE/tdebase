@@ -38,6 +38,7 @@
 #include <tdelocale.h>
 #include <tdemessagebox.h>
 #include <krun.h>
+#include <kurifilter.h>
 #include <kstdaction.h>
 #include <tqlabel.h>
 #include <tdeprocctrl.h>
@@ -160,6 +161,8 @@ konsolePart::konsolePart(TQWidget *_parentWidget, const char *widgetName, TQObje
   te->setFocus();
   connect( te,TQ_SIGNAL(configureRequest(TEWidget*,int,int,int)),
            this,TQ_SLOT(configureRequest(TEWidget*,int,int,int)) );
+  connect( te,TQ_SIGNAL(openURLRequest(const TQString &)),
+           this,TQ_SLOT(slotOpenURL(const TQString &)) );
 
   colors = new ColorSchemaList();
   colors->checkSchemas();
@@ -325,6 +328,13 @@ void konsolePart::emitOpenURLRequest(const TQString &cwd)
     return;
   currentURL=url;
   m_extension->emitOpenURLRequest(url);
+}
+
+void konsolePart::slotOpenURL(const TQString &url)
+{
+  KURIFilterData filterData(url);
+  KURIFilter::self()->filterURI(filterData);
+  (void) new KRun(filterData.uri());
 }
 
 
@@ -648,6 +658,7 @@ void konsolePart::readProperties()
   config = new TDEConfig("konsolerc",true);
   config->setDesktopGroup();
   b_selectAllHistory = config->readBoolEntry("SelectAllHistory",true);
+  te->setCtrlClickURLsEnabled(config->readBoolEntry("CtrlClickURLs",false));
   te->setTerminalSizeHint( config->readBoolEntry("TerminalSizeHint",true) );
   delete config;
 }

@@ -28,6 +28,7 @@
 #include <tqtimer.h>
 #include <tqscrollbar.h>
 #include <tqdragobject.h>
+#include <tqvaluevector.h>
 
 #include <tdepopupmenu.h>
 
@@ -76,6 +77,9 @@ public:
 
     void setCtrlDrag(bool enable) { ctrldrag=enable; }
     bool ctrlDrag() { return ctrldrag; }
+
+    void setCtrlClickURLsEnabled(bool enable);
+    bool ctrlClickURLsEnabled() const { return m_ctrlClickURLsEnabled; }
 
     void setCutToBeginningOfLine(bool enable) { cuttobeginningofline=enable; }
     bool cutToBeginningOfLine() { return cuttobeginningofline; }
@@ -171,6 +175,7 @@ signals:
     void changedContentSizeSignal(int height, int width);
     void changedHistoryCursor(int value);
     void configureRequest( TEWidget*, int state, int x, int y );
+    void openURLRequest( const TQString &url );
 
     void copySelectionSignal();
     void clearSelectionSignal();
@@ -225,6 +230,12 @@ protected:
     } dragInfo;
 
     virtual int charClass(uint16_t) const;
+    TQString urlAt(const TQPoint &pos, TQValueVector<TQPoint> *urlCells = 0) const;
+    void updateURLHint(const TQPoint &widgetPos, bool enabled);
+    void refreshURLHint();
+    void updateURLHintForKeyState(int state);
+    void clearURLHint();
+    void cancelURLClick();
 
     void clearImage();
 
@@ -312,6 +323,12 @@ private:
 
     bool possibleTripleClick;  // is set in mouseDoubleClickEvent and deleted
                                // after TQApplication::doubleClickInterval() delay
+    TQString m_urlClickURL;
+    TQPoint m_urlClickStart;
+    bool m_ctrlClickURLsEnabled;
+    bool m_ctrlHoverActive;
+    TQValueVector<TQPoint> m_urlHintCells;
+    TQRect m_urlHintBounds;
 
     static bool s_antialias;   // do we antialias or not
     static bool s_standalone;  // are we part of a standalone konsole?

@@ -157,6 +157,12 @@ button will append a carriage return after pasting the selection buffer?
 
 <tip category="Konsole">
 <html>
+<p>...that you can open a URL by holding Ctrl and clicking it after enabling the option in Settings -&gt; Configure Konsole...?
+</html>
+</tip>
+
+<tip category="Konsole">
+<html>
 <p>...that pressing the Ctrl and Alt keys while selecting text will let Konsole select columns?
 </html>
 </tip>

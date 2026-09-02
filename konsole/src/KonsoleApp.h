@@ -206,6 +206,7 @@ private slots:
 
   void slotOpenSelection();
   void slotOpenURI(int n);
+  void slotOpenURL(const TQString &url);
 
   void slotSaveSettings();
   void slotSaveSessionsProfile();
@@ -453,6 +454,7 @@ private:
   bool        b_mouseWheelScroll:1;
   bool        b_menuAccelerators:1;
   bool        b_selectAllHistory:1;
+  bool        b_ctrlClickURLs:1;
 
   unsigned int m_histSize;
   int m_separator_id;

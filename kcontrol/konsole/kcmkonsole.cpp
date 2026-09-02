@@ -63,6 +63,7 @@ KCMKonsole::KCMKonsole(TQWidget * parent, const char *name, const TQStringList&)
     connect(dialog->terminalSizeHintCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));
     connect(dialog->warnCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));
     connect(dialog->ctrldragCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));
+    connect(dialog->ctrlClickURLsCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));
     connect(dialog->cutToBeginningOfLineCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));
     connect(dialog->selectAllHistoryCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));
     connect(dialog->allowResizeCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));
@@ -104,6 +105,7 @@ void KCMKonsole::load(bool useDefaults)
     dialog->menuAcceleratorsCB->setChecked(config.readBoolEntry("MenuAccelerators",false));
     dialog->warnCB->setChecked(config.readBoolEntry("WarnQuit",true));
     dialog->ctrldragCB->setChecked(config.readBoolEntry("CtrlDrag",true));
+    dialog->ctrlClickURLsCB->setChecked(config.readBoolEntry("CtrlClickURLs",false));
     dialog->cutToBeginningOfLineCB->setChecked(config.readBoolEntry("CutToBeginningOfLine",false));
     dialog->selectAllHistoryCB->setChecked(config.readBoolEntry("SelectAllHistory",true));
     dialog->allowResizeCB->setChecked(config.readBoolEntry("AllowResize",false));
@@ -148,6 +150,7 @@ void KCMKonsole::save()
     config.writeEntry("MenuAccelerators", dialog->menuAcceleratorsCB->isChecked());
     config.writeEntry("WarnQuit", dialog->warnCB->isChecked());
     config.writeEntry("CtrlDrag", dialog->ctrldragCB->isChecked());
+    config.writeEntry("CtrlClickURLs", dialog->ctrlClickURLsCB->isChecked());
     config.writeEntry("CutToBeginningOfLine", dialog->cutToBeginningOfLineCB->isChecked());
     config.writeEntry("SelectAllHistory", dialog->selectAllHistoryCB->isChecked());
     config.writeEntry("AllowResize", dialog->allowResizeCB->isChecked());

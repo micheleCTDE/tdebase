@@ -52,6 +52,7 @@
 #include <tqclipboard.h>
 #include <tqdir.h>
 #include <tqevent.h>
+#include <tqmap.h>
 #include <tqregexp.h>
 
 #include <unistd.h>
@@ -136,6 +137,7 @@ KDIconView::KDIconView( TQWidget *parent, const char* name )
       m_accel( 0L ),
       m_bNeedRepaint( false ),
       m_bNeedSave( false ),
+      m_iconPositionsCleaned( false ),
       m_autoAlign( false ),
       m_hasExistingPos( false ),
       m_bEditableDesktopIcons( tdeApp->authorize("editable_desktop_icons") ),
@@ -227,6 +229,7 @@ void KDIconView::initDotDirectories()
     delete m_dotDirectory;
 
     m_dotDirectory = new TDESimpleConfig( dotFileName );
+    m_iconPositionsCleaned = false;
     // If we don't allow editable desktop icons, empty m_dotDirectory
     if (!m_bEditableDesktopIcons)
     {
@@ -1547,6 +1550,8 @@ void KDIconView::slotCompleted()
     if ( m_dirLister->rootItem() )
       setRootItem( m_dirLister->rootItem() );
 
+    cleanupIconPositions();
+
     if ( previewSettings().count() )
         startImagePreview( TQStringList(), true );
     else
@@ -2121,6 +2126,48 @@ TQPoint KDIconView::findPlaceForIcon( int column, int row, const TQRect &current
     // very unlikely - if I may add that
     return TQPoint(0, 0);
 }
+
+void KDIconView::cleanupIconPositions()
+{
+  if ( m_iconPositionsCleaned || !m_bEditableDesktopIcons || !m_dotDirectory )
+    return;
+
+  const TQString prefix = iconPositionGroupPrefix();
+  TQMap<TQString, bool> activeGroups;
+
+  TQIconViewItem *it = firstItem();
+  while ( it )
+  {
+    KFileIVI *ivi = static_cast<KFileIVI *>( it );
+    KFileItem *item = ivi->item();
+
+    // Use the items known to the icon view instead of the local filesystem,
+    // since desktop entries can also come from virtual sources such as media:/.
+    activeGroups.insert( prefix + item->url().fileName(), true );
+    it = it->nextItem();
+  }
+
+  bool modified = false;
+  TQStringList groups = m_dotDirectory->groupList();
+  for ( TQStringList::ConstIterator group = groups.begin();
+        group != groups.end(); ++group )
+  {
+    if ( (*group).startsWith( prefix ) && !activeGroups.contains( *group ) )
+    {
+      kdDebug(1214) << "KDIconView::cleanupIconPositions deleting group "
+                    << *group << endl;
+      m_dotDirectory->deleteGroup( *group );
+      modified = true;
+    }
+  }
+
+  if ( modified )
+    m_dotDirectory->sync();
+
+  m_iconPositionsCleaned = true;
+}
+
+// -----------------------------------------------------------------------------
 
 void KDIconView::saveIconPositions()
 {

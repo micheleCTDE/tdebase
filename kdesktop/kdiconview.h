@@ -209,6 +209,7 @@ protected:
 
 private:
     void refreshTrashIcon();
+    void cleanupIconPositions();
 
     static TQRect desktopRect();
     static void saveIconPosition(TDESimpleConfig *config, int x, int y);
@@ -224,6 +225,7 @@ private:
 
     bool m_bNeedRepaint;
     bool m_bNeedSave;
+    bool m_iconPositionsCleaned;
     bool m_iconsLocked;
     bool m_autoAlign;
 

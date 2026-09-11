@@ -326,11 +326,41 @@ bool Workspace::workspaceEvent( XEvent * e )
                 return true;
                 }
 
+            if( e->xunmap.event == root && !TQWidget::find( e->xunmap.window ))
+                {
+                XWindowAttributes attr;
+                if( XGetWindowAttributes( tqt_xdisplay(), e->xunmap.window, &attr )
+                    && attr.override_redirect )
+                    {
+                    WindowRules window_rules = findWindowRules( e->xunmap.window, true );
+                    discardUsedUnmanagedPositionRules( window_rules, true );
+                    }
+                }
+
             return ( e->xunmap.event != e->xunmap.window ); // hide wm typical event from Qt
             }
         case MapNotify:
-
+            {
+            // Override-redirect windows normally bypass TWin completely.  Apply an
+            // explicitly configured position rule without managing the window, so
+            // passive popups can be placed through Special Window Settings while
+            // preserving their override-redirect semantics.
+            if( e->xmap.event == root && !TQWidget::find( e->xmap.window ))
+                {
+                XWindowAttributes attr;
+                if( XGetWindowAttributes( tqt_xdisplay(), e->xmap.window, &attr )
+                    && attr.override_redirect )
+                    {
+                    WindowRules window_rules = findWindowRules( e->xmap.window, true );
+                    TQPoint forced_pos = window_rules.checkPosition( invalidPoint, true );
+                    if( forced_pos != invalidPoint )
+                        XMoveWindow( tqt_xdisplay(), e->xmap.window,
+                            forced_pos.x(), forced_pos.y());
+                    discardUsedUnmanagedPositionRules( window_rules, false );
+                    }
+                }
             return ( e->xmap.event != e->xmap.window ); // hide wm typical event from Qt
+            }
 
         case ReparentNotify:
             {

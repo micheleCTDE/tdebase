@@ -16,6 +16,7 @@ License. See the file "COPYING" for the exact licensing terms.
 #include <tdetempfile.h>
 #include <tdesimpleconfig.h>
 #include <tqfile.h>
+#include <twin.h>
 
 #ifndef KCMRULES
 #include "client.h"
@@ -397,16 +398,24 @@ bool Rules::matchClientMachine( const TQCString& match_machine ) const
 #ifndef KCMRULES
 bool Rules::match( const Client* c ) const
     {
-    if( !matchType( c->windowType( true )))
+    return match( c->windowType( true ), c->resourceClass(), c->resourceName(),
+        c->windowRole(), c->caption( false ), c->wmClientMachine( false ));
+    }
+
+bool Rules::match( NET::WindowType match_type, const TQCString& match_class,
+    const TQCString& match_name, const TQCString& match_role,
+    const TQString& match_title, const TQCString& match_machine ) const
+    {
+    if( !matchType( match_type ))
         return false;
-    if( !matchWMClass( c->resourceClass(), c->resourceName()))
+    if( !matchWMClass( match_class, match_name ))
         return false;
-    if( !matchRole( c->windowRole()))
+    if( !matchRole( match_role ))
         return false;
-    if( !matchTitle( c->caption( false )))
+    if( !matchTitle( match_title ))
         return false;
     // TODO extrarole
-    if( !matchClientMachine( c->wmClientMachine( false )))
+    if( !matchClientMachine( match_machine ))
         return false;
     return true;
     }
@@ -680,6 +689,17 @@ void Rules::discardUsed( bool withdrawn )
     DISCARD_USED_SET_RULE( shortcut );
     DISCARD_USED_FORCE_RULE( disableglobalshortcuts );
     }
+
+bool Rules::discardUnmanagedPosition( bool withdrawn )
+    {
+    if( positionrule == ( SetRule )ApplyNow
+        || ( withdrawn && positionrule == ( SetRule )ForceTemporarily ))
+        {
+        positionrule = UnusedSetRule;
+        return true;
+        }
+    return false;
+    }
 #undef DISCARD_USED_SET_RULE
 #undef DISCARD_USED_FORCE_RULE
 
@@ -762,6 +782,7 @@ TQRect WindowRules::checkGeometry( TQRect rect, bool init ) const
     }
 
 CHECK_RULE( Position, TQPoint )
+
 CHECK_RULE( Size, TQSize )
 CHECK_FORCE_RULE( MinSize, TQSize )
 CHECK_FORCE_RULE( MaxSize, TQSize )
@@ -958,6 +979,77 @@ WindowRules Workspace::findWindowRules( const Client* c, bool ignore_temporary )
         ++it;
         }
     return WindowRules( ret );
+    }
+
+WindowRules Workspace::findWindowRules( WId w, bool ignore_temporary )
+    {
+    TQValueVector< Rules* > ret;
+    if( rules.isEmpty())
+        return WindowRules( ret );
+
+    KWin::WindowInfo info = KWin::windowInfo( w, -1U, -1U );
+    if( !info.valid( true ))
+        return WindowRules( ret );
+
+    NET::WindowType type = info.windowType( SUPPORTED_WINDOW_TYPES_MASK | NET::OverrideMask );
+    XWindowAttributes attr;
+    if( XGetWindowAttributes( tqt_xdisplay(), w, &attr ) && attr.override_redirect )
+        type = NET::Override;
+
+    TQCString wmclass_class = info.windowClassClass().lower();
+    TQCString wmclass_name = info.windowClassName().lower();
+    TQCString role = info.windowRole().lower();
+    TQCString machine = info.clientMachine().lower();
+    if( machine.isEmpty())
+        machine = "localhost";
+
+    for( TQValueList< Rules* >::Iterator it = rules.begin();
+         it != rules.end();
+         )
+        {
+        if( ignore_temporary && (*it)->isTemporary())
+            {
+            ++it;
+            continue;
+            }
+        if( (*it)->match( type, wmclass_class, wmclass_name, role, info.name(), machine ))
+            {
+            Rules* rule = *it;
+            kdDebug( 1212 ) << "Rule found for unmanaged window:" << rule << ":" << w << endl;
+            if( rule->isTemporary())
+                it = rules.remove( it );
+            else
+                ++it;
+            ret.append( rule );
+            continue;
+            }
+        ++it;
+        }
+    return WindowRules( ret );
+    }
+
+void Workspace::discardUsedUnmanagedPositionRules( const WindowRules& window_rules, bool withdrawn )
+    {
+    bool updated = false;
+    for( TQValueList< Rules* >::Iterator it = rules.begin();
+         it != rules.end();
+         )
+        {
+        if( window_rules.contains( *it ) && (*it)->discardUnmanagedPosition( withdrawn ))
+            {
+            updated = true;
+            if( (*it)->isEmpty())
+                {
+                Rules* r = *it;
+                it = rules.remove( it );
+                delete r;
+                continue;
+                }
+            }
+        ++it;
+        }
+    if( updated )
+        rulesUpdated();
     }
 
 void Workspace::editWindowRules( Client* c, bool whole_app )

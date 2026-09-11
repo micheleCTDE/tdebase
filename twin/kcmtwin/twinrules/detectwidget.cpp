@@ -63,7 +63,7 @@ void DetectDialog::readWindow( WId w )
         return;
         }
     info = KWin::windowInfo( w, -1U, -1U ); // read everything
-    if( !info.valid())
+    if( !info.valid( true ))
         {
         emit detectionDone( false );
         return;
@@ -74,6 +74,9 @@ void DetectDialog::readWindow( WId w )
     type = info.windowType( NET::NormalMask | NET::DesktopMask | NET::DockMask
         | NET::ToolbarMask | NET::MenuMask | NET::DialogMask | NET::OverrideMask | NET::TopMenuMask
         | NET::UtilityMask | NET::SplashMask );
+    XWindowAttributes attr;
+    if( XGetWindowAttributes( tqt_xdisplay(), w, &attr ) && attr.override_redirect )
+        type = NET::Override;
     title = info.name();
     extrarole = ""; // TODO
     machine = info.clientMachine();
@@ -192,6 +195,7 @@ WId DetectDialog::findWindow()
     uint mask;
     int rootX, rootY, x, y;
     Window parent = tqt_xrootwin();
+    Window override_redirect_window = None;
     Atom wm_state = XInternAtom( tqt_xdisplay(), "WM_STATE", False );
     for( int i = 0;
          i < 10;
@@ -200,7 +204,13 @@ WId DetectDialog::findWindow()
         XQueryPointer( tqt_xdisplay(), parent, &root, &child,
             &rootX, &rootY, &x, &y, &mask );
         if( child == None )
-            return 0;
+            return override_redirect_window;
+        if( parent == tqt_xrootwin())
+            {
+            XWindowAttributes attr;
+            if( XGetWindowAttributes( tqt_xdisplay(), child, &attr ) && attr.override_redirect )
+                override_redirect_window = child;
+            }
         Atom type;
         int format;
         unsigned long nitems, after;
@@ -215,7 +225,7 @@ WId DetectDialog::findWindow()
             }
         parent = child;
         }
-    return 0;
+    return override_redirect_window;
     }
 
 } // namespace

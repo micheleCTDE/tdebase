@@ -110,7 +110,11 @@ class Rules
 #ifndef KCMRULES
         void discardUsed( bool withdrawn );
         bool match( const Client* c ) const;
+        bool match( NET::WindowType match_type, const TQCString& match_class,
+            const TQCString& match_name, const TQCString& match_role,
+            const TQString& match_title, const TQCString& match_machine ) const;
         bool update( Client* );
+        bool discardUnmanagedPosition( bool withdrawn );
         bool isTemporary() const;
         bool discardTemporary( bool force ); // removes if temporary and forced or too old
         bool applyPlacement( Placement::Policy& placement ) const;

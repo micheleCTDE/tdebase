@@ -234,6 +234,8 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
 
         SessionInfo* takeSessionInfo( Client* );
         WindowRules findWindowRules( const Client*, bool );
+        WindowRules findWindowRules( WId, bool );
+        void discardUsedUnmanagedPositionRules( const WindowRules&, bool withdrawn );
         void rulesUpdated();
         void discardUsedWindowRules( Client* c, bool withdraw );
         void disableRulesUpdates( bool disable );

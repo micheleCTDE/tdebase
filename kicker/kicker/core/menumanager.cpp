@@ -27,6 +27,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <tdeapplication.h>
 #include <dcopclient.h>
+#include <twin.h>
+#include <twinmodule.h>
 
 #include "client_mnu.h"
 #include "container_extension.h"
@@ -174,7 +176,59 @@ void MenuManager::kmenuAccelActivated()
         const TQSize size = m_kmenu->sizeHint();
         m_kmenu->resize(size.width(),size.height());
 
-        PanelPopupButton* button = findKButtonFor(m_kmenu->widget());
+        PanelPopupButton* button = 0;
+        TQDesktopWidget* desktop = TDEApplication::desktop();
+
+        if (desktop->numScreens() > 1)
+        {
+            int activeScreen = -1;
+            WId activeWindow = Kicker::the()->twinModule()->activeWindow();
+
+            if (activeWindow)
+            {
+                KWin::WindowInfo info = KWin::windowInfo(
+                    activeWindow, NET::WMGeometry | NET::WMWindowType);
+                if (info.valid())
+                {
+                    NET::WindowType windowType = info.windowType(NET::AllTypesMask);
+                    if (windowType != NET::Desktop && windowType != NET::Dock)
+                    {
+                        activeScreen = desktop->screenNumber(info.geometry().center());
+                    }
+                }
+            }
+
+            // With no regular active window, use the screen containing the
+            // pointer. This covers the desktop and other non-focusable windows.
+            if (activeScreen < 0)
+            {
+                activeScreen = desktop->screenNumber(TQCursor::pos());
+            }
+
+            KButtonList::const_iterator itEnd = m_kbuttons.constEnd();
+            for (KButtonList::const_iterator it = m_kbuttons.constBegin();
+                 it != itEnd; ++it)
+            {
+                if ((*it)->popup() != m_kmenu->widget())
+                {
+                    continue;
+                }
+
+                TQPoint center = (*it)->mapToGlobal((*it)->rect().center());
+                if (desktop->screenNumber(center) == activeScreen)
+                {
+                    button = *it;
+                    break;
+                }
+            }
+        }
+
+        // Keep the existing behaviour as a fallback when the active screen
+        // has no TDE Menu button, or on a single-screen setup.
+        if (!button)
+        {
+            button = findKButtonFor(m_kmenu->widget());
+        }
 
         // let's unhide the panel while we're at it. traverse the widget
         // hierarchy until we find the panel, if any

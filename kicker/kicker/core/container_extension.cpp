@@ -60,6 +60,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "kickerSettings.h"
 #include "kickertip.h"
 #include "pluginmanager.h"
+#include "panelextension.h"
 #include "userrectsel.h"
 #include "usersizesel.h"
 
@@ -367,6 +368,43 @@ void ExtensionContainer::writeConfig()
     config->writeEntry("UserHidden", userHidden());
 
     m_settings.writeConfig();
+}
+
+void ExtensionContainer::copyConfigFrom(const ExtensionContainer* source)
+{
+    if (!source)
+    {
+        return;
+    }
+
+    m_settings.setIExist(true);
+    m_settings.setPosition(source->m_settings.position());
+    m_settings.setAlignment(source->m_settings.alignment());
+    m_settings.setXineramaScreen(source->m_settings.xineramaScreen());
+    m_settings.setHideButtonSize(source->m_settings.hideButtonSize());
+    m_settings.setShowLeftHideButton(source->m_settings.showLeftHideButton());
+    m_settings.setShowRightHideButton(source->m_settings.showRightHideButton());
+    m_settings.setAutoHidePanel(source->m_settings.autoHidePanel());
+    m_settings.setAutoHideSwitch(source->m_settings.autoHideSwitch());
+    m_settings.setXineramaHideSwitch(source->m_settings.xineramaHideSwitch());
+    m_settings.setAutoHideDelay(source->m_settings.autoHideDelay());
+    m_settings.setUnhideLocation(source->m_settings.unhideLocation());
+    m_settings.setBackgroundHide(source->m_settings.backgroundHide());
+    m_settings.setHideAnimation(source->m_settings.hideAnimation());
+    m_settings.setHideAnimationSpeed(source->m_settings.hideAnimationSpeed());
+    m_settings.setSizePercentage(source->m_settings.sizePercentage());
+    m_settings.setExpandSize(source->m_settings.expandSize());
+    m_settings.setSize(source->m_settings.size());
+    m_settings.setCustomSize(source->m_settings.customSize());
+    m_settings.writeConfig();
+
+    PanelExtension* panel = dynamic_cast<PanelExtension*>(m_extension);
+    const PanelExtension* sourcePanel =
+        dynamic_cast<const PanelExtension*>(source->m_extension);
+    if (panel && sourcePanel)
+    {
+        panel->setCloneSource(sourcePanel);
+    }
 }
 
 void ExtensionContainer::showPanelMenu( const TQPoint& globalPos )

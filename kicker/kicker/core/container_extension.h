@@ -74,6 +74,7 @@ public:
 
     void readConfig();
     void writeConfig();
+    void copyConfigFrom(const ExtensionContainer* source);
 
     virtual TQString panelId() const { return extensionId(); }
 

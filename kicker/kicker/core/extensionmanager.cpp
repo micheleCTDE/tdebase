@@ -428,6 +428,54 @@ void ExtensionManager::addExtension( const TQString& desktopFile )
     }
 }
 
+void ExtensionManager::duplicatePanel(const ExtensionContainer* source)
+{
+    if (!source)
+    {
+        return;
+    }
+
+    AppletInfo cloneInfo("childpanelextension.desktop",
+                         TQString::null,
+                         AppletInfo::Extension);
+
+    ExtensionContainer* e = PluginManager::the()->createExtensionContainer(
+                                cloneInfo.desktopFile(),
+                                false,
+                                cloneInfo.configFile(),
+                                uniqueId());
+    if (!e)
+    {
+        return;
+    }
+
+    e->copyConfigFrom(source);
+    e->readConfig();
+
+    int screenCount = tdeApp->desktop()->numScreens();
+    int sourceScreen = source->xineramaScreen();
+    if (screenCount > 1 && sourceScreen >= 0 && sourceScreen < screenCount)
+    {
+        // On multi-screen setups, put the copy on the next screen while
+        // keeping the same edge as the source panel.
+        e->setXineramaScreen((sourceScreen + 1) % screenCount);
+        e->setPosition(source->position());
+    }
+    else
+    {
+        // With a single logical screen, prefer the opposite edge to avoid
+        // placing the new panel directly on top of its source.
+        KPanelExtension::Position opposite =
+            static_cast<KPanelExtension::Position>(source->position() ^ 1);
+        e->setPosition(initialPanelPosition(opposite));
+    }
+
+    addContainer(e);
+    e->show();
+    e->writeConfig();
+    saveContainerConfig();
+}
+
 void ExtensionManager::addContainer(ExtensionContainer* e)
 {
     if (!e)

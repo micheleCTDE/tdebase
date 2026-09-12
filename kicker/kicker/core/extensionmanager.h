@@ -40,6 +40,7 @@ public:
 
     void configureMenubar(bool duringInit);
     void addExtension( const TQString &desktopFile );
+    void duplicatePanel( const ExtensionContainer* source );
     bool isMainPanel(const TQWidget* panel) const;
     bool isMenuBar(const TQWidget* panel) const;
     void addContainer( ExtensionContainer* );

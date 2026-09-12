@@ -21,6 +21,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ******************************************************************/
 
+#include <tdelocale.h>
+
 #include "extensionmanager.h"
 #include "pluginmanager.h"
 
@@ -28,7 +30,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "addextension_mnu.moc"
 
 PanelAddExtensionMenu::PanelAddExtensionMenu(TQWidget *parent, const char *name)
-    : TQPopupMenu(parent, name)
+    : TQPopupMenu(parent, name),
+      m_duplicatePanelId(-1)
 {
     setCheckable(true);
     connect(this, TQ_SIGNAL(activated(int)), TQ_SLOT(slotExec(int)));
@@ -50,9 +53,27 @@ void PanelAddExtensionMenu::slotAboutToShow()
             setItemChecked( i, true );
         }
     }
+
+    insertSeparator();
+    m_duplicatePanelId = extensions.count();
+    insertItem(i18n("Duplicate Current Panel"), m_duplicatePanelId);
 }
 
 void PanelAddExtensionMenu::slotExec(int id)
 {
+    if (id == m_duplicatePanelId)
+    {
+        TQWidget* panel = dynamic_cast<TQWidget*>(parent());
+        ExtensionContainer* source = panel ?
+            dynamic_cast<ExtensionContainer*>(panel->topLevelWidget()) : 0;
+        ExtensionManager::the()->duplicatePanel(source);
+        return;
+    }
+
+    if (id < 0 || id >= static_cast<int>(extensions.count()))
+    {
+        return;
+    }
+
     ExtensionManager::the()->addExtension( extensions[id].desktopFile() );
 }

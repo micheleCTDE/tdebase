@@ -42,6 +42,7 @@ protected slots:
 
 private:
     AppletInfo::List extensions;
+    int m_duplicatePanelId;
 };
 
 #endif

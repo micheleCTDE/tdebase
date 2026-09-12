@@ -52,6 +52,7 @@ public:
     ~ContainerArea();
 
     void initialize(bool useDefaultConfig);
+    void copyContainersFrom(const ContainerArea* source);
     int position() const;
     KPanelApplet::Direction popupDirection() const;
     bool isImmutable() const;

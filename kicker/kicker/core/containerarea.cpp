@@ -145,6 +145,100 @@ void ContainerArea::initialize(bool useDefaultConfig)
     TQTimer::singleShot(0, this, TQ_SLOT(resizeContents()));
 }
 
+void ContainerArea::copyContainersFrom(const ContainerArea* source)
+{
+    if (!source || !canAddContainers())
+    {
+        return;
+    }
+
+    TQLayoutIterator it = source->m_layout->iterator();
+    for (; it.current(); ++it)
+    {
+        BaseContainer* original =
+            dynamic_cast<BaseContainer*>(it.current()->widget());
+        if (!original)
+        {
+            continue;
+        }
+
+        AppletContainer* originalApplet =
+            dynamic_cast<AppletContainer*>(original);
+        // Unique applets (for example the system tray) cannot be instantiated
+        // a second time, so leave them out of the duplicated panel.
+        if (originalApplet && originalApplet->info().isUniqueApplet())
+        {
+            continue;
+        }
+
+        TQString appletId = createUniqueId(original->appletType());
+        TDEConfigGroup group(_config, appletId.latin1());
+        original->saveConfiguration(group, false);
+
+        BaseContainer* copy = 0;
+        TQString appletType = original->appletType();
+
+        if (appletType == "KMenuButton")
+            copy = new KMenuButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "DesktopButton")
+            copy = new DesktopButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "WindowListButton")
+            copy = new WindowListButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "BookmarksButton" && tdeApp->authorizeTDEAction("bookmarks"))
+            copy = new BookmarksButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "ServiceButton")
+            copy = new ServiceButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "URLButton")
+            copy = new URLButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "BrowserButton")
+            copy = new BrowserButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "ServiceMenuButton")
+            copy = new ServiceMenuButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "ExecButton")
+            copy = new NonKDEAppButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "ExtensionButton")
+            copy = new ExtensionButtonContainer(group, m_opMenu, m_contents);
+        else if (appletType == "Applet" && originalApplet)
+        {
+            // Non-unique applets need their own configuration file so that
+            // changes made on one panel do not affect the other one.
+            AppletInfo info(originalApplet->info().desktopFile(),
+                            TQString::null,
+                            AppletInfo::Applet);
+
+            TQString sourceConfig = locate("config", originalApplet->info().configFile());
+            TQString destinationConfig = locateLocal("config", info.configFile());
+            if (!sourceConfig.isEmpty())
+            {
+                TDEIO::NetAccess::copy(sourceConfig, destinationConfig, 0);
+            }
+
+            group.writePathEntry("ConfigFile", info.configFile());
+            group.writePathEntry("DesktopFile", info.desktopFile());
+
+            copy = PluginManager::the()->createAppletContainer(
+                info.desktopFile(),
+                false,
+                info.configFile(),
+                m_opMenu,
+                m_contents);
+        }
+
+        if (!copy || !copy->isValid())
+        {
+            delete copy;
+            _config->deleteGroup(appletId.latin1());
+            continue;
+        }
+
+        copy->setAppletId(appletId);
+        copy->loadConfiguration(group);
+        addContainer(copy);
+    }
+
+    saveContainerConfig();
+}
+
 void ContainerArea::defaultContainerConfig()
 {
     //FIXME: make this use a file template so it isn't hardcoded anymore

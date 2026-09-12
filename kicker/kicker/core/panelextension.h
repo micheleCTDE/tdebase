@@ -48,6 +48,7 @@ public:
     virtual ~PanelExtension();
 
     TQPopupMenu* opMenu();
+    void setCloneSource(const PanelExtension* source) { m_cloneSource = source; }
 
 k_dcop:
     int panelSize() { return sizeInPixels(); }
@@ -105,6 +106,7 @@ private:
     TQPopupMenu* m_removeExtensionMenu;
     TQString _configFile;
     bool m_opMenuBuilt;
+    const PanelExtension* m_cloneSource;
 };
 
 class MenubarExtension : public PanelExtension

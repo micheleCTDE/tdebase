@@ -62,7 +62,8 @@ PanelExtension::PanelExtension(const TQString& configFile, TQWidget *parent, con
       m_addExtensionMenu(0),
       m_removeExtensionMenu(0),
       _configFile(configFile),
-      m_opMenuBuilt( false )
+      m_opMenuBuilt( false ),
+      m_cloneSource(0)
 {
     setAcceptDrops(!Kicker::the()->isImmutable());
     setCustomMenu(opMenu());
@@ -108,6 +109,12 @@ void PanelExtension::populateContainerArea()
     else
     {
         _containerArea->initialize(false);
+    }
+
+    if (m_cloneSource)
+    {
+        _containerArea->copyContainersFrom(m_cloneSource->_containerArea);
+        m_cloneSource = 0;
     }
 }
 

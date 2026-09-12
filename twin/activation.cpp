@@ -239,6 +239,19 @@ void Workspace::setActiveClient( Client* c, allowed_t )
         {
         updateFocusChains( active_client, FocusChainMakeFirst );
         active_client->demandAttention( false );
+
+        // Activating a client can change whether an inactive fullscreen window
+        // should remain in ActiveLayer on a multi-screen setup. Re-evaluate
+        // fullscreen windows on the newly active screen.
+        if( numScreens() > 1 )
+            {
+            for( ClientList::Iterator it = clients.begin(); it != clients.end(); ++it )
+                {
+                if( *it != active_client && (*it)->layer() == ActiveLayer
+                    && (*it)->screen() == active_client->screen())
+                    updateClientLayer( *it );
+                }
+            }
         }
     pending_take_activity = nullptr;
 

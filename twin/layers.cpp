@@ -578,22 +578,26 @@ ClientList Workspace::constrainedStackingOrder()
     kdDebug() << "stacking1:" << endl;
 #endif
     // build the order from layers
-    TQMap< Group*, Layer > minimum_layer;
+    int screen_count = numScreens();
+    if( screen_count < 1 )
+        screen_count = 1;
+    TQValueVector< TQMap< Group*, Layer > > minimum_layer( screen_count );
     for( ClientList::ConstIterator it = unconstrained_stacking_order.begin();
          it != unconstrained_stacking_order.end();
          ++it )
         {
         Layer l = (*it)->layer();
+        const int screen = (*it)->screen();
         // If a window is raised above some other window in the same window group
         // which is in the ActiveLayer (i.e. it's fulscreened), make sure it stays
-        // above that window (see #95731).
-        if( minimum_layer.contains( (*it)->group())
-            && minimum_layer[ (*it)->group() ] == ActiveLayer
+        // above that window (see #95731). Keep this constraint local to each screen.
+        if( minimum_layer[ screen ].contains( (*it)->group())
+            && minimum_layer[ screen ][ (*it)->group() ] == ActiveLayer
             && ( l == NormalLayer || l == AboveLayer ))
             {
-            l = minimum_layer[ (*it)->group() ];
+            l = minimum_layer[ screen ][ (*it)->group() ];
             }
-        minimum_layer[ (*it)->group() ] = l;
+        minimum_layer[ screen ][ (*it)->group() ] = l;
         layer[ l ].append( *it );
         }
     ClientList stacking;
@@ -825,8 +829,8 @@ Layer Client::belongsToLayer() const
     const Client* ac = workspace()->mostRecentlyActivatedClient(); // instead of activeClient() - avoids flicker
     const Client* top = workspace()->topClientOnDesktop( desktop(), true, false );
     if( isFullScreen() && ac && top
-        && ( ac == this || this->group() == ac->group())
-        && ( top == this || this->group() == top->group()))
+        && ( ac == this || this->group() == ac->group() || ac->screen() != screen())
+        && ( top == this || this->group() == top->group() || top->screen() != screen()))
         return ActiveLayer;
     if( keepAbove())
         return AboveLayer;

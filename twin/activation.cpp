@@ -241,14 +241,14 @@ void Workspace::setActiveClient( Client* c, allowed_t )
         active_client->demandAttention( false );
 
         // Activating a client can change whether an inactive fullscreen window
-        // should remain in ActiveLayer on a multi-screen setup. Re-evaluate
-        // fullscreen windows on the newly active screen.
+        // should remain in ActiveLayer on a multi-screen setup. Re-evaluate all
+        // inactive fullscreen windows, including ones previously demoted to
+        // NormalLayer by an active window on the same screen.
         if( numScreens() > 1 )
             {
             for( ClientList::Iterator it = clients.begin(); it != clients.end(); ++it )
                 {
-                if( *it != active_client && (*it)->layer() == ActiveLayer
-                    && (*it)->screen() == active_client->screen())
+                if( *it != active_client && (*it)->isFullScreen())
                     updateClientLayer( *it );
                 }
             }

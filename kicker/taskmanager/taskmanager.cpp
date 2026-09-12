@@ -582,7 +582,22 @@ bool TaskManager::isOnTop(const Task* task)
                 if (!t->isIconified() &&
                     (t->isAlwaysOnTop() == task->isAlwaysOnTop()))
                 {
-                    return false;
+                    bool sameScreen = true;
+                    if (TQApplication::desktop()->numScreens() > 1)
+                    {
+                        sameScreen = false;
+                        for (int screen = 0; screen < TQApplication::desktop()->numScreens(); ++screen)
+                        {
+                            if (task->isOnScreen(screen) && t->isOnScreen(screen))
+                            {
+                                sameScreen = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (sameScreen)
+                        return false;
                 }
 
                 break;

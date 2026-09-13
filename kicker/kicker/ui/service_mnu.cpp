@@ -556,8 +556,9 @@ void PanelServiceMenu::slotExec(int id)
     tdeApp->propagateSessionManager();
 
     KService::Ptr service = static_cast<KService *>(e);
+    TQCString startupId = MenuManager::the()->createStartupId(this);
     TDEApplication::startServiceByDesktopPath(service->desktopEntryPath(),
-      TQStringList(), nullptr, nullptr, nullptr, "", true);
+      TQStringList(), nullptr, nullptr, nullptr, startupId, true);
 
     updateRecentlyUsedApps(service);
     startPos_ = TQPoint(-1,-1);

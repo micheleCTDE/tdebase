@@ -1606,6 +1606,7 @@ bool KMenu::runCommand()
     if ( m_kcommand->lineEdit()->text().isEmpty() )
       return true;
 
+    TQCString startupId = MenuManager::the()->createStartupId(this);
     accept();
 
     if (input_timer->isActive ())
@@ -1639,7 +1640,7 @@ bool KMenu::runCommand()
       case KURIFilterData::HELP:
       {
         // No need for kfmclient, KRun does it all (David)
-        (void) new KRun( m_filterData->uri(), parentWidget());
+        (void) new KRun( m_filterData->uri(), parentWidget(), startupId);
         return false;
       }
       case KURIFilterData::EXECUTABLE:
@@ -1651,7 +1652,7 @@ bool KMenu::runCommand()
           if (service && service->isValid() && service->type() == "Application")
           {
             notifyServiceStarted(service);
-            KRun::run(*service, KURL::List());
+            KRun::run(*service, KURL::List(), parentWidget(), startupId);
             return false;
           }
         }
@@ -1686,7 +1687,7 @@ bool KMenu::runCommand()
         if (service && service->isValid() && service->type() == "Application")
         {
           notifyServiceStarted(service);
-          KRun::run(*service, KURL::List(), this);
+          KRun::run(*service, KURL::List(), this, startupId);
           return false;
         }
 
@@ -1694,7 +1695,7 @@ bool KMenu::runCommand()
         if (service && service->isValid() && service->type() == "Application")
         {
           notifyServiceStarted(service);
-          KRun::run(*service, KURL::List(), this);
+          KRun::run(*service, KURL::List(), this, startupId);
           return false;
       }
 
@@ -1705,7 +1706,7 @@ bool KMenu::runCommand()
       }
     }
 
-    if ( KRun::runCommand( cmd, exec, m_iconName ) )
+    if ( KRun::runCommand( cmd, exec, m_iconName, parentWidget(), startupId ) )
       return false;
 
     KMessageBox::sorry( this, i18n("<center><b>%1</b></center>\n"
@@ -2631,11 +2632,12 @@ TQString KMenu::iconForHitMenuItem(HitMenuItem *hit_item)
 
 void KMenu::slotStartService(KService::Ptr ptr)
 {
+    TQCString startupId = MenuManager::the()->createStartupId(this);
     accept();
 
     addToHistory();
     TDEApplication::startServiceByDesktopPath(ptr->desktopEntryPath(),
-                                            TQStringList(), nullptr, nullptr, nullptr, "", true);
+                                            TQStringList(), nullptr, nullptr, nullptr, startupId, true);
     updateRecentlyUsedApps(ptr);
 }
 
@@ -2762,7 +2764,8 @@ void KMenu::slotStartURL(const TQString& u)
         }
 
         tdeApp->propagateSessionManager();
-        (void) new KRun( u, parentWidget());
+        TQCString startupId = MenuManager::the()->createStartupId(this);
+        (void) new KRun( u, parentWidget(), startupId);
     }
 }
 
@@ -3318,7 +3321,8 @@ void KMenu::searchActionClicked(TQListViewItem* item)
        data.setData(file.readEntry("Query").replace("\\{@}", m_kcommand->currentText()));
    }
 
-   (void) new KRun( data.uri(), parentWidget());
+   TQCString startupId = MenuManager::the()->createStartupId(this);
+   (void) new KRun( data.uri(), parentWidget(), startupId);
 }
 
 void KMenu::addToHistory()

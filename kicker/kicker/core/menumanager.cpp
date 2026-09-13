@@ -27,6 +27,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <tdeapplication.h>
 #include <dcopclient.h>
+#include <tdestartupinfo.h>
 
 #include "client_mnu.h"
 #include "container_extension.h"
@@ -133,6 +134,32 @@ PanelPopupButton* MenuManager::findKButtonFor(TQWidget* menu)
     }
 
     return nullptr;
+}
+
+TQCString MenuManager::createStartupId(TQWidget* source) const
+{
+    TQCString startupId;
+    TQDesktopWidget* desktop = TDEApplication::desktop();
+
+    if (!source || !desktop->isVirtualDesktop())
+    {
+        return startupId;
+    }
+
+    int screen = desktop->screenNumber(source);
+    if (screen < 0)
+    {
+        return startupId;
+    }
+
+    startupId = TDEStartupInfo::createNewStartupId();
+    TDEStartupInfoId id;
+    id.initId(startupId);
+    TDEStartupInfoData data;
+    data.setXinerama(screen);
+    TDEStartupInfo::sendChange(id, data);
+
+    return startupId;
 }
 
 void MenuManager::kmenuAccelActivated()

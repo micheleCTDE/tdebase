@@ -58,6 +58,7 @@ public:
     void registerKButton(PanelPopupButton *button);
     void unregisterKButton(PanelPopupButton *button);
     PanelPopupButton* findKButtonFor(TQWidget* menu);
+    TQCString createStartupId(TQWidget* source) const;
     ~MenuManager();
 
 public slots:

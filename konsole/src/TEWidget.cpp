@@ -319,6 +319,7 @@ TEWidget::TEWidget(TQWidget *parent, const char *name)
 ,terminalSizeHint(false)
 ,terminalSizeStartup(true)
 ,bidiEnabled(false)
+,bracketed_paste_mode(false)
 ,actSel(0)
 ,word_selection_mode(false)
 ,line_selection_mode(false)
@@ -1809,11 +1810,19 @@ void TEWidget::emitSelection(bool useXselection,bool appendReturn)
 {
   TQApplication::clipboard()->setSelectionMode( useXselection );
   TQString text = TQApplication::clipboard()->text();
+  if ( ! text.isEmpty() )
+  {
+    text.replace("\n", "\r");
+    if (bracketed_paste_mode)
+    {
+      text.prepend("\033[200~");
+      text.append("\033[201~");
+    }
+  }
   if(appendReturn)
     text.append("\r");
   if ( ! text.isEmpty() )
   {
-    text.replace("\n", "\r");
     TQKeyEvent e(TQEvent::KeyPress, 0,-1,0, text);
     emit keyPressedSignal(&e); // expose as a big fat keypress event
     emit clearSelectionSignal();

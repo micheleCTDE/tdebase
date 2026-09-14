@@ -158,6 +158,7 @@ public slots:
     void copyClipboard();
     void pasteClipboard();
     void pasteSelection();
+    void setBracketedPasteMode(bool on) { bracketed_paste_mode = on; }
     void onClearSelection();
 
 signals:
@@ -270,6 +271,7 @@ private:
     bool terminalSizeHint,terminalSizeStartup;
     bool bidiEnabled;
     bool mouse_marks;
+    bool bracketed_paste_mode;
 
     void makeImage();
 

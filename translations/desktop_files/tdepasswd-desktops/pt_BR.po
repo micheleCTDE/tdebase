@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-25 19:32+0200\n"
-"PO-Revision-Date: 2026-08-04 02:22+0000\n"
+"PO-Revision-Date: 2026-09-14 21:35+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/tdepasswd-desktop-files/pt_BR/>\n"
@@ -31,7 +31,7 @@ msgstr "Informações do usuário tais como senha, nome e e-mail"
 #: kcm/kcm_useraccount.desktop:14
 msgid "password;email;name;organization;realname;login image;face;echo mode;"
 msgstr ""
-"senha;e-mail;nome;organização;nome real;imagem de login;aparência;modo eco;"
+"senha;e-mail;nome;organização;nome real;imagem de login;rosto;modo de eco;"
 
 #. Name
 #: tdepasswd.desktop:9

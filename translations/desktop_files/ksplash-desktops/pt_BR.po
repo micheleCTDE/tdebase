@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-21 19:16+0200\n"
-"PO-Revision-Date: 2026-08-12 20:57+0000\n"
+"PO-Revision-Date: 2026-09-14 21:29+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/ksplash-desktop-files/pt_BR/>\n"
@@ -30,7 +30,7 @@ msgstr "Gerenciador de temas para a tela de apresentação"
 #. Keywords
 #: kcmksplash/ksplashthememgr.desktop:16
 msgid "splash screen;splash theme;startup;"
-msgstr "tela de apresentação; tema da tela de apresentação;inicialização;"
+msgstr "tela de apresentação;tema da tela de apresentação;inicialização;"
 
 #. Name
 #: ksplash.desktop:2

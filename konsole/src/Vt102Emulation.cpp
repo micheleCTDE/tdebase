@@ -111,6 +111,7 @@ void Vt102Emulation::changeGUI(TEWidget* newgui)
                         this, TQ_SLOT(sendString(const char*)));
   }
   TEmulation::changeGUI(newgui);
+  emit programBracketedPasteModeChanged(getMode(MODE_BracketedPaste));
   TQObject::connect(gui,TQ_SIGNAL(mouseSignal(int,int,int)),
                    this,TQ_SLOT(sendMouseEvent(int,int,int)));
   TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
@@ -800,6 +801,11 @@ switch( N )
     case token_csi_pr('h', 1049) : saveCursor(); screen[1]->clearEntireScreen(); setMode(MODE_AppScreen); break; //XTERM
     case token_csi_pr('l', 1049) : resetMode(MODE_AppScreen); restoreCursor(); break; //XTERM
 
+    case token_csi_pr('h', 2004) :          setMode      (MODE_BracketedPaste); break; //XTERM
+    case token_csi_pr('l', 2004) :        resetMode      (MODE_BracketedPaste); break; //XTERM
+    case token_csi_pr('s', 2004) :         saveMode      (MODE_BracketedPaste); break; //XTERM
+    case token_csi_pr('r', 2004) :      restoreMode      (MODE_BracketedPaste); break; //XTERM
+
     //FIXME: weird DEC reset sequence
     case token_csi_pe('p'      ) : /* IGNORED: reset         (        ) */ break;
 
@@ -1188,6 +1194,7 @@ void Vt102Emulation::resetModes()
 {
   resetMode(MODE_Mouse1000); saveMode(MODE_Mouse1000);
   resetMode(MODE_AppScreen); saveMode(MODE_AppScreen);
+  resetMode(MODE_BracketedPaste); saveMode(MODE_BracketedPaste);
   // here come obsolete modes
   resetMode(MODE_AppCuKeys); saveMode(MODE_AppCuKeys);
   resetMode(MODE_NewLine  );
@@ -1205,6 +1212,9 @@ void Vt102Emulation::setMode(int m)
 
     case MODE_AppScreen : screen[1]->clearSelection();
                           setScreen(1);
+    break;
+
+    case MODE_BracketedPaste : emit programBracketedPasteModeChanged(true);
     break;
   }
   if (m < MODES_SCREEN || m == MODE_NewLine)
@@ -1224,6 +1234,9 @@ void Vt102Emulation::resetMode(int m)
 
     case MODE_AppScreen : screen[0]->clearSelection();
                           setScreen(0);
+    break;
+
+    case MODE_BracketedPaste : emit programBracketedPasteModeChanged(false);
     break;
   }
   if (m < MODES_SCREEN || m == MODE_NewLine)

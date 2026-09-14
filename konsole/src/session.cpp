@@ -80,6 +80,8 @@ TESession::TESession(TEWidget* _te, const TQString &_term, ulong _winId, const T
   te = _te;
   //kdDebug(1211)<<"TESession ctor() new Vt102Emulation"<<endl;
   em = new Vt102Emulation(te);
+  TQObject::connect(em,TQ_SIGNAL(programBracketedPasteModeChanged(bool)),
+                   te,TQ_SLOT(setBracketedPasteMode(bool)));
   font_h = te-> fontHeight();
   font_w = te-> fontWidth();
   TQObject::connect(te,TQ_SIGNAL(changedContentSizeSignal(int,int)),
@@ -151,7 +153,11 @@ void TESession::changeWidget(TEWidget* w)
                      this,TQ_SLOT(onContentSizeChange(int,int)));
   TQObject::disconnect(te,TQ_SIGNAL(changedFontMetricSignal(int,int)),
                      this,TQ_SLOT(onFontMetricChange(int,int)));
+  TQObject::disconnect(em,TQ_SIGNAL(programBracketedPasteModeChanged(bool)),
+                     te,TQ_SLOT(setBracketedPasteMode(bool)));
   te=w;
+  TQObject::connect(em,TQ_SIGNAL(programBracketedPasteModeChanged(bool)),
+                   te,TQ_SLOT(setBracketedPasteMode(bool)));
   em->changeGUI(w);
   font_h = te->fontHeight();
   font_w = te->fontWidth();

@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-25 21:20+0200\n"
-"PO-Revision-Date: 2026-08-12 20:57+0000\n"
+"PO-Revision-Date: 2026-09-14 21:37+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/twin-events/pt_BR/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 #. Comment
 #: eventsrc:3
 msgid "The Window Manager"
-msgstr "Gerenciador de janelas do"
+msgstr "O gerenciador de janelas"
 
 #. Name
 #: eventsrc:6
@@ -45,7 +45,7 @@ msgstr "Área de trabalho virtual 2 está selecionada"
 #. Name
 #: eventsrc:18
 msgid "Change to Desktop 3"
-msgstr "Mudar para o área de trabalho 3"
+msgstr "Mudar para a área de trabalho 3"
 
 #. Comment
 #: eventsrc:19
@@ -55,7 +55,7 @@ msgstr "Área de trabalho virtual 3 está selecionada"
 #. Name
 #: eventsrc:24
 msgid "Change to Desktop 4"
-msgstr "Mudar para o área de trabalho 4"
+msgstr "Mudar para a área de trabalho 4"
 
 #. Comment
 #: eventsrc:25
@@ -65,7 +65,7 @@ msgstr "Área de trabalho virtual 4 está selecionada"
 #. Name
 #: eventsrc:30
 msgid "Change to Desktop 5"
-msgstr "Mudar para o área de trabalho 5"
+msgstr "Mudar para a área de trabalho 5"
 
 #. Comment
 #: eventsrc:31
@@ -75,7 +75,7 @@ msgstr "Área de trabalho virtual 5 está selecionada"
 #. Name
 #: eventsrc:36
 msgid "Change to Desktop 6"
-msgstr "Mudar para o área de trabalho 6"
+msgstr "Mudar para a área de trabalho 6"
 
 #. Comment
 #: eventsrc:37
@@ -85,7 +85,7 @@ msgstr "Área de trabalho virtual 6 está selecionada"
 #. Name
 #: eventsrc:42
 msgid "Change to Desktop 7"
-msgstr "Mudar para o área de trabalho 7"
+msgstr "Mudar para a área de trabalho 7"
 
 #. Comment
 #: eventsrc:43
@@ -95,7 +95,7 @@ msgstr "Área de trabalho virtual 7 está selecionada"
 #. Name
 #: eventsrc:48
 msgid "Change to Desktop 8"
-msgstr "Mudar para o área de trabalho 8"
+msgstr "Mudar para a área de trabalho 8"
 
 #. Comment
 #: eventsrc:49
@@ -145,7 +145,7 @@ msgstr "Área de trabalho virtual 12 está selecionada"
 #. Name
 #: eventsrc:74
 msgid "Change to Desktop 13"
-msgstr "Mudar para o área de trabalho 13"
+msgstr "Mudar para a área de trabalho 13"
 
 #. Comment
 #: eventsrc:75
@@ -155,7 +155,7 @@ msgstr "Área de trabalho virtual 13 está selecionada"
 #. Name
 #: eventsrc:79
 msgid "Change to Desktop 14"
-msgstr "Mudar para o área de trabalho 14"
+msgstr "Mudar para a área de trabalho 14"
 
 #. Comment
 #: eventsrc:80
@@ -165,7 +165,7 @@ msgstr "Área de trabalho virtual 14 está selecionada"
 #. Name
 #: eventsrc:84
 msgid "Change to Desktop 15"
-msgstr "Mudar para o área de trabalho 15"
+msgstr "Mudar para a área de trabalho 15"
 
 #. Comment
 #: eventsrc:85
@@ -175,7 +175,7 @@ msgstr "Área de trabalho virtual 15 está selecionada"
 #. Name
 #: eventsrc:89
 msgid "Change to Desktop 16"
-msgstr "Mudar para o área de trabalho 16"
+msgstr "Mudar para a área de trabalho 16"
 
 #. Comment
 #: eventsrc:90
@@ -185,7 +185,7 @@ msgstr "Área de trabalho virtual 16 está selecionada"
 #. Name
 #: eventsrc:94
 msgid "Change to Desktop 17"
-msgstr "Mudar para o área de trabalho 17"
+msgstr "Mudar para a área de trabalho 17"
 
 #. Comment
 #: eventsrc:95
@@ -195,7 +195,7 @@ msgstr "Área de trabalho virtual 17 está selecionada"
 #. Name
 #: eventsrc:99
 msgid "Change to Desktop 18"
-msgstr "Mudar para o área de trabalho 18"
+msgstr "Mudar para a área de trabalho 18"
 
 #. Comment
 #: eventsrc:100
@@ -230,7 +230,7 @@ msgstr "Ativar janela"
 #. Comment
 #: eventsrc:115
 msgid "Another window is activated"
-msgstr "Outra janela está ativa"
+msgstr "Outra janela é ativada"
 
 #. Name
 #: eventsrc:119
@@ -335,7 +335,7 @@ msgstr "Uma janela ficou visível em todas as áreas de trabalho"
 #. Name
 #: eventsrc:177
 msgid "Window Not On All Desktops"
-msgstr "Janela não em todas áreas de trabalho"
+msgstr "Janela não está em todas as áreas de trabalho"
 
 #. Comment
 #: eventsrc:178

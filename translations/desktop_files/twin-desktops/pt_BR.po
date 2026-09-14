@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-07-04 18:14+0000\n"
-"PO-Revision-Date: 2026-09-07 23:19+0000\n"
+"PO-Revision-Date: 2026-09-14 21:37+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/twin-desktop-files/pt_BR/>\n"
@@ -45,8 +45,8 @@ msgid ""
 "twin;window;manager;border;style;theme;look;feel;layout;button;handle;edge;"
 "kwm;decoration;"
 msgstr ""
-"twin;janela;gerenciador;borda;estilo;tema;aparência;aparência;botão; "
-"gerenciador;borda;kwm;decoração;"
+"twin;janela;gerenciador;borda;estilo;tema;aparência;sensação;leiaute;botão;ma"
+"nipulador;borda;kwm;decoração;"
 
 #. Name
 #: kcmtwin/twinoptions/twinactions.desktop:11
@@ -64,8 +64,8 @@ msgid ""
 "shade;maximise;maximize;minimize;minimise;lower;operations menu;titlebar;"
 "resize;"
 msgstr ""
-"esconder;maximizar;minimizar;menor;menu de operações;barra de operações;"
-"redimensionar;"
+"enrolar;maximizar;maximizar;minimizar;minimizar;rebaixar;menu de operações;"
+"barra de título;redimensionar;"
 
 #. Name
 #: kcmtwin/twinoptions/twinactiveborders.desktop:11
@@ -99,7 +99,7 @@ msgstr "Configura as características avançadas de gerenciamento de janela"
 #. Keywords
 #: kcmtwin/twinoptions/twinadvanced.desktop:15
 msgid "shading;border;hover;active borders;"
-msgstr "ocultamento;borda;pairar;bordas ativas;"
+msgstr "enrolamento;borda;sobrevoo;bordas ativas;"
 
 #. Name
 #: kcmtwin/twinoptions/twinfocus.desktop:11
@@ -117,8 +117,8 @@ msgid ""
 "focus;placement;auto raise;raise;click raise;keyboard;CDE;alt-tab;all "
 "desktop;"
 msgstr ""
-"foco;posição;auto elevar;elevar;teclado;CDE;alt-tab;todas as áreas de "
-"trabalho;"
+"foco;posicionamento;elevação automática;elevar;elevar ao clicar;teclado;CDE"
+";alt-tab;todas as áreas de trabalho;"
 
 #. Name
 #: kcmtwin/twinoptions/twinmoving.desktop:11
@@ -133,7 +133,9 @@ msgstr "Configura o modo como as janelas são movidas"
 #. Keywords
 #: kcmtwin/twinoptions/twinmoving.desktop:15
 msgid "moving;smart;cascade;maximize;maximise;snap zone;snap;border;"
-msgstr "movendo;pequeno;cascata;maximizar;zona rápida;zona de encaixe;borda;"
+msgstr ""
+"movimento;inteligente;cascata;maximizar;maximizar;zona de "
+"encaixe;encaixe;borda;"
 
 #. Name
 #: kcmtwin/twinoptions/twinoptions.desktop:11
@@ -157,17 +159,17 @@ msgstr ""
 #. Name
 #: kcmtwin/twinoptions/twintranslucency.desktop:11
 msgid "Translucency"
-msgstr "Translúcido"
+msgstr "Translucidez"
 
 #. Comment
 #: kcmtwin/twinoptions/twintranslucency.desktop:13
 msgid "Configure window translucency and shadow management"
-msgstr "Configura o gerenciamento de sombra e transparência da janela"
+msgstr "Configura o gerenciamento de translucidez e sombras das janelas"
 
 #. Keywords
 #: kcmtwin/twinoptions/twintranslucency.desktop:15
 msgid "translucency;transparence;shadows;"
-msgstr "translúcido;transparência;sombras;"
+msgstr "translucidez;transparência;sombras;"
 
 #. Name
 #: kcmtwin/twinrules/twinrules.desktop:11
@@ -177,7 +179,7 @@ msgstr "Configurações específicas da janela"
 #. Comment
 #: kcmtwin/twinrules/twinrules.desktop:13
 msgid "Configure settings specifically for a window"
-msgstr "Configurações específicas para uma janela"
+msgstr "Configura opções específicas para uma janela"
 
 #. Keywords
 #: kcmtwin/twinrules/twinrules.desktop:15
@@ -185,8 +187,8 @@ msgid ""
 "size;position;state;window behavior;windows;specific;workarounds;remember;"
 "rules;"
 msgstr ""
-"tamanho;posição; estado; comportamento da janela; janelas; específica; "
-"elementos; lembrar; regras;"
+"tamanho;posição;estado;comportamento da janela;janelas;específico;soluções "
+"alternativas;lembrar;regras;"
 
 #. Description
 #: data/fsp_workarounds_1.twinrules:2

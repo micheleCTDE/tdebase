@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-25 20:47+0200\n"
-"PO-Revision-Date: 2026-08-15 10:56+0000\n"
+"PO-Revision-Date: 2026-09-14 21:36+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/tdm-sessions/pt_BR/>\n"
@@ -28,8 +28,8 @@ msgid ""
 "The Trinity Desktop Environment. A powerful Open Source graphical desktop "
 "environment"
 msgstr ""
-"Acrônimo para Trinity Desktop Environment (ou ambiente de trabalho Trinity). "
-"Um poderoso ambiente de trabalho gráfico de código aberto"
+"O Trinity Desktop Environment. Um poderoso ambiente de trabalho gráfico de "
+"código aberto"
 
 #. Name
 #: 9wm.desktop:6
@@ -39,7 +39,7 @@ msgstr "9WM"
 #. Comment
 #: 9wm.desktop:8
 msgid "An emulation of the Plan 9 window manager 8-1/2"
-msgstr "Uma emulação do gerenciador de janelas do Plan 9"
+msgstr "Uma emulação do gerenciador de janelas 8-1/2 do Plan 9"
 
 #. Name
 #: admin.desktop:7
@@ -83,7 +83,9 @@ msgstr "AfterStep"
 #. Comment
 #: afterstep.desktop:8
 msgid "A window manager with the NeXTStep look and feel, based on FVWM"
-msgstr "Um gerenciador de janelas com a aparência do NeXTSep, baseado no FVWM"
+msgstr ""
+"Um gerenciador de janelas com a aparência e o comportamento do NeXTStep, "
+"baseado no FVWM"
 
 #. Name
 #: amaterus.desktop:6
@@ -115,7 +117,8 @@ msgstr "ASClassic"
 #. Comment
 #: asclassic.desktop:8
 msgid "AfterStep Classic, a window manager based on AfterStep v1.1"
-msgstr "AfterSep clássico, um gerenciador de janelas baseado no AfterStep v1.1"
+msgstr ""
+"AfterStep clássico, um gerenciador de janelas baseado no AfterStep v1.1"
 
 #. Name
 #: blackbox.desktop:6
@@ -207,9 +210,7 @@ msgstr "FLWM"
 #. Comment
 #: flwm.desktop:8
 msgid "The Fast Light Window Manager, based primarily on WM2"
-msgstr ""
-"Acrônimo para Fast Light Window manager (gerenciador rápido e leve), baseado "
-"primeiramente no WM2"
+msgstr "O Fast Light Window Manager, baseado principalmente no WM2"
 
 #. Name
 #: fvwm.desktop:6
@@ -220,8 +221,8 @@ msgstr "FVWM"
 #: fvwm.desktop:8 fvwm2.desktop:8
 msgid "A powerful ICCCM-compliant multiple virtual desktop window manager"
 msgstr ""
-"Um poderoso gerenciador de janelas compatível com o ICCM, com suporte a "
-"múltiplas áreas de trabalho virtuais"
+"Um poderoso gerenciador de janelas compatível com ICCCM e com múltiplas "
+"áreas de trabalho virtuais"
 
 #. Name
 #: fvwm2.desktop:6
@@ -324,7 +325,9 @@ msgstr "LWM"
 #. Comment
 #: lwm.desktop:8
 msgid "The Lightweight Window Manager. A non-configurable, bare window manager"
-msgstr "Um gerenciador de janelas leve, sendo básico e não muito configurável"
+msgstr ""
+"O Lightweight Window Manager. Um gerenciador de janelas básico e não "
+"configurável"
 
 #. Name
 #: matchbox.desktop:6
@@ -398,7 +401,7 @@ msgstr "Oroborus"
 #. Comment
 #: oroborus.desktop:8
 msgid "A lightweight themeable window manager"
-msgstr "Um gerenciador de janelas leve com vários temas"
+msgstr "Um gerenciador de janelas leve com suporte a temas"
 
 #. Name
 #: phluid.desktop:6
@@ -408,7 +411,7 @@ msgstr "Phluid"
 #. Comment
 #: phluid.desktop:8
 msgid "An Imlib2 based window manager"
-msgstr "Um gerenciador de janelas baseado na lmlib2"
+msgstr "Um gerenciador de janelas baseado na Imlib2"
 
 #. Name
 #: pwm.desktop:6
@@ -442,8 +445,8 @@ msgstr "Ratpoison"
 #: ratpoison.desktop:8
 msgid "A simple keyboard-only window manager modeled after Screen"
 msgstr ""
-"Um simples gerenciador de janelas baseado somente em teclado, modelado após "
-"a tela"
+"Um gerenciador de janelas simples, controlado apenas pelo teclado e "
+"inspirado no Screen"
 
 #. Name
 #: sapphire.desktop:6
@@ -465,8 +468,8 @@ msgstr "Sawfish"
 msgid ""
 "An extensible window manager scriptable with an Emacs Lisp-like language"
 msgstr ""
-"um gerenciador de janelas extensível, baseado em scripts, com uma linguagem "
-"parecida com o Lisp do emacs"
+"Um gerenciador de janelas extensível e programável com uma linguagem "
+"semelhante ao Emacs Lisp"
 
 #. Name
 #: twm.desktop:6
@@ -511,7 +514,7 @@ msgid ""
 "A window manager based on 9WM, enhanced by virtual screens and keyboard "
 "bindings"
 msgstr ""
-"Um gerenciador de janelas baseado no 9wm, melhorado pelas telas virtuais e "
+"Um gerenciador de janelas baseado no 9WM, aprimorado com telas virtuais e "
 "atalhos de teclado"
 
 #. Name
@@ -548,7 +551,7 @@ msgstr "Um gerenciador de janelas simples, que lembra a aparência do NeXTStep"
 #. Name
 #: xfce.desktop:6
 msgid "XFce"
-msgstr "Xfce"
+msgstr "XFce"
 
 #. Comment
 #: xfce.desktop:8
@@ -562,7 +565,7 @@ msgstr ""
 #. Name
 #: xfce4.desktop:6
 msgid "XFce 4"
-msgstr "Xfce 4"
+msgstr "XFce 4"
 
 #. Comment
 #: xfce4.desktop:8

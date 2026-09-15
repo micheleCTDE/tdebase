@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-20 21:29+0900\n"
-"PO-Revision-Date: 2026-08-12 20:56+0000\n"
+"PO-Revision-Date: 2026-09-14 21:28+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/konsole-desktop-files/pt_BR/>\n"
@@ -77,7 +77,7 @@ msgstr "Midnight Commander como root"
 #. Comment
 #: data/sessions/sumc.desktop.cmake:4
 msgid "New Root Midnight Commander"
-msgstr "Nova janela do Midnight Commander como root"
+msgstr "Novo Midnight Commander como root"
 
 #. Name
 #: kcmkonsole.desktop:9
@@ -102,7 +102,7 @@ msgstr "Konsole"
 #. GenericName
 #: konsole-script.desktop:11 konsole.desktop:11
 msgid "Terminal Program"
-msgstr "Terminal"
+msgstr "Programa de terminal"
 
 #. Name
 #: konsolepart.desktop:14 terminalemulator.desktop:5
@@ -112,12 +112,12 @@ msgstr "Emulador de terminal"
 #. GenericName
 #: konsolesu.desktop:12
 msgid "Terminal Program - Super User Mode"
-msgstr "Terminal - modo Super-Usuário"
+msgstr "Programa de terminal - modo de superusuário"
 
 #. Name
 #: kwrited.desktop:2
 msgid "TDE Write Daemon"
-msgstr "Serviço de escrita do TDE"
+msgstr "Daemon de escrita do TDE"
 
 #. Comment
 #: kwrited.desktop:4
@@ -164,7 +164,7 @@ msgstr "Shell nro. 3"
 #. Name
 #: data/sessions/4shells:2
 msgid "Four consoles"
-msgstr "Quatro console"
+msgstr "Quatro consoles"
 
 #. Title3
 #: data/sessions/4shells:9 data/sessions/5shells:9

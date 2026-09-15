@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-05-16 18:21+0000\n"
-"PO-Revision-Date: 2026-09-07 23:17+0000\n"
+"PO-Revision-Date: 2026-09-14 21:30+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/l10n-desktop-files/pt_BR/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 #. Name
 #: caribbean.desktop:2
 msgid "Caribbean"
-msgstr "Caribenho"
+msgstr "Caribe"
 
 #. Name
 #: centralafrica.desktop:2
@@ -200,7 +200,7 @@ msgstr "Azerbaijão"
 #. Name
 #: ba/entry.desktop:2
 msgid "Bosnia and Herzegovina"
-msgstr "Bósnia Herzegovina"
+msgstr "Bósnia e Herzegovina"
 
 #. Name
 #: bb/entry.desktop:2
@@ -250,7 +250,7 @@ msgstr "Bermuda"
 #. Name
 #: bn/entry.desktop:3
 msgid "Brunei Darussalam"
-msgstr "Brunei"
+msgstr "Brunei Darussalam"
 
 #. Name
 #: bo/entry.desktop:2
@@ -310,7 +310,7 @@ msgstr "República Democrática do Congo"
 #. Name
 #: cf/entry.desktop:2
 msgid "Central African Republic"
-msgstr "República da África central"
+msgstr "República Centro-Africana"
 
 #. Name
 #: cg/entry.desktop:2
@@ -365,12 +365,12 @@ msgstr "Cuba"
 #. Name
 #: cv/entry.desktop:2
 msgid "Cape Verde"
-msgstr "Cabo verde"
+msgstr "Cabo Verde"
 
 #. Name
 #: cx/entry.desktop:2
 msgid "Christmas Island"
-msgstr "Ilhas do Natal"
+msgstr "Ilha do Natal"
 
 #. Name
 #: cy/entry.desktop:2
@@ -380,7 +380,7 @@ msgstr "Chipre"
 #. Name
 #: cz/entry.desktop:2
 msgid "Czechia"
-msgstr "República Tcheca"
+msgstr "Tchéquia"
 
 #. Name
 #: de/entry.desktop:2
@@ -400,7 +400,7 @@ msgstr "Dinamarca"
 #. Name
 #: dm/entry.desktop:2
 msgid "Dominica"
-msgstr "Dominicana"
+msgstr "Dominica"
 
 #. Name
 #: do/entry.desktop:2
@@ -430,7 +430,7 @@ msgstr "Egito"
 #. Name
 #: eh/entry.desktop:2
 msgid "Western Sahara"
-msgstr "Sahara Ocidental"
+msgstr "Saara Ocidental"
 
 #. Name
 #: eo/entry.desktop:2
@@ -660,7 +660,7 @@ msgstr "Quirguistão"
 #. Name
 #: kh/entry.desktop:2
 msgid "Cambodia"
-msgstr "Cambodja"
+msgstr "Camboja"
 
 #. Name
 #: ki/entry.desktop:2
@@ -675,7 +675,7 @@ msgstr "Comores"
 #. Name
 #: kn/entry.desktop:2
 msgid "St. Kitts and Nevis"
-msgstr "St Kitts e Nevis"
+msgstr "São Cristóvão e Névis"
 
 #. Name
 #: kp/entry.desktop:2
@@ -815,7 +815,7 @@ msgstr "Mongólia"
 #. Name
 #: mo/entry.desktop:2
 msgid "Macau SAR(China)"
-msgstr "Macau (China)"
+msgstr "Macau, RAE (China)"
 
 #. Name
 #: mq/entry.desktop:2
@@ -840,7 +840,7 @@ msgstr "Malta"
 #. Name
 #: mu/entry.desktop:2
 msgid "Mauritius"
-msgstr "Ilhas Maurício"
+msgstr "Maurício"
 
 #. Name
 #: mv/entry.desktop:2
@@ -900,7 +900,7 @@ msgstr "Nicarágua"
 #. Name
 #: nl/entry.desktop:3
 msgid "Netherlands"
-msgstr "Holanda"
+msgstr "Países Baixos"
 
 #. Name
 #: no/entry.desktop:3
@@ -945,7 +945,7 @@ msgstr "Polinésia Francesa"
 #. Name
 #: pg/entry.desktop:2
 msgid "Papua New Guinea"
-msgstr "Papua nova Guiné"
+msgstr "Papua-Nova Guiné"
 
 #. Name
 #: ph/entry.desktop:2
@@ -965,7 +965,7 @@ msgstr "Polônia"
 #. Name
 #: pm/entry.desktop:2
 msgid "Saint Pierre and Miquelon"
-msgstr "Saint Pierre e Miquelon"
+msgstr "São Pedro e Miquelão"
 
 #. Name
 #: pn/entry.desktop:2
@@ -975,7 +975,7 @@ msgstr "Pitcairn"
 #. Name
 #: pr/entry.desktop:2
 msgid "Puerto Rico"
-msgstr "Porto rico"
+msgstr "Porto Rico"
 
 #. Name
 #: ps/entry.desktop:2
@@ -1070,7 +1070,7 @@ msgstr "Eslováquia"
 #. Name
 #: sm/entry.desktop:2
 msgid "San Marino"
-msgstr "São Marino"
+msgstr "San Marino"
 
 #. Name
 #: sn/entry.desktop:2
@@ -1090,7 +1090,7 @@ msgstr "Suriname"
 #. Name
 #: st/entry.desktop:2
 msgid "Sao Tome and Principe"
-msgstr "São tome e Príncipe"
+msgstr "São Tomé e Príncipe"
 
 #. Name
 #: sv/entry.desktop:2
@@ -1110,7 +1110,7 @@ msgstr "Suazilândia"
 #. Name
 #: tc/entry.desktop:2
 msgid "Turks and Caicos Islands"
-msgstr "Ilhas Caicos e Turca"
+msgstr "Ilhas Turcas e Caicos"
 
 #. Name
 #: td/entry.desktop:2
@@ -1180,7 +1180,7 @@ msgstr "Taiwan"
 #. Name
 #: tz/entry.desktop:2
 msgid "Tanzania, United Republic of"
-msgstr "República da Tanzânia"
+msgstr "República Unida da Tanzânia"
 
 #. Name
 #: ua/entry.desktop:3
@@ -1215,7 +1215,7 @@ msgstr "Cidade do Vaticano"
 #. Name
 #: vc/entry.desktop:2
 msgid "St. Vincent and the Grenadines"
-msgstr "São Vicente e Grenadines"
+msgstr "São Vicente e Granadinas"
 
 #. Name
 #: ve/entry.desktop:2
@@ -1225,12 +1225,12 @@ msgstr "Venezuela"
 #. Name
 #: vg/entry.desktop:2
 msgid "Virgin Islands, British"
-msgstr "Ilhas Virgens, Inglaterra"
+msgstr "Ilhas Virgens Britânicas"
 
 #. Name
 #: vi/entry.desktop:2
 msgid "Virgin Islands, U.S."
-msgstr "Ilhas Virgens, EUA"
+msgstr "Ilhas Virgens dos EUA"
 
 #. Name
 #: vn/entry.desktop:2
@@ -1255,7 +1255,7 @@ msgstr "Samoa"
 #. Name
 #: ye/entry.desktop:2
 msgid "Yemen"
-msgstr "Iémen"
+msgstr "Iêmen"
 
 #. Name
 #: za/entry.desktop:3

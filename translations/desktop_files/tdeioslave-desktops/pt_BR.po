@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: 2026-08-15 10:56+0000\n"
+"PO-Revision-Date: 2026-09-14 21:34+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/tdeioslave-desktop-files/pt_BR/>\n"
@@ -168,12 +168,12 @@ msgstr "CD-RW montado"
 #. Comment
 #: media/mimetypes/cd-rw_unmounted.desktop:6
 msgid "Unmounted CD-RW"
-msgstr "Gravador de CD desmontado"
+msgstr "CD-RW desmontado"
 
 #. Comment
 #: media/mimetypes/cdrom_encrypted_locked.desktop:7
 msgid "Encrypted Locked CD-ROM"
-msgstr "CD-RW desmontado"
+msgstr "CD-ROM criptografado e bloqueado"
 
 #. Comment
 #: media/mimetypes/cdrom_encrypted_unlocked.desktop:7
@@ -268,7 +268,7 @@ msgstr "Meu computador"
 #. Comment
 #: media/mimetypes/mydocuments.desktop:6
 msgid "My Documents"
-msgstr "Pasta de documentos"
+msgstr "Meus documentos"
 
 #. Comment
 #: media/mimetypes/mynetworkplaces.desktop:6
@@ -361,7 +361,7 @@ msgstr "Página de propriedades da mídia"
 #: media/propsdlgplugin/media_propsdlgplugin.desktop:8
 msgid "Konqueror properties dialog plugin to configure mount behaviour"
 msgstr ""
-"Plug-in da janela de propriedades do Konqueror para configurar o "
+"Plug-in da caixa de diálogo de propriedades do Konqueror para configurar o "
 "comportamento de montagem"
 
 #. Name
@@ -462,7 +462,7 @@ msgstr "Locais remotos"
 #. Name
 #: system/entries/users.desktop:6
 msgid "Users Folders"
-msgstr "Pastas do usuários"
+msgstr "Pastas dos usuários"
 
 #. Name
 #: system/kdedmodule/systemdirnotify.desktop:4
@@ -511,7 +511,7 @@ msgstr "Imagens"
 #. Name
 #: thumbnail/textthumbnail.desktop:4
 msgid "Text Files"
-msgstr "Arquivos texto"
+msgstr "Arquivos de texto"
 
 #. Comment
 #: thumbnail/thumbcreator.desktop:5
@@ -533,7 +533,7 @@ msgstr "lixeira;propriedades;tamanho;limites;apagar"
 #: trash/tdefile-plugin/tdefile_trash.desktop:4
 #: trash/tdefile-plugin/tdefile_trash_system.desktop:4
 msgid "Trash File Info"
-msgstr "Informações do arquivo da lixeira"
+msgstr "Informações de arquivo da lixeira"
 
 #. Description
 #: fish/fish.protocol:14
@@ -558,4 +558,4 @@ msgstr "Um tdeioslave para o sftp"
 #. ExtraNames
 #: trash/trash.protocol:25
 msgid "Original Path,Deletion Date"
-msgstr "Caminho original,data da remoção"
+msgstr "Caminho original,Data da exclusão"

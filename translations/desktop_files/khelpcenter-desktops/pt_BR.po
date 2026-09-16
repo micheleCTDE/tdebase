@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-06-05 18:15+0000\n"
-"PO-Revision-Date: 2026-09-07 23:13+0000\n"
+"PO-Revision-Date: 2026-09-16 20:59+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/khelpcenter-desktop-files/pt_BR/>\n"
@@ -35,7 +35,7 @@ msgstr "Geração de índice"
 #. Keywords
 #: htmlsearch/htmlsearch.desktop:16
 msgid "Help;HTML;Search;Index;htdig;htsearch;htmerge;Scope;Language;"
-msgstr "Ajuda;HTML;procurar;índice;htdig;htsearch;htmerge;escopo;idioma;"
+msgstr "Ajuda;HTML;pesquisar;índice;htdig;htsearch;htmerge;escopo;idioma;"
 
 #. Name
 #: kcmhelpcenter.desktop:13

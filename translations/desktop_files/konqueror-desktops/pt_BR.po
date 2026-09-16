@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: 2026-09-07 23:15+0000\n"
+"PO-Revision-Date: 2026-09-16 21:01+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/konqueror-desktop-files/pt_BR/>\n"
@@ -177,7 +177,7 @@ msgstr "Plug-in de codificação remota para o Konqueror"
 #. Name
 #: shellcmdplugin/kshellcmdplugin.desktop:15
 msgid "Run Command"
-msgstr "Plug-in do shell"
+msgstr "Executar comando"
 
 #. Comment
 #: shellcmdplugin/kshellcmdplugin.desktop:17

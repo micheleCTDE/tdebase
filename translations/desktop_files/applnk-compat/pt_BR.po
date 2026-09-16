@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:16+0000\n"
-"PO-Revision-Date: 2026-08-12 20:56+0000\n"
+"PO-Revision-Date: 2026-09-16 20:55+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/applnk-compat/pt_BR/>\n"
@@ -25,7 +25,7 @@ msgstr "Laptop"
 #. Name
 #: email.desktop:10
 msgid "Email"
-msgstr "E-Mail"
+msgstr "E-mail"
 
 #. Comment
 #: email.desktop:11
@@ -44,8 +44,8 @@ msgstr ""
 "E-mail;correio;mensagem;endereço de e-mail;endereço;servidor de "
 "e-mail;IMAP;POP3;caixa de correio local;caixa de correio;informações do "
 "usuário;endereço de resposta;informações de servidor;nome do "
-"usuário;senhas;máquina;perfil atual;perfil;organização;máquina de entrada;"
-"máquina de saída;cliente de e-mail;"
+"usuário;senhas;host;perfil atual;perfil;organização;host de entrada;host de "
+"saída;cliente de e-mail;"
 
 #. Name
 #: kcmkonq.desktop:2

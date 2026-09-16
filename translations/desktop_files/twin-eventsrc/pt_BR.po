@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-25 21:20+0200\n"
-"PO-Revision-Date: 2026-09-14 21:37+0000\n"
+"PO-Revision-Date: 2026-09-16 21:04+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/twin-events/pt_BR/>\n"
@@ -245,12 +245,12 @@ msgstr "Nova janela"
 #. Name
 #: eventsrc:125
 msgid "Delete Window"
-msgstr "Remover janela"
+msgstr "Excluir janela"
 
 #. Comment
 #: eventsrc:126
 msgid "Delete window"
-msgstr "Remover janela"
+msgstr "Excluir janela"
 
 #. Name
 #: eventsrc:129
@@ -355,7 +355,7 @@ msgstr "Aparece uma janela transiente (um diálogo)"
 #. Name
 #: eventsrc:189
 msgid "Delete Dialog"
-msgstr "Remover diálogo"
+msgstr "Excluir diálogo"
 
 #. Comment
 #: eventsrc:190

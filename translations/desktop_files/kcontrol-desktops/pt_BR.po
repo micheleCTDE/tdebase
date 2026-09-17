@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: 2026-09-16 20:59+0000\n"
+"PO-Revision-Date: 2026-09-17 00:29+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kcontrol-desktop-files/pt_BR/>\n"
@@ -1694,7 +1694,7 @@ msgstr "Fontes"
 #. Comment
 #: fonts/fonts.desktop:14
 msgid "Font settings"
-msgstr "Configuraçõess de fontes"
+msgstr "Configurações de fontes"
 
 #. Keywords
 #: fonts/fonts.desktop:16
@@ -2600,7 +2600,7 @@ msgstr "Estilo"
 msgid ""
 "Allows the manipulation of widget behavior and changing the Style for TDE"
 msgstr ""
-"Permite a manipulação do comportamente de widgets e a escolha do estilo "
+"Permite a manipulação do comportamento de widgets e a escolha do estilo "
 "usado pelo TDE"
 
 #. Keywords

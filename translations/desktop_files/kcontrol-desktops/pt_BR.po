@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: 2026-09-07 23:13+0000\n"
+"PO-Revision-Date: 2026-09-17 00:29+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kcontrol-desktop-files/pt_BR/>\n"
@@ -1695,7 +1695,7 @@ msgstr "Fontes"
 #. Comment
 #: fonts/fonts.desktop:14
 msgid "Font settings"
-msgstr "Configuraçõess de fontes"
+msgstr "Configurações de fontes"
 
 #. Keywords
 #: fonts/fonts.desktop:16
@@ -2208,7 +2208,7 @@ msgstr "Modifica a localização onde importantes arquivos devem ser armazenados
 #: konq/desktoppath.desktop:15
 msgid "konqueror;filemanager;paths;desktop;directories;autostart;"
 msgstr ""
-"konqueror;gerenciador de arquivos; caminhos;área de trabalho;pastas;auto-"
+"konqueror;gerenciador de arquivos; caminhos;área de trabalho;diretórios;auto-"
 "início;"
 
 #. Comment
@@ -2268,7 +2268,7 @@ msgstr ""
 msgid "konqueror;filemanager;previews;file previews;maximum size;"
 msgstr ""
 "konqueror;gerenciador de arquivos;pré-visualização;pré-visualizações de "
-"arquivos;tamanho máximo;previsões;"
+"arquivos;tamanho máximo;pré-visualizações;"
 
 #. Name
 #: konqhtml/tdehtml_behavior.desktop:11
@@ -2446,7 +2446,7 @@ msgstr "Informações sobre rede"
 #: performance/kcmkonqyperformance.desktop:11
 #: performance/kcmperformance.desktop:11
 msgid "Performance"
-msgstr "Perfomance"
+msgstr "Desempenho"
 
 #. Comment
 #: performance/kcmkonqyperformance.desktop:13
@@ -2600,7 +2600,7 @@ msgstr "Estilo"
 msgid ""
 "Allows the manipulation of widget behavior and changing the Style for TDE"
 msgstr ""
-"Permite a manipulação do comportamente de widgets e a escolha do estilo "
+"Permite a manipulação do comportamento de widgets e a escolha do estilo "
 "usado pelo TDE"
 
 #. Keywords

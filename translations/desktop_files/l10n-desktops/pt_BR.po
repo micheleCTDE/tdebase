@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-05-16 18:21+0000\n"
-"PO-Revision-Date: 2026-09-14 21:30+0000\n"
+"PO-Revision-Date: 2026-09-16 21:02+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/l10n-desktop-files/pt_BR/>\n"
@@ -140,7 +140,7 @@ msgstr "Antigua e Barbuda"
 #. Name
 #: ai/entry.desktop:2
 msgid "Anguilla"
-msgstr "Anguilla"
+msgstr "Anguila"
 
 #. Name
 #: al/entry.desktop:2
@@ -230,7 +230,7 @@ msgstr "Bulgária"
 #. Name
 #: bh/entry.desktop:2
 msgid "Bahrain"
-msgstr "Bahrain"
+msgstr "Bahrein"
 
 #. Name
 #: bi/entry.desktop:2
@@ -240,7 +240,7 @@ msgstr "Burundi"
 #. Name
 #: bj/entry.desktop:2
 msgid "Benin"
-msgstr "Benin"
+msgstr "Benim"
 
 #. Name
 #: bm/entry.desktop:2

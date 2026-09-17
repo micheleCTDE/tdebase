@@ -72,7 +72,6 @@ public slots: // signals incoming from TEWidget
 
 signals:
 
-  void programBracketedPasteModeChanged(bool);
   void changeTitle(int,const TQString&);
 
 public:

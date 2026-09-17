@@ -96,6 +96,7 @@ signals:
   void notifySessionState(int state);
   void zmodemDetected();
   void changeTabTextColor(int color);
+  void programBracketedPasteModeChanged(bool bracketedPasteMode);
 
 public:
 
@@ -109,6 +110,7 @@ public:
 
   virtual void setConnect(bool r);
   bool isConnected() { return connected; }
+  bool programBracketedPasteMode() const { return m_bracketedPasteMode; }
   
   bool utf8() { return m_codec->mibEnum() == 106; }
 
@@ -149,6 +151,7 @@ protected:
 private slots: // triggered by timer
 
   void showBulk();
+  void bracketedPasteModeChanged(bool bracketedPasteMode);
 
 private:
 
@@ -161,6 +164,7 @@ private:
   TQTimer bulk_timer1;
   TQTimer bulk_timer2;
   
+  bool   m_bracketedPasteMode;
   int    m_findPos;
 };
 

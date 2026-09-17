@@ -1818,11 +1818,8 @@ void TEWidget::emitSelection(bool useXselection,bool appendReturn)
       text.prepend("\033[200~");
       text.append("\033[201~");
     }
-  }
-  if(appendReturn)
-    text.append("\r");
-  if ( ! text.isEmpty() )
-  {
+    if(appendReturn)
+      text.append("\r");
     TQKeyEvent e(TQEvent::KeyPress, 0,-1,0, text);
     emit keyPressedSignal(&e); // expose as a big fat keypress event
     emit clearSelectionSignal();

@@ -111,7 +111,6 @@ void Vt102Emulation::changeGUI(TEWidget* newgui)
                         this, TQ_SLOT(sendString(const char*)));
   }
   TEmulation::changeGUI(newgui);
-  emit programBracketedPasteModeChanged(getMode(MODE_BracketedPaste));
   TQObject::connect(gui,TQ_SIGNAL(mouseSignal(int,int,int)),
                    this,TQ_SLOT(sendMouseEvent(int,int,int)));
   TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),

@@ -107,6 +107,7 @@ TEmulation::TEmulation(TEWidget* w)
   m_codec(0),
   decoder(0),
   keytrans(0),
+  m_bracketedPasteMode(false),
   m_findPos(-1)
 {
 
@@ -116,8 +117,18 @@ TEmulation::TEmulation(TEWidget* w)
 
   TQObject::connect(&bulk_timer1, TQ_SIGNAL(timeout()), this, TQ_SLOT(showBulk()) );
   TQObject::connect(&bulk_timer2, TQ_SIGNAL(timeout()), this, TQ_SLOT(showBulk()) );
+  TQObject::connect(this, TQ_SIGNAL(programBracketedPasteModeChanged(bool)),
+                   this, TQ_SLOT(bracketedPasteModeChanged(bool)));
   connectGUI();
   setKeymap(0); // Default keymap
+}
+
+/*!
+*/
+
+void TEmulation::bracketedPasteModeChanged(bool bracketedPasteMode)
+{
+  m_bracketedPasteMode = bracketedPasteMode;
 }
 
 /*!

@@ -106,6 +106,8 @@ TESession::TESession(TEWidget* _te, const TQString &_term, ulong _winId, const T
 
   connect( em, TQ_SIGNAL( changeTabTextColor( int ) ),
            this, TQ_SLOT( changeTabTextColor( int ) ) );
+  connect( em, TQ_SIGNAL( programBracketedPasteModeChanged(bool) ),
+           te, TQ_SLOT( setBracketedPasteMode(bool) ) );
 
   //kdDebug(1211)<<"TESession ctor() done"<<endl;
 }
@@ -169,6 +171,10 @@ void TESession::changeWidget(TEWidget* w)
                    this,TQ_SLOT(onContentSizeChange(int,int)));
   TQObject::connect(te,TQ_SIGNAL(changedFontMetricSignal(int,int)),
                    this,TQ_SLOT(onFontMetricChange(int,int)));
+  TQObject::connect(em,TQ_SIGNAL(programBracketedPasteModeChanged(bool)),
+                   te,TQ_SLOT(setBracketedPasteMode(bool)));
+  // Synchronize the new widget with the current emulation state.
+  te->setBracketedPasteMode(em->programBracketedPasteMode());
 }
 
 void TESession::setProgram( const TQString &_pgm, const TQStrList &_args )

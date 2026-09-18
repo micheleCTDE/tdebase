@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: 2026-09-17 00:29+0000\n"
+"PO-Revision-Date: 2026-09-18 22:52+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kcontrol-desktop-files/pt_BR/>\n"
@@ -2497,8 +2497,8 @@ msgstr "Redimensiona e rotaciona a sua tela"
 #: randr/randr.desktop:13
 msgid "resize;rotate;display;color;depth;size;horizontal;vertical;"
 msgstr ""
-"redimensionar;rotacionar;display;cor;produndidade;tamanho;horizontal;"
-"vertical;"
+"redimensionar;rotacionar;display;cor;profundidade;tamanho;horizontal;vertical"
+";"
 
 #. Name
 #: randr/tderandrtray-autostart.desktop:2 randr/tderandrtray.desktop:2

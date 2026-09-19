@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: 2026-09-16 21:00+0000\n"
+"PO-Revision-Date: 2026-09-19 02:03+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/khotkeys-data/pt_BR/>\n"
@@ -262,7 +262,9 @@ msgstr "Ação_simples"
 #: printscreen.khotkeys:41
 msgid ""
 "Launches KSnapShot in window capture mode when ALT+PrintScrn is pressed.\n"
-msgstr "Lança o KSnapShot quando PrintScrn é pressionada.\n"
+msgstr ""
+"Inicia o KSnapShot no modo de captura de janela quando ALT+PrintScrn é "
+"pressionado.\n"
 
 #. Name
 #: printscreen.khotkeys:43

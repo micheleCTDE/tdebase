@@ -86,8 +86,8 @@ namespace Konsole
 Vt102Emulation::Vt102Emulation(TEWidget* gui) : TEmulation(gui)
 {
   //kdDebug(1211)<<"Vt102Emulation ctor() connecting"<<endl;
-  TQObject::connect(gui,TQ_SIGNAL(mouseSignal(int,int,int)),
-                   this,TQ_SLOT(sendMouseEvent(int,int,int)));
+  TQObject::connect(gui,TQ_SIGNAL(mouseSignal(int,int,int,int)),
+                   this,TQ_SLOT(sendMouseEvent(int,int,int,int)));
   TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
 		   this, TQ_SLOT(sendString(const char*)));
   //kdDebug(1211)<<"Vt102Emulation ctor() initToken..."<<endl;
@@ -105,14 +105,14 @@ void Vt102Emulation::changeGUI(TEWidget* newgui)
   if (static_cast<TEWidget *>( gui )==newgui) return;
 
   if ( gui ) {
-    TQObject::disconnect(gui,TQ_SIGNAL(mouseSignal(int,int,int)),
-                        this,TQ_SLOT(sendMouseEvent(int,int,int)));
+    TQObject::disconnect(gui,TQ_SIGNAL(mouseSignal(int,int,int,int)),
+                        this,TQ_SLOT(sendMouseEvent(int,int,int,int)));
     TQObject::disconnect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
                         this, TQ_SLOT(sendString(const char*)));
   }
   TEmulation::changeGUI(newgui);
-  TQObject::connect(gui,TQ_SIGNAL(mouseSignal(int,int,int)),
-                   this,TQ_SLOT(sendMouseEvent(int,int,int)));
+  TQObject::connect(gui,TQ_SIGNAL(mouseSignal(int,int,int,int)),
+                   this,TQ_SLOT(sendMouseEvent(int,int,int,int)));
   TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
 		   this, TQ_SLOT(sendString(const char*)));
 }
@@ -784,6 +784,11 @@ switch( N )
     case token_csi_pr('s', 1003) :         saveMode      (MODE_Mouse1000); break; //XTERM
     case token_csi_pr('r', 1003) :      restoreMode      (MODE_Mouse1000); break; //XTERM
 
+    case token_csi_pr('h', 1006) :          setMode      (MODE_Mouse1006); break; //XTERM
+    case token_csi_pr('l', 1006) :        resetMode      (MODE_Mouse1006); break; //XTERM
+    case token_csi_pr('s', 1006) :         saveMode      (MODE_Mouse1006); break; //XTERM
+    case token_csi_pr('r', 1006) :      restoreMode      (MODE_Mouse1006); break; //XTERM
+
     case token_csi_pr('h', 1047) :          setMode      (MODE_AppScreen); break; //XTERM
     case token_csi_pr('l', 1047) : screen[1]->clearEntireScreen(); resetMode(MODE_AppScreen); break; //XTERM
     case token_csi_pr('s', 1047) :         saveMode      (MODE_AppScreen); break; //XTERM
@@ -934,17 +939,20 @@ void Vt102Emulation::reportAnswerBack()
     when gui->setMouseMarks is set via setMode(MODE_Mouse1000).
 
     `x',`y' are 1-based.
-    `ev' (event) indicates the button pressed (0-2)
-                 or a general mouse release (3).
+    `cb' contains the xterm button and modifier value.
+    `eventType' indicates a press (0), motion (1), or release (2).
 */
 
-void Vt102Emulation::sendMouseEvent( int cb, int cx, int cy )
-{ char tmp[20];
+void Vt102Emulation::sendMouseEvent( int cb, int cx, int cy, int eventType )
+{ char tmp[64];
   if (!connected || cx<1 || cy<1) return;
-  // normal buttons are passed as 0x20 + button,
-  // mouse wheel (buttons 4,5) as 0x5c + button
-  if (cb >= 4) cb += 0x3c;
-  sprintf(tmp,"\033[M%c%c%c",cb+0x20,cx+0x20,cy+0x20);
+  if (getMode(MODE_Mouse1006))
+    sprintf(tmp,"\033[<%d;%d;%d%c",cb,cx,cy,eventType == 2 ? 'm' : 'M');
+  else
+  {
+    if (eventType == 2) cb = (cb & ~3) | 3;
+    sprintf(tmp,"\033[M%c%c%c",cb+0x20,cx+0x20,cy+0x20);
+  }
   sendString(tmp);
 }
 
@@ -1192,6 +1200,7 @@ void Vt102Emulation::restoreCursor()
 void Vt102Emulation::resetModes()
 {
   resetMode(MODE_Mouse1000); saveMode(MODE_Mouse1000);
+  resetMode(MODE_Mouse1006); saveMode(MODE_Mouse1006);
   resetMode(MODE_AppScreen); saveMode(MODE_AppScreen);
   resetMode(MODE_BracketedPaste); saveMode(MODE_BracketedPaste);
   // here come obsolete modes
@@ -1206,7 +1215,10 @@ void Vt102Emulation::setMode(int m)
   m_currentModes.mode[m] = true;
   switch (m)
   {
-    case MODE_Mouse1000 : if (connected) gui->setMouseMarks(false);
+    case MODE_Mouse1000 :
+    case MODE_Mouse1006 :
+      if (connected)
+        gui->setMouseMarks(false);
     break;
 
     case MODE_AppScreen : screen[1]->clearSelection();
@@ -1228,7 +1240,11 @@ void Vt102Emulation::resetMode(int m)
   m_currentModes.mode[m] = false;
   switch (m)
   {
-    case MODE_Mouse1000 : if (connected) gui->setMouseMarks(true);
+    case MODE_Mouse1000 :
+    case MODE_Mouse1006 :
+      if (connected)
+        gui->setMouseMarks(!(getMode(MODE_Mouse1000) ||
+                             getMode(MODE_Mouse1006)));
     break;
 
     case MODE_AppScreen : screen[0]->clearSelection();
@@ -1274,6 +1290,10 @@ void Vt102Emulation::setConnect(bool c)
       setMode(MODE_Mouse1000);
     else
       resetMode(MODE_Mouse1000);
+    if (getMode(MODE_Mouse1006))
+      setMode(MODE_Mouse1006);
+    else
+      resetMode(MODE_Mouse1006);
 #if defined(HAVE_XKB)
     if (m_holdScreen)
       scrolllock_set_on();

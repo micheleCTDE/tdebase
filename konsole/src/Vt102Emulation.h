@@ -32,9 +32,10 @@
 #define MODE_AppCuKeys (MODES_SCREEN+1)
 #define MODE_AppKeyPad (MODES_SCREEN+2)
 #define MODE_Mouse1000 (MODES_SCREEN+3)
-#define MODE_Ansi      (MODES_SCREEN+4)
-#define MODE_BracketedPaste (MODES_SCREEN+5)
-#define MODE_total     (MODES_SCREEN+6)
+#define MODE_Mouse1006 (MODES_SCREEN+4)
+#define MODE_Ansi      (MODES_SCREEN+5)
+#define MODE_BracketedPaste (MODES_SCREEN+6)
+#define MODE_total     (MODES_SCREEN+7)
 
 namespace Konsole
 {
@@ -68,7 +69,7 @@ public:
 
 public slots: // signals incoming from TEWidget
 
-  void sendMouseEvent(int cb, int cx, int cy);
+  void sendMouseEvent(int cb, int cx, int cy, int eventType);
 
 signals:
 

@@ -131,6 +131,23 @@ extern bool argb_visual; // declared in main.cpp and konsole_part.cpp
 namespace Konsole
 {
 
+static int mouseButton(int button, TQt::ButtonState state)
+{
+  if (button == 4)
+    button = 64;
+  else if (button == 5)
+    button = 65;
+
+  if (state & TQt::ShiftButton)
+    button |= 4;
+  if (state & (TQt::AltButton | TQt::MetaButton))
+    button |= 8;
+  if (state & TQt::ControlButton)
+    button |= 16;
+
+  return button;
+}
+
 bool draw_translucent_background_colors = false;	// FIXME move to a GUI configuration setting
 
 // scroll increment used when dragging selection at top/bottom of window.
@@ -1313,7 +1330,7 @@ void TEWidget::mousePressEvent(TQMouseEvent* ev)
       }
       else
       {
-        emit mouseSignal( 0, (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue() );
+        emit mouseSignal( mouseButton(0, ev->state()), (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 0 );
       }
     }
   }
@@ -1322,7 +1339,7 @@ void TEWidget::mousePressEvent(TQMouseEvent* ev)
     if ( mouse_marks || (!mouse_marks && (ev->state() & ShiftButton)) )
       emitSelection(true,ev->state() & ControlButton);
     else
-      emit mouseSignal( 1, (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue() );
+      emit mouseSignal( mouseButton(1, ev->state()), (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 0 );
   }
   else if ( ev->button() == TQt::RightButton )
   {
@@ -1331,7 +1348,7 @@ void TEWidget::mousePressEvent(TQMouseEvent* ev)
       emit configureRequest( this, ev->state()&(ShiftButton|ControlButton), ev->x(), ev->y() );
     }
     else
-      emit mouseSignal( 2, (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue() );
+      emit mouseSignal( mouseButton(2, ev->state()), (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 0 );
   }
 }
 
@@ -1579,9 +1596,9 @@ void TEWidget::mouseReleaseEvent(TQMouseEvent* ev)
       int    tLy = tL.y();
 
       if (!mouse_marks && !(ev->state() & ShiftButton))
-        emit mouseSignal( 3, // release
+        emit mouseSignal( mouseButton(0, ev->state()), // left button release
                         (ev->x()-tLx-bX)/font_w + 1,
-                        (ev->y()-tLy-bY)/font_h + 1 +scrollbar->value() -scrollbar->maxValue());
+                        (ev->y()-tLy-bY)/font_h + 1 +scrollbar->value() -scrollbar->maxValue(), 2);
       releaseMouse();
     }
     dragInfo.state = diNone;
@@ -1592,7 +1609,9 @@ void TEWidget::mouseReleaseEvent(TQMouseEvent* ev)
     int    tLx = tL.x();
     int    tLy = tL.y();
 
-    emit mouseSignal( 3, (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue() );
+    emit mouseSignal( mouseButton(ev->button() == TQt::MidButton ? 1 : 2, ev->state()),
+                      (ev->x()-tLx-bX)/font_w +1,
+                      (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 2 );
     releaseMouse();
   }
 }
@@ -1611,7 +1630,7 @@ void TEWidget::mouseDoubleClickEvent(TQMouseEvent* ev)
   {
     // Send just _ONE_ click event, since the first click of the double click
     // was already sent by the click handler!
-    emit mouseSignal( 0, pos.x()+1, pos.y()+1 +scrollbar->value() -scrollbar->maxValue() ); // left button
+    emit mouseSignal( mouseButton(0, ev->state()), pos.x()+1, pos.y()+1 +scrollbar->value() -scrollbar->maxValue(), 0 ); // left button
     return;
   }
 
@@ -1694,7 +1713,7 @@ void TEWidget::wheelEvent( TQWheelEvent* ev )
     int    tLx = tL.x();
     int    tLy = tL.y();
     TQPoint pos = TQPoint((ev->x()-tLx-bX)/font_w,(ev->y()-tLy-bY)/font_h);
-    emit mouseSignal( ev->delta() > 0 ? 4 : 5, pos.x() + 1, pos.y() + 1 +scrollbar->value() -scrollbar->maxValue() );
+    emit mouseSignal( mouseButton(ev->delta() > 0 ? 4 : 5, ev->state()), pos.x() + 1, pos.y() + 1 +scrollbar->value() -scrollbar->maxValue(), 0 );
   }
 }
 

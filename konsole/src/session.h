@@ -53,7 +53,7 @@ public:
   TEWidget* widget() { return te; }
   ~TESession();
 
-  void        setConnect(bool r);  // calls setListenToKeyPress(r)
+  void        setConnect(bool c);  // calls setListenToKeyPress(r)
   void        setListenToKeyPress(bool l);
   TEmulation* getEmulation();      // to control emulation
   bool        isSecure();

@@ -26,140 +26,263 @@
 #include "TEmulation.h"
 #include <stdio.h>
 
-//
-
+// DEC private modes
 #define MODE_AppScreen (MODES_SCREEN+0)
-#define MODE_AppCuKeys (MODES_SCREEN+1)
+#define MODE_AppCuKeys (MODES_SCREEN+1) // Application cursor keys (DECCKM)
 #define MODE_AppKeyPad (MODES_SCREEN+2)
-#define MODE_Mouse1000 (MODES_SCREEN+3)
-#define MODE_Mouse1006 (MODES_SCREEN+4)
-#define MODE_Ansi      (MODES_SCREEN+5)
-#define MODE_BracketedPaste (MODES_SCREEN+6)
+#define MODE_Mouse1000 (MODES_SCREEN+3) // Send mouse X,Y position on press and release
+#define MODE_Mouse1006 (MODES_SCREEN+4) // Xterm-style extended coordinates
+#define MODE_Ansi      (MODES_SCREEN+5) // Use US Ascii for character sets G0-G3 (DECANM)
+#define MODE_BracketedPaste (MODES_SCREEN+6) // Xterm-style bracketed paste mode
 #define MODE_total     (MODES_SCREEN+7)
 
 namespace Konsole
 {
 
-struct TerminalState
-{
-  bool mode[MODE_total];
-};
-
-struct CharCodes
-{
-  // coding info
-  char charset[4]; //
-  int  cu_cs;      // actual charset.
-  bool graphic;    // Some VT100 tricks
-  bool pound  ;    // Some VT100 tricks
-  bool sa_graphic; // saved graphic
-  bool sa_pound;   // saved pound
-};
-
+/**
+ * Provides an xterm compatible terminal emulation based on the DEC VT102 terminal.
+ * A full description of this terminal can be found at https://vt100.net/docs/vt102-ug/
+ *
+ * This class puts together the screens, the pty and the widget to a
+ * complete terminal emulation. Beside combining it's componentes, it
+ * handles the emulations's protocol.
+ *
+ * Various additional xterm escape sequences are supported.
+ * See https://invisible-island.net/xterm/ctlseqs/ctlseqs.html for a description
+ * of xterm's escape sequences.
+ */
 class Vt102Emulation : public TEmulation
-{ TQ_OBJECT
+{
+    TQ_OBJECT
 
-public:
+  public:
 
-  Vt102Emulation(TEWidget* gui);
-  void changeGUI(TEWidget* newgui);
-  ~Vt102Emulation();
+    Vt102Emulation(TEWidget *gui);
+    ~Vt102Emulation() override {}
 
-  virtual void doKeyPress(TQKeyEvent*);
+    /**
+     * Replace the associated GUI widget
+     * @param newgui the new GUI widget
+     */
+    void changeGUI(TEWidget *newgui);
 
-public slots: // signals incoming from TEWidget
+    virtual void doKeyPress(TQKeyEvent*);
 
-  void sendMouseEvent(int cb, int cx, int cy, int eventType);
+    /**
+     * Clears the screen.
+     */
+    void clearEntireScreen() { scr->clearEntireScreen(); }
 
-signals:
+    /** Resets the state of the terminal. */
+    void reset();
 
-  void changeTitle(int,const TQString&);
+    /** Sets the connection state of the terminal. */
+    void setConnect(bool c);
 
-public:
+    char eraseChar();
 
-  void clearEntireScreen();
-  void reset();
+  signals:
+    /**
+     * Emitted to request change to properties like title, icon or others.
+     */
+    void changeTitle(int, const TQString&);
 
-  void receiveChars(int cc);
-public slots:
-  void sendString(const char *);
+  public slots:
+    /**
+     * Converts information about a mouse event into an xterm-compatible escape
+     * sequence and emits the character sequence via sendString().
+     * @p buttons reports the active mouse buttons
+     * @p column and @p line are 1-based indexes.
+     * @p eventType indicates a press (0), motion (1), or release (2).
+     */
+    void sendMouseEvent(int buttons, int column, int line, int eventType);
 
-public:
+    /**
+     * Emits a sequence of characters through a TQt signal
+     * @param s the sequence to emit
+     */
+    void sendString(const char *s);
 
-  bool getMode    (int m);
+  protected:
+    // reimplemented from Emulation
 
-  void setMode    (int m);
-  void resetMode  (int m);
-  void saveMode   (int m);
-  void restoreMode(int m);
-  void resetModes();
+    /** Sets (enables) the specified screen @p m. */
+    void setMode(int m) override;
 
-  void setConnect(bool r);
-  
-  char eraseChar();
+    /** Resets (clears) the specified screen @p m. */
+    void resetMode(int m) override;
 
-private:
+    /**
+     * Processes an incoming unicode character. See TEmulation::onRcvBlock()
+     * @p cc A unicode character code.
+     */
+    void receiveChars(int cc) override;
 
-  void resetTokenizer();
+  private:
+    /** Returns whether the specified emulation @p m mode is enabled or not. */
+    bool getMode(int m) { return m_currentModes.mode[m]; }
+
+    /**
+     * Saves the state of the specified emulation @p m mode.
+     * It can be restored using restoreMode().
+     */
+    void saveMode(int m) { m_savedModes.mode[m] = m_currentModes.mode[m]; }
+
+    /** Restores the state of an emulation @p m mode saved by calling saveMode(). */
+    void restoreMode(int m);
+
+    /** Resets the state of the emulation modes. */
+    void resetModes();
+
+    /** Report a decoding error while processing input. */
+    void reportDecodingError();
+
+    /**
+     * Process a given token.
+     * The values of @p p and q depends on the token being processed.
+     */
+    void processToken(int code, int p, int q);
+
+    /** Initializes the tokenizer. */
+    void initTokenizer();
+
+    /** Resets the tokenizer. */
+    void resetTokenizer();
+
+    /** Adds the @p cc character to the current token. */
+    void addToCurrentToken(int cc);
+
+    /** Adds the @p digit to the current argument. */
+    void addDigit(int digit);
+
+    /** Adds a new parameter to the current escape sequence being processed. */
+    void addArgument();
+
+    /** Adds a new sub parameter to the current escape sequence being processed. */
+    void addSubParam();
+
+    /** Process an OSC escape sequence. */
+    void OSC_sequence_handler();
+
+    /** Sets the scroll lock status to @p lock. */
+    void scrollLock(const bool lock);
+
+    /** Toggle scroll lock status. */
+    void toggleScrollLock() { scrollLock(!m_scrollLock); }
+
+    /** Applies charset to the specific @p c character. */
+    unsigned short applyCharset(unsigned short c);
+
+    /**
+     * Sets the charset for both screens.
+     * @param n The charset index to set
+     * @param cs The charset to use
+     */
+    void setCharset(int n, int cs);
+
+    /**
+     * Selects the charset to use for the current screen.
+     * @param n The charset index to use
+     */
+    void useCharset(int n);
+
+    /**
+     * Sets the charset for both screens and select the one
+     * to use for the current screen.
+     * @param n The charset index to use
+     * @param cs The charset to use
+     */
+    void setAndUseCharset(int n, int cs);
+
+    /** Saves the cursor position and charset settings. */
+    void saveCursor();
+
+    /** Restores the cursor position and charset settings. */
+    void restoreCursor();
+
+    /** Resets the charset for the given @p screen. */
+    void resetCharset(int scrno);
+
+    /**
+     * Sets the margins for scrolling the screens.
+     * @param top The top line of the new scrolling margin.
+     * @param bot The bottom line of the new scrolling margin.
+     */
+    void setMargins(int top, int bot);
+
+    /** Reports the primary device attributes. */
+    void reportTerminalType();
+
+    /** Reports the secondary device attributes. */
+    void reportSecondaryAttributes();
+
+    /** Reports the device status. */
+    void reportStatus();
+
+    /** Reports the 'answer back' string. */
+    void reportAnswerBack();
+
+    /** Reports the cursor position. */
+    void reportCursorPosition();
+
+    /** Reports the terminal parameters. */
+    void reportTerminalParms(int p);
+
+    //-------------------
+    // class members
+    //-------------------
+
 #define MAXPBUF 80
-  void addToCurrentToken(int cc);
-  int m_tokenBuffer[MAXPBUF]; //FIXME: overflow?
-  int m_tokenBufferPos;
 #define MAXARGS 16
-  void addDigit(int dig);
-  void addArgument();
-  void addSubParam();
 
-  struct SubParam
-  {
-    int value[MAXARGS];
-    int count;
-  };
+    int m_tokenBuffer[MAXPBUF];
+    int m_tokenBufferPos;
 
-  struct Param
-  {
-    int value[MAXARGS];
-    int count;
-    SubParam sub[MAXARGS];
-  } params;
+    struct SubParam
+    {
+      int value[MAXARGS];
+      int count;
+    };
 
-  void initTokenizer();
-  int m_charClass[256];
+    struct Param
+    {
+      int value[MAXARGS];
+      int count;
+      SubParam sub[MAXARGS];
+    } m_params;
 
-  void scan_buffer_report(); //FIXME: rename
-  void reportDecodingError();   //FIXME: rename
+    // Set of flags for each of the ASCII characters which indicates
+    // what category they fall into (printable character, control, digit etc.)
+    // for the purposes of decoding terminal output
+    int m_charClass[256];
 
-  void processToken(int code, int p, int q);
-  void OSC_sequence_handler();
+    struct CharCodes
+    {
+      // coding info
+      char charset[4]; //
+      int  cu_cs;      // actual charset.
+      bool graphic;    // Some VT100 tricks
+      bool pound  ;    // Some VT100 tricks
+      bool sa_graphic; // saved graphic
+      bool sa_pound;   // saved pound
+    };
+    CharCodes m_charset[2];
 
-  //
+    class TerminalState
+    {
+      public:
+        // Initializes all modes to false
+        TerminalState()
+        {
+          memset(&mode, 0, MODE_total * sizeof(bool));
+        }
 
-  void reportTerminalType();
-  void reportSecondaryAttributes();
-  void reportStatus();
-  void reportAnswerBack();
-  void reportCursorPosition();
-  void reportTerminalParms(int p);
+        bool mode[MODE_total];
+    };
+    TerminalState m_currentModes;
+    TerminalState m_savedModes;
 
-  void onScrollLock();
-  void scrollLock(const bool lock);
-
-protected:
-
-  unsigned short applyCharset(unsigned short c);
-  void setCharset(int n, int cs);
-  void useCharset(int n);
-  void setAndUseCharset(int n, int cs);
-  void saveCursor();
-  void restoreCursor();
-  void resetCharset(int scrno);
-  void setMargins(int t, int b);
-
-  CharCodes m_charset[2];
-
-  TerminalState m_currentModes;
-  TerminalState m_savedModes;
-  bool m_holdScreen;
+    bool m_scrollLock;
 };
 
 }

@@ -43,7 +43,7 @@ public:
 
   TEmulation(TEWidget* gui);
   virtual void changeGUI(TEWidget* newgui);
-  ~TEmulation();
+  ~TEmulation() override;
 
 public:
   TQSize imageSize();
@@ -99,15 +99,11 @@ signals:
 
 public:
 
-  virtual void receiveChars(int);
-
-  virtual void setMode  (int) = 0;
-  virtual void resetMode(int) = 0;
   void setMetaKeyMode(bool mode) { metaKeyMode = mode; }
 
   virtual void sendString(const char*) = 0;
 
-  virtual void setConnect(bool r);
+  virtual void setConnect(bool c);
   bool isConnected() { return connected; }
   bool programBracketedPasteMode() const { return m_bracketedPasteMode; }
   
@@ -127,6 +123,18 @@ public:
   virtual void reset() =0;
 
 protected:
+  /** Sets (enables) the specified screen @p m. */
+  virtual void setMode  (int) = 0;
+
+  /** Resets (clears) the specified screen @p m. */
+  virtual void resetMode(int) = 0;
+
+  /**
+   * Processes an incoming unicode character. See TEmulation::onRcvBlock()
+   * @p cc A unicode character code.
+   */
+  virtual void receiveChars(int);
+
 
   TQGuardedPtr<TEWidget> gui;
   Screen* scr;         // referes to one `screen'

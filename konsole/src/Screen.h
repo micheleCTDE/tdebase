@@ -237,19 +237,19 @@ class Screen
     /**  Sets or removes a tab stop at the cursor's current column. */
     void changeTabStop(bool set);
 
-    /** Resets (clears) the specified screen @p m. */
+    /** Resets (clears) the specified screen @p m mode. */
     void resetMode(int m);
 
-    /** Sets (enables) the specified screen @p m. */
+    /** Sets (enables) the specified screen @p m mode. */
     void setMode(int m);
 
-    /** Saves the state of the specified screen @p m. It can be restored using restoreMode() */
+    /** Saves the state of the specified screen @p m mode. It can be restored using restoreMode(). */
     void saveMode(int m) { m_saveParm.mode[m] = m_currParm.mode[m]; }
 
-    /** Restores the state of a screen @p m saved by calling saveMode() */
+    /** Restores the state of a screen @p m mode saved by calling saveMode(). */
     void restoreMode(int m) { m_currParm.mode[m] = m_saveParm.mode[m]; }
 
-    /** Returns whether the specified screen @p me is enabled or not .*/
+    /** Returns whether the specified screen @p m mode is enabled or not. */
     bool getMode(int m) const { return m_currParm.mode[m]; }
 
     /**

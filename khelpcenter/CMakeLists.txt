@@ -11,7 +11,9 @@
 
 add_subdirectory( plugins )
 add_subdirectory( pics )
-add_subdirectory( searchhandlers )
+if( WITH_HTDIG )
+  add_subdirectory( searchhandlers )
+endif( WITH_HTDIG )
 
 
 include_directories(

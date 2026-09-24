@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:16+0000\n"
-"PO-Revision-Date: 2026-09-16 20:55+0000\n"
+"PO-Revision-Date: 2026-09-24 13:34+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/applnk-compat/pt_BR/>\n"
@@ -75,7 +75,7 @@ msgstr "Configura definições para as senhas"
 #. Keywords
 #: passwords.desktop:15
 msgid "Passwords;tdesu;Echo characters;Remember passwords;Timeout;"
-msgstr "senhas;tdesu;ecoar caracteres;lembrar senhas;tempo limite; timeout;"
+msgstr "senhas;tdesu;ecoar caracteres;lembrar senhas;tempo limite;"
 
 #. Name
 #: socks.desktop:2
@@ -90,7 +90,7 @@ msgstr "Conta do usuário"
 #. Comment
 #: userinfo.desktop:14
 msgid "Change your account information"
-msgstr "Modifica as informações sobre sua conta"
+msgstr "Altere as informações da sua conta"
 
 #. Keywords
 #: userinfo.desktop:15

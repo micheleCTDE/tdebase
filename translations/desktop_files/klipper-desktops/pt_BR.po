@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-08-21 18:11+0000\n"
-"PO-Revision-Date: 2026-08-12 20:56+0000\n"
+"PO-Revision-Date: 2026-09-24 13:42+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/klipper-desktop-files/pt_BR/>\n"
@@ -35,7 +35,7 @@ msgstr "Ferramenta de área de transferência"
 #. Comment
 #: klipper.desktop:6
 msgid "A cut & paste history utility"
-msgstr "Um utilitário com o histórico de cortar & colar"
+msgstr "Um utilitário com o histórico de recortar e colar"
 
 #. Description
 #: klipperrc.desktop:9
@@ -86,7 +86,7 @@ msgstr "Enviar a URL por e-mail"
 #. Description
 #: klipperrc.desktop:56
 msgid "Launch &Kmail"
-msgstr "Abrir &kmail"
+msgstr "Abrir &KMail"
 
 #. Description
 #: klipperrc.desktop:61

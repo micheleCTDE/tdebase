@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-19 16:24+0200\n"
-"PO-Revision-Date: 2026-09-07 23:14+0000\n"
+"PO-Revision-Date: 2026-09-24 13:42+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kicker-desktop-files/pt_BR/>\n"
@@ -35,12 +35,12 @@ msgstr "Lançador rápido"
 #. Comment
 #: applets/launcher/quicklauncher.desktop:5
 msgid "Directly access your frequently used applications"
-msgstr "Acesso direito à seus aplicativos mais frequentemente usados"
+msgstr "Acesso direto aos seus aplicativos usados com mais frequência"
 
 #. Name
 #: applets/lockout/lockout.desktop:3
 msgid "Lock/Logout Buttons"
-msgstr "Botões de travar/sair"
+msgstr "Botões de bloquear/sair"
 
 #. Comment
 #: applets/lockout/lockout.desktop:5
@@ -70,14 +70,14 @@ msgstr "Miniaplicativo para embutir barras de menu ao painel"
 #. Name
 #: applets/minipager/minipagerapplet.desktop:4
 msgid "Desktop Preview & Pager"
-msgstr "Pager & Pré-visualizador de área de trabalho"
+msgstr "Paginador e pré-visualização da área de trabalho"
 
 #. Comment
 #: applets/minipager/minipagerapplet.desktop:6
 msgid "Preview, manage and switch to multiple virtual desktops"
 msgstr ""
-"Fornece uma pré-visualização, gerencia e alterna entre múltiplos ambientes "
-"de trabalho virtuais"
+"Exibe uma pré-visualização, gerencia e alterna entre várias áreas de "
+"trabalho virtuais"
 
 #. Name
 #: applets/naughty/naughtyapplet.desktop:3
@@ -87,7 +87,7 @@ msgstr "Captura de processos"
 #. Comment
 #: applets/naughty/naughtyapplet.desktop:5
 msgid "Detect and end broken processes which consume too much CPU time"
-msgstr "Detecta e finaliza processos quebrados que consomem muito tempo de CPU"
+msgstr "Detecta e encerra processos defeituosos que consomem muita CPU"
 
 #. Name
 #: applets/run/runapplet.desktop:3
@@ -97,7 +97,7 @@ msgstr "Executar comando"
 #. Comment
 #: applets/run/runapplet.desktop:5
 msgid "Launch single commands without a terminal window"
-msgstr "Abre comandos digitados sem a necessidade de uma janela de terminal"
+msgstr "Executa comandos individuais sem uma janela de terminal"
 
 #. Name
 #: applets/swallow/swallowapplet.desktop:3
@@ -182,7 +182,7 @@ msgstr "Extensão do painel para a barra de tarefas externa"
 #. Name
 #: kicker/buttons/bookmarks.desktop:2
 msgid "Bookmarks Menu"
-msgstr "Menu favoritos"
+msgstr "Menu de favoritos"
 
 #. Comment
 #: kicker/buttons/bookmarks.desktop:4
@@ -249,7 +249,7 @@ msgstr "Painel"
 #. Comment
 #: kicker/core/childpanelextension.desktop:4
 msgid "Child panel extension."
-msgstr "Extensão de painel-filho."
+msgstr "Extensão de painel filho."
 
 #. Comment
 #: kicker/interfaces/kickoffsearchplugin.desktop:5
@@ -274,7 +274,7 @@ msgstr "Localizar"
 #. Comment
 #: menuext/find/find.desktop:4
 msgid "Menu for starting a file or web search"
-msgstr "Menu para iniciar um arquivo ou uma pesquisa web"
+msgstr "Menu para iniciar uma pesquisa de arquivos ou na Web"
 
 #. Name
 #: menuext/find/kfind.desktop:11
@@ -294,8 +294,7 @@ msgstr "Menu de sessões do Kate"
 #. Comment
 #: menuext/kate/katesessionmenu.desktop:4
 msgid "Allows you to open Kate with a specified session, or create a new one"
-msgstr ""
-"Permite que você abra o Kate com uma sessão específica, ou criar uma nova"
+msgstr "Permite abrir o Kate com uma sessão específica ou criar uma nova"
 
 #. Name
 #: menuext/konq-profiles/konquerormenu.desktop:2
@@ -321,12 +320,12 @@ msgstr ""
 #. Name
 #: menuext/prefmenu/prefmenu.desktop:2
 msgid "Trinity Control Center"
-msgstr "Centro de controle"
+msgstr "Centro de Controle do Trinity"
 
 #. Comment
 #: menuext/prefmenu/prefmenu.desktop:4
 msgid "Trinity Control Center modules menu"
-msgstr "Menu dos módulos do centro de controle"
+msgstr "Menu dos módulos do Centro de Controle do Trinity"
 
 #. Name
 #: menuext/recentdocs/recentdocs.desktop:2
@@ -351,7 +350,7 @@ msgstr "Acesso fácil às pastas de rede"
 #. Name
 #: menuext/system/systemmenu.desktop:2
 msgid "System Menu"
-msgstr "Menu sistema"
+msgstr "Menu do sistema"
 
 #. Comment
 #: menuext/system/systemmenu.desktop:4
@@ -376,4 +375,4 @@ msgstr "TOM"
 #. Comment
 #: menuext/tom/tom.desktop:4
 msgid "A task oriented menu system"
-msgstr "Um sistema de menu orientado a tarefa"
+msgstr "Um sistema de menu orientado a tarefas"

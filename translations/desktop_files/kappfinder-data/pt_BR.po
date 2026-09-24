@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:16+0000\n"
-"PO-Revision-Date: 2026-09-19 02:01+0000\n"
+"PO-Revision-Date: 2026-09-24 13:35+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kappfinder-data/pt_BR/>\n"
@@ -45,7 +45,7 @@ msgstr "DDD"
 #. GenericName
 #: Development/ddd.desktop:3
 msgid "Data Display Debugger"
-msgstr "Depurador de dados"
+msgstr "Depurador de exibição de dados"
 
 #. Name
 #: Development/designer.desktop:2
@@ -55,7 +55,7 @@ msgstr "Qt Designer"
 #. GenericName
 #: Development/designer.desktop:3
 msgid "Interface Designer"
-msgstr "Interface do Designer"
+msgstr "Designer de interfaces"
 
 #. Name
 #: Development/dlgedit.desktop:2
@@ -120,7 +120,7 @@ msgstr "Sced"
 #. GenericName
 #: Development/sced.desktop:3
 msgid "Scene Modeler"
-msgstr "Modelador de Cenas"
+msgstr "Modelador de cenas"
 
 #. Name
 #: Games/Arcade/ClanBomber.desktop:2
@@ -146,7 +146,7 @@ msgstr "Frozen Bubble"
 #. GenericName
 #: Games/Arcade/FrozenBubble.desktop:3
 msgid "Tetris-Like Game"
-msgstr "Jogo parecido com oTetris"
+msgstr "Jogo parecido com o Tetris"
 
 #. Name
 #: Games/Arcade/Gnibbles.desktop:2
@@ -156,7 +156,7 @@ msgstr "Gnibbles"
 #. GenericName
 #: Games/Arcade/Gnibbles.desktop:3
 msgid "GNOME Nibbles Game"
-msgstr "Jogo Asteróides do GNOME"
+msgstr "Jogo Nibbles do GNOME"
 
 #. Name
 #: Games/Arcade/GnobotsII.desktop:2
@@ -234,7 +234,7 @@ msgstr "Battleball"
 #. GenericName
 #: Games/Arcade/battleball.desktop:3
 msgid "Ball Game"
-msgstr "Esferas"
+msgstr "Jogo de bola"
 
 #. Name
 #: Games/Arcade/cxhextris.desktop:2
@@ -244,12 +244,12 @@ msgstr "cxhextris"
 #. Name
 #: Games/Arcade/rocksndiamonds.desktop:2
 msgid "Rocks n Diamonds"
-msgstr "Minas e Armadilhas"
+msgstr "Rocks n Diamonds"
 
 #. GenericName
 #: Games/Arcade/rocksndiamonds.desktop:3 Games/Board/Glines.desktop:3
 msgid "Tactical Game"
-msgstr "Tático"
+msgstr "Jogo tático"
 
 #. Name
 #: Games/Arcade/scavenger.desktop:2
@@ -289,7 +289,7 @@ msgstr "Jogo de Minas do GNOME"
 #. GenericName
 #: Games/Board/Gmines.desktop:3
 msgid "Logic Game"
-msgstr "Lógico"
+msgstr "Jogo de lógica"
 
 #. Name
 #: Games/Board/Gnotravex.desktop:2
@@ -320,7 +320,7 @@ msgstr "Iagno"
 #: Games/Board/Iagno.desktop:3 Games/Board/SameGnome.desktop:3
 #: Games/Board/Xgammon.desktop:3
 msgid "Board Game"
-msgstr "Tabuleiro"
+msgstr "Jogo de tabuleiro"
 
 #. Name
 #: Games/Board/SameGnome.desktop:2
@@ -391,7 +391,7 @@ msgstr "Qmamecat"
 #. GenericName
 #: Games/Emulators/qmamecat.desktop:3
 msgid "Arcade Emulator"
-msgstr "Emulador para o Arcade"
+msgstr "Emulador de arcade"
 
 #. Name
 #: Games/GTali.desktop:2
@@ -401,7 +401,7 @@ msgstr "GTali"
 #. GenericName
 #: Games/GTali.desktop:3
 msgid "Dice Game"
-msgstr "Dados"
+msgstr "Jogo de dados"
 
 #. Name
 #: Games/Roguelikes/angband.desktop:2
@@ -411,7 +411,7 @@ msgstr "Angband"
 #. Comment
 #: Games/Roguelikes/angband.desktop:3
 msgid "Dive into Angband and defeat Morgoth"
-msgstr "Salte para dentro do Angband e derrote Morgoth"
+msgstr "Mergulhe em Angband e derrote Morgoth"
 
 #. Name
 #: Games/Roguelikes/moria.desktop:2
@@ -421,7 +421,7 @@ msgstr "Moria"
 #. Comment
 #: Games/Roguelikes/moria.desktop:3
 msgid "Dive into Moria and defeat the Balrog"
-msgstr "Salte dentro de Moria e derrote Balrog"
+msgstr "Mergulhe em Moria e derrote o Balrog"
 
 #. Name
 #: Games/Roguelikes/nethack.desktop:2
@@ -431,7 +431,7 @@ msgstr "NetHack"
 #. GenericName
 #: Games/Roguelikes/nethack.desktop:3 Games/Roguelikes/tome.desktop:3
 msgid "Quest Game"
-msgstr "Busca"
+msgstr "Jogo de aventura"
 
 #. Name
 #: Games/Roguelikes/rogue.desktop:2
@@ -456,7 +456,7 @@ msgstr "ZAngband"
 #. GenericName
 #: Games/Roguelikes/zangband.desktop:3
 msgid "Defeat the Serpent of Chaos"
-msgstr "Derrote a Serpente"
+msgstr "Derrote a Serpente do Caos"
 
 #. Name
 #: Games/TacticStrategy/freeciv.desktop:3
@@ -466,7 +466,7 @@ msgstr "Freeciv"
 #. GenericName
 #: Games/TacticStrategy/freeciv.desktop:4 Games/xshipwars.desktop:4
 msgid "Strategy Game"
-msgstr "Estratégia"
+msgstr "Jogo de estratégia"
 
 #. Name
 #: Games/TacticStrategy/freecivserver.desktop:3
@@ -486,7 +486,7 @@ msgstr "XScorch"
 #. Comment
 #: Games/TacticStrategy/xscorch.desktop:4
 msgid "A free Scorched Earth clone for UNIX and X"
-msgstr "Um clone do Scorched Earth para Unix e X"
+msgstr "Um clone livre do Scorched Earth para UNIX e X"
 
 #. Name
 #: Games/Toys/xeyes.desktop:2
@@ -571,7 +571,7 @@ msgstr "Sketch"
 #. GenericName
 #: Graphics/Sketch.desktop:3
 msgid "Vector-based Drawing Program"
-msgstr "Programa de desenho Vetorial"
+msgstr "Programa de desenho vetorial"
 
 #. Name
 #: Graphics/Xpcd.desktop:2
@@ -651,7 +651,7 @@ msgstr "Inkscape"
 #. GenericName
 #: Graphics/inkscape.desktop:3 Graphics/sodipodi.desktop:3
 msgid "Vector Drawing"
-msgstr "Desenho Vetorial"
+msgstr "Desenho vetorial"
 
 #. Name
 #: Graphics/sodipodi.desktop:2
@@ -755,7 +755,7 @@ msgstr "Faces"
 #: Internet/Faces.desktop:3 Internet/coolmail.desktop:3
 #: Internet/xbiff.desktop:3
 msgid "Mail Alert"
-msgstr "Alerta de correio"
+msgstr "Alerta de e-mail"
 
 #. Name
 #: Internet/Fetchmailconf.desktop:2
@@ -800,7 +800,7 @@ msgstr "GNOMEICU"
 #. GenericName
 #: Internet/GnomeICU.desktop:3 Internet/licq.desktop:3
 msgid "ICQ Messenger"
-msgstr "ICQ"
+msgstr "Mensageiro ICQ"
 
 #. Name
 #: Internet/Netscapemessenger.desktop:2
@@ -845,7 +845,7 @@ msgstr "Lynx"
 #. Name
 #: Internet/Terminal/btdownloadcurses.desktop:2
 msgid "BitTorrent Python Curses GUI"
-msgstr "Interface em Python para o BitTorrent"
+msgstr "Interface gráfica em Python/Curses para o BitTorrent"
 
 #. GenericName
 #: Internet/Terminal/btdownloadcurses.desktop:3
@@ -916,7 +916,7 @@ msgstr "Balsa"
 #. Name
 #: Internet/btdownloadgui.desktop:2
 msgid "BitTorrent Python wxGTK GUI"
-msgstr "Interface em wxGTK Python para o BitTorrent"
+msgstr "Interface wxGTK em Python para o BitTorrent"
 
 #. Name
 #: Internet/coolmail.desktop:2
@@ -976,7 +976,7 @@ msgstr "GnomeMeeting"
 #. GenericName
 #: Internet/gnomemeeting.desktop:3
 msgid "Video Conferencing"
-msgstr "Vídeo-Conferência"
+msgstr "Videoconferência"
 
 #. Name
 #: Internet/gnometalk.desktop:2
@@ -1001,7 +1001,7 @@ msgstr "ickle"
 #. GenericName
 #: Internet/ickle.desktop:3
 msgid "ICQ2000 Chat"
-msgstr "ICQ2000"
+msgstr "Bate-papo ICQ2000"
 
 #. Name
 #: Internet/javaws.desktop:2
@@ -1143,7 +1143,7 @@ msgstr "Alsa mixer"
 #. GenericName
 #: Multimedia/alsamixergui.desktop:3
 msgid "Alsa Mixer Frontend"
-msgstr "Interface do Alsa mixer"
+msgstr "Interface do mixer ALSA"
 
 #. Name
 #: Multimedia/audacity.desktop:2
@@ -1154,7 +1154,7 @@ msgstr "Audacity"
 #: Multimedia/audacity.desktop:3 Multimedia/rezound.desktop:3
 #: Multimedia/sweep.desktop:3
 msgid "Audio Editor"
-msgstr "Editor de som"
+msgstr "Editor de áudio"
 
 #. Name
 #: Multimedia/aviplay.desktop:2
@@ -1264,7 +1264,7 @@ msgstr "XawTV"
 #. GenericName
 #: Multimedia/xawtv.desktop:3
 msgid "Watch TV!"
-msgstr "Assista TV!"
+msgstr "Assista à TV!"
 
 #. Name
 #: Multimedia/xcam.desktop:2
@@ -1289,7 +1289,7 @@ msgstr "Colocar na lista do XMMS"
 #. GenericName
 #: Multimedia/xmms-enqueue.desktop:3
 msgid "Playlist Tool"
-msgstr "Lista de reprodução"
+msgstr "Ferramenta de lista de reprodução"
 
 #. Name
 #: Multimedia/xmms.desktop:2
@@ -1309,7 +1309,7 @@ msgstr "Applix"
 #. GenericName
 #: Office/Applix.desktop:3
 msgid "Office Suite"
-msgstr "Suíte Office"
+msgstr "Suíte de escritório"
 
 #. Name
 #: Office/Dia.desktop:2
@@ -1319,7 +1319,7 @@ msgstr "Dia"
 #. GenericName
 #: Office/Dia.desktop:3 Office/Guppi.desktop:3
 msgid "Program for Diagrams"
-msgstr "Programa para Diagramas"
+msgstr "Programa para diagramas"
 
 #. Name
 #: Office/Gnome-Cal.desktop:2
@@ -1344,7 +1344,7 @@ msgstr "Gerenciador de contatos"
 #. Name
 #: Office/GnomeTimeTracker.desktop:2
 msgid "GNOME Time Tracker"
-msgstr "Contador de tempo do GNOME"
+msgstr "Rastreador de tempo do GNOME"
 
 #. Name
 #: Office/Gnumeric.desktop:2
@@ -1395,7 +1395,7 @@ msgstr "xacc"
 #. GenericName
 #: Office/XAcc.desktop:3
 msgid "Personal Accounting Tool"
-msgstr "Ferramenta de Contabilidade pessoal"
+msgstr "Ferramenta de contabilidade pessoal"
 
 #. Name
 #: Office/XsLite.desktop:2
@@ -1425,7 +1425,7 @@ msgstr "GnuCash"
 #. GenericName
 #: Office/gnucash.desktop:3
 msgid "Finance Manager"
-msgstr "Gerenciador de Finanças"
+msgstr "Gerenciador de finanças"
 
 #. Name
 #: Office/lyx.desktop:2
@@ -1440,7 +1440,7 @@ msgstr "MrProject"
 #. GenericName
 #: Office/mrproject.desktop:3
 msgid "Project Manager"
-msgstr "Gerenciador de Projetos"
+msgstr "Gerenciador de projetos"
 
 #. Name
 #: Office/netscapeaddressbook.desktop:2
@@ -1455,7 +1455,7 @@ msgstr "Plan"
 #. GenericName
 #: Office/plan.desktop:3
 msgid "Calendar Manager"
-msgstr "Gerenciador de Calendários"
+msgstr "Gerenciador de calendários"
 
 #. Name
 #: Office/pybliographic.desktop:2
@@ -1475,7 +1475,7 @@ msgstr "Scribus"
 #. GenericName
 #: Office/scribus.desktop:3
 msgid "Desktop Publishing"
-msgstr "Publicidade"
+msgstr "Editoração eletrônica"
 
 #. Name
 #: Office/xpdf.desktop:2
@@ -1485,12 +1485,12 @@ msgstr "X PDF"
 #. Name
 #: System/Terminal/aterm.desktop:2
 msgid "Terminal"
-msgstr "Terminal X"
+msgstr "Terminal"
 
 #. GenericName
 #: System/Terminal/aterm.desktop:3 Utilities/XUtilities/xterm.desktop:3
 msgid "Terminal Program"
-msgstr "Terminal"
+msgstr "Programa de terminal"
 
 #. Name
 #: System/Terminal/procinfo.desktop:2
@@ -1510,7 +1510,7 @@ msgstr "RXVT"
 #. GenericName
 #: System/Terminal/rxvt.desktop:3
 msgid "ouR eXtended Virtual Terminal"
-msgstr "Terminal virtual estendido"
+msgstr "Nosso terminal virtual estendido"
 
 #. Name
 #: System/Terminal/vmstat.desktop:2
@@ -1545,7 +1545,7 @@ msgstr "Editor de recursos do X"
 #. Name
 #: System/sam.desktop:2
 msgid "SAM System-Administration"
-msgstr "SAM Administração do sistema"
+msgstr "SAM — Administração do sistema"
 
 #. Name
 #: System/wine.desktop:2
@@ -1649,7 +1649,7 @@ msgstr "Informações do sistema"
 #. Name
 #: Utilities/SystemLogViewer.desktop:2
 msgid "System Log Viewer"
-msgstr "Visualizador de Logs do sistema"
+msgstr "Visualizador de logs do sistema"
 
 #. Name
 #: Utilities/XUtilities/Xkill.desktop:2
@@ -1659,7 +1659,7 @@ msgstr "X Kill"
 #. GenericName
 #: Utilities/XUtilities/Xkill.desktop:3
 msgid "Window Termination Tool"
-msgstr "Ferramenta de Finalização de janelas"
+msgstr "Ferramenta de finalização de janelas"
 
 #. Name
 #: Utilities/XUtilities/Xrefresh.desktop:2
@@ -1774,4 +1774,4 @@ msgstr "X-Gnokii"
 #. GenericName
 #: Utilities/xgnokii.desktop:3
 msgid "Mobile Phone Management Tool"
-msgstr "Ferramenta de gerenciamento de telefonia Móvel"
+msgstr "Ferramenta de gerenciamento de telefonia móvel"

@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: 2026-09-16 21:01+0000\n"
+"PO-Revision-Date: 2026-09-24 13:43+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/konqueror-desktop-files/pt_BR/>\n"
@@ -52,7 +52,7 @@ msgstr "Konqueror"
 #. GenericName
 #: konqbrowser.desktop:9
 msgid "Web Browser"
-msgstr "Navegador web"
+msgstr "Navegador da Web"
 
 #. Name
 #: konqfilemgr.desktop:7
@@ -72,7 +72,7 @@ msgstr "Gerenciador de arquivos (modo Super-Usuário)"
 #. Name
 #: kttsplugin/tdehtmlkttsd.desktop:12
 msgid "Text-to-Speech"
-msgstr "Plug-in de Conversão de fala"
+msgstr "Texto para fala"
 
 #. Comment
 #: kttsplugin/tdehtmlkttsd.desktop:14
@@ -138,7 +138,7 @@ msgstr "Midnight Commander"
 #. Name
 #: profile_simplebrowser.desktop:2
 msgid "Simple Browser"
-msgstr "Navegador web simples"
+msgstr "Navegador da Web simples"
 
 #. Name
 #: profile_tabbedbrowsing.desktop:3
@@ -148,7 +148,7 @@ msgstr "Navegação em abas"
 #. Name
 #: profile_webbrowsing.desktop:2
 msgid "Web Browsing"
-msgstr "Navegação web"
+msgstr "Navegação na Web"
 
 #. Name
 #: quickprint/text-ada-print.desktop:6 quickprint/text-c++-print.desktop:6
@@ -172,7 +172,7 @@ msgstr "Plug-in de codificação remota"
 #. Comment
 #: remoteencodingplugin/kremoteencodingplugin.desktop:15
 msgid "A Plugin for setting the encoding of remote hosts (FTP, SSH, etc.)"
-msgstr "Plug-in de codificação remota para o Konqueror"
+msgstr "Um plug-in para definir a codificação de hosts remotos (FTP, SSH etc.)"
 
 #. Name
 #: shellcmdplugin/kshellcmdplugin.desktop:15
@@ -182,7 +182,7 @@ msgstr "Executar comando"
 #. Comment
 #: shellcmdplugin/kshellcmdplugin.desktop:17
 msgid "A plugin which enables commands to be executed within folders"
-msgstr "Plug-in de comandos do shell para o Konqueror"
+msgstr "Um plug-in que permite executar comandos dentro de pastas"
 
 #. Name
 #: sidebar/konq_sidebartng.desktop:4
@@ -219,7 +219,7 @@ msgstr "Favoritos"
 #: sidebar/trees/init/bookmarks.desktop:8
 #: sidebar/trees/init/bookmarks_module.desktop:8
 msgid "This is the list of your bookmarks, for a faster access"
-msgstr "Esta pasta contém a sua lista dos favoritos, para o acesso mais rápido"
+msgstr "Esta é a lista dos seus favoritos, para acesso mais rápido"
 
 #. Name
 #: sidebar/trees/init/dirtree_module.desktop:5
@@ -343,7 +343,7 @@ msgstr "Esta pasta exibe o conteúdo da sua lixeira"
 #: sidebar/web_module/webmodule_add.desktop:5
 #: sidebar/web_module/websidebar.desktop:5
 msgid "Web SideBar Module"
-msgstr "Módulo da barra lateral web"
+msgstr "Módulo da barra lateral da Web"
 
 #. Name
 #: sidebar/trees/init/remote/ftp/.directory:2
@@ -353,4 +353,4 @@ msgstr "Arquivos de FTP"
 #. Name
 #: sidebar/trees/init/remote/web/.directory:2
 msgid "Web Sites"
-msgstr "Páginas web"
+msgstr "Sites da Web"

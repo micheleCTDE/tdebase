@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-19 03:59+0200\n"
-"PO-Revision-Date: 2026-08-03 09:23+0000\n"
+"PO-Revision-Date: 2026-09-24 13:34+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/drkonqi-presets/pt_BR/>\n"
@@ -25,7 +25,7 @@ msgstr "Desenvolvedor"
 #. Comment
 #: developerrc:3
 msgid "Settings preferred for developers"
-msgstr "Configurações prediletas para desenvolvedores"
+msgstr "Configurações preferidas para desenvolvedores"
 
 #. Name
 #: developerrc:13
@@ -101,7 +101,7 @@ msgstr "Usuário final"
 #. Comment
 #: enduserrc:3
 msgid "Settings preferred for end users"
-msgstr "Configurações prediletas para usuários finais"
+msgstr "Configurações preferidas para usuários finais"
 
 #. Name
 #: enduserrc:13
@@ -121,11 +121,11 @@ msgid ""
 "include as much information as possible, maybe the original documents. If "
 "you have a way to reproduce the error, include this also."
 msgstr ""
-"Você pode querer mandar um relatório de erro ao autor. Por favor, verifique "
-"se ele está listado em http://bugs.trinitydesktop.org, caso contrário, envie "
-"um e-mail ao autor. Inclua o máximo de informação possível, talvez até os "
-"documentos originais. Se você sabe como reproduzir o erro, inclua essa "
-"informação também."
+"Você pode querer enviar um relatório de erro para este aplicativo. Por "
+"favor, verifique se ele está listado em http://bugs.trinitydesktop.org; caso "
+"contrário, envie um e-mail ao autor. Inclua o máximo de informação possível, "
+"talvez até os documentos originais. Se você sabe como reproduzir o erro, "
+"inclua essa informação também."
 
 #. Comment
 #: enduserrc:21
@@ -133,8 +133,8 @@ msgid ""
 "An application mostly receives the SIGILL signal due to a bug in the "
 "application. The application was asked to save its documents."
 msgstr ""
-"Um aplicativo costuma receber o sinal SIGILL quando possui um erro. O "
-"aplicativo foi instruído a salvar seus documentos."
+"Um aplicativo costuma receber o sinal SIGILL devido a um erro no aplicativo. "
+"O aplicativo foi instruído a salvar seus documentos."
 
 #. Comment
 #: enduserrc:25
@@ -151,8 +151,8 @@ msgid ""
 "An application mostly receives the SIGFPE signal due to a bug in the "
 "application. The application was asked to save its documents."
 msgstr ""
-"Um aplicativo costuma receber um sinal SIGFPE quando tem erros. O aplicativo "
-"foi instruído a salvar seus documentos."
+"Um aplicativo costuma receber um sinal SIGFPE devido a um erro no "
+"aplicativo. O aplicativo foi instruído a salvar seus documentos."
 
 #. Comment
 #: enduserrc:33
@@ -160,8 +160,8 @@ msgid ""
 "An application mostly receives the SIGSEGV signal due to a bug in the "
 "application. The application was asked to save its documents."
 msgstr ""
-"Um aplicativo costuma receber um sinal SIGSEGV quando tem erros. O "
-"aplicativo foi instruído a salvar seus documentos."
+"Um aplicativo costuma receber um sinal SIGSEGV devido a um erro no "
+"aplicativo. O aplicativo foi instruído a salvar seus documentos."
 
 #. Comment
 #: enduserrc:37

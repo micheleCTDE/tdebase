@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: 2026-08-15 10:56+0000\n"
+"PO-Revision-Date: 2026-09-24 13:41+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kdesktop-icons/pt_BR/>\n"
@@ -55,7 +55,7 @@ msgstr "Contém documentos pessoais"
 #. Name
 #: My_Network_Places:5
 msgid "My Network Places"
-msgstr "Locais remotos"
+msgstr "Locais de rede"
 
 #. Comment
 #: My_Network_Places:7
@@ -116,17 +116,17 @@ msgstr "Arquivo HTML..."
 #. Comment
 #: Templates/HTMLFile.desktop:3
 msgid "Enter HTML filename:"
-msgstr "Insira nome do arquivo HTML:"
+msgstr "Digite o nome do arquivo HTML:"
 
 #. Name
 #: Templates/TextFile.desktop:2
 msgid "Text File..."
-msgstr "Arquivo texto..."
+msgstr "Arquivo de texto..."
 
 #. Comment
 #: Templates/TextFile.desktop:3
 msgid "Enter text filename:"
-msgstr "Insira nome do arquivo de texto:"
+msgstr "Digite o nome do arquivo de texto:"
 
 #. Name
 #: Templates/linkCAMERA.desktop:2
@@ -181,7 +181,7 @@ msgstr "Novo dispositivo de disquete"
 #. Name
 #: Templates/linkHD.desktop:2
 msgid "Hard Disc Device..."
-msgstr "Disco rígido..."
+msgstr "Dispositivo de disco rígido..."
 
 #. Comment
 #: Templates/linkHD.desktop:3
@@ -257,7 +257,7 @@ msgstr "Navegador web"
 #. Comment
 #: Web_Browser:10
 msgid "Browse the World Wide Web"
-msgstr "Navegue pela World Wide web"
+msgstr "Navegar pela World Wide Web"
 
 #. Name
 #: directory.autostart:3

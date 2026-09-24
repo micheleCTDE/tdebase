@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-01-26 18:11+0000\n"
-"PO-Revision-Date: 2026-08-12 20:56+0000\n"
+"PO-Revision-Date: 2026-09-24 13:34+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/color-schemes/pt_BR/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 #. Name
 #: AtlasGreen.kcsrc:3
 msgid "Atlas Green"
-msgstr "Atlas verde claro"
+msgstr "Verde Atlas"
 
 #. Name
 #: BeOS.kcsrc:3
@@ -35,7 +35,7 @@ msgstr "Alto contraste do texto preto"
 #. Name
 #: BlueSlate.kcsrc:3
 msgid "Blue Slate"
-msgstr "Azul"
+msgstr "Azul ardósia"
 
 #. Name
 #: CDE.kcsrc:3
@@ -50,7 +50,7 @@ msgstr "Azul escuro"
 #. Name
 #: DesertRed.kcsrc:3
 msgid "Desert Red"
-msgstr "Vermelho Deserto"
+msgstr "Vermelho deserto"
 
 #. Name
 #: Different.kcsrc:2
@@ -165,7 +165,7 @@ msgstr "Next"
 #. Name
 #: PaleGray.kcsrc:3
 msgid "Pale Gray"
-msgstr "Cinza"
+msgstr "Cinza pálido"
 
 #. Name
 #: Pinkie.kcsrc:2
@@ -185,7 +185,7 @@ msgstr "Platinum"
 #. Name
 #: PointReyesGreen.kcsrc:2
 msgid "Point Reyes Green"
-msgstr "Verde"
+msgstr "Verde Point Reyes"
 
 #. Name
 #: Pumpkin.kcsrc:3
@@ -195,22 +195,22 @@ msgstr "Abóbora"
 #. Name
 #: Seasons-Autumn.kcsrc:2
 msgid "Seasons - Autumn"
-msgstr "Estações - Outono"
+msgstr "Estações - outono"
 
 #. Name
 #: Seasons-Spring.kcsrc:2
 msgid "Seasons - Spring"
-msgstr "Estações – Primavera"
+msgstr "Estações - primavera"
 
 #. Name
 #: Seasons-Summer.kcsrc:2
 msgid "Seasons - Summer"
-msgstr "Estações – Verão"
+msgstr "Estações - verão"
 
 #. Name
 #: Seasons-Winter.kcsrc:2
 msgid "Seasons - Winter"
-msgstr "Estações – Inverno"
+msgstr "Estações - inverno"
 
 #. Name
 #: Sienna.kcsrc:2
@@ -260,4 +260,4 @@ msgstr "Redmond XP"
 #. Name
 #: YellowOnBlue.kcsrc:2
 msgid "High Contrast Yellow on Blue"
-msgstr "Alto contraste do texto amarelo ou azul"
+msgstr "Alto contraste: amarelo sobre azul"

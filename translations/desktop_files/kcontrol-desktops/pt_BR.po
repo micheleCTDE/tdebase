@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: 2026-09-18 22:52+0000\n"
+"PO-Revision-Date: 2026-09-24 13:41+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kcontrol-desktop-files/pt_BR/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 #. Name
 #: access/kaccess.desktop:3
 msgid "Accessibility Tool"
-msgstr "Ferramenta de acessibilidade do"
+msgstr "Ferramenta de acessibilidade"
 
 #. Name
 #: access/kcmaccess.desktop:12
@@ -71,7 +71,7 @@ msgstr "Fundo de tela"
 #. Comment
 #: background/background.desktop:14
 msgid "Change the background settings"
-msgstr "Muda as configurações do fundo da tela"
+msgstr "Configurações do plano de fundo"
 
 #. Keywords
 #: background/background.desktop:16
@@ -170,9 +170,9 @@ msgid ""
 "Here you can configure your default web browser. All TDE applications in "
 "which you can select hyperlinks should honor this setting."
 msgstr ""
-"Aqui você pode configurar o seu navegador Internet padrão. Todas os "
-"aplicativos do TDE que precisarem acessar um site através de um link devem "
-"seguir esta configuração."
+"Aqui você pode configurar o seu navegador web padrão. Todos os aplicativos "
+"do TDE nos quais seja possível selecionar hiperlinks devem seguir esta "
+"configuração."
 
 #. Name
 #: componentchooser/componentservices/kcm_filemanager.desktop:1
@@ -203,9 +203,9 @@ msgid ""
 "applications which need access to an email client application should honor "
 "this setting."
 msgstr ""
-"Este serviço permite a você configurar o seu cliente de e-mail padrão. Todas "
-"os aplicativos do TDE que precisarem acessar um cliente de e-mail devem "
-"seguir esta configuração."
+"Este serviço permite configurar o seu cliente de e-mail padrão. Todos os "
+"aplicativos do TDE que precisarem acessar um cliente de e-mail devem seguir "
+"esta configuração."
 
 #. Name
 #: componentchooser/componentservices/kcm_terminal.desktop:1
@@ -287,12 +287,12 @@ msgstr "monitor;resolução;tela;"
 #. Name
 #: dnssd/kcm_tdednssd.desktop:18
 msgid "Zeroconf Service Discovery"
-msgstr "Serviço discovery"
+msgstr "Descoberta de serviços Zeroconf"
 
 #. Comment
 #: dnssd/kcm_tdednssd.desktop:20
 msgid "Configure service discovery"
-msgstr "Configurar o serviço discovery"
+msgstr "Configurar a descoberta de serviços"
 
 #. Name
 #: ebrowsing/ebrowsing.desktop:12
@@ -321,7 +321,7 @@ msgstr "Filtro de palavras-chave da Internet"
 #. Name
 #: ebrowsing/plugins/ikws/kurisearchfilter.desktop:3
 msgid "SearchKeywordsFilter"
-msgstr "Filtro de procura de Palavras-Chave"
+msgstr "Filtro de pesquisa de palavras-chave"
 
 #. Comment
 #: ebrowsing/plugins/ikws/searchprovider.desktop:4
@@ -355,7 +355,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/amg.desktop:4
 msgid "All Music Guide"
-msgstr "Guia all music"
+msgstr "All Music Guide"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/amg.desktop:5
@@ -408,7 +408,7 @@ msgstr "https://www.ask.com/web?q=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/aur.desktop:3
 msgid "Arch User Repository (AUR) Package Search"
-msgstr "Pesquisa de pacotes do Arch user repository (AUR)"
+msgstr "Pesquisa de pacotes do Arch User Repository (AUR)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/aur.desktop:4
@@ -502,7 +502,7 @@ msgstr "https://codeberg.org/explore/repos?q=\\{@}&only_show_relevant=0"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:3
 msgid "CPAN - Comprehensive Perl Archive Network"
-msgstr "CPAN"
+msgstr "CPAN — Comprehensive Perl Archive Network"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:4
@@ -609,7 +609,7 @@ msgstr "https://pkginfo.devuan.org/cgi-bin/policy-query.html?c=package&q=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:3
 msgid "DocBook - The Definitive Guide"
-msgstr "DocBook - O guia Definitivo"
+msgstr "DocBook — O guia definitivo"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:4
@@ -724,7 +724,7 @@ msgstr "https://search.excite.com/serp?q=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/foldoc.desktop:3
 msgid "Free On-Line Dictionary of Computing"
-msgstr "Dicionário de computação on-line Gratuito"
+msgstr "Dicionário gratuito de computação on-line"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/foldoc.desktop:6
@@ -959,7 +959,7 @@ msgstr "https://kagi.com/search?q=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:3
 msgid "Kagi Assistant (paid)"
-msgstr "Kagi assistant (pago)"
+msgstr "Kagi Assistant (pago)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:6
@@ -1101,7 +1101,7 @@ msgstr "https://www.php.net/search.php?q=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:3
 msgid "Pixabay Images"
-msgstr "Imagens do pixabay"
+msgstr "Imagens do Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:6
@@ -1111,7 +1111,7 @@ msgstr "https://pixabay.com/images/search/\\{@}/"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:3
 msgid "Pixabay Music"
-msgstr "Música do pixabay"
+msgstr "Música do Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:6
@@ -1121,7 +1121,7 @@ msgstr "https://pixabay.com/music/search/\\{@}/"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:3
 msgid "Pixabay Sound Effects"
-msgstr "Efeitos sonoros do pixabay"
+msgstr "Efeitos sonoros do Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:6
@@ -1131,7 +1131,7 @@ msgstr "https://pixabay.com/sound-effects/search/\\{@}/"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:3
 msgid "Pixabay Videos"
-msgstr "Vídeos do pixabay"
+msgstr "Vídeos do Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:6
@@ -2036,7 +2036,7 @@ msgstr "joystick;gamepad; jogos;"
 #: kcontrol/KControl.desktop:8 kcontrol/KControl_NoDisplay.desktop:8
 #: kcontrol/tde-kcontrol.desktop:8
 msgid "Trinity Control Center"
-msgstr "Centro de controle"
+msgstr "Centro de controle do Trinity"
 
 #. Name
 #: kded/kcmkded.desktop:11
@@ -2142,7 +2142,7 @@ msgstr "Painéis"
 #. Comment
 #: kicker/panel.desktop:12
 msgid "Configure the arrangement of the panels"
-msgstr "Configura a disposição do painel"
+msgstr "Configura a disposição dos painéis"
 
 #. Name
 #: knotify/kcmnotify.desktop:11
@@ -2157,7 +2157,7 @@ msgstr "Configuração das notificações do sistema"
 #. Keywords
 #: knotify/kcmnotify.desktop:15
 msgid "System sounds;Audio;Sound;Notify;Alerts;Notification;"
-msgstr "Sons de sistema;áudio;som;notificação;Alertas;notificação;"
+msgstr "Sons do sistema;áudio;som;notificação;alertas;notificação;"
 
 #. Name
 #: konq/desktop.desktop:11
@@ -2182,7 +2182,7 @@ msgstr "Comportamento"
 #. Comment
 #: konq/desktopbehavior.desktop:14
 msgid "You can configure how the desktop behaves here"
-msgstr "Você pode configurar aqui como o área de trabalho se comporta"
+msgstr "Você pode configurar aqui como a área de trabalho se comporta"
 
 #. Keywords
 #: konq/desktopbehavior.desktop:16
@@ -2190,9 +2190,9 @@ msgid ""
 "konqueror;filemanager;kfm;tips;file tips;separate window;spawn windows;"
 "behavior;behaviour;memory usage;Home URL;"
 msgstr ""
-"konqueror;gerenciador de arquivos;kfm;dicas;arquivos de dicas;janelas "
+"konqueror;gerenciador de arquivos;kfm;dicas;dicas de arquivos;janelas "
 "separadas;janelas unidas;comportamento;comportamento;uso de memória;URL "
-"local;"
+"pessoal;"
 
 #. Name
 #: konq/desktoppath.desktop:11
@@ -2208,8 +2208,8 @@ msgstr "Modifica a localização onde importantes arquivos devem ser armazenados
 #: konq/desktoppath.desktop:15
 msgid "konqueror;filemanager;paths;desktop;directories;autostart;"
 msgstr ""
-"konqueror;gerenciador de arquivos; caminhos;área de trabalho;diretórios;auto-"
-"início;"
+"konqueror;gerenciador de arquivos;caminhos;área de trabalho;diretórios;"
+"inicialização automática;"
 
 #. Comment
 #: konq/fileappearance.desktop:13
@@ -2260,7 +2260,7 @@ msgstr "Pré-visualizações & metadados"
 #: konq/filepreviews.desktop:13
 msgid "Configure how Konqueror Previews & Meta-data work"
 msgstr ""
-"Você pode configurar como funcionam as prévisualizações e metadados do "
+"Você pode configurar como funcionam as pré-visualizações e os metadados do "
 "Konqueror aqui"
 
 #. Keywords
@@ -2389,12 +2389,12 @@ msgstr "Tema do TDE"
 #. Name
 #: launch/kcmlaunch.desktop:12
 msgid "Launch Feedback"
-msgstr "Lançador rápido - histórico"
+msgstr "Feedback de inicialização"
 
 #. Comment
 #: launch/kcmlaunch.desktop:14
 msgid "Choose application-launch feedback style"
-msgstr "Escolha o estilo do histórico de lançamento de aplicativos"
+msgstr "Escolha o estilo do feedback de inicialização de aplicativos"
 
 #. Keywords
 #: launch/kcmlaunch.desktop:16
@@ -2418,7 +2418,7 @@ msgstr "País/região & idioma"
 #. Comment
 #: locale/language.desktop:14
 msgid "Language, numeric, and time settings for your particular region"
-msgstr "Preferências de idioma, formatos de data e hora de sua região"
+msgstr "Preferências de idioma, numéricas e de hora da sua região"
 
 #. Keywords
 #: locale/language.desktop:16
@@ -2440,7 +2440,7 @@ msgstr "Interfaces de rede"
 #. Comment
 #: nics/nic.desktop:14
 msgid "Network interface information"
-msgstr "Informações sobre rede"
+msgstr "Informações sobre interfaces de rede"
 
 #. Name
 #: performance/kcmkonqyperformance.desktop:11
@@ -2451,7 +2451,7 @@ msgstr "Desempenho"
 #. Comment
 #: performance/kcmkonqyperformance.desktop:13
 msgid "Configure settings that can improve Konqueror performance"
-msgstr "Configurações que podem aumentar a performance do Konqueror"
+msgstr "Configurar definições que podem melhorar o desempenho do Konqueror"
 
 #. Keywords
 #: performance/kcmkonqyperformance.desktop:15
@@ -2461,7 +2461,7 @@ msgstr "konqueror;reuso;pré-carregamento;"
 #. Comment
 #: performance/kcmperformance.desktop:13
 msgid "Configure settings that can improve TDE performance"
-msgstr "Configurações que podem aumentar a performance do TDE"
+msgstr "Configurar definições que podem melhorar o desempenho do TDE"
 
 #. Keywords
 #: performance/kcmperformance.desktop:15
@@ -2476,7 +2476,7 @@ msgstr "Privacidade"
 #. Comment
 #: privacy/privacy.desktop:13
 msgid "Clean unwanted traces the user leaves on the system"
-msgstr "Limpar traços não-desejados do usuário no sistema"
+msgstr "Limpar rastros indesejados deixados pelo usuário no sistema"
 
 #. Keywords
 #: privacy/privacy.desktop:15
@@ -2491,7 +2491,7 @@ msgstr "Tamanho & orientação"
 #. Comment
 #: randr/randr.desktop:11
 msgid "Resize and Rotate your display"
-msgstr "Redimensiona e rotaciona a sua tela"
+msgstr "Redimensionar e girar a tela"
 
 #. Keywords
 #: randr/randr.desktop:13
@@ -2513,7 +2513,7 @@ msgstr "Redimensionar tela & rotacionar"
 #. Comment
 #: randr/tderandrtray-autostart.desktop:6 randr/tderandrtray.desktop:6
 msgid "Resize and rotate X screens."
-msgstr "Redimensiona e rotaciona as tela do X."
+msgstr "Redimensionar e girar as telas do X."
 
 #. Name
 #: samba/smbstatus.desktop:12
@@ -2568,7 +2568,8 @@ msgstr "Gerenciador de sessão"
 #. Comment
 #: smserver/kcmsmserver.desktop:14
 msgid "Configure the session manager and logout settings"
-msgstr "Configura o gerenciador de sessão e definições de logout"
+msgstr ""
+"Configura o gerenciador de sessão e as definições de encerramento da sessão"
 
 #. Keywords
 #: smserver/kcmsmserver.desktop:16
@@ -2608,8 +2609,8 @@ msgstr ""
 msgid ""
 "style;styles;look;widget;icons;toolbars;text;highlight;apps;TDE applications;"
 msgstr ""
-"estilo;estilos;aparência;widget;ícones;barra de ferramentas;texto;realce;"
-"aplicativos;aplicativos não-TDE;"
+"estilo;estilos;aparência;widget;ícones;barra de "
+"ferramentas;texto;realce;aplicativos;aplicativos do TDE;"
 
 #. Name
 #: taskbar/kcmtaskbar.desktop:11
@@ -2619,7 +2620,7 @@ msgstr "Barra de tarefas"
 #. Comment
 #: taskbar/kcmtaskbar.desktop:13
 msgid "Configure the selected taskbar"
-msgstr "Configura a barra de tarefas"
+msgstr "Configura a barra de tarefas selecionada"
 
 #. Keywords
 #: taskbar/kcmtaskbar.desktop:15
@@ -2780,8 +2781,8 @@ msgid ""
 "SMB;SAMBA;SMB client;Windows network;LAN;Network;neighborhood;Server;"
 "Broadcast;WINS;Share;Login;Passwords;"
 msgstr ""
-"SMB;SAMBA;cliente SMB;rede Windows;LAN;rede;vizinhança;ambiente de "
-"rede;servidor;difusão;WINS;volume;compartilhamento;login;senhas;"
+"SMB;SAMBA;cliente SMB;rede Windows;LAN;rede;vizinhança;servidor;difusão;WINS;"
+"compartilhamento;login;senhas;"
 
 #. Comment
 #: tdeio/uasprovider.desktop:4
@@ -2796,12 +2797,12 @@ msgstr "UADescription (IE 4.01 no Windows 2000)"
 #. Name
 #: tdeio/uasproviders/ie45onwinnt5.desktop:2
 msgid "UADescription (IE 4.5 on Win 2000)"
-msgstr "Descrição (IE 4.5 no Win 2000)"
+msgstr "UADescription (IE 4.5 no Win 2000)"
 
 #. Name
 #: tdeio/uasproviders/ie501onwinnt5.desktop:2
 msgid "UADescription (IE 5.01 on Win 2000)"
-msgstr "Descrição (IE 5.01 no Win 2000)"
+msgstr "UADescription (IE 5.01 no Win 2000)"
 
 #. Name
 #: tdeio/uasproviders/ie50onppc.desktop:2
@@ -2846,7 +2847,7 @@ msgstr "UADescription (Netscape 7.1 no XP)"
 #. Name
 #: tdeio/uasproviders/op75oncurrent.desktop:2
 msgid "UADescription (Opera 7.55 on current)"
-msgstr "Descrição (Opera 7.55 no sistema atual)"
+msgstr "UADescription (Opera 7.55 no sistema atual)"
 
 #. Name
 #: tdeio/uasproviders/w3moncurrent.desktop:2
@@ -2902,7 +2903,7 @@ msgstr "Dispositivos USB"
 #. Comment
 #: usbview/kcmusb.desktop:12
 msgid "View the USB devices attached to this computer"
-msgstr "Exibir os dispositivos USB conectados à este computador"
+msgstr "Exibir os dispositivos USB conectados a este computador"
 
 #. Keywords
 #: usbview/kcmusb.desktop:14
@@ -2917,7 +2918,7 @@ msgstr "Dispositivos IEEE 1394"
 #. Comment
 #: view1394/kcmview1394.desktop:12
 msgid "View the IEEE 1394 devices attached to this computer"
-msgstr "Exibir os dispositivos IEEE 1394 conectados à este computador"
+msgstr "Exibir os dispositivos IEEE 1394 conectados a este computador"
 
 #. Keywords
 #: view1394/kcmview1394.desktop:14

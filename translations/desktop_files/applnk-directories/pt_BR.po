@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:16+0000\n"
-"PO-Revision-Date: 2026-09-16 20:55+0000\n"
+"PO-Revision-Date: 2026-09-24 13:34+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/applnk-directories/pt_BR/>\n"
@@ -89,7 +89,7 @@ msgstr "Jogos para crianças"
 #. Name
 #: kde-games-strategy.directory:4 tde-games-strategy.directory:4
 msgid "Tactics & Strategy"
-msgstr "Táticas e estratégia"
+msgstr "Táticas e &estratégia"
 
 #. Name
 #: kde-toys.directory:4 tde-toys.directory:4
@@ -192,7 +192,7 @@ msgstr "Escritório"
 #. Name
 #: tde-settings-accessibility.directory:4
 msgid "Regional & Accessibility"
-msgstr "Regional e acessibilidade"
+msgstr "Regional e &acessibilidade"
 
 #. Name
 #: tde-settings-components.directory:4
@@ -212,12 +212,12 @@ msgstr "Informações do dispositivo"
 #. Name
 #: tde-settings-looknfeel.directory:4
 msgid "Appearance & Themes"
-msgstr "Aparência e temas"
+msgstr "Aparência e &temas"
 
 #. Name
 #: tde-settings-network.directory:4
 msgid "Internet & Network"
-msgstr "Internet e rede"
+msgstr "Internet e &rede"
 
 #. Name
 #. Comment
@@ -234,12 +234,12 @@ msgstr "Controle de energia"
 #. Name
 #: tde-settings-security.directory:4
 msgid "Security & Privacy"
-msgstr "Segurança e privacidade"
+msgstr "Segurança e &privacidade"
 
 #. Name
 #: tde-settings-sound.directory:4
 msgid "Sound & Multimedia"
-msgstr "Som e multimídia"
+msgstr "Som e &multimídia"
 
 #. Name
 #: tde-settings-system.directory:4
@@ -284,7 +284,7 @@ msgstr "Sistema"
 #. Name
 #: tde-unknown.directory:4
 msgid "Lost & Found"
-msgstr "Achados e perdidos"
+msgstr "Achados e &perdidos"
 
 #. Name
 #. Comment

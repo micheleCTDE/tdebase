@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: 2026-09-24 13:41+0000\n"
+"PO-Revision-Date: 2026-09-25 09:58+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kcontrol-desktop-files/pt_BR/>\n"
@@ -1665,7 +1665,7 @@ msgstr "Configurações para o gerenciamento de energia do monitor"
 #: energy/energy.desktop:15
 msgid "energy;saver;apm;acpi;dpms;timeout;blanking;stand by;suspend;power;"
 msgstr ""
-"energia;poupar;APM;ACPI;dpms;tempo limite;desligamento;em "
+"energia;economizador;APM;ACPI;dpms;tempo limite;desligamento;em "
 "espera;suspender;força;"
 
 #. Name
@@ -1682,8 +1682,8 @@ msgstr "Configura associações de arquivos"
 #: filetypes/filetypes.desktop:16
 msgid "Filetypes;File Associations;Mime Types;File Patterns;Files;Pattern;"
 msgstr ""
-"tipos de arquivo;associações de arquivo;tipos MIME;padrões de arquivo;"
-"arquivos;MIME;padrão;"
+"tipos de arquivo;associações de arquivo;tipos MIME;padrões de "
+"arquivo;arquivos;padrão;"
 
 #. Name
 #: fonts/fonts.desktop:12 konqhtml/tdehtml_fonts.desktop:11
@@ -1782,7 +1782,7 @@ msgstr "Capacidades do drive de CD/DVD"
 #. Keywords
 #: info/cdinfo.desktop:16
 msgid "CD-ROM Information;CD-ROM;CD;CD Drive;Writer Capabilities;"
-msgstr "Informações do CD-ROM;CD-ROM;CD;drive de CD;capacidades do Gravador;"
+msgstr "Informações do CD-ROM;CD-ROM;CD;drive de CD;capacidades do gravador;"
 
 #. Name
 #: info/devices.desktop:13
@@ -1797,7 +1797,7 @@ msgstr "Informações sobre dispositivos conectados"
 #. Keywords
 #: info/devices.desktop:17
 msgid "dev;Devices;System Information;Information;"
-msgstr "dev;dispositivos;informações de sistema;informações;informação;"
+msgstr "dev;dispositivos;informações de sistema;informação;"
 
 #. Name
 #: info/dma.desktop:13
@@ -1812,7 +1812,7 @@ msgstr "Informações de DMA"
 #. Keywords
 #: info/dma.desktop:17
 msgid "dma;DMA-Channels;System Information;"
-msgstr "DMA;canais DMA;canal DMA;informações de sistema;"
+msgstr "DMA;canais DMA;informações de sistema;"
 
 #. Name
 #: info/interrupts.desktop:13
@@ -1843,8 +1843,8 @@ msgstr "Informações sobre as portas de E/S"
 #: info/ioports.desktop:17
 msgid "IO;I/O;IO-Ports;I/O-Ports;Ports;IO-Range;I/O-Range;System Information;"
 msgstr ""
-"ES;E/S;portas E/S;portas de E/S;portas;faixa de E/S;faixa de E/S;informações "
-"de sistema;"
+"E/S;E/S;portas E/S;portas de E/S;portas;faixa de E/S;faixa de E/S;"
+"informações de sistema;"
 
 #. Name
 #: info/memory.desktop:12
@@ -1862,7 +1862,7 @@ msgid ""
 "Memory;RAM;Virtual memory;Physical memory;Shared memory;Swap;System "
 "Information;"
 msgstr ""
-"Memória;RAM;memória virtual;memória física;memória compartilhada;swap;troca;"
+"Memória;RAM;memória virtual;memória física;memória compartilhada;swap;"
 "informações de sistema;"
 
 #. Name
@@ -1897,7 +1897,7 @@ msgstr "Informações sobre partições"
 #. Keywords
 #: info/partitions.desktop:17
 msgid "Partitions;Harddrive;HD;System Information;"
-msgstr "Partições;disco rígido;informações de sistema;"
+msgstr "Partições;disco rígido;HD;informações de sistema;"
 
 #. Name
 #: info/pci.desktop:12
@@ -1973,7 +1973,7 @@ msgstr "Informações do servidor X"
 #: info/xserver.desktop:16
 msgid "X;X-Server;XServer;XFree86;Display;VideoCard;System Information;"
 msgstr ""
-"X;servidor X;XFree;XFree86;display;tela;placa de vídeo;informações do "
+"X;servidor X;servidor X;XFree86;display;placa de vídeo;informações do "
 "sistema;"
 
 #. Name
@@ -2030,7 +2030,7 @@ msgstr "Joystick - um módulo de controle para testes de joysticks"
 #. Keywords
 #: joystick/joystick.desktop:16
 msgid "joystick;gamepad;"
-msgstr "joystick;gamepad; jogos;"
+msgstr "joystick;gamepad;"
 
 #. Name
 #: kcontrol/KControl.desktop:8 kcontrol/KControl_NoDisplay.desktop:8
@@ -2051,7 +2051,7 @@ msgstr "Configuração de serviços do sistema"
 #. Keywords
 #: kded/kcmkded.desktop:15
 msgid "KDED;Daemon;Services;"
-msgstr "KDED;servidor;serviços;"
+msgstr "KDED;daemon;serviços;"
 
 #. Name
 #: keys/keys.desktop:12
@@ -2069,8 +2069,8 @@ msgid ""
 "Keys;Global key bindings;Key scheme;Key bindings;shortcuts;application "
 "shortcuts;"
 msgstr ""
-"Teclas;teclas de atalho globais;esquema de teclado;teclas de atalho;atalhos "
-"de aplicativos;"
+"Teclas;teclas de atalho globais;esquema de teclado;teclas de atalho;atalhos;"
+"atalhos de aplicativos;"
 
 #. Name
 #: kicker/kicker_config.desktop:11
@@ -2096,7 +2096,7 @@ msgstr ""
 "kicker;painel;kpanel;barra de tarefas;lançar aplicativos;localização;tamanho"
 ";auto-ocultar;ocultar;botões; animação;fundo;temas;cache de "
 "menu;cache;oculto;menu TDE;favoritos;documentos recentes;navegador rápido; "
-"menu do navegador;menu;ícones;títulos;miniaplicativos;iniciar;realçar; "
+"menu do navegador;menu;ícones;mosaicos;miniaplicativos;iniciar;realçar; "
 "manipuladores; ícones de ampliação;"
 
 #. Name
@@ -2172,7 +2172,7 @@ msgstr "Você pode configurar aqui quantas áreas de trabalho virtuais existem"
 #. Keywords
 #: konq/desktop.desktop:15
 msgid "desktop;desktops;number;virtual desktop;"
-msgstr "área de trabalho;número;área de trabalho virtual;"
+msgstr "área de trabalho;áreas de trabalho;número;área de trabalho virtual;"
 
 #. Name
 #: konq/desktopbehavior.desktop:12 konq/filebehavior.desktop:11
@@ -2191,8 +2191,8 @@ msgid ""
 "behavior;behaviour;memory usage;Home URL;"
 msgstr ""
 "konqueror;gerenciador de arquivos;kfm;dicas;dicas de arquivos;janelas "
-"separadas;janelas unidas;comportamento;comportamento;uso de memória;URL "
-"pessoal;"
+"separadas;janelas abertas;comportamento;comportamento;uso de memória;URL "
+"inicial;"
 
 #. Name
 #: konq/desktoppath.desktop:11
@@ -2202,7 +2202,7 @@ msgstr "Caminhos"
 #. Comment
 #: konq/desktoppath.desktop:13
 msgid "Change the location important files are stored"
-msgstr "Modifica a localização onde importantes arquivos devem ser armazenados"
+msgstr "Modifica a localização onde os arquivos importantes são armazenados"
 
 #. Keywords
 #: konq/desktoppath.desktop:15
@@ -2224,8 +2224,8 @@ msgid ""
 "konqueror;filemanager;word wrap;wrap;underline;display;filesize;bytes;font;"
 "color;colour;"
 msgstr ""
-"konqueror;gerenciador de arquivos;quebra de linha; sublinhado; display;"
-"tamanho de arquivo;bytes;fonte;cor;cor;"
+"konqueror;gerenciador de arquivos;quebra de linha;quebra;sublinhado;exibição;"
+"tamanho de arquivo;bytes;fonte;cor;cor;cor;cor;"
 
 #. Comment
 #: konq/filebehavior.desktop:13
@@ -2242,8 +2242,8 @@ msgid ""
 "trash can;delete;confirmation;"
 msgstr ""
 "konqueror;gerenciador de arquivos;kfm;dicas;arquivos de dicas;janelas "
-"separadas;janelas unidas;comportamento;uso de memória;pasta do usuário; "
-"operações de rede; diálogo de progresso; lixeira; remoção; confirmação;"
+"separadas;janelas abertas;comportamento;comportamento;uso de memória;URL "
+"inicial;operações de rede;diálogo de progresso;lixeira;remoção;confirmação;"
 
 #. Comment
 #: konq/filebrowser.desktop:14
@@ -2254,7 +2254,7 @@ msgstr ""
 #. Name
 #: konq/filepreviews.desktop:11
 msgid "Previews & Metadata"
-msgstr "Pré-visualizações & metadados"
+msgstr "Pré-visualizações e metadados"
 
 #. Comment
 #: konq/filepreviews.desktop:13
@@ -2268,7 +2268,7 @@ msgstr ""
 msgid "konqueror;filemanager;previews;file previews;maximum size;"
 msgstr ""
 "konqueror;gerenciador de arquivos;pré-visualização;pré-visualizações de "
-"arquivos;tamanho máximo;pré-visualizações;"
+"arquivos;tamanho máximo;"
 
 #. Name
 #: konqhtml/tdehtml_behavior.desktop:11
@@ -2320,7 +2320,7 @@ msgstr "Java e JavaScript"
 #. Comment
 #: konqhtml/tdehtml_java_js.desktop:13
 msgid "Configure the behavior of Java and JavaScript"
-msgstr "Configura o comportamento do Java e JavaScript"
+msgstr "Configura o comportamento do Java e do JavaScript"
 
 #. Keywords
 #: konqhtml/tdehtml_java_js.desktop:15
@@ -2402,8 +2402,8 @@ msgid ""
 "application;start;launch;busy;cursor;feedback;mouse;pointer;rotating;"
 "spinning;disk;startup;program;report;"
 msgstr ""
-"aplicativo;iniciar;lançar;ocupado;cursor;mouse;ponteiro;rotacionar;rotação;"
-"disco;inicializar;programa;relatório;"
+"aplicativo;iniciar;lançar;ocupado;cursor;retorno;mouse;ponteiro;rotacionar;ro"
+"tação;disco;inicializar;programa;relatório;"
 
 #. Name
 #: locale/default/entry.desktop:2
@@ -2413,7 +2413,7 @@ msgstr "Inglês dos EUA"
 #. Name
 #: locale/language.desktop:12
 msgid "Country/Region & Language"
-msgstr "País/região & idioma"
+msgstr "País/região e idioma"
 
 #. Comment
 #: locale/language.desktop:14
@@ -2427,7 +2427,7 @@ msgid ""
 "charsets;character sets;Decimal symbol;Thousands separator;symbol;separator;"
 "sign;positive;negative;fractional digits;week;week start;"
 msgstr ""
-"idioma;tradução;formato numérico;moeda;data;hora;formatos;localização;país;"
+"idioma;tradução;formato numérico;moeda;hora;data;formatos;localização;país;"
 "conjuntos de caracteres;conjunto de caracteres;símbolo decimal;separador de "
 "milhares;separador;sinal;positivo;negativo;dígitos de fração;semana;início "
 "da semana;"
@@ -2466,7 +2466,7 @@ msgstr "Configurar definições que podem melhorar o desempenho do TDE"
 #. Keywords
 #: performance/kcmperformance.desktop:15
 msgid "performance;speed;memory;improve;"
-msgstr "performance;velocidade;memória;aumento;"
+msgstr "desempenho;velocidade;memória;melhoria;"
 
 #. Name
 #: privacy/privacy.desktop:11
@@ -2486,7 +2486,7 @@ msgstr "Privacidade;privacidade;"
 #. Name
 #: randr/randr.desktop:9
 msgid "Size & Orientation"
-msgstr "Tamanho & orientação"
+msgstr "Tamanho e orientação"
 
 #. Comment
 #: randr/randr.desktop:11
@@ -2508,7 +2508,7 @@ msgstr "TDERandRTray"
 #. GenericName
 #: randr/tderandrtray-autostart.desktop:4 randr/tderandrtray.desktop:4
 msgid "Screen Resize & Rotate"
-msgstr "Redimensionar tela & rotacionar"
+msgstr "Redimensionar tela e girar"
 
 #. Comment
 #: randr/tderandrtray-autostart.desktop:6 randr/tderandrtray.desktop:6
@@ -2574,7 +2574,7 @@ msgstr ""
 #. Keywords
 #: smserver/kcmsmserver.desktop:16
 msgid "ksmserver;session;logout;confirmation;save;restore;"
-msgstr "ksmserver;sessão;finalizar;sair;confirmação;salvar;restaurar;"
+msgstr "ksmserver;sessão;encerramento;confirmação;salvar;restaurar;"
 
 #. Name
 #: spellchecking/spellchecking.desktop:11
@@ -2642,7 +2642,7 @@ msgstr "Instalador de fontes"
 #. Comment
 #: tdefontinst/kcmfontinst/kcmfontinst.desktop:16
 msgid "Install & preview fonts"
-msgstr "Instalar & pré-visualizar fontes"
+msgstr "Instalar e pré-visualizar fontes"
 
 #. Keywords
 #: tdefontinst/kcmfontinst/kcmfontinst.desktop:18
@@ -2694,7 +2694,7 @@ msgstr "Cache"
 #. Comment
 #: tdeio/cache.desktop:14
 msgid "Configure web cache settings"
-msgstr "Configura as preferências de cache"
+msgstr "Configura as preferências de cache da web"
 
 #. Keywords
 #: tdeio/cache.desktop:16
@@ -2724,7 +2724,7 @@ msgstr "Navegação em rede local"
 #. Comment
 #: tdeio/lanbrowser.desktop:13
 msgid "Setup lisa, reslisa and the ioslaves"
-msgstr "Configura lisa, reslisa e os escravos"
+msgstr "Configura lisa, reslisa e os ioslaves"
 
 #. Keywords
 #: tdeio/lanbrowser.desktop:15
@@ -2740,8 +2740,7 @@ msgstr ""
 #. Keywords
 #: tdeio/netpref.desktop:5
 msgid "timeout;iopref;netpref;network preferences;ftp;"
-msgstr ""
-"tempo limite;iopref;netpref;preferências de rede;ftp;configurações de rede;"
+msgstr "tempo limite;iopref;netpref;preferências de rede;ftp;"
 
 #. Name
 #: tdeio/netpref.desktop:6
@@ -2787,7 +2786,7 @@ msgstr ""
 #. Comment
 #: tdeio/uasprovider.desktop:4
 msgid "UserAgent Strings"
-msgstr "Strings de agente de usuários"
+msgstr "Strings do agente do usuário"
 
 #. Name
 #: tdeio/uasproviders/ie401onwinnt4.desktop:2
@@ -2812,7 +2811,7 @@ msgstr "UADescription (IE 5.0 no Mac PPC)"
 #. Name
 #: tdeio/uasproviders/ie55onwin98.desktop:2
 msgid "UADescription (IE 5.5 on Win 98)"
-msgstr "Descrição (IE 5.5 no Win 98)"
+msgstr "UADescription (IE 5.5 no Win 98)"
 
 #. Name
 #: tdeio/uasproviders/ie55onwinnt5.desktop:2
@@ -2891,7 +2890,7 @@ msgid ""
 "tdm;display manager;xdm;users;login;greeting;Logo;styles;language;country;"
 "fonts;background;wallpapers;sessions;shutdown;restart;"
 msgstr ""
-"tdm;gerenciador de tela; "
+"tdm;gerenciador de exibição; "
 "xdm;usuários;login;saudação;logo;estilos;linguagem;país;fontes; papéis de "
 "parede;sessões;desligar;reiniciar;"
 
@@ -2938,7 +2937,7 @@ msgstr "Configura o TDE para o uso de múltiplos monitores"
 #. Keywords
 #: xinerama/xinerama.desktop:14
 msgid "Xinerama;dual head;multihead;monitor;"
-msgstr "Xinerama;monitores;multihead;monitor;"
+msgstr "Xinerama;dois monitores;multihead;monitor;"
 
 #~ msgid "Acronym Database"
 #~ msgstr "Banco de Acrônimos"

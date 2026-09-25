@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-08-21 18:11+0000\n"
-"PO-Revision-Date: 2026-09-24 13:42+0000\n"
+"PO-Revision-Date: 2026-09-25 10:00+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/klipper-desktop-files/pt_BR/>\n"
@@ -96,12 +96,12 @@ msgstr "Abrir &mutt"
 #. Description
 #: klipperrc.desktop:66
 msgid "Text File"
-msgstr "Arquivo texto"
+msgstr "Arquivo de texto"
 
 #. Description
 #: klipperrc.desktop:71
 msgid "Launch K&Edit"
-msgstr "Abrir &Kedit"
+msgstr "Abrir &KEdit"
 
 #. Description
 #: klipperrc.desktop:76

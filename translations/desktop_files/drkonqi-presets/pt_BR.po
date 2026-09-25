@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-19 03:59+0200\n"
-"PO-Revision-Date: 2026-09-24 13:34+0000\n"
+"PO-Revision-Date: 2026-09-25 09:49+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/drkonqi-presets/pt_BR/>\n"
@@ -41,7 +41,7 @@ msgstr ""
 #: developerrc:17
 msgid "You might want to fix your program. Take a look at the backtrace tab."
 msgstr ""
-"Você pode querer consertar o programa. Dê uma olhada na aba de depuração."
+"Talvez você queira corrigir o programa. Dê uma olhada na aba de backtrace."
 
 #. Name
 #: developerrc:20 enduserrc:20

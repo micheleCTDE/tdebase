@@ -1,13 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
 # Diogo Leal <diogo@diogoleal.com>, 2024.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-21 15:54+0200\n"
-"PO-Revision-Date: 2024-04-07 15:44+0000\n"
-"Last-Translator: Diogo Leal <diogo@diogoleal.com>\n"
+"PO-Revision-Date: 2026-09-25 10:01+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/konsole-events/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -15,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Comment
 #: eventsrc:3
@@ -35,12 +36,12 @@ msgstr "Campainha emitida dentro de uma sessão visível"
 #. Name
 #: eventsrc:12
 msgid "Bell in non-visible session"
-msgstr "Campainha em sessão não-visível"
+msgstr "Campainha em sessão não visível"
 
 #. Comment
 #: eventsrc:13
 msgid "Bell emitted within a non-visible session"
-msgstr "Campainha emitida dentro de uma sessão invisível"
+msgstr "Campainha emitida dentro de uma sessão não visível"
 
 #. Name
 #: eventsrc:18

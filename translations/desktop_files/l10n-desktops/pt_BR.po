@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-05-16 18:21+0000\n"
-"PO-Revision-Date: 2026-09-16 21:02+0000\n"
+"PO-Revision-Date: 2026-09-25 10:04+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/l10n-desktop-files/pt_BR/>\n"
@@ -50,7 +50,7 @@ msgstr "Leste da Ásia"
 #. Name
 #: easteurope.desktop:2
 msgid "Europe, Eastern"
-msgstr "Europa, Oriental"
+msgstr "Europa Oriental"
 
 #. Name
 #: middleeast.desktop:2
@@ -440,7 +440,7 @@ msgstr "Esperanto"
 #. Name
 #: er/entry.desktop:2
 msgid "Eritrea"
-msgstr "Eritréia"
+msgstr "Eritreia"
 
 #. Name
 #: es/entry.desktop:2
@@ -465,7 +465,7 @@ msgstr "Ilhas Fiji"
 #. Name
 #: fk/entry.desktop:2
 msgid "Falkland Islands (Malvinas)"
-msgstr "Ilhas Malvinas"
+msgstr "Ilhas Malvinas (Falkland)"
 
 #. Name
 #: fm/entry.desktop:2
@@ -475,7 +475,7 @@ msgstr "Estados Federados da Micronésia"
 #. Name
 #: fo/entry.desktop:2
 msgid "Faroe Islands"
-msgstr "Ilhas Faroe"
+msgstr "Ilhas Faroé"
 
 #. Name
 #: fr/entry.desktop:3
@@ -680,12 +680,12 @@ msgstr "São Cristóvão e Névis"
 #. Name
 #: kp/entry.desktop:2
 msgid "North Korea"
-msgstr "Coréia do Norte"
+msgstr "Coreia do Norte"
 
 #. Name
 #: kr/entry.desktop:2
 msgid "South Korea"
-msgstr "Coréia do Sul"
+msgstr "Coreia do Sul"
 
 #. Name
 #: kw/entry.desktop:2
@@ -1155,7 +1155,7 @@ msgstr "Tonga"
 #. Name
 #: tp/entry.desktop:2
 msgid "East Timor"
-msgstr "Timor Leste"
+msgstr "Timor-Leste"
 
 #. Name
 #: tr/entry.desktop:2

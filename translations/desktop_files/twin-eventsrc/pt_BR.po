@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-25 21:20+0200\n"
-"PO-Revision-Date: 2026-09-16 21:04+0000\n"
+"PO-Revision-Date: 2026-09-25 10:09+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/twin-events/pt_BR/>\n"
@@ -395,7 +395,7 @@ msgstr "Uma janela começou a ser redimensionada"
 #. Name
 #: eventsrc:210
 msgid "Window Resize End"
-msgstr "Parar redimensionamento da janela"
+msgstr "Finalizar o redimensionamento da janela"
 
 #. Comment
 #: eventsrc:211

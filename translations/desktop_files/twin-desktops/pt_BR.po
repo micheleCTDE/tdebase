@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-07-04 18:14+0000\n"
-"PO-Revision-Date: 2026-09-14 21:37+0000\n"
+"PO-Revision-Date: 2026-09-25 10:09+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/twin-desktop-files/pt_BR/>\n"
@@ -37,7 +37,7 @@ msgstr "Decorações da janela"
 #. Comment
 #: kcmtwin/twindecoration/twindecoration.desktop:13
 msgid "Configure the look and feel of window titles"
-msgstr "Configura a aparência dos títulos de janelas"
+msgstr "Configurar a aparência dos títulos de janelas"
 
 #. Keywords
 #: kcmtwin/twindecoration/twindecoration.desktop:15
@@ -56,7 +56,7 @@ msgstr "Ações"
 #. Comment
 #: kcmtwin/twinoptions/twinactions.desktop:13
 msgid "Configure keyboard and mouse settings"
-msgstr "Configura as preferências de teclado e mouse"
+msgstr "Configurar as preferências de teclado e mouse"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinactions.desktop:15
@@ -75,7 +75,7 @@ msgstr "Bordas ativas"
 #. Comment
 #: kcmtwin/twinoptions/twinactiveborders.desktop:13
 msgid "Configure active borders/corners feature"
-msgstr "Configura bordas ativas/cantos ativos"
+msgstr "Configurar bordas ativas/cantos ativos"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinactiveborders.desktop:15
@@ -94,7 +94,7 @@ msgstr "Avançado"
 #. Comment
 #: kcmtwin/twinoptions/twinadvanced.desktop:13
 msgid "Configure advanced window management features"
-msgstr "Configura as características avançadas de gerenciamento de janela"
+msgstr "Configurar as características avançadas de gerenciamento de janela"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinadvanced.desktop:15
@@ -109,7 +109,7 @@ msgstr "Foco"
 #. Comment
 #: kcmtwin/twinoptions/twinfocus.desktop:13
 msgid "Configure the window focus policy"
-msgstr "Configura a política de foco de janela"
+msgstr "Configurar a política de foco de janela"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinfocus.desktop:15
@@ -128,7 +128,7 @@ msgstr "Movendo"
 #. Comment
 #: kcmtwin/twinoptions/twinmoving.desktop:13
 msgid "Configure the way that windows are moved"
-msgstr "Configura o modo como as janelas são movidas"
+msgstr "Configurar o modo como as janelas são movidas"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinmoving.desktop:15
@@ -145,7 +145,7 @@ msgstr "Comportamento da janela"
 #. Comment
 #: kcmtwin/twinoptions/twinoptions.desktop:13
 msgid "Configure the window behavior"
-msgstr "Configura o comportamento das janelas"
+msgstr "Configurar o comportamento das janelas"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinoptions.desktop:15
@@ -164,7 +164,7 @@ msgstr "Translucidez"
 #. Comment
 #: kcmtwin/twinoptions/twintranslucency.desktop:13
 msgid "Configure window translucency and shadow management"
-msgstr "Configura o gerenciamento de translucidez e sombras das janelas"
+msgstr "Configurar o gerenciamento de translucidez e sombras das janelas"
 
 #. Keywords
 #: kcmtwin/twinoptions/twintranslucency.desktop:15
@@ -179,7 +179,7 @@ msgstr "Configurações específicas da janela"
 #. Comment
 #: kcmtwin/twinrules/twinrules.desktop:13
 msgid "Configure settings specifically for a window"
-msgstr "Configura opções específicas para uma janela"
+msgstr "Configurar opções específicas para uma janela"
 
 #. Keywords
 #: kcmtwin/twinrules/twinrules.desktop:15

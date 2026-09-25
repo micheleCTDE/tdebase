@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-25 20:47+0200\n"
-"PO-Revision-Date: 2026-09-14 21:36+0000\n"
+"PO-Revision-Date: 2026-09-25 10:08+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/tdm-sessions/pt_BR/>\n"
@@ -288,12 +288,12 @@ msgstr ""
 #. Name
 #: kde-plasma-safe.desktop:7
 msgid "KDE Plasma Workspace (failsafe session)"
-msgstr "Espaço de trabalho do Plasma do KDE (sessão segura)"
+msgstr "Espaço de trabalho do Plasma do KDE (sessão à prova de falhas)"
 
 #. Comment
 #: kde-plasma-safe.desktop:9
 msgid "The desktop made by KDE (failsafe session)"
-msgstr "O ambiente de trabalho feito pelo KDE (sessão segura)"
+msgstr "O ambiente de trabalho feito pelo KDE (sessão à prova de falhas)"
 
 #. Name
 #: kde-plasma.desktop:7
@@ -337,7 +337,7 @@ msgstr "Matchbox"
 #. Comment
 #: matchbox.desktop:8
 msgid "A window manager for handheld devices"
-msgstr "Um gerenciador de janelas para dispositivos handheld"
+msgstr "Um gerenciador de janelas para dispositivos portáteis"
 
 #. Name
 #: metacity.desktop:6
@@ -381,7 +381,7 @@ msgstr "OLWM"
 #. Comment
 #: olwm.desktop:8
 msgid "The traditional Open Look Window Manager"
-msgstr "O tradicional Open Look Window manager"
+msgstr "O gerenciador de janelas Open Look tradicional"
 
 #. Name
 #: openbox.desktop:6

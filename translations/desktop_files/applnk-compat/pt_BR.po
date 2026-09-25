@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:16+0000\n"
-"PO-Revision-Date: 2026-09-24 13:34+0000\n"
+"PO-Revision-Date: 2026-09-25 09:49+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/applnk-compat/pt_BR/>\n"
@@ -70,7 +70,7 @@ msgstr "Senhas"
 #. Comment
 #: passwords.desktop:13
 msgid "Configure password settings"
-msgstr "Configura definições para as senhas"
+msgstr "Configurar as opções de senha"
 
 #. Keywords
 #: passwords.desktop:15
@@ -96,7 +96,7 @@ msgstr "Altere as informações da sua conta"
 #: userinfo.desktop:15
 msgid ""
 "Passwords;Password;Change Password;Icon;face;tdm;User Name;Name;Account;"
-msgstr "senhas;senhas;mudar senha;ícone;cara;tdm;nome do usuário; nome;conta;"
+msgstr "senhas;senhas;mudar senha;ícone;face;tdm;nome do usuário; nome;conta;"
 
 #. Name
 #: virtualdesktops.desktop:2

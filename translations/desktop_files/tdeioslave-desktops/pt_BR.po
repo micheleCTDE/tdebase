@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: 2026-09-16 21:03+0000\n"
+"PO-Revision-Date: 2026-09-25 10:07+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/tdeioslave-desktop-files/pt_BR/>\n"
@@ -407,7 +407,7 @@ msgstr "Mídia de armazenamento"
 #. Comment
 #: media/tdecmodule/media.desktop:12
 msgid "Configure Storage Media"
-msgstr "Configura as mídias de armazenamento"
+msgstr "Configurar as mídias de armazenamento"
 
 #. Keywords
 #: media/tdecmodule/media.desktop:14

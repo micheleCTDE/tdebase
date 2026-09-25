@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:16+0000\n"
-"PO-Revision-Date: 2026-09-24 13:35+0000\n"
+"PO-Revision-Date: 2026-09-25 09:50+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kappfinder-data/pt_BR/>\n"
@@ -186,7 +186,7 @@ msgstr "TuxRacer"
 #. GenericName
 #: Games/Arcade/TuxRacer.desktop:3
 msgid "Racing Game"
-msgstr "Corrida"
+msgstr "Jogo de corrida"
 
 #. Name
 #: Games/Arcade/XKobo.desktop:2
@@ -351,7 +351,7 @@ msgstr "AisleRiot"
 #: Games/Card/AisleRiot.desktop:3 Games/Card/FreeCell.desktop:3
 #: Games/Card/PySol.desktop:3 Games/Card/XPat2.desktop:3
 msgid "Card Game"
-msgstr "Cartas"
+msgstr "Jogo de cartas"
 
 #. Name
 #: Games/Card/FreeCell.desktop:2
@@ -851,7 +851,7 @@ msgstr "Interface gráfica em Python/Curses para o BitTorrent"
 #: Internet/Terminal/btdownloadcurses.desktop:3
 #: Internet/btdownloadgui.desktop:3
 msgid "BitTorrent GUI"
-msgstr "Interface do BitTorrent"
+msgstr "Interface gráfica do BitTorrent"
 
 #. Name
 #: Internet/Terminal/lftp.desktop:2
@@ -916,7 +916,7 @@ msgstr "Balsa"
 #. Name
 #: Internet/btdownloadgui.desktop:2
 msgid "BitTorrent Python wxGTK GUI"
-msgstr "Interface wxGTK em Python para o BitTorrent"
+msgstr "Interface gráfica wxGTK em Python para o BitTorrent"
 
 #. Name
 #: Internet/coolmail.desktop:2
@@ -926,7 +926,7 @@ msgstr "Coolmail"
 #. Name
 #: Internet/dc_gui.desktop:2
 msgid "DCTC GUI"
-msgstr "Interface DCTC"
+msgstr "Interface gráfica do DCTC"
 
 #. GenericName
 #: Internet/dc_gui.desktop:3
@@ -941,7 +941,7 @@ msgstr "Controlador principal do eDonkey2000 GTK+"
 #. GenericName
 #: Internet/ed2k_gui.desktop:3
 msgid "eDonkey2000 GUI"
-msgstr "Interface do eDonkey2000"
+msgstr "Interface gráfica do eDonkey2000"
 
 #. Name
 #: Internet/epiphany.desktop:2
@@ -1026,7 +1026,7 @@ msgstr "Controlador principal do MLDonkey GTK+"
 #. GenericName
 #: Internet/mldonkey_gui.desktop:3
 msgid "MLDonkey GUI"
-msgstr "Interface do MLDonkey"
+msgstr "Interface gráfica do MLDonkey"
 
 #. Name
 #: Internet/mozilla-firefox.desktop:2

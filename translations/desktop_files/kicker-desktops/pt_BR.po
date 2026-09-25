@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-19 16:24+0200\n"
-"PO-Revision-Date: 2026-09-24 13:42+0000\n"
+"PO-Revision-Date: 2026-09-25 10:00+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kicker-desktop-files/pt_BR/>\n"
@@ -40,7 +40,7 @@ msgstr "Acesso direto aos seus aplicativos usados com mais frequência"
 #. Name
 #: applets/lockout/lockout.desktop:3
 msgid "Lock/Logout Buttons"
-msgstr "Botões de bloquear/sair"
+msgstr "Botões de bloqueio/encerramento de sessão"
 
 #. Comment
 #: applets/lockout/lockout.desktop:5
@@ -65,12 +65,12 @@ msgstr "Menu"
 #. Comment
 #: applets/menu/menuapplet.desktop:6
 msgid "Applet embedding standalone menubars"
-msgstr "Miniaplicativo para embutir barras de menu ao painel"
+msgstr "Miniaplicativo para embutir barras de menu independentes"
 
 #. Name
 #: applets/minipager/minipagerapplet.desktop:4
 msgid "Desktop Preview & Pager"
-msgstr "Paginador e pré-visualização da área de trabalho"
+msgstr "Pré-visualização e paginador da área de trabalho"
 
 #. Comment
 #: applets/minipager/minipagerapplet.desktop:6
@@ -82,7 +82,7 @@ msgstr ""
 #. Name
 #: applets/naughty/naughtyapplet.desktop:3
 msgid "Runaway Process Catcher"
-msgstr "Captura de processos"
+msgstr "Captura de processos descontrolados"
 
 #. Comment
 #: applets/naughty/naughtyapplet.desktop:5
@@ -167,7 +167,7 @@ msgstr "Barra lateral universal"
 #. Comment
 #: extensions/sidebar/sidebarextension.desktop:4
 msgid "Wrapper around Konqueror's navigation panel"
-msgstr "Wrapper para o painel de navegação do Konqueror"
+msgstr "Integração do painel de navegação do Konqueror"
 
 #. Name
 #: extensions/taskbar/taskbarextension.desktop:2
@@ -202,7 +202,7 @@ msgstr "Um menu que lista arquivos em uma determinada pasta"
 #. Name
 #: kicker/buttons/desktop.desktop:2
 msgid "Show Desktop"
-msgstr "Exibir área de trabalho"
+msgstr "Exibir a área de trabalho"
 
 #. Comment
 #: kicker/buttons/desktop.desktop:4
@@ -214,7 +214,7 @@ msgstr ""
 #. Name
 #: kicker/buttons/exec.desktop:2
 msgid "Non-TDE Application Launcher"
-msgstr "Lançador de aplicativos que não são do TDE"
+msgstr "Lançador de aplicativos que não pertencem ao TDE"
 
 #. Comment
 #: kicker/buttons/exec.desktop:4
@@ -304,7 +304,7 @@ msgstr "Perfis do Konqueror"
 #. Comment
 #: menuext/konq-profiles/konquerormenu.desktop:4
 msgid "Menu for accessing the Konqueror profiles"
-msgstr "Acesso fácil aos perfis do Konqueror"
+msgstr "Menu para acessar os perfis do Konqueror"
 
 #. Name
 #: menuext/konsole/konsolemenu.desktop:2
@@ -320,12 +320,12 @@ msgstr ""
 #. Name
 #: menuext/prefmenu/prefmenu.desktop:2
 msgid "Trinity Control Center"
-msgstr "Centro de Controle do Trinity"
+msgstr "Centro de controle do Trinity"
 
 #. Comment
 #: menuext/prefmenu/prefmenu.desktop:4
 msgid "Trinity Control Center modules menu"
-msgstr "Menu dos módulos do Centro de Controle do Trinity"
+msgstr "Menu dos módulos do centro de controle do Trinity"
 
 #. Name
 #: menuext/recentdocs/recentdocs.desktop:2
@@ -345,7 +345,7 @@ msgstr "Pastas de rede"
 #. Comment
 #: menuext/remote/remotemenu.desktop:4
 msgid "Menu of network folders"
-msgstr "Acesso fácil às pastas de rede"
+msgstr "Menu de pastas de rede"
 
 #. Name
 #: menuext/system/systemmenu.desktop:2
@@ -355,7 +355,7 @@ msgstr "Menu do sistema"
 #. Comment
 #: menuext/system/systemmenu.desktop:4
 msgid "Menu of important system places"
-msgstr "Acesso fácil a locais importantes do sistema"
+msgstr "Menu de locais importantes do sistema"
 
 #. Name
 #: menuext/tdeprint/printmenu.desktop:2

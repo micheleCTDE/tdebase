@@ -58,9 +58,28 @@ tde_create_translated_desktop(
 set( target tdeio_thumbnail )
 
 tde_add_kpart( ${target} AUTOMOC
-  SOURCES thumbnail.cpp
+  SOURCES thumbnail.cpp thumbnailerprocess.cpp
   LINK tdeio-shared
   DESTINATION ${PLUGIN_INSTALL_DIR}
+)
+
+
+##### external thumbnailer tests #################
+
+enable_testing()
+
+add_executable( thumbnailerprocesstest EXCLUDE_FROM_ALL
+  thumbnailerprocesstest.cpp thumbnailerprocess.cpp
+)
+
+target_include_directories( thumbnailerprocesstest PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_link_libraries( thumbnailerprocesstest tdeio-shared )
+
+add_test( NAME "tdeioslave/thumbnailerprocesstest"
+  COMMAND thumbnailerprocesstest
 )
 
 

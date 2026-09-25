@@ -52,6 +52,8 @@
 #include <config.h> // For HAVE_NICE
 #include "thumbnail.h"
 #include <tdeio/thumbcreator.h>
+#include <tdeio/externalthumbnailer.h>
+#include "thumbnailerprocess.h"
 
 // Use correctly TDEInstance instead of TDEApplication (but then no TQPixmap)
 #undef USE_KINSTANCE
@@ -137,6 +139,7 @@ ThumbnailProtocol::~ThumbnailProtocol()
 
 void ThumbnailProtocol::get(const KURL &url)
 {
+    TQString externalThumbnailer = metaData("externalThumbnailer");
     m_mimeType = metaData("mimeType");
     kdDebug(7115) << "Wanting MIME Type:" << m_mimeType << endl;
 #ifdef THUMBNAIL_HACK
@@ -206,93 +209,110 @@ void ThumbnailProtocol::get(const KURL &url)
         m_iconAlpha = (m_iconAlpha << 24) | 0xffffff;
 
     TQImage img;
-
-    TDEConfigGroup group( TDEGlobal::config(), "PreviewSettings" );
-
-    
-    // ### KFMI
-    bool kfmiThumb = false;
-    if (group.readBoolEntry( "UseFileThumbnails", true )) {
-        KService::Ptr service =
-            KServiceTypeProfile::preferredService( m_mimeType, "KFilePlugin");
-
-        if ( service && service->isValid() && /*url.isLocalFile() && */
-            service->property("SupportsThumbnail").toBool())
-        {
-            KFileMetaInfo info(url.path(), m_mimeType, KFileMetaInfo::Thumbnail);
-            if (info.isValid())
-            {
-                KFileMetaInfoItem item = info.item(KFileMimeTypeInfo::Thumbnail);
-                if (item.isValid() && item.value().type() == TQVariant::Image)
-                {
-                    img = item.value().toImage();
-                    kdDebug(7115) << "using KFMI for the thumbnail\n";
-                    kfmiThumb = true;
-                }
-            }
-        }
-    }
     ThumbCreator::Flags flags = ThumbCreator::None;
 
-    if (!kfmiThumb)
+    if (!externalThumbnailer.isEmpty())
     {
-        kdDebug(7115) << "using thumb creator for the thumbnail\n";
-        TQString plugin = metaData("plugin");
-#ifdef THUMBNAIL_HACK
-        if (plugin.isEmpty())
+        ThumbnailerProcess thumbnailer;
+        bool created = thumbnailer.create(externalThumbnailer, m_mimeType,
+                                           url.path(), m_width, m_height, img);
+        if (thumbnailer.forcedShutdown())
+            thumbnailer.finishForcedShutdown();
+        if (thumbnailer.wasCancelled() || wasKilled())
+            return;
+        if (!created)
         {
-            TDETrader::OfferList plugins = TDETrader::self()->query("ThumbCreator");
-            TQMap<TQString, KService::Ptr> mimeMap;
-    
-            for (TDETrader::OfferList::ConstIterator it = plugins.begin(); it != plugins.end(); ++it)
+            error(TDEIO::ERR_INTERNAL, i18n("Failed to create a thumbnail with the external thumbnailer."));
+            return;
+        }
+    }
+    else
+    {
+        TDEConfigGroup group( TDEGlobal::config(), "PreviewSettings" );
+
+        // ### KFMI
+        bool kfmiThumb = false;
+        if (group.readBoolEntry( "UseFileThumbnails", true )) {
+            KService::Ptr service =
+                KServiceTypeProfile::preferredService( m_mimeType, "KFilePlugin");
+
+            if ( service && service->isValid() && /*url.isLocalFile() && */
+                service->property("SupportsThumbnail").toBool())
             {
-                TQStringList mimeTypes = (*it)->property("MimeTypes").toStringList();
-                for (TQStringList::ConstIterator mt = mimeTypes.begin(); mt != mimeTypes.end(); ++mt)
+                KFileMetaInfo info(url.path(), m_mimeType, KFileMetaInfo::Thumbnail);
+                if (info.isValid())
                 {
-                    if  ((*mt)==m_mimeType)
+                    KFileMetaInfoItem item = info.item(KFileMimeTypeInfo::Thumbnail);
+                    if (item.isValid() && item.value().type() == TQVariant::Image)
                     {
-                        plugin=(*it)->library();
-                        break;
+                        img = item.value().toImage();
+                        kdDebug(7115) << "using KFMI for the thumbnail\n";
+                        kfmiThumb = true;
                     }
                 }
-                if (!plugin.isEmpty())
-                    break;
             }
-        }
-        kdDebug(7115) << "Guess plugin: " << plugin << endl;
-#endif
-        if (plugin.isEmpty())
-        {
-            error(TDEIO::ERR_INTERNAL, i18n("No plugin specified."));
-            return;
-        }
-        
-        ThumbCreator *creator = m_creators[plugin];
-        if (!creator)
-        {
-            // Don't use KLibFactory here, this is not a TQObject and
-            // neither is ThumbCreator
-            KLibrary *library = KLibLoader::self()->library(TQFile::encodeName(plugin));
-            if (library)
-            {
-                newCreator create = (newCreator)library->symbol("new_creator");
-                if (create)
-                    creator = create();
-            }
-            if (!creator)
-            {
-                error(TDEIO::ERR_INTERNAL, i18n("Cannot load ThumbCreator %1").arg(plugin));
-                return;
-            }
-            m_creators.insert(plugin, creator);
         }
 
-        if (!creator->create(url.path(), m_width, m_height, img))
+        if (!kfmiThumb)
         {
-            error(TDEIO::ERR_INTERNAL, i18n("Cannot create thumbnail for %1").arg(url.path()));
-            return;
+            kdDebug(7115) << "using thumb creator for the thumbnail\n";
+            TQString plugin = metaData("plugin");
+#ifdef THUMBNAIL_HACK
+            if (plugin.isEmpty())
+            {
+                TDETrader::OfferList plugins = TDETrader::self()->query("ThumbCreator");
+                TQMap<TQString, KService::Ptr> mimeMap;
+
+                for (TDETrader::OfferList::ConstIterator it = plugins.begin(); it != plugins.end(); ++it)
+                {
+                    TQStringList mimeTypes = (*it)->property("MimeTypes").toStringList();
+                    for (TQStringList::ConstIterator mt = mimeTypes.begin(); mt != mimeTypes.end(); ++mt)
+                    {
+                        if  ((*mt)==m_mimeType)
+                        {
+                            plugin=(*it)->library();
+                            break;
+                        }
+                    }
+                    if (!plugin.isEmpty())
+                        break;
+                }
+            }
+            kdDebug(7115) << "Guess plugin: " << plugin << endl;
+#endif
+            if (plugin.isEmpty())
+            {
+                error(TDEIO::ERR_INTERNAL, i18n("No plugin specified."));
+                return;
+            }
+
+            ThumbCreator *creator = m_creators[plugin];
+            if (!creator)
+            {
+                // Don't use KLibFactory here, this is not a TQObject and
+                // neither is ThumbCreator
+                KLibrary *library = KLibLoader::self()->library(TQFile::encodeName(plugin));
+                if (library)
+                {
+                    newCreator create = (newCreator)library->symbol("new_creator");
+                    if (create)
+                        creator = create();
+                }
+                if (!creator)
+                {
+                    error(TDEIO::ERR_INTERNAL, i18n("Cannot load ThumbCreator %1").arg(plugin));
+                    return;
+                }
+                m_creators.insert(plugin, creator);
+            }
+
+            if (!creator->create(url.path(), m_width, m_height, img))
+            {
+                error(TDEIO::ERR_INTERNAL, i18n("Cannot create thumbnail for %1").arg(url.path()));
+                return;
+            }
+            flags = creator->flags();
         }
-        flags = creator->flags();
     }
 
     if (img.width() > m_width || img.height() > m_height)
@@ -438,4 +458,3 @@ const TQImage& ThumbnailProtocol::getIcon()
 
     return *icon;
 }
-

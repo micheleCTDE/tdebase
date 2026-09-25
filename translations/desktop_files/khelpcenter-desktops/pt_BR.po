@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-06-05 18:15+0000\n"
-"PO-Revision-Date: 2026-09-24 13:41+0000\n"
+"PO-Revision-Date: 2026-09-25 09:59+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/khelpcenter-desktop-files/pt_BR/>\n"
@@ -140,7 +140,7 @@ msgstr "Hardware"
 #. Name
 #: plugins/info.desktop:7
 msgid "Browse Info Pages"
-msgstr "Navegar nas páginas info"
+msgstr "Navegar nas páginas de informação"
 
 #. Name
 #: plugins/kcontrolmodules.desktop:6

@@ -43,6 +43,7 @@
 #include <kivfreespaceoverlay.h>
 #include <tdemessagebox.h>
 #include <kstaticdeleter.h>
+#include <tdeio/externalthumbnailer.h>
 
 #include <tqregexp.h>
 #include <tqdatetime.h>
@@ -244,6 +245,15 @@ KonqKfmIconView::KonqKfmIconView( TQWidget *parentWidget, TQObject *parent, cons
             m_pamPreview->insert( preview );
             m_paPreviewPlugins.append( preview );
         }
+    }
+    if (!TDEIO::ExternalThumbnailer::all().isEmpty())
+    {
+        const TQString provider = TDEIO::ExternalThumbnailer::providerIdentifier();
+        TDEToggleAction *preview = new TDEToggleAction(
+            i18n("External thumbnailers"), 0, actionCollection(), provider.latin1());
+        connect(preview, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(slotPreview(bool)));
+        m_pamPreview->insert(preview);
+        m_paPreviewPlugins.append(preview);
     }
     TDEToggleAction *soundPreview = new TDEToggleAction( i18n("Sound Files"), 0, actionCollection(), "audio/" );
     connect( soundPreview, TQ_SIGNAL( toggled( bool ) ), this, TQ_SLOT( slotPreview( bool ) ) );
@@ -479,16 +489,31 @@ void KonqKfmIconView::slotPreview( bool toggle )
                     m_pIconView->disableSoundPreviews();
                 else
                 {
-                    KService::Ptr serv = KService::serviceByDesktopName( *it );
-                    Q_ASSERT( serv != 0L );
-                    if ( serv ) {
+                    if (*it == TDEIO::ExternalThumbnailer::providerIdentifier())
+                    {
                         bool previewRunning = m_pIconView->isPreviewRunning();
-                        if ( previewRunning )
+                        if (previewRunning)
                             m_pIconView->stopImagePreview();
-                        TQStringList mimeTypes = serv->property("MimeTypes").toStringList();
-                        m_pIconView->setIcons( m_pIconView->iconSize(), mimeTypes );
-                        if ( previewRunning )
-                            m_pIconView->startImagePreview( m_pProps->previewSettings(), false );
+                        TQStringList mimeTypes = TDEIO::ExternalThumbnailer::supportedMimeTypes();
+                        if (mimeTypes.isEmpty())
+                            mimeTypes.append("*");
+                        m_pIconView->setIcons(m_pIconView->iconSize(), mimeTypes);
+                        if (previewRunning)
+                            m_pIconView->startImagePreview(m_pProps->previewSettings(), false);
+                    }
+                    else
+                    {
+                        KService::Ptr serv = KService::serviceByDesktopName( *it );
+                        Q_ASSERT( serv != 0L );
+                        if ( serv ) {
+                            bool previewRunning = m_pIconView->isPreviewRunning();
+                            if ( previewRunning )
+                                m_pIconView->stopImagePreview();
+                            TQStringList mimeTypes = serv->property("MimeTypes").toStringList();
+                            m_pIconView->setIcons( m_pIconView->iconSize(), mimeTypes );
+                            if ( previewRunning )
+                                m_pIconView->startImagePreview( m_pProps->previewSettings(), false );
+                        }
                     }
                 }
             }

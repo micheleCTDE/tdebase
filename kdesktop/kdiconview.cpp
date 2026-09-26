@@ -23,6 +23,7 @@
 #include "kdesktopsettings.h"
 
 #include <tdeio/paste.h>
+#include <tdeio/externalthumbnailer.h>
 #include <tdeaccel.h>
 #include <tdeapplication.h>
 #include <kcolordrag.h>
@@ -333,6 +334,13 @@ void KDIconView::initConfig( bool init )
                 kdDebug(1204) << "Disabling preview for " << *it << endl;
                 if ( *it == "audio/" )
                     disableSoundPreviews();
+                else if (*it == TDEIO::ExternalThumbnailer::providerIdentifier())
+                {
+                    TQStringList mimeTypes = TDEIO::ExternalThumbnailer::supportedMimeTypes();
+                    if (mimeTypes.isEmpty())
+                        mimeTypes.append("*");
+                    setIcons(iconSize(), mimeTypes);
+                }
                 else
                 {
                     KService::Ptr serv = KService::serviceByDesktopName( *it );

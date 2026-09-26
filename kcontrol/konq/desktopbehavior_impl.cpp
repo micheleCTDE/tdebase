@@ -43,6 +43,7 @@
 #include <konq_defaults.h> // include default values directly from libkonq
 #include <kipc.h>
 #include <kprotocolinfo.h>
+#include <tdeio/externalthumbnailer.h>
 
 const int customMenu1ID = 5;
 const int customMenu2ID = 6;
@@ -78,6 +79,13 @@ public:
           m_rootOpts(rootOpts)
     {
         m_pluginName = "audio/";
+        setOn(on);
+    }
+    DesktopBehaviorPreviewItem(DesktopBehavior *rootOpts, TQListView *parent,
+                const TQString &name, const TQString &pluginName, bool on)
+        : TQCheckListItem(parent, name, CheckBox),
+          m_rootOpts(rootOpts), m_pluginName(pluginName)
+    {
         setOn(on);
     }
     const TQString &pluginName() const { return m_pluginName; }
@@ -325,6 +333,12 @@ void DesktopBehavior::load( bool useDefaults )
     TQStringList previews = g_pConfig->readListEntry("Preview");
     for (TDETrader::OfferList::ConstIterator it = plugins.begin(); it != plugins.end(); ++it)
         new DesktopBehaviorPreviewItem(this, previewListView, *it, previews.contains((*it)->desktopEntryName()));
+    if (!TDEIO::ExternalThumbnailer::all().isEmpty())
+    {
+        const TQString provider = TDEIO::ExternalThumbnailer::providerIdentifier();
+        new DesktopBehaviorPreviewItem(this, previewListView,
+            i18n("External thumbnailers"), provider, previews.contains(provider));
+    }
     new DesktopBehaviorPreviewItem(this, previewListView, previews.contains("audio/"));
     //
     g_pConfig->setGroup( "FMSettings" );

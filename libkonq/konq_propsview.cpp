@@ -29,6 +29,7 @@
 #include <tqfile.h>
 #include <iostream>
 #include <ktrader.h>
+#include <tdeio/externalthumbnailer.h>
 #include <tdeinstance.h>
 #include <assert.h>
 
@@ -637,6 +638,12 @@ const TQStringList& KonqPropsView::previewSettings()
             if ( ! m_dontPreview.contains(name) )
                     d->previewsToShow->append( name );
             }
+            if (!TDEIO::ExternalThumbnailer::all().isEmpty())
+            {
+                const TQString provider = TDEIO::ExternalThumbnailer::providerIdentifier();
+                if (!m_dontPreview.contains(provider) && !d->previewsToShow->contains(provider))
+                    d->previewsToShow->append(provider);
+            }
             if ( ! m_dontPreview.contains( "audio/" ) )
             d->previewsToShow->append( "audio/" );
         }
@@ -648,4 +655,3 @@ const TQStringList& KonqPropsView::previewSettings()
 const TQString& KonqPropsView::sortCriterion() const {
     return d->sortcriterion;
 }
-

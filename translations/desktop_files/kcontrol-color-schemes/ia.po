@@ -1,0 +1,260 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-26 18:11+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Name
+#: AtlasGreen.kcsrc:3
+msgid "Atlas Green"
+msgstr ""
+
+#. Name
+#: BeOS.kcsrc:3
+msgid "BeOS"
+msgstr ""
+
+#. Name
+#: BlackOnWhite.kcsrc:2
+msgid "High Contrast Black Text"
+msgstr ""
+
+#. Name
+#: BlueSlate.kcsrc:3
+msgid "Blue Slate"
+msgstr ""
+
+#. Name
+#: CDE.kcsrc:3
+msgid "CDE"
+msgstr ""
+
+#. Name
+#: DarkBlue.kcsrc:2
+msgid "Dark Blue"
+msgstr ""
+
+#. Name
+#: DesertRed.kcsrc:3
+msgid "Desert Red"
+msgstr ""
+
+#. Name
+#: Different.kcsrc:2
+msgid "Different"
+msgstr ""
+
+#. Name
+#: DigitalCDE.kcsrc:3
+msgid "Digital CDE"
+msgstr ""
+
+#. Name
+#: EveX.kcsrc:2
+msgid "EveX"
+msgstr ""
+
+#. Name
+#: Human.kcsrc:2
+msgid "Human"
+msgstr ""
+
+#. Name
+#: Jewels-Amethyst.kcsrc:2
+msgid "Jewels - Amethyst"
+msgstr ""
+
+#. Name
+#: Jewels-Aquamarine.kcsrc:2
+msgid "Jewels - Aquamarine"
+msgstr ""
+
+#. Name
+#: Jewels-Carbon.kcsrc:2
+msgid "Jewels - Carbon"
+msgstr ""
+
+#. Name
+#: Jewels-Citrin.kcsrc:2
+msgid "Jewels - Citrin"
+msgstr ""
+
+#. Name
+#: Jewels-Emerald.kcsrc:2
+msgid "Jewels - Emerald"
+msgstr ""
+
+#. Name
+#: Jewels-Ruby.kcsrc:2
+msgid "Jewels - Ruby"
+msgstr ""
+
+#. Name
+#: Jewels-Sapphire.kcsrc:2
+msgid "Jewels - Sapphire"
+msgstr ""
+
+#. Name
+#: Jewels-Topaz.kcsrc:2
+msgid "Jewels - Topaz"
+msgstr ""
+
+#. Name
+#: KDEOne.kcsrc:2
+msgid "KDE 1"
+msgstr ""
+
+#. Name
+#: KDETwo.kcsrc:2
+msgid "KDE 2"
+msgstr ""
+
+#. Name
+#: Keramik.kcsrc:2
+msgid "Keramik"
+msgstr ""
+
+#. Name
+#: KeramikEmerald.kcsrc:2
+msgid "Keramik Emerald"
+msgstr ""
+
+#. Name
+#: KeramikWhite.kcsrc:2
+msgid "Keramik White"
+msgstr ""
+
+#. Name
+#: Last.fm.kcsrc:2
+msgid "Last.fm"
+msgstr ""
+
+#. Name
+#: Lila.kcsrc:2
+msgid "Lila"
+msgstr ""
+
+#. Name
+#: Lizard.kcsrc:2
+msgid "Lizard"
+msgstr ""
+
+#. Name
+#: MediaPeach.kcsrc:2
+msgid "Media Peach"
+msgstr ""
+
+#. Name
+#: Next.kcsrc:2
+msgid "Next"
+msgstr ""
+
+#. Name
+#: PaleGray.kcsrc:3
+msgid "Pale Gray"
+msgstr ""
+
+#. Name
+#: Pinkie.kcsrc:2
+msgid "Pinkie"
+msgstr ""
+
+#. Name
+#: Plastik.kcsrc:2
+msgid "Plastik"
+msgstr ""
+
+#. Name
+#: Platinum.kcsrc:2
+msgid "Platinum"
+msgstr ""
+
+#. Name
+#: PointReyesGreen.kcsrc:2
+msgid "Point Reyes Green"
+msgstr ""
+
+#. Name
+#: Pumpkin.kcsrc:3
+msgid "Pumpkin"
+msgstr ""
+
+#. Name
+#: Seasons-Autumn.kcsrc:2
+msgid "Seasons - Autumn"
+msgstr ""
+
+#. Name
+#: Seasons-Spring.kcsrc:2
+msgid "Seasons - Spring"
+msgstr ""
+
+#. Name
+#: Seasons-Summer.kcsrc:2
+msgid "Seasons - Summer"
+msgstr ""
+
+#. Name
+#: Seasons-Winter.kcsrc:2
+msgid "Seasons - Winter"
+msgstr ""
+
+#. Name
+#: Sienna.kcsrc:2
+msgid "Sienna"
+msgstr ""
+
+#. Name
+#: SolarisCDE.kcsrc:2
+msgid "Solaris"
+msgstr ""
+
+#. Name
+#: Storm.kcsrc:3
+msgid "Storm"
+msgstr ""
+
+#. Name
+#: System.kcsrc:2
+msgid "System"
+msgstr ""
+
+#. Name
+#: WedgieWeb.kcsrc:2
+msgid "WedgieWeb"
+msgstr ""
+
+#. Name
+#: WhiteOnBlack.kcsrc:2
+msgid "High Contrast White Text"
+msgstr ""
+
+#. Name
+#: Windows2000.kcsrc:2
+msgid "Redmond 2000"
+msgstr ""
+
+#. Name
+#: Windows95.kcsrc:3
+msgid "Redmond 95"
+msgstr ""
+
+#. Name
+#: WindowsXP.kcsrc:2
+msgid "Redmond XP"
+msgstr ""
+
+#. Name
+#: YellowOnBlue.kcsrc:2
+msgid "High Contrast Yellow on Blue"
+msgstr ""

@@ -6,1265 +6,1268 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-05-16 18:21+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-27 14:30+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/l10n-desktop-files/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: caribbean.desktop:2
 msgid "Caribbean"
-msgstr ""
+msgstr "Caribes"
 
 #. Name
 #: centralafrica.desktop:2
 msgid "Africa, Central"
-msgstr ""
+msgstr "Africa central"
 
 #. Name
 #: centralamerica.desktop:2
 msgid "America, Central"
-msgstr ""
+msgstr "America central"
 
 #. Name
 #: centralasia.desktop:2
 msgid "Asia, Central"
-msgstr ""
+msgstr "Asia central"
 
 #. Name
 #: centraleurope.desktop:2
 msgid "Europe, Central"
-msgstr ""
+msgstr "Europa central"
 
 #. Name
 #: eastasia.desktop:2
 msgid "Asia, East"
-msgstr ""
+msgstr "Asia oriental"
 
 #. Name
 #: easteurope.desktop:2
 msgid "Europe, Eastern"
-msgstr ""
+msgstr "Europa oriental"
 
 #. Name
 #: middleeast.desktop:2
 msgid "Middle-East"
-msgstr ""
+msgstr "Oriente Medie"
 
 #. Name
 #: northafrica.desktop:2
 msgid "Africa, Northern"
-msgstr ""
+msgstr "Africa septentrional"
 
 #. Name
 #: northamerica.desktop:2
 msgid "America, North"
-msgstr ""
+msgstr "America septentrional"
 
 #. Name
 #: northeurope.desktop:2
 msgid "Europe, Northern"
-msgstr ""
+msgstr "Europa septentrional"
 
 #. Name
 #: oceania.desktop:2
 msgid "Oceania"
-msgstr ""
+msgstr "Oceania"
 
 #. Name
 #: southafrica.desktop:2
 msgid "Africa, Southern"
-msgstr ""
+msgstr "Africa meridional"
 
 #. Name
 #: southamerica.desktop:2
 msgid "America, South"
-msgstr ""
+msgstr "America del Sud"
 
 #. Name
 #: southasia.desktop:2
 msgid "Asia, South"
-msgstr ""
+msgstr "Asia meridional"
 
 #. Name
 #: southeastasia.desktop:2
 msgid "Asia, South-East"
-msgstr ""
+msgstr "Asia del sud-est"
 
 #. Name
 #: southeurope.desktop:2
 msgid "Europe, Southern"
-msgstr ""
+msgstr "Europa meridional"
 
 #. Name
 #: westafrica.desktop:2
 msgid "Africa, Western"
-msgstr ""
+msgstr "Africa occidental"
 
 #. Name
 #: westeurope.desktop:2
 msgid "Europe, Western"
-msgstr ""
+msgstr "Europa occidental"
 
 #. Name
 #: C/entry.desktop:2
 msgid "Default"
-msgstr ""
+msgstr "Predefinite"
 
 #. Name
 #: ad/entry.desktop:2
 msgid "Andorra"
-msgstr ""
+msgstr "Andorra"
 
 #. Name
 #: ae/entry.desktop:2
 msgid "United Arab Emirates"
-msgstr ""
+msgstr "Emiratos Arabe Unite"
 
 #. Name
 #: af/entry.desktop:2
 msgid "Afghanistan"
-msgstr ""
+msgstr "Afghanistan"
 
 #. Name
 #: ag/entry.desktop:2
 msgid "Antigua and Barbuda"
-msgstr ""
+msgstr "Antigua e Barbuda"
 
 #. Name
 #: ai/entry.desktop:2
 msgid "Anguilla"
-msgstr ""
+msgstr "Anguilla"
 
 #. Name
 #: al/entry.desktop:2
 msgid "Albania"
-msgstr ""
+msgstr "Albania"
 
 #. Name
 #: am/entry.desktop:2
 msgid "Armenia"
-msgstr ""
+msgstr "Armenia"
 
 #. Name
 #: an/entry.desktop:2
 msgid "Netherlands Antilles"
-msgstr ""
+msgstr "Antillas Nederlandese"
 
 #. Name
 #: ao/entry.desktop:2
 msgid "Angola"
-msgstr ""
+msgstr "Angola"
 
 #. Name
 #: ar/entry.desktop:2
 msgid "Argentina"
-msgstr ""
+msgstr "Argentina"
 
 #. Name
 #: as/entry.desktop:2
 msgid "American Samoa"
-msgstr ""
+msgstr "Samoa american"
 
 #. Name
 #: at/entry.desktop:2
 msgid "Austria"
-msgstr ""
+msgstr "Austria"
 
 #. Name
 #: au/entry.desktop:2
 msgid "Australia"
-msgstr ""
+msgstr "Australia"
 
 #. Name
 #: aw/entry.desktop:2
 msgid "Aruba"
-msgstr ""
+msgstr "Aruba"
 
 #. Name
 #: ax/entry.desktop:2
 msgid "Åland Islands"
-msgstr ""
+msgstr "Insulas Åland"
 
 #. Name
 #: az/entry.desktop:2
 msgid "Azerbaijan"
-msgstr ""
+msgstr "Azerbaidzhan"
 
 #. Name
 #: ba/entry.desktop:2
 msgid "Bosnia and Herzegovina"
-msgstr ""
+msgstr "Bosnia e Herzegovina"
 
 #. Name
 #: bb/entry.desktop:2
 msgid "Barbados"
-msgstr ""
+msgstr "Barbados"
 
 #. Name
 #: bd/entry.desktop:2
 msgid "Bangladesh"
-msgstr ""
+msgstr "Bangladesh"
 
 #. Name
 #: be/entry.desktop:2
 msgid "Belgium"
-msgstr ""
+msgstr "Belgica"
 
 #. Name
 #: bf/entry.desktop:2
 msgid "Burkina Faso"
-msgstr ""
+msgstr "Burkina Faso"
 
 #. Name
 #: bg/entry.desktop:2
 msgid "Bulgaria"
-msgstr ""
+msgstr "Bulgaria"
 
 #. Name
 #: bh/entry.desktop:2
 msgid "Bahrain"
-msgstr ""
+msgstr "Bahrain"
 
 #. Name
 #: bi/entry.desktop:2
 msgid "Burundi"
-msgstr ""
+msgstr "Burundi"
 
 #. Name
 #: bj/entry.desktop:2
 msgid "Benin"
-msgstr ""
+msgstr "Benin"
 
 #. Name
 #: bm/entry.desktop:2
 msgid "Bermuda"
-msgstr ""
+msgstr "Bermuda"
 
 #. Name
 #: bn/entry.desktop:3
 msgid "Brunei Darussalam"
-msgstr ""
+msgstr "Brunei"
 
 #. Name
 #: bo/entry.desktop:2
 msgid "Bolivia"
-msgstr ""
+msgstr "Bolivia"
 
 #. Name
 #: br/entry.desktop:2
 msgid "Brazil"
-msgstr ""
+msgstr "Brasil"
 
 #. Name
 #: braille/entry.desktop:2
 msgid "Braille"
-msgstr ""
+msgstr "Braille"
 
 #. Name
 #: bs/entry.desktop:2
 msgid "Bahamas"
-msgstr ""
+msgstr "Bahamas"
 
 #. Name
 #: bt/entry.desktop:3
 msgid "Bhutan"
-msgstr ""
+msgstr "Bhutan"
 
 #. Name
 #: bw/entry.desktop:2
 msgid "Botswana"
-msgstr ""
+msgstr "Botswana"
 
 #. Name
 #: by/entry.desktop:3
 msgid "Belarus"
-msgstr ""
+msgstr "Bielorussia"
 
 #. Name
 #: bz/entry.desktop:2
 msgid "Belize"
-msgstr ""
+msgstr "Belize"
 
 #. Name
 #: ca/entry.desktop:5
 msgid "Canada"
-msgstr ""
+msgstr "Canada"
 
 #. Name
 #: cc/entry.desktop:2
 msgid "Cocos (Keeling) Islands"
-msgstr ""
+msgstr "Insulas Cocos (Keeling)"
 
 #. Name
 #: cd/entry.desktop:2
 msgid "Congo, The Democratic Republic of the"
-msgstr ""
+msgstr "Congo - Kinshasa"
 
 #. Name
 #: cf/entry.desktop:2
 msgid "Central African Republic"
-msgstr ""
+msgstr "Republica African Central"
 
 #. Name
 #: cg/entry.desktop:2
 msgid "Congo"
-msgstr ""
+msgstr "Congo - Brazzaville"
 
 #. Name
 #: ch/entry.desktop:2
 msgid "Switzerland"
-msgstr ""
+msgstr "Suissa"
 
 #. Name
 #: ci/entry.desktop:2
 msgid "Cote d'ivoire"
-msgstr ""
+msgstr "Costa de Ebore"
 
 #. Name
 #: ck/entry.desktop:2
 msgid "Cook islands"
-msgstr ""
+msgstr "Insulas Cook"
 
 #. Name
 #: cl/entry.desktop:2
 msgid "Chile"
-msgstr ""
+msgstr "Chile"
 
 #. Name
 #: cm/entry.desktop:2
 msgid "Cameroon"
-msgstr ""
+msgstr "Camerun"
 
 #. Name
 #: cn/entry.desktop:3
 msgid "China"
-msgstr ""
+msgstr "China"
 
 #. Name
 #: co/entry.desktop:2
 msgid "Colombia"
-msgstr ""
+msgstr "Colombia"
 
 #. Name
 #: cr/entry.desktop:2
 msgid "Costa Rica"
-msgstr ""
+msgstr "Costa Rica"
 
 #. Name
 #: cu/entry.desktop:2
 msgid "Cuba"
-msgstr ""
+msgstr "Cuba"
 
 #. Name
 #: cv/entry.desktop:2
 msgid "Cape Verde"
-msgstr ""
+msgstr "Capo Verde"
 
 #. Name
 #: cx/entry.desktop:2
 msgid "Christmas Island"
-msgstr ""
+msgstr "Insula de Natal"
 
 #. Name
 #: cy/entry.desktop:2
 msgid "Cyprus"
-msgstr ""
+msgstr "Cypro"
 
 #. Name
 #: cz/entry.desktop:2
 msgid "Czechia"
-msgstr ""
+msgstr "Chechia"
 
 #. Name
 #: de/entry.desktop:2
 msgid "Germany"
-msgstr ""
+msgstr "Germania"
 
 #. Name
 #: dj/entry.desktop:2
 msgid "Djibouti"
-msgstr ""
+msgstr "Djibuti"
 
 #. Name
 #: dk/entry.desktop:3
 msgid "Denmark"
-msgstr ""
+msgstr "Danmark"
 
 #. Name
 #: dm/entry.desktop:2
 msgid "Dominica"
-msgstr ""
+msgstr "Dominica"
 
 #. Name
 #: do/entry.desktop:2
 msgid "Dominican Republic"
-msgstr ""
+msgstr "Republica Dominican"
 
 #. Name
 #: dz/entry.desktop:2
 msgid "Algeria"
-msgstr ""
+msgstr "Algeria"
 
 #. Name
 #: ec/entry.desktop:2
 msgid "Ecuador"
-msgstr ""
+msgstr "Ecuador"
 
 #. Name
 #: ee/entry.desktop:2
 msgid "Estonia"
-msgstr ""
+msgstr "Estonia"
 
 #. Name
 #: eg/entry.desktop:2
 msgid "Egypt"
-msgstr ""
+msgstr "Egypto"
 
 #. Name
 #: eh/entry.desktop:2
 msgid "Western Sahara"
-msgstr ""
+msgstr "Sahara occidental"
 
 #. Name
 #: eo/entry.desktop:2
 msgid "Esperanto"
-msgstr ""
+msgstr "Esperanto"
 
 #. Name
 #: er/entry.desktop:2
 msgid "Eritrea"
-msgstr ""
+msgstr "Eritrea"
 
 #. Name
 #: es/entry.desktop:2
 msgid "Spain"
-msgstr ""
+msgstr "Espania"
 
 #. Name
 #: et/entry.desktop:2
 msgid "Ethiopia"
-msgstr ""
+msgstr "Ethiopia"
 
 #. Name
 #: fi/entry.desktop:3
 msgid "Finland"
-msgstr ""
+msgstr "Finlandia"
 
 #. Name
 #: fj/entry.desktop:2
 msgid "Fiji"
-msgstr ""
+msgstr "Fiji"
 
 #. Name
 #: fk/entry.desktop:2
 msgid "Falkland Islands (Malvinas)"
-msgstr ""
+msgstr "Insulas Falkland"
 
 #. Name
 #: fm/entry.desktop:2
 msgid "Micronesia, Federated States of"
-msgstr ""
+msgstr "Micronesia"
 
 #. Name
 #: fo/entry.desktop:2
 msgid "Faroe Islands"
-msgstr ""
+msgstr "Insulas Feroe"
 
 #. Name
 #: fr/entry.desktop:3
 msgid "France"
-msgstr ""
+msgstr "Francia"
 
 #. Name
 #: ga/entry.desktop:2
 msgid "Gabon"
-msgstr ""
+msgstr "Gabon"
 
 #. Name
 #: gb/entry.desktop:2
 msgid "United Kingdom"
-msgstr ""
+msgstr "Regno Unite"
 
 #. Name
 #: gd/entry.desktop:2
 msgid "Grenada"
-msgstr ""
+msgstr "Grenada"
 
 #. Name
 #: ge/entry.desktop:2
 msgid "Georgia"
-msgstr ""
+msgstr "Georgia"
 
 #. Name
 #: gh/entry.desktop:2
 msgid "Ghana"
-msgstr ""
+msgstr "Ghana"
 
 #. Name
 #: gi/entry.desktop:2
 msgid "Gibraltar"
-msgstr ""
+msgstr "Gibraltar"
 
 #. Name
 #: gl/entry.desktop:2
 msgid "Greenland"
-msgstr ""
+msgstr "Groenlandia"
 
 #. Name
 #: gm/entry.desktop:2
 msgid "Gambia"
-msgstr ""
+msgstr "Gambia"
 
 #. Name
 #: gn/entry.desktop:2
 msgid "Guinea"
-msgstr ""
+msgstr "Guinea"
 
 #. Name
 #: gp/entry.desktop:2
 msgid "Guadeloupe"
-msgstr ""
+msgstr "Guadeloupe"
 
 #. Name
 #: gq/entry.desktop:2
 msgid "Equatorial Guinea"
-msgstr ""
+msgstr "Guinea equatorial"
 
 #. Name
 #: gr/entry.desktop:2
 msgid "Greece"
-msgstr ""
+msgstr "Grecia"
 
 #. Name
 #: gt/entry.desktop:2
 msgid "Guatemala"
-msgstr ""
+msgstr "Guatemala"
 
 #. Name
 #: gu/entry.desktop:2
 msgid "Guam"
-msgstr ""
+msgstr "Guam"
 
 #. Name
 #: gw/entry.desktop:2
 msgid "Guinea-Bissau"
-msgstr ""
+msgstr "Guinea-Bissau"
 
 #. Name
 #: gy/entry.desktop:2
 msgid "Guyana"
-msgstr ""
+msgstr "Guyana"
 
 #. Name
 #: hk/entry.desktop:2
 msgid "Hong Kong SAR(China)"
-msgstr ""
+msgstr "Hongkong, R.A.S. de China"
 
 #. Name
 #: hn/entry.desktop:2
 msgid "Honduras"
-msgstr ""
+msgstr "Honduras"
 
 #. Name
 #: hr/entry.desktop:2
 msgid "Croatia"
-msgstr ""
+msgstr "Croatia"
 
 #. Name
 #: ht/entry.desktop:2
 msgid "Haiti"
-msgstr ""
+msgstr "Haiti"
 
 #. Name
 #: hu/entry.desktop:2
 msgid "Hungary"
-msgstr ""
+msgstr "Hungaria"
 
 #. Name
 #: id/entry.desktop:2
 msgid "Indonesia"
-msgstr ""
+msgstr "Indonesia"
 
 #. Name
 #: ie/entry.desktop:2
 msgid "Ireland"
-msgstr ""
+msgstr "Irlanda"
 
 #. Name
 #: il/entry.desktop:3
 msgid "Israel"
-msgstr ""
+msgstr "Israel"
 
 #. Name
 #: in/entry.desktop:2
 msgid "India"
-msgstr ""
+msgstr "India"
 
 #. Name
 #: iq/entry.desktop:2
 msgid "Iraq"
-msgstr ""
+msgstr "Irak"
 
 #. Name
 #: ir/entry.desktop:2
 msgid "Iran"
-msgstr ""
+msgstr "Iran"
 
 #. Name
 #: is/entry.desktop:2
 msgid "Iceland"
-msgstr ""
+msgstr "Islanda"
 
 #. Name
 #: it/entry.desktop:2
 msgid "Italy"
-msgstr ""
+msgstr "Italia"
 
 #. Name
 #: jm/entry.desktop:2
 msgid "Jamaica"
-msgstr ""
+msgstr "Jamaica"
 
 #. Name
 #: jo/entry.desktop:2
 msgid "Jordan"
-msgstr ""
+msgstr "Jordania"
 
 #. Name
 #: jp/entry.desktop:2
 msgid "Japan"
-msgstr ""
+msgstr "Japon"
 
 #. Name
 #: jv/entry.desktop:2
 msgid "Indonesia (Java)"
-msgstr ""
+msgstr "Indonesia (Java)"
 
 #. Name
 #: ke/entry.desktop:2
 msgid "Kenya"
-msgstr ""
+msgstr "Kenya"
 
 #. Name
 #: kg/entry.desktop:2
 msgid "Kyrgyzstan"
-msgstr ""
+msgstr "Kirghizistan"
 
 #. Name
 #: kh/entry.desktop:2
 msgid "Cambodia"
-msgstr ""
+msgstr "Cambodgia"
 
 #. Name
 #: ki/entry.desktop:2
 msgid "Kiribati"
-msgstr ""
+msgstr "Kiribati"
 
 #. Name
 #: km/entry.desktop:2
 msgid "Comoros"
-msgstr ""
+msgstr "Comoros"
 
 #. Name
 #: kn/entry.desktop:2
 msgid "St. Kitts and Nevis"
-msgstr ""
+msgstr "Sancte Christophoro e Nevis"
 
 #. Name
 #: kp/entry.desktop:2
 msgid "North Korea"
-msgstr ""
+msgstr "Corea del Nord"
 
 #. Name
 #: kr/entry.desktop:2
 msgid "South Korea"
-msgstr ""
+msgstr "Corea del Sud"
 
 #. Name
 #: kw/entry.desktop:2
 msgid "Kuwait"
-msgstr ""
+msgstr "Kuwait"
 
 #. Name
 #: ky/entry.desktop:2
 msgid "Cayman Islands"
-msgstr ""
+msgstr "Insulas de Caiman"
 
 #. Name
 #: kz/entry.desktop:2
 msgid "Kazakhstan"
-msgstr ""
+msgstr "Kazakhstan"
 
 #. Name
 #: la/entry.desktop:2
 msgid "Laos"
-msgstr ""
+msgstr "Laos"
 
 #. Name
 #: lb/entry.desktop:2
 msgid "Lebanon"
-msgstr ""
+msgstr "Libano"
 
 #. Name
 #: lc/entry.desktop:2
 msgid "St. Lucia"
-msgstr ""
+msgstr "Sancte Lucia"
 
 #. Name
 #: li/entry.desktop:2
 msgid "Liechtenstein"
-msgstr ""
+msgstr "Liechtenstein"
 
 #. Name
 #: lk/entry.desktop:2
 msgid "Sri Lanka"
-msgstr ""
+msgstr "Sri Lanka"
 
 #. Name
 #: lr/entry.desktop:2
 msgid "Liberia"
-msgstr ""
+msgstr "Liberia"
 
 #. Name
 #: ls/entry.desktop:2
 msgid "Lesotho"
-msgstr ""
+msgstr "Lesotho"
 
 #. Name
 #: lt/entry.desktop:2
 msgid "Lithuania"
-msgstr ""
+msgstr "Lituania"
 
 #. Name
 #: lu/entry.desktop:2
 msgid "Luxembourg"
-msgstr ""
+msgstr "Luxemburg"
 
 #. Name
 #: lv/entry.desktop:2
 msgid "Latvia"
-msgstr ""
+msgstr "Lettonia"
 
 #. Name
 #: ly/entry.desktop:2
 msgid "Libya"
-msgstr ""
+msgstr "Libya"
 
 #. Name
 #: ma/entry.desktop:2
 msgid "Morocco"
-msgstr ""
+msgstr "Marocco"
 
 #. Name
 #: mc/entry.desktop:2
 msgid "Monaco"
-msgstr ""
+msgstr "Monaco"
 
 #. Name
 #: md/entry.desktop:2
 msgid "Moldova"
-msgstr ""
+msgstr "Moldavia"
 
 #. Name
 #: me/entry.desktop:3
 msgid "Montenegro"
-msgstr ""
+msgstr "Montenegro"
 
 #. Name
 #: mg/entry.desktop:2
 msgid "Madagascar"
-msgstr ""
+msgstr "Madagascar"
 
 #. Name
 #: mh/entry.desktop:2
 msgid "Marshall Islands"
-msgstr ""
+msgstr "Insulas Marshall"
 
 #. Name
 #: mi/entry.desktop:2 nz/entry.desktop:3
 msgid "New Zealand"
-msgstr ""
+msgstr "Nove Zelanda"
 
 #. Name
 #: mk/entry.desktop:3
 msgid "Macedonia"
-msgstr ""
+msgstr "Macedonia del Nord"
 
 #. Name
 #: ml/entry.desktop:2
 msgid "Mali"
-msgstr ""
+msgstr "Mali"
 
 #. Name
 #: mm/entry.desktop:2
 msgid "Myanmar"
-msgstr ""
+msgstr "Myanmar (Birmania)"
 
 #. Name
 #: mn/entry.desktop:2
 msgid "Mongolia"
-msgstr ""
+msgstr "Mongolia"
 
 #. Name
 #: mo/entry.desktop:2
 msgid "Macau SAR(China)"
-msgstr ""
+msgstr "Macao, R.A.S. de China"
 
 #. Name
 #: mq/entry.desktop:2
 msgid "Martinique"
-msgstr ""
+msgstr "Martinica"
 
 #. Name
 #: mr/entry.desktop:2
 msgid "Mauritania"
-msgstr ""
+msgstr "Mauritania"
 
 #. Name
 #: ms/entry.desktop:2
 msgid "Montserrat"
-msgstr ""
+msgstr "Montserrat"
 
 #. Name
 #: mt/entry.desktop:3
 msgid "Malta"
-msgstr ""
+msgstr "Malta"
 
 #. Name
 #: mu/entry.desktop:2
 msgid "Mauritius"
-msgstr ""
+msgstr "Mauritio"
 
 #. Name
 #: mv/entry.desktop:2
 msgid "Maldives"
-msgstr ""
+msgstr "Maldivas"
 
 #. Name
 #: mw/entry.desktop:2
 msgid "Malawi"
-msgstr ""
+msgstr "Malawi"
 
 #. Name
 #: mx/entry.desktop:2
 msgid "Mexico"
-msgstr ""
+msgstr "Mexico"
 
 #. Name
 #: my/entry.desktop:2
 msgid "Malaysia"
-msgstr ""
+msgstr "Malaysia"
 
 #. Name
 #: mz/entry.desktop:2
 msgid "Mozambique"
-msgstr ""
+msgstr "Mozambique"
 
 #. Name
 #: na/entry.desktop:2
 msgid "Namibia"
-msgstr ""
+msgstr "Namibia"
 
 #. Name
 #: nc/entry.desktop:2
 msgid "New Caledonia"
-msgstr ""
+msgstr "Nove Caledonia"
 
 #. Name
 #: ne/entry.desktop:2
 msgid "Niger"
-msgstr ""
+msgstr "Niger"
 
 #. Name
 #: nf/entry.desktop:2
 msgid "Norfolk Island"
-msgstr ""
+msgstr "Insula Norfolk"
 
 #. Name
 #: ng/entry.desktop:2
 msgid "Nigeria"
-msgstr ""
+msgstr "Nigeria"
 
 #. Name
 #: ni/entry.desktop:2
 msgid "Nicaragua"
-msgstr ""
+msgstr "Nicaragua"
 
 #. Name
 #: nl/entry.desktop:3
 msgid "Netherlands"
-msgstr ""
+msgstr "Nederlandia"
 
 #. Name
 #: no/entry.desktop:3
 msgid "Norway"
-msgstr ""
+msgstr "Norvegia"
 
 #. Name
 #: np/entry.desktop:2
 msgid "Nepal"
-msgstr ""
+msgstr "Nepal"
 
 #. Name
 #: nr/entry.desktop:2
 msgid "Nauru"
-msgstr ""
+msgstr "Nauru"
 
 #. Name
 #: nu/entry.desktop:2
 msgid "Niue"
-msgstr ""
+msgstr "Niue"
 
 #. Name
 #: om/entry.desktop:2
 msgid "Oman"
-msgstr ""
+msgstr "Oman"
 
 #. Name
 #: pa/entry.desktop:2
 msgid "Panama"
-msgstr ""
+msgstr "Panama"
 
 #. Name
 #: pe/entry.desktop:2
 msgid "Peru"
-msgstr ""
+msgstr "Peru"
 
 #. Name
 #: pf/entry.desktop:2
 msgid "French Polynesia"
-msgstr ""
+msgstr "Polynesia francese"
 
 #. Name
 #: pg/entry.desktop:2
 msgid "Papua New Guinea"
-msgstr ""
+msgstr "Papua Nove Guinea"
 
 #. Name
 #: ph/entry.desktop:2
 msgid "Philippines"
-msgstr ""
+msgstr "Philippinas"
 
 #. Name
 #: pk/entry.desktop:2
 msgid "Pakistan"
-msgstr ""
+msgstr "Pakistan"
 
 #. Name
 #: pl/entry.desktop:2
 msgid "Poland"
-msgstr ""
+msgstr "Polonia"
 
 #. Name
 #: pm/entry.desktop:2
 msgid "Saint Pierre and Miquelon"
-msgstr ""
+msgstr "St. Pierre e Miquelon"
 
 #. Name
 #: pn/entry.desktop:2
 msgid "Pitcairn"
-msgstr ""
+msgstr "Insulas Pitcairn"
 
 #. Name
 #: pr/entry.desktop:2
 msgid "Puerto Rico"
-msgstr ""
+msgstr "Porto Rico"
 
 #. Name
 #: ps/entry.desktop:2
 msgid "Palestinian Territory"
-msgstr ""
+msgstr "Territorios palestin"
 
 #. Name
 #: pt/entry.desktop:3
 msgid "Portugal"
-msgstr ""
+msgstr "Portugal"
 
 #. Name
 #: pw/entry.desktop:2
 msgid "Palau"
-msgstr ""
+msgstr "Palau"
 
 #. Name
 #: py/entry.desktop:2
 msgid "Paraguay"
-msgstr ""
+msgstr "Paraguay"
 
 #. Name
 #: qa/entry.desktop:2
 msgid "Qatar"
-msgstr ""
+msgstr "Qatar"
 
 #. Name
 #: ro/entry.desktop:2
 msgid "Romania"
-msgstr ""
+msgstr "Romania"
 
 #. Name
 #: rs/entry.desktop:3
 msgid "Serbia"
-msgstr ""
+msgstr "Serbia"
 
 #. Name
 #: ru/entry.desktop:3
 msgid "Russia"
-msgstr ""
+msgstr "Russia"
 
 #. Name
 #: rw/entry.desktop:2
 msgid "Rwanda"
-msgstr ""
+msgstr "Ruanda"
 
 #. Name
 #: sa/entry.desktop:2
 msgid "Saudi Arabia"
-msgstr ""
+msgstr "Arabia Saudita"
 
 #. Name
 #: sb/entry.desktop:2
 msgid "Solomon Islands"
-msgstr ""
+msgstr "Insulas Solomon"
 
 #. Name
 #: sc/entry.desktop:2
 msgid "Seychelles"
-msgstr ""
+msgstr "Seychelles"
 
 #. Name
 #: sd/entry.desktop:2
 msgid "Sudan"
-msgstr ""
+msgstr "Sudan"
 
 #. Name
 #: se/entry.desktop:2
 msgid "Sweden"
-msgstr ""
+msgstr "Svedia"
 
 #. Name
 #: sg/entry.desktop:2
 msgid "Singapore"
-msgstr ""
+msgstr "Singapur"
 
 #. Name
 #: sh/entry.desktop:2
 msgid "Saint Helena"
-msgstr ""
+msgstr "Sancte Helena"
 
 #. Name
 #: si/entry.desktop:2
 msgid "Slovenia"
-msgstr ""
+msgstr "Slovenia"
 
 #. Name
 #: sk/entry.desktop:2
 msgid "Slovakia"
-msgstr ""
+msgstr "Slovachia"
 
 #. Name
 #: sm/entry.desktop:2
 msgid "San Marino"
-msgstr ""
+msgstr "San Marino"
 
 #. Name
 #: sn/entry.desktop:2
 msgid "Senegal"
-msgstr ""
+msgstr "Senegal"
 
 #. Name
 #: so/entry.desktop:2
 msgid "Somalia"
-msgstr ""
+msgstr "Somalia"
 
 #. Name
 #: sr/entry.desktop:2
 msgid "Suriname"
-msgstr ""
+msgstr "Suriname"
 
 #. Name
 #: st/entry.desktop:2
 msgid "Sao Tome and Principe"
-msgstr ""
+msgstr "São Tomé e Príncipe"
 
 #. Name
 #: sv/entry.desktop:2
 msgid "El Salvador"
-msgstr ""
+msgstr "El Salvador"
 
 #. Name
 #: sy/entry.desktop:2
 msgid "Syria"
-msgstr ""
+msgstr "Syria"
 
 #. Name
 #: sz/entry.desktop:2
 msgid "Swaziland"
-msgstr ""
+msgstr "Eswatini"
 
 #. Name
 #: tc/entry.desktop:2
 msgid "Turks and Caicos Islands"
-msgstr ""
+msgstr "Insulas Turcos e Caicos"
 
 #. Name
 #: td/entry.desktop:2
 msgid "Chad"
-msgstr ""
+msgstr "Tchad"
 
 #. Name
 #: tg/entry.desktop:2
 msgid "Togo"
-msgstr ""
+msgstr "Togo"
 
 #. Name
 #: th/entry.desktop:2
 msgid "Thailand"
-msgstr ""
+msgstr "Thailandia"
 
 #. Name
 #: tj/entry.desktop:2
 msgid "Tajikistan"
-msgstr ""
+msgstr "Tadzhikistan"
 
 #. Name
 #: tk/entry.desktop:2
 msgid "Tokelau"
-msgstr ""
+msgstr "Tokelau"
 
 #. Name
 #: tm/entry.desktop:2
 msgid "Turkmenistan"
-msgstr ""
+msgstr "Turkmenistan"
 
 #. Name
 #: tn/entry.desktop:2
 msgid "Tunisia"
-msgstr ""
+msgstr "Tunisia"
 
 #. Name
 #: to/entry.desktop:2
 msgid "Tonga"
-msgstr ""
+msgstr "Tonga"
 
 #. Name
 #: tp/entry.desktop:2
 msgid "East Timor"
-msgstr ""
+msgstr "Timor del Est"
 
 #. Name
 #: tr/entry.desktop:2
 msgid "Turkey"
-msgstr ""
+msgstr "Turchia"
 
 #. Name
 #: tt/entry.desktop:2
 msgid "Trinidad and Tobago"
-msgstr ""
+msgstr "Trinidad e Tobago"
 
 #. Name
 #: tv/entry.desktop:2
 msgid "Tuvalu"
-msgstr ""
+msgstr "Tuvalu"
 
 #. Name
 #: tw/entry.desktop:3
 msgid "Taiwan"
-msgstr ""
+msgstr "Taiwan"
 
 #. Name
 #: tz/entry.desktop:2
 msgid "Tanzania, United Republic of"
-msgstr ""
+msgstr "Tanzania"
 
 #. Name
 #: ua/entry.desktop:3
 msgid "Ukraine"
-msgstr ""
+msgstr "Ukraina"
 
 #. Name
 #: ug/entry.desktop:2
 msgid "Uganda"
-msgstr ""
+msgstr "Uganda"
 
 #. Name
 #: us/entry.desktop:2
 msgid "United States of America"
-msgstr ""
+msgstr "Statos Unite"
 
 #. Name
 #: uy/entry.desktop:2
 msgid "Uruguay"
-msgstr ""
+msgstr "Uruguay"
 
 #. Name
 #: uz/entry.desktop:2
 msgid "Uzbekistan"
-msgstr ""
+msgstr "Uzbekistan"
 
 #. Name
 #: va/entry.desktop:2
 msgid "Vatican City"
-msgstr ""
+msgstr "Citate del Vaticano"
 
 #. Name
 #: vc/entry.desktop:2
 msgid "St. Vincent and the Grenadines"
-msgstr ""
+msgstr "Sancte Vincente e le Grenadinas"
 
 #. Name
 #: ve/entry.desktop:2
 msgid "Venezuela"
-msgstr ""
+msgstr "Venezuela"
 
 #. Name
 #: vg/entry.desktop:2
 msgid "Virgin Islands, British"
-msgstr ""
+msgstr "Insulas Virgine britannic"
 
 #. Name
 #: vi/entry.desktop:2
 msgid "Virgin Islands, U.S."
-msgstr ""
+msgstr "Insulas Virgine statounitese"
 
 #. Name
 #: vn/entry.desktop:2
 msgid "Vietnam"
-msgstr ""
+msgstr "Vietnam"
 
 #. Name
 #: vu/entry.desktop:2
 msgid "Vanuatu"
-msgstr ""
+msgstr "Vanuatu"
 
 #. Name
 #: wf/entry.desktop:2
 msgid "Wallis and Futuna"
-msgstr ""
+msgstr "Wallis e Futuna"
 
 #. Name
 #: ws/entry.desktop:3
 msgid "Samoa"
-msgstr ""
+msgstr "Samoa"
 
 #. Name
 #: ye/entry.desktop:2
 msgid "Yemen"
-msgstr ""
+msgstr "Yemen"
 
 #. Name
 #: za/entry.desktop:3
 msgid "South Africa"
-msgstr ""
+msgstr "Africa del Sud"
 
 #. Name
 #: zm/entry.desktop:2
 msgid "Zambia"
-msgstr ""
+msgstr "Zambia"
 
 #. Name
 #: zw/entry.desktop:2
 msgid "Zimbabwe"
-msgstr ""
+msgstr "Zimbabwe"

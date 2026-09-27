@@ -1,13 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
 # giovanni <assecoibalcu@yahoo.it>, 2026.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-20 21:29+0900\n"
-"PO-Revision-Date: 2026-02-12 16:51+0000\n"
-"Last-Translator: giovanni <assecoibalcu@yahoo.it>\n"
+"PO-Revision-Date: 2026-09-27 14:15+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdebase/konsole-desktop-files/ia/>\n"
 "Language: ia\n"
@@ -57,7 +58,7 @@ msgstr "Shell"
 #. Comment
 #: data/sessions/shell.desktop:4
 msgid "New Shell"
-msgstr "Nove Shell de Root"
+msgstr "Nove Shell"
 
 #. Name
 #: data/sessions/su.desktop.cmake:3
@@ -87,7 +88,7 @@ msgstr "Console"
 #. GenericName
 #: kcmkonsole.desktop:11
 msgid "All Konsole Settings"
-msgstr "Omne preferentias de Konsole"
+msgstr "Omnes preferentias de Konsole"
 
 #. Keywords
 #: kcmkonsole.desktop:13

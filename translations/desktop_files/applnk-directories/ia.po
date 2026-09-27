@@ -6,29 +6,32 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:16+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-27 14:17+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/applnk-directories/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: .directory:2
 msgid "Default"
-msgstr ""
+msgstr "Predefinite"
 
 #. Name
 #: hidden.directory:4
 msgid "Internal Services"
-msgstr ""
+msgstr "Servicios interne"
 
 #. Name
 #: kde-development-webdevelopment.directory:4
 #: tde-development-webdevelopment.directory:4
 msgid "Web Development"
-msgstr ""
+msgstr "Disveloppamento web"
 
 #. Name
 #: kde-development.directory:4 kde-games.directory:4 kde-graphics.directory:4
@@ -36,62 +39,62 @@ msgstr ""
 #: kde-science.directory:5 kde-settingsmenu.directory:4 kde-system.directory:4
 #: kde-utilities.directory:4
 msgid "KDE"
-msgstr ""
+msgstr "KDE"
 
 #. Name
 #: kde-editors.directory:4 tde-editors.directory:4
 msgid "Editors"
-msgstr ""
+msgstr "Redactores"
 
 #. Name
 #: kde-edu-languages.directory:4
 msgid "Languages"
-msgstr ""
+msgstr "Linguas"
 
 #. Name
 #: kde-edu-mathematics.directory:4
 msgid "Mathematics"
-msgstr ""
+msgstr "Mathematica"
 
 #. Name
 #: kde-edu-miscellaneous.directory:4
 msgid "Miscellaneous"
-msgstr ""
+msgstr "Miscellanee"
 
 #. Name
 #: kde-edu-science.directory:4 tde-science.directory:5
 msgid "Science"
-msgstr ""
+msgstr "Scientia"
 
 #. Name
 #: kde-games-arcade.directory:4 tde-games-arcade.directory:4
 msgid "Arcade"
-msgstr ""
+msgstr "Jocos arcade"
 
 #. Name
 #: kde-games-board.directory:4 tde-games-board.directory:4
 msgid "Board Games"
-msgstr ""
+msgstr "Jocos de tabula"
 
 #. Name
 #: kde-games-card.directory:4 tde-games-card.directory:4
 msgid "Card Games"
-msgstr ""
+msgstr "Jocos de cartas"
 
 #. Name
 #: kde-games-kids.directory:4 tde-games-kids.directory:4
 msgid "Games for Kids"
-msgstr ""
+msgstr "Jocos pro infantes"
 
 #. Name
 #: kde-games-strategy.directory:4 tde-games-strategy.directory:4
 msgid "Tactics & Strategy"
-msgstr ""
+msgstr "Tactica e strategia"
 
 #. Name
 #: kde-toys.directory:4 tde-toys.directory:4
 msgid "Toys"
-msgstr ""
+msgstr "Joculos"
 
 #. Name
 #. Comment
@@ -99,208 +102,208 @@ msgstr ""
 #: tde-utilities-accessibility.directory:4
 #: tde-utilities-accessibility.directory:6
 msgid "Accessibility"
-msgstr ""
+msgstr "Accessibilitate"
 
 #. Name
 #. Comment
 #: kde-utilities-desktop.directory:4 tde-settings-desktop.directory:4
 #: tde-utilities-desktop.directory:4 tde-utilities-desktop.directory:6
 msgid "Desktop"
-msgstr ""
+msgstr "Scriptorio"
 
 #. Name
 #. Comment
 #: kde-utilities-pim.directory:4 tde-utilities-pim.directory:4
 #: tde-utilities-pim.directory:6
 msgid "PIM"
-msgstr ""
+msgstr "PIM"
 
 #. Name
 #: tde-development-translation.directory:4
 msgid "Translation"
-msgstr ""
+msgstr "Traduction"
 
 #. Name
 #: tde-development.directory:4
 msgid "Development"
-msgstr ""
+msgstr "Disveloppamento"
 
 #. Name
 #: tde-edutainment.directory:4
 msgid "Edutainment"
-msgstr ""
+msgstr "Divertimento educative"
 
 #. Name
 #: tde-games-logic.directory:4
 msgid "Logic Games"
-msgstr ""
+msgstr "Jocos logic"
 
 #. Name
 #: tde-games-roguelikes.directory:4
 msgid "Rogue-like Games"
-msgstr ""
+msgstr "Jocos de typo roguelike"
 
 #. Name
 #: tde-games.directory:4
 msgid "Games"
-msgstr ""
+msgstr "Jocos"
 
 #. Name
 #: tde-graphics.directory:4
 msgid "Graphics"
-msgstr ""
+msgstr "Graphica"
 
 #. Name
 #: tde-internet-terminal.directory:4 tde-system-terminal.directory:4
 msgid "Terminal Applications"
-msgstr ""
+msgstr "Applicationes de terminal"
 
 #. Name
 #: tde-internet.directory:4
 msgid "Internet"
-msgstr ""
+msgstr "Internet"
 
 #. Name
 #: tde-main.directory:5
 msgid "TDE Menu"
-msgstr ""
+msgstr "Menu de TDE"
 
 #. Name
 #: tde-more.directory:5
 msgid "More Applications"
-msgstr ""
+msgstr "Plus applicationes"
 
 #. Name
 #: tde-multimedia.directory:4
 msgid "Multimedia"
-msgstr ""
+msgstr "Multimedia"
 
 #. Name
 #. Comment
 #: tde-office-pim.directory:4 tde-office-pim.directory:6
 msgid "Personal Information Management"
-msgstr ""
+msgstr "Gestion de information personal"
 
 #. Name
 #: tde-office.directory:4
 msgid "Office"
-msgstr ""
+msgstr "Officio"
 
 #. Name
 #: tde-settings-accessibility.directory:4
 msgid "Regional & Accessibility"
-msgstr ""
+msgstr "Region e accessibilitate"
 
 #. Name
 #: tde-settings-components.directory:4
 msgid "TDE Components"
-msgstr ""
+msgstr "Componentes de TDE"
 
 #. Name
 #: tde-settings-hardware.directory:4
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 #. Name
 #: tde-settings-information.directory:4
 msgid "Device Informations"
-msgstr ""
+msgstr "Informationes de dispositivos"
 
 #. Name
 #: tde-settings-looknfeel.directory:4
 msgid "Appearance & Themes"
-msgstr ""
+msgstr "Apparentia e themas"
 
 #. Name
 #: tde-settings-network.directory:4
 msgid "Internet & Network"
-msgstr ""
+msgstr "Internet e rete"
 
 #. Name
 #. Comment
 #: tde-settings-peripherals.directory:4 tde-utilities-peripherals.directory:4
 #: tde-utilities-peripherals.directory:6
 msgid "Peripherals"
-msgstr ""
+msgstr "Periphericos"
 
 #. Name
 #: tde-settings-power.directory:4
 msgid "Power Control"
-msgstr ""
+msgstr "Controlo de energia"
 
 #. Name
 #: tde-settings-security.directory:4
 msgid "Security & Privacy"
-msgstr ""
+msgstr "Securitate e confidentialitate"
 
 #. Name
 #: tde-settings-sound.directory:4
 msgid "Sound & Multimedia"
-msgstr ""
+msgstr "Sono e multimedia"
 
 #. Name
 #: tde-settings-system.directory:4
 msgid "System Administration"
-msgstr ""
+msgstr "Administration del systema"
 
 #. Name
 #: tde-settings-webbrowsing.directory:4
 msgid "Web Browser"
-msgstr ""
+msgstr "Navigator web"
 
 #. Name
 #: tde-settings.directory:4
 msgid "Settings-Modules"
-msgstr ""
+msgstr "Modulos de preferentias"
 
 #. Name
 #: tde-settingsmenu.directory:4
 msgid "Settings"
-msgstr ""
+msgstr "Preferentias"
 
 #. Name
 #: tde-system-screensavers.directory:4
 msgid "Screen Savers"
-msgstr ""
+msgstr "Salvatores de schermo"
 
 #. Comment
 #: tde-system-screensavers.directory:8
 msgid "Screen saver demos"
-msgstr ""
+msgstr "Demonstrationes de salvatores de schermo"
 
 #. Name
 #: tde-system-su.directory:5
 msgid "SuperUser"
-msgstr ""
+msgstr "Superusator"
 
 #. Name
 #: tde-system.directory:4
 msgid "System"
-msgstr ""
+msgstr "Systema"
 
 #. Name
 #: tde-unknown.directory:4
 msgid "Lost & Found"
-msgstr ""
+msgstr "Perdite e trovate"
 
 #. Name
 #. Comment
 #: tde-utilities-file.directory:4 tde-utilities-file.directory:6
 msgid "File"
-msgstr ""
+msgstr "File"
 
 #. Name
 #: tde-utilities-xutils.directory:4
 msgid "X-Utilities"
-msgstr ""
+msgstr "Utilitates de X"
 
 #. Comment
 #: tde-utilities-xutils.directory:6
 msgid "X Window Utilities"
-msgstr ""
+msgstr "Utilitates de X Window"
 
 #. Name
 #. Comment
 #: tde-utilities.directory:4 tde-utilities.directory:6
 msgid "Utilities"
-msgstr ""
+msgstr "Utilitates"

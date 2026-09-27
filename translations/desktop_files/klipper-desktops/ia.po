@@ -1,0 +1,131 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-08-21 18:11+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Name
+#: copy-full-path.desktop:6
+msgid "Copy full path"
+msgstr ""
+
+#. Name
+#: klipper.desktop:2
+msgid "Klipper"
+msgstr ""
+
+#. GenericName
+#: klipper.desktop:4
+msgid "Clipboard Tool"
+msgstr ""
+
+#. Comment
+#: klipper.desktop:6
+msgid "A cut & paste history utility"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:9
+msgid "Jpeg-Image"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:14
+msgid "Launch K&View"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:19
+msgid "Web-URL"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:24 klipperrc.desktop:116
+msgid "Open with &Konqueror"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:29 klipperrc.desktop:126
+msgid "Open with &Mozilla"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:35 klipperrc.desktop:86 klipperrc.desktop:101
+#: klipperrc.desktop:131
+msgid "Send &URL"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:40
+msgid "Open with &Firefox"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:46
+msgid "Send &Page"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:51
+msgid "Mail-URL"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:56
+msgid "Launch &Kmail"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:61
+msgid "Launch &mutt"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:66
+msgid "Text File"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:71
+msgid "Launch K&Edit"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:76
+msgid "Launch K&Write"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:81
+msgid "Local file URL"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:91 klipperrc.desktop:106 klipperrc.desktop:136
+msgid "Send &File"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:96
+msgid "Gopher URL"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:111
+msgid "ftp URL"
+msgstr ""
+
+#. Description
+#: klipperrc.desktop:121
+msgid "Open with &Netscape"
+msgstr ""

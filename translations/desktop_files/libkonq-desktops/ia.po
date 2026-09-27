@@ -1,0 +1,40 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-22 18:52+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Name
+#: directory_bookmarkbar.desktop:3
+msgid "Bookmark Toolbar"
+msgstr ""
+
+#. Name
+#: favicons/favicons.desktop:3
+msgid "KDED Favicon Module"
+msgstr ""
+
+#. Comment
+#: favicons/favicons.desktop:4
+msgid "Shortcut icon support"
+msgstr ""
+
+#. Comment
+#: konqpopupmenuplugin.desktop:4
+msgid "Plugin for the Konqueror Popup Menu"
+msgstr ""
+
+#. Name
+#: servicemenus/edit-as-root.desktop:6
+msgid "Edit as system administrator"
+msgstr ""

@@ -6,210 +6,213 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-06-05 18:15+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-27 14:26+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/khelpcenter-desktop-files/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: Help.desktop:10
 msgid "Help"
-msgstr ""
+msgstr "Adjuta"
 
 #. Name
 #: htmlsearch/htmlsearch.desktop:12
 msgid "Index"
-msgstr ""
+msgstr "Indice"
 
 #. Comment
 #: htmlsearch/htmlsearch.desktop:14
 msgid "Index generation"
-msgstr ""
+msgstr "Generation del indice"
 
 #. Keywords
 #: htmlsearch/htmlsearch.desktop:16
 msgid "Help;HTML;Search;Index;htdig;htsearch;htmerge;Scope;Language;"
-msgstr ""
+msgstr "Adjuta;HTML;Recerca;Indice;htdig;htsearch;htmerge;Scope;Lingua;"
 
 #. Name
 #: kcmhelpcenter.desktop:13
 msgid "Help Index"
-msgstr ""
+msgstr "Indice de adjuta"
 
 #. Comment
 #: kcmhelpcenter.desktop:15
 msgid "Help center search index configuration and generation"
-msgstr ""
+msgstr "Configuration e generation del indice de recerca del centro de adjuta"
 
 #. Keywords
 #: kcmhelpcenter.desktop:17
 msgid "khelpcenter;help;index;search;"
-msgstr ""
+msgstr "khelpcenter;adjuta;indice;recerca;"
 
 #. Name
 #: khelpcenter.desktop:11
 msgid "KHelpCenter"
-msgstr ""
+msgstr "KHelpCenter"
 
 #. Comment
 #: khelpcenter.desktop:13
 msgid "The Trinity Help Center"
-msgstr ""
+msgstr "Centro de adjuta de Trinity"
 
 #. Name
 #: plugins/Manpages/man1.desktop:4
 msgid "(1) User Commands"
-msgstr ""
+msgstr "(1) Commandos de usator"
 
 #. Name
 #: plugins/Manpages/man2.desktop:4
 msgid "(2) System Calls"
-msgstr ""
+msgstr "(2) Appellos de systema"
 
 #. Name
 #: plugins/Manpages/man3.desktop:4
 msgid "(3) Subroutines"
-msgstr ""
+msgstr "(3) Subprogrammas"
 
 #. Name
 #: plugins/Manpages/man4.desktop:4
 msgid "(4) Devices"
-msgstr ""
+msgstr "(4) Dispositivos"
 
 #. Name
 #: plugins/Manpages/man5.desktop:4
 msgid "(5) File Formats"
-msgstr ""
+msgstr "(5) Formatos de file"
 
 #. Name
 #: plugins/Manpages/man6.desktop:4
 msgid "(6) Games"
-msgstr ""
+msgstr "(6) Jocos"
 
 #. Name
 #: plugins/Manpages/man7.desktop:4
 msgid "(7) Miscellaneous"
-msgstr ""
+msgstr "(7) Miscellanea"
 
 #. Name
 #: plugins/Manpages/man8.desktop:4
 msgid "(8) Sys. Administration"
-msgstr ""
+msgstr "(8) Administration de systema"
 
 #. Name
 #: plugins/Manpages/man9.desktop:4
 msgid "(9) Kernel"
-msgstr ""
+msgstr "(9) Kernel"
 
 #. Name
 #: plugins/Manpages/mann.desktop:4
 msgid "(n) New"
-msgstr ""
+msgstr "(n) Nove"
 
 #. Name
 #: plugins/adminguide.desktop:6
 msgid "TDE Admininstrator Guide"
-msgstr ""
+msgstr "Guida del administrator TDE"
 
 #. Name
 #: plugins/applets.desktop:6
 msgid "Applet Manuals"
-msgstr ""
+msgstr "Manuales de applets"
 
 #. Name
 #: plugins/contact.desktop:6
 msgid "Contact Information"
-msgstr ""
+msgstr "Information de contacto"
 
 #. Name
 #: plugins/faq.desktop:6
 msgid "The TDE FAQ"
-msgstr ""
+msgstr "Le FAQ de TDE"
 
 #. Name
 #: plugins/hardwaremodules.desktop:6
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 #. Name
 #: plugins/info.desktop:7
 msgid "Browse Info Pages"
-msgstr ""
+msgstr "Explorar paginas Info"
 
 #. Name
 #: plugins/kcontrolmodules.desktop:6
 msgid "Control Center Modules"
-msgstr ""
+msgstr "Modulos del centro de controlo"
 
 #. Name
 #: plugins/konqplugins.desktop:6
 msgid "Konqueror Plugins"
-msgstr ""
+msgstr "Plugins de Konqueror"
 
 #. Name
 #: plugins/links.desktop:6
 msgid "TDE on the Web"
-msgstr ""
+msgstr "TDE sur le Web"
 
 #. Name
 #: plugins/quickstart.desktop:6
 msgid "Quickstart Guide"
-msgstr ""
+msgstr "Guida de initio rapide"
 
 #. Name
 #: plugins/releasenotes.desktop:6
 msgid "TDE Release Notes"
-msgstr ""
+msgstr "Notas de version de TDE"
 
 #. Name
 #: plugins/support.desktop:6
 msgid "Supporting TDE"
-msgstr ""
+msgstr "Sustener TDE"
 
 #. Name
 #: plugins/tdeioslaves.desktop:6
 msgid "Protocols"
-msgstr ""
+msgstr "Protocolos"
 
 #. Comment
 #: plugins/tdeioslaves.desktop:8
 msgid "Information about the available protocols"
-msgstr ""
+msgstr "Information re le protocolos disponibile"
 
 #. Keywords
 #: plugins/tdeioslaves.desktop:10
 msgid "Protocol;IO slaves;Slaves;Network;Information;Timeout;"
-msgstr ""
+msgstr "Protocollo;Esclavos IO;Esclavos;Rete;Information;Expiration;"
 
 #. Name
 #: plugins/userguide.desktop:6
 msgid "TDE User Guide"
-msgstr ""
+msgstr "Guida del usator TDE"
 
 #. Name
 #: plugins/visualdict.desktop:6
 msgid "A Visual Guide to TDE"
-msgstr ""
+msgstr "Guida visual a TDE"
 
 #. Name
 #: plugins/welcome.desktop:6
 msgid "Welcome to TDE"
-msgstr ""
+msgstr "Benvenite a TDE"
 
 #. Name
 #: plugins/Applications/.directory:7
 msgid "Application Manuals"
-msgstr ""
+msgstr "Manuales de applicationes"
 
 #. Name
 #: plugins/Manpages/.directory:8
 msgid "UNIX manual pages"
-msgstr ""
+msgstr "Paginas del manual UNIX"
 
 #. Name
 #: plugins/Scrollkeeper/.directory:5
 msgid "Scrollkeeper"
-msgstr ""
+msgstr "Scrollkeeper"

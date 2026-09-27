@@ -1,0 +1,420 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-25 21:20+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Comment
+#: eventsrc:3
+msgid "The Window Manager"
+msgstr ""
+
+#. Name
+#: eventsrc:6
+msgid "Change to Desktop 1"
+msgstr ""
+
+#. Comment
+#: eventsrc:7
+msgid "Virtual desktop one is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:12
+msgid "Change to Desktop 2"
+msgstr ""
+
+#. Comment
+#: eventsrc:13
+msgid "Virtual desktop two is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:18
+msgid "Change to Desktop 3"
+msgstr ""
+
+#. Comment
+#: eventsrc:19
+msgid "Virtual desktop three is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:24
+msgid "Change to Desktop 4"
+msgstr ""
+
+#. Comment
+#: eventsrc:25
+msgid "Virtual desktop four is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:30
+msgid "Change to Desktop 5"
+msgstr ""
+
+#. Comment
+#: eventsrc:31
+msgid "Virtual desktop five is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:36
+msgid "Change to Desktop 6"
+msgstr ""
+
+#. Comment
+#: eventsrc:37
+msgid "Virtual desktop six is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:42
+msgid "Change to Desktop 7"
+msgstr ""
+
+#. Comment
+#: eventsrc:43
+msgid "Virtual desktop seven is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:48
+msgid "Change to Desktop 8"
+msgstr ""
+
+#. Comment
+#: eventsrc:49
+msgid "Virtual desktop eight is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:54
+msgid "Change to Desktop 9"
+msgstr ""
+
+#. Comment
+#: eventsrc:55
+msgid "Virtual desktop nine is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:59
+msgid "Change to Desktop 10"
+msgstr ""
+
+#. Comment
+#: eventsrc:60
+msgid "Virtual desktop ten is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:64
+msgid "Change to Desktop 11"
+msgstr ""
+
+#. Comment
+#: eventsrc:65
+msgid "Virtual desktop eleven is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:69
+msgid "Change to Desktop 12"
+msgstr ""
+
+#. Comment
+#: eventsrc:70
+msgid "Virtual desktop twelve is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:74
+msgid "Change to Desktop 13"
+msgstr ""
+
+#. Comment
+#: eventsrc:75
+msgid "Virtual desktop thirteen is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:79
+msgid "Change to Desktop 14"
+msgstr ""
+
+#. Comment
+#: eventsrc:80
+msgid "Virtual desktop fourteen is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:84
+msgid "Change to Desktop 15"
+msgstr ""
+
+#. Comment
+#: eventsrc:85
+msgid "Virtual desktop fifteen is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:89
+msgid "Change to Desktop 16"
+msgstr ""
+
+#. Comment
+#: eventsrc:90
+msgid "Virtual desktop sixteen is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:94
+msgid "Change to Desktop 17"
+msgstr ""
+
+#. Comment
+#: eventsrc:95
+msgid "Virtual desktop seventeen is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:99
+msgid "Change to Desktop 18"
+msgstr ""
+
+#. Comment
+#: eventsrc:100
+msgid "Virtual desktop eighteen is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:104
+msgid "Change to Desktop 19"
+msgstr ""
+
+#. Comment
+#: eventsrc:105
+msgid "Virtual desktop nineteen is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:109
+msgid "Change to Desktop 20"
+msgstr ""
+
+#. Comment
+#: eventsrc:110
+msgid "Virtual desktop twenty is selected"
+msgstr ""
+
+#. Name
+#: eventsrc:114
+msgid "Activate Window"
+msgstr ""
+
+#. Comment
+#: eventsrc:115
+msgid "Another window is activated"
+msgstr ""
+
+#. Name
+#: eventsrc:119
+msgid "New Window"
+msgstr ""
+
+#. Comment
+#: eventsrc:120
+msgid "New window"
+msgstr ""
+
+#. Name
+#: eventsrc:125
+msgid "Delete Window"
+msgstr ""
+
+#. Comment
+#: eventsrc:126
+msgid "Delete window"
+msgstr ""
+
+#. Name
+#: eventsrc:129
+msgid "Window Close"
+msgstr ""
+
+#. Comment
+#: eventsrc:130
+msgid "A window closes"
+msgstr ""
+
+#. Name
+#: eventsrc:135
+msgid "Window Shade Up"
+msgstr ""
+
+#. Comment
+#: eventsrc:136
+msgid "A window is shaded up"
+msgstr ""
+
+#. Name
+#: eventsrc:141
+msgid "Window Shade Down"
+msgstr ""
+
+#. Comment
+#: eventsrc:142
+msgid "A window is shaded down"
+msgstr ""
+
+#. Name
+#: eventsrc:147
+msgid "Window Minimize"
+msgstr ""
+
+#. Comment
+#: eventsrc:148
+msgid "A window is minimized"
+msgstr ""
+
+#. Name
+#: eventsrc:153
+msgid "Window Unminimize"
+msgstr ""
+
+#. Comment
+#: eventsrc:154
+msgid "A Window is restored"
+msgstr ""
+
+#. Name
+#: eventsrc:159
+msgid "Window Maximize"
+msgstr ""
+
+#. Comment
+#: eventsrc:160
+msgid "A window is maximized"
+msgstr ""
+
+#. Name
+#: eventsrc:165
+msgid "Window Unmaximize"
+msgstr ""
+
+#. Comment
+#: eventsrc:166
+msgid "A window loses maximization"
+msgstr ""
+
+#. Name
+#: eventsrc:171
+msgid "Window On All Desktops"
+msgstr ""
+
+#. Comment
+#: eventsrc:172
+msgid "A window is made visible on all desktops"
+msgstr ""
+
+#. Name
+#: eventsrc:177
+msgid "Window Not On All Desktops"
+msgstr ""
+
+#. Comment
+#: eventsrc:178
+msgid "A Window is no longer visible on all desktops"
+msgstr ""
+
+#. Name
+#: eventsrc:183
+msgid "New Dialog"
+msgstr ""
+
+#. Comment
+#: eventsrc:184
+msgid "Transient window (a dialog) appears"
+msgstr ""
+
+#. Name
+#: eventsrc:189
+msgid "Delete Dialog"
+msgstr ""
+
+#. Comment
+#: eventsrc:190
+msgid "Transient window (a dialog) is removed"
+msgstr ""
+
+#. Name
+#: eventsrc:195
+msgid "Window Move Start"
+msgstr ""
+
+#. Comment
+#: eventsrc:196
+msgid "A window has begun moving"
+msgstr ""
+
+#. Name
+#: eventsrc:200
+msgid "Window Move End"
+msgstr ""
+
+#. Comment
+#: eventsrc:201
+msgid "A window has completed its moving"
+msgstr ""
+
+#. Name
+#: eventsrc:205
+msgid "Window Resize Start"
+msgstr ""
+
+#. Comment
+#: eventsrc:206
+msgid "A window has begun resizing"
+msgstr ""
+
+#. Name
+#: eventsrc:210
+msgid "Window Resize End"
+msgstr ""
+
+#. Comment
+#: eventsrc:211
+msgid "A window has finished resizing"
+msgstr ""
+
+#. Name
+#: eventsrc:215
+msgid "Window On Current Desktop Demands Attention"
+msgstr ""
+
+#. Comment
+#: eventsrc:216
+msgid "A window on the current virtual desktop demands attention"
+msgstr ""
+
+#. Name
+#: eventsrc:220
+msgid "Window On Other Desktop Demands Attention"
+msgstr ""
+
+#. Comment
+#: eventsrc:221
+msgid "A window on an inactive virtual desktop demands attention"
+msgstr ""

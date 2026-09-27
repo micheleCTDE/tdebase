@@ -1,0 +1,40 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-09-22 18:11+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Name
+#: app/khotkeys.desktop:4
+msgid "KHotkeys Daemon"
+msgstr ""
+
+#. Comment
+#: app/khotkeys.desktop:6
+msgid "Handles input actions for the current session"
+msgstr ""
+
+#. Name
+#: kcontrol/khotkeys.desktop:11
+msgid "Input Actions"
+msgstr ""
+
+#. Comment
+#: kcontrol/khotkeys.desktop:13
+msgid "Configure Hotkey settings"
+msgstr ""
+
+#. Keywords
+#: kcontrol/khotkeys.desktop:15
+msgid "Keys;Global key bindings;Key bindings;Gestures;Mouse gestures;"
+msgstr ""

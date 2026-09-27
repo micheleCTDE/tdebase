@@ -6,35 +6,38 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-03 18:15+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-27 14:30+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/kxkb-events/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Comment
 #: eventsrc:3
 msgid "TDE Keyboard Tool"
-msgstr ""
+msgstr "Instrumento de claviero TDE"
 
 #. Name
 #: eventsrc:6
 msgid "Keyboard layout switch"
-msgstr ""
+msgstr "Commutation del disposition del claviero"
 
 #. Comment
 #: eventsrc:7
 msgid "The keyboard layout was switched"
-msgstr ""
+msgstr "Le disposition del claviero ha essite cambiate"
 
 #. Name
 #: eventsrc:11
 msgid "Keyboard layout switching error"
-msgstr ""
+msgstr "Error durante le commutation del disposition del claviero"
 
 #. Comment
 #: eventsrc:12
 msgid "Error while attempting to switch the keyboard layout"
-msgstr ""
+msgstr "Error durante le tentativa de cambiar le disposition del claviero"

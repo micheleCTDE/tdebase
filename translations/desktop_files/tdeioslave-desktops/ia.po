@@ -1,13 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
 # giovanni <assecoibalcu@yahoo.it>, 2026.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: 2026-02-20 02:51+0000\n"
-"Last-Translator: giovanni <assecoibalcu@yahoo.it>\n"
+"PO-Revision-Date: 2026-09-27 14:16+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdebase/tdeioslave-desktop-files/ia/>\n"
 "Language: ia\n"
@@ -25,53 +26,53 @@ msgstr "Scriptos CGI"
 #. Comment
 #: cgi/kcmcgi/kcmcgi.desktop:11
 msgid "Configure the CGI TDEIO slave"
-msgstr ""
+msgstr "Configurar le slave TDEIO de CGI"
 
 #. Keywords
 #: cgi/kcmcgi/kcmcgi.desktop:13
 msgid "CGI;TDEIO;Slave;Paths;"
-msgstr ""
+msgstr "CGI;TDEIO;slave;percursos;"
 
 #. Name
 #: home/kdedmodule/homedirnotify.desktop:4
 msgid "KDED Home Base URL Notifier"
-msgstr ""
+msgstr "Notificator del URL de base de domicilio KDED"
 
 #. Comment
 #: home/kdedmodule/homedirnotify.desktop:6
-#, fuzzy
 msgid "Provides change notification for user's home folder ($HOME)"
 msgstr "Il forni notification de cambio pro dossieres de rete"
 
 #. Name
 #: man/kmanpart.desktop:4
 msgid "KManPart"
-msgstr ""
+msgstr "KManPart"
 
 #. Comment
 #: man/kmanpart.desktop:6
 msgid "Embeddable Troff Viewer"
-msgstr ""
+msgstr "Visor de Troff incorporabile"
 
 #. Name
 #: media/mediamanager/mediamanager.desktop:4
 msgid "KDED Media Manager"
-msgstr ""
+msgstr "Gestor de medios KDED"
 
 #. Comment
 #: media/mediamanager/mediamanager.desktop:6
 msgid "Keep track of media activities and allow to (un)mount (media:/)"
 msgstr ""
+"Controlar activitates de medios e permitter montar o dismontar (media:/)"
 
 #. Name
 #: media/medianotifier/medianotifier.desktop:4
 msgid "Media Notifier Daemon"
-msgstr ""
+msgstr "Demone de notification de medios"
 
 #. Comment
 #: media/medianotifier/medianotifier.desktop:6
 msgid "A media plugged notifier"
-msgstr ""
+msgstr "Un notificator de insertion de medios"
 
 #. Comment
 #: media/mimetypes/audiocd.desktop:6
@@ -121,7 +122,7 @@ msgstr "Disco de video BLURAY"
 #. Comment
 #: media/mimetypes/camera_mounted.desktop:6
 msgid "Mounted Camera"
-msgstr "Cmera montate"
+msgstr "Camera montate"
 
 #. Comment
 #: media/mimetypes/camera_unmounted.desktop:6
@@ -216,22 +217,22 @@ msgstr "Disco de video DVD"
 #. Comment
 #: media/mimetypes/floppy5_mounted.desktop:6
 msgid "Mounted 5¼\" Floppy"
-msgstr ""
+msgstr "Disquete 5¼\" montate"
 
 #. Comment
 #: media/mimetypes/floppy5_unmounted.desktop:6
 msgid "Unmounted 5¼\" Floppy"
-msgstr ""
+msgstr "Disquete 5¼\" dismontate"
 
 #. Comment
 #: media/mimetypes/floppy_mounted.desktop:6
 msgid "Mounted Floppy"
-msgstr ""
+msgstr "Disquete montate"
 
 #. Comment
 #: media/mimetypes/floppy_unmounted.desktop:6
 msgid "Unmounted Floppy"
-msgstr ""
+msgstr "Disquete dismontate"
 
 #. Comment
 #: media/mimetypes/gphoto2camera.desktop:6
@@ -241,22 +242,22 @@ msgstr "Camera"
 #. Comment
 #: media/mimetypes/hdd_encrypted_locked.desktop:7
 msgid "Encrypted Locked Hard Disk Volume"
-msgstr ""
+msgstr "Volumine de disco dur cryptate e blocate"
 
 #. Comment
 #: media/mimetypes/hdd_encrypted_unlocked.desktop:7
 msgid "Encrypted Unlocked Hard Disk Volume"
-msgstr ""
+msgstr "Volumine de disco dur cryptate e disblocate"
 
 #. Comment
 #: media/mimetypes/hdd_mounted.desktop:6
 msgid "Mounted Hard Disk Volume"
-msgstr ""
+msgstr "Volumine de disco dur montate"
 
 #. Comment
 #: media/mimetypes/hdd_unmounted.desktop:6
 msgid "Unmounted Hard Disk Volume"
-msgstr ""
+msgstr "Volumine de disco dur dismontate"
 
 #. Comment
 #: media/mimetypes/mycomputer.desktop:6
@@ -276,12 +277,12 @@ msgstr "Mi Locos de Rete"
 #. Comment
 #: media/mimetypes/nfs_mounted.desktop:6
 msgid "Mounted NFS Share"
-msgstr ""
+msgstr "Partage NFS montate"
 
 #. Comment
 #: media/mimetypes/nfs_unmounted.desktop:6
 msgid "Unmounted NFS Share"
-msgstr ""
+msgstr "Partage NFS dismontate"
 
 #. Comment
 #: media/mimetypes/printers.desktop:6
@@ -296,32 +297,32 @@ msgstr "Medio removibile cryptate blocate"
 #. Comment
 #: media/mimetypes/removable_encrypted_unlocked.desktop:7
 msgid "Encrypted Unlocked Removable Medium"
-msgstr ""
+msgstr "Medio removibile cryptate e disblocate"
 
 #. Comment
 #: media/mimetypes/removable_mounted.desktop:6
 msgid "Mounted Removable Medium"
-msgstr ""
+msgstr "Medio removibile montate"
 
 #. Comment
 #: media/mimetypes/removable_unmounted.desktop:6
 msgid "Unmounted Removable Medium"
-msgstr ""
+msgstr "Medio removibile dismontate"
 
 #. Comment
 #: media/mimetypes/smb_mounted.desktop:6
 msgid "Mounted Samba (Microsoft Network) Share"
-msgstr ""
+msgstr "Partage Samba (rete Microsoft) montate"
 
 #. Comment
 #: media/mimetypes/smb_unmounted.desktop:6
 msgid "Unmounted Samba (Microsoft Network) Share"
-msgstr ""
+msgstr "Partage Samba (rete Microsoft) dismontate"
 
 #. Comment
 #: media/mimetypes/svcd.desktop:6
 msgid "Super Video CD"
-msgstr ""
+msgstr "Super Video CD"
 
 #. Comment
 #. Name
@@ -359,11 +360,13 @@ msgstr "Pagina de proprietates de medios"
 #: media/propsdlgplugin/media_propsdlgplugin.desktop:8
 msgid "Konqueror properties dialog plugin to configure mount behaviour"
 msgstr ""
+"Plugin del dialogo de proprietates de Konqueror pro configurar le "
+"comportamento de montage"
 
 #. Name
 #: media/services/media_eject.desktop:10
 msgid "Eject"
-msgstr "Ejecular"
+msgstr "Expeller"
 
 #. Name
 #: media/services/media_lock.desktop:10
@@ -408,7 +411,7 @@ msgstr "Configurar Medios de Immagazinage"
 #. Keywords
 #: media/tdecmodule/media.desktop:14
 msgid "storage;media;usb;cdrom;device;"
-msgstr ""
+msgstr "immagazinage;medios;usb;cdrom;dispositivo;"
 
 #. Name
 #: media/tdefile-plugin/tdefile_media.desktop:6
@@ -428,7 +431,7 @@ msgstr "Il forni notification de cambio pro dossieres de rete"
 #. Name
 #: smb/smb-network.desktop:4
 msgid "Samba Shares"
-msgstr ""
+msgstr "Partages Samba"
 
 #. Comment
 #: smb/x-smb-server.desktop:2
@@ -448,7 +451,7 @@ msgstr "Dossier de documentos"
 #. Name
 #: system/entries/home.desktop:6
 msgid "Home Folder"
-msgstr "Dossier Domo o de Initio"
+msgstr "Dossier personal"
 
 #. Name
 #: system/entries/remote.desktop:6
@@ -512,7 +515,7 @@ msgstr "Files de Texto"
 #. Comment
 #: thumbnail/thumbcreator.desktop:5
 msgid "Thumbnail Handler"
-msgstr "MAneator de miniatura"
+msgstr "Manipulator de miniaturas"
 
 #. Comment
 #. Name
@@ -523,35 +526,35 @@ msgstr "Proprietate del corbe"
 #. Keywords
 #: trash/kcmtrash.desktop:15
 msgid "trash;properties;size;limits;delete"
-msgstr ""
+msgstr "corbe;proprietates;dimension;limites;eliminar"
 
 #. Name
 #: trash/tdefile-plugin/tdefile_trash.desktop:4
 #: trash/tdefile-plugin/tdefile_trash_system.desktop:4
 msgid "Trash File Info"
-msgstr ""
+msgstr "Information del objecto in le corbe"
 
 #. Description
 #: fish/fish.protocol:14
 msgid "A tdeioslave for the FISH protocol"
-msgstr ""
+msgstr "Un slave tdeioslave pro le protocollo FISH"
 
 #. Description
 #: fish/nxfish.protocol:14
 msgid "A tdeioslave for the NXFISH protocol"
-msgstr ""
+msgstr "Un slave tdeioslave pro le protocollo NXFISH"
 
 #. Description
 #: mac/mac.protocol:9
 msgid "A tdeioslave for MacOS HFS+ partitions"
-msgstr ""
+msgstr "Un slave tdeioslave pro partitiones MacOS HFS+"
 
 #. Description
 #: sftp/sftp.protocol:15
 msgid "A tdeioslave for sftp"
-msgstr ""
+msgstr "Un slave tdeioslave pro sftp"
 
 #. ExtraNames
 #: trash/trash.protocol:25
 msgid "Original Path,Deletion Date"
-msgstr ""
+msgstr "Percurso original,Data de deletion"

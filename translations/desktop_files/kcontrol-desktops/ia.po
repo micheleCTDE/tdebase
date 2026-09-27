@@ -1,13 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
 # giovanni <assecoibalcu@yahoo.it>, 2025, 2026.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-12 20:17+0000\n"
-"PO-Revision-Date: 2026-02-18 17:51+0000\n"
-"Last-Translator: giovanni <assecoibalcu@yahoo.it>\n"
+"POT-Creation-Date: 2026-04-12 18:16+0000\n"
+"PO-Revision-Date: 2026-09-27 14:15+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdebase/kcontrol-desktop-files/ia/>\n"
 "Language: ia\n"
@@ -30,7 +31,7 @@ msgstr "Accessibilitate"
 #. Comment
 #: access/kcmaccess.desktop:14
 msgid "Improve accessibility for disabled persons"
-msgstr "Meliora accessibilitate per personas con incapacitate"
+msgstr "Meliora le accessibilitate pro personas con incapacitate"
 
 #. Keywords
 #: access/kcmaccess.desktop:16
@@ -39,8 +40,8 @@ msgid ""
 "keys;sticky keys;bounce keys;slow keys;mouse navigation;num pad;"
 msgstr ""
 "accesso;accessibilitate;surde;debilitate;campana;campana audibile;campana "
-"visibile;Claviero;claves;claves collose;claves de saltar;claves lente;"
-"navegation del mus;claviero numeric;"
+"visibile;Claviero;claves;claves de modificator retenite;claves saltante;"
+"claves lente;navegation del mus;claviero numeric;"
 
 #. Name
 #: arts/arts.desktop:12
@@ -59,7 +60,7 @@ msgid ""
 "transparency;priority;duplex;full duplex;response time;Mixer;Volume;KMix;Mix;"
 "login;MIDI;synthesizer;music;"
 msgstr ""
-"aRts;Servitor de Sono;artsd;Audio;Sono;poner in marcha;transparentia de rete;"
+"aRts;Servitor de Sono;artsd;Audio;Sono;initio;transparentia de rete;"
 "transparentia;prioritate;duplex;full duplex;tempore de responsa;Miscitor;"
 "Volumine;KMix;Mix;accesso;MIDI;synthetisator;musica;"
 
@@ -79,8 +80,8 @@ msgid ""
 "background;desktops;colors;colours;images;wallpapers;blending;balance;cache;"
 "multiple wallpapers;pixmap;"
 msgstr ""
-"fundo;scriptorios;colores;images;imagines;tapetes;mixtura;balancia;cache;"
-"tapetes multiple;pixmap;"
+"fundo;scriptorios;colores;images;imagines;tapetes de papiro;mixtura;balancia;"
+"cache;multiple tapetes de papiro;pixmap;"
 
 #. Name
 #: bell/bell.desktop:13
@@ -90,7 +91,7 @@ msgstr "Campana de systema"
 #. Comment
 #: bell/bell.desktop:15
 msgid "System Bell Configuration"
-msgstr "Configuration del Campana de Systema"
+msgstr "Configuration del systema de campana"
 
 #. Keywords
 #: bell/bell.desktop:17
@@ -100,12 +101,12 @@ msgstr "Campana;Audio;Sono;Volumine;Tono;Duration;"
 #. Name
 #: clock/clock.desktop:13
 msgid "Date & Time"
-msgstr "Data & Tempore"
+msgstr "Data e tempore"
 
 #. Comment
 #: clock/clock.desktop:15
 msgid "Date and time settings"
-msgstr "Preferentias de Data e Tempore"
+msgstr "Preferentias de data e tempore"
 
 #. Keywords
 #: clock/clock.desktop:17
@@ -125,7 +126,7 @@ msgstr "Preferentias de color"
 #. Keywords
 #: colors/colors.desktop:16
 msgid "colors;colours;scheme;contrast;Widget colors;Color Scheme;"
-msgstr "colores;schemas;contrasto;colores de Widget;Schema de Color;"
+msgstr "colores;colores;schema;contrasto;colores de widget;schema de colores;"
 
 #. Name
 #: componentchooser/EXAMPLE.desktop:1
@@ -136,7 +137,7 @@ msgstr "Un nomine agradabile que tu ha seligite per tu interfacie"
 #: componentchooser/EXAMPLE.desktop:2
 msgid "A helpful description of the interface for the top right info box"
 msgstr ""
-"Un description utile del interfacie per le cassa de info dextere del culmine"
+"Un description utile del interfacie pro le cassa informative in alto a dextra"
 
 #. Name
 #: componentchooser/componentchooser.desktop:10
@@ -155,14 +156,14 @@ msgid ""
 "client;text editor;instant messenger;terminal emulator;web browser;file "
 "manager;URL;hyperlinks;"
 msgstr ""
-"applicationes predefinite;componentes;selector de componente;ressources;e-"
-"posta;cliente de e-posta; editor de texto;messagero instantanee;emulator de "
-"terminal;navigator web;hyperligamines de URL;"
+"applicationes predefinite;componentes;selector de componentes;ressources;e-"
+"posta;cliente de e-posta;editor de texto;messagero instantanee;emulator de "
+"terminal;navigator web;gerente de files;URL;hyperligamines;"
 
 #. Name
 #: componentchooser/componentservices/kcm_browser.desktop:1
 msgid "Web Browser"
-msgstr "Navigator Web"
+msgstr "Navigator web"
 
 #. Comment
 #: componentchooser/componentservices/kcm_browser.desktop:3
@@ -170,15 +171,14 @@ msgid ""
 "Here you can configure your default web browser. All TDE applications in "
 "which you can select hyperlinks should honor this setting."
 msgstr ""
-"Hic tu pote configurar tu navigator web predefinite. Omne applicationes de "
-"TDE in le qual tu pote selectionar hyperligamines deberea recognocer iste "
-"option."
+"Hic tu pote configurar tu navigator web predefinite. Tote le applicationes "
+"de TDE in que on pote seliger hyperligamines debe respectar iste preferentia."
 
 #. Name
 #: componentchooser/componentservices/kcm_filemanager.desktop:1
 #: konq/filebrowser.desktop:12
 msgid "File Manager"
-msgstr "Gerente de File"
+msgstr "Gerente de files"
 
 #. Comment
 #: componentchooser/componentservices/kcm_filemanager.desktop:3
@@ -187,14 +187,14 @@ msgid ""
 "applications which invoke a file manager application should honor this "
 "setting."
 msgstr ""
-"Iste servicio te permitte configurar tu gerente de file predefinite. Omne "
-"applicationes de TDE que invoca un application de gerente de file deberea "
-"recognocer iste option."
+"Iste servicio te permitte configurar tu gerente de files predefinite. Tote "
+"le applicationes de TDE que lancea un gerente de files debe respectar iste "
+"preferentia."
 
 #. Name
 #: componentchooser/componentservices/kcm_kemail.desktop:1
 msgid "Email Client"
-msgstr "Cliente de E-Posta"
+msgstr "Cliente de e-posta"
 
 #. Comment
 #: componentchooser/componentservices/kcm_kemail.desktop:3
@@ -203,9 +203,9 @@ msgid ""
 "applications which need access to an email client application should honor "
 "this setting."
 msgstr ""
-"Iste servicio te permitte configurar tu cliente de e-posta. Omne "
-"applicationes de TDE que necessita accesso a un application cliente de e-"
-"posta deberea recognocer iste preferentia."
+"Iste servicio te permitte configurar tu cliente de e-posta predefinite. Tote "
+"le applicationes de TDE que necessita acceder a un application cliente de e-"
+"posta debe respectar iste preferentia."
 
 #. Name
 #: componentchooser/componentservices/kcm_terminal.desktop:1
@@ -219,9 +219,9 @@ msgid ""
 "applications which invoke a terminal emulator application should honor this "
 "setting."
 msgstr ""
-"Iste servicio te permitte configurar tu emulator de terminal. Omne "
-"applicationes de TDE que invoca un application de emulator de terminal "
-"deberea recognocer iste preferentia."
+"Iste servicio te permitte configurar tu emulator de terminal predefinite. "
+"Tote le applicationes de TDE que lancea un emulator de terminal debe "
+"respectar iste preferentia."
 
 #. Name
 #: crypto/crypto.desktop:10
@@ -231,8 +231,7 @@ msgstr "Crypto"
 #. Comment
 #: crypto/crypto.desktop:12
 msgid "Configure SSL, manage certificates, and other cryptography settings"
-msgstr ""
-"Congigura SSL, gere certificatos, e alter epreferentias de cryptographia"
+msgstr "Configura SSL, gere certificatos e altere parametros de cryptographia"
 
 #. Keywords
 #: crypto/crypto.desktop:14
@@ -240,13 +239,13 @@ msgid ""
 "Crypto;Krypto;Cryptography;encryption;SSL;https;certificates;ciphers;TLS;"
 "secure;security;"
 msgstr ""
-"Crypto;Krypto;Cryptographia;encryption;SSL;https;certificatos;cifras;TLS;"
-"secure;securitate;"
+"Crypto;Krypto;cryptographia;cryptation;SSL;https;certificatos;cifras;TLS;"
+"secur;securitate;"
 
 #. Name
 #: css/kcmcss.desktop:12
 msgid "Stylesheets"
-msgstr "Stylesheets (Folios de stilo)"
+msgstr "Folios de stilo"
 
 #. Comment
 #: css/kcmcss.desktop:14
@@ -256,7 +255,7 @@ msgstr "Configura le folios de stilo usate pro render paginas web"
 #. Keywords
 #: css/kcmcss.desktop:16
 msgid "CSS;HTML;style;stylesheet;accessibility;"
-msgstr "CSS,HTML,stilo,folio de stilo,accessibilitate;"
+msgstr "CSS;HTML;stilo;folio de stilo;accessibilitate;"
 
 #. Name
 #: display/display.desktop:11
@@ -271,12 +270,12 @@ msgstr "Preferentias de monstrator"
 #. Name
 #: displayconfig/displayconfig.desktop:12
 msgid "Monitor & Display"
-msgstr "Monitor & Monstrator"
+msgstr "Monitor e monstrator"
 
 #. Comment
 #: displayconfig/displayconfig.desktop:14
 msgid "Configure display"
-msgstr "Configura Monstrator"
+msgstr "Configura le monstrator"
 
 #. Keywords
 #: displayconfig/displayconfig.desktop:16
@@ -291,12 +290,12 @@ msgstr "Discoperta de Servicio de Zeroconf"
 #. Comment
 #: dnssd/kcm_tdednssd.desktop:20
 msgid "Configure service discovery"
-msgstr "Configura discoperta de servicio"
+msgstr "Configura le discoperta de servicios"
 
 #. Name
 #: ebrowsing/ebrowsing.desktop:12
 msgid "Web Shortcuts"
-msgstr "Vias Breve de web"
+msgstr "Accessos rapide a motores de cerca web"
 
 #. Comment
 #: ebrowsing/ebrowsing.desktop:14
@@ -310,17 +309,17 @@ msgid ""
 "Network;Search Engines;Shortcuts;"
 msgstr ""
 "Navigation avantiate;Navigation;WWW;Internet;Parolas clave de Internet;"
-"Filtros de Internet;Rete;Motores de cerca;Vias breve;"
+"Filtros de Internet;Rete;Motores de cerca;Accessos rapide;"
 
 #. Name
 #: ebrowsing/plugins/ikws/kuriikwsfilter.desktop:3
 msgid "InternetKeywordsFilter"
-msgstr "Filtro de Parolas clave de Internet"
+msgstr "InternetKeywordsFilter"
 
 #. Name
 #: ebrowsing/plugins/ikws/kurisearchfilter.desktop:3
 msgid "SearchKeywordsFilter"
-msgstr "Filtro de parolas clave de cerca"
+msgstr "SearchKeywordsFilter"
 
 #. Comment
 #: ebrowsing/plugins/ikws/searchprovider.desktop:4
@@ -329,133 +328,126 @@ msgstr "Motor de cerca"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/academic_en.desktop:3
-#, fuzzy
 msgid "Academic English Dictionaries"
-msgstr "WordReference.com Dictionario Anglese"
+msgstr "Dictionarios academic de anglese"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/academic_en.desktop:6
 msgid ""
 "https://en-academic.com/searchall.php?SWord=\\{@}&from=en&to=xx&did=&stype="
 msgstr ""
+"https://en-academic.com/searchall.php?SWord=\\{@}&from=en&to=xx&did=&stype="
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/academic_ru.desktop:3
 msgid "Academic Russian Dictionaries"
-msgstr ""
+msgstr "Dictionarios academic russe"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/academic_ru.desktop:6
 msgid ""
 "https://dic.academic.ru/searchall.php?SWord=\\{@}&from=ru&to=xx&did=&stype="
 msgstr ""
+"https://dic.academic.ru/searchall.php?SWord=\\{@}&from=ru&to=xx&did=&stype="
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/amg.desktop:4
 msgid "All Music Guide"
-msgstr "All Music Guide (Guida de Tote Musica)"
+msgstr "All Music Guide"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/amg.desktop:5
-#, fuzzy
 msgid "https://www.allmusic.com/search/all/\\{@}"
-msgstr "http://www.allmusic.com/cg/amg.dll?p=amg&opt1=1&sql=\\{@}"
+msgstr "https://www.allmusic.com/search/all/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/archpkg.desktop:3
-#, fuzzy
 msgid "Arch Package Search"
-msgstr "Cerca de Pacchetto Debian"
+msgstr "Cerca de pacchettos de Arch Linux"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/archpkg.desktop:4
-#, fuzzy
 msgid "https://archlinux.org/packages/?q=\\{@}"
-msgstr "http://www.backports.org/package.php?search=\\{@}"
+msgstr "https://archlinux.org/packages/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/archwiki.desktop:3
 msgid "Arch Wiki"
-msgstr ""
+msgstr "Arch Wiki"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/archwiki.desktop:6
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "https://wiki.archlinux.org/index.php?title=Special%3ASearch&search=\\{@}"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr ""
+"https://wiki.archlinux.org/index.php?title=Special%3ASearch&search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/arxiv.desktop:3
 msgid "ArXiv"
-msgstr ""
+msgstr "ArXiv"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/arxiv.desktop:4
 msgid "https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
 msgstr ""
+"https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ask.desktop:3
-#, fuzzy
 msgid "Ask.com"
-msgstr "GO.com"
+msgstr "Ask.com"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/ask.desktop:6
-#, fuzzy
 msgid "https://www.ask.com/web?q=\\{@}"
-msgstr "http://www.dict.cc/?s=\\{@}"
+msgstr "https://www.ask.com/web?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/aur.desktop:3
 msgid "Arch User Repository (AUR) Package Search"
-msgstr ""
+msgstr "Cerca de pacchettos del Arch User Repository (AUR)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/aur.desktop:4
-#, fuzzy
 msgid "https://aur.archlinux.org/packages?K=\\{@}"
-msgstr "http://www.backports.org/package.php?search=\\{@}"
+msgstr "https://aur.archlinux.org/packages?K=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/baidu.desktop:3
 msgid "Baidu"
-msgstr ""
+msgstr "Baidu"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/baidu.desktop:6
-#, fuzzy
 msgid "https://www.baidu.com/s?wd=\\{@}"
-msgstr "http://www.dict.cc/?s=\\{@}"
+msgstr "https://www.baidu.com/s?wd=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bing.desktop:3
 msgid "Bing"
-msgstr ""
+msgstr "Bing"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bing.desktop:6
-#, fuzzy
 msgid "https://www.bing.com/search?q=\\{@}"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://www.bing.com/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/brave.desktop:3
 msgid "Brave"
-msgstr ""
+msgstr "Brave"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/brave.desktop:6
-#, fuzzy
 msgid "https://search.brave.com/search?q=\\{@}&source=web"
-msgstr "http://search.excite.com/search.gw?search=\\{@}"
+msgstr "https://search.brave.com/search?q=\\{@}&source=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bugft.desktop:3
-#, fuzzy
 msgid "Old TDE Bugzilla Fulltext Search"
-msgstr "Cerca de texto plen in le base de datos de faltas de KDE"
+msgstr "Cerca de texto integral in le vetule Bugzilla de TDE"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bugft.desktop:4
@@ -468,9 +460,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bugno.desktop:3
-#, fuzzy
 msgid "Old TDE Bugzilla Bug Number Search"
-msgstr "Cerca de numero de falta (bug) in le base de datos de faltas de TDE"
+msgstr "Cerca per numero de defectos in le vetule Bugzilla de TDE"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bugno.desktop:4
@@ -480,78 +471,67 @@ msgstr "http://bugs.trinitydesktop.org/show_bug.cgi?id=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/chatgpt.desktop:3
 msgid "ChatGPT"
-msgstr ""
+msgstr "ChatGPT"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/chatgpt.desktop:6
-#, fuzzy
 msgid "https://chat.openai.com/?prompt=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://chat.openai.com/?prompt=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:3
 msgid "CiteSeer: Scientific Literature Digital Library"
-msgstr "CiteSeer: Libreria Digital de litteratura Scientific"
+msgstr "CiteSeer: Bibliotheca digital de litteratura scientific"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:4
-#, fuzzy
 msgid "https://citeseer.ist.psu.edu/search_result?query=\\{@}&pdf=true"
-msgstr "http://citeseer.ist.psu.edu/cs?q=\\{@}&submit=Search+Documents&cs=1"
+msgstr "https://citeseer.ist.psu.edu/search_result?query=\\{@}&pdf=true"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/codeberg.desktop:3
 msgid "Codeberg"
-msgstr ""
+msgstr "Codeberg"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/codeberg.desktop:6
 msgid "https://codeberg.org/explore/repos?q=\\{@}&only_show_relevant=0"
-msgstr ""
+msgstr "https://codeberg.org/explore/repos?q=\\{@}&only_show_relevant=0"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:3
 msgid "CPAN - Comprehensive Perl Archive Network"
-msgstr ""
-"CPAN - Comprehensive Perl Archive Network (Rete Comprehensive de Archivo de "
-"Perl)"
+msgstr "CPAN - Comprehensive Perl Archive Network"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:4
-#, fuzzy
 msgid "https://metacpan.org/search?size=20&q=\\{@}"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://metacpan.org/search?size=20&q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/cppreference.desktop:3
 msgid "CPPReference"
-msgstr ""
+msgstr "CPPReference"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/cppreference.desktop:6
 msgid "https://duckduckgo.com/?sites=cppreference.com&q=\\{@}&ia=web"
-msgstr ""
+msgstr "https://duckduckgo.com/?sites=cppreference.com&q=\\{@}&ia=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ctan.desktop:3
 msgid "CTAN - Comprehensive TeX Archive Network"
-msgstr ""
-"CTAN - Comprehensive TeX Archive Network (Rete Comprehensive de Archivo de "
-"TeX)"
+msgstr "CTAN - Comprehensive TeX Archive Network"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/ctan.desktop:4
-#, fuzzy
 msgid "https://ctan.org/search?phrase=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://ctan.org/search?phrase=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ctan_file.desktop:3
-#, fuzzy
 msgid "CTAN File Name Search - Comprehensive TeX Archive Network"
-msgstr ""
-"CTAN - Comprehensive TeX Archive Network (Rete Comprehensive de Archivo de "
-"TeX)"
+msgstr "CTAN - Cerca de nomine de file"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/ctan_file.desktop:4
@@ -559,22 +539,23 @@ msgid ""
 "https://ctan.org/search?phrase=\\{@}"
 "&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
 msgstr ""
+"https://ctan.org/search?phrase=\\{@}"
+"&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/curlie.desktop:3
 msgid "Curlie"
-msgstr ""
+msgstr "Curlie"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/curlie.desktop:6
-#, fuzzy
 msgid "https://curlie.org/search?q=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://curlie.org/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/dbug.desktop:3
 msgid "Debian BTS Bug Search"
-msgstr "Cerca de Bug Debian BTS"
+msgstr "Cerca de defectos del BTS de Debian"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/dbug.desktop:4
@@ -606,7 +587,7 @@ msgstr "http://dict.leo.org/?lp=frde&search=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/deb.desktop:3
 msgid "Debian Package Search"
-msgstr "Cerca de Pacchetto Debian"
+msgstr "Cerca de pacchettos Debian"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/deb.desktop:4
@@ -615,30 +596,28 @@ msgstr "http://packages.debian.org/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/devuanpkg.desktop:3
-#, fuzzy
 msgid "Devuan Package Search"
-msgstr "Cerca de Pacchetto Debian"
+msgstr "Cerca de pacchettos Devuan"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/devuanpkg.desktop:4
 msgid "https://pkginfo.devuan.org/cgi-bin/policy-query.html?c=package&q=\\{@}"
-msgstr ""
+msgstr "https://pkginfo.devuan.org/cgi-bin/policy-query.html?c=package&q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:3
 msgid "DocBook - The Definitive Guide"
-msgstr "DocBook - Le Guida Definitive"
+msgstr "DocBook - The Definitive Guide"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:4
-#, fuzzy
 msgid "http://tdg.docbook.org/tdg/4.5/\\{1}"
-msgstr "http://www.docbook.org/tdg/en/html/\\{1}.html"
+msgstr "http://tdg.docbook.org/tdg/4.5/\\{1}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/doi.desktop:3
 msgid "Digital Object Identifier"
-msgstr "Identificator de Objecto Digital"
+msgstr "Identificator de objecto digital"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/doi.desktop:4
@@ -648,56 +627,52 @@ msgstr "http://dx.doi.org/\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo.desktop:3
 msgid "DuckDuckGo"
-msgstr ""
+msgstr "DuckDuckGo"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo.desktop:6
-#, fuzzy
 msgid "https://duckduckgo.com/?q=\\{@}"
-msgstr "http://imdb.com/Find?\\{@}"
+msgstr "https://duckduckgo.com/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo_html.desktop:3
 msgid "DuckDuckGo HTML"
-msgstr ""
+msgstr "DuckDuckGo HTML"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo_html.desktop:6
-#, fuzzy
 msgid "https://html.duckduckgo.com/html/?q=\\{@}"
-msgstr "http://images.google.com/images?q=\\{@}"
+msgstr "https://html.duckduckgo.com/html/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo_lite.desktop:3
 msgid "DuckDuckGo Lite"
-msgstr ""
+msgstr "DuckDuckGo Lite"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo_lite.desktop:6
-#, fuzzy
 msgid "https://lite.duckduckgo.com/lite/?q=\\{@}"
-msgstr "http://images.google.com/images?q=\\{@}"
+msgstr "https://lite.duckduckgo.com/lite/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ecosia.desktop:3
 msgid "Ecosia"
-msgstr ""
+msgstr "Ecosia"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/ecosia.desktop:6
-#, fuzzy
 msgid "https://www.ecosia.org/search?q=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://www.ecosia.org/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/en2de.desktop:3
 msgid "dict.cc Translation: English to German"
-msgstr "dict.cc Traduction: Anglese a Germano"
+msgstr "dict.cc traduction: anglese a germano"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/en2es.desktop:3
 msgid "WordReference.com Translation: English to Spanish"
-msgstr "WordReference.com Traduction: Anglese a Espaniol"
+msgstr "WordReference.com traduction: anglese a espaniol"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/en2es.desktop:4
@@ -707,7 +682,7 @@ msgstr "http://www.wordreference.com/es/translation.asp?tranword=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/en2fr.desktop:3
 msgid "WordReference.com Translation: English to French"
-msgstr "WordReference.com Traduction: Anglese a Francese"
+msgstr "WordReference.com traduction: anglese a francese"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/en2fr.desktop:4
@@ -717,7 +692,7 @@ msgstr "http://www.wordreference.com/fr/Translation.asp?enfr=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/en2it.desktop:3
 msgid "WordReference.com Translation: English to Italian"
-msgstr "WordReference.com Traduction: Anglese a Italiano"
+msgstr "WordReference.com traduction: anglese a italiano"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/en2it.desktop:4
@@ -727,7 +702,7 @@ msgstr "http://www.wordreference.com/it/translation.asp?enit=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/es2en.desktop:3
 msgid "WordReference.com Translation: Spanish to English"
-msgstr "WordReference.com Traduction: Espaniol a Anglese"
+msgstr "WordReference.com traduction: espaniol a anglese"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/es2en.desktop:4
@@ -741,9 +716,8 @@ msgstr "Excite"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/excite.desktop:6
-#, fuzzy
 msgid "https://search.excite.com/serp?q=\\{@}"
-msgstr "http://search.excite.com/search.gw?search=\\{@}"
+msgstr "https://search.excite.com/serp?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/foldoc.desktop:3
@@ -754,19 +728,18 @@ msgstr ""
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/foldoc.desktop:6
-#, fuzzy
 msgid "https://foldoc.org/\\{@}"
-msgstr "http://dx.doi.org/\\{@}"
+msgstr "https://foldoc.org/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/fr2de.desktop:3
 msgid "LEO - Translate Between French and German"
-msgstr "LEO - Traduce inter Francese e Germano"
+msgstr "LEO - Traduction inter francese e germano"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/fr2en.desktop:3
 msgid "WordReference.com Translation: French to English"
-msgstr "WordReference.com Traduction: Francese a Anglese"
+msgstr "WordReference.com traduction: francese a anglese"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/fr2en.desktop:4
@@ -785,48 +758,44 @@ msgstr "http://directory.fsf.org/search/?query=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/gentoopkg.desktop:3
-#, fuzzy
 msgid "Gentoo Package Search"
-msgstr "Cerca de Pacchetto Debian"
+msgstr "Cerca de pacchettos Gentoo"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/gentoopkg.desktop:4
-#, fuzzy
 msgid "https://packages.gentoo.org/packages/search?q=\\{@}"
-msgstr "http://www.backports.org/package.php?search=\\{@}"
+msgstr "https://packages.gentoo.org/packages/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/gentoowiki.desktop:3
 msgid "Gentoo Wiki"
-msgstr ""
+msgstr "Gentoo Wiki"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/gentoowiki.desktop:6
-#, fuzzy, c-format
+#, c-format
 msgid "https://wiki.gentoo.org/index.php?title=Special%3ASearch&search=\\{@}"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "https://wiki.gentoo.org/index.php?title=Special%3ASearch&search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/github.desktop:3
 msgid "Github"
-msgstr ""
+msgstr "GitHub"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/github.desktop:6
-#, fuzzy
 msgid "https://github.com/search?q=\\{@}&type=repositories"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://github.com/search?q=\\{@}&type=repositories"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/gnudb.desktop:3
 msgid "GnuDB"
-msgstr ""
+msgstr "GnuDB"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/gnudb.desktop:6
-#, fuzzy
 msgid "https://gnudb.org/search/\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://gnudb.org/search/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google.desktop:3
@@ -841,7 +810,7 @@ msgstr "http://www.google.com/search?q=\\{@}&ie=UTF-8&oe=UTF-8"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_advanced.desktop:3
 msgid "Google Advanced Search"
-msgstr "Google Advanced Search : cerca avantiate de Google"
+msgstr "Google: cerca avantiate"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_advanced.desktop:4
@@ -861,7 +830,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_images.desktop:3
 msgid "Google Image Search"
-msgstr "Cerca de Imagine de Google"
+msgstr "Cerca de imagines de Google"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_images.desktop:6
@@ -871,7 +840,7 @@ msgstr "http://images.google.com/images?q=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_lucky.desktop:3
 msgid "Google (I'm Feeling Lucky)"
-msgstr "Google (Io sente me fortunate)"
+msgstr "Google (Io me senti fortunate)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_lucky.desktop:6
@@ -885,20 +854,18 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:3
-#, fuzzy
 msgid "Google Maps"
-msgstr "Google Movies (Filmes de Google)"
+msgstr "Google Maps"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:6
-#, fuzzy
 msgid "https://www.google.com/maps/search/\\{@}"
-msgstr "http://www.google.com/search?q=\\{@}&ie=UTF-8&oe=UTF-8"
+msgstr "https://www.google.com/maps/search/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_movie.desktop:3
 msgid "Google Movies"
-msgstr "Google Movies (Filmes de Google)"
+msgstr "Google Movies"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_movie.desktop:6
@@ -908,7 +875,7 @@ msgstr "http://www.google.com/search?q=movie:\\{@}&ie=UTF-8&oe=UTF-8"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_news.desktop:3
 msgid "Google News"
-msgstr "Google News - Novas de Google"
+msgstr "Google News"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_news.desktop:6
@@ -917,21 +884,18 @@ msgstr "http://news.google.com/news?q=\\{@}&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_scholar.desktop:3
-#, fuzzy
 msgid "Google Scholar"
-msgstr "Cerca de Imagine de Google"
+msgstr "Google Scholar"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_scholar.desktop:6
-#, fuzzy
 msgid "http://scholar.google.com/scholar?q=\\{@}&ie=UTF-8&oe=UTF-8"
-msgstr "http://www.google.com/search?q=\\{@}&ie=UTF-8&oe=UTF-8"
+msgstr "http://scholar.google.com/scholar?q=\\{@}&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/grec.desktop:3
-#, fuzzy
 msgid "Great Dictionary of the Catalan Language (Gran Enciclopèdia Catalana)"
-msgstr "Grande Dictionario del Linguage Catalan (GRan Enciclopèdia Catalana)"
+msgstr "Great Dictionary of the Catalan Language (Gran Enciclopèdia Catalana)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/grec.desktop:4
@@ -939,6 +903,8 @@ msgid ""
 "https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\{@}"
 "&field_faceta_cerca_1=All"
 msgstr ""
+"https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\{@}"
+"&field_faceta_cerca_1=All"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:3
@@ -947,26 +913,23 @@ msgstr "HyperDictionary.com"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:6
-#, fuzzy
 msgid "https://hyperdictionary.com/dictionary/\\{@}"
-msgstr "http://www.hyperdictionary.com/search.aspx?define=\\{@}"
+msgstr "https://hyperdictionary.com/dictionary/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/imdb.desktop:3
-#, fuzzy
 msgid "Internet Movie Database (IMDb)"
-msgstr "Base de datos de internet de films"
+msgstr "Internet Movie Database (IMDb)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/imdb.desktop:6
-#, fuzzy
 msgid "https://www.imdb.com/find/?q=\\{@}"
-msgstr "http://imdb.com/Find?\\{@}"
+msgstr "https://www.imdb.com/find/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/it2en.desktop:3
 msgid "WordReference.com Translation: Italian to English"
-msgstr "WordReference.com Traduction: Italiano a Anglese"
+msgstr "WordReference.com traduction: italiano a anglese"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/it2en.desktop:4
@@ -976,46 +939,42 @@ msgstr "http://www.wordreference.com/it/en/translation.asp?iten=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/jstor.desktop:3
 msgid "JSTOR"
-msgstr ""
+msgstr "JSTOR"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/jstor.desktop:6
-#, fuzzy
 msgid "https://www.jstor.org/action/doBasicSearch?Query=\\{@}&so=rel"
-msgstr "http://directory.fsf.org/search/?query=\\{@}"
+msgstr "https://www.jstor.org/action/doBasicSearch?Query=\\{@}&so=rel"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/kagi.desktop:3
 msgid "Kagi (paid)"
-msgstr ""
+msgstr "Kagi (pagate)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/kagi.desktop:6
-#, fuzzy
 msgid "https://kagi.com/search?q=\\{@}"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://kagi.com/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:3
 msgid "Kagi Assistant (paid)"
-msgstr ""
+msgstr "Kagi Assistant (pagate)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:6
-#, fuzzy
 msgid "https://kagi.com/assistant/?q=\\{@}"
-msgstr "http://imdb.com/Find?\\{@}"
+msgstr "https://kagi.com/assistant/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/kde_store.desktop:3
 msgid "KDE Store"
-msgstr ""
+msgstr "KDE Store"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/kde_store.desktop:6
-#, fuzzy
 msgid "https://store.kde.org/find?search=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://store.kde.org/find?search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/leo.desktop:3
@@ -1030,14 +989,14 @@ msgstr "http://dict.leo.org/?search=\\{@}"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/linuxquestions.desktop:3
 msgid "LinuxQuestions.org"
-msgstr ""
+msgstr "LinuxQuestions.org"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/linuxquestions.desktop:6
-#, fuzzy
 msgid ""
 "https://www.linuxquestions.org/questions/search.php?query=\\{@}&do=process"
-msgstr "http://www.rpmfind.net/linux/rpm2html/search.php?query=\\{@}"
+msgstr ""
+"https://www.linuxquestions.org/questions/search.php?query=\\{@}&do=process"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/lycos.desktop:3
@@ -1046,20 +1005,18 @@ msgstr "Lycos"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/lycos.desktop:6
-#, fuzzy
 msgid "https://search.lycos.com/web/?q=\\{@}"
-msgstr "http://search.excite.com/search.gw?search=\\{@}"
+msgstr "https://search.lycos.com/web/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/mdn.desktop:3
 msgid "MDN Web Docs"
-msgstr ""
+msgstr "MDN Web Docs"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/mdn.desktop:6
-#, fuzzy
 msgid "https://developer.mozilla.org/search?q=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://developer.mozilla.org/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/metacrawler.desktop:3
@@ -1068,20 +1025,18 @@ msgstr "MetaCrawler"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/metacrawler.desktop:6
-#, fuzzy
 msgid "https://search.metacrawler.com/serp?q=\\{@}"
-msgstr "http://search.excite.com/search.gw?search=\\{@}"
+msgstr "https://search.metacrawler.com/serp?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/msdn.desktop:3
 msgid "Microsoft Learn (MSDN)"
-msgstr ""
+msgstr "Microsoft Learn (MSDN)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/msdn.desktop:6
-#, fuzzy
 msgid "https://learn.microsoft.com/search/?terms=\\{@}"
-msgstr "http://search.excite.com/search.gw?search=\\{@}"
+msgstr "https://learn.microsoft.com/search/?terms=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/mw.desktop:3
@@ -1090,9 +1045,8 @@ msgstr "Merriam-Webster Dictionario"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/mw.desktop:6
-#, fuzzy
 msgid "https://www.merriam-webster.com/dictionary/\\{@}"
-msgstr "http://www.m-w.com/cgi-bin/dictionary?book=Dictionary&va=\\{@}"
+msgstr "https://www.merriam-webster.com/dictionary/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/mw_thesaurus.desktop:3
@@ -1101,218 +1055,193 @@ msgstr "Merriam-Webster Thesauro"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/mw_thesaurus.desktop:6
-#, fuzzy
 msgid "https://www.merriam-webster.com/thesaurus/\\{@}"
-msgstr "http://www.m-w.com/cgi-bin/thesaurus?book=Thesaurus&va=\\{@}"
+msgstr "https://www.merriam-webster.com/thesaurus/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/openstreetmap.desktop:3
 msgid "OpenStreetMap"
-msgstr ""
+msgstr "OpenStreetMap"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/openstreetmap.desktop:6
-#, fuzzy
 msgid "https://www.openstreetmap.org/search?query=\\{@}"
-msgstr "http://directory.fsf.org/search/?query=\\{@}"
+msgstr "https://www.openstreetmap.org/search?query=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pexels.desktop:3
 msgid "Pexels"
-msgstr ""
+msgstr "Pexels"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pexels.desktop:6
-#, fuzzy
 msgid "https://www.pexels.com/search/\\{@}/"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://www.pexels.com/search/\\{@}/"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pgpkeys.desktop:3
 msgid "OpenPGP Key Search"
-msgstr "Cerca de clave OpenPGP"
+msgstr "Cerca de claves OpenPGP"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pgpkeys.desktop:4
-#, fuzzy
 msgid "https://keys.openpgp.org/search?q=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://keys.openpgp.org/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/php.desktop:3
 msgid "PHP Search"
-msgstr "Cerca PHP"
+msgstr "Cerca de PHP"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/php.desktop:4
-#, fuzzy
 msgid "https://www.php.net/search.php?q=\\{@}"
-msgstr "http://freshmeat.net/search/?q=\\{@}"
+msgstr "https://www.php.net/search.php?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:3
 msgid "Pixabay Images"
-msgstr ""
+msgstr "Imagines de Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:6
-#, fuzzy
 msgid "https://pixabay.com/images/search/\\{@}/"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://pixabay.com/images/search/\\{@}/"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:3
 msgid "Pixabay Music"
-msgstr ""
+msgstr "Musica de Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:6
-#, fuzzy
 msgid "https://pixabay.com/music/search/\\{@}/"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://pixabay.com/music/search/\\{@}/"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:3
 msgid "Pixabay Sound Effects"
-msgstr ""
+msgstr "Effectos sonore de Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:6
-#, fuzzy
 msgid "https://pixabay.com/sound-effects/search/\\{@}/"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://pixabay.com/sound-effects/search/\\{@}/"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:3
 msgid "Pixabay Videos"
-msgstr ""
+msgstr "Videos de Pixabay"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:6
-#, fuzzy
 msgid "https://pixabay.com/videos/search/\\{@}/"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://pixabay.com/videos/search/\\{@}/"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pkgs-org.desktop:3
 msgid "pkgs.org"
-msgstr ""
+msgstr "pkgs.org"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pkgs-org.desktop:6
-#, fuzzy
 msgid "https://pkgs.org/search/?q=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://pkgs.org/search/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pling.desktop:3
 msgid "Pling"
-msgstr ""
+msgstr "Pling"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pling.desktop:6
-#, fuzzy
 msgid "https://www.pling.com/find?search=\\{@}"
-msgstr "http://www.dict.cc/?s=\\{@}"
+msgstr "https://www.pling.com/find?search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/python2.desktop:3
-#, fuzzy
 msgid "Python 2 Reference Manual"
-msgstr "Manual de referentia de Python"
+msgstr "Manual de referentia de Python 2"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/python2.desktop:4
-#, fuzzy
 msgid "https://docs.python.org/2/search.html?q=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://docs.python.org/2/search.html?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/python3.desktop:3
-#, fuzzy
 msgid "Python 3 Reference Manual"
-msgstr "Manual de referentia de Python"
+msgstr "Manual de referentia de Python 3"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/python3.desktop:4
-#, fuzzy
 msgid "https://docs.python.org/3/search.html?q=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://docs.python.org/3/search.html?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:3
-#, fuzzy
 msgid "Qt 3.3 Online Documentation"
-msgstr "Documentation in linea de Qt3"
+msgstr "Documentation in linea de Qt 3.3"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:4
-#, fuzzy
 msgid "https://doc.qt.io/archives/3.3/\\{@}.html"
-msgstr "http://doc.trolltech.com/3.3/\\{@}.html"
+msgstr "https://doc.qt.io/archives/3.3/\\{@}.html"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt4.desktop:3
-#, fuzzy
 msgid "Qt 4.8 Online Documentation"
-msgstr "Documentation in linea de Qt3"
+msgstr "Documentation in linea de Qt 4.8"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt4.desktop:4
-#, fuzzy
 msgid "https://doc.qt.io/archives/qt-4.8/\\{@}.html"
-msgstr "http://doc.trolltech.com/latest/\\{@}.html"
+msgstr "https://doc.qt.io/archives/qt-4.8/\\{@}.html"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt5.desktop:3
-#, fuzzy
 msgid "Qt 5.15 LTS Online Documentation"
-msgstr "Documentation in linea de Qt3"
+msgstr "Documentation in linea de Qt 5.15 LTS"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt5.desktop:4
-#, fuzzy
 msgid "https://doc.qt.io/archives/qt-5.15/\\{@}.html"
-msgstr "http://doc.trolltech.com/latest/\\{@}.html"
+msgstr "https://doc.qt.io/archives/qt-5.15/\\{@}.html"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt6.desktop:3
-#, fuzzy
 msgid "Qt 6 Online Documentation"
-msgstr "Documentation in linea de Qt3"
+msgstr "Documentation in linea de Qt 6"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt6.desktop:4
-#, fuzzy
 msgid "https://doc.qt.io/qt-6/\\{@}.html"
-msgstr "http://doc.trolltech.com/3.3/\\{@}.html"
+msgstr "https://doc.qt.io/qt-6/\\{@}.html"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qwant.desktop:3
 msgid "Qwant"
-msgstr ""
+msgstr "Qwant"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qwant.desktop:6
-#, fuzzy
 msgid "https://www.qwant.com/?q=\\{@}&t=web"
-msgstr "http://www.dict.cc/?s=\\{@}"
+msgstr "https://www.qwant.com/?q=\\{@}&t=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/rae.desktop:3
 msgid "Dictionary of the Spanish Academy (RAE)"
-msgstr "Dictionario del Academia Espaniol (RAE)"
+msgstr "Dictionario de le Academia espaniol (RAE)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/rae.desktop:4
-#, fuzzy
 msgid "https://dle.rae.es/\\{@}"
-msgstr "http://dx.doi.org/\\{@}"
+msgstr "https://dle.rae.es/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/rfc.desktop:3
 msgid "IETF Requests for Comments"
-msgstr "IETF Requestas pro Commentos"
+msgstr "IETF: requestas pro commentos"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/rfc.desktop:4
@@ -1331,15 +1260,13 @@ msgstr "http://www.rpmfind.net/linux/rpm2html/search.php?query=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/slackpkg.desktop:3
-#, fuzzy
 msgid "Slackware Package Search"
-msgstr "Cerca de Pacchetto Debian"
+msgstr "Cerca de pacchettos Slackware"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/slackpkg.desktop:4
-#, fuzzy
 msgid "https://packages.slackware.com/?search=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://packages.slackware.com/?search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/sourceforge.desktop:3
@@ -1348,37 +1275,33 @@ msgstr "SourceForge"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/sourceforge.desktop:4
-#, fuzzy
 msgid "https://sourceforge.net/directory/?q=\\{@}"
-msgstr "http://freshmeat.net/search/?q=\\{@}"
+msgstr "https://sourceforge.net/directory/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/srht.desktop:3
-#, fuzzy
 msgid "Sourcehut"
-msgstr "SourceForge"
+msgstr "SourceHut"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/srht.desktop:6
 msgid "https://sr.ht/projects?search=\\{@}&sort=recently-updated"
-msgstr ""
+msgstr "https://sr.ht/projects?search=\\{@}&sort=recently-updated"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/startpage.desktop:3
 msgid "StartPage"
-msgstr ""
+msgstr "StartPage"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/startpage.desktop:6
-#, fuzzy
 msgid "https://www.startpage.com/sp/search?query=\\{@}&cat=web"
-msgstr ""
-"http://www.alltheweb.com/search?exec=FAST+Search&type=all&query=\\{@}&cat=web"
+msgstr "https://www.startpage.com/sp/search?query=\\{@}&cat=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:3
 msgid "TDE API docs"
-msgstr ""
+msgstr "Documentation API de TDE"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
@@ -1387,92 +1310,86 @@ msgid ""
 "https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
 "%2Ftrinity&q=\\{@}&ia=web"
 msgstr ""
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
+"%2Ftrinity&q=\\{@}&ia=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tdegw.desktop:3
 msgid "Trinity Gitea Workspace"
-msgstr ""
+msgstr "Spatio de labor Gitea de Trinity"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tdegw.desktop:6
-#, fuzzy
 msgid "https://mirror.git.trinitydesktop.org/gitea/explore/repos?q=\\{@}"
-msgstr "http://bugs.trinitydesktop.org/show_bug.cgi?id=\\{@}"
+msgstr "https://mirror.git.trinitydesktop.org/gitea/explore/repos?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tdewiki.desktop:3
 msgid "TDE Wiki"
-msgstr ""
+msgstr "TDE Wiki"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tdewiki.desktop:6
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "https://wiki.trinitydesktop.org/index.php?title=Special%3ASearch&search=\\{@}"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr ""
+"https://wiki.trinitydesktop.org/index.php?title=Special%3ASearch&search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tmdb.desktop:3
-#, fuzzy
 msgid "The Movie Database (TMDB)"
-msgstr "Base de datos de internet de films"
+msgstr "The Movie Database (TMDB)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tmdb.desktop:6
-#, fuzzy
 msgid "https://www.themoviedb.org/search?query=\\{@}"
-msgstr "http://directory.fsf.org/search/?query=\\{@}"
+msgstr "https://www.themoviedb.org/search?query=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tqt.desktop:3
-#, fuzzy
 msgid "TQt Online Documentation"
-msgstr "Documentation in linea de Qt3"
+msgstr "Documentation in linea de TQt"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tqt.desktop:4
-#, fuzzy
 msgid "https://trinitydesktop.org/docs/qt3/\\{@}.html"
-msgstr "http://bugs.trinitydesktop.org/show_bug.cgi?id=\\{@}"
+msgstr "https://trinitydesktop.org/docs/qt3/\\{@}.html"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/trinity_look.desktop:3
 msgid "Trinity Look"
-msgstr ""
+msgstr "Trinity Look"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/trinity_look.desktop:6
-#, fuzzy
 msgid "https://www.trinity-look.org/find?search=\\{@}"
-msgstr "http://dict.leo.org/?search=\\{@}"
+msgstr "https://www.trinity-look.org/find?search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/urbandic.desktop:3
-#, fuzzy
 msgid "Urban Dictionary"
-msgstr "HyperDictionary.com"
+msgstr "Urban Dictionary"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/urbandic.desktop:6
-#, fuzzy
 msgid "https://www.urbandictionary.com/define.php?term=\\{@}"
-msgstr "http://www.hyperdictionary.com/search.aspx?define=\\{@}"
+msgstr "https://www.urbandictionary.com/define.php?term=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiby.desktop:3
 msgid "Wiby"
-msgstr ""
+msgstr "Wiby"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiby.desktop:6
-#, fuzzy
 msgid "https://wiby.me/?q=\\{@}"
-msgstr "http://imdb.com/Find?\\{@}"
+msgstr "https://wiby.me/?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:3
 msgid "Wikimedia Commons"
-msgstr ""
+msgstr "Wikimedia Commons"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:6
@@ -1481,36 +1398,33 @@ msgid ""
 "https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
 "%3AMediaSearch&type=image"
 msgstr ""
+"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
+"%3AMediaSearch&type=image"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:3
-#, fuzzy
 msgid "Wikipedia (German) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in germano) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:6
-#, fuzzy
 msgid "http://de.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://de.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_el.desktop:3
-#, fuzzy
 msgid "Wikipedia (Greek) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in greco) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_el.desktop:6
-#, fuzzy
 msgid "http://el.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://el.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_en.desktop:3
-#, fuzzy
 msgid "Wikipedia (English) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in anglese) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_en.desktop:6
@@ -1519,117 +1433,98 @@ msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_es.desktop:3
-#, fuzzy
 msgid "Wikipedia (Spanish) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in espaniol) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_es.desktop:6
-#, fuzzy
 msgid "http://es.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://es.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_fr.desktop:3
-#, fuzzy
 msgid "Wikipedia (French) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in francese) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_fr.desktop:6
-#, fuzzy
 msgid "http://fr.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://fr.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_it.desktop:3
-#, fuzzy
 msgid "Wikipedia (Italian) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in italiano) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_it.desktop:6
-#, fuzzy
 msgid "http://it.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://it.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ja.desktop:3
-#, fuzzy
 msgid "Wikipedia (Japanese) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in japonese) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ja.desktop:6
-#, fuzzy
 msgid "http://ja.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ja.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_pl.desktop:3
-#, fuzzy
 msgid "Wikipedia (Polish) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in polonese) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_pl.desktop:6
-#, fuzzy
 msgid "http://pl.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://pl.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ru.desktop:3
-#, fuzzy
 msgid "Wikipedia (Russian) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in russe) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ru.desktop:6
-#, fuzzy
 msgid "http://ru.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ru.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_zh.desktop:3
-#, fuzzy
 msgid "Wikipedia (Chinese) - The Free Encyclopedia"
-msgstr "Wikipedia - Le Encyclopedia Libere e Gratuite"
+msgstr "Wikipedia (in chinese) - Le encyclopedia libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_zh.desktop:6
-#, fuzzy
 msgid "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_de.desktop:3
-#, fuzzy
 msgid "Wiktionary (German) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in germano) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_de.desktop:6
-#, fuzzy
 msgid "http://de.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://de.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_el.desktop:3
-#, fuzzy
 msgid "Wiktionary (Greek) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in greco) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_el.desktop:6
-#, fuzzy
 msgid "http://el.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://el.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_en.desktop:3
-#, fuzzy
 msgid "Wiktionary (English) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in anglese) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_en.desktop:6
@@ -1638,159 +1533,140 @@ msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_es.desktop:3
-#, fuzzy
 msgid "Wiktionary (Spanish) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in espaniol) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_es.desktop:6
-#, fuzzy
 msgid "http://es.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://es.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_fr.desktop:3
-#, fuzzy
 msgid "Wiktionary (French) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in francese) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_fr.desktop:6
-#, fuzzy
 msgid "http://fr.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://fr.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_it.desktop:3
-#, fuzzy
 msgid "Wiktionary (Italian) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in italiano) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_it.desktop:6
-#, fuzzy
 msgid "http://it.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://it.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ja.desktop:3
-#, fuzzy
 msgid "Wiktionary (Japanese) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in japonese) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ja.desktop:6
-#, fuzzy
 msgid "http://ja.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ja.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_pl.desktop:3
-#, fuzzy
 msgid "Wiktionary (Polish) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in polonese) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_pl.desktop:6
-#, fuzzy
 msgid "http://pl.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://pl.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ru.desktop:3
-#, fuzzy
 msgid "Wiktionary (Russian) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in russe) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ru.desktop:6
-#, fuzzy
 msgid "http://ru.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ru.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_zh.desktop:3
-#, fuzzy
 msgid "Wiktionary (Chinese) - The Free Dictionary"
-msgstr "Wiktionary - Le Dictionario Libere e Gratuite"
+msgstr "Wiktionary (in chinese) - Le dictionario libere"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_zh.desktop:6
-#, fuzzy
 msgid "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
-msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wordref.desktop:3
 msgid "WordReference.com English Dictionary"
-msgstr "WordReference.com Dictionario Anglese"
+msgstr "WordReference.com dictionario anglese"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wordref.desktop:4
-#, fuzzy
 msgid "https://www.wordreference.com/definition/\\{@}"
-msgstr "http://www.wordreference.com/english/definition.asp?en=\\{@}"
+msgstr "https://www.wordreference.com/definition/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wordref_synonyms.desktop:3
-#, fuzzy
 msgid "WordReference.com English Synonyms"
-msgstr "WordReference.com Dictionario Anglese"
+msgstr "WordReference.com synonymos anglese"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wordref_synonyms.desktop:4
-#, fuzzy
 msgid "https://www.wordreference.com/synonyms/\\{@}"
-msgstr "http://www.wordreference.com/english/definition.asp?en=\\{@}"
+msgstr "https://www.wordreference.com/synonyms/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/yahoo.desktop:3
 msgid "Yahoo"
-msgstr ""
+msgstr "Yahoo"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/yahoo.desktop:6
-#, fuzzy
 msgid "https://search.yahoo.com/search?p=\\{@}&ei=UTF-8"
-msgstr "http://www.google.com/search?q=\\{@}&ie=UTF-8&oe=UTF-8"
+msgstr "https://search.yahoo.com/search?p=\\{@}&ei=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/yandex.desktop:3
 msgid "Yandex"
-msgstr ""
+msgstr "Yandex"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/yandex.desktop:6
-#, fuzzy
 msgid "https://yandex.com/search/?text=\\{@}"
-msgstr "http://info.alexa.com/search?q=\\{@}"
+msgstr "https://yandex.com/search/?text=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/localdomain/localdomainurifilter.desktop:3
 msgid "LocalDomainFilter"
-msgstr "FiltrodeDominioLocal"
+msgstr "LocalDomainFilter"
 
 #. Name
 #: ebrowsing/plugins/shorturi/tdeshorturifilter.desktop:3
 msgid "ShortURIFilter"
-msgstr "Filtro de URIs curte"
+msgstr "ShortURIFilter"
 
 #. Name
 #: energy/energy.desktop:11
 msgid "Power Control"
-msgstr "Controlo de Energia"
+msgstr "Control de potentia"
 
 #. Comment
 #: energy/energy.desktop:13
 msgid "Settings for display power management"
-msgstr "Preferentias per monstrar gestion de energia"
+msgstr "Preferentias de gestion de potentia del monstrator"
 
 #. Keywords
 #: energy/energy.desktop:15
 msgid "energy;saver;apm;acpi;dpms;timeout;blanking;stand by;suspend;power;"
 msgstr ""
-"energia;sparnio;apm;acpi;dpms;tempore de expiration;blanking;modo de pausa;"
-"suspender;potentia;"
+"energia;sparnio;apm;acpi;dpms;tempore de expiration;extinction del "
+"monstrator;modo de pausa;suspender;potentia;"
 
 #. Name
 #: filetypes/filetypes.desktop:12
@@ -1806,8 +1682,8 @@ msgstr "Configura associationes de file"
 #: filetypes/filetypes.desktop:16
 msgid "Filetypes;File Associations;Mime Types;File Patterns;Files;Pattern;"
 msgstr ""
-"Typos de file;Associationes de file;Typos Mime;Patronos de File;Files;"
-"Patrono;"
+"typos de file;associationes de files;typos MIME;patronos de files;files;"
+"patrono;"
 
 #. Name
 #: fonts/fonts.desktop:12 konqhtml/tdehtml_fonts.desktop:11
@@ -1826,9 +1702,9 @@ msgid ""
 "fonts;font size;styles;charsets;character sets;panel;kicker;control panel;"
 "desktops;FileManager;Toolbars;Menu;Window Title;Title;"
 msgstr ""
-"fonts;grandor de font;stilos;charsets;insimul de characteres;pannello;kicker;"
-"pannello de controlo;scriptorioss;Gerente de File;Barras de instrumento;Menu;"
-"Titulo de Fenestra;Titulo;"
+"fonts;grandor de font;stilos;conjuntos de characteres;conjuntos de "
+"characteres;pannello;kicker;pannello de controlo;scriptorios;gerente de "
+"files;barras de instrumentos;menu;titulo de fenestra;titulo;"
 
 #. Name
 #: hwmanager/hwdevicetray-autostart.desktop:2
@@ -1845,12 +1721,12 @@ msgstr "Monitor de dispositivo"
 #. Comment
 #: hwmanager/hwdevicetray-autostart.desktop:6 hwmanager/hwdevicetray.desktop:6
 msgid "Monitor hardware devices from the system tray"
-msgstr "Observa dispositivos hardware ab le area de tabuliero de sistema"
+msgstr "Monitora dispositivos hardware ab le area de notification del systema"
 
 #. Name
 #: hwmanager/hwmanager.desktop:11
 msgid "Device Manager"
-msgstr "Gerente de Dispositivo"
+msgstr "Gerente de dispositivos"
 
 #. Comment
 #: hwmanager/hwmanager.desktop:13
@@ -1875,7 +1751,7 @@ msgstr "ICC;monstrator;color;profilo;"
 #. Name
 #: iccconfig/iccconfig.desktop:18
 msgid "Color Profile"
-msgstr "Profilo de Color"
+msgstr "Profilo de color"
 
 #. Name
 #: icons/icons.desktop:12
@@ -1885,7 +1761,7 @@ msgstr "Icones"
 #. Comment
 #: icons/icons.desktop:14
 msgid "Customize TDE Icons"
-msgstr "Personalisar Icones deTDE"
+msgstr "Personalisa icones de TDE"
 
 #. Keywords
 #: icons/icons.desktop:16
@@ -1900,7 +1776,7 @@ msgstr "Information de CD-ROM"
 #. Comment
 #: info/cdinfo.desktop:14
 msgid "CD/DVD Drive Capabilites"
-msgstr "Capacitates de Drive CD/DVD"
+msgstr "Capacitate del unitate CD/DVD"
 
 #. Keywords
 #: info/cdinfo.desktop:16
@@ -1920,7 +1796,7 @@ msgstr "Information de dispositivos attachate"
 #. Keywords
 #: info/devices.desktop:17
 msgid "dev;Devices;System Information;Information;"
-msgstr "dev;Dispositivos;Information de Systema;Information;"
+msgstr "dev;dispositivos;information de systema;information;"
 
 #. Name
 #: info/dma.desktop:13
@@ -1945,7 +1821,7 @@ msgstr "Interruptiones"
 #. Comment
 #: info/interrupts.desktop:15
 msgid "Interrupt information"
-msgstr "Information de Interrupt"
+msgstr "Information de interruptiones"
 
 #. Keywords
 #: info/interrupts.desktop:17
@@ -1955,7 +1831,7 @@ msgstr "Interruptiones;IRQ;Information de systema;"
 #. Name
 #: info/ioports.desktop:13
 msgid "IO-Ports"
-msgstr "Portos de IO"
+msgstr "Portos de I/O"
 
 #. Comment
 #: info/ioports.desktop:15
@@ -1966,8 +1842,8 @@ msgstr "Information de portos de I/E (I/O)"
 #: info/ioports.desktop:17
 msgid "IO;I/O;IO-Ports;I/O-Ports;Ports;IO-Range;I/O-Range;System Information;"
 msgstr ""
-"IE;I/E;Portos de IE;Portos de I/E;Portos;Intervallo de IE;Intervallo de I/E;"
-"Information del systema;"
+"IO;I/O;portos de IO;portos de I/O;portos;intervallo de IO;intervallo de I/O;"
+"information de systema;"
 
 #. Name
 #: info/memory.desktop:12
@@ -1985,8 +1861,8 @@ msgid ""
 "Memory;RAM;Virtual memory;Physical memory;Shared memory;Swap;System "
 "Information;"
 msgstr ""
-"Memoria;RAM;Memoria virtual;Memoria física;Memoria compartite;Swap;"
-"Intercambio;Information del systema;"
+"Memoria;RAM;memoria virtual;memoria physic;memoria compartite;swap;"
+"information de systema;"
 
 #. Name
 #: info/opengl.desktop:13
@@ -2004,8 +1880,8 @@ msgid ""
 "OpenGL;DRI;GLX;3D;VideoCard;Hardware Acceleration;Graphics;X;X11;Xserver;X-"
 "Server;XFree86;Display;"
 msgstr ""
-"OpenGL;DRI;GLX;3D;Scheda video;Acceleration hardware;Graphiches;X;X11;"
-"XServer;Servitor de X;XFree86;Monstrator;"
+"OpenGL;DRI;GLX;3D;placa video;acceleration de hardware;graphica;X;X11;"
+"Xserver;X-Server;XFree86;monstrator;"
 
 #. Name
 #: info/partitions.desktop:13
@@ -2015,12 +1891,12 @@ msgstr "Partitiones"
 #. Comment
 #: info/partitions.desktop:15
 msgid "Partition information"
-msgstr "Information de Partition"
+msgstr "Information de partition"
 
 #. Keywords
 #: info/partitions.desktop:17
 msgid "Partitions;Harddrive;HD;System Information;"
-msgstr "Partitiones;Disco duro;Information del systema;"
+msgstr "partitiones;disco dur;HD;information de systema;"
 
 #. Name
 #: info/pci.desktop:12
@@ -2050,7 +1926,7 @@ msgstr "Information de processor"
 #. Keywords
 #: info/processor.desktop:16
 msgid "Processor;CPU;FPU;MHz;System Information;"
-msgstr "Processor;CPU;FPU;MHz;Informationn del systema;"
+msgstr "Processor;CPU;FPU;MHz;information de systema;"
 
 #. Name
 #: info/scsi.desktop:12
@@ -2085,18 +1961,18 @@ msgstr "Sono;Audio;Carta de sono;MIDI;OSS;Information del systema;"
 #. Name
 #: info/xserver.desktop:12
 msgid "X-Server"
-msgstr "Servitor-X"
+msgstr "X-Server"
 
 #. Comment
 #: info/xserver.desktop:14
 msgid "X-Server information"
-msgstr "Information de Servitor X"
+msgstr "Information de X-Server"
 
 #. Keywords
 #: info/xserver.desktop:16
 msgid "X;X-Server;XServer;XFree86;Display;VideoCard;System Information;"
 msgstr ""
-"X;Servitor-X;XServer;XFree86;Monstrator;Scheda video;Information de systema;"
+"X;X-Server;XServer;XFree86;monstrator;placa video;information de systema;"
 
 #. Name
 #: input/mouse.desktop:13
@@ -2115,9 +1991,9 @@ msgid ""
 "Shape;Input Devices;Button Mapping;Click;icons;feedback;Pointers;Drag;"
 "DoubleClick;mapping;right handed;left handed;"
 msgstr ""
-"Mus;Acceleration del mus;Limine del Mus;Buttones del mus;Selection;Forma del "
-"cursor;Dispositivos de ingresso;Assignationes (Mappar) de buttones;Pulsar;"
-"icones;commentario;Punctatores;Traher;Duple pulsar;mappar;destromane;"
+"mus;acceleration del mus;limine del mus;buttones del mus;selection;forma del "
+"cursor;dispositivos de ingresso;assignation de buttones;clic;icones;"
+"retroaction;punctatores;traher;clic duple;assignation;destromane;"
 "sinistromane;"
 
 #. Name
@@ -2136,8 +2012,8 @@ msgid ""
 "Touchpad;Tap to click;Mouse;Mouse buttons;Input Devices;Button Mapping;Tap;"
 "Click;mapping;right handed;left handed;"
 msgstr ""
-"Touchpad;Tocca per cliccar;Mus;Buttones de Mus;Dispositivo de Ingresso;"
-"Mappar de Button;Toccar;Cliccar;mappar;destromane;sinistromane;"
+"Touchpad;Toccar pro cliccar;mus;buttones de mus;dispositivos de ingresso;"
+"assignation de buttones;tocco;clic;assignation;destromane;sinistromane;"
 
 #. Name
 #: joystick/joystick.desktop:12
@@ -2147,7 +2023,7 @@ msgstr "Joystick"
 #. Comment
 #: joystick/joystick.desktop:14
 msgid "Joystick - a kcontrol module to test Joysticks"
-msgstr "Joystick - un módulo de kcontrol per provar Joystickes"
+msgstr "Joystick - un modulo de KControl pro testar joysticks"
 
 #. Keywords
 #: joystick/joystick.desktop:16
@@ -2158,17 +2034,17 @@ msgstr "joystick;gamepad;"
 #: kcontrol/KControl.desktop:8 kcontrol/KControl_NoDisplay.desktop:8
 #: kcontrol/tde-kcontrol.desktop:8
 msgid "Trinity Control Center"
-msgstr "Centro de Controlo de Trinity"
+msgstr "Centro de Control de Trinity"
 
 #. Name
 #: kded/kcmkded.desktop:11
 msgid "Service Manager"
-msgstr "Gerente de Servicio"
+msgstr "Gerente de servicio"
 
 #. Comment
 #: kded/kcmkded.desktop:13
 msgid "System Services Configuration"
-msgstr "Configuration del Servicios de Systema"
+msgstr "Configuration de servicios del systema"
 
 #. Keywords
 #: kded/kcmkded.desktop:15
@@ -2191,8 +2067,8 @@ msgid ""
 "Keys;Global key bindings;Key scheme;Key bindings;shortcuts;application "
 "shortcuts;"
 msgstr ""
-"Claves;Associationes de claves global;Squema de clavess;Associationes de "
-"claves;accessos directe;accessos directe de applicationes;"
+"Claves;associationes global de claves;schema de claves;associationes de "
+"claves;vias breve de claviero;vias breve de applicationes;"
 
 #. Name
 #: kicker/kicker_config.desktop:11
@@ -2202,7 +2078,7 @@ msgstr "Disposition"
 #. Comment
 #: kicker/kicker_config.desktop:13 kicker/kicker_config_arrangement.desktop:13
 msgid "Configure the arrangement of the panel"
-msgstr "Configura le adaptation del pannello"
+msgstr "Configura le disposition del pannello"
 
 #. Keywords
 #: kicker/kicker_config.desktop:15 kicker/kicker_config_appearance.desktop:15
@@ -2215,11 +2091,11 @@ msgid ""
 "bookmarks;recent documents;quickbrowser;browser menu;menu;icons;tiles;"
 "applets;startup;highlight;handles;zooming icons;"
 msgstr ""
-"kicker;pannello;kpanel;barra de cargas;barra de initio;barra de lancear;"
-"location;grandor;auto celar;celar;buttones;animation;fundo;themas;cache de "
-"menu;cache;celate;Menu de TDE;marcatores de libro;documentos recente;"
-"navigator rapide;menu de navigator;menu;icones;tegulas;applets;startar;"
-"evidentiar;identificatores;icones ampliate;"
+"kicker;pannello;kpanel;barra de cargas;barra de initio;barra de lanceamento;"
+"position;grandor;occultation automatic;celar;buttones;animation;fundo;themas;"
+"cache de menu;cache;celate;Menu de TDE;marcatores de libro;documentos "
+"recente;navigator rapide;menu de navigator;menu;icones;mosaicos;applets;"
+"initio;evidentiar;manicos;icones ampliate;"
 
 #. Name
 #: kicker/kicker_config_appearance.desktop:11 konq/fileappearance.desktop:11
@@ -2229,12 +2105,12 @@ msgstr "Apparentia"
 #. Comment
 #: kicker/kicker_config_appearance.desktop:13
 msgid "Configure the appearance of the panel"
-msgstr "Configuration del appariencia del pannello"
+msgstr "Configura le apparentia del pannello"
 
 #. Name
 #: kicker/kicker_config_arrangement.desktop:11
 msgid "Arrangement"
-msgstr "Arrangiamento"
+msgstr "Disposition"
 
 #. Name
 #: kicker/kicker_config_hiding.desktop:11
@@ -2244,17 +2120,17 @@ msgstr "Celar"
 #. Comment
 #: kicker/kicker_config_hiding.desktop:13
 msgid "Configure the hiding of the panel"
-msgstr "Configurar le celar del pannello"
+msgstr "Configura como celar le pannello"
 
 #. Name
 #: kicker/kicker_config_menus.desktop:11
 msgid "Menus"
-msgstr "Minus"
+msgstr "Menus"
 
 #. Comment
 #: kicker/kicker_config_menus.desktop:13
 msgid "Configure the menus of the panel"
-msgstr "Configurar le menus del pannello"
+msgstr "Configura le menus del pannello"
 
 #. Name
 #: kicker/panel.desktop:10
@@ -2264,7 +2140,7 @@ msgstr "Pannellos"
 #. Comment
 #: kicker/panel.desktop:12
 msgid "Configure the arrangement of the panels"
-msgstr "Configurar le adaptation del pannello"
+msgstr "Configura le disposition del pannellos"
 
 #. Name
 #: knotify/kcmnotify.desktop:11
@@ -2274,7 +2150,7 @@ msgstr "Notificationes de Systema"
 #. Comment
 #: knotify/kcmnotify.desktop:13
 msgid "System Notification Configuration"
-msgstr "Configuration de Notification de Systema"
+msgstr "Configuration de notificationes del systema"
 
 #. Keywords
 #: knotify/kcmnotify.desktop:15
@@ -2289,7 +2165,7 @@ msgstr "Scriptorios Multiple"
 #. Comment
 #: konq/desktop.desktop:13
 msgid "You can configure how many virtual desktops there are"
-msgstr "Tu pote configurar quante scriptorios virtual il ha ci"
+msgstr "Tu pote configurar quante scriptorios virtual existe"
 
 #. Keywords
 #: konq/desktop.desktop:15
@@ -2312,9 +2188,9 @@ msgid ""
 "konqueror;filemanager;kfm;tips;file tips;separate window;spawn windows;"
 "behavior;behaviour;memory usage;Home URL;"
 msgstr ""
-"konqueror;gerente de file;kfm;consilios;consilios de file;fenestra separate;"
-"extender fenestras;comportamento;comportar;usage de memoria;uso de memoria;"
-"URL initial;"
+"konqueror;gerente de files;kfm;consilios;consilios de files;fenestra "
+"separate;crear fenestras;comportamento;comportamento;uso de memoria;URL del "
+"initio;"
 
 #. Name
 #: konq/desktoppath.desktop:11
@@ -2324,19 +2200,19 @@ msgstr "Percursos"
 #. Comment
 #: konq/desktoppath.desktop:13
 msgid "Change the location important files are stored"
-msgstr "Cambiar le location ubi files importante es immagazinate"
+msgstr "Cambiar le loco ubi le files importante es immagazinate"
 
 #. Keywords
 #: konq/desktoppath.desktop:15
 msgid "konqueror;filemanager;paths;desktop;directories;autostart;"
 msgstr ""
-"konqueror;gerente de file;percursos;scriptorios;directorios;autoinitio;"
-"autostartar;"
+"konqueror;gerente de files;percursos;scriptorios;directorios;initio "
+"automatic;"
 
 #. Comment
 #: konq/fileappearance.desktop:13
 msgid "Configure how Konqueror looks as a file manager"
-msgstr "Configurar como Konqueror appare como gerente de file"
+msgstr "Configura le apparentia de Konqueror como gerente de files"
 
 #. Keywords
 #: konq/fileappearance.desktop:15 konq/filebrowser.desktop:16
@@ -2344,13 +2220,13 @@ msgid ""
 "konqueror;filemanager;word wrap;wrap;underline;display;filesize;bytes;font;"
 "color;colour;"
 msgstr ""
-"konqueror;gerente de file;tomo de parola;inveloppar;sublinear;monstrator;"
-"grandor de file;bytes;font;color;"
+"konqueror;gerente de files;wrap de lineas;wrap;sublinear;monstrator;grandor "
+"del file;bytes;font;color;color;"
 
 #. Comment
 #: konq/filebehavior.desktop:13
 msgid "Configure how Konqueror behaves as a file manager"
-msgstr "Configurar como Konqueror se comporta como gerente de file"
+msgstr "Configura le comportamento de Konqueror como gerente de files"
 
 #. Keywords
 #: konq/filebehavior.desktop:15
@@ -2359,30 +2235,30 @@ msgid ""
 "behavior;behaviour;memory usage;Home URL;network operations;progress dialog;"
 "trash can;delete;confirmation;"
 msgstr ""
-"konqueror;gerente de files;kfm;consilioss;fenestra separate; extender "
-"fenestras;comportamento;uso de memoria; URL de initio;operationes de rete; "
-"diálogo de progresso;corbe;deler;confirmation;"
+"konqueror;gerente de files;kfm;consilios;consilios de files;fenestra "
+"separate;crear fenestras;comportamento;comportamento;uso de memoria;URL de "
+"initio;operationes de rete;dialogo de progresso;corbe;deler;confirmation;"
 
 #. Comment
 #: konq/filebrowser.desktop:14
 msgid "You can configure Konqueror's file manager mode here"
-msgstr "Tu pote configurar ci le modo de gerente de file de Konqueror"
+msgstr "Tu pote configurar hic le modo de gerente de files de Konqueror"
 
 #. Name
 #: konq/filepreviews.desktop:11
 msgid "Previews & Metadata"
-msgstr "Vistas preliminar & Meta-Datos"
+msgstr "Vistas preliminar e metadatos"
 
 #. Comment
 #: konq/filepreviews.desktop:13
 msgid "Configure how Konqueror Previews & Meta-data work"
-msgstr "Configura como functiona le Vista Preliminar & Meta-Datos de Konqueror"
+msgstr "Configura le vistas preliminar e le metadatos in Konqueror"
 
 #. Keywords
 #: konq/filepreviews.desktop:15
 msgid "konqueror;filemanager;previews;file previews;maximum size;"
 msgstr ""
-"konqueror;gerente de files;vistas preliminar;vistas preliminar de file;"
+"konqueror;gerente de files;vistas preliminar;vistas preliminar de files;"
 "grandor maxime;"
 
 #. Name
@@ -2401,8 +2277,8 @@ msgid ""
 "konqueror;kfm;browser;html;web;www;fonts;colours;colors;java;javascript;"
 "cursor;links;images;charsets;character sets;encoding;"
 msgstr ""
-"konqueror;kfm;navigator;html;web;www;fonts;color;colores;java;javascript;"
-"cursor;ligaminess;images;charsets;insimul de character;codification;"
+"konqueror;kfm;navigator;html;web;www;fonts;color;color;java;javascript;"
+"cursor;ligamines;imagines;charsets;conjuntos de characteres;codification;"
 
 #. Name
 #: konqhtml/tdehtml_filter.desktop:10
@@ -2417,20 +2293,20 @@ msgstr "Configura le filtros AdBlock de Konqueror"
 #. Comment
 #: konqhtml/tdehtml_fonts.desktop:13
 msgid "Configure the fonts used on web pages"
-msgstr "Configura le fonts usate su le paginas web"
+msgstr "Configura le fonts usate in paginas web"
 
 #. Keywords
 #: konqhtml/tdehtml_fonts.desktop:15
 msgid ""
 "konqueror;kfm;browser;html;web;www;fonts;charsets;character sets;encoding;"
 msgstr ""
-"konqueror;kfm;navigator;html;web;www;fonts;insimul de character;charset;"
-"codification;"
+"konqueror;kfm;navigator;html;web;www;fonts;conjuntos de characteres;"
+"conjuntos de characteres;codification;"
 
 #. Name
 #: konqhtml/tdehtml_java_js.desktop:11
 msgid "Java & JavaScript"
-msgstr "Java & JavaScript"
+msgstr "Java e JavaScript"
 
 #. Comment
 #: konqhtml/tdehtml_java_js.desktop:13
@@ -2450,12 +2326,12 @@ msgstr "Interfacie de usator"
 #. Comment
 #: konqhtml/tdehtml_userinterface.desktop:13
 msgid "Configure user interface options"
-msgstr "Configura le optiones de interfacie de usator"
+msgstr "Configura le optiones del interfacie del usator"
 
 #. Keywords
 #: konqhtml/tdehtml_userinterface.desktop:15
 msgid "konqueror;kfm;user;interface;tabbed;browsing;"
-msgstr "konqueror;kfm;usator;interfacie;schedas;navigar;"
+msgstr "konqueror;kfm;usator;interfacie;schedas;navigation;"
 
 #. Name
 #: konsole/kcmkonsole.desktop:10
@@ -2473,27 +2349,27 @@ msgid ""
 "konsole;schema;konsole background;colors;background;terminal application;"
 "terminal;"
 msgstr ""
-"konsole;schema;fundo de konsole;colores;fundo;terminal application;terminal;"
+"konsole;schema;fundo de Konsole;colores;fundo;application terminal;terminal;"
 
 #. Name
 #: kthememanager/installktheme.desktop:2
 msgid "Install TDE Theme"
-msgstr "Installa Thema de TDE"
+msgstr "Installa le thema de TDE"
 
 #. Comment
 #: kthememanager/kthememanager.desktop:2
 msgid "Manage global TDE visual themes"
-msgstr "Gere themas visual de TDE global"
+msgstr "Gere le themas visual global de TDE"
 
 #. Keywords
 #: kthememanager/kthememanager.desktop:5
 msgid "themes;look and feel;"
-msgstr "themas;apparentia;"
+msgstr "themas;apparentia e uso;"
 
 #. Name
 #: kthememanager/kthememanager.desktop:6
 msgid "Theme Manager"
-msgstr "Gerente de Thema"
+msgstr "Gerente de themas"
 
 #. Comment
 #: kthememanager/x-ktheme.desktop:3
@@ -2503,12 +2379,12 @@ msgstr "Thema de TDE"
 #. Name
 #: launch/kcmlaunch.desktop:12
 msgid "Launch Feedback"
-msgstr "Retorno de lanceamento"
+msgstr "Notification de lanceamento"
 
 #. Comment
 #: launch/kcmlaunch.desktop:14
 msgid "Choose application-launch feedback style"
-msgstr "Selige stilo de commentario de lanceator de applicationes"
+msgstr "Selige le stilo de notification del lanceamento de applicationes"
 
 #. Keywords
 #: launch/kcmlaunch.desktop:16
@@ -2516,24 +2392,23 @@ msgid ""
 "application;start;launch;busy;cursor;feedback;mouse;pointer;rotating;"
 "spinning;disk;startup;program;report;"
 msgstr ""
-"application;startar;launcear;occupate;cursor;commentario;mus;punctator;rotar;"
-"spinning;disco;initiar;programma;reportar;"
+"application;initiar;lancear;occupate;cursor;notification;mus;punctator;"
+"rotante;girante;disco;initio;programma;reportar;"
 
 #. Name
 #: locale/default/entry.desktop:2
 msgid "English (American)"
-msgstr "Anglese (American)"
+msgstr "Anglese (american)"
 
 #. Name
 #: locale/language.desktop:12
 msgid "Country/Region & Language"
-msgstr "Pais/Region & Linguage"
+msgstr "Pais/region e lingua"
 
 #. Comment
 #: locale/language.desktop:14
 msgid "Language, numeric, and time settings for your particular region"
-msgstr ""
-"Preferentias de Linguage, formato numeric e tempore per tu region particular"
+msgstr "Preferentias de lingua, formato numeric e tempore pro tu region"
 
 #. Keywords
 #: locale/language.desktop:16
@@ -2542,10 +2417,10 @@ msgid ""
 "charsets;character sets;Decimal symbol;Thousands separator;symbol;separator;"
 "sign;positive;negative;fractional digits;week;week start;"
 msgstr ""
-"linguage;traduction;formato de numero;numerario;tempore;data;formatos;locale;"
-"Pais;charsets;insimuled de character;Symbolo Decimal;Separator de milles;"
-"symbolo;separator;signar;positive;negative;digitos fractional;septimana;"
-"initio de septimana;"
+"lingua;traduction;formato numeric;moneta;tempore;data;formatos;locale;pais;"
+"conjuntos de characteres;conjuntos de characteres;symbolo decimal;separator "
+"de milles;symbolo;separator;signo;positive;negative;digitos fractional;"
+"septimana;initio de septimana;"
 
 #. Name
 #: nics/nic.desktop:12
@@ -2576,17 +2451,17 @@ msgstr "konqueror;reusar;precargar;"
 #. Comment
 #: performance/kcmperformance.desktop:13
 msgid "Configure settings that can improve TDE performance"
-msgstr "Configurar preferentias que pote meliorar le prestatione de TDE"
+msgstr "Configura preferentias que pote meliorar le prestation de TDE"
 
 #. Keywords
 #: performance/kcmperformance.desktop:15
 msgid "performance;speed;memory;improve;"
-msgstr "prestationes;velocitate;memoria;meliorar;"
+msgstr "prestation;velocitate;memoria;meliorar;"
 
 #. Name
 #: privacy/privacy.desktop:11
 msgid "Privacy"
-msgstr "Confidentialitate"
+msgstr "Intimitate"
 
 #. Comment
 #: privacy/privacy.desktop:13
@@ -2596,24 +2471,24 @@ msgstr "Netta tracias non volite que le usator lassa sur le systema"
 #. Keywords
 #: privacy/privacy.desktop:15
 msgid "Privacy;privacy;"
-msgstr "Confidentialitate;Confidentialitate;intimitate;"
+msgstr "intimitate;intimitate;"
 
 #. Name
 #: randr/randr.desktop:9
 msgid "Size & Orientation"
-msgstr "Grandor & Orientation"
+msgstr "Grandor e orientation"
 
 #. Comment
 #: randr/randr.desktop:11
 msgid "Resize and Rotate your display"
-msgstr "Redimensiona e Rota tu monstrator"
+msgstr "Redimensiona e rota tu monstrator"
 
 #. Keywords
 #: randr/randr.desktop:13
 msgid "resize;rotate;display;color;depth;size;horizontal;vertical;"
 msgstr ""
-"redimensionar;rotar;monstrator;color;profunditate;grandor;dimension;"
-"horizontal;vertical;"
+"redimensionar;rotar;monstrator;color;profunditate;dimension;horizontal;"
+"vertical;"
 
 #. Name
 #: randr/tderandrtray-autostart.desktop:2 randr/tderandrtray.desktop:2
@@ -2623,7 +2498,7 @@ msgstr "TDERandRTray"
 #. GenericName
 #: randr/tderandrtray-autostart.desktop:4 randr/tderandrtray.desktop:4
 msgid "Screen Resize & Rotate"
-msgstr "Redimensionar & Rotar Schermo"
+msgstr "Redimensionar e rotar le schermo"
 
 #. Comment
 #: randr/tderandrtray-autostart.desktop:6 randr/tderandrtray.desktop:6
@@ -2648,7 +2523,7 @@ msgstr "SMB;SAMBA;Rete Windows;LAN;Information del systema;"
 #. Name
 #: screensaver/screensaver.desktop:12
 msgid "Screen Saver"
-msgstr "Salvator de schermo"
+msgstr "Salvaschermo"
 
 #. Comment
 #: screensaver/screensaver.desktop:14
@@ -2668,12 +2543,12 @@ msgstr "Smartcards"
 #. Comment
 #: smartcard/smartcard.desktop:13
 msgid "Configure smartcard support"
-msgstr "Configura supporto de smartcard"
+msgstr "Configura le supporto pro smartcard"
 
 #. Keywords
 #: smartcard/smartcard.desktop:15
 msgid "Smartcard;PKCS;SSL;reader;smart;card;"
-msgstr "Smartcard;PKCS;SSL;lector;smart;carta;"
+msgstr "Smartcard;PKCS;SSL;lector;intelligente;carta;"
 
 #. Name
 #: smserver/kcmsmserver.desktop:12
@@ -2695,12 +2570,12 @@ msgstr ""
 #. Name
 #: spellchecking/spellchecking.desktop:11
 msgid "Spell Checker"
-msgstr "Controlator Orthographic"
+msgstr "Corrector orthographic"
 
 #. Comment
 #: spellchecking/spellchecking.desktop:13
 msgid "Configure the spell checker"
-msgstr "Configurar le corrector orthographic"
+msgstr "Configura le corrector orthographic"
 
 #. Keywords
 #: spellchecking/spellchecking.desktop:15
@@ -2717,33 +2592,32 @@ msgstr "Stilo"
 msgid ""
 "Allows the manipulation of widget behavior and changing the Style for TDE"
 msgstr ""
-"Permitte le manipulation del comportamento de widget e cambia le stilo per "
-"TDE"
+"Permitte manipular le comportamento de widgets e cambiar le stilo de TDE"
 
 #. Keywords
 #: style/style.desktop:17
 msgid ""
 "style;styles;look;widget;icons;toolbars;text;highlight;apps;TDE applications;"
 msgstr ""
-"stilo;stilos;aspecto;widget;icones;barras de instrumento;texto;evidentiate;"
-"apps;applicationes de TDE;"
+"stilo;stilos;aspecto;widget;icones;barras de instrumentos;texto;aspecto "
+"notabile;applicationes;applicationes de TDE;"
 
 #. Name
 #: taskbar/kcmtaskbar.desktop:11
 msgid "Taskbar"
-msgstr "Barra de Carga"
+msgstr "Barra de fenestras"
 
 #. Comment
 #: taskbar/kcmtaskbar.desktop:13
 msgid "Configure the selected taskbar"
-msgstr "Configurar le barra de carga selectionate"
+msgstr "Configura le barra de fenestras seligite"
 
 #. Keywords
 #: taskbar/kcmtaskbar.desktop:15
 msgid "kicker;panel;kpanel;taskbar;startbar;launchbar;windows;"
 msgstr ""
-"kicker;pannello;kpanel;barra de cargas;barra de initiar;barra de lancear;"
-"fenestrass;"
+"kicker;pannello;kpanel;barra de fenestras;barra de initio;barra de "
+"lanceamento;fenestras;"
 
 #. Name
 #: tdefontinst/installfont.desktop:6
@@ -2753,12 +2627,12 @@ msgstr "Installa"
 #. Name
 #: tdefontinst/kcmfontinst/kcmfontinst.desktop:14
 msgid "Font Installer"
-msgstr "Installator de Font"
+msgstr "Installator de font"
 
 #. Comment
 #: tdefontinst/kcmfontinst/kcmfontinst.desktop:16
 msgid "Install & preview fonts"
-msgstr "Installar & previsualisar fonts"
+msgstr "Installa e previsualisa fonts"
 
 #. Keywords
 #: tdefontinst/kcmfontinst/kcmfontinst.desktop:18
@@ -2773,7 +2647,7 @@ msgstr "Information de font"
 #. Comment
 #: tdefontinst/tdeio/folder.desktop:2
 msgid "Fonts Folder"
-msgstr "Dossier de Fonts"
+msgstr "Dossier de fonts"
 
 #. Comment
 #: tdefontinst/tdeio/package.desktop:6
@@ -2783,7 +2657,7 @@ msgstr "Pacchetto de Fonts"
 #. Comment
 #: tdefontinst/tdeio/system-folder.desktop:2
 msgid "System Fonts Folder"
-msgstr "Dossier de Font de Systema"
+msgstr "Dossier de fonts de systema"
 
 #. Name
 #: tdefontinst/thumbnail/fontthumbnail.desktop:3
@@ -2793,14 +2667,14 @@ msgstr "Files de font"
 #. Name
 #: tdefontinst/viewpart/tdefontview.desktop:2
 msgid "TDEFontView"
-msgstr "TDEFontView (Vista de Font de TDE)"
+msgstr "TDEFontView"
 
 #. GenericName
 #. Name
 #: tdefontinst/viewpart/tdefontview.desktop:8
 #: tdefontinst/viewpart/tdefontviewpart.desktop:2
 msgid "Font Viewer"
-msgstr "Visor de Font"
+msgstr "Visor de font"
 
 #. Name
 #: tdeio/cache.desktop:12
@@ -2810,12 +2684,12 @@ msgstr "Cache"
 #. Comment
 #: tdeio/cache.desktop:14
 msgid "Configure web cache settings"
-msgstr "Configurar preferentias de cache de web"
+msgstr "Configura le preferentias del cache web"
 
 #. Keywords
 #: tdeio/cache.desktop:16
 msgid "Cache;History;Browsing History;Ports;Size;"
-msgstr "Cache;Chronologia;Navigar Chronologia;Portos;Grandor;"
+msgstr "Cache;historia;historia de navigation;portos;grandor;"
 
 #. Name
 #: tdeio/cookies.desktop:12
@@ -2830,29 +2704,28 @@ msgstr "Configura le modo de functionar del cookies"
 #. Keywords
 #: tdeio/cookies.desktop:16
 msgid "Cookies;Browsing;Internet;WWW;Network;Policy;Domains;"
-msgstr "Cookies;Navigar;Internet;WWW;Rete;Politica;Dominios;"
+msgstr "Cookies;navigation;Internet;WWW;rete;politica;dominios;"
 
 #. Name
 #: tdeio/lanbrowser.desktop:11
 msgid "Local Network Browsing"
-msgstr "Navigar de rete local"
+msgstr "Navigation in le rete local"
 
 #. Comment
 #: tdeio/lanbrowser.desktop:13
 msgid "Setup lisa, reslisa and the ioslaves"
-msgstr "Configuration de lisa, reslisa e le ioslaves"
+msgstr "Configuration de LISA, ResLISA e ioslaves"
 
 #. Keywords
 #: tdeio/lanbrowser.desktop:15
 msgid "samba;smb;windows;network;"
-msgstr "samba;smb;fenestras;rete;"
+msgstr "samba;smb;Windows;rete;"
 
 #. Comment
 #: tdeio/netpref.desktop:2
 msgid "Configure generic network preferences, like timeout values"
 msgstr ""
-"Configura le preferentia de rete generic, como valores pro expirationes de "
-"tempore"
+"Configura preferentias general de rete, como valores de limite de tempore"
 
 #. Keywords
 #: tdeio/netpref.desktop:5
@@ -2877,7 +2750,7 @@ msgstr "Configura le servitores de proxy usate"
 #. Keywords
 #: tdeio/proxy.desktop:16
 msgid "Proxy;Proxy server;Firewall;Squid;proxy;"
-msgstr "Proxy;Proxy server;Talia Foco;Squid;proxy;"
+msgstr "Proxy;servitor proxy;Firewall;Squid;proxy;"
 
 #. Name
 #: tdeio/smb.desktop:12
@@ -2888,7 +2761,7 @@ msgstr "Areas Compartite de Windows"
 #: tdeio/smb.desktop:14
 msgid "Use to configure which windows (SMB) filesystems you can browse"
 msgstr ""
-"Usa per configurar qual systema de files (SMB) de windows tu pote navigar"
+"Usa lo pro configurar qual systemas de files Windows (SMB) tu pote explorar"
 
 #. Keywords
 #: tdeio/smb.desktop:16
@@ -2896,53 +2769,53 @@ msgid ""
 "SMB;SAMBA;SMB client;Windows network;LAN;Network;neighborhood;Server;"
 "Broadcast;WINS;Share;Login;Passwords;"
 msgstr ""
-"SMB;SAMBA;Cliente de SMB;rete de Windows;LAN;rete;vicinitate;Servitor;"
-"Broadcast;WINS;Share;Accesso;Contrasignos;"
+"SMB;SAMBA;cliente SMB;rete Windows;LAN;rete;vicinitate;servitor;Broadcast;"
+"WINS;ressource compartite;accesso;contrasignos;"
 
 #. Comment
 #: tdeio/uasprovider.desktop:4
 msgid "UserAgent Strings"
-msgstr "Catenas de Agente de Usator"
+msgstr "Catenas de UserAgent"
 
 #. Name
 #: tdeio/uasproviders/ie401onwinnt4.desktop:2
 msgid "UADescription (IE 4.01 on Win 2000)"
-msgstr "UADescription (IE 4.01 super Win 2000)"
+msgstr "UADescription (IE 4.01 in Win 2000)"
 
 #. Name
 #: tdeio/uasproviders/ie45onwinnt5.desktop:2
 msgid "UADescription (IE 4.5 on Win 2000)"
-msgstr "Description de AU (IE 4.5 super Win 2000)"
+msgstr "UADescription (IE 4.5 in Win 2000)"
 
 #. Name
 #: tdeio/uasproviders/ie501onwinnt5.desktop:2
 msgid "UADescription (IE 5.01 on Win 2000)"
-msgstr "Description de AU (IE 5.01 super Win 2000)"
+msgstr "UADescription (IE 5.01 in Win 2000)"
 
 #. Name
 #: tdeio/uasproviders/ie50onppc.desktop:2
 msgid "UADescription (IE 5.0 on Mac PPC)"
-msgstr "UADescription (IE 5.0 super Mac PPC)"
+msgstr "UADescription (IE 5.0 in Mac PPC)"
 
 #. Name
 #: tdeio/uasproviders/ie55onwin98.desktop:2
 msgid "UADescription (IE 5.5 on Win 98)"
-msgstr "Description de AU (IE 5.5 super Win 98)"
+msgstr "UADescription (IE 5.5 in Win 98)"
 
 #. Name
 #: tdeio/uasproviders/ie55onwinnt5.desktop:2
 msgid "UADescription (IE 5.5 on Win 2000)"
-msgstr "UADescription (IE 5.5 super Win 2000)"
+msgstr "UADescription (IE 5.5 in Win 2000)"
 
 #. Name
 #: tdeio/uasproviders/ie60oncurrent.desktop:2
 msgid "UADescription (IE 6.0 on current)"
-msgstr "UADescription (IE 6.0 super le currente)"
+msgstr "UADescription (IE 6.0 in le systema currente)"
 
 #. Name
 #: tdeio/uasproviders/ie60onwinnt51.desktop:2
 msgid "UADescription (IE 6.0 on Win XP)"
-msgstr "UADescription (IE 6.0 super Win XP)"
+msgstr "UADescription (IE 6.0 in Win XP)"
 
 #. Name
 #: tdeio/uasproviders/lynxoncurrent.desktop:2
@@ -2952,17 +2825,17 @@ msgstr "UADescription (Lynx 2.8.3)"
 #. Name
 #: tdeio/uasproviders/ns71oncurrent.desktop:2
 msgid "UADescription (Netscape 7.1 on current)"
-msgstr "UADescription (Netscape 7.1 super le currente)"
+msgstr "UADescription (Netscape 7.1 in le systema currente)"
 
 #. Name
 #: tdeio/uasproviders/ns71onwinnt51.desktop:2
 msgid "UADescription (Netscape 7.1 on XP)"
-msgstr "UADescription (Netscape 7.1 super XP)"
+msgstr "UADescription (Netscape 7.1 in XP)"
 
 #. Name
 #: tdeio/uasproviders/op75oncurrent.desktop:2
 msgid "UADescription (Opera 7.55 on current)"
-msgstr "Description de AU (Opera 7.55 super le currente)"
+msgstr "UADescription (Opera 7.55 in le systema currente)"
 
 #. Name
 #: tdeio/uasproviders/w3moncurrent.desktop:2
@@ -2972,23 +2845,23 @@ msgstr "UADescription (w3m 0.1.9)"
 #. Name
 #: tdeio/uasproviders/wgetoncurrent.desktop:2
 msgid "UADescription (Wget 1.11.4)"
-msgstr "UADescritpion (Wget 1.11.4)"
+msgstr "UADescription (Wget 1.11.4)"
 
 #. Name
 #: tdeio/useragent.desktop:12
 msgid "Browser Identification"
-msgstr "Identification de Navigator"
+msgstr "Identification del navigator"
 
 #. Comment
 #: tdeio/useragent.desktop:14
 msgid "Configure the way Konqueror reports itself"
-msgstr "Configurar le modo que Konqueror reporta se mesme"
+msgstr "Configura como Konqueror se identifica"
 
 #. Keywords
 #: tdeio/useragent.desktop:16
 msgid "User Agent;Browser;Internet;WWW;Network;agent;bindings;server;login;"
 msgstr ""
-"Agente de Usator;Navigator;Internet;WWW;Rete;agente;ligamines;servitor;"
+"agente de usator;navigator;Internet;WWW;rete;agente;associationes;servitor;"
 "accesso;"
 
 #. Name
@@ -3007,8 +2880,8 @@ msgid ""
 "tdm;display manager;xdm;users;login;greeting;Logo;styles;language;country;"
 "fonts;background;wallpapers;sessions;shutdown;restart;"
 msgstr ""
-"tdm;gerente de monstrator;xdm;usatores;accesso;salutationes;Logo;stilos;"
-"linguage;pais;fonts;fundo;tapetes de papiro;sessiones;shutdown;reinitiar;"
+"tdm;gerente de accesso;xdm;usatores;accesso;salutation;logo;stilos;lingua;"
+"pais;fonts;fundo;tapetes de papiro;sessiones;extinguer;reinitiar;"
 
 #. Name
 #: usbview/kcmusb.desktop:10
@@ -3023,7 +2896,7 @@ msgstr "Vider le dispositivos USB attachate a iste computator"
 #. Keywords
 #: usbview/kcmusb.desktop:14
 msgid "USB;devices;viewer;control;"
-msgstr "USB;dispositivos;visor;controlo;"
+msgstr "USB;dispositivos;visor;control;"
 
 #. Name
 #: view1394/kcmview1394.desktop:10
@@ -3038,7 +2911,7 @@ msgstr "Vider le dispositivos IEEE 1394 attachate a iste computator"
 #. Keywords
 #: view1394/kcmview1394.desktop:14
 msgid "1394;Firewire;devices;viewer;control;"
-msgstr "1394;Firewire;dispositivos;visor;controlo;"
+msgstr "1394;FireWire;dispositivos;visor;control;"
 
 #. Name
 #: xinerama/xinerama.desktop:10
@@ -3048,12 +2921,12 @@ msgstr "Varie monitores"
 #. Comment
 #: xinerama/xinerama.desktop:12
 msgid "Configure TDE for multiple monitors"
-msgstr "Configurar TDE per varie monitores"
+msgstr "Configura TDE pro usar multiple monitores"
 
 #. Keywords
 #: xinerama/xinerama.desktop:14
 msgid "Xinerama;dual head;multihead;monitor;"
-msgstr "Xinerama;dualis capite;multicapite;monitor;"
+msgstr "Xinerama;dual head;multihead;monitor;"
 
 #~ msgid "Acronym Database"
 #~ msgstr "Base de Datos Acronym"

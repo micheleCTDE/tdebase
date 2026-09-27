@@ -1,13 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
 # giovanni <assecoibalcu@yahoo.it>, 2026.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-25 20:47+0200\n"
-"PO-Revision-Date: 2026-03-06 13:51+0000\n"
-"Last-Translator: giovanni <assecoibalcu@yahoo.it>\n"
+"PO-Revision-Date: 2026-09-27 14:16+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdebase/tdm-sessions/ia/>\n"
 "Language: ia\n"
@@ -94,8 +95,8 @@ msgstr "AMATERUS"
 #: amaterus.desktop:8
 msgid "A GTK+ based window manager with a window grouping feature"
 msgstr ""
-"Un gerente de fenestras basate sur GTK+ con un characteristica de gruppar "
-"fenestra"
+"Un gerente de fenestras basate sur GTK+ con un function de gruppamento de "
+"fenestras"
 
 #. Name
 #: amiwm.desktop:6
@@ -138,8 +139,8 @@ msgid ""
 "The Common Desktop Environment, a proprietary industry standard desktop "
 "environment"
 msgstr ""
-"Le Ambiente Commun de Scriptorio (Common Desktop Environment in anglese),un "
-"ambiente de scriptorio standard industrial proprietari"
+"Le Common Desktop Environment (CDE), un ambiente de scriptorio proprietari e "
+"standard in le industria."
 
 #. Name
 #: ctwm.desktop:6
@@ -279,18 +280,18 @@ msgstr "Ion"
 #: ion.desktop:8
 msgid "A keyboard-friendly window manager with tiled windows, based on PWM"
 msgstr ""
-"Un gerente de fenestras \"amico del claviero\" con fenestras tegulate (tiled "
-"windows),basate sur PWM"
+"Un gerente de fenestras amical al claviero, con fenestras disponite in "
+"mosaico, basate sur PWM"
 
 #. Name
 #: kde-plasma-safe.desktop:7
 msgid "KDE Plasma Workspace (failsafe session)"
-msgstr "Spatio de labor de Plasma de KDE (session secur)"
+msgstr "Spatio de labor de Plasma de KDE (session salve)"
 
 #. Comment
 #: kde-plasma-safe.desktop:9
 msgid "The desktop made by KDE (failsafe session)"
-msgstr "Le scriptorio facite per KDE (session secur)"
+msgstr "Le scriptorio facite per KDE (session salve)"
 
 #. Name
 #: kde-plasma.desktop:7
@@ -311,8 +312,8 @@ msgstr "LarsWM"
 #: larswm.desktop:8
 msgid "The Lars Window Manager, based on 9WM, supports tiled windows"
 msgstr ""
-"Le Lars Window Manager, basate sur 9WM, supporta fenestras tegulate (tiled "
-"windows)"
+"Le gestor de fenestras Lars, basate sur 9WM, supporta le disposition de "
+"fenestras in mosaico"
 
 #. Name
 #: lwm.desktop:6
@@ -367,8 +368,8 @@ msgid ""
 "The OpenLook Virtual Window Manager. OLWM enhanced for handling of virtual "
 "desktops"
 msgstr ""
-"Le OpenLook Virtual Window Manager. OLWM meliorate permanear scriptorios "
-"virtual"
+"Le OpenLook Virtual Window Manager. OLWM meliorate pro gerer scriptorios "
+"virtual."
 
 #. Name
 #: olwm.desktop:6
@@ -408,7 +409,7 @@ msgstr "Phluid"
 #. Comment
 #: phluid.desktop:8
 msgid "An Imlib2 based window manager"
-msgstr "Un gerentede fenestras basate sur Imlib2"
+msgstr "Un gerente de fenestras basate sur Imlib2"
 
 #. Name
 #: pwm.desktop:6
@@ -431,7 +432,7 @@ msgstr "QVWM"
 #. Comment
 #: qvwm.desktop:8
 msgid "A Windows 95 like window manager"
-msgstr "Un gerente de fenestras similar a WIndows 95"
+msgstr "Un gerente de fenestras simile a Windows 95"
 
 #. Name
 #: ratpoison.desktop:6
@@ -464,8 +465,8 @@ msgstr "Sawfish"
 msgid ""
 "An extensible window manager scriptable with an Emacs Lisp-like language"
 msgstr ""
-"Un gerente de fenestra extensibile per lequal es possibile facer scripts in "
-"un linguage similar a Emacs Lisp"
+"Un gerente de fenestras extensibile, scriptabile con un lingua similar a "
+"Emacs Lisp"
 
 #. Name
 #: twm.desktop:6

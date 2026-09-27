@@ -1,0 +1,33 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-22 19:02+0200\n"
+"PO-Revision-Date: 2026-09-27 14:33+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/tdehtml_pluginsdesktop/ia/>\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+#. Name
+#: tdehtml_plugins.desktop:14
+msgid "Plugins"
+msgstr "Plug-ins"
+
+#. Comment
+#: tdehtml_plugins.desktop:16
+msgid "Configure the browser plugins"
+msgstr "Configurar le plug-ins del navigator"
+
+#. Keywords
+#: tdehtml_plugins.desktop:18
+msgid "konqueror;kfm;browser;html;web;www;fonts;plugins;"
+msgstr "konqueror;kfm;navigator;html;web;www;fonts;plug-ins;"

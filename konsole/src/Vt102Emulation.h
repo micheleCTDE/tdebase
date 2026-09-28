@@ -23,7 +23,7 @@
 
 #include "TEWidget.h"
 #include "Screen.h"
-#include "TEmulation.h"
+#include "Emulation.h"
 #include <stdio.h>
 
 // DEC private modes
@@ -51,7 +51,7 @@ namespace Konsole
  * See https://invisible-island.net/xterm/ctlseqs/ctlseqs.html for a description
  * of xterm's escape sequences.
  */
-class Vt102Emulation : public TEmulation
+class Vt102Emulation : public Emulation
 {
     TQ_OBJECT
 
@@ -113,7 +113,7 @@ class Vt102Emulation : public TEmulation
     void resetMode(int m) override;
 
     /**
-     * Processes an incoming unicode character. See TEmulation::onRcvBlock()
+     * Processes an incoming unicode character. See Emulation::onRcvBlock()
      * @p cc A unicode character code.
      */
     void receiveChars(int cc) override;

@@ -65,7 +65,7 @@ namespace Konsole
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-Vt102Emulation::Vt102Emulation(TEWidget *gui) : TEmulation(gui)
+Vt102Emulation::Vt102Emulation(TEWidget *gui) : Emulation(gui)
 {
   TQObject::connect(gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
           this, TQ_SLOT(sendMouseEvent(int, int, int, int)));
@@ -89,7 +89,7 @@ void Vt102Emulation::changeGUI(TEWidget *newgui)
     TQObject::disconnect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
             this, TQ_SLOT(sendString(const char*)));
   }
-  TEmulation::changeGUI(newgui);
+  Emulation::changeGUI(newgui);
   TQObject::connect(gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
           this, TQ_SLOT(sendMouseEvent(int, int, int, int)));
   TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
@@ -1319,7 +1319,7 @@ void Vt102Emulation::restoreMode(int m)
 
 void Vt102Emulation::setConnect(bool c)
 {
-  TEmulation::setConnect(c);
+  Emulation::setConnect(c);
   if (gui)
   {
     TQObject::disconnect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),

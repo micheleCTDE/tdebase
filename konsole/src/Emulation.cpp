@@ -19,7 +19,7 @@
     02110-1301  USA.
 */
 
-/*! \class TEmulation
+/*! \class Emulation
 
     \brief Mediator between TEWidget and Screen.
 
@@ -78,7 +78,7 @@
 
 #include <assert.h>
 
-#include "TEmulation.h"
+#include "Emulation.h"
 #include "TEHistory.h"
 #include "Screen.h"
 #include "TEWidget.h"
@@ -88,7 +88,7 @@ namespace Konsole
 
 /* ------------------------------------------------------------------------- */
 /*                                                                           */
-/*                               TEmulation                                  */
+/*                                 Emulation                                 */
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
@@ -97,7 +97,7 @@ namespace Konsole
 /*!
 */
 
-TEmulation::TEmulation(TEWidget* w)
+Emulation::Emulation(TEWidget* w)
 : gui(w),
   scr(0),
   connected(false),
@@ -126,7 +126,7 @@ TEmulation::TEmulation(TEWidget* w)
 /*!
 */
 
-void TEmulation::bracketedPasteModeChanged(bool bracketedPasteMode)
+void Emulation::bracketedPasteModeChanged(bool bracketedPasteMode)
 {
   m_bracketedPasteMode = bracketedPasteMode;
 }
@@ -134,7 +134,7 @@ void TEmulation::bracketedPasteModeChanged(bool bracketedPasteMode)
 /*!
 */
 
-void TEmulation::connectGUI()
+void Emulation::connectGUI()
 {
   TQObject::connect(gui,TQ_SIGNAL(changedHistoryCursor(int)),
                    this,TQ_SLOT(onHistoryCursorChange(int)));
@@ -163,7 +163,7 @@ void TEmulation::connectGUI()
 /*!
 */
 
-void TEmulation::changeGUI(TEWidget* newgui)
+void Emulation::changeGUI(TEWidget* newgui)
 {
   if (static_cast<TEWidget *>( gui )==newgui) return;
 
@@ -198,7 +198,7 @@ void TEmulation::changeGUI(TEWidget* newgui)
 /*!
 */
 
-TEmulation::~TEmulation()
+Emulation::~Emulation()
 {
   delete screen[0];
   delete screen[1];
@@ -208,7 +208,7 @@ TEmulation::~TEmulation()
 /*! change between primary and alternate screen
 */
 
-void TEmulation::setScreen(int n)
+void Emulation::setScreen(int n)
 {
   Screen *old = scr;
   scr = screen[n&1];
@@ -217,7 +217,7 @@ void TEmulation::setScreen(int n)
      old->setBusySelecting(false);
 }
 
-void TEmulation::setHistory(const HistoryType& t)
+void Emulation::setHistory(const HistoryType& t)
 {
   screen[0]->setScroll(t);
 
@@ -225,12 +225,12 @@ void TEmulation::setHistory(const HistoryType& t)
   showBulk();
 }
 
-const HistoryType& TEmulation::history()
+const HistoryType& Emulation::history()
 {
   return screen[0]->getScroll();
 }
 
-void TEmulation::setCodec(const TQTextCodec * qtc)
+void Emulation::setCodec(const TQTextCodec * qtc)
 {
   m_codec = qtc;
   delete decoder;
@@ -238,28 +238,28 @@ void TEmulation::setCodec(const TQTextCodec * qtc)
   emit useUtf8(utf8());
 }
 
-void TEmulation::setCodec(int c)
+void Emulation::setCodec(int c)
 {
   setCodec(c ? TQTextCodec::codecForName("utf8")
            : TQTextCodec::codecForLocale());
 }
 
-void TEmulation::setKeymap(int no)
+void Emulation::setKeymap(int no)
 {
   keytrans = KeyTrans::find(no);
 }
 
-void TEmulation::setKeymap(const TQString &id)
+void Emulation::setKeymap(const TQString &id)
 {
   keytrans = KeyTrans::find(id);
 }
 
-TQString TEmulation::keymap()
+TQString Emulation::keymap()
 {
   return keytrans->id();
 }
 
-int TEmulation::keymapNo()
+int Emulation::keymapNo()
 {
   return keytrans->numb();
 }
@@ -276,7 +276,7 @@ int TEmulation::keymapNo()
 /*!
 */
 
-void TEmulation::receiveChars(int c)
+void Emulation::receiveChars(int c)
 // process application unicode input to terminal
 // this is a trivial scanner
 {
@@ -301,7 +301,7 @@ void TEmulation::receiveChars(int c)
 
 /*!
 */
-void TEmulation::onKeyPress( TQKeyEvent* ev )
+void Emulation::onKeyPress( TQKeyEvent* ev )
 {
   if (!listenToKeyPress) return; // someone else gets the keys
 
@@ -321,7 +321,7 @@ void TEmulation::onKeyPress( TQKeyEvent* ev )
   doKeyPress(ev);
 }
 
-void TEmulation::doKeyPress( TQKeyEvent* ev )
+void Emulation::doKeyPress( TQKeyEvent* ev )
 {
   emit notifySessionState(NOTIFYNORMAL);
 
@@ -341,7 +341,7 @@ void TEmulation::doKeyPress( TQKeyEvent* ev )
   }
 }
 
-void TEmulation::onKeyReleased( TQKeyEvent* ev )
+void Emulation::onKeyReleased( TQKeyEvent* ev )
 {
   if (!listenToKeyPress) return; // someone else gets the keys
 
@@ -361,11 +361,11 @@ void TEmulation::onKeyReleased( TQKeyEvent* ev )
   doKeyReleased(ev);
 }
 
-void TEmulation::doKeyReleased( TQKeyEvent* ke )
+void Emulation::doKeyReleased( TQKeyEvent* ke )
 {
 }
 
-void TEmulation::onFocusIn( TQFocusEvent* fe )
+void Emulation::onFocusIn( TQFocusEvent* fe )
 {
   // HACK - workaround for what looks like a bug in Qt.
   // Always reset the status of 'metaIsPressed' when the emulation gets the focus,
@@ -375,7 +375,7 @@ void TEmulation::onFocusIn( TQFocusEvent* fe )
   doFocusIn(fe);
 }
 
-void TEmulation::doFocusIn( TQFocusEvent* fe )
+void Emulation::doFocusIn( TQFocusEvent* fe )
 {
 }
 
@@ -385,7 +385,7 @@ void TEmulation::doFocusIn( TQFocusEvent* fe )
    We are doing code conversion from locale to unicode first.
 */
 
-void TEmulation::onRcvBlock(const char *s, int len)
+void Emulation::onRcvBlock(const char *s, int len)
 {
   emit notifySessionState(NOTIFYACTIVITY);
 
@@ -436,70 +436,70 @@ void TEmulation::onRcvBlock(const char *s, int len)
 
 // Selection --------------------------------------------------------------- --
 
-void TEmulation::onSelectionBegin(const int x, const int y, const bool columnmode) {
+void Emulation::onSelectionBegin(const int x, const int y, const bool columnmode) {
   if (!connected) return;
   scr->setSelectionStart(x,y,columnmode);
   showBulk();
 }
 
-void TEmulation::onSelectionExtend(const int x, const int y) {
+void Emulation::onSelectionExtend(const int x, const int y) {
   if (!connected) return;
   scr->setSelectionEnd(x,y);
   showBulk();
 }
 
-void TEmulation::setSelection(const bool preserve_line_breaks) {
+void Emulation::setSelection(const bool preserve_line_breaks) {
   if (!connected) return;
   TQString t = scr->selectedText(preserve_line_breaks);
   if (!t.isNull()) gui->setSelection(t);
 }
 
-void TEmulation::isBusySelecting(bool busy)
+void Emulation::isBusySelecting(bool busy)
 {
   if (!connected) return;
   scr->setBusySelecting(busy);
 }
 
-void TEmulation::testIsSelected(const int x, const int y, bool &selected)
+void Emulation::testIsSelected(const int x, const int y, bool &selected)
 {
   if (!connected) return;
   selected=scr->isSelected(x,y);
 }
 
-void TEmulation::clearSelection() {
+void Emulation::clearSelection() {
   if (!connected) return;
   scr->clearSelection();
   showBulk();
 }
 
-void TEmulation::selectAll(bool wholeHistory) {
+void Emulation::selectAll(bool wholeHistory) {
   if (!connected) return;
   scr->selectAll(wholeHistory);
   showBulk();
   setSelection(true);
 }
 
-void TEmulation::copySelection() {
+void Emulation::copySelection() {
   if (!connected) return;
   TQString t = scr->selectedText(true);
   TQApplication::clipboard()->setText(t);
 }
 
-TQString TEmulation::getSelection() {
+TQString Emulation::getSelection() {
   if (connected) return scr->selectedText(true);
   return TQString::null;
 }
 
-void TEmulation::streamHistory(TQTextStream* stream) {
+void Emulation::streamHistory(TQTextStream* stream) {
   scr->streamHistory(stream);
 }
 
-void TEmulation::findTextBegin()
+void Emulation::findTextBegin()
 {
   m_findPos = -1;
 }
 
-bool TEmulation::findTextNext( const TQString &str, bool forward, bool caseSensitive, bool regExp )
+bool Emulation::findTextNext( const TQString &str, bool forward, bool caseSensitive, bool regExp )
 {
   int pos = -1;
   TQString string;
@@ -552,7 +552,7 @@ bool TEmulation::findTextNext( const TQString &str, bool forward, bool caseSensi
 /*!
 */
 
-void TEmulation::showBulk()
+void Emulation::showBulk()
 {
   bulk_timer1.stop();
   bulk_timer2.stop();
@@ -567,22 +567,22 @@ void TEmulation::showBulk()
     free(image);
     //FIXME: check that we do not trigger other draw event here.
     gui->setLineWrapped( scr->getCookedLineWrapped() );
-    //kdDebug(1211)<<"TEmulation::showBulk(): setScroll()"<<endl;
+    //kdDebug(1211)<<"Emulation::showBulk(): setScroll()"<<endl;
     gui->setScroll(scr->getHistCursor(),scr->getHistLines());
-    //kdDebug(1211)<<"TEmulation::showBulk(): setScroll() done"<<endl;
+    //kdDebug(1211)<<"Emulation::showBulk(): setScroll() done"<<endl;
   }
 }
 
-void TEmulation::bulkStart()
+void Emulation::bulkStart()
 {
    bulk_timer1.start(BULK_TIMEOUT1,true);
    if (!bulk_timer2.isActive())
       bulk_timer2.start(BULK_TIMEOUT2, true);
 }
 
-void TEmulation::setConnect(bool c)
+void Emulation::setConnect(bool c)
 {
-   //kdDebug(1211)<<"TEmulation::setConnect()"<<endl;
+   //kdDebug(1211)<<"Emulation::setConnect()"<<endl;
   connected = c;
   if ( connected)
   {
@@ -590,12 +590,12 @@ void TEmulation::setConnect(bool c)
   }
 }
 
-char TEmulation::eraseChar()
+char Emulation::eraseChar()
 {
   return '\b';
 }
 
-void TEmulation::setListenToKeyPress(bool l)
+void Emulation::setListenToKeyPress(bool l)
 {
   listenToKeyPress=l;
 }
@@ -608,28 +608,28 @@ void TEmulation::setListenToKeyPress(bool l)
     and to the related serial line.
 */
 
-void TEmulation::onImageSizeChange(int lines, int columns)
+void Emulation::onImageSizeChange(int lines, int columns)
 {
   assert( lines > 0 && columns > 0 );
 
-   //kdDebug(1211)<<"TEmulation::onImageSizeChange()"<<endl;
+   //kdDebug(1211)<<"Emulation::onImageSizeChange()"<<endl;
   screen[0]->resizeImage(lines,columns);
   screen[1]->resizeImage(lines,columns);
     
   if (!connected) return;
-   //kdDebug(1211)<<"TEmulation::onImageSizeChange() showBulk()"<<endl;
+   //kdDebug(1211)<<"Emulation::onImageSizeChange() showBulk()"<<endl;
   showBulk();
-   //kdDebug(1211)<<"TEmulation::onImageSizeChange() showBulk() done"<<endl;
+   //kdDebug(1211)<<"Emulation::onImageSizeChange() showBulk() done"<<endl;
   emit ImageSizeChanged(columns, lines);   // propagate event
-   //kdDebug(1211)<<"TEmulation::onImageSizeChange() done"<<endl;
+   //kdDebug(1211)<<"Emulation::onImageSizeChange() done"<<endl;
 }
 
-TQSize TEmulation::imageSize()
+TQSize Emulation::imageSize()
 {
   return TQSize(scr->getColumns(), scr->getLines());
 }
 
-void TEmulation::onHistoryCursorChange(int cursor)
+void Emulation::onHistoryCursorChange(int cursor)
 {
   if (!connected) return;
   scr->setHistCursor(cursor);
@@ -637,7 +637,7 @@ void TEmulation::onHistoryCursorChange(int cursor)
   bulkStart();
 }
 
-void TEmulation::setColumns(int columns)
+void Emulation::setColumns(int columns)
 {
   //FIXME: this goes strange ways.
   //       Can we put this straight or explain it at least?
@@ -646,4 +646,4 @@ void TEmulation::setColumns(int columns)
 
 }
 
-#include "TEmulation.moc"
+#include "Emulation.moc"

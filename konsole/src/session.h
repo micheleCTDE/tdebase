@@ -55,7 +55,7 @@ public:
 
   void        setConnect(bool c);  // calls setListenToKeyPress(r)
   void        setListenToKeyPress(bool l);
-  TEmulation* getEmulation();      // to control emulation
+  Emulation*  getEmulation();      // to control emulation
   bool        isSecure();
   bool        isMonitorActivity();
   bool        isMonitorSilence();
@@ -184,7 +184,7 @@ private:
 
   TEPty*         sh;
   TEWidget*      te;
-  TEmulation*    em;
+  Emulation*     em;
 
   bool           connected;
   bool           monitorActivity;

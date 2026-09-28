@@ -51,7 +51,7 @@ struct ScreenParm
 /**
     \brief An image of characters with associated attributes.
 
-    The terminal emulation (TEmulation) receives a serial stream of
+    The terminal emulation (Emulation) receives a serial stream of
     characters from the program currently running in the terminal.
     From this stream it creates an image of characters which is ultimately
     rendered by the display widget (TEWidget). Some types of emulation

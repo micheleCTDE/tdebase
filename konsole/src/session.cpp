@@ -410,7 +410,7 @@ void TESession::terminate()
   delete this;
 }
 
-TEmulation* TESession::getEmulation()
+Emulation* TESession::getEmulation()
 {
   return em;
 }

@@ -18,7 +18,7 @@ libkonsolepart_la_SOURCES = TEPty.cpp BlockArray.cpp konsole_part.cpp \
 	TEWidget.cpp \
 	Vt102Emulation.cpp \
 	Screen.cpp konsole_wcwidth.cpp \
-	TEmulation.cpp \
+	Emulation.cpp \
 	TEHistory.cpp \
 	keytrans.cpp \
 	konsoleiface.skel \
@@ -38,7 +38,7 @@ kded_kwrited_la_LDFLAGS = $(all_libraries) -module -avoid-version
 
 # konsole tdeinit module
 konsole_la_SOURCES = TEPty.cpp BlockArray.cpp main.cpp konsole.cpp schema.cpp session.cpp TEWidget.cpp Vt102Emulation.cpp \
-     Screen.cpp TEmulation.cpp TEHistory.cpp keytrans.cpp konsoleiface.skel sessioniface.skel \
+     Screen.cpp Emulation.cpp TEHistory.cpp keytrans.cpp konsoleiface.skel sessioniface.skel \
      konsole_wcwidth.cpp konsolebookmarkhandler.cpp konsolebookmarkmenu.cpp \
      zmodem_dialog.cpp printsettings.cpp
 konsole_la_LDFLAGS = $(all_libraries) -module -avoid-version
@@ -48,7 +48,7 @@ konsole_la_LIBADD = $(LIB_TDEUI) $(LIB_TDEIO) $(LIB_TDEPRINT) $(LIBUTIL) $(XTEST
 # kcmkonsole_LDADD   = $(LIB_TDEUI)
 # kcmkonsole_LDFLAGS = $(all_libraries) $(KDE_RPATH) $(LIB_TQT) -lDCOP $(LIB_TDECORE) $(LIB_TDEUI) -ltdefx $(LIB_TDEIO) -ltdetexteditor
 
-noinst_HEADERS = TEWidget.h TEPty.h TEmulation.h Vt102Emulation.h \
+noinst_HEADERS = TEWidget.h TEPty.h Emulation.h Vt102Emulation.h \
 	Character.h CharacterColor.h Screen.h konsole.h schema.h session.h konsole_wcwidth.h \
 	kwrited.h TEHistory.h keytrans.h default.keytab.h BlockArray.h \
         konsolebookmarkhandler.h konsolebookmarkmenu.h zmodem_dialog.h \

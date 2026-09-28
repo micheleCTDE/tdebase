@@ -43,7 +43,7 @@
   konsole/twin session management, parts stuff, config, menues
   are all in bad need for a complete rewrite.
 
-  While the emulation core (TEmulation, TEVt102, Screen, TEWidget)
+  While the emulation core (Emulation, Vt102Emulation, Screen, TEWidget)
   are pretty stable, the upper level material has certainly drifted.
 
   Everything related to Sessions, Configuration has to be redesigned.

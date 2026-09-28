@@ -36,14 +36,14 @@ class Screen;
 
 enum { NOTIFYNORMAL=0, NOTIFYBELL=1, NOTIFYACTIVITY=2, NOTIFYSILENCE=3 };
 
-class TEmulation : public TQObject
+class Emulation : public TQObject
 { TQ_OBJECT
 
 public:
 
-  TEmulation(TEWidget* gui);
+  Emulation(TEWidget* gui);
   virtual void changeGUI(TEWidget* newgui);
-  ~TEmulation() override;
+  ~Emulation() override;
 
 public:
   TQSize imageSize();
@@ -130,7 +130,7 @@ protected:
   virtual void resetMode(int) = 0;
 
   /**
-   * Processes an incoming unicode character. See TEmulation::onRcvBlock()
+   * Processes an incoming unicode character. See Emulation::onRcvBlock()
    * @p cc A unicode character code.
    */
   virtual void receiveChars(int);
@@ -177,4 +177,4 @@ private:
 
 }
 
-#endif // ifndef EMULATION_H
+#endif

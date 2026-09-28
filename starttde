@@ -796,6 +796,56 @@ TDE_SESSION_UID=$(id -u)
 export TDE_SESSION_UID
 echo "[starttde] TDE_SESSION_UID: $TDE_SESSION_UID" 1>&2
 
+# Publish the established graphical session environment to D-Bus activation
+# and, when available, the systemd user manager. Do not invent session values:
+# only pass variables already set by the display manager or this script.
+session_env_vars=""
+test -n "${DISPLAY:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }DISPLAY"
+test -n "${XAUTHORITY:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }XAUTHORITY"
+test -n "${XDG_CURRENT_DESKTOP:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }XDG_CURRENT_DESKTOP"
+test -n "${XDG_SESSION_DESKTOP:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }XDG_SESSION_DESKTOP"
+test -n "${DESKTOP_SESSION:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }DESKTOP_SESSION"
+test -n "${XDG_SESSION_TYPE:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }XDG_SESSION_TYPE"
+test -n "${TDE_FULL_SESSION:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }TDE_FULL_SESSION"
+test -n "${TDEDIR:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }TDEDIR"
+test -n "${LD_LIBRARY_PATH:-}" && \
+  session_env_vars="${session_env_vars:+$session_env_vars }LD_LIBRARY_PATH"
+
+if [ -n "$session_env_vars" ]; then
+  if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+    if command -v systemctl >/dev/null 2>&1 && \
+       systemctl --user show-environment >/dev/null 2>&1; then
+      # --systemd updates both the D-Bus activation environment and the user
+      # manager, avoiding a second import of the same variables.
+      dbus-update-activation-environment --systemd $session_env_vars
+    else
+      dbus-update-activation-environment $session_env_vars
+    fi
+  elif command -v systemctl >/dev/null 2>&1 && \
+       systemctl --user show-environment >/dev/null 2>&1; then
+    systemctl --user import-environment $session_env_vars
+  fi
+fi
+
+# systemd integration is optional: installations without a user manager or
+# without the target unit continue through the normal TDE startup path.
+TDE_SYSTEMD_SESSION_STARTED=false
+if command -v systemctl >/dev/null 2>&1 && \
+   systemctl --user show-environment >/dev/null 2>&1 && \
+   systemctl --user cat tde-session.target >/dev/null 2>&1 && \
+   systemctl --user start tde-session.target; then
+  echo "[starttde] Started tde-session.target." 1>&2
+  TDE_SYSTEMD_SESSION_STARTED=true
+fi
+
 # Set LD_BIND_NOW to increase the efficiency of tdeinit.
 # tdeinit unsets this variable before loading applications.
 LD_BIND_NOW=true $TDEDIR/bin/start_tdeinit_wrapper --new-startup +kcminit_startup
@@ -860,5 +910,11 @@ done
 
 xprop -root -remove TDE_FULL_SESSION
 unset TDE_FULL_SESSION TDE_SESSION_UID
+
+if [ "$TDE_SYSTEMD_SESSION_STARTED" = true ]; then
+  # End the standard graphical session at the actual TDE session shutdown.
+  # BindsTo= in tde-session.target then stops the TDE target as well.
+  systemctl --user stop graphical-session.target >/dev/null 2>&1 || true
+fi
 
 echo "[starttde] Trinity shutdown complete." 1>&2

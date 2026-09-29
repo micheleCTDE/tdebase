@@ -764,8 +764,24 @@ void TEWidget::drawAttrStr(TQPainter &paint, TQRect rect,
       paint.setClipping(false);
     }
     if (attr->m_rendition & RE_UNDERLINE)
+    {
+      TQColor ulColor;
+      if (printerFriendly)
+      {
+        ulColor = TQt::black;
+      }
+      else if (attr->m_ulColor.isValid())
+      {
+        ulColor = attr->m_ulColor.color(color_table);
+      }
+      else
+      {
+        ulColor = fColor;
+      }
+      paint.setPen(ulColor);
       paint.drawLine(rect.left(), rect.y()+a+1,
                      rect.right(),rect.y()+a+1 );
+    }
   }
 }
 
@@ -814,6 +830,7 @@ void TEWidget::setImage(const Character* const newimg, int lines, int columns)
 
   CharacterColor cf;       // undefined
   CharacterColor cb;       // undefined
+  CharacterColor cu;       // undefined
   int   cr  = -1; // undefined
 
   int lins = TQMIN(this->lines,  TQMAX(0,lines  ));
@@ -866,6 +883,7 @@ void TEWidget::setImage(const Character* const newimg, int lines, int columns)
         bool doubleWidth = (ext[x+1].m_character == 0);
         cr = ext[x].m_rendition;
         cb = ext[x].m_bgColor;
+        cu = ext[x].m_ulColor;
         if (ext[x].m_fgColor != cf) cf = ext[x].m_fgColor;
         int lln = cols - x;
         for (len = 1; len < lln; len++)
@@ -875,7 +893,8 @@ void TEWidget::setImage(const Character* const newimg, int lines, int columns)
             continue; // Skip trailing part of multi-col chars.
 
           if (ext[x+len].m_fgColor != cf || ext[x+len].m_bgColor != cb || ext[x+len].m_rendition != cr ||
-              !dirtyMask[x+len] || isLineChar(c) != lineDraw || (ext[x+len+1].m_character == 0) != doubleWidth)
+              ext[x+len].m_ulColor != cu || !dirtyMask[x+len] || isLineChar(c) != lineDraw ||
+              (ext[x+len+1].m_character == 0) != doubleWidth)
             break;
 
           disstrU[p++] = c; //fontMap(c);
@@ -1113,10 +1132,12 @@ void TEWidget::paintContents(TQPainter &paint, const TQRect &rect, bool pm)
       bool doubleWidth = (image[loc(x,y)+1].m_character == 0);
       CharacterColor cf = image[loc(x,y)].m_fgColor;
       CharacterColor cb = image[loc(x,y)].m_bgColor;
+      CharacterColor cu = image[loc(x,y)].m_ulColor;
       int   cr = image[loc(x,y)].m_rendition;
       while (x+len <= rlx &&
              image[loc(x+len,y)].m_fgColor == cf &&
              image[loc(x+len,y)].m_bgColor == cb &&
+             image[loc(x+len,y)].m_ulColor == cu &&
              image[loc(x+len,y)].m_rendition == cr &&
              (image[loc(x+len,y)+1].m_character == 0) == doubleWidth &&
              isLineChar( c = image[loc(x+len,y)].m_character) == lineDraw) // Assignment!
@@ -2133,6 +2154,7 @@ void TEWidget::clearImage()
     image[i].m_character = ' ';
     image[i].m_fgColor = CharacterColor(COLOR_SPACE_DEFAULT,DEFAULT_FORE_COLOR);
     image[i].m_bgColor = CharacterColor(COLOR_SPACE_DEFAULT,DEFAULT_BACK_COLOR);
+    image[i].m_ulColor = CharacterColor();
     image[i].m_rendition = DEFAULT_RENDITION;
   }
 }

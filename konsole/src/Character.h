@@ -46,18 +46,19 @@ class Character
   public:
     /*
        Constructs a new character.
-
        @param _c The unicode character value of this character.
        @param _f The foreground color used to draw the character.
        @param _b The color used to draw the character's background.
        @param _r A set of rendition flags which specify how this character is to be drawn.
+       @param _u The color used to draw the character's underline.
     */
     explicit constexpr Character(
-            uint16_t _c       = ' ',
+            uint16_t       _c = ' ',
             CharacterColor _f = CharacterColor(COLOR_SPACE_DEFAULT, DEFAULT_FORE_COLOR),
             CharacterColor _b = CharacterColor(COLOR_SPACE_DEFAULT, DEFAULT_BACK_COLOR),
-            uint8_t  _r       = DEFAULT_RENDITION)
-         : m_character(_c), m_rendition(_r), m_fgColor(_f), m_bgColor(_b) {}
+            uint8_t        _r = DEFAULT_RENDITION,
+            CharacterColor _u = CharacterColor(COLOR_SPACE_UNDEFINED, 0))
+         : m_character(_c), m_rendition(_r), m_fgColor(_f), m_bgColor(_b), m_ulColor(_u) {}
 
     bool isTransparent(const ColorEntry *base) const;
     bool isBold(const ColorEntry *base) const;
@@ -70,6 +71,7 @@ class Character
     uint8_t         m_rendition; // rendition
     CharacterColor  m_fgColor;   // foreground color
     CharacterColor  m_bgColor;   // background color
+    CharacterColor  m_ulColor;   // underline color
 };
 
 inline constexpr bool Character::operator==(const Character &other) const
@@ -77,7 +79,8 @@ inline constexpr bool Character::operator==(const Character &other) const
   return m_character == other.m_character &&
          m_rendition == other.m_rendition &&
          m_fgColor   == other.m_fgColor   &&
-         m_bgColor   == other.m_bgColor;
+         m_bgColor   == other.m_bgColor   &&
+         m_ulColor   == other.m_ulColor;
 }
 
 inline constexpr bool Character::operator!=(const Character &other) const

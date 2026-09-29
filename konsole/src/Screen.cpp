@@ -68,13 +68,16 @@ Screen::Screen(int l, int c)
     m_image(new Character[(m_lines + 1) * m_columns]),
     m_histCursor(0), m_hist(new HistoryScrollNone()),
     m_cursorX(0), m_cursorY(0),
-    m_cursorFg(CharacterColor()), m_cursorBg(CharacterColor()), m_cursorRend(0),
+    m_cursorFg(CharacterColor()), m_cursorBg(CharacterColor()),
+    m_cursorUl(CharacterColor()), m_cursorRend(0),
     m_topMargin(0), m_bottomMargin(0), m_tabStops(nullptr),
     m_selBegin(0), m_selTopLeft(0), m_selBottomRight(0),
     m_selBusy(false), m_blockSelectionMode(false),
-    m_effectiveFg(CharacterColor()), m_effectiveBg(CharacterColor()), m_effectiveRend(0),
+    m_effectiveFg(CharacterColor()), m_effectiveBg(CharacterColor()),
+    m_effectiveUl(CharacterColor()), m_effectiveRend(0),
     m_savedCursorX(0), m_savedCursorY(0),
-    m_savedCursorFg(CharacterColor()), m_savedCursorBg(CharacterColor()), m_savedCursorRend(0),
+    m_savedCursorFg(CharacterColor()), m_savedCursorBg(CharacterColor()),
+		m_savedCursorUl(CharacterColor()), m_savedCursorRend(0),
     m_lastPos(-1), m_lastDrawnChar(0)
 {
   m_line_wrapped.resize(m_lines + 1);
@@ -424,6 +427,7 @@ void Screen::saveCursor()
   m_savedCursorY = m_cursorY;
   m_savedCursorFg = m_cursorFg;
   m_savedCursorBg = m_cursorBg;
+  m_savedCursorUl = m_cursorUl;
   m_savedCursorRend = m_cursorRend;
 }
 
@@ -433,6 +437,7 @@ void Screen::restoreCursor()
   m_cursorY = std::min(m_savedCursorY, m_lines - 1);
   m_cursorFg = m_savedCursorFg;
   m_cursorBg = m_savedCursorBg;
+  m_cursorUl = m_savedCursorUl;
   m_cursorRend = m_savedCursorRend;
   updateEffectiveRendition();
 }
@@ -492,13 +497,19 @@ void Screen::resetRendition(int re)
 
 void Screen::setForeColor(int space, int color)
 {
-  m_cursorFg = CharacterColor(space, color);
+  m_cursorFg = CharacterColor(static_cast<uint8_t>(space), color);
   updateEffectiveRendition();
 }
 
 void Screen::setBackColor(int space, int color)
 {
-  m_cursorBg = CharacterColor(space, color);
+  m_cursorBg = CharacterColor(static_cast<uint8_t>(space), color);
+  updateEffectiveRendition();
+}
+
+void Screen::setULColor(int space, int color)
+{
+  m_cursorUl = CharacterColor(static_cast<uint8_t>(space), color);
   updateEffectiveRendition();
 }
 
@@ -506,6 +517,7 @@ void Screen::setDefaultRendition()
 {
   setForeColor(COLOR_SPACE_DEFAULT, DEFAULT_FORE_COLOR);
   setBackColor(COLOR_SPACE_DEFAULT, DEFAULT_BACK_COLOR);
+  m_cursorUl = CharacterColor();
   m_cursorRend = DEFAULT_RENDITION;
   updateEffectiveRendition();
 }
@@ -579,6 +591,7 @@ void Screen::displayCharacter(unsigned short c)
   m_image[i].m_character = c;
   m_image[i].m_fgColor = m_effectiveFg;
   m_image[i].m_bgColor = m_effectiveBg;
+  m_image[i].m_ulColor = m_effectiveUl;
   m_image[i].m_rendition = m_effectiveRend;
   m_lastPos = i;
   m_lastDrawnChar = c;
@@ -590,6 +603,7 @@ void Screen::displayCharacter(unsigned short c)
      m_image[i].m_character = 0;
      m_image[i].m_fgColor = m_effectiveFg;
      m_image[i].m_bgColor = m_effectiveBg;
+     m_image[i].m_ulColor = m_effectiveUl;
      m_image[i].m_rendition = m_effectiveRend;
      w--;
   }
@@ -639,6 +653,7 @@ void Screen::resizeImage(int new_lines, int new_columns)
       newimg[y * new_columns + x].m_character = ' ';
       newimg[y * new_columns + x].m_fgColor = CharacterColor(COLOR_SPACE_DEFAULT, DEFAULT_FORE_COLOR);
       newimg[y * new_columns + x].m_bgColor = CharacterColor(COLOR_SPACE_DEFAULT, DEFAULT_BACK_COLOR);
+      newimg[y * new_columns + x].m_ulColor = CharacterColor();
       newimg[y * new_columns + x].m_rendition = DEFAULT_RENDITION;
     }
     newwrapped[y] = false;
@@ -654,6 +669,7 @@ void Screen::resizeImage(int new_lines, int new_columns)
       newimg[y * new_columns + x].m_character = m_image[loc(x, y)].m_character;
       newimg[y * new_columns + x].m_fgColor = m_image[loc(x, y)].m_fgColor;
       newimg[y * new_columns + x].m_bgColor = m_image[loc(x, y)].m_bgColor;
+      newimg[y * new_columns + x].m_ulColor = m_image[loc(x, y)].m_ulColor;
       newimg[y * new_columns + x].m_rendition = m_image[loc(x, y)].m_rendition;
     }
     newwrapped[y] = m_line_wrapped[y];
@@ -1174,6 +1190,7 @@ void Screen::clearImage(int startLoc, int endLoc, char c)
     m_image[i].m_character = c;
     m_image[i].m_fgColor = m_cursorFg;
     m_image[i].m_bgColor = m_cursorBg;
+    m_image[i].m_ulColor = m_cursorUl;
     m_image[i].m_rendition = DEFAULT_RENDITION;
   }
 
@@ -1434,6 +1451,8 @@ void Screen::updateEffectiveRendition()
   {
     m_effectiveFg.setIntensive();
   }
+  // A default underline color must follow the effective foreground color
+  m_effectiveUl = m_cursorUl.isValid() ? m_cursorUl : m_effectiveFg;
 }
 
 void Screen::reverseRendition(Character *p)

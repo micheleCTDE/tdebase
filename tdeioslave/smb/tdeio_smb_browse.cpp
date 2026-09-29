@@ -34,14 +34,38 @@
 #include <pwd.h>
 #include <grp.h>
 
+#include <tqtimer.h>
+#include <tqeventloop.h>
 #include <tqtextcodec.h>
 
+#include <dnssd/domainbrowser.h>
+#include <dnssd/remoteservice.h>
+#include <dnssd/servicebrowser.h>
+
+#include <tdeapplication.h>
 #include <tdeglobal.h>
 
 #include "tdeio_smb.h"
 #include "tdeio_smb_internal.h"
 
 using namespace TDEIO;
+
+static TQString canonicalHostName(const TQString& host)
+{
+    TQString name = host.lower();
+    if (name.endsWith("."))
+        name.truncate(name.length() - 1);
+    if (name.endsWith(".local"))
+        name.truncate(name.length() - 6);
+    return name;
+}
+
+void SMBSlave::dnssdBrowseFinished()
+{
+    m_dnssd_browse_finished = true;
+    if (m_dnssd_browse_waiting)
+        tdeApp->eventLoop()->exitLoop();
+}
 
 int SMBSlave::cache_stat(const SMBUrl &url, struct stat* st )
 {
@@ -330,9 +354,12 @@ void SMBSlave::listDir( const KURL& kurl )
    struct smbc_dirent  *dirp = NULL;
    UDSEntry    udsentry;
    UDSAtom     atom;
+   TQStringList discoveredHosts;
+   const bool isNetworkRoot = m_current_url.getType() == SMBURLTYPE_ENTIRE_NETWORK;
 
    dirfd = smbc_opendir( m_current_url.toSmbcUrl() );
    kdDebug(TDEIO_SMB) << "SMBSlave::listDir open " << m_current_url.toSmbcUrl() << " " << m_current_url.getType() << " " << dirfd << endl;
+   const int nativeError = (dirfd < 0) ? errno : 0;
    if(dirfd >= 0)
    {
        do {
@@ -397,6 +424,7 @@ void SMBSlave::listDir( const KURL& kurl )
                udsentry.append(atom);
 
                if (dirp->smbc_type == SMBC_SERVER) {
+                   discoveredHosts.append(canonicalHostName(dirpName));
                    atom.m_uds = TDEIO::UDS_URL;
                    // TQString workgroup = m_current_url.host().upper();
                    KURL u("smb:/");
@@ -456,7 +484,7 @@ void SMBSlave::listDir( const KURL& kurl )
        // clean up
        smbc_closedir(dirfd);
    }
-   else
+   else if (!isNetworkRoot)
    {
        if (errno == EPERM || errno == EACCES)
            if (checkPassword(m_current_url)) {
@@ -465,6 +493,84 @@ void SMBSlave::listDir( const KURL& kurl )
                return;
            }
 
+       reportError(m_current_url);
+       finished();
+       return;
+   }
+
+   if (isNetworkRoot && DNSSD::ServiceBrowser::isAvailable() == DNSSD::ServiceBrowser::Working)
+   {
+       TQStringList types;
+       types.append(TQString::fromLatin1("_smb._tcp"));
+       TQStringList domains;
+       domains.append(TQString::fromLatin1("local."));
+       DNSSD::DomainBrowser *domainBrowser = new DNSSD::DomainBrowser(domains, false);
+       DNSSD::ServiceBrowser browser(types, domainBrowser,
+           DNSSD::ServiceBrowser::AutoResolve | DNSSD::ServiceBrowser::AutoDelete);
+       TQTimer timeout;
+       timeout.start(3000, true);
+       m_dnssd_browse_finished = false;
+       connect(&browser, TQ_SIGNAL(finished()), this, TQ_SLOT(dnssdBrowseFinished()));
+       connect(&timeout, TQ_SIGNAL(timeout()), this, TQ_SLOT(dnssdBrowseFinished()));
+       browser.startBrowse();
+       if (!m_dnssd_browse_finished)
+       {
+           m_dnssd_browse_waiting = true;
+           tdeApp->eventLoop()->enterLoop();
+           m_dnssd_browse_waiting = false;
+       }
+       timeout.stop();
+
+       const TQValueList<DNSSD::RemoteService::Ptr>& services = browser.services();
+       for (TQValueList<DNSSD::RemoteService::Ptr>::ConstIterator it = services.begin();
+            it != services.end(); ++it)
+       {
+           TQString host = (*it)->hostName();
+           if (host.endsWith("."))
+               host.truncate(host.length() - 1);
+           if (host.isEmpty() || (*it)->port() != 445)
+               continue;
+
+           const TQString canonicalHost = canonicalHostName(host);
+           if (discoveredHosts.contains(canonicalHost))
+               continue;
+           discoveredHosts.append(canonicalHost);
+
+           atom.m_uds = TDEIO::UDS_NAME;
+           atom.m_str = host;
+           udsentry.append(atom);
+
+           atom.m_uds = TDEIO::UDS_FILE_TYPE;
+           atom.m_long = S_IFDIR;
+           udsentry.append(atom);
+
+           atom.m_uds = TDEIO::UDS_ACCESS;
+           atom.m_long = (S_IRUSR | S_IRGRP | S_IROTH | S_IXUSR | S_IXGRP | S_IXOTH);
+           udsentry.append(atom);
+
+           atom.m_uds = TDEIO::UDS_URL;
+           KURL smbUrl("smb:/");
+           smbUrl.setHost(host);
+           atom.m_str = smbUrl.url();
+           udsentry.append(atom);
+
+           atom.m_uds = TDEIO::UDS_MIME_TYPE;
+           atom.m_str = TQString::fromLatin1("application/x-smb-server");
+           udsentry.append(atom);
+
+           listEntry(udsentry, false);
+           udsentry.clear();
+       }
+   }
+
+   if (dirfd < 0 && discoveredHosts.isEmpty())
+   {
+       errno = nativeError;
+       if ((errno == EPERM || errno == EACCES) && checkPassword(m_current_url)) {
+           redirection(m_current_url);
+           finished();
+           return;
+       }
        reportError(m_current_url);
        finished();
        return;

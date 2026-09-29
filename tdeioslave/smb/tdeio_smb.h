@@ -101,6 +101,8 @@ private:
     // please make sure your private data does not duplicate existing data
     //---------------------------------------------------------------------
     bool     m_initialized_smbc;
+    bool     m_dnssd_browse_finished;
+    bool     m_dnssd_browse_waiting;
 
     /**
      * From Controlcenter
@@ -264,6 +266,7 @@ public:
 private slots:
     void readOutput(TDEProcess *proc, char *buffer, int buflen);
     void readStdErr(TDEProcess *proc, char *buffer, int buflen);
+    void dnssdBrowseFinished();
 
 private:
     TQString mybuf, mystderr;

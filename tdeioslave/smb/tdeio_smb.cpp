@@ -31,10 +31,23 @@
 #include "tdeio_smb.h"
 #include "tdeio_smb_internal.h"
 
+#include <tdeapplication.h>
+#include <tdecmdlineargs.h>
+
+static const TDECmdLineOptions options[] =
+{
+    { "+protocol", I18N_NOOP( "Protocol name" ), 0 },
+    { "+pool", I18N_NOOP( "Socket name" ), 0 },
+    { "+app", I18N_NOOP( "Socket name" ), 0 },
+    TDECmdLineLastOption
+};
+
 //===========================================================================
 SMBSlave::SMBSlave(const TQCString& pool, const TQCString& app)
     : SlaveBase( "smb", pool, app )
 {
+    m_dnssd_browse_finished = false;
+    m_dnssd_browse_waiting = false;
     m_initialized_smbc = false;
 
     //read in the default workgroup info...
@@ -59,7 +72,6 @@ SMBSlave* G_TheSlave;
 int TDE_EXPORT kdemain( int argc, char **argv )
 {
 
-    TDEInstance instance( "tdeio_smb" );
     if( argc != 4 )
     {
         kdDebug(TDEIO_SMB) << "Usage: tdeio_smb protocol domain-socket1 domain-socket2"
@@ -67,7 +79,12 @@ int TDE_EXPORT kdemain( int argc, char **argv )
         return -1;
     }
 
-    SMBSlave slave( argv[2], argv[3] );
+    TDECmdLineArgs::init(argc, argv, "tdeio_smb", 0, 0, 0, 0);
+    TDECmdLineArgs::addCmdLineOptions(options);
+    TDEApplication app(false, false, false);
+
+    TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();
+    SMBSlave slave(args->arg(1), args->arg(2));
 
     G_TheSlave = &slave;
     slave.dispatchLoop();

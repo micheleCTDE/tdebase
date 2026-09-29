@@ -308,10 +308,19 @@ class Screen
     /**
      * Sets the cursor's background color.
      * @param space The color space used by the @p color argument.
-     * @param color The new foreground color, the meaning of which depends on
+     * @param color The new background color, the meaning of which depends on
      * the color @p space used.
      */
     void setBackColor(int space, int color);
+
+    /**
+     * Sets the cursor's underline color.
+     * @param space The color space used by the @p color argument. When set to
+     * COLOR_SPACE_UNDEFINED the underline color follows the foreground color.
+     * @param color The new underline color, the meaning of which depends on the
+     * color @p space used.
+     */
+    void setULColor(int space, int color);
 
     /**
      * Resets the cursor to the default colors and sets the
@@ -547,6 +556,7 @@ class Screen
     // cursor color and rendition info
     CharacterColor m_cursorFg;   // foreground
     CharacterColor m_cursorBg;   // background
+    CharacterColor m_cursorUl;   // underline color
     uint8_t        m_cursorRend; // rendition
 
     // margins
@@ -567,6 +577,7 @@ class Screen
     // effective colors and rendition
     CharacterColor m_effectiveFg;
     CharacterColor m_effectiveBg;
+    CharacterColor m_effectiveUl;
     uint8_t        m_effectiveRend;
 
     // ------ saved information ------
@@ -578,6 +589,7 @@ class Screen
     // saved rendition info
     CharacterColor m_savedCursorFg;
     CharacterColor m_savedCursorBg;
+    CharacterColor m_savedCursorUl;
     uint8_t        m_savedCursorRend;
 
     // last position where we added a character

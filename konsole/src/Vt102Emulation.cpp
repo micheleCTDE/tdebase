@@ -472,13 +472,14 @@ void Vt102Emulation::receiveChars(int cc)
         // special case for ESC]>0c or ESC]>c
         processToken(token_csi_pg(cc), 0, 0);
       }
-      else if (cc == 'm' && (m_params.value[i] == 38 || m_params.value[i] == 48))
+      else if (cc == 'm' &&
+              (m_params.value[i] == 38 || m_params.value[i] == 48 || m_params.value[i] == 58))
       {
-        // CSI SGR 38/48
+        // CSI SGR 38/48/58
         const SubParam &sub = m_params.sub[i];
-        if (m_params.count - i >= 4 && m_params.value[i + 1] == 2)
+        if (!sub.count && m_params.count - i >= 4 && m_params.value[i + 1] == 2)
         {
-          // ESC[ ... {38/48};2;<red>;<green>;<blue> ... m
+          // ESC[ ... {38/48/58};2;<red>;<green>;<blue> ... m
           int color = (m_params.value[i + 2] << 16) | (m_params.value[i + 3] << 8) |
                   m_params.value[i + 4];
           processToken(token_csi_ps(cc, m_params.value[i]), COLOR_SPACE_RGB, color);
@@ -486,26 +487,31 @@ void Vt102Emulation::receiveChars(int cc)
         }
         else if (sub.count >= 5 && sub.value[1] == 2)
         {
-          // ESC[ ... {38/48}:2:<id>:<red>:<green>:<blue> ... m
+          // ESC[ ... {38/48/58}:2:<id>:<red>:<green>:<blue> ... m
           int color = (sub.value[3] << 16) | (sub.value[4] << 8) | sub.value[5];
           processToken(token_csi_ps(cc, m_params.value[i]), COLOR_SPACE_RGB, color);
         }
         else if (sub.count == 4 && sub.value[1] == 2)
         {
-          // ESC[ ... {38/48}:2:<red>:<green>:<blue> ... m
+          // ESC[ ... {38/48/58}:2:<red>:<green>:<blue> ... m
           int color = (sub.value[2] << 16) | (sub.value[3] << 8) | sub.value[4];
           processToken(token_csi_ps(cc, m_params.value[i]), COLOR_SPACE_RGB, color);
         }
-        else if (m_params.count - i >= 2 && m_params.value[i + 1] == 5)
+        else if (!sub.count && m_params.count - i >= 2 && m_params.value[i + 1] == 5)
         {
-          // ESC[ ... {38/48};5;<index> ... m
+          // ESC[ ... {38/48/58};5;<index> ... m
           processToken(token_csi_ps(cc, m_params.value[i]), COLOR_SPACE_256, m_params.value[i + 2]);
           i += 2;
         }
         else if (sub.count >= 2 && sub.value[1] == 5)
         {
-          // ESC[ ... {38/48}:5;<index> ... m
+          // ESC[ ... {38/48/58}:5:<index> ... m
           processToken(token_csi_ps(cc, m_params.value[i]), COLOR_SPACE_256, sub.value[2]);
+        }
+        else
+        {
+          // Unsupported extended color form: fall back to plain SGR handling.
+          processToken(token_csi_ps(cc, m_params.value[i]), 0, 0);
         }
       }
       else
@@ -706,6 +712,9 @@ void Vt102Emulation::processToken(int token, int p, int q)
 
     case token_csi_ps('m',  48) : scr->setBackColor(p, q);                   break;
     case token_csi_ps('m',  49) : scr->setBackColor(COLOR_SPACE_DEFAULT, 1); break;
+
+    case token_csi_ps('m',  58) : scr->setULColor(p, q);                     break;
+    case token_csi_ps('m',  59) : scr->setULColor(COLOR_SPACE_UNDEFINED, 0); break;
 
     case token_csi_ps('m',  90) : scr->setForeColor(COLOR_SPACE_SYSTEM,  8); break;
     case token_csi_ps('m',  91) : scr->setForeColor(COLOR_SPACE_SYSTEM,  9); break;

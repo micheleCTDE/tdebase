@@ -88,7 +88,7 @@ public:
 	 */
 	virtual bool isEnabled();
 	virtual bool isIdleInhibited();
-	virtual bool setIdleInhibited(bool inhibited);
+	bool setIdleInhibited(bool inhibited);
 
 	/**
 	 * enable/disable the screensaver

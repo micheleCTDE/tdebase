@@ -29,6 +29,8 @@
 #include <tqdbusmessage.h>
 #include <tqdbusdata.h>
 
+#include "lockeng.h"
+
 
 static const char *const DBUS_DAEMON_PATH =
         "/org/freedesktop/DBus";
@@ -41,6 +43,7 @@ ScreenSaverInterfaceImpl::ScreenSaverInterfaceImpl(
         TQT_DBusConnection &conn,
         SaverEngine &saverEngine) :
         m_connection(&conn),
+        m_saverEngine(&saverEngine),
         m_cookieCount(1),
         m_kdesktopdcoprefobj("kdesktop", "KScreensaverIface"),
         m_currentSender(TQString::null),
@@ -55,6 +58,7 @@ ScreenSaverInterfaceImpl::ScreenSaverInterfaceImpl(
         TQT_DBusConnection &conn,
         ScreenSaverInterfaceImpl &delegate) :
         m_connection(&conn),
+        m_saverEngine(nullptr),
         m_cookieCount(1),
         m_kdesktopdcoprefobj("kdesktop", "KScreensaverIface"),
         m_currentSender(TQString::null),
@@ -74,15 +78,7 @@ void ScreenSaverInterfaceImpl::restoreState()
     if (m_cookies.isEmpty())
         return;
 
-    DCOPReply reply =
-            m_kdesktopdcoprefobj.call(
-                    "setIdleInhibited", false);
-
-    bool result = false;
-
-    if (!reply.isValid() ||
-        !reply.get(result) ||
-        !result)
+    if (!m_saverEngine->setIdleInhibited(false))
     {
         tqWarning(
                 "Failed to clear screen saver idle inhibition");
@@ -217,15 +213,7 @@ bool ScreenSaverInterfaceImpl::Inhibit(
      */
     if (m_cookies.isEmpty())
     {
-        DCOPReply reply =
-                m_kdesktopdcoprefobj.call(
-                        "setIdleInhibited", true);
-
-        bool result = false;
-
-        if (!reply.isValid() ||
-            !reply.get(result) ||
-            !result)
+        if (!m_saverEngine->setIdleInhibited(true))
         {
             dbuserror = TQT_DBusError::stdFailed(
                     TQString(
@@ -289,20 +277,12 @@ bool ScreenSaverInterfaceImpl::UnInhibit(
 
     /*
      * Clear SaverEngine inhibition before removing the last cookie.
-     * If DCOP fails, retain the cookie so internal state remains
-     * consistent.
+     * If the state transition fails, retain the cookie so internal state
+     * remains consistent.
      */
     if (m_cookies.count() == 1)
     {
-        DCOPReply reply =
-                m_kdesktopdcoprefobj.call(
-                        "setIdleInhibited", false);
-
-        bool result = false;
-
-        if (!reply.isValid() ||
-            !reply.get(result) ||
-            !result)
+        if (!m_saverEngine->setIdleInhibited(false))
         {
             dbuserror = TQT_DBusError::stdFailed(
                     TQString(
@@ -394,19 +374,11 @@ void ScreenSaverInterfaceImpl::removeInhibitorsForSender(
     /*
      * If this client owns every remaining inhibitor, restore idle
      * handling before dropping the cookies. This keeps the internal
-     * cookie state consistent if the DCOP operation fails.
+     * cookie state consistent if the state transition fails.
      */
     if (cookies.count() == m_cookies.count())
     {
-        DCOPReply reply =
-                m_kdesktopdcoprefobj.call(
-                        "setIdleInhibited", false);
-
-        bool result = false;
-
-        if (!reply.isValid() ||
-            !reply.get(result) ||
-            !result)
+        if (!m_saverEngine->setIdleInhibited(false))
         {
             tqWarning(
                     "Failed to clear idle inhibition after "

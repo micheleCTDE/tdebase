@@ -146,6 +146,7 @@ private:
     };
 
     TQT_DBusConnection *m_connection;
+    SaverEngine *m_saverEngine;
     TQMap<TQ_UINT32, Inhibitor> m_cookies;
     TQ_UINT32 m_cookieCount;
 

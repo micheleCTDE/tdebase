@@ -57,6 +57,7 @@ tde_create_translated_desktop(
 tde_add_kpart( tdeio_smb AUTOMOC
   SOURCES
     tdeio_smb.cpp tdeio_smb_auth.cpp tdeio_smb_browse.cpp tdeio_smb_config.cpp
+    wsdiscoverer.cpp wsdiscoverer.h
     tdeio_smb_dir.cpp tdeio_smb_file.cpp tdeio_smb_internal.cpp tdeio_smb_mount.cpp
   LINK tdeio-shared tdednssd-shared ${SMBCLIENT_LIBRARIES}
   DESTINATION ${PLUGIN_INSTALL_DIR}

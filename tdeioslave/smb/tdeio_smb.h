@@ -102,7 +102,8 @@ private:
     //---------------------------------------------------------------------
     bool     m_initialized_smbc;
     bool     m_dnssd_browse_finished;
-    bool     m_dnssd_browse_waiting;
+    bool     m_wsd_browse_finished;
+    bool     m_discovery_waiting;
 
     /**
      * From Controlcenter
@@ -256,6 +257,14 @@ public:
     virtual void get( const KURL& kurl );
     virtual void put( const KURL& kurl, int permissions, bool overwrite, bool resume );
 
+private slots:
+    void dnssdBrowseFinished();
+    void wsdBrowseFinished();
+    void discoveryTimeout();
+
+private:
+    void checkDiscoveryFinished();
+
     // Functions not implemented  (yet)
     //virtual void setHost(const TQString& host, int port, const TQString& user, const TQString& pass);
     //virtual void openConnection();
@@ -266,7 +275,6 @@ public:
 private slots:
     void readOutput(TDEProcess *proc, char *buffer, int buflen);
     void readStdErr(TDEProcess *proc, char *buffer, int buflen);
-    void dnssdBrowseFinished();
 
 private:
     TQString mybuf, mystderr;

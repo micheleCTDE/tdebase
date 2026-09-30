@@ -47,7 +47,8 @@ SMBSlave::SMBSlave(const TQCString& pool, const TQCString& app)
     : SlaveBase( "smb", pool, app )
 {
     m_dnssd_browse_finished = false;
-    m_dnssd_browse_waiting = false;
+    m_wsd_browse_finished = false;
+    m_discovery_waiting = false;
     m_initialized_smbc = false;
 
     //read in the default workgroup info...

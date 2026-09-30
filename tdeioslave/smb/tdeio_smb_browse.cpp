@@ -47,6 +47,7 @@
 
 #include "tdeio_smb.h"
 #include "tdeio_smb_internal.h"
+#include "wsdiscoverer.h"
 
 using namespace TDEIO;
 
@@ -63,7 +64,25 @@ static TQString canonicalHostName(const TQString& host)
 void SMBSlave::dnssdBrowseFinished()
 {
     m_dnssd_browse_finished = true;
-    if (m_dnssd_browse_waiting)
+    checkDiscoveryFinished();
+}
+
+void SMBSlave::wsdBrowseFinished()
+{
+    m_wsd_browse_finished = true;
+    checkDiscoveryFinished();
+}
+
+void SMBSlave::discoveryTimeout()
+{
+    m_dnssd_browse_finished = true;
+    m_wsd_browse_finished = true;
+    checkDiscoveryFinished();
+}
+
+void SMBSlave::checkDiscoveryFinished()
+{
+    if (m_dnssd_browse_finished && m_wsd_browse_finished && m_discovery_waiting)
         tdeApp->eventLoop()->exitLoop();
 }
 
@@ -498,46 +517,96 @@ void SMBSlave::listDir( const KURL& kurl )
        return;
    }
 
-   if (isNetworkRoot && DNSSD::ServiceBrowser::isAvailable() == DNSSD::ServiceBrowser::Working)
+   if (isNetworkRoot)
    {
+       const bool dnssdAvailable = DNSSD::ServiceBrowser::isAvailable() == DNSSD::ServiceBrowser::Working;
        TQStringList types;
        types.append(TQString::fromLatin1("_smb._tcp"));
        TQStringList domains;
        domains.append(TQString::fromLatin1("local."));
-       DNSSD::DomainBrowser *domainBrowser = new DNSSD::DomainBrowser(domains, false);
-       DNSSD::ServiceBrowser browser(types, domainBrowser,
-           DNSSD::ServiceBrowser::AutoResolve | DNSSD::ServiceBrowser::AutoDelete);
-       TQTimer timeout;
-       timeout.start(3000, true);
-       m_dnssd_browse_finished = false;
+       DNSSD::DomainBrowser domainBrowser(domains, false);
+       DNSSD::ServiceBrowser browser(types, &domainBrowser, DNSSD::ServiceBrowser::AutoResolve);
+       WSDDiscoverer wsd;
+       TQTimer dnssdTimeout;
+       TQTimer overallTimeout;
+       m_dnssd_browse_finished = !dnssdAvailable;
+       m_wsd_browse_finished = false;
        connect(&browser, TQ_SIGNAL(finished()), this, TQ_SLOT(dnssdBrowseFinished()));
-       connect(&timeout, TQ_SIGNAL(timeout()), this, TQ_SLOT(dnssdBrowseFinished()));
-       browser.startBrowse();
-       if (!m_dnssd_browse_finished)
-       {
-           m_dnssd_browse_waiting = true;
-           tdeApp->eventLoop()->enterLoop();
-           m_dnssd_browse_waiting = false;
+       connect(&wsd, TQ_SIGNAL(finished()), this, TQ_SLOT(wsdBrowseFinished()));
+       connect(&dnssdTimeout, TQ_SIGNAL(timeout()), this, TQ_SLOT(dnssdBrowseFinished()));
+       connect(&overallTimeout, TQ_SIGNAL(timeout()), this, TQ_SLOT(discoveryTimeout()));
+
+       m_discovery_waiting = false;
+       if (dnssdAvailable) {
+           dnssdTimeout.start(3000, true);
+           browser.startBrowse();
        }
-       timeout.stop();
+       if (!wsd.start())
+           m_wsd_browse_finished = true;
+       overallTimeout.start(5200, true);
+       if (!m_dnssd_browse_finished || !m_wsd_browse_finished) {
+           m_discovery_waiting = true;
+           tdeApp->eventLoop()->enterLoop();
+           m_discovery_waiting = false;
+       }
+       dnssdTimeout.stop();
+       overallTimeout.stop();
+       wsd.stop();
 
-       const TQValueList<DNSSD::RemoteService::Ptr>& services = browser.services();
-       for (TQValueList<DNSSD::RemoteService::Ptr>::ConstIterator it = services.begin();
-            it != services.end(); ++it)
+       if (dnssdAvailable) {
+           const TQValueList<DNSSD::RemoteService::Ptr>& services = browser.services();
+           for (TQValueList<DNSSD::RemoteService::Ptr>::ConstIterator it = services.begin();
+                it != services.end(); ++it)
+           {
+               TQString host = (*it)->hostName();
+               if (host.endsWith("."))
+                   host.truncate(host.length() - 1);
+               if (host.isEmpty() || (*it)->port() != 445)
+                   continue;
+
+               const TQString canonicalHost = canonicalHostName(host);
+               if (discoveredHosts.contains(canonicalHost))
+                   continue;
+               discoveredHosts.append(canonicalHost);
+
+               atom.m_uds = TDEIO::UDS_NAME;
+               atom.m_str = host;
+               udsentry.append(atom);
+
+               atom.m_uds = TDEIO::UDS_FILE_TYPE;
+               atom.m_long = S_IFDIR;
+               udsentry.append(atom);
+
+               atom.m_uds = TDEIO::UDS_ACCESS;
+               atom.m_long = (S_IRUSR | S_IRGRP | S_IROTH | S_IXUSR | S_IXGRP | S_IXOTH);
+               udsentry.append(atom);
+
+               atom.m_uds = TDEIO::UDS_URL;
+               KURL smbUrl("smb:/");
+               smbUrl.setHost(host);
+               atom.m_str = smbUrl.url();
+               udsentry.append(atom);
+
+               atom.m_uds = TDEIO::UDS_MIME_TYPE;
+               atom.m_str = TQString::fromLatin1("application/x-smb-server");
+               udsentry.append(atom);
+
+               listEntry(udsentry, false);
+               udsentry.clear();
+           }
+       }
+
+       const TQValueList<WSDCandidate>& wsdCandidates = wsd.candidates();
+       for (TQValueList<WSDCandidate>::ConstIterator it = wsdCandidates.begin();
+            it != wsdCandidates.end(); ++it)
        {
-           TQString host = (*it)->hostName();
-           if (host.endsWith("."))
-               host.truncate(host.length() - 1);
-           if (host.isEmpty() || (*it)->port() != 445)
-               continue;
-
-           const TQString canonicalHost = canonicalHostName(host);
+           const TQString canonicalHost = canonicalHostName((*it).address);
            if (discoveredHosts.contains(canonicalHost))
                continue;
            discoveredHosts.append(canonicalHost);
 
            atom.m_uds = TDEIO::UDS_NAME;
-           atom.m_str = host;
+           atom.m_str = (*it).displayName.isEmpty() ? (*it).address : (*it).displayName;
            udsentry.append(atom);
 
            atom.m_uds = TDEIO::UDS_FILE_TYPE;
@@ -550,7 +619,7 @@ void SMBSlave::listDir( const KURL& kurl )
 
            atom.m_uds = TDEIO::UDS_URL;
            KURL smbUrl("smb:/");
-           smbUrl.setHost(host);
+           smbUrl.setHost((*it).address);
            atom.m_str = smbUrl.url();
            udsentry.append(atom);
 

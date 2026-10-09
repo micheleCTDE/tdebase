@@ -725,7 +725,10 @@ void KonqOperations::slotResult( TDEIO::Job * job )
 void KonqOperations::rename( TQWidget * parent, const KURL & oldurl, const TQString & name )
 {
     KURL newurl( oldurl );
-    newurl.setPath( oldurl.directory(false, true) + name );
+    if ( oldurl.isLocalFile() )
+        newurl.setFileName( name );
+    else
+        newurl.setPath( oldurl.directory(false, true) + name );
     kdDebug(1203) << "KonqOperations::rename("<<name<<") called. newurl=" << newurl << endl;
     rename( parent, oldurl, newurl );
 }

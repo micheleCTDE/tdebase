@@ -222,11 +222,16 @@ void KonqIconViewWidget::slotItemRenamed(TQIconViewItem *item, const TQString &n
     {
         // Actually attempt the rename. If it succeeds, KDirLister will update the name.
         KURL oldurl( fileItem->url() );
-        KURL newurl( oldurl );
-        newurl.setPath( newurl.directory(false) + TDEIO::encodeFileName( name ) );
-        kdDebug(1203)<<" newurl :"<<newurl<<endl;
-        // We use url()+name so that it also works if the name is a relative path (#51176)
-        KonqOperations::rename( this, oldurl, newurl );
+        if ( oldurl.isLocalFile() )
+            KonqOperations::rename( this, oldurl, name );
+        else
+        {
+            KURL newurl( oldurl );
+            newurl.setPath( newurl.directory(false) + TDEIO::encodeFileName( name ) );
+            kdDebug(1203)<<" newurl :"<<newurl<<endl;
+            // We use url()+name so that it also works if the name is a relative path (#51176)
+            KonqOperations::rename( this, oldurl, newurl );
+        }
     }
 }
 

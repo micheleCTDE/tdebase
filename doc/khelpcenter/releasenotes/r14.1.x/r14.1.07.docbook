@@ -1,6 +1,141 @@
 <sect1 id="release-notes-r14.1.7">
-<title>R14.1.7 Release Notes (draft)</title>
+<title>R14.1.7 Release Notes</title>
 
-<para>The ongoing list of changes introduced by this release can be found <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/253">here</ulink>.</para>
+<para>This document tracks some of the most important changes introduced in release R14.1.7, the seventh maintenance release of the R14.1.x series.</para>
+<para>The <ulink url="https://wiki.trinitydesktop.org/Release_Notes_For_R14.1.7">full release notes</ulink> on TDE wiki contains screenshots of some of the new features.</para>
+
+<sect2 id="release-notes-r14.1.7-breaking">
+<title>Breaking</title>
+  <itemizedlist>
+    <listitem><para>konsole: add support for bracketed paste mode (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/808">TDE/tdebase#808</ulink>). Unless you have some custom settings, copying text into Konsole command line will now result in the text being highlighted in inverted colors and waiting for <guimenu>Enter</guimenu> to be pressed. This allows multiline commands to be pasted as a block instead of each line being immediately executed during the pasting operation</para></listitem>
+    <listitem><para>kate: unify cursor positioning logic (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/145">TDE/tdebase#145</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/773">TDE/tdebase#773</ulink>). If you use <guimenu>KateApplication setCursor</guimenu> to set the cursor position in a document through DCOP, you need to update the call to cater for the new 1-based indexes rather than the old 0-based indexes for rows and columns</para></listitem>
+    <listitem><para>korganizer: improve handling of event attachments. Attachments are now embedded in the calendar data by default (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdepim/pulls/196">TDE/tdepim#196</ulink>)</para></listitem>
+  </itemizedlist>
+</sect2>
+
+<sect2 id="release-notes-r14.1.7-new-functionalities">
+<title>New functionalities and enhancements</title>
+  <itemizedlist>
+    <listitem><para>konqueror: add enhanced renaming mode for icon view (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/741">TDE/tdebase#741</ulink>)</para></listitem>
+    <listitem><para>kcharselect: add categories dock for easier table selection (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/397">TDE/tdelibs#397</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/436">TDE/tdelibs#436</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/123">TDE/tdeutils#123</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/issues/142">TDE/tdeutils#142</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/143">TDE/tdeutils#143</ulink>)</para></listitem>
+    <listitem><para>twin: allow user's <guimenu>noBorder</guimenu> settings to override window's defaults (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/731">TDE/tdebase#731</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/732">TDE/tdebase#732</ulink>)</para></listitem>
+    <listitem><para>twin: added <guimenu>Keep above/below others</guimenu> buttons in <guimenu>Laptop</guimenu> windows decoration (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/740">TDE/tdebase#740</ulink>)</para></listitem>
+    <listitem><para>konsole: add support for colon-separated sub-params in CSI and DCS (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/766">TDE/tdebase#766</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/767">TDE/tdebase#767</ulink>)</para></listitem>
+    <listitem><para>konsole: add <guimenu>Select All</guimenu> action to select whole history or screen (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/786">TDE/tdebase#786</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/788">TDE/tdebase#788</ulink>)</para></listitem>
+    <listitem><para>konsole: add <guimenu>Paste Selection</guimenu> action (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/789">TDE/tdebase#789</ulink>)</para></listitem>
+    <listitem><para>konsole: add support for SGR 1006 mouse reporting escape sequence (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/813">TDE/tdebase#813</ulink>). This solves an annoying issue with mouse clicks inside <guimenu>htop</guimenu> (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/698">TDE/tdebase#698</ulink>)</para></listitem>
+    <listitem><para>konsole: add support for setting text underline color (SGR 58/59) (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/639">TDE/tdebase#639</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/821">TDE/tdebase#821</ulink>)</para></listitem>
+    <listitem><para>kicker: add control to select the color of the menu button's text (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/737">TDE/tdebase#737</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/738">TDE/tdebase#738</ulink>)</para></listitem>
+    <listitem><para>kicker/taskbar: add functionality to scroll the taskbar using the mouse wheel (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/756">TDE/tdebase#756</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/759">TDE/tdebase#759</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/762">TDE/tdebase#762</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/806">TDE/tdebase#806</ulink>)</para></listitem>
+    <listitem><para>kicker/taskbar: add <guimenu>Raise All/Lower All</guimenu> actions for groups of windows (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/760">TDE/tdebase#760</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/761">TDE/tdebase#761</ulink>)</para></listitem>
+    <listitem><para>kicker/kickoff menu: add keyboard navigation to search results (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/823">TDE/tdebase#823</ulink>)</para></listitem>
+    <listitem><para>tdelibs/tdebase: add support for lzip protocol (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/415">TDE/tdelibs#415</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/785">TDE/tdebase#785</ulink>)</para></listitem>
+    <listitem><para>tdeprint: various improvements for printer setup (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/442">TDE/tdelibs#442</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/443">TDE/tdelibs#443</ulink>)</para></listitem>
+    <listitem><para>krusader: add support for lzip protocol (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/pulls/73">TDE/krusader#73</ulink>)</para></listitem>
+    <listitem><para>ark: add 7-Zip fallback for RAR extraction (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/issues/105">TDE/tdeutils#105</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/133">TDE/tdeutils#133</ulink>)</para></listitem>
+    <listitem><para>kmagnifier (kmag): improve visibility of the selection window (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/261">TDE/tde#261</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/262">TDE/tde#262</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeaccessibility/pulls/45">TDE/tdeaccessibility#45</ulink>)</para></listitem>
+    <listitem><para>file chooser portal: preserve filename when saving (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/xdg-desktop-portal-tde/pulls/18">TDE/xdg-desktop-portal-tde#18</ulink>)</para></listitem>
+    <listitem><para>kmix: add option for restoring volume levels at restart (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdemultimedia/pulls/112">TDE/tdemultimedia#112</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdemultimedia/pulls/113">TDE/tdemultimedia#113</ulink>)</para></listitem>
+    <listitem><para>koffice: add support for libpqxx 8 (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/koffice/pulls/107">TDE/koffice#107</ulink>)</para></listitem>
+    <listitem><para>kpdf: add AES-256 decryption support (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/29">TDE/tdegraphics#29</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/182">TDE/tdegraphics#182</ulink>)</para></listitem>
+    <listitem><para>kuickshow: switch from imlib1 to imlib2 (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/162">TDE/tdegraphics#162</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/186">TDE/tdegraphics#186</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/187">TDE/tdegraphics#187</ulink>)</para></listitem>
+    <listitem><para>kuickshow: improve smooth resizing and avoid image distortion (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/163">TDE/tdegraphics#163</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/165">TDE/tdegraphics#165</ulink>)</para></listitem>
+    <listitem><para>kpersonalizer: refresh first page when language is changed (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/775">TDE/tdebase#775</ulink>)</para></listitem>
+    <listitem><para>kipi-plugins: make <guimenu>sync</guimenu> plugin buildable (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kipi-plugins/pulls/40">TDE/kipi-plugins#40</ulink>)</para></listitem>
+    <listitem><para>tdenetworkmanager: ask about autostart when quitting (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdenetworkmanager/issues/32">TDE/tdenetworkmanager#32</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdenetworkmanager/pulls/36">TDE/tdenetworkmanager#36</ulink>)</para></listitem>
+    <listitem><para>kdf: add option to hide certain fixed size read only filesystems (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/125">TDE/tdeutils#125</ulink>)</para></listitem>
+    <listitem><para>kdcop: add button to clear search box field (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/791">TDE/tdebase#791</ulink>)</para></listitem>
+    <listitem><para>tdegraphics: add support for Poppler >= 26.06 (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/176">TDE/tdegraphics#176</ulink>)</para></listitem>
+    <listitem><para>ksysguardd: handle large <guimenu>/proc/cpuinfo</guimenu> files (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/795">TDE/tdebase#795</ulink>)</para></listitem>
+    <listitem><para>korganizer: show holiday tooltips in Month view (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdepim/pulls/196">TDE/tdepim#196</ulink>)</para></listitem>
+    <listitem><para>tdebluez: synchronize OBEX D-Bus interfaces with BlueZ (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebluez/pulls/52">TDE/tdebluez#52</ulink>)</para></listitem>
+    <listitem><para>libkcal: add support for libical 4 (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdepim/issues/192">TDE/tdepim#192</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdepim/pulls/193">TDE/tdepim#193</ulink>)</para></listitem>
+    <listitem><para>add support for Python 3.15 (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/sip4-tqt/issues/41">TDE/sip4-tqt#41</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/sip4-tqt/pulls/42">TDE/sip4-tqt#42</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/pytqt/pulls/44">TDE/pytqt#44</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/pytqt/pulls/45">TDE/pytqt#45</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/pytdeextensions/issues/28">TDE/pytdeextensions#28</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/pytdeextensions/pulls/29">TDE/pytdeextensions#29</ulink>)</para></listitem>
+    <listitem><para>add support for OpenSSL 4 and increase minimum version to OpenSSL 1.1 (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tqca/pulls/14">TDE/tqca#14</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/452">TDE/tdelibs#452</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/453">TDE/tdelibs#453</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/smartcardauth/pulls/12">TDE/smartcardauth#12</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/smartcardauth/pulls/13">TDE/smartcardauth#13</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kvirc/pulls/91">TDE/kvirc#91</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kvirc/pulls/92">TDE/kvirc#92</ulink>)</para></listitem>
+    <listitem><para>general renames, code improvements, obsolete code removal (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/255">TDE/tde#255</ulink>)</para></listitem>
+  </itemizedlist>
+</sect2>
+
+<sect2 id="release-notes-r14.1.7-bug-fixes">
+<title>Bug fixes</title>
+  <itemizedlist>
+    <listitem><para>tqt: fix wrong usage of mutex that could cause possible data race in meta objects (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tqt/issues/282">TDE/tqt#282</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tqt/pulls/288">TDE/tqt#288</ulink>)</para></listitem>
+    <listitem><para>tqt: fix incorrect width of multiple vertical panels on hi-resolution displays (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/issues/361">TDE/tdelibs#361</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tqt/pulls/292">TDE/tqt#292</ulink>)</para></listitem>
+    <listitem><para>kdesktop: temporarily fix issue with menu not being shown after resuming from suspend state (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/811">TDE/tdebase#811</ulink>)</para></listitem>
+    <listitem><para>twin: fix Kicker panel hiding animations (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/176">TDE/tde#176</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/751">TDE/tdebase#751</ulink>)</para></listitem>
+    <listitem><para>twin: fix screen index validation (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/800">TDE/tdebase#800</ulink>)</para></listitem>
+    <listitem><para>twin: report one screen when Xinerama is disabled (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/802">TDE/tdebase#802</ulink>)</para></listitem>
+    <listitem><para>digikam: fix installation of digikam-camera as executable (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/digikam/issues/62">TDE/digikam#62</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/digikam/pulls/63">TDE/digikam#63</ulink>)</para></listitem>
+    <listitem><para>kvirc: fix date visualization in the log viewer (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kvirc/issues/73">TDE/kvirc#73</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kvirc/pulls/82">TDE/kvirc#82</ulink>)</para></listitem>
+    <listitem><para>kvirc: fix crash when cascading windows (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kvirc/issues/68">TDE/kvirc#68</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kvirc/pulls/86">TDE/kvirc#86</ulink>)</para></listitem>
+    <listitem><para>konsole: fix scrolling to first line and size of history (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/arts/issues/15">TDE/arts#15</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/746">TDE/tdebase#746</ulink>)</para></listitem>
+    <listitem><para>konsole: fix parsing of OSC sequences containing the digit '9' (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/744">TDE/tdebase#744</ulink>)</para></listitem>
+    <listitem><para>konsole: fix multiline scroll up (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/792">TDE/tdebase#792</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/793">TDE/tdebase#793</ulink>)</para></listitem>
+    <listitem><para>kpdf: fix issue with printing when special characters are present in the document title (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/158">TDE/tdegraphics#158</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/160">TDE/tdegraphics#160</ulink>)</para></listitem>
+    <listitem><para>kpdf: fix rendering of some AES-encrypted pdfs which was failing with 'Bogus memory allocation size' error (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/49">TDE/tdegraphics#49</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/184">TDE/tdegraphics#184</ulink>)</para></listitem>
+    <listitem><para>kpdf: prevent SEGV caused by invalid Type1C font dictionary access (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/189">TDE/tdegraphics#189</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/191">TDE/tdegraphics#191</ulink>)</para></listitem>
+    <listitem><para>kuickshow: fix incorrect visualization when saving a modified image over itself (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/164">TDE/tdegraphics#164</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/166">TDE/tdegraphics#166</ulink>)</para></listitem>
+    <listitem><para>kuickshow: fix bugs related to color modifiers application (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/167">TDE/tdegraphics#167</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/issues/168">TDE/tdegraphics#168</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/169">TDE/tdegraphics#169</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/170">TDE/tdegraphics#170</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/172">TDE/tdegraphics#172</ulink>)</para></listitem>
+    <listitem><para>kuickshow: fix image leaking with consecutive zooming and smooth scaling (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdegraphics/pulls/171">TDE/tdegraphics#171</ulink>)</para></listitem>
+    <listitem><para>krusader: fix building with JavaScript enabled (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/issues/67">TDE/krusader#67</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/pulls/68">TDE/krusader#68</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/pulls/69">TDE/krusader#69</ulink>)</para></listitem>
+    <listitem><para>krusader: fix bzip2 archive detection (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/issues/3">TDE/krusader#3</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/pulls/71">TDE/krusader#71</ulink>)</para></listitem>
+    <listitem><para>krusader: fix issue which prevented compressed files from being opened (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/issues/56">TDE/krusader#56</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/pulls/70">TDE/krusader#70</ulink>)</para></listitem>
+    <listitem><para>kate: fix crash when creating a new session and sessions are not being saved (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/770">TDE/tdebase#770</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/pulls/771">TDE/tdebase#771</ulink>)</para></listitem>
+    <listitem><para>dbus-1-tqt: fix 100% CPU usage caused by recursive dispatch call (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/xdg-desktop-portal-tde/issues/3">TDE/xdg-desktop-portal-tde#3</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/dbus-1-tqt/pulls/49">TDE/dbus-1-tqt#49</ulink>)</para></listitem>
+    <listitem><para>kopete: fix crash after SSL connection failure (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdenetwork/pulls/123">TDE/tdenetwork#123</ulink>)</para></listitem>
+    <listitem><para>ksim: avoid crash when libsensors fails to load (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/issues/119">TDE/tdeutils#119</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/130">TDE/tdeutils#130</ulink>)</para></listitem>
+    <listitem><para>ark: fix recursive RAR file addition (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/132">TDE/tdeutils#132</ulink>)</para></listitem>
+    <listitem><para>ark: fix RAR 7 archive listing (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/137">TDE/tdeutils#137</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/139">TDE/tdeutils#139</ulink>)</para></listitem>
+    <listitem><para>ark: fix duplicate entries when updating TAR archives (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/136">TDE/tdeutils#136</ulink>)</para></listitem>
+    <listitem><para>ark: fix archive format selection in save dialog (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/3">TDE/tdebase#3</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdeutils/pulls/134">TDE/tdeutils#134</ulink>)</para></listitem>
+    <listitem><para>korganizer: fix propagation of category changes to a TODO being edited (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdepim/pulls/196">TDE/tdepim#196</ulink>)</para></listitem>
+    <listitem><para>kmail: stop mail checks for removed accounts (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdepim/pulls/197">TDE/tdepim#197</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdepim/pulls/198">TDE/tdepim#198</ulink>)</para></listitem>
+    <listitem><para>arts: fix artsd crash on login (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdebase/issues/753">TDE/tdebase#753</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/arts/pulls/39">TDE/arts#39</ulink>)</para></listitem>
+    <listitem><para>kaffeine: fix mute icon state when using Xine backend (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kaffeine/pulls/49">TDE/kaffeine#49</ulink>)</para></listitem>
+    <listitem><para>tdelibs tdehw: fix RAM exhaustion when reading lxcfs's /proc/cpuinfo data (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/issues/414">TDE/tdelibs#414</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tdelibs/pulls/451">TDE/tdelibs#451</ulink>)</para></listitem>
+  </itemizedlist>
+</sect2>
+
+<sect2 id="release-notes-r14.1.7-distro-support">
+<title>Distro support</title>
+  <itemizedlist>
+    <listitem><para>ubuntu: drop Oracular and add Stonking support (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde-packaging/pulls/585">TDE/tde-packaging#585</ulink>)</para></listitem>
+    <listitem><para>fedora: drop version 42 and add version 44</para></listitem>
+    <listitem><para>mageia: drop version 9 and add version 10</para></listitem>
+    <listitem><para>opensuse: drop version 15.6</para></listitem>
+  </itemizedlist>
+</sect2>
+
+<sect2 id="release-notes-r14.1.7-cmake-conversions">
+<title>CMake conversions</title>
+  <itemizedlist>
+    <listitem><para>kipi-plugins (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kipi-plugins/pulls/37">TDE/kipi-plugins#37</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kipi-plugins/pulls/38">TDE/kipi-plugins#38</ulink>, <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kipi-plugins/pulls/39">TDE/kipi-plugins#39</ulink>)</para></listitem>
+  </itemizedlist>
+</sect2>
+
+<sect2 id="release-notes-r14.1.7-dropped-autotools-support">
+<title>Dropped autotools support</title>
+  <itemizedlist>
+    <listitem><para>krusader (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/krusader/pulls/63">TDE/krusader#63</ulink>)</para></listitem>
+    <listitem><para>kvirc (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/kvirc/pulls/80">TDE/kvirc#80</ulink>)</para></listitem>
+  </itemizedlist>
+</sect2>
+
+<sect2 id="release-notes-r14.1.7-info-developers">
+<title>Info for developers/packagers</title>
+  <itemizedlist>
+    <listitem><para>extra-dependencies: removed imlib1 source code (<ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/extra-dependencies/pulls/55">TDE/extra-dependencies#55</ulink>)</para></listitem>
+  </itemizedlist>
+</sect2>
+
+<sect2 id="release-notes-r14.1.7-additional-info">
+<title>Additional info</title>
+  <itemizedlist>
+    <listitem><para><ulink url="https://wiki.trinitydesktop.org/Release_Notes_For_R14.1.7">Full release notes</ulink> on TDE wiki</para></listitem>
+    <listitem><para><ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/253">These release notes</ulink> on TGW</para></listitem>
+    <listitem><para>TGW full <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/254">issue and PR list</ulink>, by module</para></listitem>
+    <listitem><para>Detailed commit <ulink url="https://wiki.trinitydesktop.org/Changelog_For_R14.1.7">change log</ulink></para></listitem>
+  </itemizedlist>
+</sect2>
 
 </sect1>

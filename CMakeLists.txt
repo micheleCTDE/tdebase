@@ -183,6 +183,7 @@ option( BUILD_KONQUEROR "Build konqueror" ${BUILD_ALL} )
 option( BUILD_TDEIOSLAVES "Build tdeioslaves" ${BUILD_ALL} )
 option( BUILD_KICKER "Build kicker" ${BUILD_ALL} )
 option( BUILD_KDESKTOP "Build kdesktop" ${BUILD_ALL} )
+option( BUILD_KDESKTOP_TESTS "Build kdesktop tests" OFF )
 option( BUILD_KONSOLE "Build konsole" ${BUILD_ALL} )
 option( BUILD_KLIPPER "Build klipper" ${BUILD_ALL} )
 option( BUILD_KMENUEDIT "Build kmenuedit" ${BUILD_ALL} )
@@ -221,6 +222,13 @@ option( BUILD_KROOTBACKING "Build krootbacking"  ${BUILD_ALL} )
 option( BUILD_TQT3INTEGRATION "Build tqt3integration"  ${BUILD_ALL} )
 option( BUILD_CRASHTEST "Build crash test program"  ${BUILD_ALL} )
 option( BUILD_PROFILE_SHUTDOWN "Build ksmserver shutdown debugging timing markers"  OFF )
+
+if( BUILD_KDESKTOP_TESTS )
+  if( NOT BUILD_KDESKTOP )
+    message( FATAL_ERROR "BUILD_KDESKTOP_TESTS requires BUILD_KDESKTOP." )
+  endif( NOT BUILD_KDESKTOP )
+  enable_testing( )
+endif( BUILD_KDESKTOP_TESTS )
 
 
 ##### set PKG_CONFIG_PATH #######################

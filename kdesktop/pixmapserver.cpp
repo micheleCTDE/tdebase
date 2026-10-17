@@ -119,6 +119,55 @@ void KPixmapServer::remove(TQString name)
 }
 
 
+bool KPixmapServer::releaseActiveRequest(Window requestor, Atom property)
+{
+    ActiveRequestIterator request = m_Active.find(requestor);
+    if (request == m_Active.end())
+	return false;
+
+    ActivePropertyIterator active = request.data().find(property);
+    if (active == request.data().end())
+	return false;
+
+    HANDLE handle = active.data();
+    request.data().remove(active);
+    if (request.data().isEmpty())
+	m_Active.remove(request);
+
+    DataIterator data = m_Data.find(handle);
+    assert(data != m_Data.end());
+    assert(data.data().usecount > 0);
+    data.data().usecount--;
+    if (!data.data().usecount && !data.data().refcount)
+    {
+	delete data.data().pixmap;
+	m_Data.remove(data);
+    }
+
+    return true;
+}
+
+
+bool KPixmapServer::releaseActiveRequests(Window requestor)
+{
+    ActiveRequestIterator active = m_Active.find(requestor);
+    if (active == m_Active.end())
+	return false;
+
+    while (!active.data().isEmpty())
+    {
+	ActivePropertyIterator property = active.data().begin();
+	Atom propertyAtom = property.key();
+	releaseActiveRequest(requestor, propertyAtom);
+	active = m_Active.find(requestor);
+	if (active == m_Active.end())
+	    break;
+    }
+
+    return true;
+}
+
+
 TQStringList KPixmapServer::list()
 {
     TQStringList lst;
@@ -173,8 +222,10 @@ bool KPixmapServer::x11Event(XEvent *event)
 	    return true;
 	}
 
-	// Check if there is no transaction in progress to the same property
-	if (m_Active.contains(ev->property)) 
+	// A property is scoped to its requestor window. Do not allow a second
+	// conversion to replace the property while its first transfer is active.
+	ActiveRequestIterator active = m_Active.find(ev->requestor);
+	if (active != m_Active.end() && active.data().contains(ev->property))
 	{
 	    kdDebug(1204) << ID << "selection is busy.\n";
 	    XSendEvent(tqt_xdisplay(), ev->requestor, false, 0, &reply);
@@ -192,15 +243,23 @@ bool KPixmapServer::x11Event(XEvent *event)
 
 	kdDebug(1204) << ID << "request for " << si.name << "\n";
 
+	// Track property completion and requestor destruction. Preserve other
+	// event selections made by this X connection for the same window.
+	XWindowAttributes attributes;
+	if (!XGetWindowAttributes(tqt_xdisplay(), ev->requestor, &attributes))
+	    return true;
+	XSelectInput(tqt_xdisplay(), ev->requestor,
+		attributes.your_event_mask | PropertyChangeMask | StructureNotifyMask);
+	// Synchronize with X before recording the reference. This also detects a
+	// requestor destroyed between the attribute query and event selection.
+	if (!XGetWindowAttributes(tqt_xdisplay(), ev->requestor, &attributes))
+	    return true;
+
 	// All OK: pass the pixmap handle.
+	it2.data().usecount++;
+	m_Active[ev->requestor][ev->property] = si.handle;
 	XChangeProperty(tqt_xdisplay(), ev->requestor, ev->property, pixmap,
 		32, PropModeReplace, (unsigned char *) &si.handle, 1);
-	it2.data().usecount++;
-	m_Active[ev->property] = si.handle;
-
-	// Request PropertyNotify events for the target window
-	// XXX: The target window better not be handled by us!
-	XSelectInput(tqt_xdisplay(), ev->requestor, PropertyChangeMask);
 
 	// Acknowledge to the client and return
 	reply.xselection.property = ev->property;
@@ -215,22 +274,21 @@ bool KPixmapServer::x11Event(XEvent *event)
     if (event->type == PropertyNotify) 
     {
 	XPropertyEvent *ev = &event->xproperty;
-
-	AtomIterator it = m_Active.find(ev->atom);
-	if (it == m_Active.end())
+	if (ev->send_event || ev->state != PropertyDelete)
 	    return false;
-	HANDLE handle = it.data();
-	m_Active.remove(it);
 
-	DataIterator it2 = m_Data.find(handle);
-	assert(it2 != m_Data.end());
-	it2.data().usecount--;
-	if (!it2.data().usecount && !it2.data().refcount) 
-	{
-	    delete it2.data().pixmap;
-	    m_Data.remove(it2);
-	}
-	return true;
+	return releaseActiveRequest(ev->window, ev->atom);
+    }
+
+    // A destroyed requestor can no longer delete its property. Release every
+    // transfer still associated with that window; later property events are
+    // harmless because the active entries have already been removed.
+    if (event->type == DestroyNotify)
+    {
+	XDestroyWindowEvent *ev = &event->xdestroywindow;
+	if (ev->send_event)
+	    return false;
+	return releaseActiveRequests(ev->window);
     }
         
     // Handle SelectionClear events.

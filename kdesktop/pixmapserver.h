@@ -107,17 +107,22 @@ protected:
     bool x11Event(XEvent *);
 
 private:
+    bool releaseActiveRequest(Window requestor, Atom property);
+    bool releaseActiveRequests(Window requestor);
+
     Atom pixmap;
 
     TQMap<TQString,KPixmapInode> m_Names;
     TQMap<Atom,TDESelectionInode> m_Selections;
     TQMap<HANDLE,KPixmapData> m_Data;
-    TQMap<Atom,HANDLE> m_Active;
+    typedef TQMap<Atom,HANDLE> ActivePropertyMap;
+    TQMap<Window,ActivePropertyMap> m_Active;
 
     typedef TQMap<TQString,KPixmapInode>::Iterator NameIterator;
     typedef TQMap<Atom,TDESelectionInode>::Iterator SelectionIterator;
     typedef TQMap<HANDLE,KPixmapData>::Iterator DataIterator;
-    typedef TQMap<Atom,HANDLE>::Iterator AtomIterator;
+    typedef TQMap<Window,ActivePropertyMap>::Iterator ActiveRequestIterator;
+    typedef ActivePropertyMap::Iterator ActivePropertyIterator;
 };
 
 

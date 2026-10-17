@@ -42,6 +42,10 @@ link_directories(
   ${DBUS_1_TQT_LIBRARY_DIRS}
 )
 
+if( BUILD_KDESKTOP_TESTS )
+  add_subdirectory( tests )
+endif( BUILD_KDESKTOP_TESTS )
+
 
 ##### headers ###################################
 

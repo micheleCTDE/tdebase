@@ -186,6 +186,24 @@ mForceContinualLockDisplayTimer->stop(); \
 trinity_desktop_lock_autohide_lockdlg = true; \
 mHackDelayStartupTimer->stop();
 
+class ControlPipeHandlerThread : public TQEventLoopThread
+{
+public:
+	explicit ControlPipeHandlerThread(ControlPipeHandlerObject *handler)
+		: mHandler(handler)
+	{
+	}
+
+protected:
+	void run() override
+	{
+		mHandler->run();
+	}
+
+private:
+	ControlPipeHandlerObject *mHandler;
+};
+
 //===========================================================================
 //
 // Screen saver handling process.  Handles screensaver window,
@@ -429,19 +447,12 @@ void LockProcess::init(bool child, bool useBlankOnly)
 
 	configure();
 
-	mControlPipeHandlerThread = new TQEventLoopThread();
 	mControlPipeHandler = new ControlPipeHandlerObject();
 	mControlPipeHandler->mParent = this;
+	mControlPipeHandlerThread = new ControlPipeHandlerThread(mControlPipeHandler);
 	mControlPipeHandler->moveToThread(mControlPipeHandlerThread);
 	TQObject::connect(mControlPipeHandler, TQ_SIGNAL(processCommand(TQString)), this, TQ_SLOT(processInputPipeCommand(TQString)));
-	TQTimer::singleShot(0, mControlPipeHandler, TQ_SLOT(run()));
 	mControlPipeHandlerThread->start();
-	// If the lock process terminates before 'mControlPipeHandler::run()' has been called, the
-	// 'mControlPipeHandlerThread' thread would not terminate and the lock process would have a
-	// dirty exit, potentially leaving 'kdesktop' in a dirty state that prevents the lock from
-	// working correctly till 'kdesktop' is killed and restarted. By forcing a call to 'processEvents()'
-	// we make sure to handle pending timer events and execute the required call
-	tdeApp->processEvents();
 }
 
 static int signal_pipe[2];
@@ -2968,18 +2979,35 @@ void LockProcess::saverReady() {
 //
 ControlPipeHandlerObject::ControlPipeHandlerObject() : TQObject() {
 	mParent = nullptr;
-	mRunning = false;
-	mTerminate = false;
-	mThreadID = 0L;
+	mTerminate.store(false);
+	mWakePipe[0] = -1;
+	mWakePipe[1] = -1;
+	if (pipe(mWakePipe) == 0) {
+		for (int i = 0; i < 2; ++i) {
+			int statusFlags = fcntl(mWakePipe[i], F_GETFL, 0);
+			int descriptorFlags = fcntl(mWakePipe[i], F_GETFD, 0);
+			if (statusFlags < 0 || descriptorFlags < 0 ||
+			    fcntl(mWakePipe[i], F_SETFL, statusFlags | O_NONBLOCK) < 0 ||
+			    fcntl(mWakePipe[i], F_SETFD, descriptorFlags | FD_CLOEXEC) < 0) {
+				close(mWakePipe[0]);
+				close(mWakePipe[1]);
+				mWakePipe[0] = -1;
+				mWakePipe[1] = -1;
+				break;
+			}
+		}
+	}
 }
 
 ControlPipeHandlerObject::~ControlPipeHandlerObject() {
-	//
+	if (mWakePipe[0] >= 0) close(mWakePipe[0]);
+	if (mWakePipe[1] >= 0) close(mWakePipe[1]);
 }
 
 void ControlPipeHandlerObject::run(void) {
-	mThreadID = pthread_self();
-	mRunning = true;
+	if (mWakePipe[0] < 0 || mTerminate.load()) {
+		return;
+	}
 
 	sigset_t new_mask;
 	sigemptyset(&new_mask);
@@ -2992,8 +3020,6 @@ void ControlPipeHandlerObject::run(void) {
 
 	if (display_number < 0) {
 		printf("[kdesktop_lock] Warning: unable to create control socket. Interactive logon modules may not function properly.\n");
-		mRunning = false;
-		TQApplication::eventLoop()->exit(-1);
 		return;
 	}
 
@@ -3023,27 +3049,33 @@ void ControlPipeHandlerObject::run(void) {
 
 	if (!mParent->mPipeOpen) {
 		printf("[kdesktop_lock] Warning: unable to create control socket '%s'. Interactive logon modules may not function properly.\n", fifo_file);
-		mRunning = false;
-		TQApplication::eventLoop()->exit(-1);
 		return;
 	}
 
 	int numread;
 	int retval;
-	fd_set rfds;
-	FD_ZERO(&rfds);
-	FD_SET(mParent->mPipe_fd, &rfds);
 	TQByteArray readbuf(128);
 
-	while (mParent->mPipeOpen && !mTerminate) {
+	while (mParent->mPipeOpen && !mTerminate.load()) {
 		TQString inputcommand = "";
+		fd_set rfds;
+		FD_ZERO(&rfds);
+		FD_SET(mWakePipe[0], &rfds);
+		FD_SET(mParent->mPipe_fd, &rfds);
+		int maxfd = (mWakePipe[0] > mParent->mPipe_fd) ? mWakePipe[0] : mParent->mPipe_fd;
 
-		// Wait for mParent->mPipe_fd to receive input
-		retval = select(mParent->mPipe_fd + 1, &rfds, NULL, NULL, NULL);
+		// Wait for a shutdown request or control-pipe input.
+		retval = select(maxfd + 1, &rfds, NULL, NULL, NULL);
 		if (retval < 0) {
-			// ERROR
+			if (errno == EINTR) continue;
+			break;
 		}
-		else if (retval) {
+		if (FD_ISSET(mWakePipe[0], &rfds)) {
+			char wakeBytes[32];
+			while (read(mWakePipe[0], wakeBytes, sizeof(wakeBytes)) > 0) { }
+			break;
+		}
+		if (FD_ISSET(mParent->mPipe_fd, &rfds)) {
 			// New data is available
 			readbuf[0]=' ';
 			numread = read(mParent->mPipe_fd, readbuf.data(), 128);
@@ -3055,16 +3087,17 @@ void ControlPipeHandlerObject::run(void) {
 		}
 	}
 
-	mRunning = false;
-	TQApplication::eventLoop()->exit(0);
-	return;
 }
 
 void ControlPipeHandlerObject::terminateThread() {
-	if (mRunning) {
-		mTerminate = true;
-		pthread_kill(mThreadID, SIGUSR1);
-	}
+	mTerminate.store(true);
+	if (mWakePipe[1] < 0) return;
+
+	char wakeByte = 1;
+	ssize_t written;
+	do {
+		written = write(mWakePipe[1], &wakeByte, sizeof(wakeByte));
+	} while (written < 0 && errno == EINTR);
 }
 
 #include "lockprocess.moc"

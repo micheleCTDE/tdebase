@@ -23,6 +23,8 @@
 #include <tqdatetime.h>
 #include <tqthread.h>
 
+#include <atomic>
+
 #include <X11/Xlib.h>
 
 class KLibrary;
@@ -69,9 +71,8 @@ class ControlPipeHandlerObject : public TQObject
 		LockProcess* mParent;
 
 	private:
-		bool mRunning;
-		bool mTerminate;
-		pthread_t mThreadID;
+		std::atomic<bool> mTerminate;
+		int mWakePipe[2];
 };
 
 //===========================================================================

@@ -903,6 +903,9 @@ void LockProcess::createSaverWindow()
 					break;
 				}
 			}
+			if (fbc) {
+				XFree(fbc);
+			}
 			if (flags & CWColormap) {
 				break;
 			}

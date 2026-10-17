@@ -966,8 +966,14 @@ void Client::leaveNotifyEvent( XCrossingEvent* e )
 #define XCapL KKeyNative::modXLock()
 #define XNumL KKeyNative::modXNumLock()
 #define XScrL KKeyNative::modXScrollLock()
-void Client::grabButton( int modifier )
+void Client::grabButton( int modifier, int button )
     {
+    if( modifier == AnyModifier )
+        {
+        XGrabButton( tqt_xdisplay(), button, AnyModifier, wrapperId(), False,
+            ButtonPressMask, GrabModeSync, GrabModeAsync, None, None );
+        return;
+        }
     unsigned int mods[ 8 ] =
         {
         0, XCapL, XNumL, XNumL | XCapL,
@@ -977,7 +983,7 @@ void Client::grabButton( int modifier )
     for( int i = 0;
          i < 8;
          ++i )
-        XGrabButton( tqt_xdisplay(), AnyButton,
+        XGrabButton( tqt_xdisplay(), button,
             modifier | mods[ i ],
             wrapperId(),  false, ButtonPressMask,
             GrabModeSync, GrabModeAsync, None, None );
@@ -1015,16 +1021,43 @@ void Client::updateMouseGrab()
         // keep grab for the simple click without modifiers if needed (see below)
         bool not_obscured = workspace()->topClientOnDesktop( workspace()->currentDesktop(), true, false ) == this;
         if( !( !options->clickRaise || not_obscured ))
-            grabButton( None );
+            {
+            grabButton( None, Button1 );
+            grabButton( None, Button2 );
+            grabButton( None, Button3 );
+            }
         return;
         }
     if( isActive() && !workspace()->forcedGlobalMouseGrab()) // see Workspace::establishTabBoxGrab()
         {
-        // first grab all modifier combinations
-        XGrabButton(tqt_xdisplay(), AnyButton, AnyModifier, wrapperId(), False,
-            ButtonPressMask,
-            GrabModeSync, GrabModeAsync,
-            None, None );
+        XUngrabButton( tqt_xdisplay(), AnyButton, AnyModifier, wrapperId());
+        // Keep grabs for mouse commands and the configured modifier-based wheel shortcut.
+        grabButton( AnyModifier, Button1 );
+        grabButton( AnyModifier, Button2 );
+        grabButton( AnyModifier, Button3 );
+        unsigned int keyModX = options->keyCmdAllModKey() == TQt::Key_Meta ?
+            KKeyNative::modX(KKey::WIN) : KKeyNative::modX(KKey::ALT);
+        unsigned int accelMask = KKeyNative::accelModMaskX();
+        if( keyModX != 0 && ( keyModX & accelMask ) == keyModX )
+            {
+            // Grab only modifier combinations accepted by the wheel-action
+            // predicate below. Bits outside accelModMaskX() do not affect
+            // that predicate, so include every such bit combination.
+            unsigned int ignoredModifiers = ( ShiftMask | LockMask | ControlMask
+                | Mod1Mask | Mod2Mask | Mod3Mask | Mod4Mask | Mod5Mask ) & ~accelMask;
+            unsigned int extraModifiers = ignoredModifiers;
+            while( true )
+                {
+                unsigned int modifiers = keyModX | extraModifiers;
+                XGrabButton( tqt_xdisplay(), Button4, modifiers, wrapperId(),
+                    False, ButtonPressMask, GrabModeSync, GrabModeAsync, None, None );
+                XGrabButton( tqt_xdisplay(), Button5, modifiers, wrapperId(),
+                    False, ButtonPressMask, GrabModeSync, GrabModeAsync, None, None );
+                if( extraModifiers == 0 )
+                    break;
+                extraModifiers = ( extraModifiers - 1 ) & ignoredModifiers;
+                }
+            }
         // remove the grab for no modifiers only if the window
         // is unobscured or if the user doesn't want click raise
         // (it is unobscured if it the topmost in the unconstrained stacking order, i.e. it is
@@ -1033,7 +1066,11 @@ void Client::updateMouseGrab()
         if( !options->clickRaise || not_obscured )
             ungrabButton( None );
         else
-            grabButton( None );
+            {
+            grabButton( None, Button1 );
+            grabButton( None, Button2 );
+            grabButton( None, Button3 );
+            }
         ungrabButton( ShiftMask );
         ungrabButton( ControlMask );
         ungrabButton( ControlMask | ShiftMask );

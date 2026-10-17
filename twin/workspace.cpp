@@ -1040,6 +1040,10 @@ void Workspace::slotReconfigure()
 
     TDEGlobal::config()->reparseConfiguration();
     unsigned long changed = options->updateSettings();
+    for( ClientList::ConstIterator it = clients.begin();
+            it != clients.end();
+            ++it )
+        (*it)->updateMouseGrab();
     tab_box->reconfigure();
     popupinfo->reconfigure();
     initPositioning->reinitCascading( 0 );

@@ -184,7 +184,7 @@ private:
 			   TDEApplication::ShutdownMode sdmode,
 			   TQString bootOption = TQString::null );
 
-    void suspendInternal(int state);
+    bool suspendInternal(int state);
 
     void performLegacySessionSave();
     void storeLegacySession( TDEConfig* config );

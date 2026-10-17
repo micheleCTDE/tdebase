@@ -193,6 +193,7 @@ mHackDelayStartupTimer->stop();
 //
 LockProcess::LockProcess()
 	: TQWidget(0L, "saver window", ((WFlags)(WStyle_StaysOnTop|WStyle_Customize|WStyle_NoBorder))),
+	mLocked(false),
 	mOpenGLVisual(0),
 	mParent(0),
 	mShowLockDateTime(false),
@@ -581,9 +582,12 @@ bool LockProcess::lock()
 		// selecting "lock screen", that looks really untidy.
 		mBusy = true;
 		if (startLock()) {
+			// Readiness must not be reported before authentication is active.
+			saverReadyIfNeeded();
 			TQTimer::singleShot(1000, this, TQ_SLOT(slotDeadTimePassed()));
 			return true;
 		}
+		m_notifyReadyRequested = false;
 		stopSaver();
 		mBusy = false;
 	}
@@ -1330,7 +1334,7 @@ void LockProcess::setTransparentBackgroundARGB()
 
 void LockProcess::saverReadyIfNeeded()
 {
-	if (m_notifyReadyRequested) {
+	if (m_notifyReadyRequested && mLocked) {
 		// Make sure the desktop is hidden before notifying the desktop that the saver is running
 		m_notifyReadyRequested = false;
 		saverReady();
@@ -1392,9 +1396,8 @@ bool LockProcess::startSaver(bool notify_ready)
 		erase();
 
 		if (notify_ready) {
-			m_notifyReadyRequested = false;
-			saverReady();
-			fullyOnline();
+			m_notifyReadyRequested = true;
+			saverReadyIfNeeded();
 		}
 	}
 	else {

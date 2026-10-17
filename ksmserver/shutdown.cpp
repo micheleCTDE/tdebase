@@ -311,20 +311,29 @@ void KSMServer::shutdown( TDEApplication::ShutdownConfirm confirm,
     shutdownInternal( confirm, sdtype, sdmode );
 }
 
-void KSMServer::suspendInternal(int state)
+bool KSMServer::suspendInternal(int state)
 {
     if (m_lockOnResume) {
         TQCString replyType;
         TQByteArray replyData;
-        // Block here until lock is complete
-        // If this is not done the desktop of the locked session will be shown after suspend/hibernate until the lock fully engages!
-        tdeApp->dcopClient()->call("kdesktop", "KScreensaverIface", "lock()", TQCString(""), replyType, replyData);
+        if (!tdeApp->dcopClient()->call("kdesktop", "KScreensaverIface", "lockAndWait()",
+                                        TQByteArray(), replyType, replyData, false, 35000) ||
+            replyType != "bool") {
+            return false;
+        }
+        bool lockReady = false;
+        TQDataStream replyStream(replyData, IO_ReadOnly);
+        replyStream >> lockReady;
+        if (replyStream.atEnd() == false || !lockReady) {
+            return false;
+        }
     }
 
 #ifdef WITH_TDEHWLIB
     TDERootSystemDevice* rootDevice = hwDevices->rootSystemDevice();
     rootDevice->setPowerState((TDESystemPowerState::TDESystemPowerState)state);
 #endif
+    return true;
 }
 
 bool KSMServer::suspend(int stype)
@@ -341,32 +350,28 @@ bool KSMServer::suspend(int stype)
             case SuspendType::Freeze:
                 if (rootDevice->canFreeze() && !m_disableSuspend)
                 {
-                    suspendInternal(TDESystemPowerState::Freeze);
-                    return true;
+                    return suspendInternal(TDESystemPowerState::Freeze);
                 }
                 break;
 
             case SuspendType::Suspend:
                 if (rootDevice->canSuspend() && !m_disableSuspend)
                 {
-                    suspendInternal(TDESystemPowerState::Suspend);
-                    return true;
+                    return suspendInternal(TDESystemPowerState::Suspend);
                 }
                 break;
 
             case SuspendType::Hibernate:
                 if (rootDevice->canHibernate() && !m_disableHibernate)
                 {
-                    suspendInternal(TDESystemPowerState::Hibernate);
-                    return true;
+                    return suspendInternal(TDESystemPowerState::Hibernate);
                 }
                 break;
 
             case SuspendType::HybridSuspend:
                 if (rootDevice->canHybridSuspend() && !m_disableSuspend && !m_disableHibernate)
                 {
-                    suspendInternal(TDESystemPowerState::HybridSuspend);
-                    return true;
+                    return suspendInternal(TDESystemPowerState::HybridSuspend);
                 }
                 break;
         }

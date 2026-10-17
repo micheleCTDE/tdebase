@@ -8,6 +8,7 @@
 #define __LOCKENG_H__
 
 #include <tqthread.h>
+#include <tqtimer.h>
 #include <tdeprocess.h>
 #include <tqvaluevector.h>
 #include "KScreensaverIface.h"
@@ -72,6 +73,7 @@ public:
 	 * Lock the screen
 	 */
 	virtual void lock();
+	virtual bool lockAndWait();
 
 	/**
 	 * Save the screen
@@ -144,7 +146,7 @@ private slots:
 	// in 'SaverEngineEventHandler' to complete the remaining X11 part of the actions
 	void activateSaverOrLockGUI();
 	void lockProcessFullyActivatedGUI();
-	void lockScreenGUI();
+	void lockActivationFailed();
 	void stopLockProcessGUI();
 
 private:
@@ -154,7 +156,7 @@ private:
 	void onDBusServiceUnregistered(const TQString&);
 
 protected:
-	void processLockTransactions();
+	void processLockTransactions(bool success);
 	xautolock_corner_t applyManualSettings(int);
 
 protected:
@@ -170,6 +172,8 @@ protected:
 	int mXExposures;
 
 	TQValueVector< DCOPClientTransaction* > mLockTransactions;
+	TQTimer *mLockReplyTimeout;
+	bool mLockProtectionReady;
 
 public:
 	bool mBlankOnly;  // only use the blanker, not the defined saver // protected

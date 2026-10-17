@@ -86,6 +86,8 @@ static void sigttin_handler(int)
 SaverEngine::SaverEngine()
 	: TQObject(),
 	  KScreensaverIface(),
+	  mLockReplyTimeout(nullptr),
+	  mLockProtectionReady(false),
 	  mBlankOnly(false),
 	  mNewVTAfterLockEngage(false),
 	  mValidCryptoCardInserted(false),
@@ -131,6 +133,8 @@ SaverEngine::SaverEngine()
 
 	mXAutoLock = nullptr;
 	mEnabled = false;
+	mLockReplyTimeout = new TQTimer(this);
+	connect(mLockReplyTimeout, TQ_SIGNAL(timeout()), this, TQ_SLOT(lockActivationFailed()));
 
 	configure();
 
@@ -261,6 +265,33 @@ void SaverEngine::lock()
 	lockScreen(true);
 }
 
+bool SaverEngine::lockAndWait()
+{
+	if (mValidCryptoCardInserted)
+	{
+		return false;
+	}
+	SaverState state = m_saverEngineEventHandler->getState();
+	if (mLockProtectionReady && (state == SaverState::Engaging || state == SaverState::Saving))
+	{
+		return true;
+	}
+	mLockProtectionReady = false;
+
+	DCOPClientTransaction *trans = tdeApp->dcopClient()->beginTransaction();
+	if (!trans)
+	{
+		return false;
+	}
+	mLockTransactions.append(trans);
+	if (mLockTransactions.size() == 1)
+	{
+		mLockReplyTimeout->start(30000, true);
+		lockScreen(true);
+	}
+	return false;
+}
+
 void SaverEngine::lockScreen(bool dcop)
 {
 	if (mValidCryptoCardInserted)
@@ -271,36 +302,43 @@ void SaverEngine::lockScreen(bool dcop)
 	emit lockScreenSignal(dcop);
 }
 
-void SaverEngine::lockScreenGUI()
+void SaverEngine::lockActivationFailed()
 {
-	DCOPClientTransaction *trans = tdeApp->dcopClient()->beginTransaction();
-	if (trans)
-	{
-		mLockTransactions.append(trans);
-	}
+	mLockProtectionReady = false;
+	processLockTransactions(false);
 }
 
-void SaverEngine::processLockTransactions()
+void SaverEngine::processLockTransactions(bool success)
 {
 	TQValueVector<DCOPClientTransaction*>::ConstIterator it = mLockTransactions.begin();
 	for (; it != mLockTransactions.end(); ++it)
 	{
-		TQCString replyType = "void";
+		TQCString replyType = "bool";
 		TQByteArray arr;
+		TQDataStream stream(arr, IO_WriteOnly);
+		stream << success;
 		tdeApp->dcopClient()->endTransaction(*it, replyType, arr);
 	}
 	mLockTransactions.clear();
+	if (mLockReplyTimeout)
+	{
+		mLockReplyTimeout->stop();
+	}
 }
 
 void SaverEngine::saverLockReady()
 {
-	if (m_saverEngineEventHandler->getState() != SaverState::Engaging)
+	SaverState state = m_saverEngineEventHandler->getState();
+	if (state != SaverState::Engaging && state != SaverState::Saving)
 	{
 		kdDebug(1204) << "Got unexpected saverLockReady()" << endl;
+		lockActivationFailed();
+		return;
 	}
 
 	kdDebug(1204) << "Saver Lock Ready" << endl;
-	processLockTransactions();
+	mLockProtectionReady = true;
+	processLockTransactions(true);
 }
 
 // DCOP interface method
@@ -457,7 +495,7 @@ void SaverEngine::stopLockProcessGUI()
 		XForceScreenSaver(tqt_xdisplay(), ScreenSaverReset);
 		XSetScreenSaver(tqt_xdisplay(), mTimeout + 10, mXInterval, PreferBlanking, mXExposures);
 	}
-	processLockTransactions();
+	lockActivationFailed();
 
 	if (systemdSession && systemdSession->canSend())
 	{
@@ -761,6 +799,10 @@ void SaverEngineEventHandler::lockScreen(bool dcop)
 	if (m_lockProcessRestarting)
 	{
 		kdDebug(1204) << "SaverEngineEventHandler: lock process is restarting, can't handle lock request" << endl;
+		if (dcop)
+		{
+			TQTimer::singleShot(0, m_saverEngine, TQ_SLOT(lockActivationFailed()));
+		}
 		return;
 	}
 
@@ -771,12 +813,9 @@ void SaverEngineEventHandler::lockScreen(bool dcop)
 		// It takes a while for kdesktop_lock to start and lock the screen.
 		// Therefore delay the DCOP call until it tells kdesktop that the locking is in effect.
 		// This is done only for --forcelock .
-		if (ok && m_state != Saving)
+		if (!ok && dcop)
 		{
-			if (dcop)
-			{
-				TQTimer::singleShot(0, m_saverEngine, TQ_SLOT(lockScreenGUI()));
-			}
+			TQTimer::singleShot(0, m_saverEngine, TQ_SLOT(lockActivationFailed()));
 		}
 	}
 }

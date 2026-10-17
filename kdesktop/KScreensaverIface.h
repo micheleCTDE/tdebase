@@ -15,6 +15,9 @@ k_dcop:
   /** Lock the screen now even if the screensaver does not lock by default */
   virtual void lock() = 0;
 
+  /** Request a forced lock and wait for input protection to become active. */
+  virtual bool lockAndWait() = 0;
+
   /** Start the screensaver now. If the user has locking enabled, the screen is locked also */
   virtual void save() = 0;
 

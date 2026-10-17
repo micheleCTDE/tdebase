@@ -218,6 +218,7 @@ void restore_hidden_override_redirect_windows() {
 		Window win = *it;
 		XRaiseWindow(tqt_xdisplay(), win);
 	}
+	XFlush(tqt_xdisplay());
 }
 
 // -----------------------------------------------------------------------------

@@ -53,7 +53,7 @@
    We use a refreshing algorithm here that has been adoped from rxvt/kvt.
 
    By this, refreshing is driven by a timer, which is (re)started whenever
-   a new bunch of data to be interpreted by the emulation arives at `onRcvBlock'.
+   a new bunch of data to be interpreted by the emulation arives at `receiveData'.
    As soon as no more data arrive for `BULK_TIMEOUT' milliseconds, we trigger
    refresh. This rule suits both bulk display operation as done by curses as
    well as individual characters typed.
@@ -98,29 +98,29 @@ namespace Konsole
 */
 
 Emulation::Emulation(TEWidget* w)
-: gui(w),
-  scr(0),
-  connected(false),
-  listenToKeyPress(false),
-  metaKeyMode(false),
-  metaIsPressed(false),
+: m_gui(w),
+  m_currentScreen(0),
+  m_connected(false),
+  m_listenToKeyPress(false),
+  m_metaKeyMode(false),
+  m_metaIsPressed(false),
   m_codec(0),
-  decoder(0),
-  keytrans(0),
+  m_decoder(0),
+  m_keyTranslator(0),
   m_bracketedPasteMode(false),
   m_findPos(-1)
 {
 
-  screen[0] = new Screen(gui->Lines(),gui->Columns());
-  screen[1] = new Screen(gui->Lines(),gui->Columns());
-  scr = screen[0];
+  m_screen[0] = new Screen(m_gui->Lines(),m_gui->Columns());
+  m_screen[1] = new Screen(m_gui->Lines(),m_gui->Columns());
+  m_currentScreen = m_screen[0];
 
-  TQObject::connect(&bulk_timer1, TQ_SIGNAL(timeout()), this, TQ_SLOT(showBulk()) );
-  TQObject::connect(&bulk_timer2, TQ_SIGNAL(timeout()), this, TQ_SLOT(showBulk()) );
+  TQObject::connect(&m_bulk_timer1, TQ_SIGNAL(timeout()), this, TQ_SLOT(showBulk()) );
+  TQObject::connect(&m_bulk_timer2, TQ_SIGNAL(timeout()), this, TQ_SLOT(showBulk()) );
   TQObject::connect(this, TQ_SIGNAL(programBracketedPasteModeChanged(bool)),
                    this, TQ_SLOT(bracketedPasteModeChanged(bool)));
   connectGUI();
-  setKeymap(0); // Default keymap
+  setKeyBindings(0); // Default keyBindings
 }
 
 /*!
@@ -136,28 +136,28 @@ void Emulation::bracketedPasteModeChanged(bool bracketedPasteMode)
 
 void Emulation::connectGUI()
 {
-  TQObject::connect(gui,TQ_SIGNAL(changedHistoryCursor(int)),
+  TQObject::connect(m_gui,TQ_SIGNAL(changedHistoryCursor(int)),
                    this,TQ_SLOT(onHistoryCursorChange(int)));
-  TQObject::connect(gui,TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
+  TQObject::connect(m_gui,TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
                    this,TQ_SLOT(onKeyPress(TQKeyEvent*)));
-  TQObject::connect(gui,TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
+  TQObject::connect(m_gui,TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
                    this,TQ_SLOT(onKeyReleased(TQKeyEvent*)));
-  TQObject::connect(gui,TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
+  TQObject::connect(m_gui,TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
                    this,TQ_SLOT(onFocusIn(TQFocusEvent*)));
-  TQObject::connect(gui,TQ_SIGNAL(beginSelectionSignal(const int,const int,const bool)),
+  TQObject::connect(m_gui,TQ_SIGNAL(beginSelectionSignal(const int,const int,const bool)),
 		   this,TQ_SLOT(onSelectionBegin(const int,const int,const bool)) );
-  TQObject::connect(gui,TQ_SIGNAL(extendSelectionSignal(const int,const int)),
+  TQObject::connect(m_gui,TQ_SIGNAL(extendSelectionSignal(const int,const int)),
 		   this,TQ_SLOT(onSelectionExtend(const int,const int)) );
-  TQObject::connect(gui,TQ_SIGNAL(endSelectionSignal(const bool)),
+  TQObject::connect(m_gui,TQ_SIGNAL(endSelectionSignal(const bool)),
 		   this,TQ_SLOT(setSelection(const bool)) );
-  TQObject::connect(gui,TQ_SIGNAL(copySelectionSignal()),
+  TQObject::connect(m_gui,TQ_SIGNAL(copySelectionSignal()),
 		   this,TQ_SLOT(copySelection()) );
-  TQObject::connect(gui,TQ_SIGNAL(clearSelectionSignal()),
+  TQObject::connect(m_gui,TQ_SIGNAL(clearSelectionSignal()),
 		   this,TQ_SLOT(clearSelection()) );
-  TQObject::connect(gui,TQ_SIGNAL(isBusySelecting(bool)),
+  TQObject::connect(m_gui,TQ_SIGNAL(isBusySelecting(bool)),
 		   this,TQ_SLOT(isBusySelecting(bool)) );
-  TQObject::connect(gui,TQ_SIGNAL(testIsSelected(const int, const int, bool &)),
-		   this,TQ_SLOT(testIsSelected(const int, const int, bool &)) );
+  TQObject::connect(m_gui,TQ_SIGNAL(testIsSelected(const int, const int, bool &)),
+		   this,TQ_SLOT(checkIsSelected(const int, const int, bool &)) );
 }
 
 /*!
@@ -165,33 +165,33 @@ void Emulation::connectGUI()
 
 void Emulation::changeGUI(TEWidget* newgui)
 {
-  if (static_cast<TEWidget *>( gui )==newgui) return;
+  if (static_cast<TEWidget *>( m_gui )==newgui) return;
 
-  if ( gui ) {
-    TQObject::disconnect(gui,TQ_SIGNAL(changedHistoryCursor(int)),
+  if ( m_gui ) {
+    TQObject::disconnect(m_gui,TQ_SIGNAL(changedHistoryCursor(int)),
                      this,TQ_SLOT(onHistoryCursorChange(int)));
-    TQObject::disconnect(gui,TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
                      this,TQ_SLOT(onKeyPress(TQKeyEvent*)));
-    TQObject::disconnect(gui,TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
                      this,TQ_SLOT(onKeyReleased(TQKeyEvent*)));
-    TQObject::disconnect(gui,TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
                      this,TQ_SLOT(onFocusIn(TQFocusEvent*)));
-    TQObject::disconnect(gui,TQ_SIGNAL(beginSelectionSignal(const int,const int,const bool)),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(beginSelectionSignal(const int,const int,const bool)),
                      this,TQ_SLOT(onSelectionBegin(const int,const int,const bool)) );
-    TQObject::disconnect(gui,TQ_SIGNAL(extendSelectionSignal(const int,const int)),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(extendSelectionSignal(const int,const int)),
                      this,TQ_SLOT(onSelectionExtend(const int,const int)) );
-    TQObject::disconnect(gui,TQ_SIGNAL(endSelectionSignal(const bool)),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(endSelectionSignal(const bool)),
                      this,TQ_SLOT(setSelection(const bool)) );
-    TQObject::disconnect(gui,TQ_SIGNAL(copySelectionSignal()),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(copySelectionSignal()),
                      this,TQ_SLOT(copySelection()) );
-    TQObject::disconnect(gui,TQ_SIGNAL(clearSelectionSignal()),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(clearSelectionSignal()),
                      this,TQ_SLOT(clearSelection()) );
-    TQObject::disconnect(gui,TQ_SIGNAL(isBusySelecting(bool)),
+    TQObject::disconnect(m_gui,TQ_SIGNAL(isBusySelecting(bool)),
                      this,TQ_SLOT(isBusySelecting(bool)) );
-    TQObject::disconnect(gui,TQ_SIGNAL(testIsSelected(const int, const int, bool &)),
-                     this,TQ_SLOT(testIsSelected(const int, const int, bool &)) );
+    TQObject::disconnect(m_gui,TQ_SIGNAL(testIsSelected(const int, const int, bool &)),
+                     this,TQ_SLOT(checkIsSelected(const int, const int, bool &)) );
   }
-  gui=newgui;
+  m_gui=newgui;
   connectGUI();
 }
 
@@ -200,9 +200,9 @@ void Emulation::changeGUI(TEWidget* newgui)
 
 Emulation::~Emulation()
 {
-  delete screen[0];
-  delete screen[1];
-  delete decoder;
+  delete m_screen[0];
+  delete m_screen[1];
+  delete m_decoder;
 }
 
 /*! change between primary and alternate screen
@@ -210,31 +210,31 @@ Emulation::~Emulation()
 
 void Emulation::setScreen(int n)
 {
-  Screen *old = scr;
-  scr = screen[n&1];
-  gui->setScreen(n&1, scr);
-  if (scr != old)
+  Screen *old = m_currentScreen;
+  m_currentScreen = m_screen[n&1];
+  m_gui->setScreen(n&1, m_currentScreen);
+  if (m_currentScreen != old)
      old->setBusySelecting(false);
 }
 
 void Emulation::setHistory(const HistoryType& t)
 {
-  screen[0]->setScroll(t);
+  m_screen[0]->setScroll(t);
 
-  if (!connected) return;
+  if (!m_connected) return;
   showBulk();
 }
 
 const HistoryType& Emulation::history()
 {
-  return screen[0]->getScroll();
+  return m_screen[0]->getScroll();
 }
 
 void Emulation::setCodec(const TQTextCodec * qtc)
 {
   m_codec = qtc;
-  delete decoder;
-  decoder = m_codec->makeDecoder();
+  delete m_decoder;
+  m_decoder = m_codec->makeDecoder();
   emit useUtf8(utf8());
 }
 
@@ -244,24 +244,24 @@ void Emulation::setCodec(int c)
            : TQTextCodec::codecForLocale());
 }
 
-void Emulation::setKeymap(int no)
+void Emulation::setKeyBindings(int no)
 {
-  keytrans = KeyTrans::find(no);
+  m_keyTranslator = KeyTrans::find(no);
 }
 
-void Emulation::setKeymap(const TQString &id)
+void Emulation::setKeyBindings(const TQString &id)
 {
-  keytrans = KeyTrans::find(id);
+  m_keyTranslator = KeyTrans::find(id);
 }
 
-TQString Emulation::keymap()
+TQString Emulation::keyBindings()
 {
-  return keytrans->id();
+  return m_keyTranslator->id();
 }
 
-int Emulation::keymapNo()
+int Emulation::keyBindingsNo()
 {
-  return keytrans->numb();
+  return m_keyTranslator->numb();
 }
 
 // Interpreting Codes ---------------------------------------------------------
@@ -283,13 +283,13 @@ void Emulation::receiveChars(int c)
   c &= 0xff;
   switch (c)
   {
-    case '\b'      : scr->backSpace();                 break;
-    case '\t'      : scr->tab();                       break;
-    case '\n'      : scr->newLine();                   break;
-    case '\r'      : scr->toStartOfLine();             break;
+    case '\b'      : m_currentScreen->backSpace();                 break;
+    case '\t'      : m_currentScreen->tab();                       break;
+    case '\n'      : m_currentScreen->newLine();                   break;
+    case '\r'      : m_currentScreen->toStartOfLine();             break;
     case 0x07      : emit notifySessionState(NOTIFYBELL);
                      break;
-    default        : scr->displayCharacter(c);         break;
+    default        : m_currentScreen->displayCharacter(c);         break;
   };
 }
 
@@ -303,7 +303,7 @@ void Emulation::receiveChars(int c)
 */
 void Emulation::onKeyPress( TQKeyEvent* ev )
 {
-  if (!listenToKeyPress) return; // someone else gets the keys
+  if (!m_listenToKeyPress) return; // someone else gets the keys
 
   // HACK - workaround for what looks like a bug in Qt.
   // Specifically keep track of when the meta button is pressed or released.
@@ -316,7 +316,7 @@ void Emulation::onKeyPress( TQKeyEvent* ev )
   // Then h is presed --> the state does not contain the MetaButton anymore
   //   State: Before=0x0000/After=0x0000 Key: 0x0048
   if (ev->key() == TQt::Key_Meta)
-    metaIsPressed = true;
+    m_metaIsPressed = true;
   
   doKeyPress(ev);
 }
@@ -325,25 +325,25 @@ void Emulation::doKeyPress( TQKeyEvent* ev )
 {
   emit notifySessionState(NOTIFYNORMAL);
 
-  if (scr->getHistCursor() != scr->getHistLines() && !ev->text().isEmpty())
-    scr->setHistCursor(scr->getHistLines());
+  if (m_currentScreen->getHistCursor() != m_currentScreen->getHistLines() && !ev->text().isEmpty())
+    m_currentScreen->setHistCursor(m_currentScreen->getHistLines());
   if (!ev->text().isEmpty())
   { // A block of text
     // Note that the text is proper unicode.
     // We should do a conversion here, but since this
     // routine will never be used, we simply emit plain ascii.
-    emit sndBlock(TQString(ev->text()).ascii(),ev->text().length());
+    emit sendData(TQString(ev->text()).ascii(),ev->text().length());
   }
   else if (ev->ascii()>0)
   { unsigned char c[1];
     c[0] = ev->ascii();
-    emit sndBlock((char*)c,1);
+    emit sendData((char*)c,1);
   }
 }
 
 void Emulation::onKeyReleased( TQKeyEvent* ev )
 {
-  if (!listenToKeyPress) return; // someone else gets the keys
+  if (!m_listenToKeyPress) return; // someone else gets the keys
 
   // HACK - workaround for what looks like a bug in Qt.
   // Specifically keep track of when the meta button is pressed or released.
@@ -356,7 +356,7 @@ void Emulation::onKeyReleased( TQKeyEvent* ev )
   // Then h is presed --> the state does not contain the MetaButton anymore
   //   State: Before=0x0000/After=0x0000 Key: 0x0048
   if (ev->key() == TQt::Key_Meta || !(ev->stateAfter() & TQt::MetaButton))
-    metaIsPressed = false;
+    m_metaIsPressed = false;
   
   doKeyReleased(ev);
 }
@@ -368,10 +368,10 @@ void Emulation::doKeyReleased( TQKeyEvent* ke )
 void Emulation::onFocusIn( TQFocusEvent* fe )
 {
   // HACK - workaround for what looks like a bug in Qt.
-  // Always reset the status of 'metaIsPressed' when the emulation gets the focus,
+  // Always reset the status of 'm_metaIsPressed' when the emulation gets the focus,
   // to avoid pending cases. A pending case is a case where the emulation lost the 
   // focus while Meta was pressed but gets the focus when Meta is no longer pressed.
-  metaIsPressed = false;
+  m_metaIsPressed = false;
   doFocusIn(fe);
 }
 
@@ -385,11 +385,11 @@ void Emulation::doFocusIn( TQFocusEvent* fe )
    We are doing code conversion from locale to unicode first.
 */
 
-void Emulation::onRcvBlock(const char *s, int len)
+void Emulation::receiveData(const char *s, int len)
 {
   emit notifySessionState(NOTIFYACTIVITY);
 
-  bulkStart();
+  bufferedUpdate();
 
   TQString r;
   int i, l;
@@ -397,20 +397,20 @@ void Emulation::onRcvBlock(const char *s, int len)
   for (i = 0; i < len; i++)
   {
     // If we get a control code halfway a multi-byte sequence
-    // we flush the decoder and continue with the control code.
+    // we flush the pending multibyte sequence and continue with the control code.
     if ((unsigned char) s[i] < 32)
     {
        if (!r.length()) {
          TQString tmp;
-         // Flush decoder
+         // Flush pending multibyte sequence
          while(!tmp.length())
-             tmp = decoder->toUnicode(" ",1);
+             tmp = m_decoder->toUnicode(" ",1);
        }
 
        receiveChars((unsigned char) s[i]);
 
        if (s[i] == '\030' && (len-i-1 > 3) && (strncmp(s+i+1, "B00", 3) == 0))
-         emit zmodemDetected();
+         emit zmodemDownloadDetected();
 
        continue;
     }
@@ -420,13 +420,13 @@ void Emulation::onRcvBlock(const char *s, int len)
       if ((unsigned char) s[l+1] < 32)
          break;
 
-    r = decoder->toUnicode(&s[i],l-i+1);
+    r = m_decoder->toUnicode(&s[i],l-i+1);
     int reslen = r.length();
 
     for (int j = 0; j < reslen; j++)
     {
       if (r[j].category() == TQChar::Mark_NonSpacing)
-         scr->compose(r.mid(j,1));
+         m_currentScreen->compose(r.mid(j,1));
       else
          receiveChars(r[j].unicode());
     }
@@ -437,61 +437,61 @@ void Emulation::onRcvBlock(const char *s, int len)
 // Selection --------------------------------------------------------------- --
 
 void Emulation::onSelectionBegin(const int x, const int y, const bool columnmode) {
-  if (!connected) return;
-  scr->setSelectionStart(x,y,columnmode);
+  if (!m_connected) return;
+  m_currentScreen->setSelectionStart(x,y,columnmode);
   showBulk();
 }
 
 void Emulation::onSelectionExtend(const int x, const int y) {
-  if (!connected) return;
-  scr->setSelectionEnd(x,y);
+  if (!m_connected) return;
+  m_currentScreen->setSelectionEnd(x,y);
   showBulk();
 }
 
 void Emulation::setSelection(const bool preserve_line_breaks) {
-  if (!connected) return;
-  TQString t = scr->selectedText(preserve_line_breaks);
-  if (!t.isNull()) gui->setSelection(t);
+  if (!m_connected) return;
+  TQString t = m_currentScreen->selectedText(preserve_line_breaks);
+  if (!t.isNull()) m_gui->setSelection(t);
 }
 
 void Emulation::isBusySelecting(bool busy)
 {
-  if (!connected) return;
-  scr->setBusySelecting(busy);
+  if (!m_connected) return;
+  m_currentScreen->setBusySelecting(busy);
 }
 
-void Emulation::testIsSelected(const int x, const int y, bool &selected)
+void Emulation::checkIsSelected(const int x, const int y, bool &selected)
 {
-  if (!connected) return;
-  selected=scr->isSelected(x,y);
+  if (!m_connected) return;
+  selected=m_currentScreen->isSelected(x,y);
 }
 
 void Emulation::clearSelection() {
-  if (!connected) return;
-  scr->clearSelection();
+  if (!m_connected) return;
+  m_currentScreen->clearSelection();
   showBulk();
 }
 
 void Emulation::selectAll(bool wholeHistory) {
-  if (!connected) return;
-  scr->selectAll(wholeHistory);
+  if (!m_connected) return;
+  m_currentScreen->selectAll(wholeHistory);
   showBulk();
   setSelection(true);
 }
 
 void Emulation::copySelection() {
-  if (!connected) return;
-  TQString t = scr->selectedText(true);
+  if (!m_connected) return;
+  TQString t = m_currentScreen->selectedText(true);
   TQApplication::clipboard()->setText(t);
 }
 
 TQString Emulation::getSelection() {
-  if (connected) return scr->selectedText(true);
+  if (m_connected) return m_currentScreen->selectedText(true);
   return TQString::null;
 }
 
 void Emulation::streamHistory(TQTextStream* stream) {
-  scr->streamHistory(stream);
+  m_currentScreen->streamHistory(stream);
 }
 
 void Emulation::findTextBegin()
@@ -505,36 +505,36 @@ bool Emulation::findTextNext( const TQString &str, bool forward, bool caseSensit
   TQString string;
 
   if (forward) {
-    for (int i = (m_findPos==-1?0:m_findPos+1); i<(scr->getHistLines()+scr->getLines()); i++) {
-      string = scr->getHistoryLine(i);
+    for (int i = (m_findPos==-1?0:m_findPos+1); i<(m_currentScreen->getHistLines()+m_currentScreen->getLines()); i++) {
+      string = m_currentScreen->getHistoryLine(i);
       if (regExp)
         pos = string.find( TQRegExp(str,caseSensitive) );
       else
         pos = string.find(str, 0, caseSensitive);
       if(pos!=-1) {
         m_findPos=i;
-        if(i>scr->getHistLines())
-          scr->setHistCursor(scr->getHistLines());
+        if(i>m_currentScreen->getHistLines())
+          m_currentScreen->setHistCursor(m_currentScreen->getHistLines());
         else
-          scr->setHistCursor(i);
+          m_currentScreen->setHistCursor(i);
         showBulk();
 	return true;
       }
     }
   }
   else { // searching backwards
-    for(int i = (m_findPos==-1?(scr->getHistLines()+scr->getLines()):m_findPos-1); i>=0; i--) {
-      string = scr->getHistoryLine(i);
+    for(int i = (m_findPos==-1?(m_currentScreen->getHistLines()+m_currentScreen->getLines()):m_findPos-1); i>=0; i--) {
+      string = m_currentScreen->getHistoryLine(i);
       if (regExp)
         pos = string.find( TQRegExp(str,caseSensitive) );
       else
         pos = string.find(str, 0, caseSensitive);
       if(pos!=-1) {
         m_findPos=i;
-        if(i>scr->getHistLines())
-          scr->setHistCursor(scr->getHistLines());
+        if(i>m_currentScreen->getHistLines())
+          m_currentScreen->setHistCursor(m_currentScreen->getHistLines());
         else
-          scr->setHistCursor(i);
+          m_currentScreen->setHistCursor(i);
         showBulk();
 	return true;
       }
@@ -554,37 +554,37 @@ bool Emulation::findTextNext( const TQString &str, bool forward, bool caseSensit
 
 void Emulation::showBulk()
 {
-  bulk_timer1.stop();
-  bulk_timer2.stop();
+  m_bulk_timer1.stop();
+  m_bulk_timer2.stop();
 
-  if (connected)
+  if (m_connected)
   {
-    Character* image = scr->getCookedImage();    // get the image
-    gui->setImage(image,
-                  scr->getLines(),
-                  scr->getColumns());     // actual refresh
-    gui->setCursorPos(scr->getCursorX(), scr->getCursorY());	// set XIM position
+    Character* image = m_currentScreen->getCookedImage();    // get the image
+    m_gui->setImage(image,
+                  m_currentScreen->getLines(),
+                  m_currentScreen->getColumns());     // actual refresh
+    m_gui->setCursorPos(m_currentScreen->getCursorX(), m_currentScreen->getCursorY());	// set XIM position
     free(image);
     //FIXME: check that we do not trigger other draw event here.
-    gui->setLineWrapped( scr->getCookedLineWrapped() );
+    m_gui->setLineWrapped( m_currentScreen->getCookedLineWrapped() );
     //kdDebug(1211)<<"Emulation::showBulk(): setScroll()"<<endl;
-    gui->setScroll(scr->getHistCursor(),scr->getHistLines());
+    m_gui->setScroll(m_currentScreen->getHistCursor(),m_currentScreen->getHistLines());
     //kdDebug(1211)<<"Emulation::showBulk(): setScroll() done"<<endl;
   }
 }
 
-void Emulation::bulkStart()
+void Emulation::bufferedUpdate()
 {
-   bulk_timer1.start(BULK_TIMEOUT1,true);
-   if (!bulk_timer2.isActive())
-      bulk_timer2.start(BULK_TIMEOUT2, true);
+   m_bulk_timer1.start(BULK_TIMEOUT1,true);
+   if (!m_bulk_timer2.isActive())
+      m_bulk_timer2.start(BULK_TIMEOUT2, true);
 }
 
 void Emulation::setConnect(bool c)
 {
    //kdDebug(1211)<<"Emulation::setConnect()"<<endl;
-  connected = c;
-  if ( connected)
+  m_connected = c;
+  if ( m_connected)
   {
     showBulk();
   }
@@ -597,44 +597,44 @@ char Emulation::eraseChar()
 
 void Emulation::setListenToKeyPress(bool l)
 {
-  listenToKeyPress=l;
+  m_listenToKeyPress=l;
 }
 
 // ---------------------------------------------------------------------------
 
-/*!  triggered by image size change of the TEWidget `gui'.
+/*!  triggered by image size change of the TEWidget `m_gui'.
 
     This event is simply propagated to the attached screens
     and to the related serial line.
 */
 
-void Emulation::onImageSizeChange(int lines, int columns)
+void Emulation::setImageSize(int lines, int columns)
 {
   assert( lines > 0 && columns > 0 );
 
-   //kdDebug(1211)<<"Emulation::onImageSizeChange()"<<endl;
-  screen[0]->resizeImage(lines,columns);
-  screen[1]->resizeImage(lines,columns);
+   //kdDebug(1211)<<"Emulation::setImageSize()"<<endl;
+  m_screen[0]->resizeImage(lines,columns);
+  m_screen[1]->resizeImage(lines,columns);
     
-  if (!connected) return;
-   //kdDebug(1211)<<"Emulation::onImageSizeChange() showBulk()"<<endl;
+  if (!m_connected) return;
+   //kdDebug(1211)<<"Emulation::setImageSize() showBulk()"<<endl;
   showBulk();
-   //kdDebug(1211)<<"Emulation::onImageSizeChange() showBulk() done"<<endl;
+   //kdDebug(1211)<<"Emulation::setImageSize() showBulk() done"<<endl;
   emit ImageSizeChanged(columns, lines);   // propagate event
-   //kdDebug(1211)<<"Emulation::onImageSizeChange() done"<<endl;
+   //kdDebug(1211)<<"Emulation::setImageSize() done"<<endl;
 }
 
 TQSize Emulation::imageSize()
 {
-  return TQSize(scr->getColumns(), scr->getLines());
+  return TQSize(m_currentScreen->getColumns(), m_currentScreen->getLines());
 }
 
 void Emulation::onHistoryCursorChange(int cursor)
 {
-  if (!connected) return;
-  scr->setHistCursor(cursor);
+  if (!m_connected) return;
+  m_currentScreen->setHistCursor(cursor);
 
-  bulkStart();
+  bufferedUpdate();
 }
 
 void Emulation::setColumns(int columns)

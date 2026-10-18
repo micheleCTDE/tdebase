@@ -2233,7 +2233,7 @@ void KonsoleApp::changeTabTextColor( TESession* ses, int rgb )
 }
 
 // Called from emulation
-void KonsoleApp::changeColLin(int columns, int lines)
+void KonsoleApp::setImageSize(int columns, int lines)
 {
   if (b_allowResize && !b_fixedSize) {
     setColLin(columns, lines);
@@ -2998,8 +2998,8 @@ TQString KonsoleApp::newSession(TDESimpleConfig *co, TQString program, const TQS
            this, TQ_SLOT(slotRenameSession(TESession*, const TQString&)));
   connect( s->getEmulation(), TQ_SIGNAL(changeColumns(int)),
            this, TQ_SLOT(changeColumns(int)) );
-  connect( s->getEmulation(), TQ_SIGNAL(changeColLin(int,int)),
-           this, TQ_SLOT(changeColLin(int,int)));
+  connect( s->getEmulation(), TQ_SIGNAL(changeImageSize(int,int)),
+           this, TQ_SLOT(setImageSize(int,int)));
   connect( s->getEmulation(), TQ_SIGNAL(ImageSizeChanged(int,int)),
            this, TQ_SLOT(notifySize(int,int)));
   connect( s, TQ_SIGNAL(zmodemDetected(TESession*)),
@@ -3777,7 +3777,7 @@ void KonsoleApp::detachSession(TESession* _se) {
               this,TQ_SLOT(doneSession(TESession*)) );
 
   disconnect( _se->getEmulation(),TQ_SIGNAL(ImageSizeChanged(int,int)), this,TQ_SLOT(notifySize(int,int)));
-  disconnect( _se->getEmulation(),TQ_SIGNAL(changeColLin(int, int)), this,TQ_SLOT(changeColLin(int,int)) );
+  disconnect( _se->getEmulation(),TQ_SIGNAL(changeImageSize(int, int)), this,TQ_SLOT(setImageSize(int,int)) );
   disconnect( _se->getEmulation(),TQ_SIGNAL(changeColumns(int)), this,TQ_SLOT(changeColumns(int)) );
   disconnect( _se, TQ_SIGNAL(changeTabTextColor(TESession*, int)), this, TQ_SLOT(changeTabTextColor(TESession*, int)) );
 
@@ -3879,7 +3879,7 @@ void KonsoleApp::attachSession(TESession* session)
   connect( session,TQ_SIGNAL(renameSession(TESession*,const TQString&)), this,TQ_SLOT(slotRenameSession(TESession*,const TQString&)) );
   connect( session->getEmulation(),TQ_SIGNAL(ImageSizeChanged(int,int)), this,TQ_SLOT(notifySize(int,int)));
   connect( session->getEmulation(),TQ_SIGNAL(changeColumns(int)), this,TQ_SLOT(changeColumns(int)) );
-  connect( session->getEmulation(),TQ_SIGNAL(changeColLin(int, int)), this,TQ_SLOT(changeColLin(int,int)) );
+  connect( session->getEmulation(),TQ_SIGNAL(changeImageSize(int, int)), this,TQ_SLOT(setImageSize(int,int)) );
 
   connect( session, TQ_SIGNAL(changeTabTextColor(TESession*, int)), this, TQ_SLOT(changeTabTextColor(TESession*, int)) );
 

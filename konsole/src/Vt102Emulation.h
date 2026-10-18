@@ -71,7 +71,7 @@ class Vt102Emulation : public Emulation
     /**
      * Clears the screen.
      */
-    void clearEntireScreen() { scr->clearEntireScreen(); }
+    void clearEntireScreen() { m_currentScreen->clearEntireScreen(); }
 
     /** Resets the state of the terminal. */
     void reset();
@@ -113,7 +113,7 @@ class Vt102Emulation : public Emulation
     void resetMode(int m) override;
 
     /**
-     * Processes an incoming unicode character. See Emulation::onRcvBlock()
+     * Processes an incoming unicode character. See Emulation::receiveData()
      * @p cc A unicode character code.
      */
     void receiveChars(int cc) override;

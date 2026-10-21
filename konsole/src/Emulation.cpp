@@ -637,13 +637,6 @@ void Emulation::onHistoryCursorChange(int cursor)
   bufferedUpdate();
 }
 
-void Emulation::setColumns(int columns)
-{
-  //FIXME: this goes strange ways.
-  //       Can we put this straight or explain it at least?
-  emit changeColumns(columns);
-}
-
 }
 
 #include "Emulation.moc"

@@ -784,8 +784,8 @@ void Vt102Emulation::processToken(int token, int p, int q)
 
     case token_csi_pr('l',    2) : resetMode(MODE_Ansi);          break;
 
-    case token_csi_pr('h',    3) : setColumns(132);               break;
-    case token_csi_pr('l',    3) : setColumns(80);                break;
+    case token_csi_pr('h',    3) : setMode(MODE_132Columns);      break;
+    case token_csi_pr('l',    3) : resetMode(MODE_132Columns);    break;
 
     case token_csi_pr('h',    4) : /* Ignored: soft scrolling */  break;
     case token_csi_pr('l',    4) : /* Ignored: soft scrolling */  break;
@@ -803,40 +803,43 @@ void Vt102Emulation::processToken(int token, int p, int q)
     case token_csi_pr('s',    7) : m_currentScreen->saveMode(MODE_Wrap);      break;
     case token_csi_pr('r',    7) : m_currentScreen->restoreMode(MODE_Wrap);   break;
 
-    case token_csi_pr('h',    8) : /* Ignored: autorepeat on  */  break;
-    case token_csi_pr('l',    8) : /* Ignored: autorepeat off */  break;
-    case token_csi_pr('s',    8) : /* Ignored: autorepeat on  */  break;
-    case token_csi_pr('r',    8) : /* Ignored: autorepeat off */  break;
+    case token_csi_pr('h',    8) : /* Ignored: autorepeat on  */    break;
+    case token_csi_pr('l',    8) : /* Ignored: autorepeat off */    break;
+    case token_csi_pr('s',    8) : /* Ignored: autorepeat on  */    break;
+    case token_csi_pr('r',    8) : /* Ignored: autorepeat off */    break;
 
-    case token_csi_pr('h',    9) : /* Ignored: interlace */       break;
-    case token_csi_pr('l',    9) : /* Ignored: interlace */       break;
-    case token_csi_pr('s',    9) : /* Ignored: interlace */       break;
-    case token_csi_pr('r',    9) : /* Ignored: interlace */       break;
+    case token_csi_pr('h',    9) : /* Ignored: interlace */         break;
+    case token_csi_pr('l',    9) : /* Ignored: interlace */         break;
+    case token_csi_pr('s',    9) : /* Ignored: interlace */         break;
+    case token_csi_pr('r',    9) : /* Ignored: interlace */         break;
 
-    case token_csi_pr('h',   12) : /* Ignored: Cursor blink */    break;
-    case token_csi_pr('l',   12) : /* Ignored: Cursor blink */    break;
-    case token_csi_pr('s',   12) : /* Ignored: Cursor blink */    break;
-    case token_csi_pr('r',   12) : /* Ignored: Cursor blink */    break;
+    case token_csi_pr('h',   12) : /* Ignored: Cursor blink */      break;
+    case token_csi_pr('l',   12) : /* Ignored: Cursor blink */      break;
+    case token_csi_pr('s',   12) : /* Ignored: Cursor blink */      break;
+    case token_csi_pr('r',   12) : /* Ignored: Cursor blink */      break;
 
-    case token_csi_pr('h',   25) : setMode(MODE_Cursor);          break;
-    case token_csi_pr('l',   25) : resetMode(MODE_Cursor);        break;
-    case token_csi_pr('s',   25) : saveMode(MODE_Cursor);         break;
-    case token_csi_pr('r',   25) : restoreMode(MODE_Cursor);      break;
+    case token_csi_pr('h',   25) : setMode(MODE_Cursor);            break;
+    case token_csi_pr('l',   25) : resetMode(MODE_Cursor);          break;
+    case token_csi_pr('s',   25) : saveMode(MODE_Cursor);           break;
+    case token_csi_pr('r',   25) : restoreMode(MODE_Cursor);        break;
 
-    case token_csi_pr('h',   41) : /* Ignored: obsolete fix */    break;
-    case token_csi_pr('l',   41) : /* Ignored: obsolete fix */    break;
-    case token_csi_pr('s',   41) : /* Ignored: obsolete fix */    break;
-    case token_csi_pr('r',   41) : /* Ignored: obsolete fix */    break;
+    case token_csi_pr('h',   40) : setMode(MODE_Allow132Columns);   break;
+    case token_csi_pr('l',   40) : resetMode(MODE_Allow132Columns); break;
 
-    case token_csi_pr('h',   47) : setMode(MODE_AppScreen);       break;
-    case token_csi_pr('l',   47) : resetMode(MODE_AppScreen);     break;
-    case token_csi_pr('s',   47) : saveMode(MODE_AppScreen);      break;
-    case token_csi_pr('r',   47) : restoreMode(MODE_AppScreen);   break;
+    case token_csi_pr('h',   41) : /* Ignored: obsolete fix */      break;
+    case token_csi_pr('l',   41) : /* Ignored: obsolete fix */      break;
+    case token_csi_pr('s',   41) : /* Ignored: obsolete fix */      break;
+    case token_csi_pr('r',   41) : /* Ignored: obsolete fix */      break;
 
-    case token_csi_pr('h',   67) : /* Ignored: DECBKM */          break;
-    case token_csi_pr('l',   67) : /* Ignored: DECBKM */          break;
-    case token_csi_pr('s',   67) : /* Ignored: DECBKM */          break;
-    case token_csi_pr('r',   67) : /* Ignored: DECBKM */          break;
+    case token_csi_pr('h',   47) : setMode(MODE_AppScreen);         break;
+    case token_csi_pr('l',   47) : resetMode(MODE_AppScreen);       break;
+    case token_csi_pr('s',   47) : saveMode(MODE_AppScreen);        break;
+    case token_csi_pr('r',   47) : restoreMode(MODE_AppScreen);     break;
+
+    case token_csi_pr('h',   67) : /* Ignored: DECBKM */            break;
+    case token_csi_pr('l',   67) : /* Ignored: DECBKM */            break;
+    case token_csi_pr('s',   67) : /* Ignored: DECBKM */            break;
+    case token_csi_pr('r',   67) : /* Ignored: DECBKM */            break;
 
     // XTerm defines the following modes:
     // SET_VT200_MOUSE             1000
@@ -991,6 +994,14 @@ void Vt102Emulation::reportTerminalParms(int p)
   char tmp[100];
   sprintf(tmp, "\033[%d;1;1;112;112;1;0x", p); // not really true.
   sendString(tmp);
+}
+
+void Vt102Emulation::clearScreenAndSetColumns(int columnCount)
+{
+  emit changeColumns(columnCount);
+  clearEntireScreen();
+  setDefaultMargins();
+  m_currentScreen->setCursorYX(0, 0);
 }
 
 void Vt102Emulation::reportStatus()
@@ -1213,6 +1224,12 @@ void Vt102Emulation::setMargins(int top, int bot)
   m_screen[1]->setMargins(top, bot);
 }
 
+void Vt102Emulation::setDefaultMargins()
+{
+  m_screen[0]->setDefaultMargins();
+  m_screen[1]->setDefaultMargins();
+}
+
 void Vt102Emulation::saveCursor()
 {
   CHARSET.sa_graphic = CHARSET.graphic;
@@ -1235,6 +1252,9 @@ void Vt102Emulation::restoreCursor()
 
 void Vt102Emulation::resetModes()
 {
+  // MODE_Allow132Columns is not reset here
+  // to match XTerm's behaviour (see XTerm's VTReset() function)
+
   resetMode(MODE_Mouse1000);
   saveMode(MODE_Mouse1000);
 
@@ -1243,6 +1263,9 @@ void Vt102Emulation::resetModes()
 
   resetMode(MODE_BracketedPaste);
   saveMode(MODE_BracketedPaste);
+
+  resetMode(MODE_132Columns);
+  saveMode(MODE_132Columns);
 
   resetMode(MODE_AppScreen);
   saveMode(MODE_AppScreen);
@@ -1261,6 +1284,13 @@ void Vt102Emulation::setMode(int m)
   m_currentModes.mode[m] = true;
   switch (m)
   {
+    case MODE_132Columns:
+      if (getMode(MODE_Allow132Columns))
+        clearScreenAndSetColumns(132);
+      else
+        m_currentModes.mode[m] = false;
+      break;
+
     case MODE_Mouse1000:
     case MODE_Mouse1006:
       if (m_connected)
@@ -1290,6 +1320,11 @@ void Vt102Emulation::resetMode(int m)
   m_currentModes.mode[m] = false;
   switch (m)
   {
+    case MODE_132Columns:
+      if (getMode(MODE_Allow132Columns))
+        clearScreenAndSetColumns(80);
+      break;
+
     case MODE_Mouse1000:
     case MODE_Mouse1006:
       if (m_connected)

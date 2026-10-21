@@ -112,7 +112,6 @@ public:
   virtual char eraseChar();
 
   virtual void setListenToKeyPress(bool l);
-  void setColumns(int columns);
 
   void setKeyBindings(int no);
   void setKeyBindings(const TQString &id);

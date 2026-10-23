@@ -1103,33 +1103,54 @@ void Vt102Emulation::doKeyPress(TQKeyEvent* ev)
 
   if (cmd==CMD_send)
   {
-    if ((ev->state() & TQt::AltButton) ||
-        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed) && !metaspecified))
+    bool escPrefix = (ev->state() & TQt::AltButton) ||
+        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed) && !metaspecified);
+    TQByteArray seq;
+    seq.resize(escPrefix ? len + 1 : len);
+    char *p = seq.data();
+    if (escPrefix)
     {
-      sendString("\033");
+      *p++ = '\033'; // ESC, this is the ALT prefix
     }
-    emit sendData(txt, len);
+    for (int i = 0; i < len; i++)
+    {
+      *p++ = txt[i];
+    }
+    emit sendData(seq.data(), seq.size());
     return;
   }
 
   // fall back handling
-  if (!ev->text().isEmpty())
+  // Note that Ctrl+@ (the NUL byte) produces no text at all from XLookupString, so
+  // it is included in the fallback handling even though ev->text() is empty.
+  if (!ev->text().isEmpty() ||
+      ((ev->state() & TQt::ControlButton) && ev->key() == TQt::Key_At))
   {
-    if ((ev->state() & TQt::AltButton) ||
-        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed)))
+    bool escPrefix = (ev->state() & TQt::AltButton) ||
+        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed));
+    TQCString tmpText = m_codec->fromUnicode(ev->text());   // encode for application
+    // In case of the NUL byte (Ctrl+@), the text is empty,
+    // so we need to recover the byte from ev->ascii().
+    int tmpLen = tmpText.length() > 0 ? (int)tmpText.length() : 1;
+    TQByteArray seq;
+    seq.resize(escPrefix ? tmpLen + 1 : tmpLen);
+    char *p = seq.data();
+    if (escPrefix)
     {
-      sendString("\033"); // ESC, this is the ALT prefix
+      *p++ = '\033'; // ESC, this is the ALT prefix
     }
-    TQCString s = m_codec->fromUnicode(ev->text());     // encode for application
-    // FIXME: In Qt 2, TQKeyEvent::text() would return "\003" for Ctrl-C etc.
-    //        while in Qt 3 it returns the actual key ("c" or "C") which caused
-    //        the ControlButton to be ignored. This hack seems to work for
-    //        latin1 locales at least. Please anyone find a clean solution (malte)
-    if (ev->state() & TQt::ControlButton)
+    if (tmpText.length() > 0)
     {
-      s.fill(ev->ascii(), 1);
+      for (uint i = 0; i < tmpText.length(); i++)
+      {
+        *p++ = tmpText[i];
+      }
     }
-    emit sendData(s.data(), s.length()); // we may well have s.length() > 1
+    else
+    {
+      *p++ = ev->ascii(); // NUL byte, e.g. Ctrl+@
+    }
+    emit sendData(seq.data(), seq.size());
     return;
   }
 }

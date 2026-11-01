@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: 2026-09-25 09:58+0000\n"
+"PO-Revision-Date: 2026-11-01 15:05+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdebase/kcontrol-desktop-files/pt_BR/>\n"
@@ -100,7 +100,7 @@ msgstr "Campainha;áudio;som;volume;tom;duração;"
 #. Name
 #: clock/clock.desktop:13
 msgid "Date & Time"
-msgstr "Data & hora"
+msgstr "Data e hora"
 
 #. Comment
 #: clock/clock.desktop:15

@@ -387,6 +387,15 @@ CUR_ForceFontDPIEnable=false
 [ $CUR_ForceFontDPI -gt 0 ] && CUR_ForceFontDPIEnable=true
 unset CUR_ForceFontDPI
 
+# Read the UI scale independently from font DPI. The TQt library snapshots
+# these variables when each process starts, so export the configured value
+# before tdeinit and session applications are launched.
+CUR_UIScale="$("$TDEDIR/bin/kreadconfig" --file kcmhidpi --group General --key Scale --default disabled)"
+case "$CUR_UIScale" in
+  disabled|1.0|1.25|1.5|1.75|2.0) ;;
+  *) CUR_UIScale=disabled ;;
+esac
+
 # Please see tdestartupconfig source for usage.
 mkdir -m 700 -p "$tdehome/share"
 mkdir -m 700 -p "$tdehome/share/config"
@@ -402,17 +411,32 @@ kcmrandrrc [Screen2]
 kcmrandrrc [Screen3]
 kcmfonts General forceFontDPIEnable ${CUR_ForceFontDPIEnable}
 kcmfonts General forceFontDPI 0
+kcmhidpi General Scale ${CUR_UIScale}
 EOF
-$TDEDIR/bin/tdestartupconfig
-unset CUR_ForceFontDPIEnable
-if test $? -ne 0; then
+if ! "$TDEDIR/bin/tdestartupconfig"; then
   xmessage -center -geometry 500x100 "Could not start tdestartupconfig. Check your installation."
 fi
+unset CUR_ForceFontDPIEnable
+unset CUR_UIScale
 # $tdehome/share/config/startupconfig should exist but avoid script
 # failure if not.
 if [ -r "$tdehome/share/config/startupconfig" ]; then
   . "$tdehome/share/config/startupconfig"
 fi
+
+# `disabled` leaves the opt-in scale unset. Only validated menu values are
+# accepted here; malformed or older config falls back to the legacy default.
+case "$kcmhidpi_general_scale" in
+  1.0|1.25|1.5|1.75|2.0)
+    export TQT_UI_SCALE="$kcmhidpi_general_scale"
+    unset TQT_UI_SCALE_DISABLE
+    echo "[starttde] UI scale set to $TQT_UI_SCALE (restart the session to change it)." 1>&2
+    ;;
+  *)
+    unset TQT_UI_SCALE
+    unset TQT_UI_SCALE_DISABLE
+    ;;
+esac
 
 # Make sure a default wallpaper is set.
 if [ ! -e "$tdehome/share/config/kdesktoprc" ]; then

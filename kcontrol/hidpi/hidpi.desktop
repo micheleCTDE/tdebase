@@ -1,0 +1,14 @@
+[Desktop Entry]
+Exec=tdecmshell hidpi
+Icon=preferences-desktop-display
+Type=Application
+X-DocPath=kcontrol/hidpi/index.html
+
+X-TDE-Library=hidpi
+X-TDE-FactoryName=hidpi
+X-TDE-ParentApp=kcontrol
+
+Name=Interface Scaling
+Comment=Configure experimental interface scaling
+Keywords=HiDPI;scale;scaling;display;interface;
+Categories=Qt;TDE;X-TDE-settings-looknfeel;

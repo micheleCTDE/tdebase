@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: 2026-11-02 18:40+0000\n"
+"PO-Revision-Date: 2026-11-02 18:45+0000\n"
 "Last-Translator: Toad114514 <xiaolan2332021@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://mirror.git."
 "trinitydesktop.org/weblate/projects/tdebase/kcontrol-desktop-files/zh_Hans/>"
@@ -616,7 +616,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/doi.desktop:3
 msgid "Digital Object Identifier"
-msgstr ""
+msgstr "数字对象标识"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/doi.desktop:4
@@ -646,7 +646,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo_lite.desktop:3
 msgid "DuckDuckGo Lite"
-msgstr ""
+msgstr "DuckDuckGo 简约版"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/duckduckgo_lite.desktop:6
@@ -666,9 +666,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/en2de.desktop:3
-#, fuzzy
 msgid "dict.cc Translation: English to German"
-msgstr "WordReference.com 翻译：英语译法语"
+msgstr "dict.cc 翻译：英语译德语"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/en2es.desktop:3
@@ -734,7 +733,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/fr2de.desktop:3
 msgid "LEO - Translate Between French and German"
-msgstr ""
+msgstr "LEO - 法语和德语之间的翻译"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/fr2en.desktop:3
@@ -749,7 +748,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/fsd.desktop:3
 msgid "FSF/UNESCO Free Software Directory"
-msgstr ""
+msgstr "FSF/UNESCO 自由软件目录"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/fsd.desktop:6
@@ -758,10 +757,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/gentoopkg.desktop:3
-#, fuzzy
-#| msgid "Debian Package Search"
 msgid "Gentoo Package Search"
-msgstr "Debian 软件包搜索"
+msgstr "Gentoo 软件包搜索"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/gentoopkg.desktop:4

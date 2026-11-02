@@ -35,7 +35,7 @@ HiDPIConfig::HiDPIConfig(TQWidget *parent, const char *name,
     TQHBoxLayout *row = new TQHBoxLayout(layout);
     row->addWidget(new TQLabel(i18n("Interface scale:"), this));
 
-    m_scale = new TQComboBox(this);
+    m_scale = new TQComboBox(this, "uiScaleCombo");
     m_scale->insertItem(i18n("Disabled (legacy size)"));
     m_scale->insertItem(i18n("100%"));
     m_scale->insertItem(i18n("125%"));
@@ -48,7 +48,7 @@ HiDPIConfig::HiDPIConfig(TQWidget *parent, const char *name,
     layout->addWidget(new TQLabel(
         i18n("This experimental, process-wide scale is separate from font DPI. "
              "It is applied when applications start; log out and back in after "
-             "changing this setting."), this));
+             "changing this setting."), this, "uiScaleRestartNotice"));
     layout->addStretch(1);
 
     connect(m_scale, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotScaleChanged(int)));

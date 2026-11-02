@@ -429,12 +429,10 @@ fi
 case "$kcmhidpi_general_scale" in
   1.0|1.25|1.5|1.75|2.0)
     export TQT_UI_SCALE="$kcmhidpi_general_scale"
-    unset TQT_UI_SCALE_DISABLE
     echo "[starttde] UI scale set to $TQT_UI_SCALE (restart the session to change it)." 1>&2
     ;;
   *)
     unset TQT_UI_SCALE
-    unset TQT_UI_SCALE_DISABLE
     ;;
 esac
 

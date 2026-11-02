@@ -1,20 +1,22 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Toad114514 <xiaolan2332021@163.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 18:16+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-11-02 18:40+0000\n"
+"Last-Translator: Toad114514 <xiaolan2332021@163.com>\n"
+"Language-Team: Chinese (Simplified Han script) <https://mirror.git."
+"trinitydesktop.org/weblate/projects/tdebase/kcontrol-desktop-files/zh_Hans/>"
+"\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: access/kaccess.desktop:3
@@ -183,14 +185,12 @@ msgstr "文件管理器"
 
 #. Comment
 #: componentchooser/componentservices/kcm_filemanager.desktop:3
-#, fuzzy
 msgid ""
 "This service allows you to configure your default file manager. All TDE "
 "applications which invoke a file manager application should honor this "
 "setting."
-msgstr ""
-"此服务允许您配置您的默认终端仿真器。所有调用终端仿真程序的 TDE 应用程序都遵从"
-"此设置。"
+msgstr "此服务允许您配置您的默认文件管理器。所有调用文件管理器的 TDE "
+"应用程序都遵从此设置。"
 
 #. Name
 #: componentchooser/componentservices/kcm_kemail.desktop:1
@@ -269,13 +269,12 @@ msgstr "显示设置"
 #. Name
 #: displayconfig/displayconfig.desktop:12
 msgid "Monitor & Display"
-msgstr ""
+msgstr "监视器 & 显示"
 
 #. Comment
 #: displayconfig/displayconfig.desktop:14
-#, fuzzy
 msgid "Configure display"
-msgstr "配置探索服务"
+msgstr "配置显示"
 
 #. Keywords
 #: displayconfig/displayconfig.desktop:16
@@ -329,10 +328,8 @@ msgstr "搜索引擎"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/academic_en.desktop:3
-#, fuzzy
-#| msgid "WordReference.com English Dictionary"
 msgid "Academic English Dictionaries"
-msgstr "WordReference.com 英语字典"
+msgstr "英语学术字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/academic_en.desktop:6
@@ -343,7 +340,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/academic_ru.desktop:3
 msgid "Academic Russian Dictionaries"
-msgstr ""
+msgstr "俄语学术字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/academic_ru.desktop:6
@@ -363,10 +360,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/archpkg.desktop:3
-#, fuzzy
-#| msgid "Debian Package Search"
 msgid "Arch Package Search"
-msgstr "Debian 软件包搜索"
+msgstr "Arch 软件包搜索"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/archpkg.desktop:4
@@ -377,7 +372,7 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/archwiki.desktop:3
 msgid "Arch Wiki"
-msgstr ""
+msgstr "Arch维基"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/archwiki.desktop:6
@@ -410,7 +405,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/aur.desktop:3
 msgid "Arch User Repository (AUR) Package Search"
-msgstr ""
+msgstr "Arch 用户仓库 (AUR) 软件包搜索"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/aur.desktop:4
@@ -421,7 +416,7 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/baidu.desktop:3
 msgid "Baidu"
-msgstr ""
+msgstr "百度"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/baidu.desktop:6
@@ -431,7 +426,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bing.desktop:3
 msgid "Bing"
-msgstr ""
+msgstr "必应"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bing.desktop:6
@@ -451,10 +446,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bugft.desktop:3
-#, fuzzy
-#| msgid "KDE Bug Database Fulltext Search"
 msgid "Old TDE Bugzilla Fulltext Search"
-msgstr "KDE 错误数据库全文检索"
+msgstr "老的 TDE Bugzilla 全文检索"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bugft.desktop:4
@@ -465,10 +458,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bugno.desktop:3
-#, fuzzy
-#| msgid "TDE Bug Database Bug Number Search"
 msgid "Old TDE Bugzilla Bug Number Search"
-msgstr "TDE 错误数据库按错误编号搜索"
+msgstr "老的 TDE Bugzilla 按错误编号搜索 Bug"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bugno.desktop:4
@@ -488,7 +479,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:3
 msgid "CiteSeer: Scientific Literature Digital Library"
-msgstr ""
+msgstr "CiteSeer: 科学文献数字图书馆"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:4
@@ -508,7 +499,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:3
 msgid "CPAN - Comprehensive Perl Archive Network"
-msgstr ""
+msgstr "CPAN - 综合 Perl 存档网络"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:4
@@ -529,7 +520,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ctan.desktop:3
 msgid "CTAN - Comprehensive TeX Archive Network"
-msgstr ""
+msgstr "CTAN - 综合 TeX 存档网络"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/ctan.desktop:4
@@ -540,7 +531,7 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ctan_file.desktop:3
 msgid "CTAN File Name Search - Comprehensive TeX Archive Network"
-msgstr ""
+msgstr "CTAN 文件名搜索 - 综合 TeX 存档网络"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/ctan_file.desktop:4
@@ -572,9 +563,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/de2en.desktop:5
-#, fuzzy
 msgid "dict.cc Translation: German to English"
-msgstr "WordReference.com 翻译：法语译英语"
+msgstr "dict.cc 翻译：德语译英语"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/de2en.desktop:6
@@ -585,7 +575,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/de2fr.desktop:3
 msgid "LEO - Translate Between German and French"
-msgstr ""
+msgstr "LEO - 德语和法语之间的翻译"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/de2fr.desktop:6
@@ -605,10 +595,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/devuanpkg.desktop:3
-#, fuzzy
-#| msgid "Debian Package Search"
 msgid "Devuan Package Search"
-msgstr "Debian 软件包搜索"
+msgstr "Devuan 软件包搜索"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/devuanpkg.desktop:4

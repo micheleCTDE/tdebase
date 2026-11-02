@@ -182,15 +182,17 @@ int TaskBar::buttonHeight() const
 
     if(showIcons())
     {
-        bh = TQMAX(bh, (int) READ_MERGED_TASKBAR_SETTING(iconSize));
+        bh = TQMAX(bh, TQApplication::scaleUiDimension(READ_MERGED_TASKBAR_SETTING(iconSize)));
     }
 
-    return bh + 2;
+    return bh + TQApplication::scaleUiDimension(2);
 }
 
 int TaskBar::buttonWidth() const
 {
-    return TQMAX(BUTTON_MIN_WIDTH, READ_MERGED_TASKBAR_SETTING(iconSize)) + 2;
+    const int minWidth = TQApplication::scaleUiDimension(BUTTON_MIN_WIDTH);
+    const int iconSize = TQApplication::scaleUiDimension(READ_MERGED_TASKBAR_SETTING(iconSize));
+    return TQMAX(minWidth, iconSize) + TQApplication::scaleUiDimension(2);
 }
 
 

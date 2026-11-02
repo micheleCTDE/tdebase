@@ -204,7 +204,7 @@ void TaskContainer::init()
 
     if (!netwm_atoms_created) create_atoms(TQPaintDevice::x11AppDisplay());
 
-    int iconSize = READ_MERGED_TASKBAR_SETTING(iconSize);
+    int iconSize = TQApplication::scaleUiDimension(READ_MERGED_TASKBAR_SETTING(iconSize));
 
     setWFlags(TQt::WNoAutoErase);
     setBackgroundMode(NoBackground);
@@ -409,12 +409,23 @@ void TaskContainer::resizeEvent( TQResizeEvent * )
 
 void TaskContainer::recalculateIconRect()
 {
-    iconSize = READ_MERGED_TASKBAR_SETTING(iconSize);
+    const int logicalIconSize = READ_MERGED_TASKBAR_SETTING(iconSize);
+    iconSize = TQApplication::scaleUiDimension(logicalIconSize);
+    // A taskbar applet can be shorter than the scaled logical icon (for
+    // example, a 30 px Small panel at 200%). Keep the icon inside the actual
+    // button instead of allowing the parent widget to clip it. Preserve the
+    // legacy geometry exactly when scaling is disabled or remains at 100%.
+    if (iconSize > logicalIconSize)
+    {
+        iconSize = TQMIN(iconSize, TQMIN(width(), height()));
+    }
 
     if(taskBar->showText())
     {
         TQRect br( style().subRect( TQStyle::SR_PushButtonContents, this ) );
-        iconRect = TQStyle::visualRect( TQRect(br.x() + 2, (height() - iconSize) / 2, iconSize, iconSize), this );
+        iconRect = TQStyle::visualRect( TQRect(br.x() + TQApplication::scaleUiDimension(2),
+                                              (height() - iconSize) / 2,
+                                              iconSize, iconSize), this );
     }
     else
     {
@@ -685,9 +696,10 @@ void TaskContainer::drawButton(TQPainter *p)
     }
 
     // get the task icon
+    const int logicalIconSize = READ_MERGED_TASKBAR_SETTING(iconSize);
     if (task)
     {
-        pixmap = task->icon(iconSize, iconSize, true);
+        pixmap = task->icon(logicalIconSize, logicalIconSize, true);
     }
 
     bool sunken = isDown() || (alwaysDrawButtons && (active || aboutToActivate));
@@ -718,13 +730,15 @@ void TaskContainer::drawButton(TQPainter *p)
     }
 
     TQString text = name();  // find text
-    int textPos = ( taskBar->showIcons() && (!pixmap.isNull() || m_startup)) ? 2 + iconSize + 2 : 0;
+    const int iconPadding = TQApplication::scaleUiDimension(2);
+    int textPos = ( taskBar->showIcons() && (!pixmap.isNull() || m_startup)) ?
+                  iconPadding + iconSize + iconPadding : 0;
 
     // show icons
     if (taskBar->showIcons())
     {
       if (pixmap.isNull() && m_startup)
-          pixmap = tdeApp->iconLoader()->loadIcon(m_startup->icon(), TDEIcon::Panel, iconSize);
+          pixmap = tdeApp->iconLoader()->loadIcon(m_startup->icon(), TDEIcon::Panel, logicalIconSize);
 
       if ( !pixmap.isNull() )
       {

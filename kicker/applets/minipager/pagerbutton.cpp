@@ -471,13 +471,14 @@ void KMiniPagerButton::drawButton(TQPainter *bp)
                     qDrawShadeRect(bp, r, colorGroup(), true, 1, 0);
                 }
 
-                if (m_pager->windowIcons() && r.width() > 15 && r.height() > 15)
+                const int iconSize = TQApplication::scaleUiDimension(16);
+                if (m_pager->windowIcons() && r.width() >= iconSize && r.height() >= iconSize)
                 {
                     TQPixmap icon = KWin::icon(*it, 16, 16, true);
                     if (!icon.isNull())
                     {
-                        bp->drawPixmap(r.left() + ((r.width() - 16) / 2),
-                                      r.top() + ((r.height() - 16) / 2),
+                        bp->drawPixmap(r.left() + ((r.width() - icon.width()) / 2),
+                                      r.top() + ((r.height() - icon.height()) / 2),
                                       icon);
                     }
                 }

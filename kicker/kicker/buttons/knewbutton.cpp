@@ -49,16 +49,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "knewbutton.h"
 #include "knewbutton.moc"
 
-KNewButton *KNewButton::m_self = 0;
-
 KNewButton::KNewButton( TQWidget* parent )
     : KButton( parent ),
       m_oldPos(0,0)
 {
 
 	setTitle(i18n("TDE Menu"));
-    Q_ASSERT( !m_self );
-    m_self = this;
     m_openTimer = -1;
     m_hoverTimer = -1;
     m_mouseInside = false;
@@ -81,8 +77,6 @@ KNewButton::KNewButton( TQWidget* parent )
 
 KNewButton::~KNewButton()
 {
-    if ( m_self == this )
-        m_self = 0;
     setMouseTracking(false);
 }
 

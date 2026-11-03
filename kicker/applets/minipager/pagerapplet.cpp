@@ -257,7 +257,7 @@ int KMiniPager::widthForHeight(int h) const
     int rowNum = m_settings->numberOfRows();
     if (rowNum == 0)
     {
-        if (h <= 32 || deskNum <= 1)
+        if (h <= TQApplication::scaleUiDimension(32) || deskNum <= 1)
         {
             rowNum = 1;
         }
@@ -312,7 +312,7 @@ int KMiniPager::heightForWidth(int w) const
     int rowNum = m_settings->numberOfRows(); // actually these are columns now... oh well.
     if (rowNum == 0)
     {
-        if (w <= 48 || deskNum == 1)
+        if (w <= TQApplication::scaleUiDimension(48) || deskNum == 1)
         {
             rowNum = 1;
         }
@@ -387,7 +387,9 @@ void KMiniPager::resizeEvent(TQResizeEvent*)
     int rowNum = m_settings->numberOfRows();
     if (rowNum == 0)
     {
-        if (((horiz && height()<=32)||(!horiz && width()<=48)) || deskNum <= 1)
+        if (((horiz && height() <= TQApplication::scaleUiDimension(32)) ||
+             (!horiz && width() <= TQApplication::scaleUiDimension(48))) ||
+            deskNum <= 1)
             rowNum = 1;
         else
             rowNum = 2;

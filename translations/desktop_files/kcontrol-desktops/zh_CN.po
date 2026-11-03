@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-12 20:17+0000\n"
-"PO-Revision-Date: 2026-11-02 18:45+0000\n"
+"PO-Revision-Date: 2026-11-02 21:54+0000\n"
 "Last-Translator: Toad114514 <xiaolan2332021@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://mirror.git."
 "trinitydesktop.org/weblate/projects/tdebase/kcontrol-desktop-files/zh_Hans/"
@@ -280,7 +280,7 @@ msgstr "配置显示"
 #. Keywords
 #: displayconfig/displayconfig.desktop:16
 msgid "monitor;resolution;display;"
-msgstr ""
+msgstr "monitor;resolution;display;显示;监视器;分辨率;显示屏;"
 
 #. Name
 #: dnssd/kcm_tdednssd.desktop:18
@@ -769,7 +769,7 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/gentoowiki.desktop:3
 msgid "Gentoo Wiki"
-msgstr ""
+msgstr "Gentoo 维基"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/gentoowiki.desktop:6
@@ -799,9 +799,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google.desktop:3
-#, fuzzy
 msgid "Google"
-msgstr "Google 新闻"
+msgstr "谷歌"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google.desktop:6
@@ -848,9 +847,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:3
-#, fuzzy
 msgid "Google Maps"
-msgstr "Google 新闻"
+msgstr "谷歌地图"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:6
@@ -860,9 +858,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_movie.desktop:3
-#, fuzzy
 msgid "Google Movies"
-msgstr "Google 新闻"
+msgstr "谷歌电影"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_movie.desktop:6
@@ -881,9 +878,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_scholar.desktop:3
-#, fuzzy
 msgid "Google Scholar"
-msgstr "Google 图像搜索"
+msgstr "谷歌学术"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_scholar.desktop:6
@@ -893,7 +889,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/grec.desktop:3
 msgid "Great Dictionary of the Catalan Language (Gran Enciclopèdia Catalana)"
-msgstr ""
+msgstr "加泰罗尼亚语大词典 (Gran Enciclopèdia Catalana)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/grec.desktop:4
@@ -904,9 +900,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:3
-#, fuzzy
 msgid "HyperDictionary.com"
-msgstr "HyperDictionary.com 宝藏"
+msgstr "HyperDictionary.com"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:6
@@ -915,9 +910,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/imdb.desktop:3
-#, fuzzy
 msgid "Internet Movie Database (IMDb)"
-msgstr "互联网电影数据库"
+msgstr "互联网电影数据库 (IMDb)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/imdb.desktop:6
@@ -947,7 +941,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/kagi.desktop:3
 msgid "Kagi (paid)"
-msgstr ""
+msgstr "Kagi (付费)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/kagi.desktop:6
@@ -957,7 +951,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:3
 msgid "Kagi Assistant (paid)"
-msgstr ""
+msgstr "Kagi 助手 (付费)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:6
@@ -967,7 +961,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/kde_store.desktop:3
 msgid "KDE Store"
-msgstr ""
+msgstr "KDE 商店"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/kde_store.desktop:6
@@ -1010,7 +1004,7 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/mdn.desktop:3
 msgid "MDN Web Docs"
-msgstr ""
+msgstr "MDN 网页规范文档"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/mdn.desktop:6
@@ -1031,7 +1025,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/msdn.desktop:3
 msgid "Microsoft Learn (MSDN)"
-msgstr ""
+msgstr "微软文档 (MSDN)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/msdn.desktop:6
@@ -1046,9 +1040,8 @@ msgstr "韦氏词典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/mw.desktop:6
-#, fuzzy
 msgid "https://www.merriam-webster.com/dictionary/\\{@}"
-msgstr "韦氏词典"
+msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/mw_thesaurus.desktop:3
@@ -1107,7 +1100,7 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:3
 msgid "Pixabay Images"
-msgstr ""
+msgstr "Pixabay 图片"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:6
@@ -1117,7 +1110,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:3
 msgid "Pixabay Music"
-msgstr ""
+msgstr "Pixabay 音乐"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:6
@@ -1127,7 +1120,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:3
 msgid "Pixabay Sound Effects"
-msgstr ""
+msgstr "Pixabay 音效"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:6
@@ -1137,7 +1130,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:3
 msgid "Pixabay Videos"
-msgstr ""
+msgstr "Pixabay 视频"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:6
@@ -1168,9 +1161,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/python2.desktop:3
-#, fuzzy
 msgid "Python 2 Reference Manual"
-msgstr "Python 参考手册"
+msgstr "Python 2 参考手册"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/python2.desktop:4
@@ -1180,9 +1172,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/python3.desktop:3
-#, fuzzy
 msgid "Python 3 Reference Manual"
-msgstr "Python 参考手册"
+msgstr "Python 3 参考手册"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/python3.desktop:4
@@ -1192,9 +1183,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:3
-#, fuzzy
 msgid "Qt 3.3 Online Documentation"
-msgstr "Qt3 在线文档"
+msgstr "Qt 3.3 在线文档"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:4
@@ -1203,9 +1193,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt4.desktop:3
-#, fuzzy
 msgid "Qt 4.8 Online Documentation"
-msgstr "Qt3 在线文档"
+msgstr "Qt 4.8 在线文档"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt4.desktop:4
@@ -1214,9 +1203,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt5.desktop:3
-#, fuzzy
 msgid "Qt 5.15 LTS Online Documentation"
-msgstr "Qt3 在线文档"
+msgstr "Qt 5.15 LTS 在线文档"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt5.desktop:4
@@ -1225,9 +1213,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/qt6.desktop:3
-#, fuzzy
 msgid "Qt 6 Online Documentation"
-msgstr "Qt3 在线文档"
+msgstr "Qt 6 在线文档"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/qt6.desktop:4
@@ -1276,9 +1263,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/slackpkg.desktop:3
-#, fuzzy
 msgid "Slackware Package Search"
-msgstr "Debian 软件包搜索"
+msgstr "Slackware 软件包搜索"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/slackpkg.desktop:4
@@ -1320,7 +1306,7 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:3
 msgid "TDE API docs"
-msgstr ""
+msgstr "TDE API 文档"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
@@ -1333,7 +1319,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tdegw.desktop:3
 msgid "Trinity Gitea Workspace"
-msgstr ""
+msgstr "Trinity Gitea 工作空间"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tdegw.desktop:6
@@ -1343,7 +1329,7 @@ msgstr ""
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tdewiki.desktop:3
 msgid "TDE Wiki"
-msgstr ""
+msgstr "TDE 维基"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tdewiki.desktop:6
@@ -1354,9 +1340,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tmdb.desktop:3
-#, fuzzy
 msgid "The Movie Database (TMDB)"
-msgstr "互联网电影数据库"
+msgstr "电影数据库 (TMDB)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tmdb.desktop:6
@@ -1366,9 +1351,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tqt.desktop:3
-#, fuzzy
 msgid "TQt Online Documentation"
-msgstr "Qt3 在线文档"
+msgstr "TQt 在线文档"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/tqt.desktop:4
@@ -1388,9 +1372,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/urbandic.desktop:3
-#, fuzzy
 msgid "Urban Dictionary"
-msgstr "HyperDictionary.com 宝藏"
+msgstr "Urban 词典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/urbandic.desktop:6
@@ -1423,9 +1406,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:3
-#, fuzzy
 msgid "Wikipedia (German) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (德语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:6
@@ -1435,9 +1417,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_el.desktop:3
-#, fuzzy
 msgid "Wikipedia (Greek) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 ( 希腊语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_el.desktop:6
@@ -1447,9 +1428,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_en.desktop:3
-#, fuzzy
 msgid "Wikipedia (English) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (英语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_en.desktop:6
@@ -1458,9 +1438,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_es.desktop:3
-#, fuzzy
 msgid "Wikipedia (Spanish) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (西班牙语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_es.desktop:6
@@ -1470,9 +1449,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_fr.desktop:3
-#, fuzzy
 msgid "Wikipedia (French) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (法语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_fr.desktop:6
@@ -1482,9 +1460,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_it.desktop:3
-#, fuzzy
 msgid "Wikipedia (Italian) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (意大利语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_it.desktop:6
@@ -1494,9 +1471,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ja.desktop:3
-#, fuzzy
 msgid "Wikipedia (Japanese) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (日语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ja.desktop:6
@@ -1506,9 +1482,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_pl.desktop:3
-#, fuzzy
 msgid "Wikipedia (Polish) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (波兰语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_pl.desktop:6
@@ -1518,9 +1493,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ru.desktop:3
-#, fuzzy
 msgid "Wikipedia (Russian) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (俄语) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_ru.desktop:6
@@ -1530,9 +1504,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_zh.desktop:3
-#, fuzzy
 msgid "Wikipedia (Chinese) - The Free Encyclopedia"
-msgstr "维基百科 - 免费的百科全书"
+msgstr "维基百科 (中文) - 免费的百科全书"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_zh.desktop:6
@@ -1542,9 +1515,8 @@ msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_de.desktop:3
-#, fuzzy
 msgid "Wiktionary (German) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (德语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_de.desktop:6
@@ -1554,9 +1526,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_el.desktop:3
-#, fuzzy
 msgid "Wiktionary (Greek) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (希腊语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_el.desktop:6
@@ -1566,9 +1537,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_en.desktop:3
-#, fuzzy
 msgid "Wiktionary (English) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (英语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_en.desktop:6
@@ -1577,9 +1547,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_es.desktop:3
-#, fuzzy
 msgid "Wiktionary (Spanish) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (西班牙语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_es.desktop:6
@@ -1589,9 +1558,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_fr.desktop:3
-#, fuzzy
 msgid "Wiktionary (French) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (法语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_fr.desktop:6
@@ -1601,9 +1569,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_it.desktop:3
-#, fuzzy
 msgid "Wiktionary (Italian) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (意大利语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_it.desktop:6
@@ -1613,9 +1580,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ja.desktop:3
-#, fuzzy
 msgid "Wiktionary (Japanese) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (日语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ja.desktop:6
@@ -1625,9 +1591,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_pl.desktop:3
-#, fuzzy
 msgid "Wiktionary (Polish) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (波兰语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_pl.desktop:6
@@ -1637,9 +1602,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ru.desktop:3
-#, fuzzy
 msgid "Wiktionary (Russian) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (俄语) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_ru.desktop:6
@@ -1649,9 +1613,8 @@ msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_zh.desktop:3
-#, fuzzy
 msgid "Wiktionary (Chinese) - The Free Dictionary"
-msgstr "维基字典 - 免费的字典"
+msgstr "维基字典 (中文) - 免费的字典"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wiktionary_zh.desktop:6
@@ -1671,9 +1634,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wordref_synonyms.desktop:3
-#, fuzzy
 msgid "WordReference.com English Synonyms"
-msgstr "WordReference.com 英语字典"
+msgstr "WordReference.com 英语同义词"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/wordref_synonyms.desktop:4
@@ -1775,46 +1737,43 @@ msgstr ""
 #. Name
 #: hwmanager/hwdevicetray-autostart.desktop:4 hwmanager/hwdevicetray.desktop:2
 #: hwmanager/hwdevicetray.desktop:4
-#, fuzzy
 msgid "Device Monitor"
-msgstr "多个监视器"
+msgstr "设备监控"
 
 #. Comment
 #: hwmanager/hwdevicetray-autostart.desktop:6 hwmanager/hwdevicetray.desktop:6
 msgid "Monitor hardware devices from the system tray"
-msgstr ""
+msgstr "从系统托盘监控硬件设备"
 
 #. Name
 #: hwmanager/hwmanager.desktop:11
-#, fuzzy
 msgid "Device Manager"
-msgstr "服务管理器"
+msgstr "设备管理器"
 
 #. Comment
 #: hwmanager/hwmanager.desktop:13
-#, fuzzy
 msgid "Configure hardware devices"
-msgstr "配置浏览器行为"
+msgstr "配置硬件行为"
 
 #. Keywords
 #: hwmanager/hwmanager.desktop:15
 msgid "hardware;devices;manager;"
-msgstr ""
+msgstr "hardware;devices;manager;硬件;设备;管理器;"
 
 #. Comment
 #: iccconfig/iccconfig.desktop:14
 msgid "Configure display ICC color profile"
-msgstr ""
+msgstr "配置显示 ICC 颜色文件"
 
 #. Keywords
 #: iccconfig/iccconfig.desktop:16
 msgid "ICC;display;color;profile;"
-msgstr ""
+msgstr "ICC;display;color;profile;显示;颜色;配置;配置文件;"
 
 #. Name
 #: iccconfig/iccconfig.desktop:18
 msgid "Color Profile"
-msgstr ""
+msgstr "颜色配置文件"
 
 #. Name
 #: icons/icons.desktop:12
@@ -1833,19 +1792,20 @@ msgstr "icons;effects;size;hicolor;locolor;图标;效果;大小;高色彩;低色
 
 #. Name
 #: info/cdinfo.desktop:12
-#, fuzzy
 msgid "CD-ROM Information"
-msgstr "DMA 信息"
+msgstr "CD-Rom 信息"
 
 #. Comment
 #: info/cdinfo.desktop:14
 msgid "CD/DVD Drive Capabilites"
-msgstr ""
+msgstr "CD/DVD 设备兼容性"
 
 #. Keywords
 #: info/cdinfo.desktop:16
 msgid "CD-ROM Information;CD-ROM;CD;CD Drive;Writer Capabilities;"
 msgstr ""
+"CD-ROM Information;CD-ROM;CD;CD Drive;Writer Capabilities;CD-Rom 信息;CD-ROM "
+"信息;CD 驱动器;写入兼容;"
 
 #. Name
 #: info/devices.desktop:13
@@ -2066,13 +2026,12 @@ msgstr ""
 #. Name
 #: input/touchpad.desktop:13
 msgid "Touchpad"
-msgstr ""
+msgstr "触控版"
 
 #. Comment
 #: input/touchpad.desktop:14
-#, fuzzy
 msgid "Touchpad settings"
-msgstr "鼠标设置"
+msgstr "触控板设置"
 
 #. Keywords
 #: input/touchpad.desktop:15
@@ -2239,7 +2198,7 @@ msgstr "多个桌面"
 #. Comment
 #: konq/desktop.desktop:13
 msgid "You can configure how many virtual desktops there are"
-msgstr "可以在这里配置虚拟桌面的数量。"
+msgstr "你可以在这里配置虚拟桌面的数量"
 
 #. Keywords
 #: konq/desktop.desktop:15
@@ -2396,15 +2355,13 @@ msgstr "konqueror;kfm;browser;html;web;www;java;javascript;浏览器;"
 
 #. Name
 #: konqhtml/tdehtml_userinterface.desktop:11
-#, fuzzy
 msgid "User Interface"
-msgstr "网络接口"
+msgstr "用户界面"
 
 #. Comment
 #: konqhtml/tdehtml_userinterface.desktop:13
-#, fuzzy
 msgid "Configure user interface options"
-msgstr "配置网页缓存设置"
+msgstr "配置用户界面"
 
 #. Keywords
 #: konqhtml/tdehtml_userinterface.desktop:15

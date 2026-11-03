@@ -141,6 +141,7 @@ Time to start a requirement list.
 #include <tdeio/netaccess.h>
 
 #include "KonsoleApp.h"
+#include "sessionicon_p.h"
 #include "TEHistory.h"
 #include <netwm.h>
 #include "printsettings.h"
@@ -3376,11 +3377,9 @@ void KonsoleApp::notifySessionState(TESession* session, int state)
     TQPixmap active = TDEGlobal::instance()->iconLoader()->loadIcon(state_iconname,
                        TDEIcon::Small, 0, TDEIcon::ActiveState, 0L, true);
 
-    // make sure they are not larger than 16x16
-    if (normal.width() > 16 || normal.height() > 16)
-      normal.convertFromImage(TQImage(normal.convertToImage()).smoothScale(16,16));
-    if (active.width() > 16 || active.height() > 16)
-      active.convertFromImage(TQImage(active.convertToImage()).smoothScale(16,16));
+    // Keep status icons within the logical tab-icon cap at the active UI scale.
+    normal = konsoleSessionStateIcon(normal);
+    active = konsoleSessionStateIcon(active);
 
     TQIconSet iconset;
     iconset.setPixmap(normal, TQIconSet::Small, TQIconSet::Normal);

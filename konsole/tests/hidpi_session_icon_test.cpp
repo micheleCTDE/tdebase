@@ -7,9 +7,14 @@
 #include "../src/sessionicon_p.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "hidpi_private_runner_guard.h"
 
 int main(int argc, char **argv)
 {
+    if (!tdeHidpiPrivateRunnerIsActive()) {
+        fprintf(stderr, "fixture must be launched by run-private-desktop\n");
+        return 86;
+    }
     TQApplication app(argc, argv);
     const int expected = argc > 1 ? atoi(argv[1]) : 16;
     TQPixmap source(32, 32);

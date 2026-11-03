@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Copyright (C) 2026 Trinity Desktop Project
 # This file is part of Konsole.
 set -eu
@@ -9,7 +9,7 @@ tqt_root=${TQT_BUILD_ROOT:?Set TQT_BUILD_ROOT to the experimental TQt build}
 mkdir -p "$build_dir"
 binary="$build_dir/hidpi_session_icon_test"
 
-${CXX:-c++} -Wall -Wextra -I"$tqt_root/include" \
+env -i PATH=/usr/bin:/bin ${CXX:-c++} -Wall -Wextra -I"$tqt_root/include" \
     "$test_dir/hidpi_session_icon_test.cpp" \
     -L"$tqt_root/lib" -Wl,-rpath,"$tqt_root/lib" -ltqt-mt -o "$binary"
 
@@ -27,16 +27,13 @@ run_case()
     disabled=$3
     isolation=$(mktemp -d "$build_dir/private.XXXXXX")
     chmod 700 "$isolation"
-    mkdir -m 700 "$isolation/home" "$isolation/runtime" "$isolation/tmp"
-    set -- env -i PATH=/usr/bin:/bin HOME="$isolation/home" \
-        TMPDIR="$isolation/tmp" TDEHOME="$isolation/home/.tde" \
-        TDETMP="$isolation/tmp" TDEVARTMP="$isolation/tmp" \
-        XDG_RUNTIME_DIR="$isolation/runtime" ICEAUTHORITY="$isolation/iceauthority" \
-        LD_LIBRARY_PATH="$tqt_root/lib"
-    if [ -n "$scale" ]; then set -- "$@" "TQT_UI_SCALE=$scale"; fi
-    if [ -n "$disabled" ]; then set -- "$@" TQT_UI_SCALE_DISABLE=1; fi
-    "$@" dbus-run-session -- xvfb-run -a -s '-screen 0 800x600x24' \
-        "$binary" "$expected" | tee "$isolation/result.log"
+    pd=(/home/sguerra/tmp/tde-hidpi-r1418/tools/run-private-desktop
+        --run-dir "$build_dir" --screen 800x600x24 --session-root "$isolation"
+        --env "LD_LIBRARY_PATH=$tqt_root/lib")
+    if [ -n "$scale" ]; then pd+=(--env "TQT_UI_SCALE=$scale"); fi
+    if [ -n "$disabled" ]; then pd+=(--env TQT_UI_SCALE_DISABLE=1); fi
+    "${pd[@]}" -- "$binary" "$expected" | tee "$isolation/result.log"
+
 }
 
 run_case '' 16 ''

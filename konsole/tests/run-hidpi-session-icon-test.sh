@@ -6,6 +6,14 @@ set -eu
 test_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 build_dir=${1:?Pass a private test output directory}
 tqt_root=${TQT_BUILD_ROOT:?Set TQT_BUILD_ROOT to the experimental TQt build}
+tqt_source=${TQT_SOURCE_ROOT:-${TQT_BUILD_ROOT:-${tqt_root}}}
+private_desktop=${TDE_HIDPI_PRIVATE_DESKTOP:-}
+if [ -z "$private_desktop" ]; then
+    [ -n "$tqt_source" ] || { echo "Set TQT_SOURCE_ROOT or TQT_BUILD_ROOT" >&2; exit 2; }
+    private_desktop=$("$tqt_source/tests/auto/hidpi/resolve-private-desktop.sh" "$tqt_source")
+fi
+[ -x "$private_desktop" ] || { echo "private desktop runner is not executable: $private_desktop" >&2; exit 2; }
+
 mkdir -p "$build_dir"
 binary="$build_dir/hidpi_session_icon_test"
 
@@ -27,7 +35,7 @@ run_case()
     disabled=$3
     isolation=$(mktemp -d "$build_dir/private.XXXXXX")
     chmod 700 "$isolation"
-    pd=(/home/sguerra/tmp/tde-hidpi-r1418/tools/run-private-desktop
+    pd=("$private_desktop"
         --run-dir "$build_dir" --screen 800x600x24 --session-root "$isolation"
         --env "LD_LIBRARY_PATH=$tqt_root/lib")
     if [ -n "$scale" ]; then pd+=(--env "TQT_UI_SCALE=$scale"); fi

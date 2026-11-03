@@ -294,10 +294,9 @@ int KMiniPager::widthForHeight(int h) const
         }
     }
 
-    // we add one to the width for the spacing in between the buttons
-    // however, the last button doesn't have a space on the end of it (it's
-    // only _between_ buttons) so we then remove that one pixel
-    return (deskCols * (bw + 1)) - 1;
+    // The final button has no trailing gap.
+    const int spacing = TQApplication::scaleUiDimension(1);
+    return (deskCols * (bw + spacing)) - spacing;
 }
 
 int KMiniPager::heightForWidth(int w) const
@@ -338,10 +337,9 @@ int KMiniPager::heightForWidth(int w) const
        bh = fontMetrics().lineSpacing() + 8;
     }
 
-    // we add one to the width for the spacing in between the buttons
-    // however, the last button doesn't have a space on the end of it (it's
-    // only _between_ buttons) so we then remove that one pixel
-    int nHg = (deskCols * (bh + 1)) - 1;
+    // The final button has no trailing gap.
+    const int spacing = TQApplication::scaleUiDimension(1);
+    int nHg = (deskCols * (bh + spacing)) - spacing;
 
     return nHg;
 }
@@ -419,8 +417,8 @@ void KMiniPager::resizeEvent(TQResizeEvent*)
         updateDesktopLayout(TQt::Horizontal, nDY, -1);
     }
 
-    // 1 pixel spacing.
-    m_layout = new TQGridLayout(this, nDX, nDY, 0, 1);
+    const int spacing = TQApplication::scaleUiDimension(1);
+    m_layout = new TQGridLayout(this, nDX, nDY, 0, spacing);
 
     TQValueList<KMiniPagerButton*>::Iterator it = m_desktops.begin();
     TQValueList<KMiniPagerButton*>::Iterator itEnd = m_desktops.end();

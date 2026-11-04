@@ -108,6 +108,12 @@ maps. The Python helpers and C++ client reject launch without the wrapper proof.
 Artifacts are stored under the supplied output root by factor, orientation,
 panel size, desktop count and fixture size.
 
+The System Tray module is optional in the supplied stage. If
+`lib/trinity/systemtray_panelapplet.so` is present, the map collector records it
+and the runner requires that Kicker loaded the same canonical module path. This
+prevents a missing desktop entry, `.la` file or alternate plugin path from being
+mistaken for an XEmbed test.
+
 ## Current evidence and limits
 
 The versioned Custom 16 px matrix passed 14/14 cases: both orientations at

@@ -207,6 +207,13 @@ grep -Fq "$build/kicker/kicker/libtdeinit_kicker.so" "$case_dir/loaded-maps.txt"
 grep -Fq "$build/kicker/taskbar/libtaskbar.so" "$case_dir/loaded-maps.txt"
 grep -Fq "$prefix/lib/trinity/taskbar_panelapplet.so" "$case_dir/loaded-maps.txt"
 grep -Fq "$prefix/lib/trinity/minipager_panelapplet.so" "$case_dir/loaded-maps.txt"
+if [ -e "$prefix/lib/trinity/systemtray_panelapplet.so" ]; then
+    expected_systemtray=$(realpath -e "$prefix/lib/trinity/systemtray_panelapplet.so")
+    grep -Fq "$expected_systemtray" "$case_dir/loaded-maps.txt" || {
+        echo "System tray module is staged but not loaded from the requested path: $expected_systemtray" >&2
+        exit 1
+    }
+fi
 grep -Fq "$case_dir/plugin-overlay/lib/trinity/twin_plastik.so" "$case_dir/loaded-maps.txt"
 xwd -display "$DISPLAY" -root -out "$case_dir/root.xwd"
 python3 "$test_dir/interact-kicker.py" "$case_dir" "$6" "$7"

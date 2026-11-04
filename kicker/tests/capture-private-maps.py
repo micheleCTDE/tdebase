@@ -39,6 +39,7 @@ for pid in os.listdir('/proc'):
                                                  'libtaskbar.so', 'libtaskmanager.so',
                                                  'libkickermain.so', 'taskbar_panelapplet.so',
                                                  'minipager_panelapplet.so',
+                                                 'systemtray_panelapplet.so',
                                                  'twin_plastik.so',
                                                  'libtdeinit_kicker.so', 'libtdeinit_twin.so'))]
         if relevant:

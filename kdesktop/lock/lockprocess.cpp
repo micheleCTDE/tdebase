@@ -348,8 +348,12 @@ LockProcess::LockProcess()
 //
 LockProcess::~LockProcess()
 {
-	mControlPipeHandler->terminateThread();
-	mControlPipeHandlerThread->wait();
+	if (mControlPipeHandler) {
+		mControlPipeHandler->terminateThread();
+	}
+	if (mControlPipeHandlerThread) {
+		mControlPipeHandlerThread->wait();
+	}
 	delete mControlPipeHandler;
 	if (resizeTimer != NULL) {
 		resizeTimer->stop();

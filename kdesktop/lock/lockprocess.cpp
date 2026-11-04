@@ -353,6 +353,7 @@ LockProcess::~LockProcess()
 	}
 	if (mControlPipeHandlerThread) {
 		mControlPipeHandlerThread->wait();
+		delete mControlPipeHandlerThread;
 	}
 	delete mControlPipeHandler;
 	if (resizeTimer != NULL) {

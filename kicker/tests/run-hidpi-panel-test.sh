@@ -47,6 +47,10 @@ case "$size_name" in
     custom) panel_size=4; logical_px=$custom_px ;;
     *) echo "Unsupported panel size: $size_name" >&2; exit 2 ;;
 esac
+if [[ ! "$custom_px" =~ ^[1-9][0-9]{0,2}$ ]] || (( custom_px < 16 || custom_px > 256 )); then
+    echo "Custom panel thickness must be an integer from 16 through 256 px" >&2
+    exit 2
+fi
 case "$desktops" in 2|4|6|8) ;; *) echo "Desktop count must be 2, 4, 6 or 8" >&2; exit 2 ;; esac
 case "$icon_px" in 16|24|32) ;; *) echo "Icon size must be 16, 24 or 32" >&2; exit 2 ;; esac
 case "$window_count" in 1|2|4|8) ;; *) echo "Window count must be 1, 2, 4 or 8" >&2; exit 2 ;; esac

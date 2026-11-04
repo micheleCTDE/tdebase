@@ -23,11 +23,16 @@ it does not install into the supplied prefix or the active system. Other
 required paths are passed as arguments, so the tests do not depend on a
 developer's home directory or on the nightly-build directory layout.
 
-The host needs the shared TQt `run-private-desktop` wrapper, Xvfb, xauth,
-`dbus-run-session`, `xwininfo`, `xwd`, ImageMagick `convert`, Python 3, Xtst and a
-C++ compiler. Set `TQT_SOURCE_ROOT` or pass the paired source/build roots so the
-runner can locate the wrapper. Its `--self-test` must pass before graphical
-cases.
+The host needs bubblewrap with unprivileged user, mount and PID namespaces
+available; the shared TQt `run-private-desktop` wrapper; Xvfb, xauth,
+`dbus-run-session`, `xwininfo`, `xprop`, `xwd`, ImageMagick `convert`, Python 3,
+Xtst and a C++ compiler with TQt and X11 development headers. Set
+`TQT_SOURCE_ROOT` or pass the paired source/build roots so the runner can locate
+the wrapper. Its `--self-test` must pass before graphical cases. Run the test
+inside a disposable mount/PID namespace with private `/tmp`, `/run` and HOME;
+the wrapper then creates and proves a separate Xvfb, Xauthority and D-Bus
+session. If namespace creation or the wrapper self-test fails, do not run the
+fixture.
 
 ## Run one case or the Custom 16 px matrix
 
@@ -65,6 +70,26 @@ kicker/tests/run-hidpi-panel-size-matrix.sh \
   "$TQT_SOURCE_ROOT" "$TQT_BUILD_ROOT" "$TDELIBS_BUILD_ROOT" \
   "$TDEBASE_BUILD_ROOT" "$TDE_STAGE_PREFIX" "$TEST_OUTPUT"
 ```
+
+To cover Custom sizes above the configured 16 px minimum and around the 22 px
+XEmbed client boundary, in both orientations at 150%:
+
+```sh
+kicker/tests/run-hidpi-panel-custom-edge-matrix.sh \
+  "$TQT_SOURCE_ROOT" "$TQT_BUILD_ROOT" "$TDELIBS_BUILD_ROOT" \
+  "$TDEBASE_BUILD_ROOT" "$TDE_STAGE_PREFIX" "$TEST_OUTPUT"
+```
+
+This adds ten cases: 17, 21, 22 and 23 px at 150%, plus 40 px at 200%, all in
+both orientations. The first eight cases use four windows to retain crowded
+Taskbar interaction coverage; the two 40 px cases use one large window so its
+32 px preview icon cannot be hidden behind another fixture window. The Custom
+values remain literal constraints; the test asserts outer panel geometry,
+painted Taskbar pixels, MiniPager preview fit/pixels and desktop change.
+Custom thickness input is limited to integers from 16 through 256 px to match
+the `CustomSize` KConfig minimum and avoid shell arithmetic ambiguity. A raw
+15 px config was experimentally clamped to the 16 px minimum and is rejected by
+the runner rather than represented as a 15 px panel.
 
 The single-case runner can be used for other combinations. Custom matrix cases
 use four windows and four desktops to verify Taskbar activation and MiniPager

@@ -130,21 +130,24 @@ orientations at 100% and 200%. A single window was activated/minimized and the
 MiniPager selection changed. Artifacts include per-case captures, geometry,
 interaction records, exact runtime maps and wrapper hashes.
 
-The existing isolated XEmbed sample-client runs provide separate compatibility
-evidence (report section 57). At a horizontal 16 px Custom panel, the 22×22 tray
-embed cells were positioned with vertical offset −3 px; in the vertical profile
-the embedded windows had horizontal offset −3 px. Both sample clients received
-transient ConfigureNotify dimensions 22×35 followed by 22×22. A responsive
-client repainted to the offered dimensions; a fixed-content client retained its
-smaller content. The outer windows protruded beyond the 16 px panel content and
-may be clipped at panel/adjacent boundaries. This repository runner does not
-automate XEmbed because the private staging's Kicker module resolver currently
-selects modules from its configured module path; the case-local overlay did not
-prove an exact loaded module mapping. No HiDPI resizing policy for external
-clients is implied.
+The isolated XEmbed sample-client runs provide compatibility evidence (report
+section 91). Their test stage includes the applet desktop entry and `.la` file;
+when `systemtray_panelapplet.so` is present, this runner requires its exact
+canonical path in live process maps. Without the module in the supplied stage,
+the normal Taskbar/MiniPager tests remain valid and do not claim XEmbed coverage.
+The sample clients received transient ConfigureNotify dimensions 22×35 followed
+by 22×22; the responsive client repainted to the offered dimensions and the
+fixed-content client retained its 16×16 content. In Custom16, windows are offset
+by −3 px on the narrow axis and the parent clips their visible paint to its 16 px
+content. The temporary client fixture did not select or assert button events, so
+XEmbed hit-testing remains unproven. No resizing policy for external clients is
+implied.
 
-Full TDEBase master differential and exhaustive pixel clipping tests remain
-pending. These fixtures compare scale modes in the branch runtime; they do not
-claim source-master equality. No Kicker product change was needed for these
-cases. The custom-size assertions preserve the configured panel thickness and
-measure clipping instead of scaling that user constraint.
+A focused current-branch/master differential is now recorded in report section
+91 and `rfc-drafts/INTEGRATION.md`: 24 matched Disabled/1.0 pairs for Taskbar,
+MiniPager, presets and Custom panels produced equal panel geometry, interaction
+transitions and AE=0 panel crops. This is not a full Kicker or desktop baseline.
+The test stage used the same Twin Plastik decoration, but the TQt Plastik widget
+style was not observed mapped in the Kicker process. No Kicker product change
+was needed for the tested custom-size behavior; configured thickness remains a
+user constraint.

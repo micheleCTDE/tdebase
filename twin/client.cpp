@@ -99,7 +99,6 @@ Client::Client( Workspace *ws )
         decoration( NULL ),
         wspace( ws ),
         bridge( new Bridge( this )),
-        inhibitConfigureRequests(false),
         move_faked_activity( false ),
         move_resize_grab_window( None ),
         transient_for( NULL ),
@@ -128,9 +127,6 @@ Client::Client( Workspace *ws )
     {
     autoRaiseTimer = 0;
     shadeHoverTimer = 0;
-
-    configureRequestTimer = new TQTimer(this);
-    connect(configureRequestTimer, TQ_SIGNAL(timeout()), TQ_SLOT(configureRequestTimeout()));
 
     shadowDelayTimer = new TQTimer(this);
     opacityCache = &activeOpacityCache;
@@ -167,6 +163,7 @@ Client::Client( Workspace *ws )
     modal = false;
     noborder = false;
     user_noborder = false;
+    user_noborder_forced = false;
     urgency = false;
     ignore_focus_stealing = false;
     demands_attention = false;
@@ -482,7 +479,7 @@ void Client::resizeDecoration( const TQSize& s )
 
 bool Client::noBorder() const
     {
-    return noborder || isFullScreen() || user_noborder || motif_noborder;
+    return noborder || isFullScreen() || user_noborder || ( !user_noborder_forced && motif_noborder );
     }
 
 bool Client::userCanSetNoBorder() const
@@ -497,14 +494,28 @@ bool Client::isUserNoBorder() const
 
 void Client::setUserNoBorder( bool set )
     {
+    setUserNoBorder(set, true);
+    }
+
+void Client::setUserNoBorder( bool set, bool forced )
+    {
     if( !userCanSetNoBorder())
         return;
-    set = rules()->checkNoBorder( set );
-    if( user_noborder == set )
+    auto noBorderApply = rules()->applyNoBorder( set );
+    set = noBorderApply.value;
+    forced |= noBorderApply.wasApplied;
+
+    if( user_noborder == set && user_noborder_forced == forced  )
         return;
     user_noborder = set;
+    user_noborder_forced = forced;
     updateDecoration( true, false );
     updateWindowRules();
+    }
+
+bool Client::isUserNoBorderForced() const
+    {
+    return user_noborder_forced;
     }
 
 bool Client::isModalSystemNotification() const
@@ -965,12 +976,6 @@ void Client::setShade( ShadeMode mode )
     workspace()->updateMinimizedOfTransients( this );
     decoration->shadeChange();
     updateWindowRules();
-    }
-
-void Client::configureRequestTimeout()
-    {
-    inhibitConfigureRequests = false;
-    sendSyntheticConfigureNotify();
     }
 
 void Client::shadeHover()

@@ -1,0 +1,108 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-07-07 18:16+0000\n"
+"PO-Revision-Date: 2026-09-27 14:17+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/applnk-compat/ia/>\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+#. Name
+#: battery.desktop:2 bwarning.desktop:2 cwarning.desktop:2 power.desktop:2
+msgid "Laptop"
+msgstr "Computator portabile"
+
+#. Name
+#: email.desktop:10
+msgid "Email"
+msgstr "E-posta"
+
+#. Comment
+#: email.desktop:11
+msgid "Configure your identity, email addresses, mail servers, etc."
+msgstr ""
+"Configurar tu identitate, adresses de e-posta, servitores de e-posta, etc."
+
+#. Keywords
+#: email.desktop:13
+msgid ""
+"EMail;Mail;E-Mail;Address;Email server;IMAP;POP3;Local mailbox;mailbox;User "
+"Information;Reply Address;Server information;User Name;Passwords;Host;"
+"Current Profile;Profile;Organization;Incoming Host;Outgoing Host;Email "
+"Client;"
+msgstr ""
+"E-posta;Posta;E-posta;Adresse;Servitor de e-posta;IMAP;POP3;Cassa local de "
+"e-posta;Cassa de e-posta;Informationes del usator;Adresse de responsa;"
+"Informationes del servitor;Nomine de usator;Contrasignos;Host;Profilo "
+"currente;Profilo;Organisation;Host entrante;Host sortiente;Cliente de "
+"e-posta;"
+
+#. Name
+#: kcmkonq.desktop:2
+msgid "File Manager"
+msgstr "Gerente de files"
+
+#. Name
+#: kcmkxmlrpcd.desktop:2
+msgid "XML RPC Daemon"
+msgstr "XML RPC Daemon"
+
+#. Name
+#: konqhtml.desktop:2
+msgid "Konqueror Browser"
+msgstr "Navigator web de Konqueror"
+
+#. Name
+#: passwords.desktop:11
+msgid "Passwords"
+msgstr "Contrasignos"
+
+#. Comment
+#: passwords.desktop:13
+msgid "Configure password settings"
+msgstr "Configurar le parametros de contrasignos"
+
+#. Keywords
+#: passwords.desktop:15
+msgid "Passwords;tdesu;Echo characters;Remember passwords;Timeout;"
+msgstr ""
+"Contrasignos;tdesu;Characteres visibile;Memorisar contrasignos;Limite de "
+"tempore;"
+
+#. Name
+#: socks.desktop:2
+msgid "Socks"
+msgstr "Socks"
+
+#. Name
+#: userinfo.desktop:13
+msgid "User Account"
+msgstr "Conto de usator"
+
+#. Comment
+#: userinfo.desktop:14
+msgid "Change your account information"
+msgstr "Cambiar le informationes de tu conto"
+
+#. Keywords
+#: userinfo.desktop:15
+msgid ""
+"Passwords;Password;Change Password;Icon;face;tdm;User Name;Name;Account;"
+msgstr ""
+"Contrasignos;Contrasigno;Cambiar contrasigno;Icone;Facie;tdm;Nomine de "
+"usator;Nomine;Conto;"
+
+#. Name
+#: virtualdesktops.desktop:2
+msgid "Virtual Desktops"
+msgstr "Scriptores virtual"

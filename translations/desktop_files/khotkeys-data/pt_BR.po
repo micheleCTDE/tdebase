@@ -1,20 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-09-24 13:42+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdebase/khotkeys-data/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:5
@@ -35,9 +36,8 @@ msgstr "Janela do Konqueror"
 #: konqueror_gestures_trinity21.khotkeys:20
 #: konqueror_gestures_trinity21.khotkeys:26 trinity2b1.khotkeys:226
 #: trinity2b1.khotkeys:232
-#, fuzzy
 msgid "Konqueror"
-msgstr "Janela do Konqueror"
+msgstr "Konqueror"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:35
@@ -55,13 +55,13 @@ msgid ""
 "Opera-style: Press, move up, release.\n"
 "NOTE: Conflicts with 'New Tab', and as such is disabled by default."
 msgstr ""
-"Estilo Opera: Pressionar, mover para cima, largar.\n"
-"NOTA: Conflita com 'Nova Aba', por isso está desativado por padrão."
+"Estilo Opera: pressionar, mover para cima, largar.\n"
+"NOTA: Conflita com 'Nova aba', por isso está desativado por padrão."
 
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:43
 msgid "Stop Loading"
-msgstr "Parar o Carregamento"
+msgstr "Parar o carregamento"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:58
@@ -89,7 +89,7 @@ msgid ""
 "Mozilla-style: Press, move up, move left, move up, release."
 msgstr ""
 "Subindo na estrutura de URL/diretório.\n"
-"Estilo Mozilla: Pressionar, mover para cima, mover para a esquerda, mover "
+"Estilo Mozilla: pressionar, mover para cima, mover para a esquerda, mover "
 "para cima, largar."
 
 #. Name
@@ -106,9 +106,9 @@ msgid ""
 "default."
 msgstr ""
 "Subindo na estrutura de URL/diretório.\n"
-"Estilo Opera: Pressionar, mover para cima, mover para a esquerda, mover para "
+"Estilo Opera: pressionar, mover para cima, mover para a esquerda, mover para "
 "cima, largar.\n"
-"NOTA: Conflita com \"Ativar Aba Anterior\", por isso está desativado por "
+"NOTA: Conflita com \"Ativar aba anterior\", por isso está desativado por "
 "padrão."
 
 #. Name
@@ -124,7 +124,7 @@ msgstr "Pressionar, mover para cima, mover para a direita, largar."
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:118
 msgid "Activate Next Tab"
-msgstr "Ativar Próxima Aba"
+msgstr "Ativar próxima aba"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:141
@@ -134,7 +134,7 @@ msgstr "Pressionar, mover para cima, mover para a esquerda, largar."
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:143
 msgid "Activate Previous Tab"
-msgstr "Ativar Aba Anterior"
+msgstr "Ativar aba anterior"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:185
@@ -145,7 +145,7 @@ msgstr ""
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:187
 msgid "Duplicate Tab"
-msgstr "Duplicar a Aba"
+msgstr "Duplicar a aba"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:210
@@ -155,7 +155,7 @@ msgstr "Pressionar, mover para baixo, mover para cima, largar."
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:212
 msgid "Duplicate Window"
-msgstr "Duplicar a Janela"
+msgstr "Duplicar a janela"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:235
@@ -180,7 +180,7 @@ msgstr ""
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:262
 msgid "Home"
-msgstr "Pasta do Usuário"
+msgstr "Página inicial"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:289
@@ -190,12 +190,12 @@ msgid ""
 msgstr ""
 "Pressionar, mover para a direita, mover para baixo, mover para a direita, "
 "largar.\n"
-"Estilo Mozilla: Pressionar, mover para baixo, mover para a direita, largar."
+"Estilo Mozilla: pressionar, mover para baixo, mover para a direita, largar."
 
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:291
 msgid "Close Tab"
-msgstr "Fechar a Aba"
+msgstr "Fechar a aba"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:318
@@ -204,12 +204,12 @@ msgid ""
 "Conflicts with Opera-style 'Up #2', which is disabled by default."
 msgstr ""
 "Pressionar, mover para cima, largar.\n"
-"Conflita com o Estilo Opera 'Up #2', por isso está desativado por padrão."
+"Conflita com o estilo Opera 'Up #2', por isso está desativado por padrão."
 
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:320
 msgid "New Tab"
-msgstr "Nova Aba"
+msgstr "Nova aba"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:343
@@ -219,7 +219,7 @@ msgstr "Pressionar, mover para baixo, largar."
 #. Name
 #: konqueror_gestures_trinity21.khotkeys:345
 msgid "New Window"
-msgstr "Nova Janela"
+msgstr "Nova janela"
 
 #. Comment
 #: konqueror_gestures_trinity21.khotkeys:368
@@ -239,7 +239,7 @@ msgstr "Este grupo contém ações que, por padrão, estão configuradas."
 #. Name
 #: printscreen.khotkeys:8
 msgid "Preset Actions"
-msgstr "Ações Predefinidas"
+msgstr "Ações predefinidas"
 
 #. Comment
 #: printscreen.khotkeys:17
@@ -249,7 +249,7 @@ msgstr "Lança o KSnapShot quando PrintScrn é pressionada."
 #. Name
 #: printscreen.khotkeys:19
 msgid "PrintScreen"
-msgstr ""
+msgstr "Captura de tela"
 
 #. Comment
 #: printscreen.khotkeys:33 printscreen.khotkeys:57 trinity2b1.khotkeys:46
@@ -260,15 +260,16 @@ msgstr "Ação_simples"
 
 #. Comment
 #: printscreen.khotkeys:41
-#, fuzzy
 msgid ""
 "Launches KSnapShot in window capture mode when ALT+PrintScrn is pressed.\n"
-msgstr "Lança o KSnapShot quando PrintScrn é pressionada."
+msgstr ""
+"Inicia o KSnapShot no modo de captura de janela quando ALT+PrintScrn é "
+"pressionado.\n"
 
 #. Name
 #: printscreen.khotkeys:43
 msgid "PrintWindow"
-msgstr ""
+msgstr "Capturar janela"
 
 #. Comment
 #: trinity2b1.khotkeys:5
@@ -276,9 +277,9 @@ msgid ""
 "This group contains various examples demonstrating most of the features of "
 "KHotkeys. (Note that this group and all its actions are disabled by default.)"
 msgstr ""
-"Este grupo contém diversos exemplos demonstrando as principais "
-"funcionalidades do KHotkeys. (Observe que este grupo e todas suas ações "
-"estão desativados por padrão.)"
+"Este grupo contém diversos exemplos que demonstram a maioria dos recursos do "
+"KHotkeys. (Observe que este grupo e todas as suas ações estão desativados "
+"por padrão.)"
 
 #. Name
 #: trinity2b1.khotkeys:8
@@ -297,7 +298,7 @@ msgstr ""
 #. Name
 #: trinity2b1.khotkeys:18
 msgid "Activate KSIRC Window"
-msgstr "Ativar a Janela do KSIRC"
+msgstr "Ativar a janela do KSIRC"
 
 #. Comment
 #: trinity2b1.khotkeys:28
@@ -307,7 +308,7 @@ msgstr "Janela do KSIRC"
 #. Comment
 #: trinity2b1.khotkeys:34
 msgid "KSIRC"
-msgstr ""
+msgstr "KSIRC"
 
 #. Comment
 #: trinity2b1.khotkeys:54
@@ -325,17 +326,17 @@ msgid ""
 ": (colon)                                  Shift+;\n"
 "' '  (space)                              Space"
 msgstr ""
-"Após pressionar Alt+Ctrl+H, será simulada a entrada de 'Hello' como se você "
-"o tivesse digitado. Especialmente útil se você está com preguiça de digitar "
-"coisas como 'unsigned'. Toda tecla pressionada na entrada é separada por "
-"dois-pontos ':'. Observe que teclas pressionadas significa realmente teclas "
-"pressionadas, portanto você tem que escrever realmente o que deseja no "
-"teclado. Na tabela abaixo, a coluna da esquerda mostra a entrada e a coluna "
-"da direita mostra o que digitar.\n"
+"Após pressionar Alt+Ctrl+H, a entrada 'Hello' será simulada como se você a "
+"tivesse digitado. Isso é especialmente útil se você tiver preguiça de "
+"digitar coisas como 'unsigned'. Cada tecla pressionada na entrada é separada "
+"por dois-pontos ':'. Observe que as teclas devem ser realmente as teclas "
+"pressionadas, portanto você deve escrever o que pressionaria no teclado. Na "
+"tabela abaixo, a coluna da esquerda mostra a entrada e a da direita mostra o "
+"que deve ser digitado.\n"
 "\n"
-"\"enter\" (i.e. nova linha)                Enter ou Return\n"
-"a (i.e. a mínusculo)                          A\n"
-"A (i.e. a maiúsculo)                       Shift+A\n"
+"\"enter\" (ou seja, nova linha)                Enter ou Return\n"
+"a (ou seja, a minúsculo)                         A\n"
+"A (ou seja, A maiúsculo)                       Shift+A\n"
 ": (dois-pontos)                                  Shift+;\n"
 "' '  (espaço)                              Espaço"
 
@@ -375,23 +376,23 @@ msgid ""
 "Qt Designer seems to always have title 'Qt Designer by Trolltech', so the "
 "condition will check for the active window having that title."
 msgstr ""
-"Leia o comentário sobre a ação \"Digitar 'Hello'\" primeiro.\n"
+"Leia primeiro o comentário sobre a ação \"Digitar 'Hello'\".\n"
 "\n"
-"O Qt Designer usa Ctrl+F4 para fechar as janelas (talvez porque é assim no "
-"MS Windows). Mas Ctrl+F4 no TDE significa ir para a área de trabalho virtual "
-"4, portanto não funciona no Qt Designer, e também, o Qt Designer não usa o "
-"Ctrl+W padrão do TDE para fechar a janela.\n"
+"O Qt Designer usa Ctrl+F4 para fechar janelas (talvez porque é assim no MS "
+"Windows). Mas, no TDE, Ctrl+F4 significa ir para a área de trabalho virtual "
+"4; portanto, não funciona no Qt Designer. Além disso, o Qt Designer não usa "
+"o Ctrl+W padrão do TDE para fechar a janela.\n"
 "\n"
-"Mas o problema pode ser resolvido remapeando Ctrl+W para Ctrl+F4 quando a "
-"janela ativa é o Qt Designer. Quanto o Qt Designer está ativo, toda vez que "
-"Ctrl+W é pressionado, Ctrl+F4 será enviado para o Qt Designer. Em outros "
-"aplicativos, Ctrl+W continua funcionando da maneira usual é claro.\n"
+"O problema pode ser resolvido remapeando Ctrl+W para Ctrl+F4 quando a janela "
+"ativa for o Qt Designer. Quando o Qt Designer estiver ativo, sempre que Ctrl+"
+"W for pressionado, Ctrl+F4 será enviado ao Qt Designer. Em outros "
+"aplicativos, Ctrl+W continuará funcionando normalmente, é claro.\n"
 "\n"
-"Agora precisamos especificar três coisas: Um novo atalho para o 'Ctrl+W', "
-"uma nova ação de entrada do teclado que envia o Ctrl+F4, e uma nova condição "
-"de que a janela ativa é o Qt Designer.\n"
-"O Qt Designer parece sempre ter o título 'Qt Designer by Trolltech', "
-"portanto a condição irá checar se a janela ativa tem aquele título."
+"Agora precisamos especificar três coisas: um novo gatilho de atalho para "
+"'Ctrl+W', uma nova ação de entrada do teclado que envie Ctrl+F4 e uma nova "
+"condição que verifique se a janela ativa é o Qt Designer.\n"
+"O Qt Designer parece sempre ter o título 'Qt Designer by Trolltech'; "
+"portanto, a condição verificará se a janela ativa tem esse título."
 
 #. Name
 #: trinity2b1.khotkeys:105
@@ -401,7 +402,7 @@ msgstr "Remapear Ctrl+W para Ctrl+F4 no Qt Designer"
 #. Comment
 #: trinity2b1.khotkeys:123
 msgid "Qt Designer"
-msgstr ""
+msgstr "Qt Designer"
 
 #. Comment
 #: trinity2b1.khotkeys:144
@@ -410,8 +411,8 @@ msgid ""
 "minicli. You can use any kind of DCOP call, just like using the command line "
 "'dcop' tool."
 msgstr ""
-"Ao pressionar Alt+Ctrl+W uma chamada DCOP será executada que irá mostrar o "
-"diálogo 'Executar Comando...'. Você pode usar qualquer chamada do DCOP, como "
+"Ao pressionar Alt+Ctrl+W uma chamada DCOP será executada que irá exibir o "
+"diálogo 'Executar comando...'. Você pode usar qualquer chamada do DCOP, como "
 "quando usa a ferramenta 'dcop' na linha de comando."
 
 #. Name
@@ -434,17 +435,17 @@ msgid ""
 "(Run 'xprop' and click on the XMMS window and search for WM_CLASS to see "
 "'XMMS_Player')."
 msgstr ""
-"Leia o comentário sobre a ação \"Digitar 'Hello'\" primeiro.\n"
+"Leia primeiro o comentário sobre a ação \"Digitar 'Hello'\".\n"
 "\n"
-"Como na ação \"Digitar 'Hello'\", está simula uma entrada via teclado, "
-"especificamente, após pressionar Crtl+Alt+B, ela envia B para o XMMS (B no "
-"XMMS salta para a próxima música). A caixa de verificação 'Enviar para uma "
-"janela específica' é marcada e uma janela com esta classe contendo 'XMMS "
-"Player' é especificada; isto fará com que a entrada seja sempre enviada para "
-"esta janela. Desta forma, você pode controlar o XMMS mesmo se ele estiver p."
-"ex. em uma área de trabalho virtual diferente.\n"
+"Como na ação \"Digitar 'Hello'\", esta ação simula uma entrada pelo teclado: "
+"após pressionar Ctrl+Alt+B, ela envia B ao XMMS (B no XMMS avança para a "
+"próxima música). A caixa de seleção 'Enviar para uma janela específica' está "
+"marcada e é especificada uma janela cuja classe contém 'XMMS_Player'; assim, "
+"a entrada será sempre enviada a essa janela. Dessa forma, você pode "
+"controlar o XMMS mesmo que ele esteja, por exemplo, em uma área de trabalho "
+"virtual diferente.\n"
 "\n"
-"(Execute 'xprop' e clique na janela XMMS e procure por WM_CLASS para ver "
+"(Execute 'xprop', clique na janela do XMMS e pesquise WM_CLASS para ver "
 "'XMMS_Player')."
 
 #. Name
@@ -460,7 +461,7 @@ msgstr "Janela do XMMS"
 #. Comment
 #: trinity2b1.khotkeys:191
 msgid "XMMS Player window"
-msgstr "Janela do Reprodutor XMMS"
+msgstr "Janela do reprodutor XMMS"
 
 #. Comment
 #: trinity2b1.khotkeys:211
@@ -507,11 +508,11 @@ msgstr ""
 "globais).\n"
 "\n"
 "Até o momento, existem estes gestos disponíveis:\n"
-"mover para a direita e voltar para a esquerda - Avançar (Alt+Seta Direita)\n"
+"mover para a direita e voltar para a esquerda - Avançar (Alt+Seta direita)\n"
 "mover para a esquerda e voltar para a direita - Retroceder (Alt+Seta "
-"Esquerda)\n"
+"esquerda)\n"
 "mover para cima e voltar para baixo - Subir (Alt+Seta para cima)\n"
-"girar no sentido anti-horário - Recarregar (F5)\n"
+"girar no sentido anti-horário - recarregar (F5)\n"
 "(Assim que eu descobrir como funciona no Opera ou Mozilla, vou adicionar "
 "mais e confirmar que são os mesmos. Ou se você mesmo fizer isso, sinta-se a "
 "vontade para me ajudar e enviar seu khotkeysrc.)\n"
@@ -545,9 +546,9 @@ msgid ""
 msgstr ""
 "Após pressionar Win+E (Tux+E), o navegador WWW será iniciado e irá abrir "
 "http://www.trinitydesktop.org . Você pode executar todos os tipos de "
-"comandos que pode executar no diálogo 'Executar Comando...' (Alt+F2)."
+"comandos que pode executar no diálogo 'Executar comando...' (Alt+F2)."
 
 #. Name
 #: trinity2b1.khotkeys:371
 msgid "Go to TDE Website"
-msgstr "Ir para o Website do TDE"
+msgstr "Ir para o site do TDE"

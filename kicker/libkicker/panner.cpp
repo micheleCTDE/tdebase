@@ -40,7 +40,8 @@ Panner::Panner( TQWidget* parent, const char* name )
       _luSB(0),
       _rdSB(0),
       _cwidth(0), _cheight(0),
-      _cx(0), _cy(0)
+      _cx(0), _cy(0),
+      _step(8)
 {
     TDEGlobal::locale()->insertCatalogue("libkicker");
     setBackgroundOrigin( AncestorOrigin );
@@ -53,14 +54,19 @@ Panner::Panner( TQWidget* parent, const char* name )
     _clipper->installEventFilter( this );
     _viewport = new TQWidget(_clipper);
     _viewport->setBackgroundOrigin(AncestorOrigin);
-    
+
     // layout
     _layout = new TQBoxLayout(this, TQBoxLayout::LeftToRight);
     _layout->addWidget(_clipper, 1);
     setOrientation(TQt::Horizontal);
+
+    // scrolling timer
+    _scrollDir = true;
+    _scrollTimer = new TQTimer(this);
+    connect(_scrollTimer, TQ_SIGNAL(timeout()), TQ_SLOT(timedScroll()));
 }
 
-Panner::~Panner() 
+Panner::~Panner()
 {
 }
 
@@ -151,50 +157,50 @@ void Panner::scrollRightDown()
 {
     if(orientation() == TQt::Horizontal) // scroll right
         scrollBy( _step, 0 );
-    else // scroll down
+    else                                 // scroll down
         scrollBy( 0, _step );
-    if (_step < 64)
-    _step++;
 }
 
 void Panner::scrollLeftUp()
 {
     if(orientation() == TQt::Horizontal) // scroll left
         scrollBy( -_step, 0 );
-    else // scroll up
+    else                                 // scroll up
         scrollBy( 0, -_step );
+}
+
+void Panner::timedScroll()
+{
+    _scrollDir ? scrollLeftUp() : scrollRightDown();
     if (_step < 64)
         _step++;
 }
 
 void Panner::startScrollRightDown()
 {
-    _scrollTimer = new TQTimer(this);
-    connect(_scrollTimer, TQ_SIGNAL(timeout()), TQ_SLOT(scrollRightDown()));
+    _scrollDir = false;
     _scrollTimer->start(50);
     _step = 8;
-    scrollRightDown();
+    timedScroll();
 }
 
 void Panner::startScrollLeftUp()
 {
-    _scrollTimer = new TQTimer(this);
-    connect(_scrollTimer, TQ_SIGNAL(timeout()), TQ_SLOT(scrollLeftUp()));
+    _scrollDir = true;
     _scrollTimer->start(50);
     _step = 8;
-    scrollLeftUp();
+    timedScroll();
 }
 
 void Panner::stopScroll()
 {
-    delete _scrollTimer;
-    _scrollTimer = 0;
+    _scrollTimer->stop();
 }
 
 void Panner::reallyUpdateScrollButtons()
 {
     int delta = 0;
-    
+
     _updateScrollButtonsTimer->stop();
 
     if (orientation() == TQt::Horizontal)
@@ -233,15 +239,15 @@ void Panner::setContentsPos(int x, int y)
         x = 0;
     else if (x > (contentsWidth() - visibleWidth()))
         x = contentsWidth() - visibleWidth();
-    
+
     if (y < 0)
         y = 0;
     else if (y > (contentsHeight() - visibleHeight()))
         y = contentsHeight() - visibleHeight();
-        
+
     if (x == contentsX() && y == contentsY())
         return;
-        
+
     _viewport->move(-x, -y);
     emit contentsMoving(x, y);
 }
@@ -336,9 +342,9 @@ void Panner::ensureVisible( int x, int y, int xmargin, int ymargin )
 
 bool Panner::eventFilter( TQObject *obj, TQEvent *e )
 {
-    if ( obj == _viewport || obj == _clipper ) 
+    if ( obj == _viewport || obj == _clipper )
     {
-        switch ( e->type() ) 
+        switch ( e->type() )
         {
             case TQEvent::Resize:
                 viewportResizeEvent((TQResizeEvent *)e);
@@ -367,7 +373,7 @@ bool Panner::eventFilter( TQObject *obj, TQEvent *e )
                 break;
         }
     }
-    
+
     return TQWidget::eventFilter( obj, e );  // always continue with standard event processing
 }
 

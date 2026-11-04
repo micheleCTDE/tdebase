@@ -1,43 +1,43 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-09-14 21:35+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdebase/tdeprint-desktop-files/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: kjobviewer/kjobviewer-autostart.desktop:7 kjobviewer/kjobviewer.desktop:8
 msgid "KJobViewer"
-msgstr "Trabalhos de Impressão"
+msgstr "KJobViewer"
 
 #. GenericName
 #. Comment
 #: kjobviewer/kjobviewer-autostart.desktop:9 kjobviewer/kjobviewer.desktop:10
 #: slave/mimetypes/jobs.desktop:2
 msgid "Print Jobs"
-msgstr "Tarefas de Impressão"
+msgstr "Trabalhos de impressão"
 
 #. Name
 #: kprinter/kprinter.desktop:9
-#, fuzzy
 msgid "KPrinter"
-msgstr "Impressora"
+msgstr "KPrinter"
 
 #. GenericName
 #: kprinter/kprinter.desktop:11
 msgid "Printing Tool"
-msgstr "Ferramenta de Impressão"
+msgstr "Ferramenta de impressão"
 
 #. Name
 #: printmgr/printers.desktop:12
@@ -58,23 +58,23 @@ msgstr "imprimir;impressora;gerenciamento de impressão;"
 #. Comment
 #: slave/mimetypes/class.desktop:2
 msgid "Class of Printers"
-msgstr "Classes de Impressoras"
+msgstr "Classe de impressoras"
 
 #. Comment
 #: slave/mimetypes/driver.desktop:2
 msgid "Printer Driver"
-msgstr "Driver da Impressora"
+msgstr "Driver da impressora"
 
 #. Comment
 #: slave/mimetypes/folder.desktop:2
 msgid "Print Folder"
-msgstr "Pasta de Impressão"
+msgstr "Pasta de impressão"
 
 #. Comment
 #. Name
 #: slave/mimetypes/manager.desktop:2 tdeprint_part/tdeprint_part.desktop:4
 msgid "Print Management Tool"
-msgstr "Ferramenta de Gerenciamento de Impressão"
+msgstr "Ferramenta de gerenciamento de impressão"
 
 #. Comment
 #: slave/mimetypes/printer.desktop:2
@@ -84,14 +84,14 @@ msgstr "Impressora"
 #. Comment
 #: slave/mimetypes/printermodel.desktop:2
 msgid "Printer Model"
-msgstr "Modelo de Impressora"
+msgstr "Modelo de impressora"
 
 #. Name
 #: tdeprintfax/tdeprintfax.desktop:2
 msgid "TDEPrintFax"
-msgstr ""
+msgstr "TDEPrintFax"
 
 #. GenericName
 #: tdeprintfax/tdeprintfax.desktop:4
 msgid "Fax Utility"
-msgstr "Utilitário de Fax"
+msgstr "Utilitário de fax"

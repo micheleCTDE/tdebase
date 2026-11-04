@@ -1,40 +1,41 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-08-21 18:11+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-09-25 10:00+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdebase/klipper-desktop-files/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: copy-full-path.desktop:6
 msgid "Copy full path"
-msgstr ""
+msgstr "Copiar caminho completo"
 
 #. Name
 #: klipper.desktop:2
 msgid "Klipper"
-msgstr ""
+msgstr "Klipper"
 
 #. GenericName
 #: klipper.desktop:4
 msgid "Clipboard Tool"
-msgstr "Ferramenta de Área de Transferência"
+msgstr "Ferramenta de área de transferência"
 
 #. Comment
 #: klipper.desktop:6
 msgid "A cut & paste history utility"
-msgstr "Um utilitário com o histórico de cortar & colar"
+msgstr "Um utilitário com o histórico de recortar e colar"
 
 #. Description
 #: klipperrc.desktop:9
@@ -75,7 +76,7 @@ msgstr "Abrir com o &Firefox"
 #. Description
 #: klipperrc.desktop:46
 msgid "Send &Page"
-msgstr "Enviar &Página"
+msgstr "Enviar &página"
 
 #. Description
 #: klipperrc.desktop:51
@@ -85,7 +86,7 @@ msgstr "Enviar a URL por e-mail"
 #. Description
 #: klipperrc.desktop:56
 msgid "Launch &Kmail"
-msgstr "Abrir &Kmail"
+msgstr "Abrir &KMail"
 
 #. Description
 #: klipperrc.desktop:61
@@ -95,12 +96,12 @@ msgstr "Abrir &mutt"
 #. Description
 #: klipperrc.desktop:66
 msgid "Text File"
-msgstr "Arquivo Texto"
+msgstr "Arquivo de texto"
 
 #. Description
 #: klipperrc.desktop:71
 msgid "Launch K&Edit"
-msgstr "Abrir &Kedit"
+msgstr "Abrir &KEdit"
 
 #. Description
 #: klipperrc.desktop:76
@@ -115,7 +116,7 @@ msgstr "URL de arquivo local"
 #. Description
 #: klipperrc.desktop:91 klipperrc.desktop:106 klipperrc.desktop:136
 msgid "Send &File"
-msgstr "Enviar &Arquivo"
+msgstr "Enviar &arquivo"
 
 #. Description
 #: klipperrc.desktop:96

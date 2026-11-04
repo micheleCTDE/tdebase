@@ -41,7 +41,6 @@ public:
     KNewButton( TQWidget *parent );
     ~KNewButton();
 
-    static KNewButton *self() { return m_self; }
     void loadConfig( const TDEConfigGroup& config );
     TQColor borderColor() const;
     //virtual void setPopupDirection(KPanelApplet::Direction d);
@@ -73,8 +72,6 @@ private:
 	bool m_active;
     bool m_mouseInside;
     bool m_drag;
-
-    static KNewButton *m_self;
 };
 
 #endif

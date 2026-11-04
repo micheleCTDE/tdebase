@@ -1,0 +1,73 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-21 15:54+0200\n"
+"PO-Revision-Date: 2026-09-27 14:28+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/konsole-events/ia/>\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+#. Comment
+#: eventsrc:3
+msgid "Konsole"
+msgstr "Konsole"
+
+#. Name
+#: eventsrc:6
+msgid "Bell in visible session"
+msgstr "Campana in le session visibile"
+
+#. Comment
+#: eventsrc:7
+msgid "Bell emitted within a visible session"
+msgstr "Campana sonate intra un session visibile"
+
+#. Name
+#: eventsrc:12
+msgid "Bell in non-visible session"
+msgstr "Campana in le session non visibile"
+
+#. Comment
+#: eventsrc:13
+msgid "Bell emitted within a non-visible session"
+msgstr "Campana sonate intra un session non visibile"
+
+#. Name
+#: eventsrc:18
+msgid "Activity in monitored session"
+msgstr "Activitate in le session monitorate"
+
+#. Comment
+#: eventsrc:19
+msgid "Activity detected in a monitored session"
+msgstr "Activitate detectate in un session monitorate"
+
+#. Name
+#: eventsrc:23
+msgid "Silence in monitored session"
+msgstr "Silentio in le session monitorate"
+
+#. Comment
+#: eventsrc:24
+msgid "Silence detected in a monitored session"
+msgstr "Silentio detectate in un session monitorate"
+
+#. Name
+#: eventsrc:28
+msgid "Session finished with non-zero status"
+msgstr "Session terminate con stato de exito non nulle"
+
+#. Comment
+#: eventsrc:29
+msgid "A session has exited with non-zero status"
+msgstr "Un session ha terminate con stato de exito non nulle"

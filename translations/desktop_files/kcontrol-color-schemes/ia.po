@@ -1,0 +1,263 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-26 18:11+0000\n"
+"PO-Revision-Date: 2026-09-27 14:17+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/color-schemes/ia/>\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+#. Name
+#: AtlasGreen.kcsrc:3
+msgid "Atlas Green"
+msgstr "Atlas verde"
+
+#. Name
+#: BeOS.kcsrc:3
+msgid "BeOS"
+msgstr "BeOS"
+
+#. Name
+#: BlackOnWhite.kcsrc:2
+msgid "High Contrast Black Text"
+msgstr "Texto nigre de alto contrasto"
+
+#. Name
+#: BlueSlate.kcsrc:3
+msgid "Blue Slate"
+msgstr "Ardesia blau"
+
+#. Name
+#: CDE.kcsrc:3
+msgid "CDE"
+msgstr "CDE"
+
+#. Name
+#: DarkBlue.kcsrc:2
+msgid "Dark Blue"
+msgstr "Blau obscur"
+
+#. Name
+#: DesertRed.kcsrc:3
+msgid "Desert Red"
+msgstr "Rubie del deserto"
+
+#. Name
+#: Different.kcsrc:2
+msgid "Different"
+msgstr "Differente"
+
+#. Name
+#: DigitalCDE.kcsrc:3
+msgid "Digital CDE"
+msgstr "Digital CDE"
+
+#. Name
+#: EveX.kcsrc:2
+msgid "EveX"
+msgstr "EveX"
+
+#. Name
+#: Human.kcsrc:2
+msgid "Human"
+msgstr "Human"
+
+#. Name
+#: Jewels-Amethyst.kcsrc:2
+msgid "Jewels - Amethyst"
+msgstr "Gemmas - amethysto"
+
+#. Name
+#: Jewels-Aquamarine.kcsrc:2
+msgid "Jewels - Aquamarine"
+msgstr "Gemmas - Aquamarine"
+
+#. Name
+#: Jewels-Carbon.kcsrc:2
+msgid "Jewels - Carbon"
+msgstr "Gemmas - carbon"
+
+#. Name
+#: Jewels-Citrin.kcsrc:2
+msgid "Jewels - Citrin"
+msgstr "Gemmas - Citrin"
+
+#. Name
+#: Jewels-Emerald.kcsrc:2
+msgid "Jewels - Emerald"
+msgstr "Gemmas - Emerald"
+
+#. Name
+#: Jewels-Ruby.kcsrc:2
+msgid "Jewels - Ruby"
+msgstr "Gemmas - rubino"
+
+#. Name
+#: Jewels-Sapphire.kcsrc:2
+msgid "Jewels - Sapphire"
+msgstr "Gemmas - Sapphire"
+
+#. Name
+#: Jewels-Topaz.kcsrc:2
+msgid "Jewels - Topaz"
+msgstr "Gemmas - Topaz"
+
+#. Name
+#: KDEOne.kcsrc:2
+msgid "KDE 1"
+msgstr "KDE 1"
+
+#. Name
+#: KDETwo.kcsrc:2
+msgid "KDE 2"
+msgstr "KDE 2"
+
+#. Name
+#: Keramik.kcsrc:2
+msgid "Keramik"
+msgstr "Keramik"
+
+#. Name
+#: KeramikEmerald.kcsrc:2
+msgid "Keramik Emerald"
+msgstr "Keramik Emerald"
+
+#. Name
+#: KeramikWhite.kcsrc:2
+msgid "Keramik White"
+msgstr "Keramik blanc"
+
+#. Name
+#: Last.fm.kcsrc:2
+msgid "Last.fm"
+msgstr "Last.fm"
+
+#. Name
+#: Lila.kcsrc:2
+msgid "Lila"
+msgstr "Lila"
+
+#. Name
+#: Lizard.kcsrc:2
+msgid "Lizard"
+msgstr "Lizard"
+
+#. Name
+#: MediaPeach.kcsrc:2
+msgid "Media Peach"
+msgstr "Media Peach"
+
+#. Name
+#: Next.kcsrc:2
+msgid "Next"
+msgstr "Next"
+
+#. Name
+#: PaleGray.kcsrc:3
+msgid "Pale Gray"
+msgstr "Gris pallide"
+
+#. Name
+#: Pinkie.kcsrc:2
+msgid "Pinkie"
+msgstr "Pinkie"
+
+#. Name
+#: Plastik.kcsrc:2
+msgid "Plastik"
+msgstr "Plastik"
+
+#. Name
+#: Platinum.kcsrc:2
+msgid "Platinum"
+msgstr "Platino"
+
+#. Name
+#: PointReyesGreen.kcsrc:2
+msgid "Point Reyes Green"
+msgstr "Point Reyes verde"
+
+#. Name
+#: Pumpkin.kcsrc:3
+msgid "Pumpkin"
+msgstr "Pumpkin"
+
+#. Name
+#: Seasons-Autumn.kcsrc:2
+msgid "Seasons - Autumn"
+msgstr "Stagiones - autumno"
+
+#. Name
+#: Seasons-Spring.kcsrc:2
+msgid "Seasons - Spring"
+msgstr "Stagiones - primavera"
+
+#. Name
+#: Seasons-Summer.kcsrc:2
+msgid "Seasons - Summer"
+msgstr "Stagiones - estate"
+
+#. Name
+#: Seasons-Winter.kcsrc:2
+msgid "Seasons - Winter"
+msgstr "Stagiones - inverno"
+
+#. Name
+#: Sienna.kcsrc:2
+msgid "Sienna"
+msgstr "Sienna"
+
+#. Name
+#: SolarisCDE.kcsrc:2
+msgid "Solaris"
+msgstr "Solaris"
+
+#. Name
+#: Storm.kcsrc:3
+msgid "Storm"
+msgstr "Storm"
+
+#. Name
+#: System.kcsrc:2
+msgid "System"
+msgstr "System"
+
+#. Name
+#: WedgieWeb.kcsrc:2
+msgid "WedgieWeb"
+msgstr "WedgieWeb"
+
+#. Name
+#: WhiteOnBlack.kcsrc:2
+msgid "High Contrast White Text"
+msgstr "Texto blanc de alto contrasto"
+
+#. Name
+#: Windows2000.kcsrc:2
+msgid "Redmond 2000"
+msgstr "Redmond 2000"
+
+#. Name
+#: Windows95.kcsrc:3
+msgid "Redmond 95"
+msgstr "Redmond 95"
+
+#. Name
+#: WindowsXP.kcsrc:2
+msgid "Redmond XP"
+msgstr "Redmond XP"
+
+#. Name
+#: YellowOnBlue.kcsrc:2
+msgid "High Contrast Yellow on Blue"
+msgstr "Texto jalne sur blau de alto contrasto"

@@ -578,18 +578,21 @@ bool KMenu::eventFilter ( TQObject * receiver, TQEvent* e)
     // to be moved to the stacker and all widgets in the stacker
     // must have focusNextPrevChild() overwritten to do nothing
     if (e->type() == TQEvent::KeyPress && !raiseRect.isNull()) {
+        const int key = static_cast<TQKeyEvent*>(e)->key();
         ItemView* view;
         if (m_browserView==m_stacker->visibleWidget())
             view = m_browserView->currentView();
         else if (m_exitView==m_stacker->visibleWidget())
             view = m_exitView->currentView();
+        else if (m_searchWidget==m_stacker->visibleWidget() && (key == Key_Up || key == Key_Down))
+            view = m_searchResultsWidget;
         else
             view = dynamic_cast<ItemView*>(m_stacker->visibleWidget());
 
         if (view)
         {
             bool handled = true;
-            switch (static_cast<TQKeyEvent*>(e)->key()) {
+            switch (key) {
                 case Key_Up:
                     if (view->selectedItem()) {
                         view->setSelected(view->selectedItem()->itemAbove(),true);

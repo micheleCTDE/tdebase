@@ -1,25 +1,26 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-07-04 18:14+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-09-25 10:09+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdebase/twin-desktop-files/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: kcmtwin/showdesktop.desktop:4
 msgid "Show Desktop"
-msgstr "Mostrar Área de Trabalho"
+msgstr "Exibir área de trabalho"
 
 #. Comment
 #: kcmtwin/showdesktop.desktop:6
@@ -31,12 +32,12 @@ msgstr ""
 #. Name
 #: kcmtwin/twindecoration/twindecoration.desktop:11
 msgid "Window Decorations"
-msgstr "Decorações da Janela"
+msgstr "Decorações da janela"
 
 #. Comment
 #: kcmtwin/twindecoration/twindecoration.desktop:13
 msgid "Configure the look and feel of window titles"
-msgstr "Configura a aparência dos títulos de janelas"
+msgstr "Configurar a aparência dos títulos de janelas"
 
 #. Keywords
 #: kcmtwin/twindecoration/twindecoration.desktop:15
@@ -44,8 +45,8 @@ msgid ""
 "twin;window;manager;border;style;theme;look;feel;layout;button;handle;edge;"
 "kwm;decoration;"
 msgstr ""
-"twin;janela;gerenciador;borda;estilo;tema;aparência;aparência;botão; "
-"gerenciador;borda;kwm;decoração;"
+"twin;janela;gerenciador;borda;estilo;tema;aparência;sensação;leiaute;botão;ma"
+"nipulador;borda;kwm;decoração;"
 
 #. Name
 #: kcmtwin/twinoptions/twinactions.desktop:11
@@ -55,7 +56,7 @@ msgstr "Ações"
 #. Comment
 #: kcmtwin/twinoptions/twinactions.desktop:13
 msgid "Configure keyboard and mouse settings"
-msgstr "Configura as preferências de teclado e mouse"
+msgstr "Configurar as preferências de teclado e mouse"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinactions.desktop:15
@@ -63,20 +64,18 @@ msgid ""
 "shade;maximise;maximize;minimize;minimise;lower;operations menu;titlebar;"
 "resize;"
 msgstr ""
-"esconder;maximizar;minimizar;menor;menu de operações;barra de operações;"
-"redimensionar;"
+"enrolar;maximizar;maximizar;minimizar;minimizar;rebaixar;menu de operações;"
+"barra de título;redimensionar;"
 
 #. Name
 #: kcmtwin/twinoptions/twinactiveborders.desktop:11
 msgid "Active Borders"
-msgstr ""
+msgstr "Bordas ativas"
 
 #. Comment
 #: kcmtwin/twinoptions/twinactiveborders.desktop:13
-#, fuzzy
-#| msgid "Configure advanced window management features"
 msgid "Configure active borders/corners feature"
-msgstr "Configura as características avançadas de gerenciamento de janela"
+msgstr "Configurar bordas ativas/cantos ativos"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinactiveborders.desktop:15
@@ -84,6 +83,8 @@ msgid ""
 "window behavior;windows;frame;titlebar;borders;corners;active borders;"
 "aerosnap;"
 msgstr ""
+"comportamento de janelas;janelas;moldura;barra de título;bordas;cantos;"
+"bordas ativas;aerosnap;"
 
 #. Name
 #: kcmtwin/twinoptions/twinadvanced.desktop:11
@@ -93,12 +94,12 @@ msgstr "Avançado"
 #. Comment
 #: kcmtwin/twinoptions/twinadvanced.desktop:13
 msgid "Configure advanced window management features"
-msgstr "Configura as características avançadas de gerenciamento de janela"
+msgstr "Configurar as características avançadas de gerenciamento de janela"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinadvanced.desktop:15
 msgid "shading;border;hover;active borders;"
-msgstr "ocultamento;borda;pairar;bordas ativas;"
+msgstr "enrolamento;borda;sobrevoo;bordas ativas;"
 
 #. Name
 #: kcmtwin/twinoptions/twinfocus.desktop:11
@@ -108,7 +109,7 @@ msgstr "Foco"
 #. Comment
 #: kcmtwin/twinoptions/twinfocus.desktop:13
 msgid "Configure the window focus policy"
-msgstr "Configura a política de foco de janela"
+msgstr "Configurar a política de foco de janela"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinfocus.desktop:15
@@ -116,8 +117,8 @@ msgid ""
 "focus;placement;auto raise;raise;click raise;keyboard;CDE;alt-tab;all "
 "desktop;"
 msgstr ""
-"foco;posição;auto elevar;elevar;teclado;CDE;alt-tab;todas as áreas de "
-"trabalho;"
+"foco;posicionamento;elevação automática;elevar;elevar ao clicar;teclado;CDE"
+";alt-tab;todas as áreas de trabalho;"
 
 #. Name
 #: kcmtwin/twinoptions/twinmoving.desktop:11
@@ -127,22 +128,24 @@ msgstr "Movendo"
 #. Comment
 #: kcmtwin/twinoptions/twinmoving.desktop:13
 msgid "Configure the way that windows are moved"
-msgstr "Configura o modo como as janelas são movidas"
+msgstr "Configurar o modo como as janelas são movidas"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinmoving.desktop:15
 msgid "moving;smart;cascade;maximize;maximise;snap zone;snap;border;"
-msgstr "movendo;pequeno;cascata;maximizar;zona rápida;zona de encaixe;borda;"
+msgstr ""
+"movimento;inteligente;cascata;maximizar;maximizar;zona de "
+"encaixe;encaixe;borda;"
 
 #. Name
 #: kcmtwin/twinoptions/twinoptions.desktop:11
 msgid "Window Behavior"
-msgstr "Comportamento da Janela"
+msgstr "Comportamento da janela"
 
 #. Comment
 #: kcmtwin/twinoptions/twinoptions.desktop:13
 msgid "Configure the window behavior"
-msgstr "Configura o comportamento das janelas"
+msgstr "Configurar o comportamento das janelas"
 
 #. Keywords
 #: kcmtwin/twinoptions/twinoptions.desktop:15
@@ -156,27 +159,27 @@ msgstr ""
 #. Name
 #: kcmtwin/twinoptions/twintranslucency.desktop:11
 msgid "Translucency"
-msgstr "Translúcido"
+msgstr "Translucidez"
 
 #. Comment
 #: kcmtwin/twinoptions/twintranslucency.desktop:13
 msgid "Configure window translucency and shadow management"
-msgstr "Configura o gerenciamento de sombra e transparência da janela"
+msgstr "Configurar o gerenciamento de translucidez e sombras das janelas"
 
 #. Keywords
 #: kcmtwin/twinoptions/twintranslucency.desktop:15
 msgid "translucency;transparence;shadows;"
-msgstr "translúcido;transparência;sombras;"
+msgstr "translucidez;transparência;sombras;"
 
 #. Name
 #: kcmtwin/twinrules/twinrules.desktop:11
 msgid "Window-Specific Settings"
-msgstr "Configurações Específicas da Janela"
+msgstr "Configurações específicas da janela"
 
 #. Comment
 #: kcmtwin/twinrules/twinrules.desktop:13
 msgid "Configure settings specifically for a window"
-msgstr "Configurações específicas para uma janela"
+msgstr "Configurar opções específicas para uma janela"
 
 #. Keywords
 #: kcmtwin/twinrules/twinrules.desktop:15
@@ -184,8 +187,8 @@ msgid ""
 "size;position;state;window behavior;windows;specific;workarounds;remember;"
 "rules;"
 msgstr ""
-"tamanho;posição; estado; comportamento da janela; janelas; específica; "
-"elementos; lembrar; regras;"
+"tamanho;posição;estado;comportamento da janela;janelas;específico;soluções "
+"alternativas;lembrar;regras;"
 
 #. Description
 #: data/fsp_workarounds_1.twinrules:2
@@ -194,23 +197,21 @@ msgstr "(Padrão) Desativa prevenção de roubo de foco para o XV"
 
 #. Description
 #: data/fsp_workarounds_1.twinrules:10
-#, fuzzy
 msgid "(Default) Allow focus stealing by the screen locker"
-msgstr "(Padrão) Desativa prevenção de roubo de foco para o XV"
+msgstr "(Padrão) permitir que o bloqueador de tela roube o foco"
 
 #. Description
 #: data/fsp_workarounds_1.twinrules:21
-#, fuzzy
 msgid "(Default) Allow focus stealing by the kdesktop run dialog"
-msgstr "(Padrão) Desativa prevenção de roubo de foco para o XV"
+msgstr "(Padrão) permitir que o diálogo de execução do kdesktop roube o foco"
 
 #. Description
 #: data/fsp_workarounds_1.twinrules:32
-#, fuzzy
 msgid "(Default) Allow focus stealing by the settings test dialog"
-msgstr "(Padrão) Desativa prevenção de roubo de foco para o XV"
+msgstr "(Padrão) permitir que o diálogo de teste de configurações roube o foco"
 
 #. Description
 #: data/fsp_workarounds_1.twinrules:45
 msgid "(Default) Hide system modal dialog class from taskbar"
 msgstr ""
+"(Padrão) ocultar a classe de diálogo modal do sistema da barra de tarefas"

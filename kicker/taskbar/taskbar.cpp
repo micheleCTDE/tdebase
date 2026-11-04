@@ -41,7 +41,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <tdelocale.h>
 #include <tdestandarddirs.h>
 
-#include "kickerSettings.h"
 #include "taskbarsettings.h"
 #include "taskcontainer.h"
 #include "taskmanager.h"
@@ -50,11 +49,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "taskbar.moc"
 
 #define READ_MERGED_TASKBAR_SETTING(x) ((m_settingsObject->useGlobalSettings())?m_globalSettingsObject->x():m_settingsObject->x())
+#define READ_MERGED_TASKBAR_WACTION(x) ((m_settingsObject->useGlobalSettings())?m_globalSettingsObject->wAction(x):m_settingsObject->wAction(x))
 
 TaskBar::TaskBar( TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent, const char *name )
     : Panner( parent, name ),
       m_showAllWindows(false),
-      m_cycleWheel(false),
+      m_cycleWindowsAction(0),
+      m_scrollTaskbarAction(0),
       m_currentScreen(-1),
       m_showOnlyCurrentScreen(false),
       m_sortByDesktop(false),
@@ -95,7 +96,7 @@ TaskBar::TaskBar( TaskBarSettings* settingsObject, TaskBarSettings* globalSettin
     connect(&m_relayoutTimer, TQ_SIGNAL(timeout()),
             this, TQ_SLOT(reLayout()));
 
-		connect(this, TQ_SIGNAL(contentsMoving(int, int)), TQ_SLOT(setBackground()));
+    connect(this, TQ_SIGNAL(contentsMoving(int, int)), TQ_SLOT(setBackground()));
 
     // connect manager
     connect(TaskManager::the(), TQ_SIGNAL(taskAdded(Task::Ptr)),
@@ -181,7 +182,7 @@ int TaskBar::buttonHeight() const
 
     if(showIcons())
     {
-        bh = TQMAX(bh, READ_MERGED_TASKBAR_SETTING(iconSize));
+        bh = TQMAX(bh, (int) READ_MERGED_TASKBAR_SETTING(iconSize));
     }
 
     return bh + 2;
@@ -238,7 +239,8 @@ void TaskBar::configure()
 {
     bool wasShowWindows = m_showAllWindows;
     bool wasSortByDesktop = m_sortByDesktop;
-    bool wasCycleWheel = m_cycleWheel;
+    int  wasCycleWindowsAction = m_cycleWindowsAction;
+    int  wasScrollTaskbarAction = m_scrollTaskbarAction;
     bool wasDisplayIconsNText = m_displayIconsNText;
     bool wasShowOnlyIconified = m_showOnlyIconified;
     int  wasShowTaskStates = m_showTaskStates;
@@ -248,9 +250,11 @@ void TaskBar::configure()
     m_sortByDesktop = m_showAllWindows && READ_MERGED_TASKBAR_SETTING(sortByDesktop);
     m_displayIconsNText = READ_MERGED_TASKBAR_SETTING(displayIconsNText);
     m_showOnlyIconified = READ_MERGED_TASKBAR_SETTING(showOnlyIconified);
-    m_cycleWheel = READ_MERGED_TASKBAR_SETTING(cycleWheel);
+    m_cycleWindowsAction = READ_MERGED_TASKBAR_WACTION(TaskBarSettings::CycleWindows);
+    m_scrollTaskbarAction = READ_MERGED_TASKBAR_WACTION(TaskBarSettings::ScrollTaskbar);
     m_showTaskStates = READ_MERGED_TASKBAR_SETTING(showTaskStates);
     m_iconSize = READ_MERGED_TASKBAR_SETTING(iconSize);
+    m_wheelScrollStep = READ_MERGED_TASKBAR_SETTING(wheelScrollStep);
 
     m_currentScreen = -1;    // Show all screens or re-get our screen
     m_showOnlyCurrentScreen = (READ_MERGED_TASKBAR_SETTING(showCurrentScreenOnly) &&
@@ -273,7 +277,8 @@ void TaskBar::configure()
     if (wasShowWindows != m_showAllWindows ||
         wasSortByDesktop != m_sortByDesktop ||
         wasDisplayIconsNText != m_displayIconsNText ||
-        wasCycleWheel != m_cycleWheel ||
+        wasCycleWindowsAction != m_cycleWindowsAction ||
+        wasScrollTaskbarAction != m_scrollTaskbarAction ||
         wasShowOnlyIconified != m_showOnlyIconified ||
         wasShowTaskStates != m_showTaskStates ||
         wasIconSize != m_iconSize)
@@ -645,14 +650,22 @@ void TaskBar::windowChanged(Task::Ptr task)
         return;
     }
 
-    container->windowChanged(task);
+    bool wasShown = container->isVisibleTo(this);
+    container->windowChanged(task);   // updates the button's label/icon/active-state repaint
+    // New status, mirroring 'TaskBar::filteredContainers()' logic
+    bool isShown = (m_showAllWindows || container->onCurrentDesktop()) &&
+                   (!m_showOnlyIconified || container->isIconified()) &&
+                   ((showScreen() == -1) || container->isOnScreen()) &&
+                   (!container->isHidden());
 
-    if (!m_showAllWindows || m_showOnlyIconified)
+    // We only call 'reLayoutEventually()' if the number of visible buttons
+    // has changed. This avoids unnecessary redrawing and annoying flickering
+    // when the taskbar has been scrolled.
+    if (wasShown != isShown)
     {
         emit containerCountChanged();
+        reLayoutEventually();
     }
-
-    reLayoutEventually();
 }
 
 void TaskBar::windowChangedGeometry(Task::Ptr task)
@@ -714,6 +727,11 @@ void TaskBar::reLayout()
             delete *it;
         m_deletableContainers.clear();
     }
+
+    // Remember where the taskbar is scrolled to in order to restore the
+    // same position at the end of the relayouting operation.
+    int oldContentsX = contentsX();
+    int oldContentsY = contentsY();
 
     // filter task container list
     TaskContainer::List list = filteredContainers();
@@ -813,20 +831,20 @@ void TaskBar::reLayout()
             int y = (row * bheight) + topPadding;
 
             c->setArrowType(arrowType);
-            
+
             if (childX(c) != x || childY(c) != y)
                 moveChild(c, x, y);
-                
+
             if (c->width() != bwidth || c->height() != bheight)
                 c->resize( bwidth, bheight );
-                
+
             c->setBackground();
         }
     }
     else // vertical layout
     {
         // Adjust min button height to keep gaps into account
-        int minButtonHeightAdjusted=minButtonHeight+4;
+        int minButtonHeightAdjusted=minButtonHeight+BUTTON_VERTICAL_GAP;
         // adjust content size
         if (contentsRect().height() < (int)list.count() * minButtonHeightAdjusted)
         {
@@ -842,25 +860,28 @@ void TaskBar::reLayout()
             TaskContainer* c = *it;
 
             c->setArrowType(arrowType);
-            
+
             if (c->width() != contentsRect().width() || c->height() != minButtonHeightAdjusted)
                 c->resize(contentsRect().width(), minButtonHeightAdjusted);
 
             if (childX(c) != 0 || childY(c) != (i * minButtonHeightAdjusted))
                 moveChild(c, 0, i * minButtonHeightAdjusted);
-            
+
             c->setBackground();
             i++;
         }
     }
-    
+
     TQTimer::singleShot(100, this, TQ_SLOT(publishIconGeometry()));
+
+    // Restore the taskbar scroll position as it was before the relayout.
+    setContentsPos(oldContentsX, oldContentsY);
 }
 
 void TaskBar::setViewportBackground()
 {
     const TQPixmap *bg = parentWidget()->backgroundPixmap();
-    
+
     if (bg)
     {
         TQPixmap pm(parentWidget()->size());
@@ -875,9 +896,9 @@ void TaskBar::setViewportBackground()
 void TaskBar::setBackground()
 {
     setViewportBackground();
-    
+
     TaskContainer::List list = filteredContainers();
-    
+
     for (TaskContainer::Iterator it = list.begin();
             it != list.end();
             ++it)
@@ -1100,7 +1121,7 @@ TaskContainer::List TaskBar::filteredContainers()
             c->hide();
         }
     }
-        
+
     return list;
 }
 
@@ -1173,18 +1194,57 @@ void TaskBar::activateNextTask(bool forward)
 
 void TaskBar::wheelEvent(TQWheelEvent* e)
 {
+    bool altPressed = (e->state() & TQt::AltButton);
+    bool ctrlPressed = (e->state() & TQt::ControlButton);
+    bool shiftPressed = (e->state() & TQt::ShiftButton);
+    bool noMod = !altPressed && !ctrlPressed && !shiftPressed;
 
-    if(READ_MERGED_TASKBAR_SETTING(cycleWheel)) {
+    int cycleAction = READ_MERGED_TASKBAR_WACTION(TaskBarSettings::CycleWindows);
+    int scrollAction = READ_MERGED_TASKBAR_WACTION(TaskBarSettings::ScrollTaskbar);
 
+    if ((cycleAction == m_settingsObject->ModNone && noMod) ||
+        (cycleAction == m_settingsObject->ModAlt && altPressed) ||
+        (cycleAction == m_settingsObject->ModCtrl && ctrlPressed) ||
+        (cycleAction == m_settingsObject->ModShift && shiftPressed))
+    {
         if (e->delta() > 0)
         {
-            // scroll away from user, previous task
             activateNextTask(false);
         }
         else
         {
-            // scroll towards user, next task
             activateNextTask(true);
+        }
+    }
+
+    if ((scrollAction == m_settingsObject->ModNone && noMod) ||
+        (scrollAction == m_settingsObject->ModAlt && altPressed) ||
+        (scrollAction == m_settingsObject->ModCtrl && ctrlPressed) ||
+        (scrollAction == m_settingsObject->ModShift && shiftPressed))
+    {
+        int wheelScrollStep;
+        if (READ_MERGED_TASKBAR_SETTING(useCustomWheelScrollStep)) {
+            wheelScrollStep = m_wheelScrollStep;
+        } else {
+            int btnSz = orientation() == TQt::Horizontal ?
+                buttonWidth() : (buttonHeight() + BUTTON_VERTICAL_GAP);
+            wheelScrollStep = btnSz * TQApplication::wheelScrollLines();
+        }
+        // Avoid scrolling more than there is avaliable space
+        wheelScrollStep = TQMIN(wheelScrollStep,
+                orientation() == TQt::Horizontal ? visibleWidth() : visibleHeight());
+
+        // the delta is defined as multiples of WHEEL_DELTA,
+        // which is set to 120. See TQETWidget::translateMouseEvent()
+        // in tqapplication_x11.cpp for more details.
+        int step = e->delta() * wheelScrollStep / 120;
+        if ( orientation() == TQt::Horizontal )
+        {
+            scrollBy( -step, 0 );
+        }
+        else
+        {
+            scrollBy( 0, -step );
         }
     }
 }

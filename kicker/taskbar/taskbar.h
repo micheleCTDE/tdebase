@@ -35,6 +35,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 const int WINDOWLISTBUTTON_SIZE = 15;
 const int BUTTON_MAX_WIDTH      = 200;
 const int BUTTON_MIN_WIDTH      = 24;    // 24 = 4+2+16+2 -> Space for borders, application icon and gaps
+const int BUTTON_VERTICAL_GAP   = 4;
 
 class Startup;
 class Task;
@@ -146,7 +147,8 @@ private:
 
     bool                blocklayout;
     bool                m_showAllWindows;
-    bool                m_cycleWheel;
+    int                 m_cycleWindowsAction;
+    int                 m_scrollTaskbarAction;
     int                 m_currentScreen;    // The screen to show, -1 for all screens
     bool                m_showOnlyCurrentScreen;
     bool                m_sortByDesktop;
@@ -154,6 +156,7 @@ private:
     bool                m_showOnlyIconified;
     int                 m_showTaskStates;
     int                 m_iconSize;
+    int                 m_wheelScrollStep;
     ArrowType           arrowType;
     TaskContainer::List containers;
     TaskContainer::List m_hiddenContainers;

@@ -1,66 +1,66 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-07-07 18:17+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-09-24 13:41+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdebase/kdesktop-icons/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: Home.desktop:2
 msgid "Home"
-msgstr "Pasta do Usuário"
+msgstr "Pasta do usuário"
 
 #. GenericName
 #: Home.desktop:4
 msgid "Personal Files"
-msgstr "Arquivos Pessoais"
+msgstr "Arquivos pessoais"
 
 #. Comment
 #: Home.desktop:6
-#, fuzzy
 msgid "Contains personal files"
-msgstr "Arquivos Pessoais"
+msgstr "Contém arquivos pessoais"
 
 #. Name
 #: My_Computer:5
 msgid "My Computer"
-msgstr ""
+msgstr "Meu computador"
 
 #. Comment
 #: My_Computer:7
 msgid "Access to storage media"
-msgstr ""
+msgstr "Acesso a mídias de armazenamento"
 
 #. Name
 #: My_Documents:5
 msgid "My Documents"
-msgstr "Pasta de Documentos"
+msgstr "Pasta de documentos"
 
 #. Comment
 #: My_Documents:7
 msgid "Contains personal documents"
-msgstr ""
+msgstr "Contém documentos pessoais"
 
 #. Name
 #: My_Network_Places:5
 msgid "My Network Places"
-msgstr "Locais Remotos"
+msgstr "Locais de rede"
 
 #. Comment
 #: My_Network_Places:7
 msgid "Access to network places and remote hosts"
-msgstr ""
+msgstr "Acesso a locais de rede e hosts remotos"
 
 #. Name
 #: Printers:5
@@ -70,7 +70,7 @@ msgstr "Impressoras"
 #. Comment
 #: Printers:7
 msgid "Manage print jobs"
-msgstr ""
+msgstr "Gerenciar trabalhos de impressão"
 
 #. Name
 #: System.desktop:2
@@ -80,12 +80,12 @@ msgstr "Sistema"
 #. GenericName
 #: System.desktop:4
 msgid "System Locations"
-msgstr "Localizações no Sistema"
+msgstr "Localizações no sistema"
 
 #. Comment
 #: System.desktop:6
 msgid "Access to system places"
-msgstr ""
+msgstr "Acesso a locais do sistema"
 
 #. Name
 #: Templates/CDROM-Device.desktop:12 Templates/CDWRITER-Device.desktop:12
@@ -116,22 +116,22 @@ msgstr "Arquivo HTML..."
 #. Comment
 #: Templates/HTMLFile.desktop:3
 msgid "Enter HTML filename:"
-msgstr "Insira nome do arquivo HTML:"
+msgstr "Digite o nome do arquivo HTML:"
 
 #. Name
 #: Templates/TextFile.desktop:2
 msgid "Text File..."
-msgstr "Arquivo Texto..."
+msgstr "Arquivo de texto..."
 
 #. Comment
 #: Templates/TextFile.desktop:3
 msgid "Enter text filename:"
-msgstr "Insira nome do arquivo de texto:"
+msgstr "Digite o nome do arquivo de texto:"
 
 #. Name
 #: Templates/linkCAMERA.desktop:2
 msgid "Camera Device..."
-msgstr "Dispositivo de Câmera..."
+msgstr "Dispositivo de câmera..."
 
 #. Comment
 #: Templates/linkCAMERA.desktop:3
@@ -151,12 +151,12 @@ msgstr "Novo dispositivo de CD-ROM"
 #. Name
 #: Templates/linkCDWRITER.desktop:2
 msgid "CDWRITER Device..."
-msgstr "Dispositivo de Gravação de CD..."
+msgstr "Dispositivo de gravação de CD..."
 
 #. Comment
 #: Templates/linkCDWRITER.desktop:3
 msgid "New CDWRITER Device"
-msgstr "Novo dispositivo de Gravação de CD"
+msgstr "Novo dispositivo de gravação de CD"
 
 #. Name
 #: Templates/linkDVDROM.desktop:2
@@ -181,7 +181,7 @@ msgstr "Novo dispositivo de disquete"
 #. Name
 #: Templates/linkHD.desktop:2
 msgid "Hard Disc Device..."
-msgstr "Disco rígido..."
+msgstr "Dispositivo de disco rígido..."
 
 #. Comment
 #: Templates/linkHD.desktop:3
@@ -201,27 +201,27 @@ msgstr "Novo dispositivo MO"
 #. Name
 #: Templates/linkNFS.desktop:2
 msgid "NFS..."
-msgstr ""
+msgstr "NFS..."
 
 #. Comment
 #: Templates/linkNFS.desktop:3
 msgid "New NFS Link"
-msgstr "Novo Link NFS"
+msgstr "Novo link NFS"
 
 #. Name
 #: Templates/linkProgram.desktop:2
 msgid "Link to Application..."
-msgstr "Link para Aplicativo..."
+msgstr "Link para aplicativo..."
 
 #. Comment
 #: Templates/linkProgram.desktop:3
 msgid "New Link to Application"
-msgstr "Novo link para Aplicativo"
+msgstr "Novo link para aplicativo"
 
 #. Name
 #: Templates/linkURL.desktop:2
 msgid "Link to Location (URL)..."
-msgstr "Link para Localização (URL)..."
+msgstr "Link para localização (URL)..."
 
 #. Comment
 #: Templates/linkURL.desktop:3
@@ -236,38 +236,38 @@ msgstr "Dispositivo ZIP..."
 #. Comment
 #: Templates/linkZIP.desktop:3
 msgid "New ZIP Device"
-msgstr "Novo Dispositivo ZIP"
+msgstr "Novo dispositivo ZIP"
 
 #. Name
 #: Trash:8
 msgid "Trash"
-msgstr "Lixo"
+msgstr "Lixeira"
 
 #. Comment
 #: Trash:10
 msgid "Contains removed files"
-msgstr ""
+msgstr "Contém arquivos removidos"
 
 #. Name
 #. GenericName
 #: Web_Browser:6 Web_Browser:8
 msgid "Web Browser"
-msgstr "Navegador Web"
+msgstr "Navegador web"
 
 #. Comment
 #: Web_Browser:10
 msgid "Browse the World Wide Web"
-msgstr ""
+msgstr "Navegar pela World Wide Web"
 
 #. Name
 #: directory.autostart:3
 msgid "Autostart"
-msgstr "Inicialização Automática"
+msgstr "Inicialização automática"
 
 #. Name
 #: directory.desktop:5
 msgid "Desktop"
-msgstr "Área de Trabalho"
+msgstr "Área de trabalho"
 
 #. Name
 #: directory.templates:3

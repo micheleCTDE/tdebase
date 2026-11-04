@@ -337,25 +337,16 @@ void LayoutConfig::initUI(bool modified) {
 	{
 		TQString option = *it;
 		TQString optionKey = option.mid(0, option.find(':'));
-		TQString optionName = m_rules->options()[option];
 
 		if (optionKey == "grp") {
 			foundGrp = true;
 		}
 
-		OptionListItem *item = m_optionGroups[optionKey];
-
-		if (item != NULL) {
-			OptionListItem *child = item->findChildItem( option );
-
-			if ( child )
-				child->setState( TQCheckListItem::On );
-			else
-				kdDebug() << "load: Unknown option: " << option << endl;
-		}
-		else {
-			kdDebug() << "load: Unknown option group: " << optionKey << " of " << option << endl;
-		}
+		OptionListItem *item = itemForOption(option);
+		if ( item )
+			item->setState( TQCheckListItem::On );
+		else
+			kdDebug() << "load: Unknown option: " << option << endl;
 	}
 
 	if (!foundGrp) {
@@ -750,20 +741,23 @@ TQWidget* LayoutConfig::makeOptionsTab()
     if (pos >= 0)
     {
       OptionListItem *parent = m_optionGroups[key.left(pos)];
-      if (parent == NULL )
-        parent = m_optionGroups["misc"];
-      if (parent != NULL) {
-      // workaroung for mistake in rules file for xkb options in XFree 4.2.0
-        TQString text(it.current());
-        text = text.replace( "Cap$", "Caps." );
-        if ( parent->type() == TQCheckListItem::CheckBoxController
-             || key.startsWith("grp:"))
-            new OptionListItem(parent, XkbRules::trOpt(text),
-                TQCheckListItem::CheckBox, key);
-        else
-            new OptionListItem(parent, XkbRules::trOpt(text),
-                TQCheckListItem::RadioButton, key);
+      if (parent == NULL ) { // All unparanted options go into "custom" group
+        parent = m_optionGroups["custom"];
+        if (parent == NULL ) {
+          parent = new OptionListItem(listView, XkbRules::trOpt( I18N_NOOP("Miscellaneous options") ),
+              TQCheckListItem::CheckBoxController, "custom");
+        }
       }
+      // workaroung for mistake in rules file for xkb options in XFree 4.2.0
+      TQString text(it.current());
+      text = text.replace( "Cap$", "Caps." );
+      if ( parent->type() == TQCheckListItem::CheckBoxController
+           || key.startsWith("grp:"))
+          new OptionListItem(parent, XkbRules::trOpt(text),
+              TQCheckListItem::CheckBox, key);
+      else
+          new OptionListItem(parent, XkbRules::trOpt(text),
+              TQCheckListItem::RadioButton, key);
     }
   }
 
@@ -1193,10 +1187,17 @@ OptionListItem* LayoutConfig::itemForOption(TQString option) {
     OptionListItem *item = m_optionGroups[optionKey];
 
     if( !item ) {
-        kdDebug() << "WARNING: skipping empty group for " << option << endl;
-        return nullptr;
+        item = m_optionGroups["custom"];
+        if( !item ) {
+            kdDebug() << "WARNING: no group for item '"<< option << "' and 'custom' group does not exists" << endl;
+            return nullptr;
+        }
     }
-    return (OptionListItem*)item->findChildItem(option);
+    OptionListItem *rv = item->findChildItem(option);
+    if( !rv ) {
+        kdDebug() << "WARNING: no group for item '"<< option << "' and it's not in group 'custom'" << endl;
+    }
+    return rv;
 }
 
 TQString LayoutConfig::createOptionString()

@@ -6,9 +6,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-08 18:11+0000\n"
-"PO-Revision-Date: 2026-02-24 02:52+0000\n"
-"Last-Translator: Alexander Golubev <fatzer2@gmail.com>\n"
+"POT-Creation-Date: 2026-04-12 18:16+0000\n"
+"PO-Revision-Date: 2026-07-11 20:55+0000\n"
+"Last-Translator: Andrei Stepanov <adem4ik@gmail.com>\n"
 "Language-Team: Russian <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdebase/kcontrol-desktop-files/ru/>\n"
 "Language: ru\n"
@@ -279,7 +279,7 @@ msgstr "Настройка дисплея"
 #. Name
 #: displayconfig/displayconfig.desktop:12
 msgid "Monitor & Display"
-msgstr "Монитор & Экран"
+msgstr "Монитор и экран"
 
 #. Comment
 #: displayconfig/displayconfig.desktop:14
@@ -317,9 +317,9 @@ msgid ""
 "Enhanced Browsing;Browsing;WWW;Internet;Internet Keywords;Internet Filters;"
 "Network;Search Engines;Shortcuts;"
 msgstr ""
-"Enhanced Browsing;Browsing;WWW;Internet;Internet Keywords;Internet "
-"Filters;Network;Search Engines;Shortcuts;Веб-сокращения;Просмотр "
-"веб;Интернет;Ключевые слова;Фильтры;Поисковые системы;Сокращения;"
+"Enhanced Browsing;Browsing;WWW;Internet;Internet Keywords;Internet Filters;"
+"Network;Search Engines;Shortcuts;Веб-сокращения;Просмотр веб;Интернет;"
+"Ключевые слова;Фильтры;Поисковые системы;Сокращения;"
 
 #. Name
 #: ebrowsing/plugins/ikws/kuriikwsfilter.desktop:3
@@ -337,56 +337,28 @@ msgid "Search Engine"
 msgstr "Поисковая машина"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/acronym.desktop:3
-msgid "Acronym Database"
-msgstr "База данных акронимов"
+#: ebrowsing/plugins/ikws/searchproviders/academic_en.desktop:3
+msgid "Academic English Dictionaries"
+msgstr "Академические английские словари"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/acronym.desktop:6
-msgid "http://www.chemie.de/tools/acronym.php3?language=e&acronym=\\{@}"
-msgstr "http://www.chemie.de/tools/acronym.php3?language=e&acronym=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/alexa.desktop:3
-msgid "Alexa"
-msgstr "Алекса"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/alexa.desktop:6
-msgid "http://info.alexa.com/search?q=\\{@}"
-msgstr "http://info.alexa.com/search?q=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/alexa_url.desktop:3
-msgid "Alexa URL"
-msgstr "Alexa URL"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/alexa_url.desktop:6
-msgid "http://info.alexa.com/data/details?url=\\{@}"
-msgstr "http://info.alexa.com/data/details?url=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/alltheweb.desktop:3
-msgid "AllTheWeb fast"
-msgstr "AllTheWeb быстро"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/alltheweb.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/academic_en.desktop:6
 msgid ""
-"http://www.alltheweb.com/search?exec=FAST+Search&type=all&query=\\{@}&cat=web"
+"https://en-academic.com/searchall.php?SWord=\\{@}&from=en&to=xx&did=&stype="
 msgstr ""
-"http://www.alltheweb.com/search?exec=FAST+Search&type=all&query=\\{@}&cat=web"
+"https://en-academic.com/searchall.php?SWord=\\{@}&from=en&to=xx&did=&stype="
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/altavista.desktop:3
-msgid "AltaVista"
-msgstr "AltaVista"
+#: ebrowsing/plugins/ikws/searchproviders/academic_ru.desktop:3
+msgid "Academic Russian Dictionaries"
+msgstr "Академические русские словари"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/altavista.desktop:6
-msgid "http://www.altavista.com/cgi-bin/query?pg=q&kl=XX&stype=stext&q=\\{@}"
-msgstr "http://www.altavista.com/cgi-bin/query?pg=q&kl=XX&stype=stext&q=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/academic_ru.desktop:6
+msgid ""
+"https://dic.academic.ru/searchall.php?SWord=\\{@}&from=ru&to=xx&did=&stype="
+msgstr ""
+"https://dic.academic.ru/searchall.php?SWord=\\{@}&from=ru&to=xx&did=&stype="
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/amg.desktop:4
@@ -395,43 +367,96 @@ msgstr "Руководство по всей музыке"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/amg.desktop:5
-msgid "http://www.allmusic.com/cg/amg.dll?p=amg&opt1=1&sql=\\{@}"
-msgstr "http://www.allmusic.com/cg/amg.dll?p=amg&opt1=1&sql=\\{@}"
+msgid "https://www.allmusic.com/search/all/\\{@}"
+msgstr "https://www.allmusic.com/search/all/\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/appsy.desktop:3
-msgid "KDE App Search"
-msgstr "Поиск приложений"
+#: ebrowsing/plugins/ikws/searchproviders/archpkg.desktop:3
+msgid "Arch Package Search"
+msgstr "Поиск пакетов Arch"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/appsy.desktop:6
-msgid "http://www.kde-apps.org/content/search.php?search=Search&name=\\{@}"
-msgstr "http://www.kde-apps.org/content/search.php?search=Search&name=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/archpkg.desktop:4
+msgid "https://archlinux.org/packages/?q=\\{@}"
+msgstr "https://archlinux.org/packages/?q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/austronaut.desktop:3
-msgid "AustroNaut"
-msgstr "AustroNaut"
+#: ebrowsing/plugins/ikws/searchproviders/archwiki.desktop:3
+msgid "Arch Wiki"
+msgstr "Arch Wiki"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/austronaut.desktop:6
-msgid "http://austronaut.at/page.php?begriff=\\{@}&wo=at"
-msgstr "http://austronaut.at/page.php?begriff=\\{@}&wo=at"
+#: ebrowsing/plugins/ikws/searchproviders/archwiki.desktop:6
+#, c-format
+msgid ""
+"https://wiki.archlinux.org/index.php?title=Special%3ASearch&search=\\{@}"
+msgstr ""
+"https://wiki.archlinux.org/index.php?title=Special%3ASearch&search=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/backports.desktop:3
-msgid "Debian Backports Search"
-msgstr "Поиск портов Debian"
+#: ebrowsing/plugins/ikws/searchproviders/arxiv.desktop:3
+msgid "ArXiv"
+msgstr "ArXiv"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/backports.desktop:4
-msgid "http://www.backports.org/package.php?search=\\{@}"
-msgstr "http://www.backports.org/package.php?search=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/arxiv.desktop:4
+msgid "https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
+msgstr "https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/ask.desktop:3
+msgid "Ask.com"
+msgstr "Ask.com"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/ask.desktop:6
+msgid "https://www.ask.com/web?q=\\{@}"
+msgstr "https://www.ask.com/web?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/aur.desktop:3
+msgid "Arch User Repository (AUR) Package Search"
+msgstr "Поиск пакетов в Arch User Repository (AUR)"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/aur.desktop:4
+msgid "https://aur.archlinux.org/packages?K=\\{@}"
+msgstr "https://aur.archlinux.org/packages?K=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/baidu.desktop:3
+msgid "Baidu"
+msgstr "Baidu"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/baidu.desktop:6
+msgid "https://www.baidu.com/s?wd=\\{@}"
+msgstr "https://www.baidu.com/s?wd=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/bing.desktop:3
+msgid "Bing"
+msgstr "Bing"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/bing.desktop:6
+msgid "https://www.bing.com/search?q=\\{@}"
+msgstr "https://www.bing.com/search?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/brave.desktop:3
+msgid "Brave"
+msgstr "Brave"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/brave.desktop:6
+msgid "https://search.brave.com/search?q=\\{@}&source=web"
+msgstr "https://search.brave.com/search?q=\\{@}&source=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bugft.desktop:3
-msgid "KDE Bug Database Fulltext Search"
-msgstr "Полнотекстовый поиск ошибок в базе KDE"
+msgid "Old TDE Bugzilla Fulltext Search"
+msgstr "Полнотекстовый поиск в старой Багзилле TDE"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bugft.desktop:4
@@ -444,8 +469,8 @@ msgstr ""
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/bugno.desktop:3
-msgid "TDE Bug Database Bug Number Search"
-msgstr "Поиск по номеру в базе ошибок TDE"
+msgid "Old TDE Bugzilla Bug Number Search"
+msgstr "Поиск по номеру ошибки в старой Багзилле TDE"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/bugno.desktop:4
@@ -453,39 +478,34 @@ msgid "http://bugs.trinitydesktop.org/show_bug.cgi?id=\\{@}"
 msgstr "http://bugs.trinitydesktop.org/show_bug.cgi?id=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/call.desktop:5
-msgid "QRZ.com Callsign Database"
-msgstr "База позывных QRZ.com"
+#: ebrowsing/plugins/ikws/searchproviders/chatgpt.desktop:3
+msgid "ChatGPT"
+msgstr "ChatGPT"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/call.desktop:6
-msgid "http://www.qrz.com/database?callsign=\\{@}"
-msgstr "http://www.qrz.com/database?callsign=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/chatgpt.desktop:6
+msgid "https://chat.openai.com/?prompt=\\{@}"
+msgstr "https://chat.openai.com/?prompt=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/cia.desktop:4
-msgid "CIA World Factbook"
-msgstr "Всемирная книга фактов (ЦРУ)"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/cia.desktop:5
-#, c-format
-msgid ""
-"http://www.google.com/search?q=allintitle%3A\\{@}+world+factbook+site%3Awww."
-"cia.gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
-msgstr ""
-"http://www.google.com/search?q=allintitle%3A\\{@}+world+factbook+site%3Awww."
-"cia.gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:3
 msgid "CiteSeer: Scientific Literature Digital Library"
 msgstr "CiteSeer: цифровая библиотека научной литературы"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:6
-msgid "http://citeseer.ist.psu.edu/cs?q=\\{@}&submit=Search+Documents&cs=1"
-msgstr "http://citeseer.ist.psu.edu/cs?q=\\{@}&submit=Search+Documents&cs=1"
+#: ebrowsing/plugins/ikws/searchproviders/citeseer.desktop:4
+msgid "https://citeseer.ist.psu.edu/search_result?query=\\{@}&pdf=true"
+msgstr "https://citeseer.ist.psu.edu/search_result?query=\\{@}&pdf=true"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/codeberg.desktop:3
+msgid "Codeberg"
+msgstr "Codeberg"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/codeberg.desktop:6
+msgid "https://codeberg.org/explore/repos?q=\\{@}&only_show_relevant=0"
+msgstr "https://codeberg.org/explore/repos?q=\\{@}&only_show_relevant=0"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:3
@@ -494,10 +514,18 @@ msgstr "CPAN - архив скриптов Perl"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/cpan.desktop:4
-msgid ""
-"http://search.cpan.org/search?mode=\\{mode,2,\"dist\"}&query=\\{query,q,1}"
-msgstr ""
-"http://search.cpan.org/search?mode=\\{mode,2,\"dist\"}&query=\\{query,q,1}"
+msgid "https://metacpan.org/search?size=20&q=\\{@}"
+msgstr "https://metacpan.org/search?size=20&q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/cppreference.desktop:3
+msgid "CPPReference"
+msgstr "CPPReference"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/cppreference.desktop:6
+msgid "https://duckduckgo.com/?sites=cppreference.com&q=\\{@}&ia=web"
+msgstr "https://duckduckgo.com/?sites=cppreference.com&q=\\{@}&ia=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ctan.desktop:3
@@ -506,24 +534,32 @@ msgstr "CTAN - архив TeX"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/ctan.desktop:4
-msgid ""
-"http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/&filename="
-"\\{ at }"
-msgstr ""
-"http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/&filename=\\{ "
-"at }"
+msgid "https://ctan.org/search?phrase=\\{@}"
+msgstr "https://ctan.org/search?phrase=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/ctan_cat.desktop:3
-msgid "CTAN Catalog"
-msgstr "Каталог CTAN"
+#: ebrowsing/plugins/ikws/searchproviders/ctan_file.desktop:3
+msgid "CTAN File Name Search - Comprehensive TeX Archive Network"
+msgstr "Поиск по имени файла в CTAN — Всеобъемлющей сети архивов TeX"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/ctan_cat.desktop:4
+#: ebrowsing/plugins/ikws/searchproviders/ctan_file.desktop:4
 msgid ""
-"http://www.ctan.org/tools/cataloguesearch?action=/search/&catstring=\\{@}"
+"https://ctan.org/search?phrase=\\{@}"
+"&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
 msgstr ""
-"http://www.ctan.org/tools/cataloguesearch?action=/search/&catstring=\\{@}"
+"https://ctan.org/search?phrase=\\"
+"{@}&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/curlie.desktop:3
+msgid "Curlie"
+msgstr "Curlie"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/curlie.desktop:6
+msgid "https://curlie.org/search?q=\\{@}"
+msgstr "https://curlie.org/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/dbug.desktop:3
@@ -542,7 +578,7 @@ msgstr "Переводчик dictcc.com: немецко-английский"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/de2en.desktop:6
-#: ebrowsing/plugins/ikws/searchproviders/en2de.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/en2de.desktop:4
 msgid "http://www.dict.cc/?s=\\{@}"
 msgstr "http://www.dict.cc/?s=\\{@}"
 
@@ -568,77 +604,117 @@ msgid "http://packages.debian.org/\\{@}"
 msgstr "http://packages.debian.org/\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/dmoz.desktop:3
-msgid "Open Directory"
-msgstr "Открытый каталог"
+#: ebrowsing/plugins/ikws/searchproviders/devuanpkg.desktop:3
+msgid "Devuan Package Search"
+msgstr "Поиск пакетов Devuan"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/dmoz.desktop:6
-msgid "http://search.dmoz.org/cgi-bin/search?search=\\{@}"
-msgstr "http://search.dmoz.org/cgi-bin/search?search=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/devuanpkg.desktop:4
+msgid "https://pkginfo.devuan.org/cgi-bin/policy-query.html?c=package&q=\\{@}"
+msgstr "https://pkginfo.devuan.org/cgi-bin/policy-query.html?c=package&q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:3
 msgid "DocBook - The Definitive Guide"
 msgstr "DocBook - полное руководство"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:6
-msgid "http://www.docbook.org/tdg/en/html/\\{1}.html"
-msgstr "http://www.docbook.org/tdg/en/html/\\{1}.html"
+#: ebrowsing/plugins/ikws/searchproviders/docbook.desktop:4
+msgid "http://tdg.docbook.org/tdg/4.5/\\{1}"
+msgstr "http://tdg.docbook.org/tdg/4.5/\\{1}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/doi.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/doi.desktop:3
 msgid "Digital Object Identifier"
 msgstr "Идентификатор цифровых объектов"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/doi.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/doi.desktop:4
 msgid "http://dx.doi.org/\\{@}"
 msgstr "http://dx.doi.org/\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/en2de.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/duckduckgo.desktop:3
+msgid "DuckDuckGo"
+msgstr "DuckDuckGo"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/duckduckgo.desktop:6
+msgid "https://duckduckgo.com/?q=\\{@}"
+msgstr "https://duckduckgo.com/?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/duckduckgo_html.desktop:3
+msgid "DuckDuckGo HTML"
+msgstr "DuckDuckGo HTML"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/duckduckgo_html.desktop:6
+msgid "https://html.duckduckgo.com/html/?q=\\{@}"
+msgstr "https://html.duckduckgo.com/html/?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/duckduckgo_lite.desktop:3
+msgid "DuckDuckGo Lite"
+msgstr "DuckDuckGo Lite"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/duckduckgo_lite.desktop:6
+msgid "https://lite.duckduckgo.com/lite/?q=\\{@}"
+msgstr "https://lite.duckduckgo.com/lite/?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/ecosia.desktop:3
+msgid "Ecosia"
+msgstr "Ecosia"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/ecosia.desktop:6
+msgid "https://www.ecosia.org/search?q=\\{@}"
+msgstr "https://www.ecosia.org/search?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/en2de.desktop:3
 msgid "dict.cc Translation: English to German"
 msgstr "Переводчик dict.cc: англо-немецкий"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/en2es.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/en2es.desktop:3
 msgid "WordReference.com Translation: English to Spanish"
 msgstr "Переводчик WordReference.com: англо-испанский"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/en2es.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/en2es.desktop:4
 msgid "http://www.wordreference.com/es/translation.asp?tranword=\\{@}"
 msgstr "http://www.wordreference.com/es/translation.asp?tranword=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/en2fr.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/en2fr.desktop:3
 msgid "WordReference.com Translation: English to French"
 msgstr "Переводчик WordReference.com: англо-французский"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/en2fr.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/en2fr.desktop:4
 msgid "http://www.wordreference.com/fr/Translation.asp?enfr=\\{@}"
 msgstr "http://www.wordreference.com/fr/Translation.asp?enfr=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/en2it.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/en2it.desktop:3
 msgid "WordReference.com Translation: English to Italian"
 msgstr "Переводчик WordReference.com: англо-итальянский"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/en2it.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/en2it.desktop:4
 msgid "http://www.wordreference.com/it/translation.asp?enit=\\{@}"
 msgstr "http://www.wordreference.com/it/translation.asp?enit=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/es2en.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/es2en.desktop:3
 msgid "WordReference.com Translation: Spanish to English"
 msgstr "Переводчик WordReference.com: испанско-английский"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/es2en.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/es2en.desktop:4
 msgid "http://www.wordreference.com/es/en/translation.asp?spen=\\{@}"
 msgstr "http://www.wordreference.com/es/en/translation.asp?spen=\\{@}"
 
@@ -649,18 +725,8 @@ msgstr "Excite"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/excite.desktop:6
-msgid "http://search.excite.com/search.gw?search=\\{@}"
-msgstr "http://search.excite.com/search.gw?search=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/feedster.desktop:3
-msgid "Feedster"
-msgstr "Feedster"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/feedster.desktop:6
-msgid "http://www.feedster.com/search.php?q=\\{@}&ie=UTF-8&oe=UTF-8"
-msgstr "http://www.feedster.com/search.php?q=\\{@}&ie=UTF-8&oe=UTF-8"
+msgid "https://search.excite.com/serp?q=\\{@}"
+msgstr "https://search.excite.com/serp?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/foldoc.desktop:3
@@ -669,8 +735,8 @@ msgstr "Свободный онлайн-словарь по информатик
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/foldoc.desktop:6
-msgid "http://foldoc.doc.ic.ac.uk/foldoc/foldoc.cgi?query=\\{@}"
-msgstr "http://foldoc.doc.ic.ac.uk/foldoc/foldoc.cgi?query=\\{@}"
+msgid "https://foldoc.org/\\{@}"
+msgstr "https://foldoc.org/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/fr2de.desktop:3
@@ -678,44 +744,14 @@ msgid "LEO - Translate Between French and German"
 msgstr "LEO - французско-немецкий перевод"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/fr2en.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/fr2en.desktop:3
 msgid "WordReference.com Translation: French to English"
 msgstr "Переводчик WordReference.com: французско-английский"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/fr2en.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/fr2en.desktop:4
 msgid "http://www.wordreference.com/fr/en/translation.asp?fren=\\{@}"
 msgstr "http://www.wordreference.com/fr/en/translation.asp?fren=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/freedb.desktop:3
-msgid "FreeDB"
-msgstr "FreeDB"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/freedb.desktop:6
-msgid "http://www.freedb.org/freedb_search.php?words=\\{@}"
-msgstr "http://www.freedb.org/freedb_search.php?words=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/freshmeat.desktop:3
-msgid "Freshmeat"
-msgstr "Freshmeat"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/freshmeat.desktop:6
-msgid "http://freshmeat.net/search/?q=\\{@}"
-msgstr "http://freshmeat.net/search/?q=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/froogle.desktop:3
-msgid "Froogle"
-msgstr "Froogle"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/froogle.desktop:6
-msgid "http://froogle.google.com/froogle?q=\\{@}"
-msgstr "http://froogle.google.com/froogle?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/fsd.desktop:3
@@ -726,6 +762,47 @@ msgstr "Каталог свободного ПО FSF/UNESCO"
 #: ebrowsing/plugins/ikws/searchproviders/fsd.desktop:6
 msgid "http://directory.fsf.org/search/?query=\\{@}"
 msgstr "http://directory.fsf.org/search/?query=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/gentoopkg.desktop:3
+msgid "Gentoo Package Search"
+msgstr "Поиск пакетов Gentoo"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/gentoopkg.desktop:4
+msgid "https://packages.gentoo.org/packages/search?q=\\{@}"
+msgstr "https://packages.gentoo.org/packages/search?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/gentoowiki.desktop:3
+msgid "Gentoo Wiki"
+msgstr "Gentoo Wiki"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/gentoowiki.desktop:6
+#, c-format
+msgid "https://wiki.gentoo.org/index.php?title=Special%3ASearch&search=\\{@}"
+msgstr "https://wiki.gentoo.org/index.php?title=Special%3ASearch&search=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/github.desktop:3
+msgid "Github"
+msgstr "GitHub"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/github.desktop:6
+msgid "https://github.com/search?q=\\{@}&type=repositories"
+msgstr "https://github.com/search?q=\\{@}&type=repositories"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/gnudb.desktop:3
+msgid "GnuDB"
+msgstr "GnuDB"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/gnudb.desktop:6
+msgid "https://gnudb.org/search/\\{@}"
+msgstr "https://gnudb.org/search/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google.desktop:3
@@ -751,21 +828,11 @@ msgid ""
 "\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
 "&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\""
-"}&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\"
-"{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\""
-"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\""
-"}&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/google_groups.desktop:3
-msgid "Google Groups"
-msgstr "Группы Google"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/google_groups.desktop:6
-msgid "http://groups.google.com/groups?oi=djq&as_q=\\{@}"
-msgstr "http://groups.google.com/groups?oi=djq&as_q=\\{@}"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
+"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
+"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
+"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
+"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_images.desktop:3
@@ -789,8 +856,18 @@ msgid ""
 "http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
 "+Lucky&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?q=\\"
-"{@}&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
+"+Lucky&ie=UTF-8&oe=UTF-8"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:3
+msgid "Google Maps"
+msgstr "Карты Google"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:6
+msgid "https://www.google.com/maps/search/\\{@}"
+msgstr "https://www.google.com/maps/search/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_movie.desktop:3
@@ -813,34 +890,28 @@ msgid "http://news.google.com/news?q=\\{@}&ie=UTF-8&oe=UTF-8"
 msgstr "http://news.google.com/news?q=\\{@}&ie=UTF-8&oe=UTF-8"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/gracenote.desktop:3
-msgid "Gracenote"
-msgstr "Gracenote"
+#: ebrowsing/plugins/ikws/searchproviders/google_scholar.desktop:3
+msgid "Google Scholar"
+msgstr "Академия Google"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/gracenote.desktop:6
-msgid "http://www.gracenote.com/music/search-adv.html?q=\\{@}"
-msgstr "http://www.gracenote.com/music/search-adv.html?q=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/google_scholar.desktop:6
+msgid "http://scholar.google.com/scholar?q=\\{@}&ie=UTF-8&oe=UTF-8"
+msgstr "http://scholar.google.com/scholar?q=\\{@}&ie=UTF-8&oe=UTF-8"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/grec.desktop:5
-msgid "Great Dictionary of the Catalan Language (GRan Enciclopèdia  Catalana)"
-msgstr "Большой словарь каталонского языка (GRan Enciclopèdia  Catalana)"
+#: ebrowsing/plugins/ikws/searchproviders/grec.desktop:3
+msgid "Great Dictionary of the Catalan Language (Gran Enciclopèdia Catalana)"
+msgstr "Большой словарь каталонского языка (GRan Enciclopèdia Catalana)"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/grec.desktop:6
-msgid "http://www.grec.net/cgibin/lexicx.pgm?GECART=\\{@}"
-msgstr "http://www.grec.net/cgibin/lexicx.pgm?GECART=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/hotbot.desktop:3
-msgid "Hotbot"
-msgstr "Hotbot"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/hotbot.desktop:6
-msgid "http://hotbot.lycos.com/?MT=\\{@}&SM=MC&DV=0&LG=any&DC=10&DE=2"
-msgstr "http://hotbot.lycos.com/?MT=\\{@}&SM=MC&DV=0&LG=any&DC=10&DE=2"
+#: ebrowsing/plugins/ikws/searchproviders/grec.desktop:4
+msgid ""
+"https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\{@}"
+"&field_faceta_cerca_1=All"
+msgstr ""
+"https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\"
+"{@}&field_faceta_cerca_1=All"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:3
@@ -849,82 +920,68 @@ msgstr "HyperDictionary.com"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:6
-msgid "http://www.hyperdictionary.com/search.aspx?define=\\{@}"
-msgstr "http://www.hyperdictionary.com/search.aspx?define=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/hyperdictionary_thesaurus.desktop:3
-msgid "HyperDictionary.com Thesaurus"
-msgstr "Тезаурус HyperDictionary.com"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/hyperdictionary_thesaurus.desktop:6
-msgid "http://www.hyperdictionary.com/search.aspx?Dict=T&define=\\{@}"
-msgstr "http://www.hyperdictionary.com/search.aspx?Dict=T&define=\\{@}"
+msgid "https://hyperdictionary.com/dictionary/\\{@}"
+msgstr "https://hyperdictionary.com/dictionary/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/imdb.desktop:3
-msgid "Internet Movie Database"
-msgstr "Интернет-база кинофильмов (imdb)"
+msgid "Internet Movie Database (IMDb)"
+msgstr "Интернет-база кинофильмов (IMDb)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/imdb.desktop:6
-msgid "http://imdb.com/Find?\\{@}"
-msgstr "http://imdb.com/Find?\\{@}"
+msgid "https://www.imdb.com/find/?q=\\{@}"
+msgstr "https://www.imdb.com/find/?q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/it2en.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/it2en.desktop:3
 msgid "WordReference.com Translation: Italian to English"
 msgstr "Переводчик WordReference.com: итальянско-английский"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/it2en.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/it2en.desktop:4
 msgid "http://www.wordreference.com/it/en/translation.asp?iten=\\{@}"
 msgstr "http://www.wordreference.com/it/en/translation.asp?iten=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/jeeves.desktop:3
-msgid "Ask Jeeves"
-msgstr "Ask Jeeves"
+#: ebrowsing/plugins/ikws/searchproviders/jstor.desktop:3
+msgid "JSTOR"
+msgstr "JSTOR"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/jeeves.desktop:6
-msgid ""
-"http://www.ask.com/main/askJeeves.asp?"
-"origin=0&qSource=4&site_name=Jeeves&metasearch=yes&ask=\\{@}"
-msgstr ""
-"http://www.ask.com/main/askJeeves."
-"asp?origin=0&qSource=4&site_name=Jeeves&metasearch=yes&ask=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/jstor.desktop:6
+msgid "https://www.jstor.org/action/doBasicSearch?Query=\\{@}&so=rel"
+msgstr "https://www.jstor.org/action/doBasicSearch?Query=\\{@}&so=rel"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/katatudo.desktop:3
-msgid "KataTudo"
-msgstr "KataTudo"
+#: ebrowsing/plugins/ikws/searchproviders/kagi.desktop:3
+msgid "Kagi (paid)"
+msgstr "Kagi (платный)"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/katatudo.desktop:6
-msgid "http://www.katatudo.com.br/busca/resultado.php?q=\\{@}&onde=&b=Buscar"
-msgstr "http://www.katatudo.com.br/busca/resultado.php?q=\\{@}&onde=&b=Buscar"
+#: ebrowsing/plugins/ikws/searchproviders/kagi.desktop:6
+msgid "https://kagi.com/search?q=\\{@}"
+msgstr "https://kagi.com/search?q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/kde.desktop:5
-msgid "KDE API Documentation"
-msgstr "Документация KDE API"
+#: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:3
+msgid "Kagi Assistant (paid)"
+msgstr "Ассистент Kagi (платный)"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/kde.desktop:6
-msgid "http://api.kde.org/classmapper.php?class=\\{@}"
-msgstr "http://api.kde.org/classmapper.php?class=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/kagiassistant.desktop:6
+msgid "https://kagi.com/assistant/?q=\\{@}"
+msgstr "https://kagi.com/assistant/?q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/kde_websvn.desktop:3
-msgid "KDE WebSVN"
-msgstr "KDE WebSVN"
+#: ebrowsing/plugins/ikws/searchproviders/kde_store.desktop:3
+msgid "KDE Store"
+msgstr "KDE Store"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/kde_websvn.desktop:6
-msgid "http://websvn.kde.org/\\{@}"
-msgstr "http://websvn.kde.org/\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/kde_store.desktop:6
+msgid "https://store.kde.org/find?search=\\{@}"
+msgstr "https://store.kde.org/find?search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/leo.desktop:3
@@ -937,24 +994,36 @@ msgid "http://dict.leo.org/?search=\\{@}"
 msgstr "http://dict.leo.org/?search=\\{@}"
 
 #. Name
+#: ebrowsing/plugins/ikws/searchproviders/linuxquestions.desktop:3
+msgid "LinuxQuestions.org"
+msgstr "LinuxQuestions.org"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/linuxquestions.desktop:6
+msgid ""
+"https://www.linuxquestions.org/questions/search.php?query=\\{@}&do=process"
+msgstr ""
+"https://www.linuxquestions.org/questions/search.php?query=\\{@}&do=process"
+
+#. Name
 #: ebrowsing/plugins/ikws/searchproviders/lycos.desktop:3
 msgid "Lycos"
 msgstr "Lycos"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/lycos.desktop:6
-msgid "http://www.lycos.com/cgi-bin/pursuit?cat=dir&query=\\{@}"
-msgstr "http://www.lycos.com/cgi-bin/pursuit?cat=dir&query=\\{@}"
+msgid "https://search.lycos.com/web/?q=\\{@}"
+msgstr "https://search.lycos.com/web/?q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/mamma.desktop:3
-msgid "Mamma - Mother of all Search Engines"
-msgstr "Mamma - мать всех поисковых систем"
+#: ebrowsing/plugins/ikws/searchproviders/mdn.desktop:3
+msgid "MDN Web Docs"
+msgstr "MDN Web Docs"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/mamma.desktop:6
-msgid "http://www.mamma.com/Mamma?lang=1&timeout=4&qtype=0&query=\\{@}"
-msgstr "http://www.mamma.com/Mamma?lang=1&timeout=4&qtype=0&query=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/mdn.desktop:6
+msgid "https://developer.mozilla.org/search?q=\\{@}"
+msgstr "https://developer.mozilla.org/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/metacrawler.desktop:3
@@ -963,69 +1032,58 @@ msgstr "MetaCrawler"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/metacrawler.desktop:6
-msgid ""
-"http://search.metacrawler.com/crawler?general=\\{@}"
-"&method=0&cat=Web&target=metaworld&redirect=web&rpp=20&hpe=10&region=0&timeout=0&sort=0&format=beta99&theme=classic&refer=mc-"
-"search&refer=mc-search"
-msgstr ""
-"http://search.metacrawler.com/crawler?general=\\{@}&method=0&cat=Web&target=m"
-"etaworld&redirect=web&rpp=20&hpe=10&region=0&timeout=0&sort=0&format=beta99&t"
-"heme=classic&refer=mc-search&refer=mc-search"
+msgid "https://search.metacrawler.com/serp?q=\\{@}"
+msgstr "https://search.metacrawler.com/serp?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/msdn.desktop:3
-msgid "Microsoft Developer Network Search"
-msgstr "Поиск в Microsoft Developer Network"
+msgid "Microsoft Learn (MSDN)"
+msgstr "Microsoft Learn (MSDN)"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/msdn.desktop:6
-msgid ""
-"http://msdn.microsoft.com/library/shared/searchtab/searchHandoff.asp?"
-"handoffurl=%2Fisapi%2Fgosearch.asp%3FTARGET%3D%2Fus%2Fdev%2Fdefault."
-"asp&stcfg=d%3A%2Fhttp%2Fcnfg.xml&qu=\\{@}&btnSearch=GO"
-msgstr ""
-"http://msdn.microsoft.com/library/shared/searchtab/searchHandoff."
-"asp?handoffurl=%2Fisapi%2Fgosearch.asp%3FTARGET%3D%2Fus%2Fdev%2Fdefault."
-"asp&stcfg=d%3A%2Fhttp%2Fcnfg.xml&qu=\\{@}&btnSearch=GO"
+msgid "https://learn.microsoft.com/search/?terms=\\{@}"
+msgstr "https://learn.microsoft.com/search/?terms=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/netcraft.desktop:3
-msgid "Netcraft"
-msgstr "Netcraft"
+#: ebrowsing/plugins/ikws/searchproviders/mw.desktop:3
+msgid "Merriam-Webster Dictionary"
+msgstr "Словарь Merriam-Webster"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/netcraft.desktop:6
-msgid "http://uptime.netcraft.com/up/graph?site=\\{@}"
-msgstr "http://uptime.netcraft.com/up/graph?site=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/mw.desktop:6
+msgid "https://www.merriam-webster.com/dictionary/\\{@}"
+msgstr "https://www.merriam-webster.com/dictionary/\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/nl-telephone.desktop:2
-msgid "Telephonebook Search Provider"
-msgstr "Поисковая система телефонных справочников"
+#: ebrowsing/plugins/ikws/searchproviders/mw_thesaurus.desktop:3
+msgid "Merriam-Webster Thesaurus"
+msgstr "Тезаурус Merriam-Webster"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/nl-telephone.desktop:6
-msgid ""
-"http://www.detelefoongids.nl/tginl.dll?"
-"action=white&type=search&resultsperpage=25&pagestart=1&source=searchcategory&name2="
-"\\{1}&name=&initials=&city=\\{2}"
-"&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription=&country=&catcode=&dcity="
-"\\{2}&dname=\\{1}&dwhere=\\{2}&partnerid="
-msgstr ""
-"http://www.detelefoongids.nl/tginl.dll?action=white&type=search&resultsperpag"
-"e=25&pagestart=1&source=searchcategory&name2=\\{1}&name=&initials=&city=\\{2}"
-"&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription="
-"&country=&catcode=&dcity=\\{2}&dname=\\{1}&dwhere=\\{2}&partnerid="
+#: ebrowsing/plugins/ikws/searchproviders/mw_thesaurus.desktop:6
+msgid "https://www.merriam-webster.com/thesaurus/\\{@}"
+msgstr "https://www.merriam-webster.com/thesaurus/\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/nl-teletekst.desktop:2
-msgid "Teletekst Search Provider"
-msgstr "Поиск телетекста"
+#: ebrowsing/plugins/ikws/searchproviders/openstreetmap.desktop:3
+msgid "OpenStreetMap"
+msgstr "OpenStreetMap"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/nl-teletekst.desktop:6
-msgid "http://teletekst.nos.nl/gif/\\{@}-01.html"
-msgstr "http://teletekst.nos.nl/gif/\\{@}-01.html"
+#: ebrowsing/plugins/ikws/searchproviders/openstreetmap.desktop:6
+msgid "https://www.openstreetmap.org/search?query=\\{@}"
+msgstr "https://www.openstreetmap.org/search?query=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/pexels.desktop:3
+msgid "Pexels"
+msgstr "Pexels"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/pexels.desktop:6
+msgid "https://www.pexels.com/search/\\{@}/"
+msgstr "https://www.pexels.com/search/\\{@}/"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/pgpkeys.desktop:3
@@ -1034,8 +1092,8 @@ msgstr "Поиск ключей OpenPGP"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/pgpkeys.desktop:4
-msgid "http://pgp.dtype.org:11371/pks/lookup?search=\\{@}&op=vindex"
-msgstr "http://pgp.dtype.org:11371/pks/lookup?search=\\{@}&op=vindex"
+msgid "https://keys.openpgp.org/search?q=\\{@}"
+msgstr "https://keys.openpgp.org/search?q=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/php.desktop:3
@@ -1044,57 +1102,148 @@ msgstr "Поиск PHP"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/php.desktop:4
-msgid "http://www.php.net/search.php?show=\\{mode,\"manual\"}&pattern=\\{@}"
-msgstr "http://www.php.net/search.php?show=\\{mode,\"manual\"}&pattern=\\{@}"
+msgid "https://www.php.net/search.php?q=\\{@}"
+msgstr "https://www.php.net/search.php?q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/python.desktop:5
-msgid "Python Reference Manual"
-msgstr "Справочник по Python"
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:3
+msgid "Pixabay Images"
+msgstr "Изображения Pixabay"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/python.desktop:6
-#, c-format
-msgid ""
-"http://www.google.com/search?sourceid=python-search&q=\\{@}"
-"&submit=Search&q=site%3Apython.org"
-msgstr ""
-"http://www.google.com/search?sourceid=python-search&q=\\"
-"{@}&submit=Search&q=site%3Apython.org"
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_images.desktop:6
+msgid "https://pixabay.com/images/search/\\{@}/"
+msgstr "https://pixabay.com/images/search/\\{@}/"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/qt.desktop:5
-msgid "Latest Qt Online Documentation"
-msgstr "Наиболее свежая онлайн-документация Qt"
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:3
+msgid "Pixabay Music"
+msgstr "Музыка Pixabay"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/qt.desktop:6
-msgid "http://doc.trolltech.com/latest/\\{@}.html"
-msgstr "http://doc.trolltech.com/latest/\\{@}.html"
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_music.desktop:6
+msgid "https://pixabay.com/music/search/\\{@}/"
+msgstr "https://pixabay.com/music/search/\\{@}/"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:5
-msgid "Qt3 Online Documentation"
-msgstr "Документация Qt3"
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:3
+msgid "Pixabay Sound Effects"
+msgstr "Звуковые эффекты Pixabay"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:6
-msgid "http://doc.trolltech.com/3.3/\\{@}.html"
-msgstr "http://doc.trolltech.com/3.3/\\{@}.html"
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_sfx.desktop:6
+msgid "https://pixabay.com/sound-effects/search/\\{@}/"
+msgstr "https://pixabay.com/sound-effects/search/\\{@}/"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/rae.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:3
+msgid "Pixabay Videos"
+msgstr "Видео Pixabay"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/pixabay_videos.desktop:6
+msgid "https://pixabay.com/videos/search/\\{@}/"
+msgstr "https://pixabay.com/videos/search/\\{@}/"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/pkgs-org.desktop:3
+msgid "pkgs.org"
+msgstr "pkgs.org"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/pkgs-org.desktop:6
+msgid "https://pkgs.org/search/?q=\\{@}"
+msgstr "https://pkgs.org/search/?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/pling.desktop:3
+msgid "Pling"
+msgstr "Pling"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/pling.desktop:6
+msgid "https://www.pling.com/find?search=\\{@}"
+msgstr "https://www.pling.com/find?search=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/python2.desktop:3
+msgid "Python 2 Reference Manual"
+msgstr "Справочное руководство по Python 2"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/python2.desktop:4
+msgid "https://docs.python.org/2/search.html?q=\\{@}"
+msgstr "https://docs.python.org/2/search.html?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/python3.desktop:3
+msgid "Python 3 Reference Manual"
+msgstr "Справочное руководство по Python 3"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/python3.desktop:4
+msgid "https://docs.python.org/3/search.html?q=\\{@}"
+msgstr "https://docs.python.org/3/search.html?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:3
+msgid "Qt 3.3 Online Documentation"
+msgstr "Онлайн-документация Qt 3.3"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/qt3.desktop:4
+msgid "https://doc.qt.io/archives/3.3/\\{@}.html"
+msgstr "https://doc.qt.io/archives/3.3/\\{@}.html"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/qt4.desktop:3
+msgid "Qt 4.8 Online Documentation"
+msgstr "Онлайн-документация Qt 4.8"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/qt4.desktop:4
+msgid "https://doc.qt.io/archives/qt-4.8/\\{@}.html"
+msgstr "https://doc.qt.io/archives/qt-4.8/\\{@}.html"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/qt5.desktop:3
+msgid "Qt 5.15 LTS Online Documentation"
+msgstr "Онлайн-документация Qt 5.15 LTS"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/qt5.desktop:4
+msgid "https://doc.qt.io/archives/qt-5.15/\\{@}.html"
+msgstr "https://doc.qt.io/archives/qt-5.15/\\{@}.html"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/qt6.desktop:3
+msgid "Qt 6 Online Documentation"
+msgstr "Онлайн-документация Qt 6"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/qt6.desktop:4
+msgid "https://doc.qt.io/qt-6/\\{@}.html"
+msgstr "https://doc.qt.io/qt-6/\\{@}.html"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/qwant.desktop:3
+msgid "Qwant"
+msgstr "Qwant"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/qwant.desktop:6
+msgid "https://www.qwant.com/?q=\\{@}&t=web"
+msgstr "https://www.qwant.com/?q=\\{@}&t=web"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/rae.desktop:3
 msgid "Dictionary of the Spanish Academy (RAE)"
 msgstr "Словарь Испанской Академии (RAE)"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/rae.desktop:6
-msgid ""
-"http://buscon.rae.es/draeI/SrvltGUIBusUsual?TIPO_HTML=2&LEMA=\\{@}"
-"&FORMATO=ampliado"
-msgstr ""
-"http://buscon.rae.es/draeI/SrvltGUIBusUsual?TIPO_HTML=2&LEMA=\\"
-"{@}&FORMATO=ampliado"
+#: ebrowsing/plugins/ikws/searchproviders/rae.desktop:4
+msgid "https://dle.rae.es/\\{@}"
+msgstr "https://dle.rae.es/\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/rfc.desktop:3
@@ -1117,28 +1266,14 @@ msgid "http://www.rpmfind.net/linux/rpm2html/search.php?query=\\{@}"
 msgstr "http://www.rpmfind.net/linux/rpm2html/search.php?query=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/ruby_application_archive.desktop:3
-msgid "Ruby Application Archive"
-msgstr "Архив приложений Ruby"
+#: ebrowsing/plugins/ikws/searchproviders/slackpkg.desktop:3
+msgid "Slackware Package Search"
+msgstr "Поиск пакетов Slackware"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/ruby_application_archive.desktop:6
-msgid "http://raa.ruby-lang.org/search.rhtml?search=\\{@}"
-msgstr "http://raa.ruby-lang.org/search.rhtml?search=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/seek.desktop:3
-msgid "GO.com"
-msgstr "GO.com"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/seek.desktop:6
-msgid ""
-"http://www.go.com/Titles?col=WW&qt=\\{@}"
-"&svx=home_searchbox&sv=IS&lk=noframeso"
-msgstr ""
-"http://www.go.com/Titles?col=WW&qt=\\"
-"{@}&svx=home_searchbox&sv=IS&lk=noframeso"
+#: ebrowsing/plugins/ikws/searchproviders/slackpkg.desktop:4
+msgid "https://packages.slackware.com/?search=\\{@}"
+msgstr "https://packages.slackware.com/?search=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/sourceforge.desktop:3
@@ -1147,147 +1282,371 @@ msgstr "SourceForge"
 
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/sourceforge.desktop:4
-msgid ""
-"http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}&exact="
-"\\{exact,\"0\"}&words=\\{@}"
-msgstr ""
-"http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}&exact=\\"
-"{exact,\"0\"}&words=\\{@}"
+msgid "https://sourceforge.net/directory/?q=\\{@}"
+msgstr "https://sourceforge.net/directory/?q=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/technorati.desktop:3
-msgid "Technorati"
-msgstr "Technorati"
+#: ebrowsing/plugins/ikws/searchproviders/srht.desktop:3
+msgid "Sourcehut"
+msgstr "Sourcehut"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/technorati.desktop:6
-msgid "http://technorati.com/cosmos/search.html?sourceid=kde-search&url=\\{@}"
-msgstr "http://technorati.com/cosmos/search.html?sourceid=kde-search&url=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/srht.desktop:6
+msgid "https://sr.ht/projects?search=\\{@}&sort=recently-updated"
+msgstr "https://sr.ht/projects?search=\\{@}&sort=recently-updated"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/technoratitags.desktop:3
-msgid "Technorati Tags"
-msgstr "Статьи Technorati"
+#: ebrowsing/plugins/ikws/searchproviders/startpage.desktop:3
+msgid "StartPage"
+msgstr "StartPage"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/technoratitags.desktop:6
-msgid "http://technorati.com/tag/\\{@}?sourceid=kde-search"
-msgstr "http://technorati.com/tag/\\{@}?sourceid=kde-search"
+#: ebrowsing/plugins/ikws/searchproviders/startpage.desktop:6
+msgid "https://www.startpage.com/sp/search?query=\\{@}&cat=web"
+msgstr "https://www.startpage.com/sp/search?query=\\{@}&cat=web"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/thesaurus.desktop:3
-msgid "Merriam-Webster Thesaurus"
-msgstr "Тезаурус Merriam-Webster"
+#: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:3
+msgid "TDE API docs"
+msgstr "Документация TDE API"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/thesaurus.desktop:6
-msgid "http://www.m-w.com/cgi-bin/thesaurus?book=Thesaurus&va=\\{@}"
-msgstr "http://www.m-w.com/cgi-bin/thesaurus?book=Thesaurus&va=\\{@}"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/tvtome.desktop:4
-msgid "TV Tome"
-msgstr "TV Tome"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/tvtome.desktop:6
-msgid "http://www.tv.com/search.php?type=11&stype=all&qs=\\{@}&x=0&y=0"
-msgstr "http://www.tv.com/search.php?type=11&stype=all&qs=\\{@}&x=0&y=0"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/uspto.desktop:5
-msgid "U.S. Patent Database"
-msgstr "База патентов США"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/uspto.desktop:6
-msgid ""
-"http://patft.uspto.gov/netacgi/nph-Parser?TERM1=\\{@}"
-"&Sect1=PTO1&Sect2=HITOFF&d=PALL&p=1&u=/netahtml/srchnum.htm&r=0&f=S&l=50"
-msgstr ""
-"http://patft.uspto.gov/netacgi/nph-Parser?TERM1=\\"
-"{@}&Sect1=PTO1&Sect2=HITOFF&d=PALL&p=1&u=/netahtml/srchnum.htm&r=0&f=S&l=50"
-
-#. Name
-#: ebrowsing/plugins/ikws/searchproviders/vivisimo.desktop:3
-msgid "Vivisimo"
-msgstr "Vivisimo"
-
-#. Query
-#: ebrowsing/plugins/ikws/searchproviders/vivisimo.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
 #, c-format
 msgid ""
-"http://vivisimo.com/search?query=\\{@}&se=Yahoo%2CAltaVista%2CMSN%2CFast%2COD"
-"%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
+"%2Ftrinity&q=\\{@}&ia=web"
 msgstr ""
-"http://vivisimo.com/search?query=\\{@}&se=Yahoo%2CAltaVista%2CMSN%2CFast%2COD"
-"%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
+"org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/voila.desktop:3
-msgid "Voila"
-msgstr "Voila"
+#: ebrowsing/plugins/ikws/searchproviders/tdegw.desktop:3
+msgid "Trinity Gitea Workspace"
+msgstr "Trinity Gitea Workspace"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/voila.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/tdegw.desktop:6
+msgid "https://mirror.git.trinitydesktop.org/gitea/explore/repos?q=\\{@}"
+msgstr "https://mirror.git.trinitydesktop.org/gitea/explore/repos?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/tdewiki.desktop:3
+msgid "TDE Wiki"
+msgstr "TDE Wiki"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/tdewiki.desktop:6
+#, c-format
 msgid ""
-"http://search.ke.voila.fr/S/voila?"
-"lg=fr&profil=geeks&rtype=kw&bhv=web_mondial&rdata=\\{@}"
+"https://wiki.trinitydesktop.org/index.php?title=Special%3ASearch&search=\\{@}"
 msgstr ""
-"http://search.ke.voila.fr/S/"
-"voila?lg=fr&profil=geeks&rtype=kw&bhv=web_mondial&rdata=\\{@}"
+"https://wiki.trinitydesktop.org/index.php?title=Special%3ASearch&search=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/webster.desktop:3
-msgid "Merriam-Webster Dictionary"
-msgstr "Словарь Merriam-Webster"
+#: ebrowsing/plugins/ikws/searchproviders/tmdb.desktop:3
+msgid "The Movie Database (TMDB)"
+msgstr "База кинофильмов (The Movie Database, TMDB)"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/webster.desktop:6
-msgid "http://www.m-w.com/cgi-bin/dictionary?book=Dictionary&va=\\{@}"
-msgstr "http://www.m-w.com/cgi-bin/dictionary?book=Dictionary&va=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/tmdb.desktop:6
+msgid "https://www.themoviedb.org/search?query=\\{@}"
+msgstr "https://www.themoviedb.org/search?query=\\{@}"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/whatis.desktop:3
-msgid "Whatis Query"
-msgstr "Запрос whatis"
+#: ebrowsing/plugins/ikws/searchproviders/tqt.desktop:3
+msgid "TQt Online Documentation"
+msgstr "Онлайн-документация TQt"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/whatis.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/tqt.desktop:4
+msgid "https://trinitydesktop.org/docs/qt3/\\{@}.html"
+msgstr "https://trinitydesktop.org/docs/qt3/\\{@}.html"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/trinity_look.desktop:3
+msgid "Trinity Look"
+msgstr "Trinity Look"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/trinity_look.desktop:6
+msgid "https://www.trinity-look.org/find?search=\\{@}"
+msgstr "https://www.trinity-look.org/find?search=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/urbandic.desktop:3
+msgid "Urban Dictionary"
+msgstr "Urban Dictionary"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/urbandic.desktop:6
+msgid "https://www.urbandictionary.com/define.php?term=\\{@}"
+msgstr "https://www.urbandictionary.com/define.php?term=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiby.desktop:3
+msgid "Wiby"
+msgstr "Wiby"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiby.desktop:6
+msgid "https://wiby.me/?q=\\{@}"
+msgstr "https://wiby.me/?q=\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:3
+msgid "Wikimedia Commons"
+msgstr "Викисклад (Wikimedia Commons)"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:6
+#, c-format
 msgid ""
-"http://whatis.techtarget.com/wsearchResults/1,290214,,00.html?query=\\{@}"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
+"%3AMediaSearch&type=image"
 msgstr ""
-"http://whatis.techtarget.com/wsearchResults/1,290214,,00.html?query=\\{@}"
+"https://commons.wikimedia.org/w/index.php?search=\\"
+"{@}&title=Special%3AMediaSearch&type=image"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/wikipedia.desktop:3
-msgid "Wikipedia - The Free Encyclopedia"
-msgstr "Wikipedia - свободная энциклопедия"
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:3
+msgid "Wikipedia (German) - The Free Encyclopedia"
+msgstr "Википедия (немецкая) — свободная энциклопедия"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/wikipedia.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:6
+msgid "http://de.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://de.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_el.desktop:3
+msgid "Wikipedia (Greek) - The Free Encyclopedia"
+msgstr "Википедия (греческая) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_el.desktop:6
+msgid "http://el.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://el.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_en.desktop:3
+msgid "Wikipedia (English) - The Free Encyclopedia"
+msgstr "Википедия (английская) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_en.desktop:6
 msgid "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 msgstr "http://en.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/wiktionary.desktop:3
-msgid "Wiktionary - The Free Dictionary"
-msgstr "Wiktionary - свободный словарь"
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_es.desktop:3
+msgid "Wikipedia (Spanish) - The Free Encyclopedia"
+msgstr "Википедия (испанская) — свободная энциклопедия"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/wiktionary.desktop:6
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_es.desktop:6
+msgid "http://es.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://es.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_fr.desktop:3
+msgid "Wikipedia (French) - The Free Encyclopedia"
+msgstr "Википедия (французская) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_fr.desktop:6
+msgid "http://fr.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://fr.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_it.desktop:3
+msgid "Wikipedia (Italian) - The Free Encyclopedia"
+msgstr "Википедия (итальянская) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_it.desktop:6
+msgid "http://it.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://it.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_ja.desktop:3
+msgid "Wikipedia (Japanese) - The Free Encyclopedia"
+msgstr "Википедия (японская) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_ja.desktop:6
+msgid "http://ja.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ja.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_pl.desktop:3
+msgid "Wikipedia (Polish) - The Free Encyclopedia"
+msgstr "Википедия (польская) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_pl.desktop:6
+msgid "http://pl.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://pl.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_ru.desktop:3
+msgid "Wikipedia (Russian) - The Free Encyclopedia"
+msgstr "Википедия (русская) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_ru.desktop:6
+msgid "http://ru.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ru.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_zh.desktop:3
+msgid "Wikipedia (Chinese) - The Free Encyclopedia"
+msgstr "Википедия (китайская) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wikipedia_zh.desktop:6
+msgid "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://zh.wikipedia.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_de.desktop:3
+msgid "Wiktionary (German) - The Free Dictionary"
+msgstr "Википедия (немецкая) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_de.desktop:6
+msgid "http://de.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://de.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_el.desktop:3
+msgid "Wiktionary (Greek) - The Free Dictionary"
+msgstr "Википедия (греческая) — свободная энциклопедия"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_el.desktop:6
+msgid "http://el.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://el.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_en.desktop:3
+msgid "Wiktionary (English) - The Free Dictionary"
+msgstr "Викисловарь (английский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_en.desktop:6
 msgid "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 msgstr "http://en.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
 
 #. Name
-#: ebrowsing/plugins/ikws/searchproviders/wordref.desktop:5
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_es.desktop:3
+msgid "Wiktionary (Spanish) - The Free Dictionary"
+msgstr "Викисловарь (испанский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_es.desktop:6
+msgid "http://es.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://es.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_fr.desktop:3
+msgid "Wiktionary (French) - The Free Dictionary"
+msgstr "Викисловарь (французский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_fr.desktop:6
+msgid "http://fr.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://fr.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_it.desktop:3
+msgid "Wiktionary (Italian) - The Free Dictionary"
+msgstr "Викисловарь (итальянский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_it.desktop:6
+msgid "http://it.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://it.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_ja.desktop:3
+msgid "Wiktionary (Japanese) - The Free Dictionary"
+msgstr "Викисловарь (японский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_ja.desktop:6
+msgid "http://ja.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ja.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_pl.desktop:3
+msgid "Wiktionary (Polish) - The Free Dictionary"
+msgstr "Викисловарь (польский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_pl.desktop:6
+msgid "http://pl.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://pl.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_ru.desktop:3
+msgid "Wiktionary (Russian) - The Free Dictionary"
+msgstr "Викисловарь (русский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_ru.desktop:6
+msgid "http://ru.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://ru.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_zh.desktop:3
+msgid "Wiktionary (Chinese) - The Free Dictionary"
+msgstr "Викисловарь (китайский) — свободный словарь"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wiktionary_zh.desktop:6
+msgid "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+msgstr "http://zh.wiktionary.org/wiki/Special:Search?search=\\{@}&go=Go"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wordref.desktop:3
 msgid "WordReference.com English Dictionary"
 msgstr "Английский словарь WordReference.com"
 
 #. Query
-#: ebrowsing/plugins/ikws/searchproviders/wordref.desktop:6
-msgid "http://www.wordreference.com/english/definition.asp?en=\\{@}"
-msgstr "http://www.wordreference.com/english/definition.asp?en=\\{@}"
+#: ebrowsing/plugins/ikws/searchproviders/wordref.desktop:4
+msgid "https://www.wordreference.com/definition/\\{@}"
+msgstr "https://www.wordreference.com/definition/\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/wordref_synonyms.desktop:3
+msgid "WordReference.com English Synonyms"
+msgstr "Английский словарь синонимов WordReference.com"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/wordref_synonyms.desktop:4
+msgid "https://www.wordreference.com/synonyms/\\{@}"
+msgstr "https://www.wordreference.com/synonyms/\\{@}"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/yahoo.desktop:3
+msgid "Yahoo"
+msgstr "Yahoo"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/yahoo.desktop:6
+msgid "https://search.yahoo.com/search?p=\\{@}&ei=UTF-8"
+msgstr "https://search.yahoo.com/search?p=\\{@}&ei=UTF-8"
+
+#. Name
+#: ebrowsing/plugins/ikws/searchproviders/yandex.desktop:3
+msgid "Yandex"
+msgstr "Яндекс"
+
+#. Query
+#: ebrowsing/plugins/ikws/searchproviders/yandex.desktop:6
+msgid "https://yandex.com/search/?text=\\{@}"
+msgstr "https://yandex.com/search/?text=\\{@}"
 
 #. Name
 #: ebrowsing/plugins/localdomain/localdomainurifilter.desktop:3
@@ -1313,9 +1672,9 @@ msgstr "Настройка управления питанием дисплея"
 #: energy/energy.desktop:15
 msgid "energy;saver;apm;acpi;dpms;timeout;blanking;stand by;suspend;power;"
 msgstr ""
-"energy;saver;apm;acpi;dpms;timeout;blanking;stand "
-"by;suspend;power;энергия;сохранение;таймаут;таймер;ждущий режим;дежурный "
-"режим;режим ожидания;спящий режим;энергопотребление;питание;"
+"energy;saver;apm;acpi;dpms;timeout;blanking;stand by;suspend;power;энергия;"
+"сохранение;таймаут;таймер;ждущий режим;дежурный режим;режим ожидания;спящий "
+"режим;энергопотребление;питание;"
 
 #. Name
 #: filetypes/filetypes.desktop:12
@@ -1351,9 +1710,9 @@ msgid ""
 "fonts;font size;styles;charsets;character sets;panel;kicker;control panel;"
 "desktops;FileManager;Toolbars;Menu;Window Title;Title;"
 msgstr ""
-"fonts;font size;styles;charsets;character sets;panel;kicker;control "
-"panel;desktops;FileManager;Toolbars;Menu;Window Title;Title;шрифты;размер "
-"шрифта;стили;наборы символов;панель;панель управления;рабочие столы;файловый "
+"fonts;font size;styles;charsets;character sets;panel;kicker;control panel;"
+"desktops;FileManager;Toolbars;Menu;Window Title;Title;шрифты;размер шрифта;"
+"стили;наборы символов;панель;панель управления;рабочие столы;файловый "
 "менеджер;панели инструментов;меню;заголовок окна;заголовок;"
 
 #. Name
@@ -1417,8 +1776,8 @@ msgstr "Настройка значков"
 #: icons/icons.desktop:16
 msgid "icons;effects;size;hicolor;locolor;"
 msgstr ""
-"значки;иконки;эффекты;размер;контраст;высокий контраст;низкий "
-"контраст;icons;effects;size;hicolor;locolor;"
+"значки;иконки;эффекты;размер;контраст;высокий контраст;низкий контраст;icons;"
+"effects;size;hicolor;locolor;"
 
 #. Name
 #: info/cdinfo.desktop:12
@@ -1537,9 +1896,9 @@ msgid ""
 "OpenGL;DRI;GLX;3D;VideoCard;Hardware Acceleration;Graphics;X;X11;Xserver;X-"
 "Server;XFree86;Display;"
 msgstr ""
-"OpenGL;DRI;GLX;3D;VideoCard;Hardware "
-"Acceleration;Graphics;X;X11;Xserver;X-Server;XFree86;Display;графическая "
-"карта;ускорение;графика;X-сервер;дисплей;экран;монитор;"
+"OpenGL;DRI;GLX;3D;VideoCard;Hardware Acceleration;Graphics;X;X11;Xserver;X-"
+"Server;XFree86;Display;графическая карта;ускорение;графика;X-сервер;дисплей;"
+"экран;монитор;"
 
 #. Name
 #: info/partitions.desktop:13
@@ -1638,8 +1997,8 @@ msgstr "Сведения об X-сервере"
 #: info/xserver.desktop:16
 msgid "X;X-Server;XServer;XFree86;Display;VideoCard;System Information;"
 msgstr ""
-"X;X-Server;XServer;XFree86;Display;VideoCard;System Information;сервер "
-"X;дисплей;экран;монитор;dидеокарта;cистемная информация;"
+"X;X-Server;XServer;XFree86;Display;VideoCard;System Information;сервер X;"
+"дисплей;экран;монитор;dидеокарта;cистемная информация;"
 
 #. Name
 #: input/mouse.desktop:13
@@ -1659,11 +2018,11 @@ msgid ""
 "DoubleClick;mapping;right handed;left handed;"
 msgstr ""
 "Mouse;Mouse acceleration;Mouse threshold;Mouse buttons;Selection;Cursor "
-"Shape;Input Devices;Button "
-"Mapping;Click;icons;feedback;Pointers;Drag;DoubleClick;mapping;right handed;"
-"left handed;мышь;ускорение мыши;порог мыши;кнопки мыши;выбор;форма курсора;"
-"входные устройства;соответствие клавиш;щелчок;пиктограммы;обратная "
-"связь;указатели;перетащить;двойной щелчок;отображение;левша;правша;"
+"Shape;Input Devices;Button Mapping;Click;icons;feedback;Pointers;Drag;"
+"DoubleClick;mapping;right handed;left handed;мышь;ускорение мыши;порог мыши;"
+"кнопки мыши;выбор;форма курсора;входные устройства;соответствие клавиш;"
+"щелчок;пиктограммы;обратная связь;указатели;перетащить;двойной щелчок;"
+"отображение;левша;правша;"
 
 #. Name
 #: input/touchpad.desktop:13
@@ -1681,10 +2040,10 @@ msgid ""
 "Touchpad;Tap to click;Mouse;Mouse buttons;Input Devices;Button Mapping;Tap;"
 "Click;mapping;right handed;left handed;"
 msgstr ""
-"Touchpad;Tap to click;Mouse;Mouse buttons;Input Devices;Button "
-"Mapping;Tap;Click;mapping;right handed;left handed;тачпад;сенсорная панель;"
-"нажатие для щелчка;мышь;кнопки мыши;устройства ввода;назначение "
-"кнопок;нажать;щелчок;привязка;правша;левша;"
+"Touchpad;Tap to click;Mouse;Mouse buttons;Input Devices;Button Mapping;Tap;"
+"Click;mapping;right handed;left handed;тачпад;сенсорная панель;нажатие для "
+"щелчка;мышь;кнопки мыши;устройства ввода;назначение кнопок;нажать;щелчок;"
+"привязка;правша;левша;"
 
 #. Name
 #: joystick/joystick.desktop:12
@@ -1762,15 +2121,14 @@ msgid ""
 "bookmarks;recent documents;quickbrowser;browser menu;menu;icons;tiles;"
 "applets;startup;highlight;handles;zooming icons;"
 msgstr ""
-"kicker;panel;kpanel;taskbar;startbar;launchbar;location;size;auto "
-"hide;hide;buttons;animation;background;themes;menu cache;cache;hidden;TDE "
-"Menu;bookmarks;recent documents;quickbrowser;browser "
-"menu;menu;icons;tiles;applets;startup;highlight;handles;zooming icons;панель;"
-"панель задач;панель запуска;макет;положение;размер;автоматическое "
-"скрытие;скрыть;кнопки;анимация;фон;темы;кэш меню;кэш;скрытое;скрыть;меню "
-"TDE;закладки;предыдущие;последние;документы;быстрый просмотр;меню навигатора;"
-"меню навигации;меню;значки;апплеты;запуск;выделение;обработка;обработчик;"
-"масштабирование значков;"
+"kicker;panel;kpanel;taskbar;startbar;launchbar;location;size;auto hide;hide;"
+"buttons;animation;background;themes;menu cache;cache;hidden;TDE Menu;"
+"bookmarks;recent documents;quickbrowser;browser menu;menu;icons;tiles;"
+"applets;startup;highlight;handles;zooming icons;панель;панель задач;панель "
+"запуска;макет;положение;размер;автоматическое скрытие;скрыть;кнопки;анимация;"
+"фон;темы;кэш меню;кэш;скрытое;скрыть;меню TDE;закладки;предыдущие;последние;"
+"документы;быстрый просмотр;меню навигатора;меню навигации;меню;значки;"
+"апплеты;запуск;выделение;обработка;обработчик;масштабирование значков;"
 
 #. Name
 #: kicker/kicker_config_appearance.desktop:11 konq/fileappearance.desktop:11
@@ -1831,8 +2189,8 @@ msgstr "Настройка системных уведомлений"
 #: knotify/kcmnotify.desktop:15
 msgid "System sounds;Audio;Sound;Notify;Alerts;Notification;"
 msgstr ""
-"System sounds;Audio;Sound;Notify;Alerts;Notification;Системные "
-"звуки;Аудио;Звук;Уведомления;Предупреждения;Уведомления;"
+"System sounds;Audio;Sound;Notify;Alerts;Notification;Системные звуки;Аудио;"
+"Звук;Уведомления;Предупреждения;Уведомления;"
 
 #. Name
 #: konq/desktop.desktop:11
@@ -1848,8 +2206,8 @@ msgstr "Настройка количества виртуальных рабо�
 #: konq/desktop.desktop:15
 msgid "desktop;desktops;number;virtual desktop;"
 msgstr ""
-"desktop;desktops;number;virtual desktop;рабочий стол;рабочие "
-"столы;количество;виртуальный рабочий стол;"
+"desktop;desktops;number;virtual desktop;рабочий стол;рабочие столы;"
+"количество;виртуальный рабочий стол;"
 
 #. Name
 #: konq/desktopbehavior.desktop:12 konq/filebehavior.desktop:11
@@ -1867,10 +2225,9 @@ msgid ""
 "konqueror;filemanager;kfm;tips;file tips;separate window;spawn windows;"
 "behavior;behaviour;memory usage;Home URL;"
 msgstr ""
-"konqueror;filemanager;kfm;tips;file tips;separate window;spawn "
-"windows;behavior;behaviour;memory usage;Home URL;файловый менеджер;советы;"
-"отдельное окно;создание окон;поведение;использование памяти;домашняя "
-"страница;"
+"konqueror;filemanager;kfm;tips;file tips;separate window;spawn windows;"
+"behavior;behaviour;memory usage;Home URL;файловый менеджер;советы;отдельное "
+"окно;создание окон;поведение;использование памяти;домашняя страница;"
 
 #. Name
 #: konq/desktoppath.desktop:11
@@ -1898,10 +2255,9 @@ msgid ""
 "konqueror;filemanager;word wrap;wrap;underline;display;filesize;bytes;font;"
 "color;colour;"
 msgstr ""
-"konqueror;filemanager;word "
-"wrap;wrap;underline;display;filesize;bytes;font;color;colour;файловый "
-"менеджер;перенос слов;перенос;подчёркивание;отображение;размер "
-"файла;байты;шрифт;цвет;"
+"konqueror;filemanager;word wrap;wrap;underline;display;filesize;bytes;font;"
+"color;colour;файловый менеджер;перенос слов;перенос;подчёркивание;"
+"отображение;размер файла;байты;шрифт;цвет;"
 
 #. Comment
 #: konq/filebehavior.desktop:13
@@ -1915,9 +2271,9 @@ msgid ""
 "behavior;behaviour;memory usage;Home URL;network operations;progress dialog;"
 "trash can;delete;confirmation;"
 msgstr ""
-"konqueror;filemanager;kfm;tips;file tips;separate window;spawn "
-"windows;behavior;behaviour;memory usage;Home URL;network operations;progress "
-"dialog;trash can;delete;confirmation;файловый менеджер;советы;отдельное окно;"
+"konqueror;filemanager;kfm;tips;file tips;separate window;spawn windows;"
+"behavior;behaviour;memory usage;Home URL;network operations;progress dialog;"
+"trash can;delete;confirmation;файловый менеджер;советы;отдельное окно;"
 "создание окон;поведение;использование памяти;домашняя страница;сетевые "
 "операции;ход выполнения;диалог хода выполнения;корзина;удалить;подтверждение;"
 
@@ -1940,8 +2296,8 @@ msgstr "Настройка создания миниатюр и показа м�
 #: konq/filepreviews.desktop:15
 msgid "konqueror;filemanager;previews;file previews;maximum size;"
 msgstr ""
-"konqueror;filemanager;previews;file previews;maximum size;файловый "
-"менеджер;предпросмотр;предварительный просмотр файлов;максимальный размер;"
+"konqueror;filemanager;previews;file previews;maximum size;файловый менеджер;"
+"предпросмотр;предварительный просмотр файлов;максимальный размер;"
 
 #. Name
 #: konqhtml/tdehtml_behavior.desktop:11
@@ -1959,10 +2315,9 @@ msgid ""
 "konqueror;kfm;browser;html;web;www;fonts;colours;colors;java;javascript;"
 "cursor;links;images;charsets;character sets;encoding;"
 msgstr ""
-"konqueror;kfm;browser;html;web;www;fonts;colours;colors;java;javascript;curso"
-"r;links;images;charsets;character "
-"sets;encoding;браузер;веб;шрифты;цвета;курсор;ссылки;изображения;наборы "
-"символов;кодировка;"
+"konqueror;kfm;browser;html;web;www;fonts;colours;colors;java;javascript;"
+"cursor;links;images;charsets;character sets;encoding;браузер;веб;шрифты;"
+"цвета;курсор;ссылки;изображения;наборы символов;кодировка;"
 
 #. Name
 #: konqhtml/tdehtml_filter.desktop:10
@@ -1984,8 +2339,8 @@ msgstr "Настройка шрифтов веб-страниц"
 msgid ""
 "konqueror;kfm;browser;html;web;www;fonts;charsets;character sets;encoding;"
 msgstr ""
-"konqueror;kfm;browser;html;web;www;fonts;charsets;character "
-"sets;encoding;браузер;веб;шрифты;наборы символов;кодировка;"
+"konqueror;kfm;browser;html;web;www;fonts;charsets;character sets;encoding;"
+"браузер;веб;шрифты;наборы символов;кодировка;"
 
 #. Name
 #: konqhtml/tdehtml_java_js.desktop:11
@@ -2035,9 +2390,9 @@ msgid ""
 "konsole;schema;konsole background;colors;background;terminal application;"
 "terminal;"
 msgstr ""
-"konsole;schema;konsole background;colors;background;terminal "
-"application;terminal;консоль;схема;фон консоли;цвета;фон;терминальное "
-"приложение;консольное приложение;терминал;"
+"konsole;schema;konsole background;colors;background;terminal application;"
+"terminal;консоль;схема;фон консоли;цвета;фон;терминальное приложение;"
+"консольное приложение;терминал;"
 
 #. Name
 #: kthememanager/installktheme.desktop:2
@@ -2080,10 +2435,10 @@ msgid ""
 "application;start;launch;busy;cursor;feedback;mouse;pointer;rotating;"
 "spinning;disk;startup;program;report;"
 msgstr ""
-"application;start;launch;busy;cursor;feedback;mouse;pointer;rotating;spinning"
-";disk;startup;program;report;приложение;запуск;загрузка;занят;курсор;"
-"обратная "
-"связь;мышь;указатель;вращение;вращающийся;диск;запуск;программа;отчёт;"
+"application;start;launch;busy;cursor;feedback;mouse;pointer;rotating;"
+"spinning;disk;startup;program;report;приложение;запуск;загрузка;занят;курсор;"
+"обратная связь;мышь;указатель;вращение;вращающийся;диск;запуск;программа;"
+"отчёт;"
 
 #. Name
 #: locale/default/entry.desktop:2
@@ -2107,10 +2462,9 @@ msgid ""
 "charsets;character sets;Decimal symbol;Thousands separator;symbol;separator;"
 "sign;positive;negative;fractional digits;week;week start;"
 msgstr ""
-"language;translation;number "
-"format;currency;time;date;formats;locale;Country;charsets;character sets;"
-"Decimal symbol;Thousands separator;symbol;separator;sign;positive;negative;"
-"fractional digits;week;week start;язык;перевод;формат "
+"language;translation;number format;currency;time;date;formats;locale;Country;"
+"charsets;character sets;Decimal symbol;Thousands separator;symbol;separator;"
+"sign;positive;negative;fractional digits;week;week start;язык;перевод;формат "
 "чисел;валюта;время;дата;форматы;локаль;страна;наборы символов;десятичный "
 "символ;разделитель тысяч;символ;разделитель;знак;положительный;отрицательный;"
 "дробные цифры;неделя;начало недели;"
@@ -2179,7 +2533,7 @@ msgstr "Размер и ориентация"
 #. Comment
 #: randr/randr.desktop:11
 msgid "Resize and Rotate your display"
-msgstr "Изменение размера и ориентации экрана"
+msgstr "Размер и поворот экрана"
 
 #. Keywords
 #: randr/randr.desktop:13
@@ -2194,7 +2548,7 @@ msgstr "TDERandRTray"
 #. GenericName
 #: randr/tderandrtray-autostart.desktop:4 randr/tderandrtray.desktop:4
 msgid "Screen Resize & Rotate"
-msgstr "Изменение размера и ориентации экрана"
+msgstr "Размер и поворот экрана"
 
 #. Comment
 #: randr/tderandrtray-autostart.desktop:6 randr/tderandrtray.desktop:6
@@ -2262,8 +2616,8 @@ msgstr "Настройка диспетчера сеансов"
 #: smserver/kcmsmserver.desktop:16
 msgid "ksmserver;session;logout;confirmation;save;restore;"
 msgstr ""
-"ksmserver;session;logout;confirmation;save;restore;сеанс;выход из "
-"системы;подтверждение;сохранение;восстановление;"
+"ksmserver;session;logout;confirmation;save;restore;сеанс;выход из системы;"
+"подтверждение;сохранение;восстановление;"
 
 #. Name
 #: spellchecking/spellchecking.desktop:11
@@ -2385,8 +2739,8 @@ msgstr "Настройка кэша"
 #: tdeio/cache.desktop:16
 msgid "Cache;History;Browsing History;Ports;Size;"
 msgstr ""
-"Cache;History;Browsing History;Ports;Size;Кэш;История;История "
-"просмотров;Порты;Размер;"
+"Cache;History;Browsing History;Ports;Size;Кэш;История;История просмотров;"
+"Порты;Размер;"
 
 #. Name
 #: tdeio/cookies.desktop:12
@@ -2402,8 +2756,8 @@ msgstr "Настройка cookies"
 #: tdeio/cookies.desktop:16
 msgid "Cookies;Browsing;Internet;WWW;Network;Policy;Domains;"
 msgstr ""
-"Cookies;Browsing;Internet;WWW;Network;Policy;Domains;куки;просмотр "
-"веб-страниц;интернет;глобальная сеть;паутина;сеть;политика;домены;"
+"Cookies;Browsing;Internet;WWW;Network;Policy;Domains;куки;просмотр веб-"
+"страниц;интернет;глобальная сеть;паутина;сеть;политика;домены;"
 
 #. Name
 #: tdeio/lanbrowser.desktop:11
@@ -2428,7 +2782,8 @@ msgstr "Общие свойства сети, такие как значения
 #. Keywords
 #: tdeio/netpref.desktop:5
 msgid "timeout;iopref;netpref;network preferences;ftp;"
-msgstr "timeout;iopref;netpref;network preferences;ftp;тайм-аут;настройки сети;"
+msgstr ""
+"timeout;iopref;netpref;network preferences;ftp;тайм-аут;настройки сети;"
 
 #. Name
 #: tdeio/netpref.desktop:6
@@ -2468,9 +2823,9 @@ msgid ""
 "SMB;SAMBA;SMB client;Windows network;LAN;Network;neighborhood;Server;"
 "Broadcast;WINS;Share;Login;Passwords;"
 msgstr ""
-"SMB;SAMBA;SMB client;Windows network;LAN;Network;neighborhood;Server;Broadcas"
-"t;WINS;Share;Login;Passwords;САМБА;SMB-клиент;сеть Windows;ЛВС;локальная "
-"сеть;cеть;сервер;широковещательная передача;общий доступ;вход в "
+"SMB;SAMBA;SMB client;Windows network;LAN;Network;neighborhood;Server;"
+"Broadcast;WINS;Share;Login;Passwords;САМБА;SMB-клиент;сеть Windows;ЛВС;"
+"локальная сеть;cеть;сервер;широковещательная передача;общий доступ;вход в "
 "систему;пароли;"
 
 #. Comment
@@ -2563,8 +2918,8 @@ msgstr "Настройка идентификации Konqueror"
 msgid "User Agent;Browser;Internet;WWW;Network;agent;bindings;server;login;"
 msgstr ""
 "User Agent;Browser;Internet;WWW;Network;agent;bindings;server;login;"
-"пользовательский агент;браузер;обозреватель;интернет;глобальная "
-"сеть;cеть;агент;привязки;сервер;вход в систему;"
+"пользовательский агент;браузер;обозреватель;интернет;глобальная сеть;cеть;"
+"агент;привязки;сервер;вход в систему;"
 
 #. Name
 #: tdm/tdm.desktop:14
@@ -2615,8 +2970,8 @@ msgstr "Просмотр устройств IEEE 1394, подключенных 
 #: view1394/kcmview1394.desktop:14
 msgid "1394;Firewire;devices;viewer;control;"
 msgstr ""
-"1394;Firewire;devices;viewer;control;устройства;просмотрщик;управление;файерв"
-"ол;межсетевой экран;брандмауэр;"
+"1394;Firewire;devices;viewer;control;устройства;просмотрщик;управление;"
+"файервол;межсетевой экран;брандмауэр;"
 
 #. Name
 #: xinerama/xinerama.desktop:10
@@ -2634,3 +2989,330 @@ msgid "Xinerama;dual head;multihead;monitor;"
 msgstr ""
 "Xinerama;dual head;multihead;monitor;монитор;экран;дисплей;несколько "
 "мониторов;"
+
+#~ msgid "Acronym Database"
+#~ msgstr "База данных акронимов"
+
+#~ msgid "http://www.chemie.de/tools/acronym.php3?language=e&acronym=\\{@}"
+#~ msgstr "http://www.chemie.de/tools/acronym.php3?language=e&acronym=\\{@}"
+
+#~ msgid "Alexa"
+#~ msgstr "Алекса"
+
+#~ msgid "Alexa URL"
+#~ msgstr "Alexa URL"
+
+#~ msgid "http://info.alexa.com/data/details?url=\\{@}"
+#~ msgstr "http://info.alexa.com/data/details?url=\\{@}"
+
+#~ msgid "AllTheWeb fast"
+#~ msgstr "AllTheWeb быстро"
+
+#~ msgid "AltaVista"
+#~ msgstr "AltaVista"
+
+#~ msgid ""
+#~ "http://www.altavista.com/cgi-bin/query?pg=q&kl=XX&stype=stext&q=\\{@}"
+#~ msgstr ""
+#~ "http://www.altavista.com/cgi-bin/query?pg=q&kl=XX&stype=stext&q=\\{@}"
+
+#~ msgid "KDE App Search"
+#~ msgstr "Поиск приложений"
+
+#~ msgid "http://www.kde-apps.org/content/search.php?search=Search&name=\\{@}"
+#~ msgstr "http://www.kde-apps.org/content/search.php?search=Search&name=\\{@}"
+
+#~ msgid "AustroNaut"
+#~ msgstr "AustroNaut"
+
+#~ msgid "http://austronaut.at/page.php?begriff=\\{@}&wo=at"
+#~ msgstr "http://austronaut.at/page.php?begriff=\\{@}&wo=at"
+
+#~ msgid "Debian Backports Search"
+#~ msgstr "Поиск портов Debian"
+
+#~ msgid "QRZ.com Callsign Database"
+#~ msgstr "База позывных QRZ.com"
+
+#~ msgid "http://www.qrz.com/database?callsign=\\{@}"
+#~ msgstr "http://www.qrz.com/database?callsign=\\{@}"
+
+#~ msgid "CIA World Factbook"
+#~ msgstr "Всемирная книга фактов (ЦРУ)"
+
+#, c-format
+#~ msgid ""
+#~ "http://www.google.com/search?q=allintitle%3A\\{@}+world+factbook+site"
+#~ "%3Awww.cia.gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
+#~ msgstr ""
+#~ "http://www.google.com/search?q=allintitle%3A\\{@}+world+factbook+site"
+#~ "%3Awww.cia.gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
+
+#~ msgid ""
+#~ "http://search.cpan.org/search?mode=\\{mode,2,\"dist\"}&query=\\{query,q,1}"
+#~ msgstr ""
+#~ "http://search.cpan.org/search?mode=\\{mode,2,\"dist\"}&query=\\{query,q,1}"
+
+#~ msgid ""
+#~ "http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/&filename="
+#~ "\\{ at }"
+#~ msgstr ""
+#~ "http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/&filename="
+#~ "\\{ at }"
+
+#~ msgid "CTAN Catalog"
+#~ msgstr "Каталог CTAN"
+
+#~ msgid ""
+#~ "http://www.ctan.org/tools/cataloguesearch?action=/search/&catstring=\\{@}"
+#~ msgstr ""
+#~ "http://www.ctan.org/tools/cataloguesearch?action=/search/&catstring=\\{@}"
+
+#~ msgid "Open Directory"
+#~ msgstr "Открытый каталог"
+
+#~ msgid "http://search.dmoz.org/cgi-bin/search?search=\\{@}"
+#~ msgstr "http://search.dmoz.org/cgi-bin/search?search=\\{@}"
+
+#~ msgid "Feedster"
+#~ msgstr "Feedster"
+
+#~ msgid "http://www.feedster.com/search.php?q=\\{@}&ie=UTF-8&oe=UTF-8"
+#~ msgstr "http://www.feedster.com/search.php?q=\\{@}&ie=UTF-8&oe=UTF-8"
+
+#~ msgid "http://foldoc.doc.ic.ac.uk/foldoc/foldoc.cgi?query=\\{@}"
+#~ msgstr "http://foldoc.doc.ic.ac.uk/foldoc/foldoc.cgi?query=\\{@}"
+
+#~ msgid "FreeDB"
+#~ msgstr "FreeDB"
+
+#~ msgid "http://www.freedb.org/freedb_search.php?words=\\{@}"
+#~ msgstr "http://www.freedb.org/freedb_search.php?words=\\{@}"
+
+#~ msgid "Freshmeat"
+#~ msgstr "Freshmeat"
+
+#~ msgid "Froogle"
+#~ msgstr "Froogle"
+
+#~ msgid "http://froogle.google.com/froogle?q=\\{@}"
+#~ msgstr "http://froogle.google.com/froogle?q=\\{@}"
+
+#~ msgid "Google Groups"
+#~ msgstr "Группы Google"
+
+#~ msgid "http://groups.google.com/groups?oi=djq&as_q=\\{@}"
+#~ msgstr "http://groups.google.com/groups?oi=djq&as_q=\\{@}"
+
+#~ msgid "Gracenote"
+#~ msgstr "Gracenote"
+
+#~ msgid "http://www.gracenote.com/music/search-adv.html?q=\\{@}"
+#~ msgstr "http://www.gracenote.com/music/search-adv.html?q=\\{@}"
+
+#~ msgid "http://www.grec.net/cgibin/lexicx.pgm?GECART=\\{@}"
+#~ msgstr "http://www.grec.net/cgibin/lexicx.pgm?GECART=\\{@}"
+
+#~ msgid "Hotbot"
+#~ msgstr "Hotbot"
+
+#~ msgid "http://hotbot.lycos.com/?MT=\\{@}&SM=MC&DV=0&LG=any&DC=10&DE=2"
+#~ msgstr "http://hotbot.lycos.com/?MT=\\{@}&SM=MC&DV=0&LG=any&DC=10&DE=2"
+
+#~ msgid "HyperDictionary.com Thesaurus"
+#~ msgstr "Тезаурус HyperDictionary.com"
+
+#~ msgid "http://www.hyperdictionary.com/search.aspx?Dict=T&define=\\{@}"
+#~ msgstr "http://www.hyperdictionary.com/search.aspx?Dict=T&define=\\{@}"
+
+#~ msgid "Ask Jeeves"
+#~ msgstr "Ask Jeeves"
+
+#~ msgid ""
+#~ "http://www.ask.com/main/askJeeves.asp?"
+#~ "origin=0&qSource=4&site_name=Jeeves&metasearch=yes&ask=\\{@}"
+#~ msgstr ""
+#~ "http://www.ask.com/main/askJeeves.asp?"
+#~ "origin=0&qSource=4&site_name=Jeeves&metasearch=yes&ask=\\{@}"
+
+#~ msgid "KataTudo"
+#~ msgstr "KataTudo"
+
+#~ msgid ""
+#~ "http://www.katatudo.com.br/busca/resultado.php?q=\\{@}&onde=&b=Buscar"
+#~ msgstr ""
+#~ "http://www.katatudo.com.br/busca/resultado.php?q=\\{@}&onde=&b=Buscar"
+
+#~ msgid "KDE API Documentation"
+#~ msgstr "Документация KDE API"
+
+#~ msgid "http://api.kde.org/classmapper.php?class=\\{@}"
+#~ msgstr "http://api.kde.org/classmapper.php?class=\\{@}"
+
+#~ msgid "KDE WebSVN"
+#~ msgstr "KDE WebSVN"
+
+#~ msgid "http://websvn.kde.org/\\{@}"
+#~ msgstr "http://websvn.kde.org/\\{@}"
+
+#~ msgid "http://www.lycos.com/cgi-bin/pursuit?cat=dir&query=\\{@}"
+#~ msgstr "http://www.lycos.com/cgi-bin/pursuit?cat=dir&query=\\{@}"
+
+#~ msgid "Mamma - Mother of all Search Engines"
+#~ msgstr "Mamma - мать всех поисковых систем"
+
+#~ msgid "http://www.mamma.com/Mamma?lang=1&timeout=4&qtype=0&query=\\{@}"
+#~ msgstr "http://www.mamma.com/Mamma?lang=1&timeout=4&qtype=0&query=\\{@}"
+
+#~ msgid ""
+#~ "http://search.metacrawler.com/crawler?general=\\{@}"
+#~ "&method=0&cat=Web&target=metaworld&redirect=web&rpp=20&hpe=10&region=0&timeout=0&sort=0&format=beta99&theme=classic&refer=mc-"
+#~ "search&refer=mc-search"
+#~ msgstr ""
+#~ "http://search.metacrawler.com/crawler?general=\\{@}"
+#~ "&method=0&cat=Web&target=metaworld&redirect=web&rpp=20&hpe=10&region=0&timeout=0&sort=0&format=beta99&theme=classic&refer=mc-"
+#~ "search&refer=mc-search"
+
+#~ msgid "Microsoft Developer Network Search"
+#~ msgstr "Поиск в Microsoft Developer Network"
+
+#~ msgid ""
+#~ "http://msdn.microsoft.com/library/shared/searchtab/searchHandoff.asp?"
+#~ "handoffurl=%2Fisapi%2Fgosearch.asp%3FTARGET%3D%2Fus%2Fdev%2Fdefault."
+#~ "asp&stcfg=d%3A%2Fhttp%2Fcnfg.xml&qu=\\{@}&btnSearch=GO"
+#~ msgstr ""
+#~ "http://msdn.microsoft.com/library/shared/searchtab/searchHandoff.asp?"
+#~ "handoffurl=%2Fisapi%2Fgosearch.asp%3FTARGET%3D%2Fus%2Fdev%2Fdefault."
+#~ "asp&stcfg=d%3A%2Fhttp%2Fcnfg.xml&qu=\\{@}&btnSearch=GO"
+
+#~ msgid "Netcraft"
+#~ msgstr "Netcraft"
+
+#~ msgid "http://uptime.netcraft.com/up/graph?site=\\{@}"
+#~ msgstr "http://uptime.netcraft.com/up/graph?site=\\{@}"
+
+#~ msgid "Telephonebook Search Provider"
+#~ msgstr "Поисковая система телефонных справочников"
+
+#~ msgid ""
+#~ "http://www.detelefoongids.nl/tginl.dll?"
+#~ "action=white&type=search&resultsperpage=25&pagestart=1&source=searchcategory&name2="
+#~ "\\{1}&name=&initials=&city=\\{2}"
+#~ "&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription=&country=&catcode=&dcity="
+#~ "\\{2}&dname=\\{1}&dwhere=\\{2}&partnerid="
+#~ msgstr ""
+#~ "http://www.detelefoongids.nl/tginl.dll?"
+#~ "action=white&type=search&resultsperpage=25&pagestart=1&source=searchcategory&name2="
+#~ "\\{1}&name=&initials=&city=\\{2}"
+#~ "&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription=&country=&catcode=&dcity="
+#~ "\\{2}&dname=\\{1}&dwhere=\\{2}&partnerid="
+
+#~ msgid "Teletekst Search Provider"
+#~ msgstr "Поиск телетекста"
+
+#~ msgid "http://teletekst.nos.nl/gif/\\{@}-01.html"
+#~ msgstr "http://teletekst.nos.nl/gif/\\{@}-01.html"
+
+#~ msgid "http://pgp.dtype.org:11371/pks/lookup?search=\\{@}&op=vindex"
+#~ msgstr "http://pgp.dtype.org:11371/pks/lookup?search=\\{@}&op=vindex"
+
+#~ msgid "http://www.php.net/search.php?show=\\{mode,\"manual\"}&pattern=\\{@}"
+#~ msgstr ""
+#~ "http://www.php.net/search.php?show=\\{mode,\"manual\"}&pattern=\\{@}"
+
+#, c-format
+#~ msgid ""
+#~ "http://www.google.com/search?sourceid=python-search&q=\\{@}"
+#~ "&submit=Search&q=site%3Apython.org"
+#~ msgstr ""
+#~ "http://www.google.com/search?sourceid=python-search&q=\\{@}"
+#~ "&submit=Search&q=site%3Apython.org"
+
+#~ msgid "Latest Qt Online Documentation"
+#~ msgstr "Наиболее свежая онлайн-документация Qt"
+
+#~ msgid ""
+#~ "http://buscon.rae.es/draeI/SrvltGUIBusUsual?TIPO_HTML=2&LEMA=\\{@}"
+#~ "&FORMATO=ampliado"
+#~ msgstr ""
+#~ "http://buscon.rae.es/draeI/SrvltGUIBusUsual?TIPO_HTML=2&LEMA=\\{@}"
+#~ "&FORMATO=ampliado"
+
+#~ msgid "Ruby Application Archive"
+#~ msgstr "Архив приложений Ruby"
+
+#~ msgid "http://raa.ruby-lang.org/search.rhtml?search=\\{@}"
+#~ msgstr "http://raa.ruby-lang.org/search.rhtml?search=\\{@}"
+
+#~ msgid ""
+#~ "http://www.go.com/Titles?col=WW&qt=\\{@}"
+#~ "&svx=home_searchbox&sv=IS&lk=noframeso"
+#~ msgstr ""
+#~ "http://www.go.com/Titles?col=WW&qt=\\{@}"
+#~ "&svx=home_searchbox&sv=IS&lk=noframeso"
+
+#~ msgid ""
+#~ "http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}&exact="
+#~ "\\{exact,\"0\"}&words=\\{@}"
+#~ msgstr ""
+#~ "http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}&exact="
+#~ "\\{exact,\"0\"}&words=\\{@}"
+
+#~ msgid "Technorati"
+#~ msgstr "Technorati"
+
+#~ msgid ""
+#~ "http://technorati.com/cosmos/search.html?sourceid=kde-search&url=\\{@}"
+#~ msgstr ""
+#~ "http://technorati.com/cosmos/search.html?sourceid=kde-search&url=\\{@}"
+
+#~ msgid "Technorati Tags"
+#~ msgstr "Статьи Technorati"
+
+#~ msgid "http://technorati.com/tag/\\{@}?sourceid=kde-search"
+#~ msgstr "http://technorati.com/tag/\\{@}?sourceid=kde-search"
+
+#~ msgid "TV Tome"
+#~ msgstr "TV Tome"
+
+#~ msgid "http://www.tv.com/search.php?type=11&stype=all&qs=\\{@}&x=0&y=0"
+#~ msgstr "http://www.tv.com/search.php?type=11&stype=all&qs=\\{@}&x=0&y=0"
+
+#~ msgid "U.S. Patent Database"
+#~ msgstr "База патентов США"
+
+#~ msgid ""
+#~ "http://patft.uspto.gov/netacgi/nph-Parser?TERM1=\\{@}"
+#~ "&Sect1=PTO1&Sect2=HITOFF&d=PALL&p=1&u=/netahtml/srchnum.htm&r=0&f=S&l=50"
+#~ msgstr ""
+#~ "http://patft.uspto.gov/netacgi/nph-Parser?TERM1=\\{@}"
+#~ "&Sect1=PTO1&Sect2=HITOFF&d=PALL&p=1&u=/netahtml/srchnum.htm&r=0&f=S&l=50"
+
+#~ msgid "Vivisimo"
+#~ msgstr "Vivisimo"
+
+#, c-format
+#~ msgid ""
+#~ "http://vivisimo.com/search?query=\\{@}&se=Yahoo%2CAltaVista%2CMSN%2CFast"
+#~ "%2COD%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
+#~ msgstr ""
+#~ "http://vivisimo.com/search?query=\\{@}&se=Yahoo%2CAltaVista%2CMSN%2CFast"
+#~ "%2COD%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
+
+#~ msgid "Voila"
+#~ msgstr "Voila"
+
+#~ msgid ""
+#~ "http://search.ke.voila.fr/S/voila?"
+#~ "lg=fr&profil=geeks&rtype=kw&bhv=web_mondial&rdata=\\{@}"
+#~ msgstr ""
+#~ "http://search.ke.voila.fr/S/voila?"
+#~ "lg=fr&profil=geeks&rtype=kw&bhv=web_mondial&rdata=\\{@}"
+
+#~ msgid "Whatis Query"
+#~ msgstr "Запрос whatis"
+
+#~ msgid ""
+#~ "http://whatis.techtarget.com/wsearchResults/1,290214,,00.html?query=\\{@}"
+#~ msgstr ""
+#~ "http://whatis.techtarget.com/wsearchResults/1,290214,,00.html?query=\\{@}"

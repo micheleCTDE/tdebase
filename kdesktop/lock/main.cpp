@@ -523,17 +523,6 @@ int main( int argc, char **argv )
 		else {
 			rt = lock_process.defaultSave();
 		}
-
-		// Make sure to handle all pending responses from the X server.
-		// If we don't do this, in case of failed activation of the saver/lock screen,
-		// we will end up in a dirty state and the screen lock will no longer hide the windows
-		// on the screen due to 'm_rootPixmap' failing to load the background image.
-		// This is caused by a 'XConvertSelection' request in 'TDESharedPixmap::loadFromShared'
-		// not being handled and causing the corresponding property to become unusuable in X for
-		// subsequent lock requests.
-		XSync(tqt_xdisplay(), False);
-		app->processEvents();
-
 		if (!rt) {
 			return (trinity_desktop_lock_failed_grab ? 0 : 12);
 		}

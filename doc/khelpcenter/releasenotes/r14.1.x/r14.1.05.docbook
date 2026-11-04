@@ -77,7 +77,7 @@
 <title>Additional info</title>
   <itemizedlist>
     <listitem><para><ulink url="https://wiki.trinitydesktop.org/Release_Notes_For_R14.1.5">Full release notes (with screenshots)</ulink> on TDE wiki</para></listitem>
-    <listitem><para><ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/230">This release notes</ulink> on TGW</para></listitem>
+    <listitem><para><ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/230">These release notes</ulink> on TGW</para></listitem>
     <listitem><para>TGW full <ulink url="https://mirror.git.trinitydesktop.org/gitea/TDE/tde/issues/231">issue and PR list</ulink>, by module</para></listitem>
     <listitem><para>Detailed commit <ulink url="https://wiki.trinitydesktop.org/Changelog_For_R14.1.5">change log</ulink></para></listitem>
   </itemizedlist>

@@ -1,0 +1,48 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-25 20:50+0200\n"
+"PO-Revision-Date: 2026-09-27 14:36+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdebase/tdm-themes/ia/>\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+#. Name
+#: circles/GdmGreeterTheme.desktop:7
+msgid "Circles"
+msgstr "Circles"
+
+#. Description
+#: circles/GdmGreeterTheme.desktop:9
+msgid "Theme with blue circles"
+msgstr "Thema con circulos blau"
+
+#. Name
+#: minimalist/GdmGreeterTheme.desktop:8
+msgid "Minimalist"
+msgstr "Minimalist"
+
+#. Description
+#: minimalist/GdmGreeterTheme.desktop:10
+msgid "A minimalist TDM theme for TDE, inspired by LightDM"
+msgstr "Thema minimalista pro TDM de TDE, inspirate per LightDM"
+
+#. Name
+#: o2_enterprise/GdmGreeterTheme.desktop:8
+msgid "O2 Enterprise"
+msgstr "O2 Enterprise"
+
+#. Description
+#: o2_enterprise/GdmGreeterTheme.desktop:10
+msgid "A sleek and professional looking TDM theme for Trinity"
+msgstr "Thema elegante e professional pro TDM de Trinity"

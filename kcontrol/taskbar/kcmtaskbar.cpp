@@ -19,6 +19,7 @@
 #include <tqcheckbox.h>
 #include <tqcombobox.h>
 #include <tqlayout.h>
+#include <tqslider.h>
 #include <tqtimer.h>
 #include <tqvaluelist.h>
 #include <tqfile.h>
@@ -28,15 +29,16 @@
 
 #include <dcopclient.h>
 
+#include <kcolorbutton.h>
+#include <kdialog.h>
+#include <kgenericfactory.h>
+#include <kiconloader.h>
+#include <knuminput.h>
 #include <tdeaboutdata.h>
 #include <tdeapplication.h>
 #include <tdeconfig.h>
-#include <kdialog.h>
-#include <kgenericfactory.h>
-#include <twin.h>
-#include <kcolorbutton.h>
 #include <tdestandarddirs.h>
-#include <kiconloader.h>
+#include <twin.h>
 
 #define protected public
 #include "kcmtaskbarui.h"
@@ -93,7 +95,7 @@ void TaskbarAppearance::alterSettings() const
 }
 
 // These are the strings that are actually stored in the config file.
-const TQStringList& TaskbarConfig::actionList()
+const TQStringList& TaskbarConfig::buttonActionList()
 {
     static TQStringList list(
             TQStringList() << I18N_NOOP("Show Task List") << I18N_NOOP("Show Operations Menu")
@@ -106,10 +108,32 @@ const TQStringList& TaskbarConfig::actionList()
 }
 
 // Get a translated version of the above string list.
-TQStringList TaskbarConfig::i18nActionList()
+TQStringList TaskbarConfig::i18nButtonActionList()
 {
    TQStringList i18nList;
-   for( TQStringList::ConstIterator it = actionList().begin(); it != actionList().end(); ++it ) {
+   for( TQStringList::ConstIterator it = buttonActionList().begin(); it != buttonActionList().end(); ++it ) {
+      i18nList << i18n((*it).latin1());
+   }
+   return i18nList;
+}
+
+// These are the strings that are actually stored in the config file.
+const TQStringList& TaskbarConfig::wheelActionList()
+{
+    static TQStringList list(
+            TQStringList() << I18N_NOOP("Disabled")
+            << I18N_NOOP("Enabled")
+            << I18N_NOOP("Enabled with Alt")
+            << I18N_NOOP("Enabled with Ctrl")
+            << I18N_NOOP("Enabled with Shift") );
+    return list;
+}
+
+// Get a translated version of the above string list.
+TQStringList TaskbarConfig::i18nWheelActionList()
+{
+   TQStringList i18nList;
+   for( TQStringList::ConstIterator it = wheelActionList().begin(); it != wheelActionList().end(); ++it ) {
       i18nList << i18n((*it).latin1());
    }
    return i18nList;
@@ -222,10 +246,6 @@ TaskbarConfig::TaskbarConfig(TQWidget *parent, const char* name, const TQStringL
     }
     m_widget->appearance->insertItem(i18n("Custom"));
 
-    connect(m_widget->appearance, TQ_SIGNAL(activated(int)),
-            this, TQ_SLOT(appearanceChanged(int)));
-    connect(m_widget->kcfg_DisplayIconsNText, TQ_SIGNAL(activated(int)),
-            this, TQ_SLOT(displayIconsNTextChanged(int)));
     addConfig(m_settingsObject, m_widget);
 
     setQuickHelp(i18n("<h1>Taskbar</h1> You can configure the taskbar here."
@@ -233,16 +253,25 @@ TaskbarConfig::TaskbarConfig(TQWidget *parent, const char* name, const TQStringL
                 " windows at once or only those on the current desktop."
                 " You can also configure whether or not the Window List button will be displayed."));
 
-    TQStringList list = i18nActionList();
-    m_widget->kcfg_LeftButtonAction->insertStringList(list);
-    m_widget->kcfg_MiddleButtonAction->insertStringList(list);
-    m_widget->kcfg_RightButtonAction->insertStringList(list);
+    TQStringList buttonActionList = i18nButtonActionList();
+    m_widget->kcfg_LeftButtonAction->insertStringList(buttonActionList);
+    m_widget->kcfg_MiddleButtonAction->insertStringList(buttonActionList);
+    m_widget->kcfg_RightButtonAction->insertStringList(buttonActionList);
+    TQStringList wheelActionList = i18nWheelActionList();
+    m_widget->kcfg_CycleWindowsWAction->insertStringList(wheelActionList);
+    m_widget->kcfg_ScrollTaskbarWAction->insertStringList(wheelActionList);
     m_widget->kcfg_DisplayIconsNText->insertStringList(i18ndisplayIconsNText());
     m_widget->kcfg_GroupTasks->insertStringList(i18nGroupModeList());
     m_widget->kcfg_ShowTaskStates->insertStringList(i18nShowTaskStatesList());
 
+    connect(m_widget->appearance, TQ_SIGNAL(activated(int)),
+            this, TQ_SLOT(appearanceChanged(int)));
+    connect(m_widget->kcfg_DisplayIconsNText, TQ_SIGNAL(activated(int)),
+            this, TQ_SLOT(displayIconsNTextChanged(int)));
     connect(m_widget->kcfg_GroupTasks, TQ_SIGNAL(activated(int)),
             this, TQ_SLOT(slotUpdateComboBox()));
+    connect(m_widget->kcfg_ScrollTaskbarWAction, TQ_SIGNAL(activated(int)),
+            this, TQ_SLOT(slotScrollTaskbarActionChanged(int)));
     connect(m_widget->kcfg_UseCustomColors, TQ_SIGNAL(stateChanged(int)), this, TQ_SLOT(slotUpdateCustomColors()));
 
     slotUpdateCustomColors();
@@ -354,6 +383,14 @@ void TaskbarConfig::slotUpdateCustomColors()
     m_widget->taskBackgroundColorLabel->setEnabled(m_widget->kcfg_UseCustomColors->isChecked());
 }
 
+void TaskbarConfig::slotScrollTaskbarActionChanged(int index)
+{
+    m_widget->kcfg_UseCustomWheelScrollStep->setEnabled(index != 0);
+    bool customChecked = m_widget->kcfg_UseCustomWheelScrollStep->isChecked();
+    m_widget->wheelScrollStepSlider->setEnabled(index != 0 && customChecked);
+    m_widget->kcfg_WheelScrollStep->setEnabled(index != 0 && customChecked);
+}
+
 void TaskbarConfig::slotUpdateComboBox()
 {
     int pos = TaskBarSettings::ActivateRaiseOrMinimize;
@@ -367,7 +404,7 @@ void TaskbarConfig::slotUpdateComboBox()
     }
     else
     {
-        TQString action = i18nActionList()[pos];
+        TQString action = i18n(buttonActionList()[pos].latin1());
         m_widget->kcfg_LeftButtonAction->changeItem(action,pos);
         m_widget->kcfg_MiddleButtonAction->changeItem(action,pos);
         m_widget->kcfg_RightButtonAction->changeItem(action,pos);
@@ -419,11 +456,11 @@ void TaskbarConfig::updateIconsTextCombo()
 
 void TaskbarConfig::appearanceChanged(int selected)
 {
-    if (selected < m_appearances.count())
+    if (selected < (int) m_appearances.count())
     {
         m_widget->customAppearance->setEnabled(false);
     }
-    else if(selected == m_appearances.count())
+    else if(selected == (int) m_appearances.count())
     {
         m_widget->customAppearance->setEnabled(true);
         updateCustomAppearance();
@@ -442,6 +479,7 @@ void TaskbarConfig::load()
     slotUpdateComboBox();
     updateAppearanceCombo();
     updateIconsTextCombo();
+    slotScrollTaskbarActionChanged(m_settingsObject->wAction(TaskBarSettings::ScrollTaskbar));
     m_widget->showAllScreens->setChecked(!m_settingsObject->showCurrentScreenOnly());
 
     int iconSize = m_settingsObject->iconSize();
@@ -483,6 +521,7 @@ void TaskbarConfig::defaults()
     slotUpdateComboBox();
     updateAppearanceCombo();
     updateIconsTextCombo();
+    slotScrollTaskbarActionChanged(m_settingsObject->wAction(TaskBarSettings::ScrollTaskbar));
 }
 
 void TaskbarConfig::notChanged()

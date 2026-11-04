@@ -67,9 +67,9 @@ namespace Konsole
 
 Vt102Emulation::Vt102Emulation(TEWidget *gui) : Emulation(gui)
 {
-  TQObject::connect(gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
+  TQObject::connect(m_gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
           this, TQ_SLOT(sendMouseEvent(int, int, int, int)));
-  TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
+  TQObject::connect(m_gui, TQ_SIGNAL(sendStringToEmu(const char*)),
           this, TQ_SLOT(sendString(const char*)));
   initTokenizer();
   reset();
@@ -77,22 +77,22 @@ Vt102Emulation::Vt102Emulation(TEWidget *gui) : Emulation(gui)
 
 void Vt102Emulation::changeGUI(TEWidget *newgui)
 {
-  if (!newgui || static_cast<TEWidget*>(gui) == newgui)
+  if (!newgui || static_cast<TEWidget*>(m_gui) == newgui)
   {
     return;
   }
 
-  if (gui)
+  if (m_gui)
   {
-    TQObject::disconnect(gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
+    TQObject::disconnect(m_gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
             this, TQ_SLOT(sendMouseEvent(int, int, int, int)));
-    TQObject::disconnect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
+    TQObject::disconnect(m_gui, TQ_SIGNAL(sendStringToEmu(const char*)),
             this, TQ_SLOT(sendString(const char*)));
   }
   Emulation::changeGUI(newgui);
-  TQObject::connect(gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
+  TQObject::connect(m_gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
           this, TQ_SLOT(sendMouseEvent(int, int, int, int)));
-  TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
+  TQObject::connect(m_gui, TQ_SIGNAL(sendStringToEmu(const char*)),
           this, TQ_SLOT(sendString(const char*)));
 }
 
@@ -101,9 +101,9 @@ void Vt102Emulation::reset()
   resetTokenizer();
   resetModes();
   resetCharset(0);
-  screen[0]->reset();
+  m_screen[0]->reset();
   resetCharset(1);
-  screen[1]->reset();
+  m_screen[1]->reset();
   setCodec(0);
 }
 
@@ -329,7 +329,7 @@ void Vt102Emulation::initTokenizer()
   resetTokenizer();
 }
 
-/* Ok, here comes the nasty part of the decoder.
+/* Ok, here comes the nasty part of the decoding.
 
    Instead of keeping an explicit state, we deduce it from the
    token scanned so far. It is then immediately combined with
@@ -588,56 +588,56 @@ void Vt102Emulation::processToken(int token, int p, int q)
   switch (token)
   {
     // Printable characters (32..255 but DEL (=127))
-    case token_chr()    : scr->displayCharacter(p);  break;
+    case token_chr()    : m_currentScreen->displayCharacter(p);  break;
 
     // Control characters (0..31 but ESC (= 27), DEL)
-    case token_ctl('@') : /* NUL: ignored */         break;
-    case token_ctl('A') : /* SOH: ignored */         break;
-    case token_ctl('B') : /* STX: ignored */         break;
-    case token_ctl('C') : /* ETX: ignored */         break;
-    case token_ctl('D') : /* EOT: ignored */         break;
-    case token_ctl('E') : reportAnswerBack();        break;
-    case token_ctl('F') : /* ACK: ignored */         break;
-    case token_ctl('G') : emit notifySessionState(NOTIFYBELL); break;
-    case token_ctl('H') : scr->backSpace();          break;
-    case token_ctl('I') : scr->tab();                break;
-    case token_ctl('J') : scr->newLine();            break;
-    case token_ctl('K') : scr->newLine();            break;
-    case token_ctl('L') : scr->newLine();            break;
-    case token_ctl('M') : scr->toStartOfLine();      break;
-    case token_ctl('N') : useCharset(1);             break;
-    case token_ctl('O') : useCharset(0);             break;
-    case token_ctl('P') : /* DLE: ignored */         break;
-    case token_ctl('Q') : /* DC1: XON continue */    break;
-    case token_ctl('R') : /* DC2: ignored */         break;
-    case token_ctl('S') : /* DC3: XOFF halt*/        break;
-    case token_ctl('T') : /* DC4: ignored */         break;
-    case token_ctl('U') : /* NAK: ignored */         break;
-    case token_ctl('V') : /* SYN: ignored */         break;
-    case token_ctl('W') : /* ETB: ignored */         break;
-    case token_ctl('X') : scr->displayCharacter(0x2592); break;
-    case token_ctl('Y') : /* EM : ignored */         break;
-    case token_ctl('Z') : scr->displayCharacter(0x2592); break;
-    case token_ctl('[') : /* ESC: can't be here */   break;
-    case token_ctl('\\'): /* FS: ignored */          break;
-    case token_ctl(']') : /* GS: ignored */          break;
-    case token_ctl('^') : /* RS: ignored */          break;
-    case token_ctl('_') : /* US: ignored */          break;
+    case token_ctl('@') : /* NUL: ignored */                         break;
+    case token_ctl('A') : /* SOH: ignored */                         break;
+    case token_ctl('B') : /* STX: ignored */                         break;
+    case token_ctl('C') : /* ETX: ignored */                         break;
+    case token_ctl('D') : /* EOT: ignored */                         break;
+    case token_ctl('E') : reportAnswerBack();                        break;
+    case token_ctl('F') : /* ACK: ignored */                         break;
+    case token_ctl('G') : emit notifySessionState(NOTIFYBELL);       break;
+    case token_ctl('H') : m_currentScreen->backSpace();              break;
+    case token_ctl('I') : m_currentScreen->tab();                    break;
+    case token_ctl('J') : m_currentScreen->newLine();                break;
+    case token_ctl('K') : m_currentScreen->newLine();                break;
+    case token_ctl('L') : m_currentScreen->newLine();                break;
+    case token_ctl('M') : m_currentScreen->toStartOfLine();          break;
+    case token_ctl('N') : useCharset(1);                             break;
+    case token_ctl('O') : useCharset(0);                             break;
+    case token_ctl('P') : /* DLE: ignored */                         break;
+    case token_ctl('Q') : /* DC1: XON continue */                    break;
+    case token_ctl('R') : /* DC2: ignored */                         break;
+    case token_ctl('S') : /* DC3: XOFF halt*/                        break;
+    case token_ctl('T') : /* DC4: ignored */                         break;
+    case token_ctl('U') : /* NAK: ignored */                         break;
+    case token_ctl('V') : /* SYN: ignored */                         break;
+    case token_ctl('W') : /* ETB: ignored */                         break;
+    case token_ctl('X') : m_currentScreen->displayCharacter(0x2592); break;
+    case token_ctl('Y') : /* EM : ignored */                         break;
+    case token_ctl('Z') : m_currentScreen->displayCharacter(0x2592); break;
+    case token_ctl('[') : /* ESC: can't be here */                   break;
+    case token_ctl('\\'): /* FS: ignored */                          break;
+    case token_ctl(']') : /* GS: ignored */                          break;
+    case token_ctl('^') : /* RS: ignored */                          break;
+    case token_ctl('_') : /* US: ignored */                          break;
 
     // Escape codes of the form <ESC><CHR but '[]()+*%#'>
-    case token_esc('D') : scr->index();              break;
-    case token_esc('E') : scr->nextLine();           break;
-    case token_esc('H') : scr->changeTabStop(true);  break;
-    case token_esc('M') : scr->reverseIndex();       break;
-    case token_esc('Z') : reportTerminalType();      break;
-    case token_esc('c') : reset();                   break;
-    case token_esc('n') : useCharset(2);             break;
-    case token_esc('o') : useCharset(3);             break;
-    case token_esc('7') : saveCursor();              break;
-    case token_esc('8') : restoreCursor();           break;
-    case token_esc('=') : setMode(MODE_AppKeyPad);   break;
-    case token_esc('>') : resetMode(MODE_AppKeyPad); break;
-    case token_esc('<') : setMode(MODE_Ansi);        break;
+    case token_esc('D') : m_currentScreen->index();                  break;
+    case token_esc('E') : m_currentScreen->nextLine();               break;
+    case token_esc('H') : m_currentScreen->changeTabStop(true);      break;
+    case token_esc('M') : m_currentScreen->reverseIndex();           break;
+    case token_esc('Z') : reportTerminalType();                      break;
+    case token_esc('c') : reset();                                   break;
+    case token_esc('n') : useCharset(2);                             break;
+    case token_esc('o') : useCharset(3);                             break;
+    case token_esc('7') : saveCursor();                              break;
+    case token_esc('8') : restoreCursor();                           break;
+    case token_esc('=') : setMode(MODE_AppKeyPad);                   break;
+    case token_esc('>') : resetMode(MODE_AppKeyPad);                 break;
+    case token_esc('<') : setMode(MODE_Ansi);                        break;
 
     // Escape codes of the form <ESC><any of '()+*%'> C
     case token_esc_cs('(', '0') : setCharset(0, '0'); break;
@@ -656,83 +656,83 @@ void Vt102Emulation::processToken(int token, int p, int q)
     case token_esc_cs('%', '@') : setCodec  (0);      break;
 
     // Escape codes of the form <ESC>'#' C
-    case token_esc_de('3') : /* Ignored: double high, top half     */ break;
-    case token_esc_de('4') : /* Ignored: double high, bottom half  */ break;
-    case token_esc_de('5') : /* Ignored: single width, single high */ break;
-    case token_esc_de('6') : /* Ignored: double width, single high */ break;
-    case token_esc_de('8') : scr->helpAlign();                        break;
+    case token_esc_de('3') : /* Ignored: double high, top half     */            break;
+    case token_esc_de('4') : /* Ignored: double high, bottom half  */            break;
+    case token_esc_de('5') : /* Ignored: single width, single high */            break;
+    case token_esc_de('6') : /* Ignored: double width, single high */            break;
+    case token_esc_de('8') : m_currentScreen->helpAlign();                       break;
 
-    case token_csi_ps('K',   0) : scr->clearToEndOfLine();           break;
-    case token_csi_ps('K',   1) : scr->clearToBeginOfLine();         break;
-    case token_csi_ps('K',   2) : scr->clearEntireLine();            break;
-    case token_csi_ps('J',   0) : scr->clearToEndOfScreen();         break;
-    case token_csi_ps('J',   1) : scr->clearToBeginOfScreen();       break;
-    case token_csi_ps('J',   2) : scr->clearEntireScreen();          break;
-    case token_csi_ps('g',   0) : scr->changeTabStop(false);         break;
-    case token_csi_ps('g',   3) : scr->clearTabStops();              break;
-    case token_csi_ps('h',   4) : scr->setMode(MODE_Insert);         break;
-    case token_csi_ps('h',  20) : setMode(MODE_NewLine);             break;
-    case token_csi_ps('i',   0) : /* Ignored: attached printer */    break;
-    case token_csi_ps('l',   4) : scr->resetMode(MODE_Insert);       break;
-    case token_csi_ps('l',  20) : resetMode(MODE_NewLine);           break;
+    case token_csi_ps('K',   0) : m_currentScreen->clearToEndOfLine();           break;
+    case token_csi_ps('K',   1) : m_currentScreen->clearToBeginOfLine();         break;
+    case token_csi_ps('K',   2) : m_currentScreen->clearEntireLine();            break;
+    case token_csi_ps('J',   0) : m_currentScreen->clearToEndOfScreen();         break;
+    case token_csi_ps('J',   1) : m_currentScreen->clearToBeginOfScreen();       break;
+    case token_csi_ps('J',   2) : m_currentScreen->clearEntireScreen();          break;
+    case token_csi_ps('g',   0) : m_currentScreen->changeTabStop(false);         break;
+    case token_csi_ps('g',   3) : m_currentScreen->clearTabStops();              break;
+    case token_csi_ps('h',   4) : m_currentScreen->setMode(MODE_Insert);         break;
+    case token_csi_ps('h',  20) : setMode(MODE_NewLine);                         break;
+    case token_csi_ps('i',   0) : /* Ignored: attached printer */                break;
+    case token_csi_ps('l',   4) : m_currentScreen->resetMode(MODE_Insert);       break;
+    case token_csi_ps('l',  20) : resetMode(MODE_NewLine);                       break;
 
-    case token_csi_ps('m',   0) : scr->setDefaultRendition();        break;
-    case token_csi_ps('m',   1) : scr->setRendition(RE_BOLD);        break;
-    case token_csi_ps('m',   4) : scr->setRendition(RE_UNDERLINE);   break;
-    case token_csi_ps('m',   5) : scr->setRendition(RE_BLINK);       break;
-    case token_csi_ps('m',   7) : scr->setRendition(RE_REVERSE);     break;
-    case token_csi_ps('m',  10) : /* Ignored: mapping related */     break;
-    case token_csi_ps('m',  11) : /* Ignored: mapping related */     break;
-    case token_csi_ps('m',  12) : /* Ignored: mapping related */     break;
-    case token_csi_ps('m',  22) : scr->resetRendition(RE_BOLD);      break;
-    case token_csi_ps('m',  24) : scr->resetRendition(RE_UNDERLINE); break;
-    case token_csi_ps('m',  25) : scr->resetRendition(RE_BLINK);     break;
-    case token_csi_ps('m',  27) : scr->resetRendition(RE_REVERSE);   break;
+    case token_csi_ps('m',   0) : m_currentScreen->setDefaultRendition();        break;
+    case token_csi_ps('m',   1) : m_currentScreen->setRendition(RE_BOLD);        break;
+    case token_csi_ps('m',   4) : m_currentScreen->setRendition(RE_UNDERLINE);   break;
+    case token_csi_ps('m',   5) : m_currentScreen->setRendition(RE_BLINK);       break;
+    case token_csi_ps('m',   7) : m_currentScreen->setRendition(RE_REVERSE);     break;
+    case token_csi_ps('m',  10) : /* Ignored: mapping related */                 break;
+    case token_csi_ps('m',  11) : /* Ignored: mapping related */                 break;
+    case token_csi_ps('m',  12) : /* Ignored: mapping related */                 break;
+    case token_csi_ps('m',  22) : m_currentScreen->resetRendition(RE_BOLD);      break;
+    case token_csi_ps('m',  24) : m_currentScreen->resetRendition(RE_UNDERLINE); break;
+    case token_csi_ps('m',  25) : m_currentScreen->resetRendition(RE_BLINK);     break;
+    case token_csi_ps('m',  27) : m_currentScreen->resetRendition(RE_REVERSE);   break;
 
-    case token_csi_ps('m',  30) : scr->setForeColor(COLOR_SPACE_SYSTEM, 0);  break;
-    case token_csi_ps('m',  31) : scr->setForeColor(COLOR_SPACE_SYSTEM, 1);  break;
-    case token_csi_ps('m',  32) : scr->setForeColor(COLOR_SPACE_SYSTEM, 2);  break;
-    case token_csi_ps('m',  33) : scr->setForeColor(COLOR_SPACE_SYSTEM, 3);  break;
-    case token_csi_ps('m',  34) : scr->setForeColor(COLOR_SPACE_SYSTEM, 4);  break;
-    case token_csi_ps('m',  35) : scr->setForeColor(COLOR_SPACE_SYSTEM, 5);  break;
-    case token_csi_ps('m',  36) : scr->setForeColor(COLOR_SPACE_SYSTEM, 6);  break;
-    case token_csi_ps('m',  37) : scr->setForeColor(COLOR_SPACE_SYSTEM, 7);  break;
+    case token_csi_ps('m',  30) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 0);  break;
+    case token_csi_ps('m',  31) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 1);  break;
+    case token_csi_ps('m',  32) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 2);  break;
+    case token_csi_ps('m',  33) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 3);  break;
+    case token_csi_ps('m',  34) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 4);  break;
+    case token_csi_ps('m',  35) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 5);  break;
+    case token_csi_ps('m',  36) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 6);  break;
+    case token_csi_ps('m',  37) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 7);  break;
 
-    case token_csi_ps('m',  38) : scr->setForeColor(p, q);                   break;
-    case token_csi_ps('m',  39) : scr->setForeColor(COLOR_SPACE_DEFAULT, 0); break;
+    case token_csi_ps('m',  38) : m_currentScreen->setForeColor(p, q);                   break;
+    case token_csi_ps('m',  39) : m_currentScreen->setForeColor(COLOR_SPACE_DEFAULT, 0); break;
 
-    case token_csi_ps('m',  40) : scr->setBackColor(COLOR_SPACE_SYSTEM, 0);  break;
-    case token_csi_ps('m',  41) : scr->setBackColor(COLOR_SPACE_SYSTEM, 1);  break;
-    case token_csi_ps('m',  42) : scr->setBackColor(COLOR_SPACE_SYSTEM, 2);  break;
-    case token_csi_ps('m',  43) : scr->setBackColor(COLOR_SPACE_SYSTEM, 3);  break;
-    case token_csi_ps('m',  44) : scr->setBackColor(COLOR_SPACE_SYSTEM, 4);  break;
-    case token_csi_ps('m',  45) : scr->setBackColor(COLOR_SPACE_SYSTEM, 5);  break;
-    case token_csi_ps('m',  46) : scr->setBackColor(COLOR_SPACE_SYSTEM, 6);  break;
-    case token_csi_ps('m',  47) : scr->setBackColor(COLOR_SPACE_SYSTEM, 7);  break;
+    case token_csi_ps('m',  40) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 0);  break;
+    case token_csi_ps('m',  41) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 1);  break;
+    case token_csi_ps('m',  42) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 2);  break;
+    case token_csi_ps('m',  43) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 3);  break;
+    case token_csi_ps('m',  44) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 4);  break;
+    case token_csi_ps('m',  45) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 5);  break;
+    case token_csi_ps('m',  46) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 6);  break;
+    case token_csi_ps('m',  47) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 7);  break;
 
-    case token_csi_ps('m',  48) : scr->setBackColor(p, q);                   break;
-    case token_csi_ps('m',  49) : scr->setBackColor(COLOR_SPACE_DEFAULT, 1); break;
+    case token_csi_ps('m',  48) : m_currentScreen->setBackColor(p, q);                   break;
+    case token_csi_ps('m',  49) : m_currentScreen->setBackColor(COLOR_SPACE_DEFAULT, 1); break;
 
-    case token_csi_ps('m',  58) : scr->setULColor(p, q);                     break;
-    case token_csi_ps('m',  59) : scr->setULColor(COLOR_SPACE_UNDEFINED, 0); break;
+    case token_csi_ps('m',  58) : m_currentScreen->setULColor(p, q);                     break;
+    case token_csi_ps('m',  59) : m_currentScreen->setULColor(COLOR_SPACE_UNDEFINED, 0); break;
 
-    case token_csi_ps('m',  90) : scr->setForeColor(COLOR_SPACE_SYSTEM,  8); break;
-    case token_csi_ps('m',  91) : scr->setForeColor(COLOR_SPACE_SYSTEM,  9); break;
-    case token_csi_ps('m',  92) : scr->setForeColor(COLOR_SPACE_SYSTEM, 10); break;
-    case token_csi_ps('m',  93) : scr->setForeColor(COLOR_SPACE_SYSTEM, 11); break;
-    case token_csi_ps('m',  94) : scr->setForeColor(COLOR_SPACE_SYSTEM, 12); break;
-    case token_csi_ps('m',  95) : scr->setForeColor(COLOR_SPACE_SYSTEM, 13); break;
-    case token_csi_ps('m',  96) : scr->setForeColor(COLOR_SPACE_SYSTEM, 14); break;
-    case token_csi_ps('m',  97) : scr->setForeColor(COLOR_SPACE_SYSTEM, 15); break;
+    case token_csi_ps('m',  90) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM,  8); break;
+    case token_csi_ps('m',  91) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM,  9); break;
+    case token_csi_ps('m',  92) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 10); break;
+    case token_csi_ps('m',  93) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 11); break;
+    case token_csi_ps('m',  94) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 12); break;
+    case token_csi_ps('m',  95) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 13); break;
+    case token_csi_ps('m',  96) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 14); break;
+    case token_csi_ps('m',  97) : m_currentScreen->setForeColor(COLOR_SPACE_SYSTEM, 15); break;
 
-    case token_csi_ps('m', 100) : scr->setBackColor(COLOR_SPACE_SYSTEM,  8); break;
-    case token_csi_ps('m', 101) : scr->setBackColor(COLOR_SPACE_SYSTEM,  9); break;
-    case token_csi_ps('m', 102) : scr->setBackColor(COLOR_SPACE_SYSTEM, 10); break;
-    case token_csi_ps('m', 103) : scr->setBackColor(COLOR_SPACE_SYSTEM, 11); break;
-    case token_csi_ps('m', 104) : scr->setBackColor(COLOR_SPACE_SYSTEM, 12); break;
-    case token_csi_ps('m', 105) : scr->setBackColor(COLOR_SPACE_SYSTEM, 13); break;
-    case token_csi_ps('m', 106) : scr->setBackColor(COLOR_SPACE_SYSTEM, 14); break;
-    case token_csi_ps('m', 107) : scr->setBackColor(COLOR_SPACE_SYSTEM, 15); break;
+    case token_csi_ps('m', 100) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM,  8); break;
+    case token_csi_ps('m', 101) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM,  9); break;
+    case token_csi_ps('m', 102) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 10); break;
+    case token_csi_ps('m', 103) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 11); break;
+    case token_csi_ps('m', 104) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 12); break;
+    case token_csi_ps('m', 105) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 13); break;
+    case token_csi_ps('m', 106) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 14); break;
+    case token_csi_ps('m', 107) : m_currentScreen->setBackColor(COLOR_SPACE_SYSTEM, 15); break;
 
     case token_csi_ps('n',   5) : reportStatus();             break;
     case token_csi_ps('n',   6) : reportCursorPosition();     break;
@@ -742,7 +742,7 @@ void Vt102Emulation::processToken(int token, int p, int q)
     case token_csi_ps('q',   3) : /* Ignored: LED3 on  */     break;
     case token_csi_ps('q',   4) : /* Ignored: LED4 on  */     break;
     case token_csi_ps('s',   0) : saveCursor();               break;
-    case token_csi_ps('t',   8) : changeColLin(q, p);         break;
+    case token_csi_ps('t',   8) : emit changeImageSize(q, p); break;
 
     // TDE extenstion: change tab text color : \e[28;<color>t  color: from 0 to 16777215
     case token_csi_ps('t',  28) : emit changeTabTextColor(p); break;
@@ -752,29 +752,29 @@ void Vt102Emulation::processToken(int token, int p, int q)
     case token_csi_ps('x',   1) : reportTerminalParms(3);     break;
 
     // Escape codes of the form <ESC>'[' {Pn} ';' {Pn} C
-    case token_csi_pn('@') : scr->insertChars(p);             break;
-    case token_csi_pn('A') : scr->cursorUp(p);                break;
-    case token_csi_pn('B') : scr->cursorDown(p);              break;
-    case token_csi_pn('C') : scr->cursorRight(p);             break;
-    case token_csi_pn('D') : scr->cursorLeft(p);              break;
-    case token_csi_pn('E') : scr->cursorNextLine(p);          break;
-    case token_csi_pn('F') : scr->cursorPrevLine(p);          break;
-    case token_csi_pn('G') : scr->setCursorX(p);              break;
-    case token_csi_pn('H') : scr->setCursorYX(p, q);          break;
-    case token_csi_pn('I') : scr->tab(p);                     break;
-    case token_csi_pn('L') : scr->insertLines(p);             break;
-    case token_csi_pn('M') : scr->deleteLines(p);             break;
-    case token_csi_pn('P') : scr->deleteChars(p);             break;
-    case token_csi_pn('S') : scr->scrollUp(p);                break;
-    case token_csi_pn('T') : scr->scrollDown(p);              break;
-    case token_csi_pn('X') : scr->eraseChars(p);              break;
-    case token_csi_pn('Z') : scr->backTab(p);                 break;
-    case token_csi_pn('b') : scr->repeatChars(p);             break;
-    case token_csi_pn('c') : reportTerminalType();            break;
-    case token_csi_pn('d') : scr->setCursorY(p);              break;
-    case token_csi_pn('f') : scr->setCursorYX(p, q);          break;
-    case token_csi_pn('r') : setMargins(p, q);                break;
-    case token_csi_pn('y') : /* Ignored: confidence test */   break;
+    case token_csi_pn('@') : m_currentScreen->insertChars(p);     break;
+    case token_csi_pn('A') : m_currentScreen->cursorUp(p);        break;
+    case token_csi_pn('B') : m_currentScreen->cursorDown(p);      break;
+    case token_csi_pn('C') : m_currentScreen->cursorRight(p);     break;
+    case token_csi_pn('D') : m_currentScreen->cursorLeft(p);      break;
+    case token_csi_pn('E') : m_currentScreen->cursorNextLine(p);  break;
+    case token_csi_pn('F') : m_currentScreen->cursorPrevLine(p);  break;
+    case token_csi_pn('G') : m_currentScreen->setCursorX(p);      break;
+    case token_csi_pn('H') : m_currentScreen->setCursorYX(p, q);  break;
+    case token_csi_pn('I') : m_currentScreen->tab(p);             break;
+    case token_csi_pn('L') : m_currentScreen->insertLines(p);     break;
+    case token_csi_pn('M') : m_currentScreen->deleteLines(p);     break;
+    case token_csi_pn('P') : m_currentScreen->deleteChars(p);     break;
+    case token_csi_pn('S') : m_currentScreen->scrollUp(p);        break;
+    case token_csi_pn('T') : m_currentScreen->scrollDown(p);      break;
+    case token_csi_pn('X') : m_currentScreen->eraseChars(p);      break;
+    case token_csi_pn('Z') : m_currentScreen->backTab(p);         break;
+    case token_csi_pn('b') : m_currentScreen->repeatChars(p);     break;
+    case token_csi_pn('c') : reportTerminalType();                break;
+    case token_csi_pn('d') : m_currentScreen->setCursorY(p);      break;
+    case token_csi_pn('f') : m_currentScreen->setCursorYX(p, q);  break;
+    case token_csi_pn('r') : setMargins(p, q);                    break;
+    case token_csi_pn('y') : /* Ignored: confidence test */       break;
 
     // Escape codes of the form <ESC>'[' '?' {Pn} ';' ...  C
     case token_csi_pr('h',    1) : setMode(MODE_AppCuKeys);       break;
@@ -784,59 +784,62 @@ void Vt102Emulation::processToken(int token, int p, int q)
 
     case token_csi_pr('l',    2) : resetMode(MODE_Ansi);          break;
 
-    case token_csi_pr('h',    3) : setColumns(132);               break;
-    case token_csi_pr('l',    3) : setColumns(80);                break;
+    case token_csi_pr('h',    3) : setMode(MODE_132Columns);      break;
+    case token_csi_pr('l',    3) : resetMode(MODE_132Columns);    break;
 
     case token_csi_pr('h',    4) : /* Ignored: soft scrolling */  break;
     case token_csi_pr('l',    4) : /* Ignored: soft scrolling */  break;
 
-    case token_csi_pr('h',    5) : scr->setMode(MODE_Screen);     break;
-    case token_csi_pr('l',    5) : scr->resetMode(MODE_Screen);   break;
+    case token_csi_pr('h',    5) : m_currentScreen->setMode(MODE_Screen);     break;
+    case token_csi_pr('l',    5) : m_currentScreen->resetMode(MODE_Screen);   break;
 
-    case token_csi_pr('h',    6) : scr->setMode(MODE_Origin);     break;
-    case token_csi_pr('l',    6) : scr->resetMode(MODE_Origin);   break;
-    case token_csi_pr('s',    6) : scr->saveMode(MODE_Origin);    break;
-    case token_csi_pr('r',    6) : scr->restoreMode(MODE_Origin); break;
+    case token_csi_pr('h',    6) : m_currentScreen->setMode(MODE_Origin);     break;
+    case token_csi_pr('l',    6) : m_currentScreen->resetMode(MODE_Origin);   break;
+    case token_csi_pr('s',    6) : m_currentScreen->saveMode(MODE_Origin);    break;
+    case token_csi_pr('r',    6) : m_currentScreen->restoreMode(MODE_Origin); break;
 
-    case token_csi_pr('h',    7) : scr->setMode(MODE_Wrap);       break;
-    case token_csi_pr('l',    7) : scr->resetMode(MODE_Wrap);     break;
-    case token_csi_pr('s',    7) : scr->saveMode(MODE_Wrap);      break;
-    case token_csi_pr('r',    7) : scr->restoreMode(MODE_Wrap);   break;
+    case token_csi_pr('h',    7) : m_currentScreen->setMode(MODE_Wrap);       break;
+    case token_csi_pr('l',    7) : m_currentScreen->resetMode(MODE_Wrap);     break;
+    case token_csi_pr('s',    7) : m_currentScreen->saveMode(MODE_Wrap);      break;
+    case token_csi_pr('r',    7) : m_currentScreen->restoreMode(MODE_Wrap);   break;
 
-    case token_csi_pr('h',    8) : /* Ignored: autorepeat on  */  break;
-    case token_csi_pr('l',    8) : /* Ignored: autorepeat off */  break;
-    case token_csi_pr('s',    8) : /* Ignored: autorepeat on  */  break;
-    case token_csi_pr('r',    8) : /* Ignored: autorepeat off */  break;
+    case token_csi_pr('h',    8) : /* Ignored: autorepeat on  */    break;
+    case token_csi_pr('l',    8) : /* Ignored: autorepeat off */    break;
+    case token_csi_pr('s',    8) : /* Ignored: autorepeat on  */    break;
+    case token_csi_pr('r',    8) : /* Ignored: autorepeat off */    break;
 
-    case token_csi_pr('h',    9) : /* Ignored: interlace */       break;
-    case token_csi_pr('l',    9) : /* Ignored: interlace */       break;
-    case token_csi_pr('s',    9) : /* Ignored: interlace */       break;
-    case token_csi_pr('r',    9) : /* Ignored: interlace */       break;
+    case token_csi_pr('h',    9) : /* Ignored: interlace */         break;
+    case token_csi_pr('l',    9) : /* Ignored: interlace */         break;
+    case token_csi_pr('s',    9) : /* Ignored: interlace */         break;
+    case token_csi_pr('r',    9) : /* Ignored: interlace */         break;
 
-    case token_csi_pr('h',   12) : /* Ignored: Cursor blink */    break;
-    case token_csi_pr('l',   12) : /* Ignored: Cursor blink */    break;
-    case token_csi_pr('s',   12) : /* Ignored: Cursor blink */    break;
-    case token_csi_pr('r',   12) : /* Ignored: Cursor blink */    break;
+    case token_csi_pr('h',   12) : /* Ignored: Cursor blink */      break;
+    case token_csi_pr('l',   12) : /* Ignored: Cursor blink */      break;
+    case token_csi_pr('s',   12) : /* Ignored: Cursor blink */      break;
+    case token_csi_pr('r',   12) : /* Ignored: Cursor blink */      break;
 
-    case token_csi_pr('h',   25) : setMode(MODE_Cursor);          break;
-    case token_csi_pr('l',   25) : resetMode(MODE_Cursor);        break;
-    case token_csi_pr('s',   25) : saveMode(MODE_Cursor);         break;
-    case token_csi_pr('r',   25) : restoreMode(MODE_Cursor);      break;
+    case token_csi_pr('h',   25) : setMode(MODE_Cursor);            break;
+    case token_csi_pr('l',   25) : resetMode(MODE_Cursor);          break;
+    case token_csi_pr('s',   25) : saveMode(MODE_Cursor);           break;
+    case token_csi_pr('r',   25) : restoreMode(MODE_Cursor);        break;
 
-    case token_csi_pr('h',   41) : /* Ignored: obsolete fix */    break;
-    case token_csi_pr('l',   41) : /* Ignored: obsolete fix */    break;
-    case token_csi_pr('s',   41) : /* Ignored: obsolete fix */    break;
-    case token_csi_pr('r',   41) : /* Ignored: obsolete fix */    break;
+    case token_csi_pr('h',   40) : setMode(MODE_Allow132Columns);   break;
+    case token_csi_pr('l',   40) : resetMode(MODE_Allow132Columns); break;
 
-    case token_csi_pr('h',   47) : setMode(MODE_AppScreen);       break;
-    case token_csi_pr('l',   47) : resetMode(MODE_AppScreen);     break;
-    case token_csi_pr('s',   47) : saveMode(MODE_AppScreen);      break;
-    case token_csi_pr('r',   47) : restoreMode(MODE_AppScreen);   break;
+    case token_csi_pr('h',   41) : /* Ignored: obsolete fix */      break;
+    case token_csi_pr('l',   41) : /* Ignored: obsolete fix */      break;
+    case token_csi_pr('s',   41) : /* Ignored: obsolete fix */      break;
+    case token_csi_pr('r',   41) : /* Ignored: obsolete fix */      break;
 
-    case token_csi_pr('h',   67) : /* Ignored: DECBKM */          break;
-    case token_csi_pr('l',   67) : /* Ignored: DECBKM */          break;
-    case token_csi_pr('s',   67) : /* Ignored: DECBKM */          break;
-    case token_csi_pr('r',   67) : /* Ignored: DECBKM */          break;
+    case token_csi_pr('h',   47) : setMode(MODE_AppScreen);         break;
+    case token_csi_pr('l',   47) : resetMode(MODE_AppScreen);       break;
+    case token_csi_pr('s',   47) : saveMode(MODE_AppScreen);        break;
+    case token_csi_pr('r',   47) : restoreMode(MODE_AppScreen);     break;
+
+    case token_csi_pr('h',   67) : /* Ignored: DECBKM */            break;
+    case token_csi_pr('l',   67) : /* Ignored: DECBKM */            break;
+    case token_csi_pr('s',   67) : /* Ignored: DECBKM */            break;
+    case token_csi_pr('r',   67) : /* Ignored: DECBKM */            break;
 
     // XTerm defines the following modes:
     // SET_VT200_MOUSE             1000
@@ -874,7 +877,7 @@ void Vt102Emulation::processToken(int token, int p, int q)
 
     case token_csi_pr('h', 1047) : setMode(MODE_AppScreen);       break;
     case token_csi_pr('l', 1047) :
-      screen[1]->clearEntireScreen();
+      m_screen[1]->clearEntireScreen();
       resetMode(MODE_AppScreen);
       break;
     case token_csi_pr('s', 1047) : saveMode(MODE_AppScreen);      break;
@@ -887,7 +890,7 @@ void Vt102Emulation::processToken(int token, int p, int q)
 
     case token_csi_pr('h', 1049) :
       saveCursor();
-      screen[1]->clearEntireScreen();
+      m_screen[1]->clearEntireScreen();
       setMode(MODE_AppScreen);
       break;
     case token_csi_pr('l', 1049) :
@@ -901,29 +904,29 @@ void Vt102Emulation::processToken(int token, int p, int q)
     case token_csi_pr('r', 2004) : restoreMode(MODE_BracketedPaste); break;
 
     // Escape codes of the form <ESC>'[' '>' {Pn} ';' ...  C
-    case token_csi_pg('c') : reportSecondaryAttributes(); break;
+    case token_csi_pg('c') : reportSecondaryAttributes();            break;
 
     // Escape codes of the form <ESC>'[' '!' {Pn} ';' ...  C
-    case token_csi_pe('p') : /* Ignored: reset() */       break;
+    case token_csi_pe('p') : /* Ignored: reset() */                  break;
 
     // VT52 escape codes
-    case token_vt52('A') : scr->cursorUp(1);             break;
-    case token_vt52('B') : scr->cursorDown(1);           break;
-    case token_vt52('C') : scr->cursorRight(1);          break;
-    case token_vt52('D') : scr->cursorLeft(1);           break;
+    case token_vt52('A') : m_currentScreen->cursorUp(1);             break;
+    case token_vt52('B') : m_currentScreen->cursorDown(1);           break;
+    case token_vt52('C') : m_currentScreen->cursorRight(1);          break;
+    case token_vt52('D') : m_currentScreen->cursorLeft(1);           break;
 
-    case token_vt52('F') : setAndUseCharset(0, '0');     break;
-    case token_vt52('G') : setAndUseCharset(0, 'B');     break;
+    case token_vt52('F') : setAndUseCharset(0, '0');                 break;
+    case token_vt52('G') : setAndUseCharset(0, 'B');                 break;
 
-    case token_vt52('H') : scr->setCursorYX(1, 1);       break;
-    case token_vt52('I') : scr->reverseIndex();          break;
-    case token_vt52('J') : scr->clearToEndOfScreen();    break;
-    case token_vt52('K') : scr->clearToEndOfLine();      break;
-    case token_vt52('Y') : scr->setCursorYX(p-31, q-31); break;
-    case token_vt52('Z') : reportTerminalType();         break;
-    case token_vt52('<') : setMode(MODE_Ansi);           break;
-    case token_vt52('=') : setMode(MODE_AppKeyPad);      break;
-    case token_vt52('>') : resetMode(MODE_AppKeyPad);    break;
+    case token_vt52('H') : m_currentScreen->setCursorYX(1, 1);       break;
+    case token_vt52('I') : m_currentScreen->reverseIndex();          break;
+    case token_vt52('J') : m_currentScreen->clearToEndOfScreen();    break;
+    case token_vt52('K') : m_currentScreen->clearToEndOfLine();      break;
+    case token_vt52('Y') : m_currentScreen->setCursorYX(p-31, q-31); break;
+    case token_vt52('Z') : reportTerminalType();                     break;
+    case token_vt52('<') : setMode(MODE_Ansi);                       break;
+    case token_vt52('=') : setMode(MODE_AppKeyPad);                  break;
+    case token_vt52('>') : resetMode(MODE_AppKeyPad);                break;
 
     default : reportDecodingError(); break;
   };
@@ -945,13 +948,13 @@ void Vt102Emulation::processToken(int token, int p, int q)
 
 void Vt102Emulation::sendString(const char* s)
 {
-  emit sndBlock(s, strlen(s));
+  emit sendData(s, strlen(s));
 }
 
 void Vt102Emulation::reportCursorPosition()
 {
   char tmp[20];
-  sprintf(tmp, "\033[%d;%dR", scr->getCursorY()+1, scr->getCursorX()+1);
+  sprintf(tmp, "\033[%d;%dR", m_currentScreen->getCursorY()+1, m_currentScreen->getCursorX()+1);
   sendString(tmp);
 }
 
@@ -993,6 +996,14 @@ void Vt102Emulation::reportTerminalParms(int p)
   sendString(tmp);
 }
 
+void Vt102Emulation::clearScreenAndSetColumns(int columnCount)
+{
+  emit changeColumns(columnCount);
+  clearEntireScreen();
+  setDefaultMargins();
+  m_currentScreen->setCursorYX(0, 0);
+}
+
 void Vt102Emulation::reportStatus()
 {
   sendString("\033[0n"); //VT100. Device status report. 0 = Ready.
@@ -1006,7 +1017,7 @@ void Vt102Emulation::reportAnswerBack()
 void Vt102Emulation::sendMouseEvent(int buttons, int column, int line, int eventType)
 {
   char tmp[64];
-  if (!connected || column < 1 || line < 1)
+  if (!m_connected || column < 1 || line < 1)
   {
     return;
   }
@@ -1065,71 +1076,92 @@ void Vt102Emulation::doKeyPress(TQKeyEvent* ev)
              encodeStat(TQt::ControlButton, BITS_Control  ) +
              encodeStat(TQt::ShiftButton  , BITS_Shift    ) +
              encodeStat(TQt::AltButton    , BITS_Alt      );
-  if (metaKeyMode)
+  if (m_metaKeyMode)
   {
     bits += encodeStat(TQt::MetaButton , BITS_Alt);
   }
-  keytrans->findEntry(ev->key(), bits, &cmd, &txt, &len, &metaspecified);
-  if (connected)
+  m_keyTranslator->findEntry(ev->key(), bits, &cmd, &txt, &len, &metaspecified);
+  if (m_connected)
   {
     switch(cmd) // ... and execute if found.
     {
-      case CMD_scrollPageUp   : gui->doScroll(-gui->Lines()/2); return;
-      case CMD_scrollPageDown : gui->doScroll(+gui->Lines()/2); return;
-      case CMD_scrollLineUp   : gui->doScroll(-1);              return;
-      case CMD_scrollLineDown : gui->doScroll(+1);              return;
-      case CMD_scrollLock     : toggleScrollLock();             return;
+      case CMD_scrollPageUp   : m_gui->doScroll(-m_gui->Lines()/2); return;
+      case CMD_scrollPageDown : m_gui->doScroll(+m_gui->Lines()/2); return;
+      case CMD_scrollLineUp   : m_gui->doScroll(-1);                return;
+      case CMD_scrollLineDown : m_gui->doScroll(+1);                return;
+      case CMD_scrollLock     : toggleScrollLock();                 return;
     }
   }
   if (m_scrollLock)
   {
     switch(ev->key())
     {
-      case TQt::Key_Down     : gui->doScroll(+1); return;
-      case TQt::Key_Up       : gui->doScroll(-1); return;
-      case TQt::Key_PageUp   : gui->doScroll(-gui->Lines()/2); return;
-      case TQt::Key_PageDown : gui->doScroll( gui->Lines()/2); return;
+      case TQt::Key_Down     : m_gui->doScroll(+1); return;
+      case TQt::Key_Up       : m_gui->doScroll(-1); return;
+      case TQt::Key_PageUp   : m_gui->doScroll(-m_gui->Lines()/2); return;
+      case TQt::Key_PageDown : m_gui->doScroll( m_gui->Lines()/2); return;
     }
   }
 
   // revert to non-history when typing
-  if (scr->getHistCursor() != scr->getHistLines() &&
+  if (m_currentScreen->getHistCursor() != m_currentScreen->getHistLines() &&
       (!ev->text().isEmpty() || ev->key()==TQt::Key_Down || ev->key()==TQt::Key_Up ||
        ev->key()==TQt::Key_Left || ev->key()==TQt::Key_Right || ev->key()==TQt::Key_PageUp ||
        ev->key()==TQt::Key_PageDown))
   {
-    scr->setHistCursor(scr->getHistLines());
+    m_currentScreen->setHistCursor(m_currentScreen->getHistLines());
   }
 
   if (cmd==CMD_send)
   {
-    if ((ev->state() & TQt::AltButton) ||
-        (metaKeyMode && ((ev->state() & TQt::MetaButton) || metaIsPressed) && !metaspecified))
+    bool escPrefix = (ev->state() & TQt::AltButton) ||
+        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed) && !metaspecified);
+    TQByteArray seq;
+    seq.resize(escPrefix ? len + 1 : len);
+    char *p = seq.data();
+    if (escPrefix)
     {
-      sendString("\033");
+      *p++ = '\033'; // ESC, this is the ALT prefix
     }
-    emit sndBlock(txt, len);
+    for (int i = 0; i < len; i++)
+    {
+      *p++ = txt[i];
+    }
+    emit sendData(seq.data(), seq.size());
     return;
   }
 
   // fall back handling
-  if (!ev->text().isEmpty())
+  // Note that Ctrl+@ (the NUL byte) produces no text at all from XLookupString, so
+  // it is included in the fallback handling even though ev->text() is empty.
+  if (!ev->text().isEmpty() ||
+      ((ev->state() & TQt::ControlButton) && ev->key() == TQt::Key_At))
   {
-    if ((ev->state() & TQt::AltButton) ||
-        (metaKeyMode && ((ev->state() & TQt::MetaButton) || metaIsPressed)))
+    bool escPrefix = (ev->state() & TQt::AltButton) ||
+        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed));
+    TQCString tmpText = m_codec->fromUnicode(ev->text());   // encode for application
+    // In case of the NUL byte (Ctrl+@), the text is empty,
+    // so we need to recover the byte from ev->ascii().
+    int tmpLen = tmpText.length() > 0 ? (int)tmpText.length() : 1;
+    TQByteArray seq;
+    seq.resize(escPrefix ? tmpLen + 1 : tmpLen);
+    char *p = seq.data();
+    if (escPrefix)
     {
-      sendString("\033"); // ESC, this is the ALT prefix
+      *p++ = '\033'; // ESC, this is the ALT prefix
     }
-    TQCString s = m_codec->fromUnicode(ev->text());     // encode for application
-    // FIXME: In Qt 2, TQKeyEvent::text() would return "\003" for Ctrl-C etc.
-    //        while in Qt 3 it returns the actual key ("c" or "C") which caused
-    //        the ControlButton to be ignored. This hack seems to work for
-    //        latin1 locales at least. Please anyone find a clean solution (malte)
-    if (ev->state() & TQt::ControlButton)
+    if (tmpText.length() > 0)
     {
-      s.fill(ev->ascii(), 1);
+      for (uint i = 0; i < tmpText.length(); i++)
+      {
+        *p++ = tmpText[i];
+      }
     }
-    emit sndBlock(s.data(), s.length()); // we may well have s.length() > 1
+    else
+    {
+      *p++ = ev->ascii(); // NUL byte, e.g. Ctrl+@
+    }
+    emit sendData(seq.data(), seq.size());
     return;
   }
 }
@@ -1158,7 +1190,7 @@ void Vt102Emulation::doKeyPress(TQKeyEvent* ev)
    particular glyphs allocated in (0x00-0x1f) in their code page.
 */
 
-#define CHARSET m_charset[scr == screen[1]]
+#define CHARSET m_charset[m_currentScreen == m_screen[1]]
 
 // Apply current character map.
 
@@ -1209,22 +1241,28 @@ void Vt102Emulation::useCharset(int n)
 
 void Vt102Emulation::setMargins(int top, int bot)
 {
-  screen[0]->setMargins(top, bot);
-  screen[1]->setMargins(top, bot);
+  m_screen[0]->setMargins(top, bot);
+  m_screen[1]->setMargins(top, bot);
+}
+
+void Vt102Emulation::setDefaultMargins()
+{
+  m_screen[0]->setDefaultMargins();
+  m_screen[1]->setDefaultMargins();
 }
 
 void Vt102Emulation::saveCursor()
 {
   CHARSET.sa_graphic = CHARSET.graphic;
   CHARSET.sa_pound   = CHARSET.pound; //This mode is obsolete
-  scr->saveCursor();
+  m_currentScreen->saveCursor();
 }
 
 void Vt102Emulation::restoreCursor()
 {
   CHARSET.graphic = CHARSET.sa_graphic;
   CHARSET.pound   = CHARSET.sa_pound; //This mode is obsolete
-  scr->restoreCursor();
+  m_currentScreen->restoreCursor();
 }
 
 /* ------------------------------------------------------------------------- */
@@ -1235,6 +1273,9 @@ void Vt102Emulation::restoreCursor()
 
 void Vt102Emulation::resetModes()
 {
+  // MODE_Allow132Columns is not reset here
+  // to match XTerm's behaviour (see XTerm's VTReset() function)
+
   resetMode(MODE_Mouse1000);
   saveMode(MODE_Mouse1000);
 
@@ -1243,6 +1284,9 @@ void Vt102Emulation::resetModes()
 
   resetMode(MODE_BracketedPaste);
   saveMode(MODE_BracketedPaste);
+
+  resetMode(MODE_132Columns);
+  saveMode(MODE_132Columns);
 
   resetMode(MODE_AppScreen);
   saveMode(MODE_AppScreen);
@@ -1261,11 +1305,18 @@ void Vt102Emulation::setMode(int m)
   m_currentModes.mode[m] = true;
   switch (m)
   {
+    case MODE_132Columns:
+      if (getMode(MODE_Allow132Columns))
+        clearScreenAndSetColumns(132);
+      else
+        m_currentModes.mode[m] = false;
+      break;
+
     case MODE_Mouse1000:
     case MODE_Mouse1006:
-      if (connected)
+      if (m_connected)
       {
-        gui->setMouseMarks(false);
+        m_gui->setMouseMarks(false);
       }
       break;
 
@@ -1274,14 +1325,14 @@ void Vt102Emulation::setMode(int m)
       break;
 
     case MODE_AppScreen:
-      screen[1]->clearSelection();
+      m_screen[1]->clearSelection();
       setScreen(1);
       break;
   }
   if (m < MODES_SCREEN || m == MODE_NewLine)
   {
-    screen[0]->setMode(m);
-    screen[1]->setMode(m);
+    m_screen[0]->setMode(m);
+    m_screen[1]->setMode(m);
   }
 }
 
@@ -1290,11 +1341,16 @@ void Vt102Emulation::resetMode(int m)
   m_currentModes.mode[m] = false;
   switch (m)
   {
+    case MODE_132Columns:
+      if (getMode(MODE_Allow132Columns))
+        clearScreenAndSetColumns(80);
+      break;
+
     case MODE_Mouse1000:
     case MODE_Mouse1006:
-      if (connected)
+      if (m_connected)
       {
-        gui->setMouseMarks(!(getMode(MODE_Mouse1000) || getMode(MODE_Mouse1006)));
+        m_gui->setMouseMarks(!(getMode(MODE_Mouse1000) || getMode(MODE_Mouse1006)));
       }
       break;
 
@@ -1303,14 +1359,14 @@ void Vt102Emulation::resetMode(int m)
       break;
 
     case MODE_AppScreen:
-      screen[0]->clearSelection();
+      m_screen[0]->clearSelection();
       setScreen(0);
       break;
   }
   if (m < MODES_SCREEN || m == MODE_NewLine)
   {
-    screen[0]->resetMode(m);
-    screen[1]->resetMode(m);
+    m_screen[0]->resetMode(m);
+    m_screen[1]->resetMode(m);
   }
 }
 
@@ -1329,9 +1385,9 @@ void Vt102Emulation::restoreMode(int m)
 void Vt102Emulation::setConnect(bool c)
 {
   Emulation::setConnect(c);
-  if (gui)
+  if (m_gui)
   {
-    TQObject::disconnect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
+    TQObject::disconnect(m_gui, TQ_SIGNAL(sendStringToEmu(const char*)),
                         this, TQ_SLOT(sendString(const char*)));
   }
   if (c)
@@ -1363,7 +1419,7 @@ void Vt102Emulation::setConnect(bool c)
       scrolllock_set_off();
     }
 #endif
-    TQObject::connect(gui, TQ_SIGNAL(sendStringToEmu(const char*)),
+    TQObject::connect(m_gui, TQ_SIGNAL(sendStringToEmu(const char*)),
                      this, TQ_SLOT(sendString(const char*)));
   }
 }
@@ -1375,7 +1431,7 @@ char Vt102Emulation::eraseChar()
   int len;
   bool metaspecified;
 
-  if (keytrans->findEntry(TQt::Key_Backspace, 0, &cmd, &txt, &len,
+  if (m_keyTranslator->findEntry(TQt::Key_Backspace, 0, &cmd, &txt, &len,
       &metaspecified) && (cmd==CMD_send) && (len == 1))
   {
     return txt[0];

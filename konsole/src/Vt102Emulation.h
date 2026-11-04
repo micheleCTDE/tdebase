@@ -27,14 +27,16 @@
 #include <stdio.h>
 
 // DEC private modes
-#define MODE_AppScreen (MODES_SCREEN+0)
-#define MODE_AppCuKeys (MODES_SCREEN+1) // Application cursor keys (DECCKM)
-#define MODE_AppKeyPad (MODES_SCREEN+2)
-#define MODE_Mouse1000 (MODES_SCREEN+3) // Send mouse X,Y position on press and release
-#define MODE_Mouse1006 (MODES_SCREEN+4) // Xterm-style extended coordinates
-#define MODE_Ansi      (MODES_SCREEN+5) // Use US Ascii for character sets G0-G3 (DECANM)
-#define MODE_BracketedPaste (MODES_SCREEN+6) // Xterm-style bracketed paste mode
-#define MODE_total     (MODES_SCREEN+7)
+#define MODE_AppScreen       (MODES_SCREEN + 0)
+#define MODE_AppCuKeys       (MODES_SCREEN + 1) // Application cursor keys (DECCKM)
+#define MODE_AppKeyPad       (MODES_SCREEN + 2)
+#define MODE_Mouse1000       (MODES_SCREEN + 3) // Send mouse X,Y position on press and release
+#define MODE_Mouse1006       (MODES_SCREEN + 4) // Xterm-style extended coordinates
+#define MODE_Ansi            (MODES_SCREEN + 5) // Use US Ascii for character sets G0-G3 (DECANM)
+#define MODE_BracketedPaste  (MODES_SCREEN + 6) // Xterm-style bracketed paste mode
+#define MODE_132Columns      (MODES_SCREEN + 7) // 80 <-> 132 column mode switch (DECCOLM)
+#define MODE_Allow132Columns (MODES_SCREEN + 8) // Allow DECCOLM mode
+#define MODE_total           (MODES_SCREEN + 9)
 
 namespace Konsole
 {
@@ -71,7 +73,7 @@ class Vt102Emulation : public Emulation
     /**
      * Clears the screen.
      */
-    void clearEntireScreen() { scr->clearEntireScreen(); }
+    void clearEntireScreen() { m_currentScreen->clearEntireScreen(); }
 
     /** Resets the state of the terminal. */
     void reset();
@@ -113,7 +115,7 @@ class Vt102Emulation : public Emulation
     void resetMode(int m) override;
 
     /**
-     * Processes an incoming unicode character. See Emulation::onRcvBlock()
+     * Processes an incoming unicode character. See Emulation::receiveData()
      * @p cc A unicode character code.
      */
     void receiveChars(int cc) override;
@@ -131,7 +133,7 @@ class Vt102Emulation : public Emulation
     /** Restores the state of an emulation @p m mode saved by calling saveMode(). */
     void restoreMode(int m);
 
-    /** Resets the state of the emulation modes. */
+    /** Resets the state of the emulation modes (except MODE_Allow132Columns) */
     void resetModes();
 
     /** Report a decoding error while processing input. */
@@ -210,6 +212,9 @@ class Vt102Emulation : public Emulation
      */
     void setMargins(int top, int bot);
 
+    /** Resets the margins of both screens back to their defaults. */
+    void setDefaultMargins();
+
     /** Reports the primary device attributes. */
     void reportTerminalType();
 
@@ -227,6 +232,9 @@ class Vt102Emulation : public Emulation
 
     /** Reports the terminal parameters. */
     void reportTerminalParms(int p);
+
+    /** Clears the screen and resizes it to the specified number of columns. */
+    void clearScreenAndSetColumns(int columnCount);
 
     //-------------------
     // class members

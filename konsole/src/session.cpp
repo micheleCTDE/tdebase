@@ -100,7 +100,7 @@ TESession::TESession(TEWidget* _te, const TQString &_term, ulong _winId, const T
   monitorTimer = new TQTimer(this);
   connect(monitorTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(monitorTimerDone()));
 
-  connect( em, TQ_SIGNAL( zmodemDetected() ), this, TQ_SLOT(slotZModemDetected()));
+  connect( em, TQ_SIGNAL( zmodemDownloadDetected() ), this, TQ_SLOT(slotZModemDetected()));
 
   connect( em, TQ_SIGNAL( changeTabTextColor( int ) ),
            this, TQ_SLOT( changeTabTextColor( int ) ) );
@@ -125,7 +125,7 @@ void TESession::setPty(TEPty *_sh)
   //kdDebug(1211)<<"TESession ctor() connecting"<<endl;
   connect( sh,TQ_SIGNAL(block_in(const char*,int)),this,TQ_SLOT(onRcvBlock(const char*,int)) );
 
-  connect( em,TQ_SIGNAL(sndBlock(const char*,int)),sh,TQ_SLOT(send_bytes(const char*,int)) );
+  connect( em,TQ_SIGNAL(sendData(const char*,int)),sh,TQ_SLOT(send_bytes(const char*,int)) );
   connect( em,TQ_SIGNAL(lockPty(bool)),sh,TQ_SLOT(lockPty(bool)) );
   connect( em,TQ_SIGNAL(useUtf8(bool)),sh,TQ_SLOT(useUtf8(bool)) );
 
@@ -299,7 +299,7 @@ void TESession::onContentSizeChange(int height, int width)
   const int columns = TQMAX( width/font_w , 1 );
   const int lines = TQMAX( height/font_h , 1 );
 
-  em->onImageSizeChange( lines , columns );
+  em->setImageSize( lines , columns );
   sh->setSize( lines , columns );
 }
 
@@ -429,12 +429,12 @@ int TESession::encodingNo()
 
 int TESession::keymapNo()
 {
-  return em->keymapNo();
+  return em->keyBindingsNo();
 }
 
 TQString TESession::keymap()
 {
-  return em->keymap();
+  return em->keyBindings();
 }
 
 int TESession::fontNo()
@@ -464,12 +464,12 @@ void TESession::setEncodingNo(int index)
   
 void TESession::setKeymapNo(int kn)
 {
-  em->setKeymap(kn);
+  em->setKeyBindings(kn);
 }
 
 void TESession::setKeymap(const TQString &id)
 {
-  em->setKeymap(id);
+  em->setKeyBindings(id);
 }
 
 void TESession::setFontNo(int fn)
@@ -785,7 +785,7 @@ QCStringList TESession::functionsDynamic()
 
 void TESession::onRcvBlock( const char* buf, int len )
 {
-    em->onRcvBlock( buf, len );
+    em->receiveData( buf, len );
     emit receivedData( TQString::fromLatin1( buf, len ) );
 }
 

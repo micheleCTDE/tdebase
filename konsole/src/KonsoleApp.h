@@ -170,7 +170,7 @@ private slots:
 
   void changeTabTextColor(TESession*, int);
   void changeColumns(int);
-  void changeColLin(int columns, int lines);
+  void setImageSize(int columns, int lines);
   void notifySessionState(TESession* session,int state);
   void notifySize(int columns, int lines);
   void updateTitle(TESession* _se=0);

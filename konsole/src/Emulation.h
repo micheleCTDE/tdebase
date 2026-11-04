@@ -47,18 +47,18 @@ public:
 
 public:
   TQSize imageSize();
-  virtual void setHistory(const HistoryType&);
+  void setHistory(const HistoryType&);
   const TQTextCodec *codec() { return m_codec; }
   void setCodec(const TQTextCodec *);
-  virtual const HistoryType& history();
-  virtual void streamHistory(TQTextStream*);
+  const HistoryType& history();
+  void streamHistory(TQTextStream*);
 
   virtual void findTextBegin();
   virtual bool findTextNext( const TQString &str, bool forward, bool caseSensitive, bool regExp );
 
 public slots: // signals incoming from TEWidget
 
-  virtual void onImageSizeChange(int lines, int columns);
+  virtual void setImageSize(int lines, int columns);
   virtual void onHistoryCursorChange(int cursor);
 
   // HACK - start
@@ -78,33 +78,33 @@ public slots: // signals incoming from TEWidget
   virtual void onSelectionExtend(const int x, const int y);
   virtual void setSelection(const bool preserve_line_breaks);
   virtual void isBusySelecting(bool busy);
-  virtual void testIsSelected(const int x, const int y, bool &selected);
+  virtual void checkIsSelected(const int x, const int y, bool &selected);
 
 public slots: // signals incoming from data source
 
-  void onRcvBlock(const char* txt,int len);
+  void receiveData(const char* txt,int len);
 
 signals:
 
   void lockPty(bool);
   void useUtf8(bool);
-  void sndBlock(const char* txt,int len);
-  void ImageSizeChanged(int lines, int columns);
+  void sendData(const char* txt,int len);
+  void ImageSizeChanged(int columns, int lines);
   void changeColumns(int columns);
-  void changeColLin(int columns, int lines);
+  void changeImageSize(int columns, int lines);
   void notifySessionState(int state);
-  void zmodemDetected();
+  void zmodemDownloadDetected();
   void changeTabTextColor(int color);
   void programBracketedPasteModeChanged(bool bracketedPasteMode);
 
 public:
 
-  void setMetaKeyMode(bool mode) { metaKeyMode = mode; }
+  void setMetaKeyMode(bool mode) { m_metaKeyMode = mode; }
 
   virtual void sendString(const char*) = 0;
 
   virtual void setConnect(bool c);
-  bool isConnected() { return connected; }
+  bool isConnected() { return m_connected; }
   bool programBracketedPasteMode() const { return m_bracketedPasteMode; }
   
   bool utf8() { return m_codec->mibEnum() == 106; }
@@ -112,12 +112,11 @@ public:
   virtual char eraseChar();
 
   virtual void setListenToKeyPress(bool l);
-  void setColumns(int columns);
 
-  void setKeymap(int no);
-  void setKeymap(const TQString &id);
-  int keymapNo();
-  TQString keymap();
+  void setKeyBindings(int no);
+  void setKeyBindings(const TQString &id);
+  int keyBindingsNo();
+  TQString keyBindings();
 
   virtual void clearEntireScreen() =0;
   virtual void reset() =0;
@@ -130,28 +129,28 @@ protected:
   virtual void resetMode(int) = 0;
 
   /**
-   * Processes an incoming unicode character. See Emulation::onRcvBlock()
+   * Processes an incoming unicode character. See Emulation::receiveData()
    * @p cc A unicode character code.
    */
   virtual void receiveChars(int);
 
 
-  TQGuardedPtr<TEWidget> gui;
-  Screen* scr;         // referes to one `screen'
-  Screen* screen[2];   // 0 = primary, 1 = alternate
-  void setScreen(int n); // set `scr' to `screen[n]'
+  TQGuardedPtr<TEWidget> m_gui;
+  Screen* m_currentScreen; // referes to one `screen'
+  Screen* m_screen[2];     // 0 = primary, 1 = alternate
+  void setScreen(int n);   // set `m_currentScreen' to `m_screen[n]'
 
-  bool   connected;    // communicate with widget
-  bool   listenToKeyPress;  // listen to input
-  bool   metaKeyMode;       // true -> meta key is handled as Alt
-  bool   metaIsPressed;     // true -> the meta key has been pressed down - HACK
+  bool   m_connected;         // communicate with widget
+  bool   m_listenToKeyPress;  // listen to input
+  bool   m_metaKeyMode;       // true -> meta key is handled as Alt
+  bool   m_metaIsPressed;     // true -> the meta key has been pressed down - HACK
 
   void setCodec(int c); // codec number, 0 = locale, 1=utf8
 
   const TQTextCodec* m_codec;
-  TQTextDecoder* decoder;
+  TQTextDecoder* m_decoder;
 
-  KeyTrans* keytrans;
+  KeyTrans* m_keyTranslator;
 
 // refreshing related material.
 // this is localized in the class.
@@ -164,12 +163,12 @@ private:
 
   void connectGUI();
 
-  void bulkStart();
+  void bufferedUpdate();
 
 private:
 
-  TQTimer bulk_timer1;
-  TQTimer bulk_timer2;
+  TQTimer m_bulk_timer1;
+  TQTimer m_bulk_timer2;
   
   bool   m_bracketedPasteMode;
   int    m_findPos;

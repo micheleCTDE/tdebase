@@ -1029,39 +1029,38 @@ void TEWidget::paintEvent( TQPaintEvent* pe )
 
   // Calculate the contents rect excluding scroll bar.
   TQRect innerRect = contentsRect();
-  if( scrollLoc != SCRNONE )
-    innerRect.setWidth( innerRect.width() - scrollbar->width() );
+  if( scrollLoc == SCRLEFT )
+    innerRect.setLeft( innerRect.left() + scrollbar->width() );
+  else if( scrollLoc == SCRRIGHT )
+    innerRect.setWidth( innerRect.width() - scrollbar->width() + 1 );
 
-  innerRect.setWidth( innerRect.width() + 3 );
-  innerRect.setHeight( innerRect.height() );
+  // The area covered by the character image.  It is centred inside the client
+  // area (see calcGeometry), so margins can exist on all four sides.
+  TQRect emurect( contentsRect().left() + bX, contentsRect().top() + bY,
+                  columns * font_w, lines * font_h );
 
-  // Calculate the emulation rect (area needed for actual terminal contents)
-  TQRect emurect( contentsRect().topLeft(), TQSize( columns * font_w + 2 * rimX, lines * font_h + 2 * rimY ));
-
-  // Now erase() the remaining pixels on all sides of the emulation
+  // Erase everything around the image
+  TQRect er;
 
   // Top
-  TQRect er( innerRect );
-  er.setBottom( emurect.top() );
-  erase( er );
+  er = TQRect( innerRect.left(), innerRect.top(),
+              innerRect.width(), emurect.top() - innerRect.top() );
+  if( er.height() > 0 ) erase( er );
 
   // Bottom
-  er.setBottom( innerRect.bottom() );
-  er.setTop( emurect.bottom() );
-  erase( er );
+  er = TQRect( innerRect.left(), emurect.bottom() + 1,
+              innerRect.width(), innerRect.bottom() - emurect.bottom() );
+  if( er.height() > 0 ) erase( er );
 
   // Left
-  er.setTop( emurect.top() );
-  er.setBottom( emurect.bottom() - 1 );
-  er.setRight( emurect.left() );
-  erase( er );
+  er = TQRect( innerRect.left(), emurect.top(),
+              emurect.left() - innerRect.left(), emurect.height() );
+  if( er.width() > 0 ) erase( er );
 
   // Right
-  er.setRight( innerRect.right() );
-  er.setTop( emurect.top() );
-  er.setBottom( emurect.bottom() - 1 );
-  er.setLeft( emurect.right() );
-  erase( er );
+  er = TQRect( emurect.right() + 1, emurect.top(),
+              innerRect.right() - emurect.right(), emurect.height() );
+  if( er.width() > 0 ) erase( er );
 
   paint.end();
   setUpdatesEnabled(true);
@@ -2207,6 +2206,16 @@ void TEWidget::calcGeometry()
      }
      lines = contentHeight / font_h;
   }
+
+  // The client area is usually a bit larger than columns*font_w x lines*font_h.
+  // Centre the character image so the surplus is spread evenly over the
+  // left/right and top/bottom margins instead of piling up at the right/bottom.
+  int extraX = contentWidth - columns * font_w;
+  if (extraX > 0)
+    bX += extraX / 2;
+  int extraY = (contentHeight - 1 /* see "mysterious" above */) - lines * font_h;
+  if (extraY > 0)
+    bY += extraY / 2;
 }
 
 void TEWidget::makeImage()

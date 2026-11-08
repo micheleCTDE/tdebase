@@ -2866,10 +2866,7 @@ void KonsoleApp::activateSession(TESession *s)
   if (monitorActivity) monitorActivity->setChecked( se->isMonitorActivity() );
   if (monitorSilence) monitorSilence->setChecked( se->isMonitorSilence() );
   masterMode->setChecked( se->isMasterMode() );
-  sessions.find(se);
-  uint position=sessions.at();
-  if (m_moveSessionLeft) m_moveSessionLeft->setEnabled(position>0);
-  if (m_moveSessionRight) m_moveSessionRight->setEnabled(position<sessions.count()-1);
+  updateMoveSessionActions();
 }
 
 void KonsoleApp::slotUpdateSessionConfig(TESession *session)
@@ -3376,10 +3373,7 @@ void KonsoleApp::doneSession(TESession* s)
       close();
   }
   else if (se) {
-    sessions.find(se);
-    uint position=sessions.at();
-    if (m_moveSessionLeft) m_moveSessionLeft->setEnabled(position>0);
-    if (m_moveSessionRight) m_moveSessionRight->setEnabled(position<sessions.count()-1);
+    updateMoveSessionActions();
   }
   if (sessions.count()==1) {
     if (m_detachSession) m_detachSession->setEnabled(false);
@@ -3408,80 +3402,97 @@ void KonsoleApp::nextSession()
     activateSession(sessions.current());
 }
 
-void KonsoleApp::slotMovedTab(int from, int to)
+// The session list must follow the visual tab order.  A tab page can hold
+// several sessions (split view), so tab indices and session indices are not
+// interchangeable: rebuild the list tab by tab.  Sessions of one tab keep their
+// relative order.
+void KonsoleApp::syncSessionOrder()
 {
+  TQPtrList<TESession> ordered;
+  for (int t = 0; t < tabwidget->count(); ++t)
+    sessionsOfPage(tabwidget->page(t), ordered);
 
-  TESession* _se = sessions.take(from);
-  sessions.remove(_se);
-  sessions.insert(to,_se);
+  // anything not (yet) shown in a tab keeps its place at the end
+  for (TQPtrListIterator<TESession> it(sessions); it.current(); ++it)
+    if (ordered.findRef(it.current()) < 0)
+      ordered.append(it.current());
 
-  TDERadioAction *ra = session2action.find(_se);
-  ra->unplug(m_view);
-  ra->plug(m_view,(m_view->count()-sessions.count()+1)+to);
+  bool same = (ordered.count() == sessions.count());
+  for (uint i = 0; same && i < ordered.count(); ++i)
+    if (ordered.at(i) != sessions.at(i))
+      same = false;
+  if (same)
+    return;
 
-  if (to==tabwidget->currentPageIndex()) {
-    if (!m_menuCreated)
-      makeGUI();
-    m_moveSessionLeft->setEnabled(to>0);
-    m_moveSessionRight->setEnabled(to<(int)sessions.count()-1);
+  bool ad = sessions.autoDelete();
+  sessions.setAutoDelete(false);
+  sessions.clear();
+  for (TQPtrListIterator<TESession> it(ordered); it.current(); ++it)
+    sessions.append(it.current());
+  sessions.setAutoDelete(ad);
+
+  // the session actions live at the end of the View menu: re-plug in order
+  if (m_menuCreated && m_view) {
+    for (TQPtrListIterator<TESession> it(sessions); it.current(); ++it) {
+      TDERadioAction* ra = session2action.find(it.current());
+      if (ra) ra->unplug(m_view);
+    }
+    for (TQPtrListIterator<TESession> it(sessions); it.current(); ++it) {
+      TDERadioAction* ra = session2action.find(it.current());
+      if (ra) ra->plug(m_view);
+    }
   }
 }
 
-/* Move session forward in session list if possible */
+// "Move session left/right" moves a whole tab; enable by tab position.
+void KonsoleApp::updateMoveSessionActions()
+{
+  int idx = tabwidget ? tabwidget->currentPageIndex() : -1;
+  if (idx < 0)
+    return;
+  if (m_moveSessionLeft)  m_moveSessionLeft->setEnabled(idx > 0);
+  if (m_moveSessionRight) m_moveSessionRight->setEnabled(idx < tabwidget->count()-1);
+}
+
+void KonsoleApp::slotMovedTab(int /*from*/, int /*to*/)
+{
+  // the tab bar is already in its new order
+  syncSessionOrder();
+  if (!m_menuCreated)
+    makeGUI();
+  updateMoveSessionActions();
+}
+
+/* Move the current tab (with all its split panes) one position to the left */
 void KonsoleApp::moveSessionLeft()
 {
-  sessions.find(se);
-  uint position=sessions.at();
-  if (position==0)
+  TQWidget* movePage = se ? tabPage(se->widget()) : 0;
+  if (!movePage)
     return;
-
-  sessions.remove(position);
-  sessions.insert(position-1,se);
-
-  TDERadioAction *ra = session2action.find(se);
-  ra->unplug(m_view);
-  ra->plug(m_view,(m_view->count()-sessions.count()+1)+position-1);
-
-  TQWidget* movePage = tabPage(se->widget());
-  if (movePage) {
-    int tabIdx = tabwidget->indexOf(movePage) - 1;
-    if (tabIdx >= 0 && tabIdx < tabwidget->count())
-      moveTabPage(movePage, tabIdx);
-  }
-
+  int tabIdx = tabwidget->indexOf(movePage) - 1;
+  if (tabIdx < 0)
+    return;
+  moveTabPage(movePage, tabIdx);
+  syncSessionOrder();
   if (!m_menuCreated)
     makeGUI();
-  m_moveSessionLeft->setEnabled(position-1>0);
-  m_moveSessionRight->setEnabled(true);
+  updateMoveSessionActions();
 }
 
-/* Move session back in session list if possible */
+/* Move the current tab (with all its split panes) one position to the right */
 void KonsoleApp::moveSessionRight()
 {
-  sessions.find(se);
-  uint position=sessions.at();
-
-  if (position==sessions.count()-1)
+  TQWidget* movePage = se ? tabPage(se->widget()) : 0;
+  if (!movePage)
     return;
-
-  sessions.remove(position);
-  sessions.insert(position+1,se);
-
-  TDERadioAction *ra = session2action.find(se);
-  ra->unplug(m_view);
-  ra->plug(m_view,(m_view->count()-sessions.count()+1)+position+1);
-
-  TQWidget* movePage = tabPage(se->widget());
-  if (movePage) {
-    int tabIdx = tabwidget->indexOf(movePage) + 1;
-    if (tabIdx >= 0 && tabIdx < tabwidget->count())
-      moveTabPage(movePage, tabIdx);
-  }
-
+  int tabIdx = tabwidget->indexOf(movePage) + 1;
+  if (tabIdx >= tabwidget->count())
+    return;
+  moveTabPage(movePage, tabIdx);
+  syncSessionOrder();
   if (!m_menuCreated)
     makeGUI();
-  m_moveSessionLeft->setEnabled(true);
-  m_moveSessionRight->setEnabled(position+1<sessions.count()-1);
+  updateMoveSessionActions();
 }
 
 void KonsoleApp::initMonitorActivity(bool state)

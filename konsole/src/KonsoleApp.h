@@ -327,6 +327,8 @@ private:
   TQWidget* paneContent(TQWidget* pane) const;     // TEWidget or TQSplitter in pane
   void removePane(TESession* s);                   // detaches s's terminal; caller deletes it
   void moveTabPage(TQWidget* page, int newIndex);
+  void syncSessionOrder();
+  void updateMoveSessionActions();
   void saveViewTree(TDEConfig* config, TQWidget* node, int tabIndex,
                     int& nodeCounter);
   TQWidget* buildViewTree(TDEConfig* config, int tabIndex, int nodeId,

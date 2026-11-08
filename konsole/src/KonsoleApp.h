@@ -37,6 +37,8 @@
 #include <tqintdict.h>
 #include <tqptrdict.h>
 #include <tqsignalmapper.h>
+#include <tqsplitter.h>
+#include <tqvaluelist.h>
 
 #include "TEPty.h"
 #include "TEWidget.h"
@@ -54,6 +56,8 @@ class TQCheckBox;
 class TQLabel;
 class TQSpinBox;
 class TQToolButton;
+class TQSplitter;
+class TQHBox;
 
 class KRootPixmap;
 class KTabWidget;
@@ -260,6 +264,14 @@ private slots:
   void slotFontChanged();
 
   void slotSetEncoding();
+
+  // Split view
+  void slotSplitVertical();
+  void slotSplitHorizontal();
+  void slotNextTerminal();
+  void slotPrevTerminal();
+  void focusTerminal(int direction);
+  bool focusFollowsMouse();   // TDE global focus policy (twinrc)
 private:
   TDESimpleConfig *defaultSession();
   TQString newSession(TDESimpleConfig *co, TQString pgm = TQString::null, const TQStrList &args = TQStrList(),
@@ -298,9 +310,39 @@ private:
 
   TQPtrList<TEWidget> activeTEs();
 
+  // Split-view helpers
+  // Tree model: every tab page is a "pane" (TQHBox).  A pane holds either one
+  // TEWidget (leaf) or one TQSplitter whose two children are again panes.
+  // Pane widgets never change identity while the tree is edited, so the tab
+  // page registered with the tab widget stays valid and splitter child order
+  // always equals the visual order.
+  void splitView(TEWidget* current, TQt::Orientation orient);
+  TESession* sessionForWidget(TEWidget* w) const;
+  TQWidget* tabPage(TQWidget* w) const;           // tab page that contains w
+  TESession* sessionForPage(TQWidget* page);       // active session of a page
+  TQWidget* primaryPage(TESession* s) const;       // page, if s is its active session
+  void sessionsOfPage(TQWidget* page, TQPtrList<TESession>& out) const;
+  void setPageConnected(TQWidget* page, bool connected);
+  TQWidget* newPane(TQWidget* parent);
+  TQWidget* paneContent(TQWidget* pane) const;     // TEWidget or TQSplitter in pane
+  void removePane(TESession* s);                   // detaches s's terminal; caller deletes it
+  void moveTabPage(TQWidget* page, int newIndex);
+  void saveViewTree(TDEConfig* config, TQWidget* node, int tabIndex,
+                    int& nodeCounter);
+  TQWidget* buildViewTree(TDEConfig* config, int tabIndex, int nodeId,
+                          TQWidget* pane, TQPtrList<TESession>& snapshot,
+                          TQPtrList<TQWidget>& oldPages);
+public:
+  void restoreViewLayout(TDEConfig* config);       // called by main.cpp after restore
+private:
+
   TQPtrDict<TESession> action2session;
   TQPtrDict<TDERadioAction> session2action;
   TQPtrList<TESession> sessions;
+  // Remembers which session of a (possibly split) tab page was active last
+  TQPtrDict<TESession> page2active;
+  int m_activating;          // >0 while activateSession() runs (ignore focus events)
+  TEWidget* m_contextWidget; // terminal the context menu was opened on
 
   TQIntDict<TDESimpleConfig> no2command;
 
@@ -379,6 +421,14 @@ private:
 
   TDEAction       *m_copyClipboard;
   TDEAction       *m_selectAll;
+  TDEAction       *m_splitVertical;
+  TDEAction       *m_splitHorizontal;
+  bool            m_focusFollowsMouse;
+  bool            m_kbdFocusLock;   // focus was set by keyboard / split: ignore hover until the pointer moves
+  TQPoint          m_kbdFocusPos;
+  long            m_focusPolicyRead;
+  TDEAction       *m_nextTerminal;
+  TDEAction       *m_prevTerminal;
   TDEAction       *m_pasteClipboard;
   TDEAction       *m_pasteSelection;
   TDEAction       *m_clearTerminal;

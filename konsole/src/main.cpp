@@ -546,6 +546,8 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
                          sessionconfig->readBoolEntry(key2, true));
           counter++;
         }
+        // re-assemble saved split views (all sessions exist now)
+        m->restoreViewLayout(sessionconfig);
         m->setDefaultSession( sessionconfig->readEntry("DefaultSession","shell.desktop") );
 
         m->initFullScreen();

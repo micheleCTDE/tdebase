@@ -90,6 +90,11 @@ Time to start a requirement list.
 #include <tqhbox.h>
 #include <tqtoolbutton.h>
 #include <tqtooltip.h>
+#include <tqsplitter.h>
+#include <tqobjectlist.h>
+#include <tqdir.h>
+#include <time.h>
+#include <tqcursor.h>
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -147,6 +152,15 @@ Time to start a requirement list.
 
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
+
+// Xlib.h #defines FocusIn/FocusOut/KeyPress/... as plain numbers, which breaks
+// TQEvent::FocusIn.  Drop the macros we need as TQt enum names.
+#ifdef FocusIn
+#undef FocusIn
+#endif
+#ifdef FocusOut
+#undef FocusOut
+#endif
 
 #define KONSOLEDEBUG    kdDebug(1211)
 
@@ -259,6 +273,15 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,curr_schema(0)
 ,wallpaperSource(0)
 ,sessionIdCounter(0)
+,m_activating(0)
+,m_splitVertical(0)
+,m_splitHorizontal(0)
+,m_focusFollowsMouse(false)
+,m_focusPolicyRead(0)
+,m_kbdFocusLock(false)
+,m_nextTerminal(0)
+,m_prevTerminal(0)
+,m_contextWidget(0)
 ,monitorSilenceSeconds(10)
 ,s_tdeconfigSchema("")
 ,m_tabViewMode(ShowIconAndText)
@@ -739,6 +762,17 @@ void KonsoleApp::makeGUI()
    {
       updateRMBMenu(); // show menubar / exit fullscreen
 
+      // Split view entries at the top of the menu, followed by a separator
+      // (updateRMBMenu() plugs "Show Menubar"/"Exit Fullscreen" above them)
+      TDEPopupMenu* splitMenu = new TDEPopupMenu(this);
+      m_splitVertical->plug(splitMenu);
+      m_splitHorizontal->plug(splitMenu);
+      splitMenu->insertSeparator();
+      m_nextTerminal->plug(splitMenu);
+      m_prevTerminal->plug(splitMenu);
+      m_rightButton->insertItem( i18n("Split &View"), splitMenu );
+      m_rightButton->insertSeparator();
+
       TDEAction* selectionEnd = new TDEAction(i18n("Set Selection End"), 0, this,
                                TQ_SLOT(slotSetSelectionEnd()), actions, "selection_end");
       selectionEnd->plug(m_rightButton);
@@ -1017,6 +1051,34 @@ bool KonsoleApp::eventFilter( TQObject *o, TQEvent *ev )
       return true;
     }
   }
+  else if (ev->type() == TQEvent::Enter && m_activating == 0)
+  {
+    // Follow the TDE global focus policy: unless it is "click to focus",
+    // entering a terminal pane of a split view gives it keyboard focus (the
+    // FocusIn handler below then activates its session).
+    TEWidget* w = dynamic_cast<TEWidget*>(o);
+    // "Next/Previous Terminal" (and a fresh split) take precedence over every
+    // focus-follows-mouse variant: while the pointer has not moved since the
+    // focus was set that way, the pane under the pointer must not take it back.
+    if (m_kbdFocusLock && TQCursor::pos() != m_kbdFocusPos)
+      m_kbdFocusLock = false;
+    if (w && !m_kbdFocusLock && focusFollowsMouse() && isActiveWindow() && tqApp->focusWidget() != w
+        && !tqApp->activePopupWidget() && !tqApp->activeModalWidget()
+        && w->isVisible())
+      w->setFocus();
+  }
+  else if (ev->type() == TQEvent::FocusIn && m_activating == 0)
+  {
+    // The user clicked into / moved focus to another pane of a split view:
+    // that pane's session becomes the active one.
+    TEWidget* w = dynamic_cast<TEWidget*>(o);
+    if (w)
+    {
+      TESession* ns = sessionForWidget(w);
+      if (ns && ns != se)
+        activateSession(ns);
+    }
+  }
   return TDEMainWindow::eventFilter(o, ev);
 }
 
@@ -1104,6 +1166,17 @@ void KonsoleApp::makeBasicGUI()
   m_selectAll = new TDEAction(i18n("Select &All"), TQt::CTRL+TQt::SHIFT+TQt::Key_A, this,
                             TQ_SLOT(slotSelectAll()), m_shortcuts, "edit_select_all");
 
+  // Split view (window-wide shortcuts, shown in the context menu)
+  m_splitVertical = new TDEAction(i18n("Split &vertically"), TQt::CTRL+TQt::SHIFT+TQt::Key_V, this,
+                                TQ_SLOT(slotSplitVertical()), m_shortcuts, "split_vertically");
+  m_splitHorizontal = new TDEAction(i18n("Split &horizontally"), TQt::CTRL+TQt::SHIFT+TQt::Key_H, this,
+                                  TQ_SLOT(slotSplitHorizontal()), m_shortcuts, "split_horizontally");
+
+  m_nextTerminal = new TDEAction(i18n("&Next Terminal"), TQt::CTRL+TQt::SHIFT+TQt::Key_N, this,
+                               TQ_SLOT(slotNextTerminal()), m_shortcuts, "next_terminal");
+  m_prevTerminal = new TDEAction(i18n("&Previous Terminal"), TQt::CTRL+TQt::SHIFT+TQt::Key_P, this,
+                               TQ_SLOT(slotPrevTerminal()), m_shortcuts, "previous_terminal");
+
   m_clearTerminal = new TDEAction(i18n("C&lear Terminal"), 0, this,
                                 TQ_SLOT(slotClearTerminal()), m_shortcuts, "clear_terminal");
   m_resetClearTerminal = new TDEAction(i18n("&Reset && Clear Terminal"), 0, this,
@@ -1182,8 +1255,8 @@ void KonsoleApp::makeBasicGUI()
   m_print = new TDEAction(i18n("&Print Screen..."), "document-print", 0, this, TQ_SLOT( slotPrint() ), m_shortcuts, "file_print");
   m_quit = new TDEAction(i18n("&Quit"), "system-log-out", 0, this, TQ_SLOT( close() ), m_shortcuts, "file_quit");
 
+  // (Ctrl+Shift+N used to be a second shortcut here; it is now "Next Terminal")
   TDEShortcut shortcut(TQt::CTRL+TQt::ALT+TQt::Key_N);
-  shortcut.append(TDEShortcut(TQt::CTRL+TQt::SHIFT+TQt::Key_N));
   new TDEAction(i18n("New Session"), shortcut, this, TQ_SLOT(newSession()), m_shortcuts, "new_session");
   new TDEAction(i18n("Activate Menu"), TQt::CTRL+TQt::ALT+TQt::Key_M, this, TQ_SLOT(activateMenu()), m_shortcuts, "activate_menu");
   new TDEAction(i18n("List Sessions"), 0, this, TQ_SLOT(listSessions()), m_shortcuts, "list_sessions");
@@ -1352,6 +1425,7 @@ void KonsoleApp::configureRequest(TEWidget* _te, int state, int x, int y)
 {
    if (!m_menuCreated)
       makeGUI();
+  m_contextWidget = _te;
   TDEPopupMenu *menu = (state & ControlButton) ? m_session : m_rightButton;
   if (menu)
      menu->popup(_te->mapToGlobal(TQPoint(x,y)));
@@ -1362,7 +1436,9 @@ void KonsoleApp::slotTabContextMenu(TQWidget* _te, const TQPoint & pos)
   if (!m_menuCreated)
       makeGUI();
 
-  m_contextMenuSession = sessions.at( tabwidget->indexOf( _te ) );
+  m_contextMenuSession = sessionForPage( _te );
+  if (!m_contextMenuSession)
+    return;
   m_tabMonitorActivity->setChecked( m_contextMenuSession->isMonitorActivity() );
   m_tabMonitorSilence->setChecked( m_contextMenuSession->isMonitorSilence() );
   m_tabMasterMode->setChecked( m_contextMenuSession->isMasterMode() );
@@ -1387,17 +1463,22 @@ void KonsoleApp::slotTabRenameSession() {
 
 void KonsoleApp::slotTabSelectColor()
 {
-  TQColor color = tabwidget->tabColor( m_contextMenuSession->widget() );
+  TQWidget* page = tabPage( m_contextMenuSession->widget() );
+  if (!page)
+    return;
+  TQColor color = tabwidget->tabColor( page );
   int result = KColorDialog::getColor( color, tabwidget->colorGroup().foreground() );
 
   if ( result == KColorDialog::Accepted ) {
-    tabwidget->setTabColor(m_contextMenuSession->widget(), color);
+    tabwidget->setTabColor(page, color);
   }
 }
 
 void KonsoleApp::slotTabResetColor()
 {
-  tabwidget->resetTabColor(m_contextMenuSession->widget());
+  TQWidget* page = tabPage( m_contextMenuSession->widget() );
+  if (page)
+    tabwidget->resetTabColor(page);
 }
 
 void KonsoleApp::slotTabToggleMonitor()
@@ -1436,12 +1517,15 @@ void KonsoleApp::slotTabSetViewOptions(int mode)
   for(int i = 0; i < tabwidget->count(); i++) {
 
     TQWidget *page = tabwidget->page(i);
-    TQIconSet icon = iconSetForSession(sessions.at(i));
+    TESession* pageSession = sessionForPage(page);
+    if (!pageSession)
+      continue;
+    TQIconSet icon = iconSetForSession(pageSession);
     TQString title;
     if (b_matchTabWinTitle)
-      title = sessions.at(i)->fullTitle();
+      title = pageSession->fullTitle();
     else
-      title = sessions.at(i)->Title();
+      title = pageSession->Title();
 
     title=title.replace('&',"&&");
     switch(mode) {
@@ -1539,7 +1623,10 @@ void KonsoleApp::saveProperties(TDEConfig* config) {
         key = TQString("MasterMode%1").arg(counter);
         config->writeEntry(key, sessions.current()->isMasterMode());
         key = TQString("TabColor%1").arg(counter);
-        config->writeEntry(key, tabwidget->tabColor((sessions.current())->widget()));
+        {
+          TQWidget* tabpg = tabPage((sessions.current())->widget());
+          config->writeEntry(key, tabpg ? tabwidget->tabColor(tabpg) : TQColor());
+        }
         key = TQString("History%1").arg(counter);
         config->writeEntry(key, sessions.current()->history().getSize());
         key = TQString("HistoryEnabled%1").arg(counter);
@@ -1556,11 +1643,25 @@ void KonsoleApp::saveProperties(TDEConfig* config) {
         sessions.next();
         counter++;
      }
+
+     // Persist split-view tree for each tab so layouts can be reconstructed
+     // (leaf nodes refer to sessions by their index in the session list)
+     config->writeEntry("numTabs", tabwidget->count());
+     for (int t = 0; t < tabwidget->count(); ++t) {
+       TQWidget* page = tabwidget->page(t);
+       int nodeCounter = 0;
+       saveViewTree(config, page, t, nodeCounter);
+       config->writeEntry(TQString("Tab%1_NodeCount").arg(t), nodeCounter);
+     }
   }
   else
   {
      config->setDesktopGroup();
-     config->writeEntry("TabColor", tabwidget->tabColor(se->widget()));
+     {
+       TQWidget* tabpg = tabPage(se->widget());
+       if (tabpg)
+         config->writeEntry("TabColor", tabwidget->tabColor(tabpg));
+     }
   }
   config->writeEntry("Fullscreen",b_fullscreen);
   config->writeEntry("defaultfont", (se->widget())->getVTFont());
@@ -2026,15 +2127,22 @@ void KonsoleApp::initTEWidget(TEWidget* new_te, TEWidget* default_te)
 void KonsoleApp::createSessionTab(TEWidget *widget, const TQIconSet &iconSet,
                                const TQString &text, int index)
 {
+  // Every tab page is a pane (TQHBox) holding the terminal.  This keeps the
+  // page registered with the tab widget stable when the terminal is later
+  // split (the splitter is created *inside* the pane).
+  TQWidget* page = newPane(tabwidget);
+  widget->reparent(page, TQPoint(0,0), true);
+  widget->installEventFilter(this); // follow keyboard focus between panes
+
   switch(m_tabViewMode) {
   case ShowIconAndText:
-    tabwidget->insertTab(widget, iconSet, text, index);
+    tabwidget->insertTab(page, iconSet, text, index);
     break;
   case ShowTextOnly:
-    tabwidget->insertTab(widget, TQIconSet(), text, index);
+    tabwidget->insertTab(page, TQIconSet(), text, index);
     break;
   case ShowIconOnly:
-    tabwidget->insertTab(widget, iconSet, TQString::null, index);
+    tabwidget->insertTab(page, iconSet, TQString::null, index);
     break;
   }
 }
@@ -2229,7 +2337,9 @@ void KonsoleApp::changeTabTextColor( TESession* ses, int rgb )
         kdWarning()<<" Invalid RGB color "<<rgb<<endl;
         return;
     }
-    tabwidget->setTabColor( ses->widget(), color );
+    TQWidget* page = primaryPage( ses );
+    if (page)
+      tabwidget->setTabColor( page, color );
 }
 
 // Called from emulation
@@ -2302,15 +2412,20 @@ void KonsoleApp::updateTitle(TESession* _se)
     setCaption( _se->fullTitle() );
     setIconText( _se->IconText() );
   }
-  tabwidget->setTabIconSet(_se->widget(), iconSetForSession(_se));
+  // With split views a tab shows the active session of its page only
+  TQWidget* page = primaryPage(_se);
+  if (page)
+    tabwidget->setTabIconSet(page, iconSetForSession(_se));
   TQString icon = _se->IconName();
   TDERadioAction *ra = session2action.find(_se);
   if (ra && (ra->icon() != icon))
     ra->setIcon(icon);
-  if (m_tabViewMode == ShowIconOnly)
-    tabwidget->changeTab( _se->widget(), TQString::null );
-  else if (b_matchTabWinTitle)
-    tabwidget->setTabLabel( _se->widget(), _se->fullTitle().replace('&',"&&"));
+  if (page) {
+    if (m_tabViewMode == ShowIconOnly)
+      tabwidget->changeTab( page, TQString::null );
+    else if (b_matchTabWinTitle)
+      tabwidget->setTabLabel( page, _se->fullTitle().replace('&',"&&"));
+  }
 }
 
 void KonsoleApp::initSessionFont(TQFont font) {
@@ -2563,9 +2678,12 @@ void KonsoleApp::addSession(TESession* s)
   if (m_menuCreated)
      ra->plug(m_view);
 
-  createSessionTab(te, SmallIconSet(s->IconName()), newTitle);
+  // Create a tab unless the terminal already lives in a tab page.
+  if (s->widget() && !tabPage(s->widget())) {
+    createSessionTab(s->widget(), SmallIconSet(s->IconName()), newTitle);
+    tabwidget->setCurrentPage(tabwidget->count()-1);
+  }
   setSchema(s->schemaNo());
-  tabwidget->setCurrentPage(tabwidget->count()-1);
   disableMasterModeConnections(); // no duplicate connections, remove old
   enableMasterModeConnections();
   if( m_removeSessionButton )
@@ -2611,10 +2729,12 @@ void KonsoleApp::activateSession(int position)
   activateSession( sessions.at(position) );
 }
 
+// Called when the user selects a tab: w is the tab page.
 void KonsoleApp::activateSession(TQWidget* w)
 {
-  activateSession(tabwidget->indexOf(w));
-  w->setFocus();
+  TESession* s = sessionForPage(w);
+  if (s)
+    activateSession(s);
 }
 
 void KonsoleApp::activateSession(const TQString &sessionId)
@@ -2652,14 +2772,36 @@ void KonsoleApp::activateSession()
 
 void KonsoleApp::activateSession(TESession *s)
 {
+  if (!s)
+    return;
+
+  // While we change focus below, ignore the resulting FocusIn events
+  struct ActivationGuard {
+    int& n;
+    ActivationGuard(int& c) : n(c) { ++n; }
+    ~ActivationGuard() { --n; }
+  } activationGuard(m_activating);
+
+  TQWidget* newPage = tabPage(s->widget());
+
   if (se)
   {
-     se->setConnect(false);
-     se->setListenToKeyPress(true);
-     notifySessionState(se,NOTIFYNORMAL);
      // Delete the session if isn't in the session list any longer.
      if (sessions.find(se) == -1)
+     {
         delete se;
+        se = 0;
+     }
+     else
+     {
+        // All panes of the visible tab page stay connected; only when the
+        // tab changes the sessions of the old page are disconnected.
+        TQWidget* oldPage = tabPage(se->widget());
+        if (oldPage != newPage)
+           setPageConnected(oldPage, false);
+        else
+           notifySessionState(se,NOTIFYNORMAL);
+     }
   }
   if (se != s)
      se_previous = se;
@@ -2687,8 +2829,16 @@ void KonsoleApp::activateSession(TESession *s)
 
   TQTimer::singleShot(1,this,TQ_SLOT(allowPrevNext())); // hack, hack, hack
 
-  tabwidget->showPage( se->widget() );
+  // With split views the terminal is not the tab page itself
+  TQWidget* page = tabPage(se->widget());
+  if (page)
+  {
+    page2active.replace(page, se);
+    tabwidget->showPage(page);
+  }
   te = se->widget();
+  if (te)
+    te->setFocus();
   if (m_menuCreated) {
     if (selectBell) selectBell->setCurrentItem(te->bellMode());
     updateSchemaMenu();
@@ -2697,7 +2847,10 @@ void KonsoleApp::activateSession(TESession *s)
   if (rootxpms[te])
     rootxpms[te]->start();
   notifySize(te->Columns(), te->Lines()); // set menu items
-  se->setConnect(true);
+  if (page)
+    setPageConnected(page, true);
+  else
+    se->setConnect(true);
   updateTitle();
   if (!m_menuCreated)
      return;
@@ -3111,45 +3264,104 @@ void KonsoleApp::closeCurrentSession()
 //       this routine might be called before
 //       session swap is completed.
 
+static TEWidget* findFirstTerminal(TQWidget* node);
+static TQWidget* siblingPaneOf(TQWidget* leaf);
+
 void KonsoleApp::doneSession(TESession* s)
 {
+  if (!s)
+    return;
+
+  // Destroying the terminal moves keyboard focus / mouse-enter to another
+  // pane.  Our focus handlers must not activate sessions while 's' is half
+  // torn down (activateSession() deletes an active session that is no longer
+  // in the session list -> double delete of 's').
+  struct DoneGuard {
+    int& n;
+    DoneGuard(int& c) : n(c) { ++n; }
+    ~DoneGuard() { --n; }
+  } doneGuard(m_activating);
+
+  TEWidget* sw = s->widget();
+  TQWidget* page = sw ? tabPage(sw) : 0;
+
+  // If the terminal is part of a split view, its sibling pane takes over
+  // (it is enlarged to fill the area); otherwise the whole tab goes away.
+  TQWidget* siblingPane = sw ? siblingPaneOf(sw->parentWidget()) : 0;
+  TEWidget* siblingTe = siblingPane ? findFirstTerminal(siblingPane) : 0;
+  TESession* siblingSession = siblingTe ? sessionForWidget(siblingTe) : 0;
 
   if (s == se_previous)
     se_previous = 0;
 
-  if (se_previous)
+  if (!siblingSession && se_previous && se_previous != s)
     activateSession(se_previous);
 
+  // Remove the pane from the split view (or the whole tab if it was alone)
+  removePane(s);
+
+  // 's' must never be the active session once it is out of the list
+  bool wasActive = (s == se);
+  if (wasActive) {
+    se = 0;
+    te = 0;
+  }
+
+  if (page && (!siblingSession || page2active.find(page) == s))
+    page2active.remove(page);
+  if (siblingSession && page)
+    page2active.replace(page, siblingSession);
+
   TDERadioAction *ra = session2action.find(s);
-  ra->unplug(m_view);
-  tabwidget->removePage( s->widget() );
-  if (rootxpms[s->widget()]) {
+  if (ra)
+    ra->unplug(m_view);
+
+  if (s->widget() && rootxpms[s->widget()]) {
     delete rootxpms[s->widget()];
     rootxpms.remove(s->widget());
   }
-  delete s->widget();
+
   if(m_removeSessionButton )
       m_removeSessionButton->setEnabled(tabwidget->count()>1);
+
   session2action.remove(s);
-  action2session.remove(ra);
+  if (ra)
+    action2session.remove(ra);
   int sessionIndex = sessions.findRef(s);
   sessions.remove(s);
-  delete ra; // will the toolbar die?
+  delete ra;
 
   s->setConnect(false);
+  // The (detached) terminal widget is deleted here.  Do NOT call
+  // s->changeWidget(0): it dereferences the new widget (null) and crashes.
+  // The session does not touch its widget in its destructor.
+  TEWidget* w = s->widget();
+  if (w)
+    delete w;
   delete s;
 
   if (s == se_previous)
     se_previous = 0;
 
-  if (s == se)
+  if (wasActive)
   { // pick a new session
-    se = 0;
-    if (sessions.count())
+    if (siblingSession)
     {
-      se = sessions.at(sessionIndex ? sessionIndex - 1 : 0);
+      // stay in this tab and focus the neighbouring pane
+      se = siblingSession;
+      te = se->widget();
+    }
+    else if (sessions.count())
+    {
+      se = sessions.at(sessionIndex > 0 ? sessionIndex - 1 : 0);
+      te = se->widget();
+    }
 
-      session2action.find(se)->setChecked(true);
+    if (se)
+    {
+      TDERadioAction *nra = session2action.find(se);
+      if (nra)
+        nra->setChecked(true);
       //FIXME: this Timer stupidity originated from the connected
       //       design of Emulations. By this the newly activated
       //       session might get a Ctrl(D) if the session has be
@@ -3163,17 +3375,17 @@ void KonsoleApp::doneSession(TESession* s)
     else
       close();
   }
-  else {
+  else if (se) {
     sessions.find(se);
     uint position=sessions.at();
-    m_moveSessionLeft->setEnabled(position>0);
-    m_moveSessionRight->setEnabled(position<sessions.count()-1);
+    if (m_moveSessionLeft) m_moveSessionLeft->setEnabled(position>0);
+    if (m_moveSessionRight) m_moveSessionRight->setEnabled(position<sessions.count()-1);
   }
   if (sessions.count()==1) {
-    m_detachSession->setEnabled(false);
-    if (b_dynamicTabHide && !tabwidget->isTabBarHidden())
-       tabwidget->setTabBarHidden(true);
+    if (m_detachSession) m_detachSession->setEnabled(false);
   }
+  if (b_dynamicTabHide && tabwidget->count()==1 && !tabwidget->isTabBarHidden())
+     tabwidget->setTabBarHidden(true);
 }
 
 /*! Cycle to previous session (if any) */
@@ -3230,16 +3442,12 @@ void KonsoleApp::moveSessionLeft()
   ra->unplug(m_view);
   ra->plug(m_view,(m_view->count()-sessions.count()+1)+position-1);
 
-  TQColor oldcolor = tabwidget->tabColor(se->widget());
-
-  tabwidget->blockSignals(true);
-  tabwidget->removePage(se->widget());
-  tabwidget->blockSignals(false);
-  TQString title = se->Title();
-  createSessionTab(se->widget(), iconSetForSession(se),
-                   title.replace('&', "&&"), position-1);
-  tabwidget->showPage(se->widget());
-  tabwidget->setTabColor(se->widget(),oldcolor);
+  TQWidget* movePage = tabPage(se->widget());
+  if (movePage) {
+    int tabIdx = tabwidget->indexOf(movePage) - 1;
+    if (tabIdx >= 0 && tabIdx < tabwidget->count())
+      moveTabPage(movePage, tabIdx);
+  }
 
   if (!m_menuCreated)
     makeGUI();
@@ -3263,16 +3471,12 @@ void KonsoleApp::moveSessionRight()
   ra->unplug(m_view);
   ra->plug(m_view,(m_view->count()-sessions.count()+1)+position+1);
 
-  TQColor oldcolor = tabwidget->tabColor(se->widget());
-
-  tabwidget->blockSignals(true);
-  tabwidget->removePage(se->widget());
-  tabwidget->blockSignals(false);
-  TQString title = se->Title();
-  createSessionTab(se->widget(), iconSetForSession(se),
-                   title.replace('&', "&&"), position+1);
-  tabwidget->showPage(se->widget());
-  tabwidget->setTabColor(se->widget(),oldcolor);
+  TQWidget* movePage = tabPage(se->widget());
+  if (movePage) {
+    int tabIdx = tabwidget->indexOf(movePage) + 1;
+    if (tabIdx >= 0 && tabIdx < tabwidget->count())
+      moveTabPage(movePage, tabIdx);
+  }
 
   if (!m_menuCreated)
     makeGUI();
@@ -3386,7 +3590,9 @@ void KonsoleApp::notifySessionState(TESession* session, int state)
     iconset.setPixmap(normal, TQIconSet::Small, TQIconSet::Normal);
     iconset.setPixmap(active, TQIconSet::Small, TQIconSet::Active);
 
-    tabwidget->setTabIconSet(session->widget(), iconset);
+    TQWidget* page = primaryPage(session);
+    if (page)
+      tabwidget->setTabIconSet(page, iconset);
   }
 }
 
@@ -3743,6 +3949,18 @@ void KonsoleApp::slotDetachSession()
 void KonsoleApp::detachSession(TESession* _se) {
   if (!_se) _se=se;
 
+  TQWidget* se_page = tabPage(_se->widget());
+  {
+    TQPtrList<TESession> pageSessions;
+    sessionsOfPage(se_page, pageSessions);
+    if (pageSessions.count() > 1) {
+      KMessageBox::sorry(this,
+        i18n("A session that is part of a split view cannot be detached. "
+             "Please close the other panes of this tab first."));
+      return;
+    }
+  }
+
   TDERadioAction *ra = session2action.find(_se);
   ra->unplug(m_view);
   TEWidget* se_widget = _se->widget();
@@ -3771,7 +3989,7 @@ void KonsoleApp::detachSession(TESession* _se) {
     }
   }
 
-  TQColor se_tabtextcolor = tabwidget->tabColor( _se->widget() );
+  TQColor se_tabtextcolor = se_page ? tabwidget->tabColor( se_page ) : TQColor();
 
   disconnect( _se,TQ_SIGNAL(done(TESession*)),
               this,TQ_SLOT(doneSession(TESession*)) );
@@ -3815,12 +4033,16 @@ void KonsoleApp::detachSession(TESession* _se) {
   if (sessions.count()==1)
     m_detachSession->setEnabled(false);
 
-  tabwidget->removePage( se_widget );
+  if (se_page) {
+    page2active.remove(se_page);
+    tabwidget->removePage( se_page );
+  }
   if (rootxpms[se_widget]) {
     delete rootxpms[se_widget];
     rootxpms.remove(se_widget);
   }
   delete se_widget;
+  delete se_page; // the (now empty) pane
   if (b_dynamicTabHide && tabwidget->count()==1)
     tabwidget->setTabBarHidden(true);
 
@@ -3918,8 +4140,11 @@ void KonsoleApp::slotRenameSession(TESession* ses, const TQString &name)
   title=title.replace('&',"&&");
   ra->setText(title);
   ra->setIcon( ses->IconName() ); // I don't know why it is needed here
-  if (m_tabViewMode!=ShowIconOnly)
-    tabwidget->setTabLabel( ses->widget(), title );
+  if (m_tabViewMode!=ShowIconOnly) {
+    TQWidget* page = primaryPage(ses);
+    if (page)
+      tabwidget->setTabLabel( page, title );
+  }
   updateTitle();
 }
 
@@ -4500,6 +4725,615 @@ void KonsoleApp::setMenuAcceleratos()
   }
 }
 
+// ---------------------------------------------------------------------------
+// Split view implementation
+//
+// Tree model:  pane (TQHBox)  ->  TEWidget            (leaf)
+//                             ->  TQSplitter(pane, pane)
+// The tab page registered with the tab widget is always the root pane.
+// ---------------------------------------------------------------------------
+
+// First terminal below 'node' in visual order (0 if none).
+static TEWidget* findFirstTerminal(TQWidget* node)
+{
+  if (!node)
+    return 0;
+  TEWidget* t = dynamic_cast<TEWidget*>(node);
+  if (t)
+    return t;
+  const TQObjectList* ch = node->children();
+  if (!ch)
+    return 0;
+  TQObjectListIt it(*ch);
+  for (; it.current(); ++it) {
+    TQObject* o = it.current();
+    if (!o->isWidgetType())
+      continue;
+    TEWidget* r = findFirstTerminal(static_cast<TQWidget*>(o));
+    if (r)
+      return r;
+  }
+  return 0;
 }
+
+// The other pane of the splitter that contains pane 'leaf' (0 if 'leaf' is
+// not inside a splitter, i.e. it is the root pane of a tab).
+static TQWidget* siblingPaneOf(TQWidget* leaf)
+{
+  if (!leaf)
+    return 0;
+  TQSplitter* sp = dynamic_cast<TQSplitter*>(leaf->parentWidget());
+  if (!sp)
+    return 0;
+  const TQObjectList* ch = sp->children();
+  if (!ch)
+    return 0;
+  TQObjectListIt it(*ch);
+  for (; it.current(); ++it) {
+    TQObject* o = it.current();
+    if (o != leaf && o->isWidgetType() && dynamic_cast<TQHBox*>(o))
+      return static_cast<TQWidget*>(o);
+  }
+  return 0;
+}
+
+void KonsoleApp::slotSplitVertical()
+{
+  // top / bottom; acts on the focused terminal (a right click focuses the
+  // terminal it was made on, so this also covers the context menu)
+  splitView(te, TQt::Vertical);
+}
+
+// Terminals of a tab page in visual order (depth-first through the pane tree)
+static void collectTerminals(TQWidget* node, TQPtrList<TEWidget>& out)
+{
+  if (!node)
+    return;
+  TEWidget* t = dynamic_cast<TEWidget*>(node);
+  if (t) {
+    out.append(t);
+    return;
+  }
+  const TQObjectList* ch = node->children();
+  if (!ch)
+    return;
+  TQObjectListIt it(*ch);
+  for (; it.current(); ++it) {
+    TQObject* o = it.current();
+    // panes (TQHBox), splitters and the terminals themselves; other child
+    // widgets (e.g. splitter handles) are ignored
+    if (o->isWidgetType() && (dynamic_cast<TQHBox*>(o) || dynamic_cast<TQSplitter*>(o)
+                              || dynamic_cast<TEWidget*>(o)))
+      collectTerminals(static_cast<TQWidget*>(o), out);
+  }
+}
+
+// The window manager's focus policy (Control Center > Desktop > Window
+// Behavior) is stored in twinrc, group [Windows], key FocusPolicy:
+// ClickToFocus (default), FocusFollowsMouse, FocusUnderMouse,
+// FocusStrictlyUnderMouse.  Everything but ClickToFocus means "focus follows
+// mouse".  The file is re-read at most every 2 seconds so changes made while
+// Konsole runs are picked up.
+bool KonsoleApp::focusFollowsMouse()
+{
+  long now = (long)::time(0);
+  if (m_focusPolicyRead == 0 || now - m_focusPolicyRead >= 2) {
+    m_focusPolicyRead = now;
+    TDEConfig cfg("twinrc", true, false);
+    cfg.setGroup("Windows");
+    TQString policy = cfg.readEntry("FocusPolicy", "ClickToFocus");
+    m_focusFollowsMouse = (policy == "FocusFollowsMouse"
+                        || policy == "FocusUnderMouse"
+                        || policy == "FocusStrictlyUnderMouse");
+  }
+  return m_focusFollowsMouse;
+}
+
+// Move keyboard focus to the next (+1) / previous (-1) terminal of the
+// current tab, wrapping around.
+void KonsoleApp::focusTerminal(int direction)
+{
+  if (!te)
+    return;
+  TQWidget* page = tabPage(te);
+  if (!page)
+    return;
+  TQPtrList<TEWidget> terminals;
+  collectTerminals(page, terminals);
+  int count = (int)terminals.count();
+  if (count < 2)
+    return;
+  int i = terminals.findRef(te);
+  if (i < 0)
+    return;
+  i = (i + direction + count) % count;
+  TESession* ns = sessionForWidget(terminals.at(i));
+  if (ns) {
+    m_kbdFocusLock = true;
+    m_kbdFocusPos = TQCursor::pos();
+    activateSession(ns);
+  }
+}
+
+void KonsoleApp::slotNextTerminal()
+{
+  focusTerminal(+1);
+}
+
+void KonsoleApp::slotPrevTerminal()
+{
+  focusTerminal(-1);
+}
+
+void KonsoleApp::slotSplitHorizontal()
+{
+  // left | right
+  splitView(te, TQt::Horizontal);
+}
+
+TESession* KonsoleApp::sessionForWidget(TEWidget* w) const
+{
+  if (!w)
+    return 0;
+  TQPtrListIterator<TESession> it(sessions);
+  for (; it.current(); ++it) {
+    if (it.current()->widget() == w)
+      return it.current();
+  }
+  return 0;
+}
+
+// The tab page (direct page of the tab widget) that contains w, or 0.
+// Note: TQTabWidget reparents its pages into an internal widget stack, so the
+// parent of a page is NOT the tab widget; ask the tab widget instead.
+TQWidget* KonsoleApp::tabPage(TQWidget* w) const
+{
+  while (w && w != tabwidget) {
+    if (tabwidget->indexOf(w) >= 0)
+      return w;
+    w = w->parentWidget();
+  }
+  return 0;
+}
+
+void KonsoleApp::sessionsOfPage(TQWidget* page, TQPtrList<TESession>& out) const
+{
+  if (!page)
+    return;
+  TQPtrListIterator<TESession> it(sessions);
+  for (; it.current(); ++it) {
+    TESession* ses = it.current();
+    if (ses->widget() && tabPage(ses->widget()) == page)
+      out.append(ses);
+  }
+}
+
+// The session that is active (focused) in a tab page.
+TESession* KonsoleApp::sessionForPage(TQWidget* page)
+{
+  if (!page)
+    return 0;
+  TESession* s = page2active.find(page);
+  if (s && sessions.findRef(s) >= 0 && s->widget() && tabPage(s->widget()) == page)
+    return s;
+  TQPtrList<TESession> l;
+  sessionsOfPage(page, l);
+  return l.first();
+}
+
+// The tab page, but only if 's' is the session shown by that tab
+// (tab label / icon / colour follow the active pane).
+TQWidget* KonsoleApp::primaryPage(TESession* s) const
+{
+  if (!s || !s->widget())
+    return 0;
+  TQWidget* page = tabPage(s->widget());
+  if (!page)
+    return 0;
+  TESession* active = page2active.find(page);
+  if (active)
+    return (active == s) ? page : 0;
+  TQPtrList<TESession> l;
+  sessionsOfPage(page, l);
+  return (l.first() == s) ? page : 0;
+}
+
+// Connect / disconnect the emulations of all sessions displayed in a tab
+// page.  A session must be connected as long as it is visible, otherwise its
+// pane would not be updated.
+void KonsoleApp::setPageConnected(TQWidget* page, bool connected)
+{
+  if (!page)
+    return;
+  TQPtrList<TESession> l;
+  sessionsOfPage(page, l);
+  TQPtrListIterator<TESession> it(l);
+  for (; it.current(); ++it) {
+    TESession* ses = it.current();
+    ses->setConnect(connected);
+    if (!connected) {
+      ses->setListenToKeyPress(true);
+      notifySessionState(ses, NOTIFYNORMAL);
+    }
+  }
+}
+
+TQWidget* KonsoleApp::newPane(TQWidget* parent)
+{
+  TQHBox* pane = new TQHBox(parent, "konsole_pane");
+  pane->setSpacing(0);
+  pane->setMargin(0);
+  return pane;
+}
+
+// The TEWidget or TQSplitter shown inside a pane.
+TQWidget* KonsoleApp::paneContent(TQWidget* pane) const
+{
+  if (!pane)
+    return 0;
+  const TQObjectList* ch = pane->children();
+  if (!ch)
+    return 0;
+  TQObjectListIt it(*ch);
+  for (; it.current(); ++it) {
+    TQObject* o = it.current();
+    if (!o->isWidgetType())
+      continue;
+    if (dynamic_cast<TEWidget*>(o) || dynamic_cast<TQSplitter*>(o))
+      return static_cast<TQWidget*>(o);
+  }
+  return 0;
+}
+
+// Move a tab page to another tab position, keeping label, icon and colour.
+void KonsoleApp::moveTabPage(TQWidget* page, int newIndex)
+{
+  if (!page)
+    return;
+  TQColor oldcolor = tabwidget->tabColor(page);
+  TQString label = tabwidget->tabLabel(page);
+  TQIconSet icon = tabwidget->tabIconSet(page);
+
+  tabwidget->blockSignals(true);
+  tabwidget->removePage(page);
+  tabwidget->insertTab(page, icon, label, newIndex);
+  tabwidget->blockSignals(false);
+  tabwidget->showPage(page);
+  tabwidget->setTabColor(page, oldcolor);
+}
+
+// Remove the pane of a terminal whose shell has exited.
+// The terminal widget itself is only detached; the caller deletes it.
+void KonsoleApp::removePane(TESession* s)
+{
+  if (!s || !s->widget())
+    return;
+
+  TEWidget* w = s->widget();
+  TQWidget* leaf = w->parentWidget();           // pane holding the terminal
+  TQWidget* sibling = siblingPaneOf(leaf);
+
+  if (!sibling) {
+    // Sole terminal of its tab: drop the whole tab page.
+    TQWidget* page = tabPage(w);
+    w->reparent(0, TQPoint(0,0), false);
+    if (page) {
+      tabwidget->removePage(page);
+      delete page;
+    }
+    return;
+  }
+
+  // Terminal inside a split: the sibling's content moves up into the pane
+  // that contained the splitter, then the splitter (with both old panes) is
+  // deleted.  The container pane therefore keeps its place in the tree and
+  // the sibling is enlarged to fill the whole area.
+  TQSplitter* sp = static_cast<TQSplitter*>(leaf->parentWidget());
+  TQWidget* container = sp->parentWidget();
+  TQWidget* content = paneContent(sibling);
+
+  w->reparent(0, TQPoint(0,0), false);
+
+  if (content && container) {
+    content->reparent(container, TQPoint(0,0), true);
+    content->show();
+  }
+  delete sp;
+}
+
+void KonsoleApp::splitView(TEWidget* current, TQt::Orientation orient)
+{
+  m_contextWidget = 0;
+  if (!current || !tabwidget)
+    return;
+
+  TESession* oldSession = sessionForWidget(current);
+  if (!oldSession)
+    return;
+
+  TQWidget* leaf = current->parentWidget();     // pane holding the terminal
+  TQWidget* page = tabPage(current);
+  if (!leaf || !page || !dynamic_cast<TQHBox*>(leaf))
+    return;
+
+  // New terminal starts in the working directory of the existing one
+  TQString cwd = oldSession->getCwd();
+  if (cwd.isEmpty())
+    cwd = oldSession->getInitial_cwd();
+  if (cwd.isEmpty())
+    cwd = TQDir::homeDirPath();
+
+  const TQSize oldSize = current->size();
+
+  // 1. Create the new session exactly like a normal new session (same
+  //    schema, font, keytab, history, ... handling).  It gets a temporary tab
+  //    page of its own; its terminal is moved into the split below.
+  TQString newId = newSession(defaultSession(), TQString::null, TQStrList(),
+                              TQString::null, TQString::null, TQString::null, cwd);
+
+  TESession* ns = 0;
+  {
+    TQPtrListIterator<TESession> it(sessions);
+    for (; it.current(); ++it)
+      if (it.current()->SessionId() == newId)
+        ns = it.current();
+  }
+  if (!ns || !ns->widget())
+    return;
+
+  TEWidget* newTe = ns->widget();
+  TQWidget* tempPage = tabPage(newTe);
+
+  // 2. Put a splitter into the pane; the existing terminal becomes the
+  //    first (left / top) part, the new terminal the second.
+  TQSplitter* splitter = new TQSplitter(orient, leaf, "konsole_splitter");
+  splitter->setOpaqueResize(true);
+  TQWidget* first  = newPane(splitter);
+  TQWidget* second = newPane(splitter);
+  // Avoid transient terminal sizes: every size change is sent to the shell as
+  // SIGWINCH, and readline redraws the prompt for each one.  A tiny
+  // intermediate size (default size of a fresh pane) leaves the shell with a
+  // wrong idea of the cursor position.  So reparent hidden, give the splitter
+  // its final geometry first and show everything afterwards: the old terminal
+  // is then resized exactly once, from full size to its final size.
+  current->reparent(first,  TQPoint(0,0), false);
+  newTe->reparent(second, TQPoint(0,0), false);
+
+  int total = (orient == TQt::Horizontal) ? oldSize.width() : oldSize.height();
+  if (total < 2)
+    total = 200;
+  TQValueList<int> sizes;
+  sizes.append(total / 2);
+  sizes.append(total - total / 2);
+
+  splitter->setGeometry(0, 0, leaf->width(), leaf->height());
+  splitter->setSizes(sizes);
+  splitter->show();           // shows the panes and terminals as well
+  first->show();
+  second->show();
+  current->show();
+  newTe->show();
+
+  // 3. Remove the temporary tab page of the new session
+  if (tempPage) {
+    page2active.remove(tempPage);
+    tabwidget->blockSignals(true);
+    tabwidget->removePage(tempPage);
+    tabwidget->blockSignals(false);
+    delete tempPage;
+  }
+  if (b_dynamicTabHide && tabwidget->count() == 1)
+    tabwidget->setTabBarHidden(true);
+  if (m_removeSessionButton)
+    m_removeSessionButton->setEnabled(tabwidget->count() > 1);
+
+  // 4. Show the original tab again; focus goes to the new terminal and both
+  //    panes stay connected.  The pointer may still be over the old pane:
+  //    do not let hover hand the focus back.
+  m_kbdFocusLock = true;
+  m_kbdFocusPos = TQCursor::pos();
+  activateSession(ns);
+}
+
+// Write the pane tree of one tab page.  Nodes are numbered in depth-first
+// order (root = 0); leaves refer to sessions by their index in the session
+// list, splitters store orientation, sizes and child node ids in visual order.
+void KonsoleApp::saveViewTree(TDEConfig* config, TQWidget* node, int tabIndex,
+                              int& nodeCounter)
+{
+  if (!config || !node)
+    return;
+
+  // a pane is transparent: continue with its content
+  if (dynamic_cast<TQHBox*>(node)) {
+    saveViewTree(config, paneContent(node), tabIndex, nodeCounter);
+    return;
+  }
+
+  int id = nodeCounter++;
+  TQString prefix = TQString("Tab%1_Node%2_").arg(tabIndex).arg(id);
+
+  TQSplitter* sp = dynamic_cast<TQSplitter*>(node);
+  if (sp) {
+    config->writeEntry(prefix + "Type", TQString::fromLatin1("splitter"));
+    config->writeEntry(prefix + "Orient",
+                       TQString::fromLatin1(sp->orientation() == TQt::Horizontal ? "H" : "V"));
+
+    TQValueList<int> sizes = sp->sizes();
+    TQStringList sl;
+    for (TQValueList<int>::ConstIterator it = sizes.begin(); it != sizes.end(); ++it)
+      sl.append(TQString::number(*it));
+    config->writeEntry(prefix + "Sizes", sl);
+
+    TQStringList childIds;
+    const TQObjectList* ch = sp->children();
+    if (ch) {
+      TQObjectListIt it(*ch);
+      for (; it.current(); ++it) {
+        TQObject* o = it.current();
+        if (!o->isWidgetType() || !dynamic_cast<TQHBox*>(o))
+          continue;
+        TQWidget* content = paneContent(static_cast<TQWidget*>(o));
+        if (!content)
+          continue;
+        int childId = nodeCounter;
+        saveViewTree(config, content, tabIndex, nodeCounter);
+        childIds.append(TQString::number(childId));
+      }
+    }
+    config->writeEntry(prefix + "Children", childIds);
+    return;
+  }
+
+  TEWidget* tew = dynamic_cast<TEWidget*>(node);
+  if (tew) {
+    config->writeEntry(prefix + "Type", TQString::fromLatin1("terminal"));
+    config->writeEntry(prefix + "Session", sessions.findRef(sessionForWidget(tew)));
+  }
+}
+
+// Check that a saved tree only references existing sessions / nodes.
+static bool validateViewTree(TDEConfig* config, int tab, int nodeId,
+                             int nodeCount, int sessionCount,
+                             TQValueList<int>& usedSessions)
+{
+  if (nodeId < 0 || nodeId >= nodeCount)
+    return false;
+  TQString prefix = TQString("Tab%1_Node%2_").arg(tab).arg(nodeId);
+  TQString type = config->readEntry(prefix + "Type");
+  if (type == "terminal") {
+    int idx = config->readNumEntry(prefix + "Session", -1);
+    if (idx < 0 || idx >= sessionCount || usedSessions.contains(idx))
+      return false;
+    usedSessions.append(idx);
+    return true;
+  }
+  if (type == "splitter") {
+    TQStringList kids = config->readListEntry(prefix + "Children");
+    if (kids.count() != 2)
+      return false;
+    for (TQStringList::Iterator it = kids.begin(); it != kids.end(); ++it) {
+      int child = (*it).toInt();
+      if (child <= nodeId) // children always have higher ids: no cycles
+        return false;
+      if (!validateViewTree(config, tab, child, nodeCount, sessionCount, usedSessions))
+        return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+// Rebuild the pane tree below 'pane' from the saved node 'nodeId'.  Terminals
+// are moved out of their (temporary, one-terminal) tab pages, which are
+// collected in 'oldPages'.
+TQWidget* KonsoleApp::buildViewTree(TDEConfig* config, int tabIndex, int nodeId,
+                                    TQWidget* pane, TQPtrList<TESession>& snapshot,
+                                    TQPtrList<TQWidget>& oldPages)
+{
+  TQString prefix = TQString("Tab%1_Node%2_").arg(tabIndex).arg(nodeId);
+  TQString type = config->readEntry(prefix + "Type");
+
+  if (type == "terminal") {
+    TESession* ses = snapshot.at(config->readNumEntry(prefix + "Session", -1));
+    if (!ses || !ses->widget())
+      return 0;
+    TEWidget* w = ses->widget();
+    TQWidget* old = tabPage(w);
+    if (old && oldPages.findRef(old) < 0)
+      oldPages.append(old);
+    w->reparent(pane, TQPoint(0,0), true);
+    w->show();
+    return w;
+  }
+
+  if (type == "splitter") {
+    TQt::Orientation orient =
+      (config->readEntry(prefix + "Orient", "H") == "V") ? TQt::Vertical : TQt::Horizontal;
+    TQSplitter* sp = new TQSplitter(orient, pane, "konsole_splitter");
+    sp->setOpaqueResize(true);
+
+    TQStringList kids = config->readListEntry(prefix + "Children");
+    for (TQStringList::Iterator it = kids.begin(); it != kids.end(); ++it) {
+      TQWidget* childPane = newPane(sp);
+      buildViewTree(config, tabIndex, (*it).toInt(), childPane, snapshot, oldPages);
+      childPane->show();
+    }
+
+    TQStringList sl = config->readListEntry(prefix + "Sizes");
+    TQValueList<int> sizes;
+    for (TQStringList::Iterator it = sl.begin(); it != sl.end(); ++it)
+      sizes.append((*it).toInt());
+    if (sizes.count() == kids.count())
+      sp->setSizes(sizes);
+
+    sp->show();
+    return sp;
+  }
+  return 0;
+}
+
+// Called (from main.cpp) after all sessions of a saved session were created,
+// each in its own tab.  Re-assembles the split views saved by saveProperties().
+void KonsoleApp::restoreViewLayout(TDEConfig* config)
+{
+  if (!config || !config->hasKey("numTabs"))
+    return;
+
+  int numTabs = config->readNumEntry("numTabs", 0);
+  TQPtrList<TESession> snapshot(sessions); // index == saved session index
+
+  for (int t = 0; t < numTabs; ++t) {
+    int nodeCount = config->readNumEntry(TQString("Tab%1_NodeCount").arg(t), 0);
+    if (nodeCount <= 1)
+      continue; // a single terminal, nothing to rebuild
+
+    TQValueList<int> used;
+    if (!validateViewTree(config, t, 0, nodeCount, (int)snapshot.count(), used))
+      continue;
+
+    TQPtrList<TQWidget> oldPages;
+    TQWidget* newRoot = newPane(tabwidget);
+    TQWidget* built = buildViewTree(config, t, 0, newRoot, snapshot, oldPages);
+    if (!built || oldPages.isEmpty()) {
+      delete newRoot;
+      continue;
+    }
+
+    // The merged tab takes the place (label, icon, colour) of the tab of
+    // the first terminal; the tabs of the other terminals disappear.
+    TQWidget* anchor = oldPages.first();
+    int idx = tabwidget->indexOf(anchor);
+    TQString label = tabwidget->tabLabel(anchor);
+    TQIconSet icon = tabwidget->tabIconSet(anchor);
+    TQColor color = tabwidget->tabColor(anchor);
+    bool wasCurrent = (tabwidget->currentPage() == anchor);
+    TEWidget* firstTe = findFirstTerminal(newRoot);
+
+    tabwidget->blockSignals(true);
+    tabwidget->insertTab(newRoot, icon, label, idx);
+    tabwidget->setTabColor(newRoot, color);
+    for (TQWidget* old = oldPages.first(); old; old = oldPages.next()) {
+      page2active.remove(old);
+      tabwidget->removePage(old);
+      delete old;
+    }
+    tabwidget->blockSignals(false);
+
+    TESession* firstSes = sessionForWidget(firstTe);
+    if (firstSes)
+      page2active.replace(newRoot, firstSes);
+    newRoot->show();
+    if (wasCurrent)
+      tabwidget->showPage(newRoot);
+  }
+
+  if (b_dynamicTabHide && tabwidget->count() == 1)
+    tabwidget->setTabBarHidden(true);
+  if (m_removeSessionButton)
+    m_removeSessionButton->setEnabled(tabwidget->count() > 1);
+}
+
+} // namespace Konsole
 
 #include "KonsoleApp.moc"

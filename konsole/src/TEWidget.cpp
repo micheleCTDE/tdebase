@@ -2081,6 +2081,13 @@ bool TEWidget::event( TQEvent *e )
 
 void TEWidget::frameChanged()
 {
+  // Without a frame there must be no spare rim around the terminal image
+  // either, otherwise a 1px border stays visible.
+  const int rim = (frameStyle() == TQFrame::NoFrame) ? 0 : 1;
+  if (rimX != rim || rimY != rim) {
+    rimX = rimY = rim;
+    calcGeometry();
+  }
   propagateSize();
   update();
 }

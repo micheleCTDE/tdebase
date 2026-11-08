@@ -98,6 +98,7 @@ Time to start a requirement list.
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <tdefiledialog.h>
 #include <kurlrequesterdlg.h>
@@ -288,6 +289,8 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,b_dynamicTabHide(false)
 ,b_autoResizeTabs(false)
 ,b_installBitmapFonts(false)
+,m_stackFrameStyle(-1)
+,m_stackLineWidth(0)
 ,b_framevis(true)
 ,b_metaAsAlt(false)
 ,b_realTransparency(false)
@@ -379,6 +382,7 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
     b_framevis=false;
     if (te) te->setFrameStyle( TQFrame::NoFrame );
   }
+  updateTabWidgetFrame();
   if (!scrollbaron) {
     n_scroll = TEWidget::SCRNONE;
     if (te) te->setScrollbarLocation(TEWidget::SCRNONE);
@@ -1023,8 +1027,56 @@ void KonsoleApp::makeTabWidget()
   }
 }
 
+// TQTabWidget keeps its pages in an internal TQWidgetStack ("tab pages") that
+// draws a panel frame of its own and reserves space for it, even when the tab
+// bar is hidden.  That is the dark gray border seen around the terminal when
+// "show frame" is off, so drop it (and its space) in that case.
+void KonsoleApp::updateTabWidgetFrame()
+{
+  if (!tabwidget)
+    return;
+  TQFrame* stack = dynamic_cast<TQFrame*>(tabwidget->child("tab pages", "TQFrame"));
+  if (!stack)
+    return;
+
+  if (m_stackFrameStyle < 0) {
+    m_stackFrameStyle = stack->frameStyle();
+    m_stackLineWidth  = stack->lineWidth();
+    // TQTabWidget restores its panel frame on its own (observed when a tab
+    // page is inserted), so watch the stack and re-apply our setting.
+    stack->installEventFilter(this);
+  }
+
+  const bool hide = !b_framevis || b_fullscreen;
+  if (hide) {
+    stack->setFrameStyle(TQFrame::NoFrame);
+    stack->setLineWidth(0);
+  } else {
+    stack->setFrameStyle(m_stackFrameStyle);
+    stack->setLineWidth(m_stackLineWidth);
+  }
+
+  // TQTabWidget::setUpLayout() is private; a resize event makes it re-run
+  // and pick up the new line width.
+  TQResizeEvent e(tabwidget->size(), tabwidget->size());
+  TQApplication::sendEvent(tabwidget, &e);
+  tabwidget->update();
+}
+
 bool KonsoleApp::eventFilter( TQObject *o, TQEvent *ev )
 {
+  // The tab widget's page stack got its panel frame back although the frame
+  // is switched off: remove it again (see updateTabWidgetFrame()).
+  if (tabwidget && o->parent() == tabwidget && o->name() &&
+      strcmp(o->name(), "tab pages") == 0 &&
+      (ev->type() == TQEvent::Paint || ev->type() == TQEvent::Show)) {
+    TQFrame* stack = dynamic_cast<TQFrame*>(o);
+    if (stack && (!b_framevis || b_fullscreen) &&
+        (stack->frameStyle() != TQFrame::NoFrame || stack->lineWidth() != 0))
+      updateTabWidgetFrame();
+    return false;
+  }
+
   if (o == m_newSessionButton)
   {
     // Popup the menu when the left mousebutton is pressed and the mouse
@@ -1753,6 +1805,7 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
        _te->setLineSpacing( config->readUnsignedNumEntry( "LineSpacing", 0 ) );
        _te->setBidiEnabled(b_bidiEnabled);
      }
+     updateTabWidgetFrame();
 
      monitorSilenceSeconds=config->readUnsignedNumEntry("SilenceSeconds", 10);
      for (TESession *ses = sessions.first(); ses; ses = sessions.next())
@@ -1941,7 +1994,25 @@ void KonsoleApp::pixmap_menu_activated(int item, TEWidget* tewidget)
 
 void KonsoleApp::slotSelectBell() {
   n_bell = selectBell->currentItem();
-  te->setBellMode(n_bell);
+
+  // The bell mode is a window-wide setting: apply it to the terminal of every
+  // session, i.e. to all panes of all tabs, not only to the focused one.
+  // (Otherwise the menu is re-synced from whichever pane gets focus next and
+  // jumps back to the old value.)
+  TQPtrListIterator<TESession> it(sessions);
+  for (; it.current(); ++it) {
+    TEWidget* w = it.current()->widget();
+    if (w)
+      w->setBellMode(n_bell);
+  }
+  if (te)
+    te->setBellMode(n_bell);
+
+  // Write it to the settings file right away.
+  TDEConfig* config = TDEGlobal::config();
+  config->setDesktopGroup();
+  config->writeEntry("bellmode", n_bell);
+  config->sync();
 }
 
 void KonsoleApp::slotSelectScrollbar() {
@@ -2480,6 +2551,7 @@ void KonsoleApp::updateFullScreen( bool on )
   }
   updateRMBMenu();
   te->setFrameStyle( b_framevis && !b_fullscreen ?(TQFrame::WinPanel|TQFrame::Sunken):TQFrame::NoFrame );
+  updateTabWidgetFrame();
 }
 
 /* --| sessions |------------------------------------------------------------ */

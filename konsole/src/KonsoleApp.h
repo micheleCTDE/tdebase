@@ -280,6 +280,7 @@ private:
   void readProperties(TDEConfig *config, const TQString &schema, bool globalConfigOnly);
   void applySettingsToGUI();
   void makeTabWidget();
+  void updateTabWidgetFrame();   // hide/restore the tab widget's page frame
   void makeBasicGUI();
   void runSession(TESession* s);
   void addSession(TESession* s);
@@ -483,6 +484,8 @@ private:
   bool        b_autoResizeTabs;
   bool        b_installBitmapFonts;
 
+  int         m_stackFrameStyle;   // original frame style of the tab widget's page stack (-1: not saved yet)
+  int         m_stackLineWidth;
   bool        b_framevis:1;
   bool        b_metaAsAlt:1;
   bool        b_realTransparency:1;

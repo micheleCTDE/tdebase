@@ -291,6 +291,7 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,b_installBitmapFonts(false)
 ,m_stackFrameStyle(-1)
 ,m_stackLineWidth(0)
+,m_fixingStackFrame(false)
 ,b_framevis(true)
 ,b_metaAsAlt(false)
 ,b_realTransparency(false)
@@ -1033,11 +1034,12 @@ void KonsoleApp::makeTabWidget()
 // "show frame" is off, so drop it (and its space) in that case.
 void KonsoleApp::updateTabWidgetFrame()
 {
-  if (!tabwidget)
+  if (!tabwidget || m_fixingStackFrame)
     return;
   TQFrame* stack = dynamic_cast<TQFrame*>(tabwidget->child("tab pages", "TQFrame"));
   if (!stack)
     return;
+  m_fixingStackFrame = true;
 
   if (m_stackFrameStyle < 0) {
     m_stackFrameStyle = stack->frameStyle();
@@ -1061,20 +1063,34 @@ void KonsoleApp::updateTabWidgetFrame()
   TQResizeEvent e(tabwidget->size(), tabwidget->size());
   TQApplication::sendEvent(tabwidget, &e);
   tabwidget->update();
+  m_fixingStackFrame = false;
 }
 
 bool KonsoleApp::eventFilter( TQObject *o, TQEvent *ev )
 {
   // The tab widget's page stack got its panel frame back although the frame
-  // is switched off: remove it again (see updateTabWidgetFrame()).
-  if (tabwidget && o->parent() == tabwidget && o->name() &&
-      strcmp(o->name(), "tab pages") == 0 &&
-      (ev->type() == TQEvent::Paint || ev->type() == TQEvent::Show)) {
-    TQFrame* stack = dynamic_cast<TQFrame*>(o);
-    if (stack && (!b_framevis || b_fullscreen) &&
-        (stack->frameStyle() != TQFrame::NoFrame || stack->lineWidth() != 0))
-      updateTabWidgetFrame();
-    return false;
+  // is switched off (TQTabWidget does that e.g. in showPage(), i.e. on every
+  // focus change between panes).  The restored frame shifts the stack and the
+  // panes in it by its width, so it has to be removed again at once, while
+  // the geometry changes are delivered (Move/Resize), before anything is
+  // painted - otherwise the window content would jump by the frame width.
+  if (tabwidget && !m_fixingStackFrame && o->name() &&
+      (!b_framevis || b_fullscreen)) {
+    const int t = ev->type();
+    bool relevant = false;
+    if (t == TQEvent::Move || t == TQEvent::Resize || t == TQEvent::Paint || t == TQEvent::Show) {
+      if (o->parent() == tabwidget && strcmp(o->name(), "tab pages") == 0)
+        relevant = true;                               // the page stack itself
+      else if (strcmp(o->name(), "konsole_pane") == 0 && o->parent() &&
+               o->parent()->parent() == tabwidget &&
+               o->parent()->name() && strcmp(o->parent()->name(), "tab pages") == 0)
+        relevant = true;                               // a tab page in the stack
+    }
+    if (relevant) {
+      TQFrame* stack = dynamic_cast<TQFrame*>(tabwidget->child("tab pages", "TQFrame"));
+      if (stack && (stack->frameStyle() != TQFrame::NoFrame || stack->lineWidth() != 0))
+        updateTabWidgetFrame();
+    }
   }
 
   if (o == m_newSessionButton)
@@ -5046,6 +5062,7 @@ TQWidget* KonsoleApp::newPane(TQWidget* parent)
   TQHBox* pane = new TQHBox(parent, "konsole_pane");
   pane->setSpacing(0);
   pane->setMargin(0);
+  pane->installEventFilter(this); // see eventFilter(): keeps the tab widget frame off
   return pane;
 }
 

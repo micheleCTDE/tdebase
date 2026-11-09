@@ -486,6 +486,7 @@ private:
 
   int         m_stackFrameStyle;   // original frame style of the tab widget's page stack (-1: not saved yet)
   int         m_stackLineWidth;
+  bool        m_fixingStackFrame;  // re-entrancy guard of updateTabWidgetFrame()
   bool        b_framevis:1;
   bool        b_metaAsAlt:1;
   bool        b_realTransparency:1;

@@ -82,6 +82,7 @@ Time to start a requirement list.
 
 #include <config.h>
 
+#include <tqtimer.h>
 #include <tqspinbox.h>
 #include <tqcheckbox.h>
 #include <tqimage.h>
@@ -282,6 +283,8 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,m_kbdFocusLock(false)
 ,m_nextTerminal(0)
 ,m_prevTerminal(0)
+,m_growPane(0)
+,m_shrinkPane(0)
 ,m_contextWidget(0)
 ,monitorSilenceSeconds(10)
 ,s_tdeconfigSchema("")
@@ -775,6 +778,9 @@ void KonsoleApp::makeGUI()
       splitMenu->insertSeparator();
       m_nextTerminal->plug(splitMenu);
       m_prevTerminal->plug(splitMenu);
+      splitMenu->insertSeparator();
+      m_growPane->plug(splitMenu);
+      m_shrinkPane->plug(splitMenu);
       m_rightButton->insertItem( i18n("Split &View"), splitMenu );
       m_rightButton->insertSeparator();
 
@@ -1066,6 +1072,40 @@ void KonsoleApp::updateTabWidgetFrame()
   m_fixingStackFrame = false;
 }
 
+// Window activation: with a "focus follows mouse" policy the pane under the
+// pointer must get the keyboard focus even if the pointer did not move.  Typical
+// case: another window was in front of Konsole and gets closed; the pointer is
+// now over a pane other than the focused one, but no Enter event arrives that
+// could change the focus (the Enter event that X sends when the other window
+// disappears comes before Konsole is the active window and is ignored).
+bool KonsoleApp::event( TQEvent *ev )
+{
+  bool r = TDEMainWindow::event(ev);
+  if (ev->type() == TQEvent::WindowActivate)
+    TQTimer::singleShot(0, this, TQ_SLOT(slotFocusPaneUnderPointer()));  // after TQt has set the focus
+  return r;
+}
+
+void KonsoleApp::slotFocusPaneUnderPointer()
+{
+  if (m_activating != 0 || !isActiveWindow() || !focusFollowsMouse())
+    return;
+  if (tqApp->activePopupWidget() || tqApp->activeModalWidget())
+    return;
+  // focus set by keyboard / split: the pointer has to move before hover counts
+  if (m_kbdFocusLock && TQCursor::pos() != m_kbdFocusPos)
+    m_kbdFocusLock = false;
+  if (m_kbdFocusLock)
+    return;
+
+  TQWidget* under = TQApplication::widgetAt(TQCursor::pos(), true);
+  TEWidget* w = 0;
+  for (TQWidget* p = under; p && !w; p = p->parentWidget())
+    w = dynamic_cast<TEWidget*>(p);
+  if (w && w->isVisible() && w->topLevelWidget() == this && tqApp->focusWidget() != w)
+    w->setFocus();   // the FocusIn handler activates its session
+}
+
 bool KonsoleApp::eventFilter( TQObject *o, TQEvent *ev )
 {
   // The tab widget's page stack got its panel frame back although the frame
@@ -1244,6 +1284,16 @@ void KonsoleApp::makeBasicGUI()
                                TQ_SLOT(slotNextTerminal()), m_shortcuts, "next_terminal");
   m_prevTerminal = new TDEAction(i18n("&Previous Terminal"), TQt::CTRL+TQt::SHIFT+TQt::Key_P, this,
                                TQ_SLOT(slotPrevTerminal()), m_shortcuts, "previous_terminal");
+
+  // Ctrl+Shift++ / Ctrl+Shift+-.  On many keyboard layouts '+' needs Shift
+  // (or Shift turns it into '*', '-' into '_'), so the shifted symbols are
+  // accepted as alternatives.
+  m_growPane = new TDEAction(i18n("&Increase Size"),
+                             TDEShortcut("Ctrl+Shift++;Ctrl+Shift+*;Ctrl+Shift+="), this,
+                             TQ_SLOT(slotGrowPane()), m_shortcuts, "grow_terminal");
+  m_shrinkPane = new TDEAction(i18n("&Decrease Size"),
+                               TDEShortcut("Ctrl+Shift+-;Ctrl+Shift+_"), this,
+                               TQ_SLOT(slotShrinkPane()), m_shortcuts, "shrink_terminal");
 
   m_clearTerminal = new TDEAction(i18n("C&lear Terminal"), 0, this,
                                 TQ_SLOT(slotClearTerminal()), m_shortcuts, "clear_terminal");
@@ -4952,6 +5002,114 @@ void KonsoleApp::focusTerminal(int direction)
     m_kbdFocusPos = TQCursor::pos();
     activateSession(ns);
   }
+}
+
+void KonsoleApp::slotGrowPane()
+{
+  resizePane(te, +1);
+}
+
+void KonsoleApp::slotShrinkPane()
+{
+  resizePane(te, -1);
+}
+
+// Make the terminal `current' one character cell wider/higher (direction > 0)
+// or narrower/lower (direction < 0) inside its splitter, and give/take the
+// same amount to/from its sibling.  The step is the font width for a
+// left|right split and the font height for a top/bottom split.  This is done by
+// moving the splitter handle.  Does nothing if the terminal is not split.
+void KonsoleApp::resizePane(TEWidget* current, int direction)
+{
+  if (!current || direction == 0)
+    return;
+  TQWidget* pane = current->parentWidget();
+  TQSplitter* sp = pane ? dynamic_cast<TQSplitter*>(pane->parentWidget()) : 0;
+  if (!sp)
+    return;
+
+  // the two panes of the splitter, in splitter order
+  TQWidget* panes[2] = { 0, 0 };
+  int n = 0;
+  const TQObjectList* ch = sp->children();
+  if (ch) {
+    TQObjectListIt it(*ch);
+    for (; it.current(); ++it) {
+      TQObject* o = it.current();
+      if (o->isWidgetType() && o->name() && strcmp(o->name(), "konsole_pane") == 0 && n < 2)
+        panes[n++] = static_cast<TQWidget*>(o);
+    }
+  }
+  if (n != 2)
+    return;
+  const int self  = (panes[0] == pane) ? 0 : 1;
+  if (panes[self] != pane)
+    return;
+  const int other = 1 - self;
+
+  TQValueList<int> sizes = sp->sizes();
+  if (sizes.count() != 2)
+    return;
+  int sz[2];
+  sz[0] = sizes[0];
+  sz[1] = sizes[1];
+
+  const bool horiz = (sp->orientation() == TQt::Horizontal);
+  int step = horiz ? current->fontWidth() : current->fontHeight();
+  if (step < 1)
+    step = 1;
+
+  // the pane that shrinks must keep its minimum size
+  const int shrinking = (direction > 0) ? other : self;
+  TQSize hint = panes[shrinking]->minimumSizeHint().expandedTo(panes[shrinking]->minimumSize());
+  const int minSize = horiz ? hint.width() : hint.height();
+  if (sz[shrinking] - step < minSize)
+    return;
+
+  // The visible handle between the two panes.  (The first widget of a TQSplitter
+  // has a handle too, but it is hidden.)
+  TQWidget* handle = 0;
+  if (ch) {
+    TQObjectListIt it(*ch);
+    for (; it.current(); ++it) {
+      TQObject* o = it.current();
+      if (!o->isWidgetType())
+        continue;
+      TQWidget* h = static_cast<TQWidget*>(o);
+      if (!h->isVisible() || h->width() <= 0 || h->height() <= 0)
+        continue;
+      if ((o->name() && strcmp(o->name(), "qt_splithandle") == 0) ||
+          strcmp(o->className(), "TQSplitterHandle") == 0) {
+        handle = h;
+        break;
+      }
+    }
+  }
+  if (!handle)
+    return;
+
+  // Move the divider exactly like a drag with the mouse does (press on the
+  // handle, move, release): TQSplitter then only moves/resizes the two
+  // neighbours, which is smooth.  Setting the sizes of the sub-terminals
+  // directly (TQSplitter::setSizes) re-lays out everything and flickers.
+  // The first pane grows when the handle moves right/down, the second pane
+  // when it moves left/up.
+  const int delta = ((direction > 0) ? step : -step) * ((self == 0) ? 1 : -1);
+  const TQPoint d = horiz ? TQPoint(delta, 0) : TQPoint(0, delta);
+  const TQPoint c(handle->width() / 2, handle->height() / 2);
+  const TQPoint g = handle->mapToGlobal(c);
+
+  // The divider moves under the pointer: do not let hover hand the focus to
+  // the other pane.
+  m_kbdFocusLock = true;
+  m_kbdFocusPos = TQCursor::pos();
+
+  TQMouseEvent press(TQEvent::MouseButtonPress, c, g, TQt::LeftButton, TQt::NoButton);
+  TQApplication::sendEvent(handle, &press);
+  TQMouseEvent move(TQEvent::MouseMove, c + d, g + d, TQt::NoButton, TQt::LeftButton);
+  TQApplication::sendEvent(handle, &move);
+  TQMouseEvent release(TQEvent::MouseButtonRelease, c + d, g + d, TQt::LeftButton, TQt::LeftButton);
+  TQApplication::sendEvent(handle, &release);
 }
 
 void KonsoleApp::slotNextTerminal()

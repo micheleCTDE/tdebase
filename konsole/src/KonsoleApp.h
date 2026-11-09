@@ -270,6 +270,9 @@ private slots:
   void slotSplitHorizontal();
   void slotNextTerminal();
   void slotPrevTerminal();
+  void slotFocusPaneUnderPointer();   // focus follows mouse without a mouse move
+  void slotGrowPane();     // Increase Size: current terminal bigger, sibling smaller
+  void slotShrinkPane();   // Decrease Size: current terminal smaller, sibling bigger
   void focusTerminal(int direction);
   bool focusFollowsMouse();   // TDE global focus policy (twinrc)
 private:
@@ -305,6 +308,7 @@ private:
                         const TQString &text, int index = -1);
   TQIconSet iconSetForSession(TESession *session) const;
 
+  bool event( TQEvent *ev );
   bool eventFilter( TQObject *o, TQEvent *e );
 
   void setMenuAcceleratos();
@@ -318,6 +322,7 @@ private:
   // page registered with the tab widget stays valid and splitter child order
   // always equals the visual order.
   void splitView(TEWidget* current, TQt::Orientation orient);
+  void resizePane(TEWidget* current, int direction);   // +1 / -1 font cell
   TESession* sessionForWidget(TEWidget* w) const;
   TQWidget* tabPage(TQWidget* w) const;           // tab page that contains w
   TESession* sessionForPage(TQWidget* page);       // active session of a page
@@ -432,6 +437,8 @@ private:
   long            m_focusPolicyRead;
   TDEAction       *m_nextTerminal;
   TDEAction       *m_prevTerminal;
+  TDEAction       *m_growPane;
+  TDEAction       *m_shrinkPane;
   TDEAction       *m_pasteClipboard;
   TDEAction       *m_pasteSelection;
   TDEAction       *m_clearTerminal;

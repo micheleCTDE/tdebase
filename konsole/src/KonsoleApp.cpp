@@ -1964,6 +1964,9 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
       for (TEWidget *_te = tes.first(); _te; _te = tes.next()) {
         if (_te->getScrollbarLocation() != n_scroll)
            _te->setScrollbarLocation(n_scroll);
+        // the bell mode is window-wide (see slotSelectBell()): all terminals,
+        // i.e. all panes of all tabs, not only the current one
+        _te->setBellMode(n_bell);
       }
    }
 

@@ -355,7 +355,7 @@ void Emulation::onKeyReleased( TQKeyEvent* ev )
   //   State: Before=0x0000/After=0x0800 Key: 0x1022 
   // Then h is presed --> the state does not contain the MetaButton anymore
   //   State: Before=0x0000/After=0x0000 Key: 0x0048
-  if (ev->key() == TQt::Key_Meta || !(ev->stateAfter() & TQt::MetaButton))
+  if (ev->key() == TQt::Key_Meta || !(ev->state() & TQt::MetaButton))
     m_metaIsPressed = false;
   
   doKeyReleased(ev);

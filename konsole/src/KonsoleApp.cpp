@@ -1685,6 +1685,13 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
       TQFont tmpFont = TDEGlobalSettings::fixedFont();
       defaultFont = config->readFontEntry("defaultfont", &tmpFont);
 
+      // reject fonts with corrupted/invalid metrics that would cause heap overflow
+      TQFontMetrics fm(defaultFont);
+      if (fm.height() < 2 || fm.maxWidth() < 2) {
+        kdDebug(1211) << "KonsoleApp: rejecting corrupted defaultfont from config" << endl;
+        defaultFont = tmpFont;
+      }
+
       //set the schema
       s_tdeconfigSchema=config->readEntry("schema");
       ColorSchema* sch = colors->find(schema.isEmpty() ? s_tdeconfigSchema : schema);

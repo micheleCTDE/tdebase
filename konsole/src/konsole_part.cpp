@@ -601,6 +601,13 @@ void konsolePart::readProperties()
   TQFont tmpFont = TDEGlobalSettings::fixedFont();
   defaultFont = config->readFontEntry("defaultfont", &tmpFont);
 
+  // reject fonts with corrupted/invalid metrics that would cause heap overflow
+  TQFontMetrics fm(defaultFont);
+  if (fm.height() < 2 || fm.maxWidth() < 2) {
+    kdDebug(1211) << "konsolePart: rejecting corrupted defaultfont from config" << endl;
+    defaultFont = tmpFont;
+  }
+
   TQString schema = config->readEntry("Schema");
 
   s_tdeconfigSchema=config->readEntry("schema");

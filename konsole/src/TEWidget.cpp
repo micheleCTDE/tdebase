@@ -297,11 +297,22 @@ void TEWidget::setVTFont(const TQFont& f)
 {
   TQFont font = f;
 
-  // the font must be small enough to allow at least one line and one character of text to fit 
+  // the font must be small enough to allow at least one line and one character of text to fit
   // on screen
   TQFontMetrics metrics(f);
   if ( metrics.height() < height() && metrics.maxWidth() < width() )
   {
+    // reject fonts that produce zero or negative metrics — they will cause
+    // integer overflow in calcGeometry() → makeImage() heap corruption
+    int fh = metrics.height();
+    int fw = metrics.maxWidth();
+    if (fh < 2 || fw < 2 || fh > 1000 || fw > 1000) {
+      kdDebug(1211) << "TEWidget::setVTFont: rejecting font with bad metrics height=" << fh << " width=" << fw << endl;
+      // fall back to a sane fixed-width font so the terminal is still usable
+      font.setFamily("fixed");
+      font.setPointSize(10);
+      kdDebug(1211) << "TEWidget::setVTFont: falling back to TDEGlobalSettings::fixedFont()" << endl;
+    }
     if (!s_antialias)
         font.setStyleStrategy( TQFont::NoAntialias );
     TQFrame::setFont(font);
@@ -2199,6 +2210,11 @@ void TEWidget::calcGeometry()
        columns=1;
      }
      lines = contentHeight / font_h;
+
+     if (lines<1) {
+       kdDebug(1211) << "TEWidget::calcGeometry: lines=" << lines << endl;
+       lines=1;
+     }
   }
 }
 
@@ -2208,6 +2224,18 @@ void TEWidget::makeImage()
   image_size=lines*columns;
   // We over-commit 1 character so that we can be more relaxed in dealing with
   // certain boundary conditions: image[image_size] is a valid but unused position
+  if (image_size <= 0) {
+    kdDebug(1211) << "TEWidget::makeImage: invalid image_size=" << image_size << ", columns=" << columns << ", lines=" << lines << endl;
+    // keep the invariant that image is always a valid allocation; downstream
+    // code dereferences it unconditionally (855, 1131, etc.) so we must not
+    // leave it NULL. A 1x1 buffer is the minimal safe state.
+    free(image);
+    lines = 1; columns = 1;
+    image_size = 1;
+    image = (Character*) malloc(2 * sizeof(Character));
+    clearImage();
+    return;
+  }
   image = (Character*) malloc((image_size+1)*sizeof(Character));
   clearImage();
 }

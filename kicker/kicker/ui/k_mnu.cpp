@@ -74,9 +74,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 const int PanelKMenu::searchLineID(23140 /*whatever*/);
 
 PanelKMenu::PanelKMenu()
-  : PanelServiceMenu(TQString::null, TQString::null, 0, "KMenu")
-  , bookmarkMenu(0)
-  , bookmarkOwner(0)
+  : PanelServiceMenu(TQString::null, TQString::null, nullptr, "KMenu")
+  , bookmarkMenu(nullptr)
+  , bookmarkOwner(nullptr)
   , displayRepaired(false)
 {
     static const TQCString dcopObjId("KMenu");
@@ -296,7 +296,7 @@ void PanelKMenu::initialize()
 		      
         insertItem(hbox, searchLineID, 0);
     } else {
-        searchEdit = NULL;
+        searchEdit = nullptr;
     }
 
     //TQToolTip::add(clearButton, i18n("Clear Search"));

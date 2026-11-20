@@ -430,7 +430,7 @@ public:
     * @param parent the parent widget
     * @param name the widget's name
     */
-    PanelPopupButton(TQWidget *parent=0, const char *name=0, bool forceStandardCursor = false);
+    PanelPopupButton(TQWidget *parent=nullptr, const char *name=nullptr, bool forceStandardCursor = false);
 
     /**
      * Sets the button's popup menu.

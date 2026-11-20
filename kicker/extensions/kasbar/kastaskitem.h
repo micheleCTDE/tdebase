@@ -111,7 +111,7 @@ protected:
      */
     virtual KasPopup *createPopup();
 
-    TQWidget *createTaskProps( TQObject *target, TQWidget *parent=0, bool recursive=true );
+    TQWidget *createTaskProps( TQObject *target, TQWidget *parent=nullptr, bool recursive=true );
     TQWidget *createX11Props( TQWidget *tabbed );
     TQWidget *createNETProps( TQWidget *tabbed );
 

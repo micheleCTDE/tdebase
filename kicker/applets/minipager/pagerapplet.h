@@ -50,7 +50,7 @@ class KMiniPager : public KPanelApplet
 
 public:
     KMiniPager(const TQString& configFile, Type t = Normal, int actions = 0,
-               TQWidget *parent = 0, const char *name = 0);
+               TQWidget *parent = nullptr, const char *name = nullptr);
 
     virtual ~KMiniPager();
 

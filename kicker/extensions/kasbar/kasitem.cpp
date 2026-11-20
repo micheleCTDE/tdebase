@@ -87,7 +87,7 @@ static const int KASITEM_CHECK_POPUP_DELAY = 500;
 
 KasItem::KasItem( KasBar *parent )
    : TQObject( parent ),
-     kas( parent ), popupTimer( 0 ), dragTimer( 0 ),
+     kas( parent ), popupTimer( nullptr ), dragTimer( nullptr ),
      title( i18n( "Kasbar" ) ),
      mouseOver( false ), activated( false ),
      customPopup( false ), lockPopup(false), groupItem( false ),
@@ -167,7 +167,7 @@ void KasItem::mouseEnter()
 {
    static const int POPUP_DELAY = 300;
 
-   if ( (!customPopup) && (popupTimer == 0) ) {
+   if (!customPopup && !popupTimer) {
       popupTimer = new TQTimer( this, "popupTimer" );
       connect( popupTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( showPopup() ) );
       popupTimer->start( POPUP_DELAY, true );
@@ -199,7 +199,7 @@ void KasItem::checkPopup()
     if ( !w ) {
 	if ( popupTimer ) {
 	    delete popupTimer;
-	    popupTimer = 0;
+	    popupTimer = nullptr;
 	}
 	if ( (!customPopup) && (!lockPopup) )
 	    hidePopup();
@@ -213,7 +213,7 @@ void KasItem::dragEnter()
 {
    static const int DRAG_SWITCH_DELAY = 1000;
 
-   if ( dragTimer == 0 ) {
+   if ( !dragTimer ) {
       dragTimer = new TQTimer( this, "dragTimer" );
       connect( dragTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( dragOverAction() ) );
       dragTimer->start( DRAG_SWITCH_DELAY, true );
@@ -227,7 +227,7 @@ void KasItem::mouseLeave()
 {
    if ( popupTimer ) {
       delete popupTimer;
-      popupTimer = 0;
+      popupTimer = nullptr;
    }
 
    mouseOver = false;
@@ -238,7 +238,7 @@ void KasItem::dragLeave()
 {
    if ( dragTimer ) {
       delete dragTimer;
-      dragTimer = 0;
+      dragTimer = nullptr;
    }
 
    mouseOver = false;
@@ -254,7 +254,7 @@ bool KasItem::isShowingPopup() const
 
 KasPopup *KasItem::createPopup()
 {
-    return 0;
+    return nullptr;
 }
 
 void KasItem::showPopup()

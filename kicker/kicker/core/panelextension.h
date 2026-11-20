@@ -44,7 +44,7 @@ class PanelExtension : public KPanelExtension, virtual public  DCOPObject
     K_DCOP
 
 public:
-    PanelExtension(const TQString& configFile, TQWidget *parent = 0, const char *name = 0);
+    PanelExtension(const TQString& configFile, TQWidget *parent = nullptr, const char *name = nullptr);
     virtual ~PanelExtension();
 
     TQPopupMenu* opMenu();

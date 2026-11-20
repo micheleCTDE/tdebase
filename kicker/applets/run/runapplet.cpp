@@ -92,7 +92,7 @@ RunApplet::RunApplet(const TQString& configFile, Type type, int actions,
 
     _filterData = new KURIFilterData();
 
-    _hbox = new TQHBox( 0, 0, (WFlags)(WStyle_Customize | WType_Popup) );
+    _hbox = new TQHBox( nullptr, nullptr, (WFlags)(WStyle_Customize | WType_Popup) );
     _hbox->setFixedSize(120, 22);
 }
 
@@ -223,7 +223,7 @@ void RunApplet::run_command(const TQString& command)
 
     // Nothing interesting. Quit!
     if ( cmd.isEmpty() ){
-	KMessageBox::sorry(0L, i18n("You have to enter a command to execute "
+	KMessageBox::sorry(nullptr, i18n("You have to enter a command to execute "
 				    "or a URL to be opened first."));
         focusNeeded = true;
 	goto hide;
@@ -234,7 +234,7 @@ void RunApplet::run_command(const TQString& command)
 	    if( !shutdown )
             {
                 // This i18n string is in kdesktop/desktop.cpp as well. Maybe we should DCOP to kdesktop instead ?
-		KMessageBox::error( 0, i18n("Unable to log out properly.\nThe session manager cannot "
+		KMessageBox::error( nullptr, i18n("Unable to log out properly.\nThe session manager cannot "
 					    "be contacted. You can try to force a shutdown by pressing "
 					    "Ctrl+Alt+Backspace. Note, however, that your current "
                                             "session will not be saved with a forced shutdown." ) );
@@ -265,7 +265,7 @@ void RunApplet::run_command(const TQString& command)
 		case KURIFilterData::UNKNOWN:
 		case KURIFilterData::ERROR:
 		default:
-		    KMessageBox::sorry( 0, i18n("<qt>The program name or command <b>%1</b>\n"
+		    KMessageBox::sorry( nullptr, i18n("<qt>The program name or command <b>%1</b>\n"
 						"cannot be found. Please correct the command\n"
 						"or URL and try again</qt>").arg( cmd ) );
 		    _input->removeFromHistory( _input->currentText() );
@@ -277,7 +277,7 @@ void RunApplet::run_command(const TQString& command)
 	goto hide;
     else
 	{
-	    KMessageBox::sorry( 0, i18n("<qt>Could not run <b>%1</b>.\nPlease correct"
+	    KMessageBox::sorry( nullptr, i18n("<qt>Could not run <b>%1</b>.\nPlease correct"
 					" the command or URL and try again.</qt>").arg( cmd ) );
 	    _input->removeFromHistory( _input->currentText() );
             focusNeeded = true;

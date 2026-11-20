@@ -40,14 +40,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 BrowserButton::BrowserButton( const TQString& icon, const TQString& startDir, TQWidget* parent )
     : PanelPopupButton( parent, "BrowserButton" )
-    , topMenu( 0 )
+    , topMenu( nullptr )
 {
     initialize( icon, startDir );
 }
 
 BrowserButton::BrowserButton( const TDEConfigGroup& config, TQWidget* parent )
     : PanelPopupButton( parent, "BrowserButton" )
-    , topMenu( 0 )
+    , topMenu( nullptr )
 {
     initialize( config.readEntry("Icon", "kdisknav"), config.readPathEntry("Path") );
 }

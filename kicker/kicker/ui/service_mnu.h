@@ -54,7 +54,7 @@ class TDE_EXPORT PanelServiceMenu : public KPanelMenu
 
 public:
     PanelServiceMenu(const TQString & label, const TQString & relPath,
-                     TQWidget* parent  = 0, const char* name = 0,
+                     TQWidget* parent  = nullptr, const char* name = nullptr,
                      bool addmenumode = false,
                      const TQString &insertInlineHeader = TQString::null);
 
@@ -89,7 +89,7 @@ protected slots:
 
 protected:
     void insertMenuItem(KService::Ptr & s, int nId, int nIndex = -1,
-                        const TQStringList *suppressGenericNames=0,
+                        const TQStringList *suppressGenericNames=nullptr,
                         const TQString &aliasname = TQString::null,
                         const TQString &label = TQString::null, const TQString &categoryIcon = TQString::null);
     virtual PanelServiceMenu * newSubMenu(const TQString & label,

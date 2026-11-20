@@ -55,7 +55,7 @@ class SystemTrayApplet : public KPanelApplet, public DCOPObject
 public:
 
     SystemTrayApplet(const TQString& configFile, Type t = Normal, int actions = 0,
-                     TQWidget *parent = 0, const char *name = 0);
+                     TQWidget *parent = nullptr, const char *name = nullptr);
     ~SystemTrayApplet();
 
     int widthForHeight(int h) const;
@@ -131,7 +131,7 @@ class TrayEmbed : public QXEmbed
 {
     TQ_OBJECT
 public:
-    TrayEmbed( bool kdeTray, TQWidget* parent = NULL );
+    TrayEmbed( bool kdeTray, TQWidget* parent = nullptr );
     ~TrayEmbed();
     bool kdeTray() const { return kde_tray; }
     void setBackground();

@@ -84,7 +84,7 @@ void PanelBrowserDialog::slotPathChanged( const TQString &_text )
 
 void PanelBrowserDialog::browse()
 {
-    TQString dir = KFileDialog::getExistingDirectory( pathInput->text(), 0, i18n( "Select Folder" ) );
+    TQString dir = KFileDialog::getExistingDirectory( pathInput->text(), nullptr, i18n( "Select Folder" ) );
     if ( !dir.isEmpty() ) {
         pathInput->setText( dir );
         KURL u;

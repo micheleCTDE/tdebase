@@ -38,7 +38,7 @@ class ExtensionProxy : public TQObject, DCOPObject
     TQ_OBJECT
 
 public:
-    ExtensionProxy(TQObject* parent, const char* name = 0);
+    ExtensionProxy(TQObject* parent, const char* name = nullptr);
     ~ExtensionProxy();
 
     void loadExtension(const TQCString& desktopFile, const TQCString& configFile);

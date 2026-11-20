@@ -42,7 +42,7 @@ class TDE_EXPORT TaskBarContainer : public TQFrame, public DCOPObject
     K_DCOP
 
 public:
-    TaskBarContainer( bool enableFrame, TQString configFileOverride = TQString::null, TQWidget* parent = 0, const char* name = 0 );
+    TaskBarContainer( bool enableFrame, TQString configFileOverride = TQString::null, TQWidget* parent = nullptr, const char* name = nullptr );
     ~TaskBarContainer();
 
     void orientationChange( Orientation );

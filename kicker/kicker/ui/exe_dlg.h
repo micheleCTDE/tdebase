@@ -34,7 +34,7 @@ public:
     PanelExeDialog(const TQString& title, const TQString& description,
                    const TQString &path, const TQString &pixmap=TQString::null,
                    const TQString &cmd=TQString::null, bool inTerm=false,
-                   TQWidget *parent=0, const char *name=0);
+                   TQWidget *parent=nullptr, const char *name=nullptr);
     TQString iconPath() const;
     TQString command() const;
     TQString commandLine() const;

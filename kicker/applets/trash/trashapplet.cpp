@@ -40,7 +40,7 @@ extern "C"
 }
 
 TrashApplet::TrashApplet(const TQString& configFile, Type type, int actions, TQWidget *parent, const char *name)
-	: KPanelApplet(configFile, type, actions, parent, name), mButton(0)
+	: KPanelApplet(configFile, type, actions, parent, name), mButton(nullptr)
 {
 	mButton = new TrashButton(this);
 

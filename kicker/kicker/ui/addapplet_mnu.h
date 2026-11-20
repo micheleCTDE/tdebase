@@ -36,7 +36,7 @@ class PanelAddAppletMenu : public TQPopupMenu
     TQ_OBJECT
 
 public:
-    PanelAddAppletMenu(ContainerArea *cArea, TQWidget *parent=0, const char *name=0);
+    PanelAddAppletMenu(ContainerArea *cArea, TQWidget *parent=nullptr, const char *name=nullptr);
 
 protected slots:
     virtual void slotExec(int id);

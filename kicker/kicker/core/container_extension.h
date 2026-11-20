@@ -59,11 +59,11 @@ public:
 
     ExtensionContainer(const AppletInfo& info,
                        const TQString& extensionId,
-                       TQWidget *parent = 0);
+                       TQWidget *parent = nullptr);
     ExtensionContainer(KPanelExtension* extension,
                        const AppletInfo& info,
                        const TQString& extensionId,
-                       TQWidget *parent = 0);
+                       TQWidget *parent = nullptr);
     virtual ~ExtensionContainer();
 
     virtual TQSize sizeHint(KPanelExtension::Position, const TQSize &maxSize) const;

@@ -201,9 +201,9 @@ static int used_size( TQLabel *label, int oldsize )
 }
 
 KMenu::KMenu()
-  : KMenuBase(0, "SUSE::Kickoff::KMenu")
-  , m_sloppyTimer(0, "KNewMenu::sloppyTimer"), m_mediaFreeTimer(0, "KNewMenu::mediaFreeTimer"),
-    m_iconName(TQString()),  m_orientation(UnDetermined), m_search_plugin( 0 )
+  : KMenuBase(nullptr, "SUSE::Kickoff::KMenu")
+  , m_sloppyTimer(nullptr, "KNewMenu::sloppyTimer"), m_mediaFreeTimer(nullptr, "KNewMenu::mediaFreeTimer"),
+    m_iconName(TQString()),  m_orientation(UnDetermined), m_search_plugin( nullptr )
 {
     setMouseTracking(true);
     connect(&m_sloppyTimer, TQ_SIGNAL(timeout()), TQ_SLOT(slotSloppyTimeout()));
@@ -428,9 +428,9 @@ KMenu::KMenu()
 
     static_cast<KLineEdit*>(m_kcommand->lineEdit())->setClickMessage(i18n( "Applications, Contacts and Documents" ) );
 
-    bookmarkManager = 0;
-    m_addressBook = 0;
-    m_popupMenu = 0;
+    bookmarkManager = nullptr;
+    m_addressBook = nullptr;
+    m_popupMenu = nullptr;
 
     main_border_tl.load( locate("data", "kicker/pics/main_corner_tl.png" ) );
     main_border_tr.load( locate("data", "kicker/pics/main_corner_tr.png" ) );
@@ -469,7 +469,7 @@ KMenu::~KMenu()
 bool KMenu::eventFilter ( TQObject * receiver, TQEvent* e)
 {
 //kdDebug() << "eventFilter receiver=" << receiver->name() << "  type=" << e->type() << endl;
-    TQWidget* raiseWidget = 0;
+    TQWidget* raiseWidget = nullptr;
     TQRect raiseRect;
 
     if (e->type() ==  TQEvent::KeyPress ||
@@ -718,7 +718,7 @@ void KMenu::slotSloppyTimeout()
         {
             m_stacker->raiseWidget(m_sloppyWidget);
 
-            m_sloppyWidget = 0;
+            m_sloppyWidget = nullptr;
             m_sloppySource = TQRect();
             m_sloppyRegion = TQRegion();
             m_sloppySourceClicked = false;
@@ -1129,7 +1129,7 @@ void KMenu::fillMenu(KServiceGroup::Ptr&
                     if ( e1->isType( KST_KService ) )
                     {
                         KService::Ptr s(static_cast<KService *>(e1));
-                        view->insertMenuItem(s, id++, -1, 0);
+                        view->insertMenuItem(s, id++, -1, nullptr);
                         continue;
                     }
                 }
@@ -1156,7 +1156,7 @@ void KMenu::fillMenu(KServiceGroup::Ptr&
                 }
 #endif
 
-                fillMenu( rootElement, listElement, g->relPath(), 0, id );
+                fillMenu( rootElement, listElement, g->relPath(), nullptr, id );
                 continue;
             }
 
@@ -1816,7 +1816,7 @@ void KMenu::hide()
 
     if (m_popupMenu) {
         m_popupMenu->deleteLater();
-        m_popupMenu=0;
+        m_popupMenu=nullptr;
     }
     m_mediaFreeTimer.stop();
 
@@ -2037,7 +2037,7 @@ void KMenu::createNewProgramList(TQString relPath)
     for(; it != list.end(); ++it) {
 	KSycocaEntry *e = *it;
 
-	if(e != 0) {
+	if(e) {
 		if(e->isType(KST_KServiceGroup)) {
 			KServiceGroup::Ptr g(static_cast<KServiceGroup *>(e));
 			if(!g->noDisplay())
@@ -2097,7 +2097,7 @@ void KMenu::searchProgramList(TQString relPath)
     for(; it != list.end(); ++it) {
 	KSycocaEntry *e = *it;
 
-	if(e != 0) {
+	if(e) {
 		if(e->isType(KST_KServiceGroup)) {
 			KServiceGroup::Ptr g(static_cast<KServiceGroup *>(e));
 			if(!g->noDisplay())
@@ -2156,7 +2156,7 @@ void KMenu::searchProgramList(TQString relPath)
 
         			HitMenuItem *hit_item = new HitMenuItem (firstLine, secondLine,
                                 s->desktopEntryPath(), TQString(), 0, APPS, s->icon(), score);
-        			if (hit_item == NULL)
+        			if (!hit_item)
 					continue;
 
 				hit_item->service = s;
@@ -2211,7 +2211,7 @@ void KMenu::initSearch()
       if (service) {
         int errCode = 0;
         m_search_plugin = KParts::ComponentFactory::createInstanceFromService<KickoffSearch::Plugin>
-            ( service, m_search_plugin_interface, 0, TQStringList(), &errCode);
+            ( service, m_search_plugin_interface, nullptr, TQStringList(), &errCode);
       }
     }
 }
@@ -2340,7 +2340,7 @@ void KMenu::doQuery (bool return_pressed)
 
     // reset search results
     HitMenuItem *hit_item;
-    while ((hit_item = m_current_menu_items.take ()) != NULL) {
+    while ((hit_item = m_current_menu_items.take ()) != nullptr) {
         //kndDebug () << " (" << hit_item->id << "," << hit_item->category << ")" << endl;
         delete hit_item;
     }
@@ -2571,7 +2571,7 @@ void KMenu::updateCategoryTitles()
 	if (max_category_id [i] == base_category_id [i])
 	    continue;
 
-        KMenuItemSeparator *sep = 0;
+        KMenuItemSeparator *sep = nullptr;
 
 	// if nothing was in this category before but now there is
 	if (! already_added [i]) {
@@ -2603,7 +2603,7 @@ void KMenu::updateCategoryTitles()
         }
     }
     delete[] already_added;
-    already_added = 0;
+    already_added = nullptr;
 }
 
 TQString KMenu::iconForHitMenuItem(HitMenuItem *hit_item)
@@ -2635,7 +2635,7 @@ void KMenu::slotStartService(KService::Ptr ptr)
 
     addToHistory();
     TDEApplication::startServiceByDesktopPath(ptr->desktopEntryPath(),
-                                            TQStringList(), 0, 0, 0, "", true);
+                                            TQStringList(), nullptr, nullptr, nullptr, "", true);
     updateRecentlyUsedApps(ptr);
 }
 
@@ -2747,7 +2747,7 @@ void KMenu::slotStartURL(const TQString& u)
             *proc << "tomboy";
             *proc << "--open-note" << u;
             if (!proc->start())
-               KMessageBox::error(0,i18n("Could not start Tomboy."));
+               KMessageBox::error(nullptr,i18n("Could not start Tomboy."));
             return;
         }
         else if (u.startsWith("knotes:/") ) {
@@ -2893,7 +2893,7 @@ void KMenu::slotContextMenuRequested( TQListViewItem * item, const TQPoint & pos
             TDEActionCollection act(this);
 
             KonqPopupMenu * konqPopupMenu = new KonqPopupMenu( KonqBookmarkManager::self(), _items,
-                                                   kurl, act, (KNewMenu*)NULL, this,
+                                                   kurl, act, (KNewMenu*)nullptr, this,
                                                    item->isLocalFile() ? KonqPopupMenu::ShowProperties : KonqPopupMenu::NoFlags,
                                                    KParts::BrowserExtension::DefaultPopupItems );
 
@@ -2929,7 +2929,7 @@ void KMenu::slotContextMenuRequested( TQListViewItem * item, const TQPoint & pos
     }
 
     delete m_popupMenu;
-    m_popupMenu = 0;
+    m_popupMenu = nullptr;
 }
 
 void KMenu::slotContextMenu(int selected)
@@ -3279,7 +3279,7 @@ int KMenu::getHitMenuItemPosition ( HitMenuItem *hit_item)
     TQPtrListIterator<HitMenuItem> it (m_current_menu_items);
     const HitMenuItem *cur_item;
     int pos = 0;
-    while ((cur_item = it.current ()) != NULL) {
+    while ((cur_item = it.current ()) != nullptr) {
 	++it;
 	if ((cur_item->category!=hit_item->category || !cur_item->display_name.isEmpty()) && (*hit_item) < (*cur_item))
 	    break;
@@ -3294,7 +3294,7 @@ bool KMenu::checkUriInMenu( const KURL &uri)
 {
     TQPtrListIterator<HitMenuItem> it (m_current_menu_items);
     const HitMenuItem *cur_item;
-    while ((cur_item = it.current ()) != NULL) {
+    while ((cur_item = it.current ()) != nullptr) {
 	++it;
 	if (cur_item->uri == uri )
 	    return true;
@@ -3599,7 +3599,7 @@ bool KMenu::ensureServiceRunning(const TQString & service)
 void KMenu::slotFavDropped(TQDropEvent * ev, TQListViewItem *after )
 {
     TQStringList favs = KickerSettings::favorites();
-    KMenuItem *newItem = 0;
+    KMenuItem *newItem = nullptr;
 
     if (KMenuItemDrag::canDecode(ev))
     {
@@ -3702,7 +3702,7 @@ void KMenu::slotFavDropped(TQDropEvent * ev, TQListViewItem *after )
         else
             newItem->moveItem( after );
         KickerSettings::setFavorites(favs);
-        slotFavoritesMoved( newItem, 0, after );
+        slotFavoritesMoved( newItem, nullptr, after );
     }
     m_stacker->raiseWidget(m_favoriteView);
 }

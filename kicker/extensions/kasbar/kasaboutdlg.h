@@ -66,7 +66,7 @@ class KasAboutDialog : public KDialogBase
    TQ_OBJECT
 
 public:
-   KasAboutDialog( TQWidget *parent=0 );
+   KasAboutDialog( TQWidget *parent=nullptr );
    ~KasAboutDialog();
 
    void addAuthorsPage();

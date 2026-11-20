@@ -89,7 +89,7 @@ class TDE_EXPORT KasTasker : public KasBar
 
 public:
     /** Create a KasTasker widget. */
-    KasTasker( TQt::Orientation o, TQWidget* parent = 0, const char* name = 0, WFlags f = 0 );
+    KasTasker( TQt::Orientation o, TQWidget* parent = nullptr, const char* name = nullptr, WFlags f = 0 );
 
     /**
      * Create a KasTasker widget that is slaved to another KasTasker. The
@@ -97,7 +97,7 @@ public:
      * not connect to the signals of the TaskManager.
      */
     KasTasker( TQt::Orientation o, KasTasker *master,
-	       TQWidget *parent=0, const char *name=0, WFlags f=0 );
+	       TQWidget *parent=nullptr, const char *name=nullptr, WFlags f=0 );
 
     /** Cleans up. */
     virtual ~KasTasker();
@@ -105,7 +105,7 @@ public:
     /** Factory method that returns the default menu for items in the bar. */
     virtual TDEPopupMenu *contextMenu();
 
-    virtual KasTasker *createChildBar( TQt::Orientation o, TQWidget *parent, const char *name=0 );
+    virtual KasTasker *createChildBar( TQt::Orientation o, TQWidget *parent, const char *name=nullptr );
 
     /**
      * Returns true if this is the top KasTasker. Note that it is possible for

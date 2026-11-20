@@ -29,7 +29,7 @@ public:
   void setOwnIcon( bool enable ) { ownIcon = enable; }
   void setDefaultTip( const TQString &tip ) { tooltip = tip; }
   bool hasTargetWindow() const { return (win != 0); }
-  bool hasRunningClient() const { return (client != 0); }
+  bool hasRunningClient() const { return client != nullptr; }
   const TQString &errorMsg() const { return errStr; }
 
   bool start();

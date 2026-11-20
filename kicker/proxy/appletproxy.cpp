@@ -62,9 +62,9 @@ KPanelApplet::Position directionToPosition( int d )
 
 static TDECmdLineOptions options[] =
 {
-  { "+desktopfile", I18N_NOOP("The applet's desktop file"), 0 },
-  { "configfile <file>", I18N_NOOP("The config file to be used"), 0 },
-  { "callbackid <id>", I18N_NOOP("DCOP callback id of the applet container"), 0 },
+  { "+desktopfile", I18N_NOOP("The applet's desktop file"), nullptr },
+  { "configfile <file>", I18N_NOOP("The config file to be used"), nullptr },
+  { "callbackid <id>", I18N_NOOP("DCOP callback id of the applet container"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -76,8 +76,8 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
                           , TDEAboutData::License_BSD
                           , "(c) 2000, The KDE Developers");
     TDECmdLineArgs::init(argc, argv, &aboutData );
-    aboutData.addAuthor("Matthias Elter",0, "elter@kde.org");
-    aboutData.addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
+    aboutData.addAuthor("Matthias Elter",nullptr, "elter@kde.org");
+    aboutData.addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
     TDEApplication::addCmdLineOptions();
     TDECmdLineArgs::addCmdLineOptions(options); // Add our own options.
 
@@ -88,7 +88,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
 				     "kicker/applets");
 
     // setup proxy object
-    AppletProxy proxy(0, "appletproxywidget");
+    AppletProxy proxy(nullptr, "appletproxywidget");
 
     // parse cmdline args
     TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();
@@ -122,21 +122,21 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
 AppletProxy::AppletProxy(TQObject* parent, const char* name)
   : TQObject(parent, name)
   , DCOPObject("AppletProxy")
-  , _info(0)
-  , _applet(0)
+  , _info(nullptr)
+  , _applet(nullptr)
 {
     // try to attach to DCOP server
     if (!tdeApp->dcopClient()->attach()) {
 	kdError() << "Failed to attach to DCOP server." << endl;
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            i18n("The applet proxy could not be started due to DCOP communication problems."),
                            i18n("Applet Loading Error"));
 	exit(0);
     }
 
-    if (tdeApp->dcopClient()->registerAs("applet_proxy", true) == 0) {
+    if (!tdeApp->dcopClient()->registerAs("applet_proxy", true)) {
 	kdError() << "Failed to register at DCOP server." << endl;
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            i18n("The applet proxy could not be started due to DCOP registration problems."),
                            i18n("Applet Loading Error"));
 	exit(0);
@@ -169,7 +169,7 @@ void AppletProxy::loadApplet(const TQString& desktopFile, const TQString& config
     // does the config file exist?
     if (df.isNull() || !file.exists()) {
 	kdError() << "Failed to locate applet desktop file: " << desktopFile << endl;
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            i18n("The applet proxy could not load the applet information from %1.").arg(desktopFile), 
                            i18n("Applet Loading Error"));
 	exit(0);
@@ -190,7 +190,7 @@ void AppletProxy::loadApplet(const TQString& desktopFile, const TQString& config
     if (!_applet)
     {
 	kdError() << "Failed to load applet: " << _info->library() << endl;
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            i18n("The applet %1 could not be loaded via the applet proxy.").arg(_info->name()), 
                            i18n("Applet Loading Error"));
 	exit(0);
@@ -211,7 +211,7 @@ KPanelApplet* AppletProxy::loadApplet(const AppletInfo& info)
     {
         kdWarning() << "cannot open applet: " << info.library()
                     << " because of " << loader->lastErrorMessage() << endl;
-        return 0;
+        return nullptr;
     }
 
     KPanelApplet* (*init_ptr)(TQWidget *, const TQString&);
@@ -220,10 +220,10 @@ KPanelApplet* AppletProxy::loadApplet(const AppletInfo& info)
     if (!init_ptr)
     {
         kdWarning() << info.library() << " is not a kicker plugin!" << endl;
-        return 0;
+        return nullptr;
     }
 
-    return init_ptr(0, info.configFile());
+    return init_ptr(nullptr, info.configFile());
 }
 
 void AppletProxy::repaintApplet(TQWidget* widget) 
@@ -292,7 +292,7 @@ void AppletProxy::dock(const TQCString& callbackID)
 			 data, replyType, replyData ) )
         {
             kdError() << "Failed to dock into the panel." << endl;
-            KMessageBox::error(0,
+            KMessageBox::error(nullptr,
                                i18n("The applet proxy could not dock into the panel due to DCOP communication problems."),
                                i18n("Applet Loading Error"));
             exit(0);
@@ -317,11 +317,11 @@ void AppletProxy::dock(const TQCString& callbackID)
     else
     {
         kdError() << "Failed to dock into the panel." << endl;
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            i18n("The applet proxy could not dock into the panel."),
                            i18n("Applet Loading Error"));
         delete _applet;
-        _applet = 0;
+        _applet = nullptr;
 
         exit(0);
     }
@@ -386,7 +386,7 @@ bool AppletProxy::process(const TQCString &fun, const TQByteArray &data,
     else if ( fun == "removedFromPanel()" )
 	{
             delete _applet;
-            _applet = 0;
+            _applet = nullptr;
             exit(0);
 	    return true;
 	}

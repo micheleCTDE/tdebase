@@ -39,7 +39,7 @@ class KlipperPopup : public TDEPopupMenu
     TQ_OBJECT
 
 public:
-    KlipperPopup( History* history, TQWidget* parent=0, const char* name=0 );
+    KlipperPopup( History* history, TQWidget* parent=nullptr, const char* name=nullptr );
     ~KlipperPopup();
     void plugAction( TDEAction* action );
 

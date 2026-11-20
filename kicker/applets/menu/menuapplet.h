@@ -197,7 +197,7 @@ public:
      * @param desktop true if @p mainwindow is the desktop
      */
     MenuEmbed( WId mainwindow, bool desktop,
-                TQWidget* parent = NULL, const char* name = NULL );
+                TQWidget* parent = nullptr, const char* name = nullptr );
     
     void setBackground();
     
@@ -236,9 +236,9 @@ private:
 inline
 bool Applet::isDisabled() const
 {
-    assert( ( selection == NULL && selection_watcher != NULL )
-        || ( selection != NULL && selection_watcher == NULL ));
-    return selection == NULL;
+    assert( ( !selection && selection_watcher )
+        || ( selection && !selection_watcher ));
+    return !selection;
 }
 
 inline

@@ -76,7 +76,7 @@ class KasResources : public TQObject
     TQ_OBJECT
 
 public:
-    KasResources( KasBar *parent, const char *name=0 );
+    KasResources( KasBar *parent, const char *name=nullptr );
     virtual ~KasResources();
 
     TQColor labelPenColor() const    { return labelPenColor_; }

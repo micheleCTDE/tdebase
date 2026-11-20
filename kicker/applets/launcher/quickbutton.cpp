@@ -57,7 +57,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 QuickURL::QuickURL(const TQString &u)
 {  DEBUGSTR<<"QuickURL::QuickURL("<<u<<")"<<endl<<flush;
-   KService::Ptr _service=0;
+   KService::Ptr _service=nullptr;
    _menuId = u;
    if (_menuId == "SPECIAL_BUTTON__SHOW_DESKTOP") {
        m_name = i18n("Show Desktop");
@@ -97,7 +97,7 @@ QuickURL::QuickURL(const TQString &u)
       if (!_service->isValid()) {
          DEBUGSTR << "QuickURL: _service is not valid"<<endl<<flush;
          // _service is a TDEShared pointer, don't try to delete it!
-         _service = 0;
+         _service = nullptr;
       } else {
          DEBUGSTR << "QuickURL: _service='"<<_service<<"' _service->desktopEntryPath()="<<_service->desktopEntryPath()<<endl<<flush;
          if (_kurl.path().length() == 0)

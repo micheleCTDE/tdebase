@@ -36,13 +36,13 @@ class PanelMenuItemInfo
 {
     public:
         PanelMenuItemInfo()
-            : m_recvr(0), m_id(-1) {}
+            : m_recvr(nullptr), m_id(-1) {}
 
         PanelMenuItemInfo(const TQString& iconName, const TQString& visibleName, const TQObject* recvr, const TQCString& slot, int id = -1)
             : m_icon(iconName), m_name(visibleName), m_slot(slot), m_recvr(recvr), m_id(id) {}
 
         PanelMenuItemInfo(const TQString& iconName, const TQString& visibleName, int id = -1)
-            : m_icon(iconName), m_name(visibleName), m_recvr(0), m_id(id) {}
+            : m_icon(iconName), m_name(visibleName), m_recvr(nullptr), m_id(id) {}
 
         PanelMenuItemInfo(const PanelMenuItemInfo& c)
             : m_icon(c.m_icon), m_name(c.m_name), m_slot(c.m_slot), m_recvr(c.m_recvr), m_id(c.m_id) {}

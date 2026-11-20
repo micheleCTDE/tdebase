@@ -44,14 +44,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 AddAppletVisualFeedback::AddAppletVisualFeedback(AppletWidget* widget,
                                                  const TQWidget* target,
                                                  KPanelApplet::Direction direction)
-    : TQWidget(0, "animtt", WX11BypassWM),
+    : TQWidget(nullptr, "animtt", WX11BypassWM),
       m_target(target),
       m_direction(direction),
       m_icon(*widget->itemPixmap->pixmap()),
-      m_richText(0),
+      m_richText(nullptr),
       m_dissolveDelta(-1),
       m_frames(1),
-      m_moveTimer(0, "m_moveTimer"),
+      m_moveTimer(nullptr, "m_moveTimer"),
       m_dirty(false)
 {
     setFocusPolicy(TQWidget::NoFocus);

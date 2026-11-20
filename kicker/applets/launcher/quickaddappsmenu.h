@@ -31,8 +31,8 @@ s
 class QuickAddAppsMenu: public PanelServiceMenu {
    TQ_OBJECT
 public:
-   QuickAddAppsMenu(const TQString &label, const TQString &relPath, TQWidget *target, TQWidget *parent=0, const char *name=0, const TQString &sender=TQString(""));
-   QuickAddAppsMenu(TQWidget *target, TQWidget *parent=0, const TQString &sender=TQString(""), const char *name=0);
+   QuickAddAppsMenu(const TQString &label, const TQString &relPath, TQWidget *target, TQWidget *parent=nullptr, const char *name=nullptr, const TQString &sender=TQString(""));
+   QuickAddAppsMenu(TQWidget *target, TQWidget *parent=nullptr, const TQString &sender=TQString(""), const char *name=nullptr);
 signals:
    void addAppBefore(TQString,TQString);
 protected slots:

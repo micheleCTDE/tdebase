@@ -39,7 +39,7 @@
 
 #include <X11/Xlib.h>
 
-KickerConfig *KickerConfig::m_self = 0;
+KickerConfig *KickerConfig::m_self = nullptr;
 static KStaticDeleter<KickerConfig> staticKickerConfigDeleter;
 
 KickerConfig *KickerConfig::the()
@@ -357,14 +357,14 @@ TDEAboutData *KickerConfig::aboutData()
     TDEAboutData *about
           = new TDEAboutData(I18N_NOOP("kcmkicker"),
                            I18N_NOOP("TDE Panel Control Module"),
-                           0, 0, TDEAboutData::License_GPL,
+                           nullptr, nullptr, TDEAboutData::License_GPL,
                            I18N_NOOP("(c) 2009 - 2014 Timothy Pearson\n"
                                      "(c) 1999 - 2001 Matthias Elter\n"
                                      "(c) 2002 - 2003 Aaron J. Seigo"));
 
-    about->addAuthor("Timothy Pearson", 0, "kb9vqf@pearsoncomputing.net");
-    about->addAuthor("Aaron J. Seigo", 0, "aseigo@kde.org");
-    about->addAuthor("Matthias Elter", 0, "elter@kde.org");
+    about->addAuthor("Timothy Pearson", nullptr, "kb9vqf@pearsoncomputing.net");
+    about->addAuthor("Aaron J. Seigo", nullptr, "aseigo@kde.org");
+    about->addAuthor("Matthias Elter", nullptr, "elter@kde.org");
 
     return about;
 }

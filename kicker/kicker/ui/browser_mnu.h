@@ -34,7 +34,7 @@ class PanelBrowserMenu : public KPanelMenu
     TQ_OBJECT
 
 public:
-    PanelBrowserMenu(TQString path, TQWidget *parent = 0, const char *name = 0, int startid = 0);
+    PanelBrowserMenu(TQString path, TQWidget *parent = nullptr, const char *name = nullptr, int startid = 0);
   ~PanelBrowserMenu();
 
     void append(const TQPixmap &pixmap, const TQString &title, const TQString &filename, bool mimecheck);

@@ -36,7 +36,7 @@
 
 class Validator : public TQValidator {
   public:
-    Validator( TQObject *parent ) : TQValidator( parent, 0 ) {}
+    Validator( TQObject *parent ) : TQValidator( parent, nullptr ) {}
     ~Validator() {}
     virtual TQValidator::State validate( TQString &, int & ) const { return TQValidator::Acceptable; }
 };
@@ -136,11 +136,11 @@ void KateSessionMenu::slotExec( int id )
     TQString name = KInputDialog::getText( i18n("Session Name"),
                                           i18n("Please enter a name for the new session"),
                                           TQString::null,
-                                          &ok, 0, 0, new Validator( m_parent ) );
+                                          &ok, nullptr, nullptr, new Validator( m_parent ) );
     if ( ! ok )
       return;
 
-    if ( name.isEmpty() && KMessageBox::questionYesNo( 0,
+    if ( name.isEmpty() && KMessageBox::questionYesNo( nullptr,
                           i18n("An unnamed session will not be saved automatically. "
                                "Do you want to create such a session?"),
                           i18n("Create anonymous session?"),
@@ -149,7 +149,7 @@ void KateSessionMenu::slotExec( int id )
       return;
 
     if ( m_sessions.contains( name ) &&
-         KMessageBox::warningYesNo( 0,
+         KMessageBox::warningYesNo( nullptr,
                                     i18n("You allready have a session named %1. Do you want to open that session?").arg( name ),
                                     i18n("Session exists") ) == KMessageBox::No )
       return;

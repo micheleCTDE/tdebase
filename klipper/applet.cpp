@@ -95,7 +95,7 @@ void KlipperApplet::help()
 
 void KlipperApplet::about()
 {
-    TDEAboutApplication about(this, 0);
+    TDEAboutApplication about(this, nullptr);
     about.exec();
 }
 
@@ -124,10 +124,10 @@ void KlipperAppletWidget::init()
 KlipperAppletWidget::~KlipperAppletWidget()
 {
     delete s_dcop;
-    s_dcop = 0;
+    s_dcop = nullptr;
 }
 
-DCOPClient* KlipperAppletWidget::s_dcop = 0;
+DCOPClient* KlipperAppletWidget::s_dcop = nullptr;
 
 // this is just to make klipper process think we're TDEUniqueApplication
 // (AKA ugly hack)

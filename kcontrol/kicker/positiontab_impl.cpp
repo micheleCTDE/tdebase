@@ -52,9 +52,9 @@ extern const int margin = 1;
 
 PositionTab::PositionTab(TQWidget *parent, const char* name)
   : PositionTabBase(parent, name),
-    m_pretendPanel(0),
-    m_desktopPreview(0),
-    m_panelInfo(0),
+    m_pretendPanel(nullptr),
+    m_desktopPreview(nullptr),
+    m_panelInfo(nullptr),
     m_panelPos(PosBottom),
     m_panelAlign(AlignLeft)
 {
@@ -164,7 +164,7 @@ PositionTab::~PositionTab()
 
 void PositionTab::load()
 {
-    m_panelInfo = 0;
+    m_panelInfo = nullptr;
     KickerConfig::the()->populateExtensionInfoList(m_panelList);
     m_panelsGroupBox->setHidden(m_panelList->count() < 2);
 
@@ -647,7 +647,7 @@ void PositionTab::extensionChanged(const TQString& configPath)
     ExtensionInfo* extension = (KickerConfig::the()->extensionsInfo())[m_panelList->currentItem()];
     if (extension && extension->_configPath == configPath)
     {
-        m_panelInfo = 0;
+        m_panelInfo = nullptr;
         switchPanel(m_panelList->currentItem());
     }
 }
@@ -687,7 +687,7 @@ void PositionTab::showIdentify()
     for(int s=0; s < TQApplication::desktop()->numScreens();s++)
     {
 
-        TQLabel *screenLabel = new TQLabel(0,"Screen Identify", (WFlags)(WDestructiveClose | WStyle_Customize | WX11BypassWM) );
+        TQLabel *screenLabel = new TQLabel(nullptr,"Screen Identify", (WFlags)(WDestructiveClose | WStyle_Customize | WX11BypassWM) );
 
         TQFont identifyFont(TDEGlobalSettings::generalFont());
         identifyFont.setPixelSize(100);

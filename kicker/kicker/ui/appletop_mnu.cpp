@@ -57,8 +57,8 @@ PanelAppletOpMenu::PanelAppletOpMenu(int actions, TQPopupMenu *opMenu, const TQP
         // we look for a container area to see if we can add containers
         // this is part of the kiosk support in kicker, allowing
         // one to block users from adding new containers
-        ContainerArea* area = 0;
-        TQObject* findTheArea = parent ? parent->parent() : 0;
+        ContainerArea* area = nullptr;
+        TQObject* findTheArea = parent ? parent->parent() : nullptr;
         while (findTheArea)
         {
             area = dynamic_cast<ContainerArea*>(findTheArea);
@@ -102,7 +102,7 @@ PanelAppletOpMenu::PanelAppletOpMenu(int actions, TQPopupMenu *opMenu, const TQP
         TQPixmap iconPix(tdeApp->iconLoader()->loadIcon(icon,
                                                      TDEIcon::Small, 0,
                                                      TDEIcon::DefaultState,
-                                                     0, true));
+                                                     nullptr, true));
         insertItem(iconPix, i18n("&About %1").arg( titleText ), About);
         needSeparator = !(actions & KPanelApplet::Help);
     }

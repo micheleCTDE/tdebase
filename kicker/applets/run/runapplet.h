@@ -39,7 +39,7 @@ class RunApplet : public KPanelApplet
 
 public:
     RunApplet(const TQString& configFile, Type t = Stretch, int actions = 0,
-	      TQWidget *parent = 0, const char *name = 0);
+	      TQWidget *parent = nullptr, const char *name = nullptr);
     virtual ~RunApplet();
 
     int widthForHeight(int height) const;

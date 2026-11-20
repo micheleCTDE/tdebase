@@ -60,7 +60,7 @@ MenuInfo::MenuInfo(const TQString& desktopFile)
 KPanelMenu* MenuInfo::load(TQWidget *parent, const char *name)
 {
     if (library_.isEmpty())
-        return 0;
+        return nullptr;
 
     return KParts::ComponentFactory::createInstanceFromLibrary<KPanelMenu>(
                TQFile::encodeName( library_ ),

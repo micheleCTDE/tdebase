@@ -40,7 +40,7 @@ class KMiniPagerButton : public TQButton, public KickerTip::Client
     TQ_OBJECT
 public:
     KMiniPagerButton(int desk, bool useViewports, const TQPoint& viewport,
-            KMiniPager *parent=0, const char *name=0);
+            KMiniPager *parent=nullptr, const char *name=nullptr);
     ~KMiniPagerButton();
 
     int desktop() { return m_desktop; }

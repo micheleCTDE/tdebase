@@ -70,7 +70,7 @@ class AdvancedWidget : public TQVBox
     TQ_OBJECT
 
 public:
-    AdvancedWidget( TQWidget *parent = 0L, const char *name = 0L );
+    AdvancedWidget( TQWidget *parent = nullptr, const char *name = nullptr );
     ~AdvancedWidget();
 
     void setWMClasses( const TQStringList& items );
@@ -235,7 +235,7 @@ class ListView : public TDEListView
 public:
     ListView( ConfigDialog* configWidget, TQWidget *parent, const char *name )
 	: TDEListView( parent, name ), _configWidget( configWidget ),
-          _regExpEditor(0L) {}
+          _regExpEditor(nullptr) {}
     // TQListView has a weird idea of a sizeHint...
     virtual TQSize sizeHint () const {
 	int w = minimumSizeHint().width();

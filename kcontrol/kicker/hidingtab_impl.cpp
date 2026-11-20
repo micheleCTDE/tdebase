@@ -35,7 +35,7 @@
 
 HidingTab::HidingTab(TQWidget *parent, const char* name)
   : HidingTabBase(parent, name),
-    m_panelInfo(0)
+    m_panelInfo(nullptr)
 {
     // connections
     connect(m_manual,TQ_SIGNAL(toggled(bool)), TQ_SIGNAL(changed()));

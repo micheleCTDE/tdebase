@@ -16,7 +16,7 @@ class Lockout : public KPanelApplet
 
 public:
     Lockout( const TQString& configFile,
-	     TQWidget *parent = 0, const char *name = 0 );
+	     TQWidget *parent = nullptr, const char *name = nullptr );
     ~Lockout();
 
     int widthForHeight(int height) const;

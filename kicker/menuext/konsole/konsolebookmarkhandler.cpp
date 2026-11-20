@@ -19,7 +19,7 @@ KonsoleBookmarkHandler::KonsoleBookmarkHandler( KonsoleMenu *konsoleMenu, bool )
     : TQObject( konsoleMenu, "KonsoleBookmarkHandler" ),
       KBookmarkOwner(),
       m_konsoleMenu( konsoleMenu ),
-      m_importStream( 0L )
+      m_importStream( nullptr )
 {
     m_menu = new TDEPopupMenu( konsoleMenu, "bookmark menu" );
 
@@ -41,7 +41,7 @@ KonsoleBookmarkHandler::KonsoleBookmarkHandler( KonsoleMenu *konsoleMenu, bool )
     connect( manager, TQ_SIGNAL( changed(const TQString &, const TQString &) ),
              TQ_SLOT( slotBookmarksChanged(const TQString &, const TQString &) ) );
     m_bookmarkMenu = new KonsoleBookmarkMenu( manager, this, m_menu,
-                             NULL, false, /*Not toplevel*/
+                             nullptr, false, /*Not toplevel*/
 			     false /*No 'Add Bookmark'*/ );
 }
 
@@ -75,7 +75,7 @@ void KonsoleBookmarkHandler::importOldBookmarks( const TQString& path,
     *m_importStream << "</xbel>";
 
     file.close();
-    m_importStream = 0L;
+    m_importStream = nullptr;
 }
 
 void KonsoleBookmarkHandler::slotNewBookmark( const TQString& /*text*/,

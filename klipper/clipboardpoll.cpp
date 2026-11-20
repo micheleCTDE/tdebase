@@ -191,16 +191,16 @@ void ClipboardPoll::updateQtOwnership( SelectionData& data )
     int format;
     unsigned long nitems;
     unsigned long after;
-    unsigned char* prop = NULL;
+    unsigned char* prop = nullptr;
     if( XGetWindowProperty( tqt_xdisplay(), tqt_xrootwin( 0 ), data.sentinel_atom, 0, 2, False,
         XA_WINDOW, &type, &format, &nitems, &after, &prop ) != Success
-        || type != XA_WINDOW || format != 32 || nitems != 2 || prop == NULL )
+        || type != XA_WINDOW || format != 32 || nitems != 2 || !prop )
     {
 #ifdef REALLY_NOISY_KLIPPER_
         kdDebug() << "UPDATEQT BAD PROPERTY" << endl;
 #endif
         data.owner_is_qt = false;
-        if( prop != NULL )
+        if( prop )
             XFree( prop );
         return;
     }
@@ -298,15 +298,15 @@ bool ClipboardPoll::changedTimestamp( SelectionData& data, const XEvent& ev )
     int format;
     unsigned long nitems;
     unsigned long after;
-    unsigned char* prop = NULL;
+    unsigned char* prop = nullptr;
     if( XGetWindowProperty( tqt_xdisplay(), winId(), ev.xselection.property, 0, 1, False,
         AnyPropertyType, &type, &format, &nitems, &after, &prop ) != Success
-        || format != 32 || nitems != 1 || prop == NULL )
+        || format != 32 || nitems != 1 || !prop )
     {
 #ifdef NOISY_KLIPPER_
         kdDebug() << "BAD PROPERTY:" << ( data.atom == XA_PRIMARY ) << endl;
 #endif
-        if( prop != NULL )
+        if( prop )
             XFree( prop );
         return true;
     }

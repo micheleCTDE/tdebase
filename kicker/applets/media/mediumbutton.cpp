@@ -45,7 +45,7 @@
 #include <konq_drag.h>
 
 MediumButton::MediumButton(TQWidget *parent, const KFileItem &fileItem)
-	: PanelPopupButton(parent), mActions(this, this), mFileItem(fileItem), mOpenTimer(0,
+	: PanelPopupButton(parent), mActions(this, this), mFileItem(fileItem), mOpenTimer(nullptr,
                 "MediumButton::mOpenTimer")
 {
     TDEAction *a = KStdAction::paste(this, TQ_SLOT(slotPaste()),
@@ -76,7 +76,7 @@ MediumButton::MediumButton(TQWidget *parent, const KFileItem &fileItem)
 MediumButton::~MediumButton()
 {
 	TQPopupMenu *menu = static_cast<TQPopupMenu*>(popup());
-	setPopup(0);
+	setPopup(nullptr);
 	delete menu;
 }
 
@@ -107,8 +107,8 @@ void MediumButton::initPopup()
 	KParts::BrowserExtension::PopupFlags bef =
 		  KParts::BrowserExtension::DefaultPopupItems;
 
-	KonqPopupMenu *new_popup = new KonqPopupMenu(0L, items,
-	                                   KURL("media:/"), mActions, 0L,
+	KonqPopupMenu *new_popup = new KonqPopupMenu(nullptr, items,
+	                                   KURL("media:/"), mActions, nullptr,
 	                                   this, kpf, bef);
 	TDEPopupTitle *title = new TDEPopupTitle(new_popup);
 	title->setTitle(mFileItem.text());
@@ -117,7 +117,7 @@ void MediumButton::initPopup()
 
 	setPopup(new_popup);
 
-	if (old_popup!=0L) delete old_popup;
+	if (old_popup) delete old_popup;
 }
 
 void MediumButton::refreshType()

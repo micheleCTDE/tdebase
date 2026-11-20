@@ -196,7 +196,7 @@ TQString copyDesktopFile(const KURL& url)
    TQString file = newDesktopFile(url);
    KURL dest;
    dest.setPath(file);
-   TDEIO::NetAccess::upload(url.path(), dest, 0);
+   TDEIO::NetAccess::upload(url.path(), dest, nullptr);
    return file;
 }
 
@@ -424,14 +424,14 @@ TQIconSet menuIconSet(const TQString& icon)
                                                          TDEIcon::Small,
                                                          0,
                                                          TDEIcon::DefaultState,
-                                                         0,
+                                                         nullptr,
                                                          true);
 
             TQPixmap active = TDEGlobal::iconLoader()->loadIcon(icon,
                                                          TDEIcon::Small,
                                                          0,
                                                          TDEIcon::ActiveState,
-                                                         0,
+                                                         nullptr,
                                                          true);
 
             // make sure they are not larger than 20x20

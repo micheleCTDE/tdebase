@@ -55,7 +55,7 @@ class TaskbarConfig : public TDECModule
     TQ_OBJECT
 
 public:
-    TaskbarConfig(TQWidget *parent = 0, const char* name = 0,
+    TaskbarConfig(TQWidget *parent = nullptr, const char* name = nullptr,
                   const TQStringList &list = TQStringList());
     ~TaskbarConfig();
 

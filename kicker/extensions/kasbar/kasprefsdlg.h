@@ -75,7 +75,7 @@ class KasPrefsDialog : public KDialogBase
    TQ_OBJECT
 
 public:
-   KasPrefsDialog( KasTasker *kas, TQWidget *parent=0 );
+   KasPrefsDialog( KasTasker *kas, TQWidget *parent=nullptr );
    ~KasPrefsDialog();
 
    void addLookPage();

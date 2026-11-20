@@ -42,7 +42,7 @@ class KickerClientMenu : public TQPopupMenu, DCOPObject
 {
     TQ_OBJECT
 public:
-    KickerClientMenu( TQWidget *parent=0, const char *name=0);
+    KickerClientMenu( TQWidget *parent=nullptr, const char *name=nullptr);
     ~KickerClientMenu();
 
     // dcop exported

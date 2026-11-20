@@ -36,7 +36,7 @@ TrashButton::TrashButton(TQWidget *parent)
 	  mFileItem(KFileItem::Unknown, KFileItem::Unknown, "trash:/")
 {
 	TDEIO::UDSEntry entry;
-	TDEIO::NetAccess::stat("trash:/", entry, 0L);
+	TDEIO::NetAccess::stat("trash:/", entry, nullptr);
 	mFileItem.assign(KFileItem(entry, "trash:/"));
 
 	TDEAction *a = KStdAction::paste(this, TQ_SLOT(slotPaste()),
@@ -90,8 +90,8 @@ void TrashButton::initPopup()
 	KParts::BrowserExtension::PopupFlags bef =
 		  KParts::BrowserExtension::DefaultPopupItems;
 
-	KonqPopupMenu *new_popup = new KonqPopupMenu(0L, items,
-	                                   KURL("trash:/"), mActions, 0L,
+	KonqPopupMenu *new_popup = new KonqPopupMenu(nullptr, items,
+	                                   KURL("trash:/"), mActions, nullptr,
 	                                   this, kpf, bef);
 	TDEPopupTitle *title = new TDEPopupTitle(new_popup);
 	title->setTitle(i18n("Trash"));
@@ -100,7 +100,7 @@ void TrashButton::initPopup()
 
 	setPopup(new_popup);
 
-	if (old_popup!=0L) delete old_popup;
+	if (old_popup) delete old_popup;
 }
 
 // Activate this code only if we find a way to have both an
@@ -124,7 +124,7 @@ void TrashButton::dragEnterEvent(TQDragEnterEvent* e)
 
 void TrashButton::dropEvent(TQDropEvent *e)
 {
-	KonqOperations::doDrop(0L, mFileItem.url(), e, this);
+	KonqOperations::doDrop(nullptr, mFileItem.url(), e, this);
 }
 
 TQString TrashButton::tileName()

@@ -78,10 +78,10 @@ static const int ENORMOUS_EXTENT = 148;
 
 KasBar::KasBar( Orientation o, TQWidget *parent, const char *name, WFlags f )
    : TQWidget( parent, name, f ),
-     master_(0),
+     master_(nullptr),
      orient( o ),
      direction_( o == TQt::Horizontal ? TQBoxLayout::LeftToRight : TQBoxLayout::TopToBottom ),
-     itemUnderMouse_( 0 ),
+     itemUnderMouse_( nullptr ),
      boxesPerLine_(10), // Temp value
      inDrag( false ),
      detached( false ),
@@ -90,12 +90,12 @@ KasBar::KasBar( Orientation o, TQWidget *parent, const char *name, WFlags f )
      itemExtent_( MEDIUM_EXTENT ),
      paintInactiveFrame_( true ),
      transparent_( false ),
-     rootPix( 0 ),
+     rootPix( nullptr ),
      enableTint_( false ),
      tintAmount_( 0.1 ), 
      tintColour_( colorGroup().mid() ),
      useMask_( true ),
-     res(0)
+     res(nullptr)
 {
     setBackgroundMode( NoBackground );
     items.setAutoDelete( true );
@@ -110,7 +110,7 @@ KasBar::KasBar( Orientation o, KasBar *master, TQWidget *parent, const char *nam
      master_(master),
      orient( o ),
      direction_( o == TQt::Horizontal ? TQBoxLayout::LeftToRight : TQBoxLayout::TopToBottom ),
-     itemUnderMouse_( 0 ),
+     itemUnderMouse_( nullptr ),
      boxesPerLine_(10), // Temp value
      inDrag( false ),
      detached( false ),
@@ -119,12 +119,12 @@ KasBar::KasBar( Orientation o, KasBar *master, TQWidget *parent, const char *nam
      itemExtent_( MEDIUM_EXTENT ),
      paintInactiveFrame_( true ),
      transparent_( false ),
-     rootPix( 0 ),
+     rootPix( nullptr ),
      enableTint_( false ),
      tintAmount_( 0.1 ), 
      tintColour_( colorGroup().mid() ),
      useMask_( true ),
-     res(0)
+     res(nullptr)
 {
     setBackgroundMode( NoBackground );
     items.setAutoDelete( true );
@@ -233,7 +233,7 @@ void KasBar::setTransparent( bool enable )
 
        rootPix->stop();
        delete rootPix;
-       rootPix = 0;
+       rootPix = nullptr;
    }
 
    emit configChanged();
@@ -515,14 +515,14 @@ void KasBar::remove( KasItem *i )
    items.remove( i );
 
    if ( i == itemUnderMouse_ )
-      itemUnderMouse_ = 0;
+      itemUnderMouse_ = nullptr;
    updateLayout();
 }
 
 void KasBar::clear()
 {
    items.clear();
-   itemUnderMouse_ = 0;
+   itemUnderMouse_ = nullptr;
    updateLayout();
 }
 
@@ -674,7 +674,7 @@ KasItem* KasBar::itemAt(const TQPoint &p)
 	   return i;
    }
 
-   return 0;
+   return nullptr;
 }
 
 void KasBar::setBackground( const TQPixmap &newBg )

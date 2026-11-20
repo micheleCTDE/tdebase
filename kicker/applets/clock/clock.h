@@ -69,10 +69,10 @@ class SettingsWidgetImp : public SettingsWidget
     TQ_OBJECT
     
     public:
-        SettingsWidgetImp(Prefs *p=0,
-                Zone *z=0,
-                TQWidget* parent=0,
-                const char* name=0,
+        SettingsWidgetImp(Prefs *p=nullptr,
+                Zone *z=nullptr,
+                TQWidget* parent=nullptr,
+                const char* name=nullptr,
                 WFlags fl=0);
     public slots:
         void OkApply();
@@ -88,9 +88,9 @@ class TDEConfigDialogSingle : public TDEConfigDialog
     
     public:
         TDEConfigDialogSingle(Zone *zone,
-                TQWidget *parent=0,
-                const char *name=0,
-                Prefs *prefs=0,
+                TQWidget *parent=nullptr,
+                const char *name=nullptr,
+                Prefs *prefs=nullptr,
                 KDialogBase::DialogType dialogType = KDialogBase::IconList,
                 bool modal=false);
     
@@ -142,7 +142,7 @@ class PlainClock : public TQLabel, public ClockWidget
     TQ_OBJECT
 
     public:
-        PlainClock(ClockApplet *applet, Prefs *prefs, TQWidget *parent=0, const char *name=0);
+        PlainClock(ClockApplet *applet, Prefs *prefs, TQWidget *parent=nullptr, const char *name=nullptr);
         
         TQWidget* widget()    { return this; }
         int preferedWidthForHeight(int h) const;
@@ -165,7 +165,7 @@ class DigitalClock : public TQLCDNumber, public ClockWidget
     TQ_OBJECT
 
     public:
-        DigitalClock(ClockApplet *applet, Prefs *prefs, TQWidget *parent=0, const char *name=0);
+        DigitalClock(ClockApplet *applet, Prefs *prefs, TQWidget *parent=nullptr, const char *name=nullptr);
         ~DigitalClock();
     
         TQWidget* widget()    { return this; }
@@ -192,7 +192,7 @@ class AnalogClock : public TQFrame, public ClockWidget
     TQ_OBJECT
 
     public:
-        AnalogClock(ClockApplet *applet, Prefs *prefs, TQWidget *parent=0, const char *name=0);
+        AnalogClock(ClockApplet *applet, Prefs *prefs, TQWidget *parent=nullptr, const char *name=nullptr);
         ~AnalogClock();
     
         TQWidget* widget()                        { return this; }
@@ -219,7 +219,7 @@ class FuzzyClock : public TQFrame, public ClockWidget
     TQ_OBJECT
 
     public:
-        FuzzyClock(ClockApplet *applet, Prefs* prefs, TQWidget *parent=0, const char *name=0);
+        FuzzyClock(ClockApplet *applet, Prefs* prefs, TQWidget *parent=nullptr, const char *name=nullptr);
         
         TQWidget* widget()    { return this; }
         int preferedWidthForHeight(int h) const;
@@ -267,7 +267,7 @@ class ClockApplet : public KPanelApplet, public KickerTip::Client, public DCOPOb
 
     public:
         ClockApplet(const TQString& configFile, Type t = Normal, int actions = 0,
-                    TQWidget *parent = 0, const char *name = 0);
+                    TQWidget *parent = nullptr, const char *name = nullptr);
         ~ClockApplet();
         
         int widthForHeight(int h) const;

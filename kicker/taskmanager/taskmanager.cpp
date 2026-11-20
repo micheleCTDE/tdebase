@@ -42,7 +42,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "taskmanager.h"
 #include "taskmanager.moc"
 
-TaskManager* TaskManager::m_self = 0;
+TaskManager* TaskManager::m_self = nullptr;
 static KStaticDeleter<TaskManager> staticTaskManagerDeleter;
 uint TaskManager::m_xCompositeEnabled = 0;
 
@@ -57,8 +57,8 @@ TaskManager* TaskManager::the()
 
 TaskManager::TaskManager()
     : TQObject(),
-      _active(0),
-      _startup_info(0),
+      _active(nullptr),
+      _startup_info(nullptr),
       m_winModule(new TWinModule()),
       m_trackGeometry(false)
 {
@@ -226,14 +226,14 @@ Task::Ptr TaskManager::findTask(WId w)
         }
     }
 
-    return 0;
+    return nullptr;
 }
 
 Task::Ptr TaskManager::findTask(int desktop, const TQPoint& p)
 {
     TQValueList<WId> list = winModule()->stackingOrder();
 
-    Task::Ptr task = 0;
+    Task::Ptr task = nullptr;
     int currentIndex = -1;
     Task::Dict::iterator itEnd = m_tasksByWId.end();
     for (Task::Dict::iterator it = m_tasksByWId.begin(); it != itEnd; ++it)
@@ -344,7 +344,7 @@ void TaskManager::windowRemoved(WId w)
 
         if (t == _active)
         {
-            _active = 0;
+            _active = nullptr;
         }
 
         //kdDebug() << "TM: Task for WId " << w << " removed." << endl;
@@ -464,7 +464,7 @@ void TaskManager::activeWindowChanged(WId w )
     if (!t) {
         if (_active) {
             _active->setActive(false);
-            _active = 0;
+            _active = nullptr;
         }
     }
     else {
@@ -506,7 +506,7 @@ void TaskManager::killStartup( const TDEStartupInfoId& id )
 {
     Startup::List::iterator sIt = _startups.begin();
     Startup::List::iterator itEnd = _startups.end();
-    Startup::Ptr s = 0;
+    Startup::Ptr s = nullptr;
     for (; sIt != itEnd; ++sIt)
     {
         if ((*sIt)->id() == id)
@@ -634,7 +634,7 @@ Task::Task(WId win, TQObject *parent, const char *name)
                                                     TDEIcon::Small,
                                                     TDEIcon::Small,
                                                     TDEIcon::DefaultState,
-                                                    0, true);
+                                                    nullptr, true);
     }
 
     // load xapp icon
@@ -715,7 +715,7 @@ void Task::refreshIcon()
                                                     TDEIcon::Small,
                                                     TDEIcon::Small,
                                                     TDEIcon::DefaultState,
-                                                    0, true);
+                                                    nullptr, true);
     }
 
     // load xapp icon
@@ -957,7 +957,7 @@ TQPixmap Task::bestIcon( int size, bool &isStaticIcon )
                             TDEIcon::NoGroup,
                             size,
                             TDEIcon::DefaultState,
-                            0L,
+                            nullptr,
                             true );
         isStaticIcon = true;
       }
@@ -1408,7 +1408,7 @@ TQPixmap Task::thumbnail(int maxDimension)
     }};
 
     XRenderSetPictureTransform(dpy, picture, &transformation);
-    XRenderSetPictureFilter(dpy, picture, FilterBest, 0, 0);
+    XRenderSetPictureFilter(dpy, picture, FilterBest, nullptr, 0);
 
     XRenderComposite(TQPaintDevice::x11AppDisplay(),
                      PictOpOver, // we're filtering, alpha values are probable

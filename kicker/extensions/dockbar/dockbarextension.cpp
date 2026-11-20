@@ -56,7 +56,7 @@ DockBarExtension::DockBarExtension(const TQString& configFile, Type type,
 				   int actions, TQWidget *parent, const char *name)
   : KPanelExtension(configFile, type, actions, parent, name)
 {
-    dragging_container = 0;
+    dragging_container = nullptr;
     twin_module = new TWinModule(this);
     connect( twin_module, TQ_SIGNAL( windowAdded(WId) ), TQ_SLOT( windowAdded(WId) ) );
     setMinimumSize(DockContainer::sz(), DockContainer::sz());
@@ -105,7 +105,7 @@ void DockBarExtension::windowAdded(WId win)
     // try to read wm hints
     WId resIconwin = 0;
     XWMHints *wmhints = XGetWMHints(tqt_xdisplay(), win);
-    if (0 != wmhints) { // we managed to read wm hints
+    if (wmhints) { // we managed to read wm hints
 	// read IconWindowHint
         bool is_valid = false;
         /* a good dockapp set the icon hint and the state hint,
@@ -185,7 +185,7 @@ void DockBarExtension::layoutContainers()
 void DockBarExtension::embedWindow(WId win, TQString command, TQString resName, TQString resClass)
 {
     if (win == 0) return; 
-    DockContainer* container = 0;
+    DockContainer* container = nullptr;
     bool ncmd = false;
    
     for (DockContainer::Vector::const_iterator it = containers.constBegin();
@@ -203,7 +203,7 @@ void DockBarExtension::embedWindow(WId win, TQString command, TQString resName, 
         }
     }
     
-    if (container == 0) {
+    if (!container) {
 	TQString cmd = command.isNull() ? resClass : command;
 	if (TDEStandardDirs::findExe(KShell::splitArgs(cmd).front()).isEmpty())
 	    ncmd = true;
@@ -324,7 +324,7 @@ void DockBarExtension::loadContainerConfig()
         }
     }
     if (!fail_list.isEmpty())
-        KMessageBox::queuedMessageBox(0, KMessageBox::Information, i18n("The following dockbar applets could not be started: %1").arg(fail_list.join(", ")), i18n("kicker: information"), 0);
+        KMessageBox::queuedMessageBox(nullptr, KMessageBox::Information, i18n("The following dockbar applets could not be started: %1").arg(fail_list.join(", ")), i18n("kicker: information"), 0);
     saveContainerConfig();
 }
 
@@ -359,7 +359,7 @@ void DockBarExtension::mouseReleaseEvent(TQMouseEvent *e ) {
     if (dragging_container) {  
         releaseMouse();
         original_container->embed(dragging_container->embeddedWinId());
-        delete dragging_container; dragging_container = 0;
+        delete dragging_container; dragging_container = nullptr;
         layoutContainers();
         saveContainerConfig();
     }
@@ -367,17 +367,17 @@ void DockBarExtension::mouseReleaseEvent(TQMouseEvent *e ) {
 
 void DockBarExtension::mouseMoveEvent(TQMouseEvent *e) {
     if (! (e->state() & TQt::LeftButton) ) return;
-    if (dragging_container == 0) {
+    if (!dragging_container) {
         // Check whether the user has moved far enough.
         int delay = TQApplication::startDragDistance();
         if ( (mclic_pos - e->pos()).manhattanLength() > delay ) {
             int pos = findContainerAtPoint(e->pos());
-            original_container = 0;
+            original_container = nullptr;
             if (pos > -1) {
                 original_container = containers.at(pos);
                 mclic_dock_pos = e->pos() - original_container->pos();
                 dragged_container_original_pos = pos;
-                dragging_container = new DockContainer(original_container->command(), 0, original_container->resName(), original_container->resClass(), true);
+                dragging_container = new DockContainer(original_container->command(), nullptr, original_container->resName(), original_container->resClass(), true);
                 dragging_container->show();
                 dragging_container->embed(original_container->embeddedWinId());
                 grabMouse();

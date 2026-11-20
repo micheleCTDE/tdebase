@@ -87,7 +87,7 @@ KMenuItem::~KMenuItem()
 {
     ItemView *listview = dynamic_cast<ItemView*>( listView() );
     if ( listview && listview->m_lastOne == this) {
-      listview->m_lastOne = 0;
+      listview->m_lastOne = nullptr;
       listview->m_old_contentY = -1;
     }
 }
@@ -105,7 +105,7 @@ static int pixelSize( double pixelSize, TQPaintDevice *w )
 void KMenuItem::init()
 {
     setMultiLinesEnabled(true);
-    m_s = 0;
+    m_s = nullptr;
     m_path = TQString();
     m_icon = TQString();
     m_menuPath = TQString();
@@ -139,7 +139,7 @@ void KMenuItem::setDescription(const TQString& txt)
 void KMenuItem::setIcon(const TQString& icon, int size)
 {
     m_icon = icon;
-    TQPixmap pixmap = TDEGlobal::iconLoader()->loadIcon(icon, TDEIcon::Panel, size, TDEIcon::DefaultState, 0L, true);
+    TQPixmap pixmap = TDEGlobal::iconLoader()->loadIcon(icon, TDEIcon::Panel, size, TDEIcon::DefaultState, nullptr, true);
     if (!pixmap.isNull()) {
         TQListViewItem::setPixmap(0, pixmap);
     }
@@ -621,7 +621,7 @@ void ItemViewTip::maybeTip( const TQPoint &pos )
 // --------------------------------------------------------------------------
 
 ItemView::ItemView(TQWidget* parent, const char* name)
-    : TDEListView(parent, name), m_spacer( 0 ),
+    : TDEListView(parent, name), m_spacer( nullptr ),
       m_mouseMoveSelects(true), m_iconSize(32)
 {
     setHScrollBarMode( TQScrollView::AlwaysOff );
@@ -637,7 +637,7 @@ ItemView::ItemView(TQWidget* parent, const char* name)
     setTreeStepSize(38);
     setFocusPolicy(TQWidget::NoFocus);
 
-    m_lastOne = 0;
+    m_lastOne = nullptr;
     m_old_contentY = -1;
 
     connect(this, TQ_SIGNAL(mouseButtonClicked( int, TQListViewItem*, const TQPoint &, int )),
@@ -666,7 +666,7 @@ KMenuItem* ItemView::findItem(int nId)
 	    return static_cast<KMenuItem*>(it.current());
     }
 
-    return 0L;
+    return nullptr;
 }
 
 bool ItemView::focusNextPrevChild(bool /*next*/)
@@ -677,7 +677,7 @@ bool ItemView::focusNextPrevChild(bool /*next*/)
 KMenuItem* ItemView::itemAtIndex(int nIndex)
 {
     if(nIndex <= 0)
-	return 0L;
+	return nullptr;
 
     if(nIndex >= childCount())
       return static_cast<KMenuItem*>(lastItem());
@@ -781,12 +781,12 @@ KMenuItem *ItemView::insertMenuItem(KService::Ptr& s, int nId, int nIndex, KMenu
                                     const TQString& aliasname, const TQString & label, const TQString & categoryIcon )
 {
     if (!s)
-	return 0;
+	return nullptr;
 
     TQString serviceName = aliasname.isEmpty() ? s->name() : aliasname;
 
     kdDebug() << "insertMenuItem " << nId << " " << nIndex << " " << s->name() << endl;
-    KMenuItem* newItem = 0; //findItem(nId);
+    KMenuItem* newItem = nullptr; //findItem(nId);
     if(!newItem)
 	newItem = parentItem ? new KMenuItem(nId, parentItem) : new KMenuItem(nId, this);
 
@@ -985,7 +985,7 @@ void ItemView::viewportPaintEvent ( TQPaintEvent * pe )
 void ItemView::clear()
 {
     TDEListView::clear();
-    m_lastOne = 0;
+    m_lastOne = nullptr;
     m_old_contentY = -1;
     m_back_url = TQString();
 }
@@ -1007,13 +1007,13 @@ void ItemView::contentsWheelEvent(TQWheelEvent *e)
 
 TQDragObject * ItemView::dragObject()
 {
-    KMultipleDrag* o = 0;
+    KMultipleDrag* o = nullptr;
     TQListViewItem *item = itemAt( viewport()->mapFromGlobal(TQCursor::pos()) );
     if ( item ) {
       KMenuItem* kitem = static_cast<KMenuItem*>(item);
 
       if (dynamic_cast<KMenuItemHeader*>(item))
-        return 0;
+        return nullptr;
 
       o = new KMultipleDrag(viewport());
       TQPixmap pix = TDEGlobal::iconLoader()->loadIcon( kitem->icon(), TDEIcon::Panel, m_iconSize);
@@ -1041,15 +1041,15 @@ TQDragObject * ItemView::dragObject()
         // path from KStdDirs.
         TQString path = kitem->service()->desktopEntryPath();
         path = locate("apps", path);
-        o->addDragObject(new KURLDrag(KURL::List(KURL(path)), 0));
+        o->addDragObject(new KURLDrag(KURL::List(KURL(path)), nullptr));
       }
       else if (kitem->path().startsWith("kicker:/new") || kitem->path().startsWith("system:/")
         || kitem->path().startsWith("kicker:/switchuser_") || kitem->path().startsWith("kicker:/restart_")) {
         delete o;
-        return 0;
+        return nullptr;
       }
       else if (kitem->hasChildren()) {
-         o->addDragObject(new KURLDrag(KURL::List(KURL("programs:/"+kitem->menuPath())), 0));
+         o->addDragObject(new KURLDrag(KURL::List(KURL("programs:/"+kitem->menuPath())), nullptr));
          return o;
       }
       else if(!kitem->path().isEmpty() && !kitem->path().startsWith("kicker:/") && !kitem->path().startsWith("kaddressbook:/")) {
@@ -1060,7 +1060,7 @@ TQDragObject * ItemView::dragObject()
              uri=df.readURL();
          }
 
-         o->addDragObject(new KURLDrag(KURL::List(KURL(uri)), 0));
+         o->addDragObject(new KURLDrag(KURL::List(KURL(uri)), nullptr));
       }
 
       o->addDragObject(new KMenuItemDrag(*kitem,this));
@@ -1084,7 +1084,7 @@ int ItemView::goodHeight()
 
 
 KMenuItemDrag::KMenuItemDrag(KMenuItem& item, TQWidget *dragSource)
-    : TQDragObject(dragSource, 0)
+    : TQDragObject(dragSource, nullptr)
 {
     TQBuffer buff(a);
     buff.open(IO_WriteOnly);
@@ -1103,7 +1103,7 @@ const char * KMenuItemDrag::format(int i) const
     if (i == 0)
         return "application/kmenuitem";
 
-    return 0;
+    return nullptr;
 }
 
 TQByteArray KMenuItemDrag::encodedData(const char* mimeType) const
@@ -1186,7 +1186,7 @@ bool KMenuItemDrag::decode(const TQMimeSource* e, KMenuItemInfo& item)
     TQString storageId;
     s >> i.m_id >> storageId >> i.m_title >> i.m_description >> i.m_icon >> i.m_path;
 
-    i.m_s = storageId.isEmpty() ? 0 : KService::serviceByStorageId(storageId);
+    i.m_s = storageId.isEmpty() ? nullptr : KService::serviceByStorageId(storageId);
     item = i;
 
     return true;

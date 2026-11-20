@@ -54,7 +54,7 @@ public:
     KService::Ptr service() const {return _service;};
     void run() const;
     TQPixmap pixmap(mode_t _mode = 0, TDEIcon::Group _group = TDEIcon::Desktop,
-                   int _force_size = 0, int _state = 0, TQString * _path = 0L) const;
+                   int _force_size = 0, int _state = 0, TQString * _path = nullptr) const;
 
 private:
     KURL _kurl;
@@ -72,7 +72,7 @@ public:
     enum { DEFAULT_ICON_DIM = 16 };
     enum { ICON_MARGIN = 1 };
     QuickButton(const TQString &u, TDEAction* configAction,
-                TQWidget *parent=0, const char *name=0);
+                TQWidget *parent=nullptr, const char *name=nullptr);
     ~QuickButton();
     TQString url() const;
     TQString menuId() const;

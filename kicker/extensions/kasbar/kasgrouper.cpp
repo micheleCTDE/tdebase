@@ -65,7 +65,7 @@ KasGrouper::~KasGrouper()
 
 KasItem *KasGrouper::maybeGroup( Task::Ptr t )
 {
-    KasItem *item = 0;
+    KasItem *item = nullptr;
 
     if ( kasbar->groupInactiveDesktops() )
 	item = maybeAddToDesktopGroup( t );
@@ -83,9 +83,9 @@ KasItem *KasGrouper::maybeGroup( Task::Ptr t )
 KasItem *KasGrouper::maybeAddToDesktopGroup( Task::Ptr t )
 {
    if ( t->isOnCurrentDesktop() )
-       return 0;
+       return nullptr;
 
-   KasItem *item = 0;
+   KasItem *item = nullptr;
    for ( uint i = 0; i < kasbar->itemCount(); i++ ) {
       KasItem *ei = kasbar->itemAt( i );
 
@@ -114,7 +114,7 @@ KasItem *KasGrouper::maybeAddToDesktopGroup( Task::Ptr t )
 
 KasItem *KasGrouper::maybeAddToGroup( Task::Ptr t )
 {
-   KasItem *item = 0;
+   KasItem *item = nullptr;
 
    TQString taskClass = t->className().lower();
 

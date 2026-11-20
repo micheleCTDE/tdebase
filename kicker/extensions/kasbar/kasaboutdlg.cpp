@@ -132,7 +132,7 @@ void KasAboutDialog::addDemoBar()
    connect( ci, TQ_SIGNAL(leftButtonClicked(TQMouseEvent *)), ci, TQ_SLOT(togglePopup()) );
 
    KasBar *groupbar = bar->createChildBar( ( bar->orientation() == TQt::Horizontal ) ? TQt::Vertical : TQt::Horizontal, pop );
-   KasItem *i = 0;
+   KasItem *i = nullptr;
 
    KasClockItem *clk = new KasClockItem( groupbar );
    groupbar->append( clk );

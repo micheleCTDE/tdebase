@@ -35,8 +35,8 @@ class NaughtyProcessMonitor : public TQObject
       (
        uint interval,
        uint triggerLevel,
-       TQObject * parent = 0,
-       const char * name = 0
+       TQObject * parent = nullptr,
+       const char * name = nullptr
       );
 
     virtual ~NaughtyProcessMonitor();

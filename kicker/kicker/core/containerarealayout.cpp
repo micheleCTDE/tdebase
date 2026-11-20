@@ -43,7 +43,7 @@ class ContainerAreaLayoutIterator : public TQGLayoutIterator
 
         TQLayoutItem* current()
         {
-            return m_idx < int(m_list->count()) ? (*m_list->at(m_idx))->item : 0;
+            return m_idx < int(m_list->count()) ? (*m_list->at(m_idx))->item : nullptr;
         }
 
         TQLayoutItem* next()
@@ -54,13 +54,13 @@ class ContainerAreaLayoutIterator : public TQGLayoutIterator
 
         TQLayoutItem* takeCurrent()
         {
-            TQLayoutItem* item = 0;
+            TQLayoutItem* item = nullptr;
             ContainerAreaLayout::ItemList::iterator b = m_list->at(m_idx);
             if (b != m_list->end())
             {
                 ContainerAreaLayoutItem* layoutItem = *b;
                 item = layoutItem->item;
-                layoutItem->item = 0;
+                layoutItem->item = nullptr;
                 m_list->erase(b);
                 delete layoutItem;
             }
@@ -377,7 +377,7 @@ TQWidget* ContainerAreaLayout::widgetAt(int index) const
 {
     if (index < 0 || index >= (int)m_items.count())
     {
-        return 0;
+        return nullptr;
     }
 
     return m_items[index]->item->widget();

@@ -73,7 +73,7 @@ protected:
     ClientMenuList clientmenus;
 
 private:
-    MenuManager(TQObject *parent = 0);
+    MenuManager(TQObject *parent = nullptr);
 
     static MenuManager* m_self;
     KButtonList m_kbuttons;

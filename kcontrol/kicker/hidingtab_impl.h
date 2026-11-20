@@ -29,7 +29,7 @@ class HidingTab : public HidingTabBase
     TQ_OBJECT
 
 public:
-    HidingTab(TQWidget *parent = 0, const char* name = 0);
+    HidingTab(TQWidget *parent = nullptr, const char* name = nullptr);
 
     void load();
     void save();

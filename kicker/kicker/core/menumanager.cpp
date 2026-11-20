@@ -50,7 +50,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 // then every KButton will cause it to be reconstructed.
 // So we rely on Kicker to delete MenuManager on the way out
 // ensuring it's the last thing to go.
-MenuManager* MenuManager::m_self = 0;
+MenuManager* MenuManager::m_self = nullptr;
 
 MenuManager* MenuManager::the()
 {
@@ -79,7 +79,7 @@ MenuManager::~MenuManager()
 {
     if (this == m_self)
     {
-        m_self = 0;
+        m_self = nullptr;
     }
 
     delete m_kmenu;
@@ -132,7 +132,7 @@ PanelPopupButton* MenuManager::findKButtonFor(TQWidget* menu)
         }
     }
 
-    return 0;
+    return nullptr;
 }
 
 void MenuManager::kmenuAccelActivated()
@@ -204,7 +204,7 @@ TQCString MenuManager::createMenu(TQPixmap icon, TQString text)
     menucount++;
     TQCString name;
     name.sprintf("kickerclientmenu-%d", menucount );
-    KickerClientMenu* p = new KickerClientMenu( 0, name );
+    KickerClientMenu* p = new KickerClientMenu( nullptr, name );
     clientmenus.append(p);
     m_kmenu->initialize();
     p->text = text;

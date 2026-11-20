@@ -79,10 +79,10 @@ const long SUPPORTED_WINDOW_TYPES = NET::NormalMask | NET::DesktopMask | NET::Do
 Applet::Applet( const TQString& configFile_P, TQWidget* parent_P )
     :   KPanelApplet( configFile_P, Normal, 0, parent_P, "menuapplet" ),
         DCOPObject( "menuapplet" ),
-        module( NULL ),
-	active_menu( NULL ),
-        selection( NULL ),
-        selection_watcher( NULL ),
+        module( nullptr ),
+	active_menu( nullptr ),
+        selection( nullptr ),
+        selection_watcher( nullptr ),
         desktop_menu( false ),
         topEdgeOffset( 0 )
     {
@@ -184,7 +184,7 @@ void Applet::activeWindowChanged( WId w_P )
                 }
             }
         }
-    activateMenu( NULL );
+    activateMenu( nullptr );
     }
 
 void Applet::activateMenu( MenuEmbed* embed_P )
@@ -192,10 +192,10 @@ void Applet::activateMenu( MenuEmbed* embed_P )
     if( embed_P != active_menu )
 	{
 //        kdDebug() << "activate:" << embed_P << endl;
-	if( active_menu != NULL )
+	if( active_menu )
 	    active_menu->hide();
 	active_menu = embed_P;
-    if( active_menu != NULL )
+    if( active_menu )
     {
 	    active_menu->show();
         //if (embed->isDesktopMenu())
@@ -242,7 +242,7 @@ void Applet::menuLost( MenuEmbed* embed )
 //	    kdDebug() << "deleting:" << (*it)->mainWindow() << endl;
 	    if( embed == active_menu )
 		{
-		active_menu = NULL;
+		active_menu = nullptr;
 		// trigger selecting new active menu
 		activeWindowChanged( module->activeWindow());
 		}
@@ -269,7 +269,7 @@ void Applet::updateTopEdgeOffset()
         topEdgeOffset = mapToGlobal( TQPoint( 0, 0 )).y() - p.y();
     else
         topEdgeOffset = 0;
-    if( active_menu != NULL )
+    if( active_menu )
         active_menu->move( active_menu->x(), -topEdgeOffset );
     }
 
@@ -291,13 +291,13 @@ void Applet::setBackground()
 
 void Applet::claimSelection()
     {
-    assert( selection == NULL );
+    assert( !selection );
     selection = new TDESelectionOwner( makeSelectionAtom(), DefaultScreen( tqt_xdisplay()));
 // force taking the selection, but don't kill previous owner
     if( selection->claim( true, false ))
 	{
         delete selection_watcher;
-        selection_watcher = NULL;
+        selection_watcher = nullptr;
         connect( selection, TQ_SIGNAL( lostOwnership()), TQ_SLOT( lostSelection()));
         module = new TWinModule;
 	connect( module, TQ_SIGNAL( windowAdded( WId )), this, TQ_SLOT( windowAdded( WId )));
@@ -316,7 +316,7 @@ void Applet::claimSelection()
 
 void Applet::lostSelection()
     {
-    if( selection == NULL )
+    if( !selection )
         return;
 //    kdDebug() << "lost selection" << endl;
     for( TQValueList< MenuEmbed* >::ConstIterator it = menus.begin();
@@ -324,16 +324,16 @@ void Applet::lostSelection()
 	 ++it )
 	delete (*it); // delete all MenuEmbed's = release all menus
     menus.clear();
-    active_menu = NULL;
-    if( selection_watcher == NULL )
+    active_menu = nullptr;
+    if( !selection_watcher )
         {
         selection_watcher = new TDESelectionWatcher( makeSelectionAtom(), DefaultScreen( tqt_xdisplay()));
         connect( selection_watcher, TQ_SIGNAL( lostOwner()), this, TQ_SLOT( claimSelection()));
         }
     delete module;
-    module = NULL;
+    module = nullptr;
     selection->deleteLater();
-    selection = NULL;
+    selection = nullptr;
     // selection_watcher stays
     }
 
@@ -349,7 +349,7 @@ void Applet::readSettings()
         TQToolTip::add( this, i18n(
             "You do not appear to have enabled the standalone menubar; "
             "enable it in the Behavior control module for desktop." ));
-    if( !isDisabled() && active_menu == NULL )
+    if( !isDisabled() && !active_menu )
         activeWindowChanged( module->activeWindow()); //enforce desktop_menu
     }
 

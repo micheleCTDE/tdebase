@@ -31,7 +31,7 @@ class KlipperApplet : public KPanelApplet
   TQ_OBJECT
 public:
     KlipperApplet(const TQString& configFile, Type t = Normal, int actions = 0,
-                  TQWidget *parent = 0, const char *name = 0);
+                  TQWidget *parent = nullptr, const char *name = nullptr);
     ~KlipperApplet();
 
     int widthForHeight(int h) const;
@@ -54,7 +54,7 @@ class KlipperAppletWidget : public KlipperWidget
 k_dcop:
     int newInstance();
 public:
-    KlipperAppletWidget( TQWidget* parent = NULL );
+    KlipperAppletWidget( TQWidget* parent = nullptr );
     virtual ~KlipperAppletWidget();
 private:
     void init();

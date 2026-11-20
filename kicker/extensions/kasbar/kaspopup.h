@@ -72,7 +72,7 @@ class KasPopup : public TQHBox
    TQ_OBJECT
 
 public:
-   KasPopup( KasItem *item, const char *name=0 );
+   KasPopup( KasItem *item, const char *name=nullptr );
    virtual ~KasPopup();
    
    /** Returns the item that is the parent of this popup. */

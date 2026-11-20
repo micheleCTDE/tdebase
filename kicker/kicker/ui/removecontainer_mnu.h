@@ -33,7 +33,7 @@ class RemoveContainerMenu : public TQPopupMenu
     TQ_OBJECT
 
 public:
-    RemoveContainerMenu(ContainerArea* cArea, TQWidget *parent=0, const char *name=0);
+    RemoveContainerMenu(ContainerArea* cArea, TQWidget *parent=nullptr, const char *name=nullptr);
     ~RemoveContainerMenu();
 
 protected slots:

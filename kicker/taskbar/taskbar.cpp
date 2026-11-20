@@ -62,9 +62,9 @@ TaskBar::TaskBar( TaskBarSettings* settingsObject, TaskBarSettings* globalSettin
       m_displayIconsNText(settingsObject->DisplayIconsAndText),
       m_showOnlyIconified(false),
       m_showTaskStates(0),
-      m_textShadowEngine(0),
+      m_textShadowEngine(nullptr),
       m_ignoreUpdates(false),
-      m_relayoutTimer(0, "TaskBar::m_relayoutTimer")
+      m_relayoutTimer(nullptr, "TaskBar::m_relayoutTimer")
 {
     arrowType = LeftArrow;
     blocklayout = true;
@@ -625,7 +625,7 @@ void TaskBar::windowChanged(Task::Ptr task)
         return; // we don't care about this window
     }
 
-    TaskContainer* container = 0;
+    TaskContainer* container = nullptr;
     for (TaskContainer::List::const_iterator it = containers.constBegin();
          it != containers.constEnd();
          ++it)
@@ -674,7 +674,7 @@ void TaskBar::windowChangedGeometry(Task::Ptr task)
     //      when we are in "show only on the same Xinerama screen"
     //      mode it would be Good(tm) to compress these events so this
     //      gets run less often, but always when needed
-    TaskContainer* container = 0;
+    TaskContainer* container = nullptr;
     for (TaskContainer::Iterator it = containers.begin();
          it != containers.end();
          ++it)
@@ -1380,8 +1380,8 @@ TaskMoveDestination::TaskMoveDestination TaskBar::taskMoveCapabilities(TaskConta
 }
 
 int TaskBar::taskMoveHandler(TaskMoveDestination::TaskMoveDestination dest, Task::List taskList, const TQPoint pos) {
-    TaskContainer* movingContainer = NULL;
-    TaskContainer* destContainer = NULL;
+    TaskContainer* movingContainer = nullptr;
+    TaskContainer* destContainer = nullptr;
     bool movingRight = true;
 
     TaskContainer::Iterator it = containers.begin();
@@ -1463,7 +1463,7 @@ int TaskBar::taskMoveHandler(TaskMoveDestination::TaskMoveDestination dest, Task
         else if (dest == TaskMoveDestination::Right) {
             // Move right
             it = containers.begin();
-            destContainer = NULL;
+            destContainer = nullptr;
             for (; it != containers.end(); ++it)
             {
                 TaskContainer* c = *it;
@@ -1487,7 +1487,7 @@ int TaskBar::taskMoveHandler(TaskMoveDestination::TaskMoveDestination dest, Task
         }
         else if (dest == TaskMoveDestination::End) {
             // Move to end
-            destContainer = NULL;
+            destContainer = nullptr;
             movingRight = true;
         }
 

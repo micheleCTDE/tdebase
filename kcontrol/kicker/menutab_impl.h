@@ -54,7 +54,7 @@ class MenuTab : public MenuTabBase
     TQ_OBJECT
 
 public:
-    MenuTab( TQWidget *parent=0, const char* name=0 );
+    MenuTab( TQWidget *parent=nullptr, const char* name=nullptr );
 
     void load();
     void load( bool useDefaults );

@@ -32,8 +32,8 @@ class TDE_EXPORT TaskRMBMenu : public TQPopupMenu
 	TQ_OBJECT
 
 public:
-	TaskRMBMenu(const Task::List&, bool showAll = true, TQPopupMenu* moveMenu = NULL, TQWidget *parent = 0, const char *name = 0);
-	TaskRMBMenu(Task::Ptr, bool showAll = true, TQWidget *parent = 0, const char *name = 0);
+	TaskRMBMenu(const Task::List&, bool showAll = true, TQPopupMenu* moveMenu = nullptr, TQWidget *parent = nullptr, const char *name = nullptr);
+	TaskRMBMenu(Task::Ptr, bool showAll = true, TQWidget *parent = nullptr, const char *name = nullptr);
 
 private:
 	void fillMenu(Task::Ptr);

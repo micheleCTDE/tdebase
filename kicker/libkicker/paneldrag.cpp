@@ -31,7 +31,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define PANELDRAG_BUFSIZE sizeof(BaseContainer*) + sizeof(pid_t)
 
 PanelDrag::PanelDrag(BaseContainer* container, TQWidget* dragSource)
-    : TQDragObject(dragSource, 0)
+    : TQDragObject(dragSource, nullptr)
 {
     pid_t source_pid = getpid();
 
@@ -109,12 +109,12 @@ const char * PanelDrag::format(int i) const
         return "application/basecontainerptr";
     }
 
-    return 0;
+    return nullptr;
 }
 
 
 AppletInfoDrag::AppletInfoDrag(const AppletInfo& info, TQWidget *dragSource)
-    : TQDragObject(dragSource, 0)
+    : TQDragObject(dragSource, nullptr)
 {
     TQBuffer buff(a);
     buff.open(IO_WriteOnly);
@@ -133,7 +133,7 @@ const char * AppletInfoDrag::format(int i) const
         return "application/appletinfo";
     }
 
-    return 0;
+    return nullptr;
 }
 
 TQByteArray AppletInfoDrag::encodedData(const char* mimeType) const

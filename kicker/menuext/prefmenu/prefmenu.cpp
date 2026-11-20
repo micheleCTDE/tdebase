@@ -226,7 +226,7 @@ void PrefMenu::dragLeaveEvent(TQDragLeaveEvent */*event*/)
     // see PrefMenu::dragEnterEvent why this is nescessary
     if (!frameGeometry().contains(TQCursor::pos()))
     {
-        KURLDrag::setTarget(0);
+        KURLDrag::setTarget(nullptr);
     }
 }
 
@@ -332,7 +332,7 @@ void PrefMenu::slotExec(int id)
     KSycocaEntry *e = m_entryMap[id];
     KService::Ptr service = static_cast<KService *>(e);
     TDEApplication::startServiceByDesktopPath(service->desktopEntryPath(),
-                                            TQStringList(), 0, 0, 0, "", true);
+                                            TQStringList(), nullptr, nullptr, nullptr, "", true);
     m_dragStartPos = TQPoint(-1,-1);
 }
 
@@ -379,7 +379,7 @@ void PrefMenu::aboutToClose()
 void PrefMenu::launchControlCenter()
 {
     TDEApplication::startServiceByDesktopName("kcontrol", TQStringList(),
-                                            0, 0, 0, "", true);
+                                            nullptr, nullptr, nullptr, "", true);
 }
 
 

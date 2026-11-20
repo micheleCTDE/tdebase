@@ -62,7 +62,7 @@ class NaughtyProcessMonitorPrivate
 
     NaughtyProcessMonitorPrivate()
       : interval_(0),
-        timer_(0),
+        timer_(nullptr),
         oldLoad_(0),
         triggerLevel_(0)
     {
@@ -109,7 +109,7 @@ NaughtyProcessMonitor::NaughtyProcessMonitor
   d->triggerLevel_ = triggerLevel;
   d->timer_ = new TQTimer(this, "NaughtyProcessMonitorPrivate::timer");
 #ifdef __NetBSD__
-  d->kd = kvm_open(NULL, NULL, NULL, KVM_NO_FILES, "kvm_open");
+  d->kd = kvm_open(nullptr, nullptr, nullptr, KVM_NO_FILES, "kvm_open");
 #endif
   connect(d->timer_, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotTimeout()));
 }
@@ -304,10 +304,10 @@ NaughtyProcessMonitor::processName(ulong pid) const
 
   if (unicode == "tdeinit") {
       argv = kvm_getargv2(d->kd, p, 100);
-      while (argv != NULL && (*argv == "tdeinit:")) {
+      while (argv && *argv == "tdeinit:") {
          argv++;
       }
-      if (argv != NULL) {
+      if (argv) {
          unicode = *argv;
       }
   }
@@ -328,7 +328,7 @@ NaughtyProcessMonitor::processName(ulong pid) const
   size = getpagesize () ;
   argv = (char **)calloc (size, sizeof (char)) ;
   size-- ; // ensure argv is ended by 0
-  if (-1 == sysctl (mib, 4, argv, &size, NULL, 0)) {
+  if (-1 == sysctl (mib, 4, argv, &size, nullptr, 0)) {
       free (argv) ;
       return i18n("Unknown") ;
   }
@@ -400,7 +400,7 @@ NaughtyProcessMonitor::cpuLoad() const
 
   size = CPUSTATES * sizeof(cp_time[0]) ;
   
-  if (-1 == sysctl (mib, 2, cp_time, &size, NULL, 0))
+  if (-1 == sysctl (mib, 2, cp_time, &size, nullptr, 0))
       return 0 ;
   
   load = cp_time[CP_USER] + cp_time[CP_SYS] ;
@@ -464,7 +464,7 @@ NaughtyProcessMonitor::pidList() const
   mib[0] = CTL_KERN ;
   mib[1] = KERN_NPROCS ;
   
-  if (-1 == sysctl (mib, 2, &nprocs, &size, NULL, 0))
+  if (-1 == sysctl (mib, 2, &nprocs, &size, nullptr, 0))
       return l ;
   
   // magic size evaluation ripped from ps
@@ -478,7 +478,7 @@ NaughtyProcessMonitor::pidList() const
   mib[1] = KERN_PROC ;
   mib[2] = KERN_PROC_ALL ;
   
-  if (-1 == sysctl (mib, 3, kp, &size, NULL, 0)) {
+  if (-1 == sysctl (mib, 3, kp, &size, nullptr, 0)) {
       free (kp) ;
       return l ;
   }

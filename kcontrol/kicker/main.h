@@ -72,7 +72,7 @@ protected slots:
     void setCurrentPanelIndex(int);
 
 private:
-    KickerConfig(TQWidget *parent = 0, const char *name = 0);
+    KickerConfig(TQWidget *parent = nullptr, const char *name = nullptr);
 
     static KickerConfig *m_self;
 

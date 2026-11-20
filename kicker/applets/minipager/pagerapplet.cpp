@@ -83,10 +83,10 @@ extern "C"
 KMiniPager::KMiniPager(const TQString& configFile, Type type, int actions,
                        TQWidget *parent, const char *name)
     : KPanelApplet( configFile, type, actions, parent, name ),
-      m_layout(0),
-      m_desktopLayoutOwner( NULL ),
-      m_shadowEngine(0),
-      m_contextMenu(0),
+      m_layout(nullptr),
+      m_desktopLayoutOwner( nullptr ),
+      m_shadowEngine(nullptr),
+      m_contextMenu(nullptr),
       m_settings( new PagerSettings(sharedConfig()) )
 {
     setBackgroundOrigin( AncestorOrigin );
@@ -362,7 +362,7 @@ void KMiniPager::updateDesktopLayout(int o, int x, int y)
         x = 0;
     if( y == -1 )
         y = 0;
-    if( m_desktopLayoutOwner == NULL )
+    if( !m_desktopLayoutOwner )
     { // must own manager selection before setting global desktop layout
         int screen = DefaultScreen( tqt_xdisplay());
         m_desktopLayoutOwner = new TDESelectionOwner( TQString( "_NET_DESKTOP_LAYOUT_S%1" ).arg( screen ).latin1(),
@@ -370,7 +370,7 @@ void KMiniPager::updateDesktopLayout(int o, int x, int y)
         if( !m_desktopLayoutOwner->claim( false ))
         {
             delete m_desktopLayoutOwner;
-            m_desktopLayoutOwner = NULL;
+            m_desktopLayoutOwner = nullptr;
             return;
         }
     }
@@ -400,7 +400,7 @@ void KMiniPager::resizeEvent(TQResizeEvent*)
     if (m_layout)
     {
         delete m_layout;
-        m_layout = 0;
+        m_layout = nullptr;
     }
 
     int nDX, nDY;
@@ -517,7 +517,7 @@ void KMiniPager::slotSetDesktopCount( int )
         m_curDesk = 1;
     }
 
-    resizeEvent(0);
+    resizeEvent(nullptr);
     updateLayout();
 }
 
@@ -542,7 +542,7 @@ void KMiniPager::slotRefreshViewportCount( int )
         m_curDesk = 1;
     }
 
-    resizeEvent(0);
+    resizeEvent(nullptr);
     updateLayout();
 }
 
@@ -550,8 +550,8 @@ void KMiniPager::slotActiveWindowChanged( WId win )
 {
     if (desktopPreview())
     {
-        KWin::WindowInfo* inf1 = m_activeWindow ? info( m_activeWindow ) : NULL;
-        KWin::WindowInfo* inf2 = win ? info( win ) : NULL;
+        KWin::WindowInfo* inf1 = m_activeWindow ? info( m_activeWindow ) : nullptr;
+        KWin::WindowInfo* inf2 = win ? info( win ) : nullptr;
         m_activeWindow = win;
 
         TQValueList<KMiniPagerButton*>::ConstIterator it;
@@ -809,7 +809,7 @@ void KMiniPager::contextMenuActivated(int result)
     if (result >= rowOffset)
     {
         m_settings->setNumberOfRows(result - rowOffset);
-        resizeEvent(0);
+        resizeEvent(nullptr);
     }
 
     switch (result)

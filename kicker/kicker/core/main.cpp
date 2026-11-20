@@ -59,10 +59,10 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
     {
         TQCString multiHead = getenv("TDE_MULTIHEAD");
         if (multiHead.lower() == "true") {
-	    Display *dpy = XOpenDisplay(NULL);
+	    Display *dpy = XOpenDisplay(nullptr);
 	    if (! dpy) {
 		fprintf(stderr, "%s: FATAL ERROR: couldn't open display %s\n",
-			argv[0], XDisplayName(NULL));
+			argv[0], XDisplayName(nullptr));
 		exit(1);
 	    }
 
@@ -71,7 +71,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
 	    int pos;
 	    TQCString display_name = XDisplayString(dpy);
 	    XCloseDisplay(dpy);
-	    dpy = 0;
+	    dpy = nullptr;
 
 	    if ((pos = display_name.findRev('.')) != -1)
 		display_name.remove(pos, 10);
@@ -112,19 +112,19 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
                           I18N_NOOP("(c) 1999-2010, The KDE Team") );
 
     aboutData.addAuthor("Timothy Pearson", I18N_NOOP("Current maintainer"), "kb9vqf@pearsoncomputing.net");
-    aboutData.addAuthor("Aaron J. Seigo",0, "aseigo@kde.org");
-    aboutData.addAuthor("Matthias Elter",0, "elter@kde.org");
-    aboutData.addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
-    aboutData.addAuthor("Wilco Greven",0, "greven@kde.org");
-    aboutData.addAuthor("Rik Hemsley",0, "rik@kde.org");
-    aboutData.addAuthor("Daniel M. Duley",0, "mosfet@kde.org");
-    aboutData.addAuthor("Preston Brown",0, "pbrown@kde.org");
-    aboutData.addAuthor("John Firebaugh",0, "jfirebaugh@kde.org");
+    aboutData.addAuthor("Aaron J. Seigo",nullptr, "aseigo@kde.org");
+    aboutData.addAuthor("Matthias Elter",nullptr, "elter@kde.org");
+    aboutData.addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
+    aboutData.addAuthor("Wilco Greven",nullptr, "greven@kde.org");
+    aboutData.addAuthor("Rik Hemsley",nullptr, "rik@kde.org");
+    aboutData.addAuthor("Daniel M. Duley",nullptr, "mosfet@kde.org");
+    aboutData.addAuthor("Preston Brown",nullptr, "pbrown@kde.org");
+    aboutData.addAuthor("John Firebaugh",nullptr, "jfirebaugh@kde.org");
     aboutData.addAuthor("Waldo Bastian", I18N_NOOP("Kiosk mode"), "bastian@kde.org");
 
-    aboutData.addCredit("Jessica Hall", /* I18N_NOOP("TDEConfigXT") */ 0, "jes.hall@kdemail.net");
-    aboutData.addCredit("Stefan Nikolaus", /* I18N_NOOP("Bug fixes") */ 0, "stefan.nikolaus@kdemail.net");
-    aboutData.addCredit("Benoît Minisini", /* I18N_NOOP("Bug fixes") */ 0, "gambas@users.sourceforge.net");
+    aboutData.addCredit("Jessica Hall", /* I18N_NOOP("TDEConfigXT") */ nullptr, "jes.hall@kdemail.net");
+    aboutData.addCredit("Stefan Nikolaus", /* I18N_NOOP("Bug fixes") */ nullptr, "stefan.nikolaus@kdemail.net");
+    aboutData.addCredit("Benoît Minisini", /* I18N_NOOP("Bug fixes") */ nullptr, "gambas@users.sourceforge.net");
     TDECmdLineArgs::init( argc, argv, &aboutData );
 
     if (!Kicker::start()) {

@@ -32,7 +32,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define PANEL_MINIMUM_HEIGHT 16
 
 UserSizeSel::UserSizeSel(const TQRect& rect, const KPanelExtension::Position pos, const TQColor& color)
-  : TQWidget(0, 0, (WFlags)(WStyle_Customize | WX11BypassWM)),
+  : TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WX11BypassWM)),
     _orig_size(0),
     _rect(rect),
     _orig_rect(rect),
@@ -53,7 +53,7 @@ UserSizeSel::UserSizeSel(const TQRect& rect, const KPanelExtension::Position pos
     _color = color;
     for (int i = 0; i < 8; i++)
     {
-        _frame[i] = 0;
+        _frame[i] = nullptr;
     }
 }
 
@@ -155,12 +155,12 @@ void UserSizeSel::paintCurrent()
     {
         for (i = 0; i < 4; i++)
         {
-            _frame[i] = new TQWidget(0, 0, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
+            _frame[i] = new TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
             _frame[i]->setPaletteBackgroundColor(TQt::black);
         }
         for (i = 4; i < 8; i++)
         {
-            _frame[i] = new TQWidget(0, 0, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
+            _frame[i] = new TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
             _frame[i]->setPaletteBackgroundColor(_color);
         }
     }

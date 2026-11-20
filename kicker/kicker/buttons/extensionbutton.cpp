@@ -33,8 +33,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ExtensionButton::ExtensionButton( const TQString& desktopFile, TQWidget* parent )
     : PanelPopupButton( parent, "ExtensionButton" )
-    , info( 0 )
-    , menu( 0 )
+    , info( nullptr )
+    , menu( nullptr )
 {
     initialize( desktopFile );
 }

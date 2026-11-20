@@ -42,7 +42,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 static const int DEFAULT_FRAMES_PER_SECOND = 30;
 
-KickerTip* KickerTip::m_self = 0;
+KickerTip* KickerTip::m_self = nullptr;
 int KickerTip::m_tippingEnabled = 1;
 
 void KickerTip::Client::updateKickerTip() const
@@ -58,7 +58,7 @@ KickerTip* KickerTip::the()
 {
     if (!m_self)
     {
-        m_self = new KickerTip(0);
+        m_self = new KickerTip(nullptr);
     }
 
     return m_self;
@@ -66,15 +66,15 @@ KickerTip* KickerTip::the()
 
 KickerTip::KickerTip(TQWidget * parent)
     : TQWidget(parent, "animtt",WX11BypassWM),
-      m_richText(0),
-      m_mimeFactory(0),
+      m_richText(nullptr),
+      m_mimeFactory(nullptr),
       m_dissolveSize(0),
       m_dissolveDelta(-1),
       m_direction(KPanelApplet::Up),
       m_dirty(false),
-      m_tippingFor(0),
-      m_timer(0, "KickerTip::m_timer"),
-      m_frameTimer(0, "KickerTip::m_frameTimer")
+      m_tippingFor(nullptr),
+      m_timer(nullptr, "KickerTip::m_timer"),
+      m_frameTimer(nullptr, "KickerTip::m_frameTimer")
 {
     setFocusPolicy(TQWidget::NoFocus);
     setBackgroundMode(NoBackground);
@@ -146,7 +146,7 @@ void KickerTip::display()
 
     delete m_richText;
     m_richText = new TQSimpleRichText("<qt><h3>" + data.message + "</h3><p>" +
-                                     data.subtext + "</p></qt>", font(), TQString(), 0,
+                                     data.subtext + "</p></qt>", font(), TQString(), nullptr,
                                      m_mimeFactory);
     m_richText->setWidth(640);
     m_direction = data.direction;
@@ -176,7 +176,7 @@ void KickerTip::display()
     // close the message window after given mS
     if (data.duration > 0)
     {
-        disconnect(&m_timer, TQ_SIGNAL(timeout()), 0, 0);
+        disconnect(&m_timer, TQ_SIGNAL(timeout()), nullptr, nullptr);
         connect(&m_timer, TQ_SIGNAL(timeout()), TQ_SLOT(hide()));
         m_timer.start(data.duration, true);
     }
@@ -488,7 +488,7 @@ bool KickerTip::tippingEnabled()
 
 void KickerTip::hide()
 {
-    tipFor(0);
+    tipFor(nullptr);
     m_timer.stop();
     m_frameTimer.stop();
     TQWidget::hide();
@@ -526,7 +526,7 @@ bool KickerTip::eventFilter(TQObject *object, TQEvent *event)
 
                 tipFor(widget);
                 m_timer.stop();
-                disconnect(&m_timer, TQ_SIGNAL(timeout()), 0, 0);
+                disconnect(&m_timer, TQ_SIGNAL(timeout()), nullptr, nullptr);
                 connect(&m_timer, TQ_SIGNAL(timeout()), TQ_SLOT(display()));
 
                 // delay to avoid false starts
@@ -547,12 +547,12 @@ bool KickerTip::eventFilter(TQObject *object, TQEvent *event)
 
             if (isTippingFor(widget) && isVisible())
             {
-                disconnect(&m_timer, TQ_SIGNAL(timeout()), 0, 0);
+                disconnect(&m_timer, TQ_SIGNAL(timeout()), nullptr, nullptr);
                 connect(&m_timer, TQ_SIGNAL(timeout()), TQ_SLOT(hide()));
                 m_timer.start(KickerSettings::mouseOversHideDelay(), true);
             }
 
-            tipFor(0);
+            tipFor(nullptr);
             break;
         case TQEvent::MouseButtonPress:
             m_timer.stop();

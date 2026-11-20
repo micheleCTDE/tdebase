@@ -75,22 +75,22 @@ ContainerArea::ContainerArea(TDEConfig* _c,
                              TQPopupMenu* opMenu,
                              const char* name)
     : Panner(parent, name),
-      _moveAC(0),
+      _moveAC(nullptr),
       _pos(KPanelExtension::Left),
       _config(_c),
-      _dragIndicator(0),
-      _dragMoveAC(0),
+      _dragIndicator(nullptr),
+      _dragMoveAC(nullptr),
       _dragMoveOffset(TQPoint(0,0)),
       m_opMenu(opMenu),
-      _rootPixmap(0),
+      _rootPixmap(nullptr),
       _useBgTheme(false),
       _bgSet(false),
-      _autoScrollTimer(0, "ContainerArea::autoScrollTimer"),
+      _autoScrollTimer(nullptr, "ContainerArea::autoScrollTimer"),
       m_canAddContainers(true),
       m_immutable(_c->isImmutable()),
       m_updateBackgroundsCalled(false),
-      m_layout(0),
-      m_addAppletDialog(0)
+      m_layout(nullptr),
+      m_addAppletDialog(nullptr)
 {
     setBackgroundOrigin( WidgetOrigin );
 
@@ -188,7 +188,7 @@ void ContainerArea::defaultContainerConfig()
         if (size <= 0)
             break;*/
 
-        BaseContainer *button = 0;
+        BaseContainer *button = nullptr;
         KService::Ptr service = KService::serviceByStorageId(*it);
         if (!service)
         {
@@ -312,7 +312,7 @@ void ContainerArea::loadContainers(const TQStringList& containers)
 
         TDEConfigGroup group(_config, appletId.latin1());
 
-        BaseContainer* a = 0;
+        BaseContainer* a = nullptr;
 
         int sep = appletId.findRev('_');
         Q_ASSERT(sep != -1);
@@ -468,14 +468,14 @@ const TQWidget* ContainerArea::addButton(const AppletInfo& info)
         return addExtensionButton(info.desktopFile());
     }
 
-    return 0;
+    return nullptr;
 }
 
 const TQWidget* ContainerArea::addKMenuButton()
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new KMenuButtonContainer(m_opMenu, m_contents);
@@ -487,7 +487,7 @@ const TQWidget* ContainerArea::addDesktopButton()
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new DesktopButtonContainer(m_opMenu, m_contents);
@@ -499,7 +499,7 @@ const TQWidget* ContainerArea::addWindowListButton()
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new WindowListButtonContainer(m_opMenu, m_contents);
@@ -511,7 +511,7 @@ const TQWidget* ContainerArea::addBookmarksButton()
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new BookmarksButtonContainer(m_opMenu, m_contents);
@@ -523,7 +523,7 @@ const TQWidget* ContainerArea::addServiceButton(const TQString& desktopFile)
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new ServiceButtonContainer(desktopFile,m_opMenu,
@@ -536,7 +536,7 @@ const TQWidget* ContainerArea::addURLButton(const TQString &url)
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new URLButtonContainer(url, m_opMenu, m_contents);
@@ -548,7 +548,7 @@ const TQWidget* ContainerArea::addBrowserButton()
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     PanelBrowserDialog *dlg = new PanelBrowserDialog(TQDir::home().path(),
@@ -559,7 +559,7 @@ const TQWidget* ContainerArea::addBrowserButton()
         return addBrowserButton(dlg->path(), dlg->icon());
     }
 
-    return 0;
+    return nullptr;
 }
 
 const TQWidget* ContainerArea::addBrowserButton(const TQString &startDir,
@@ -567,7 +567,7 @@ const TQWidget* ContainerArea::addBrowserButton(const TQString &startDir,
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new BrowserButtonContainer(startDir, m_opMenu,
@@ -580,7 +580,7 @@ const TQWidget* ContainerArea::addServiceMenuButton(const TQString& relPath)
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new ServiceMenuButtonContainer(relPath, m_opMenu,
@@ -593,11 +593,11 @@ const TQWidget* ContainerArea::addNonKDEAppButton()
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     PanelExeDialog dlg(TQString::null, TQString::null, TQString::null,
-                       TQString::null, TQString::null, false, 0);
+                       TQString::null, TQString::null, false, nullptr);
 
     if (dlg.exec() == TQDialog::Accepted)
     {
@@ -607,7 +607,7 @@ const TQWidget* ContainerArea::addNonKDEAppButton()
                                   dlg.useTerminal());
     }
 
-    return 0;
+    return nullptr;
 }
 
 const TQWidget* ContainerArea::addNonKDEAppButton(const TQString &name,
@@ -619,7 +619,7 @@ const TQWidget* ContainerArea::addNonKDEAppButton(const TQString &name,
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer *b = new NonKDEAppButtonContainer(name,
@@ -635,7 +635,7 @@ const TQWidget* ContainerArea::addExtensionButton(const TQString& df)
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     BaseContainer* b = new ExtensionButtonContainer(df,
@@ -663,7 +663,7 @@ AppletContainer* ContainerArea::addApplet(const AppletInfo& info,
 {
     if (!canAddContainers())
     {
-        return 0;
+        return nullptr;
     }
 
     AppletContainer* a = PluginManager::the()->createAppletContainer(
@@ -677,7 +677,7 @@ AppletContainer* ContainerArea::addApplet(const AppletInfo& info,
     if (!a || !a->isValid())
     {
         delete a;
-        return 0;
+        return nullptr;
     }
 
     completeContainerAddition(a, insertionIndex);
@@ -946,7 +946,7 @@ void ContainerArea::mouseReleaseEvent(TQMouseEvent *)
     _moveAC->completeMoveOperation();
     KickerTip::enableTipping(true);
 
-    _moveAC = 0;
+    _moveAC = nullptr;
 
     emit maintainFocus(false);
     m_layout->setStretchEnabled(true);
@@ -1073,7 +1073,7 @@ void ContainerArea::dragEnterEvent(TQDragEnterEvent *ev)
         _dragIndicator = new DragIndicator(m_contents);
     }
 
-    BaseContainer *draggedContainer = 0;
+    BaseContainer *draggedContainer = nullptr;
     int preferedWidth = height();
     int preferedHeight = width();
     if (PanelDrag::decode(ev, &draggedContainer))
@@ -1176,7 +1176,7 @@ void ContainerArea::dragLeaveEvent(TQDragLeaveEvent*)
         _dragIndicator->hide();
     }
     m_layout->setStretchEnabled(true);
-    _dragMoveAC = 0;
+    _dragMoveAC = nullptr;
 }
 
 void ContainerArea::dropEvent(TQDropEvent *ev)
@@ -1189,18 +1189,18 @@ void ContainerArea::dropEvent(TQDropEvent *ev)
         return;
     }
 
-    BaseContainer *a = 0;
+    BaseContainer *a = nullptr;
     if (PanelDrag::decode(ev, &a))
     {
         if (!a)
         {
-            _dragMoveAC = 0;
+            _dragMoveAC = nullptr;
             _dragIndicator->hide();
             m_layout->setStretchEnabled(true);
             return;
         }
 
-        TQObject *parent = ev->source() ? ev->source()->parent() : 0;
+        TQObject *parent = ev->source() ? ev->source()->parent() : nullptr;
         while (parent && (parent != this))
         {
             parent = parent->parent();
@@ -1222,7 +1222,7 @@ void ContainerArea::dropEvent(TQDropEvent *ev)
                 m_layout->moveContainerSwitch(a, y - oldY);
             }
 
-            _dragMoveAC = 0;
+            _dragMoveAC = nullptr;
             _dragIndicator->hide();
             m_layout->setEnabled(true);
             m_layout->setStretchEnabled(true);
@@ -1237,7 +1237,7 @@ void ContainerArea::dropEvent(TQDropEvent *ev)
         addContainer(a, true);
         Kicker::the()->setInsertionPoint(TQPoint());
         m_layout->updateFreeSpaceValues();
-        _dragMoveAC = 0;
+        _dragMoveAC = nullptr;
         _dragIndicator->hide();
         m_layout->setStretchEnabled(true);
         saveContainerConfig();
@@ -1269,7 +1269,7 @@ void ContainerArea::dropEvent(TQDropEvent *ev)
     KURL::List uriList;
     if (!KURLDrag::decode(ev, uriList))
     {
-        _dragMoveAC = 0;
+        _dragMoveAC = nullptr;
         _dragIndicator->hide();
         m_layout->setStretchEnabled(true);
         return;
@@ -1337,7 +1337,7 @@ void ContainerArea::dropEvent(TQDropEvent *ev)
                 KMimeType::pixmapForURL(url, 0, TDEIcon::Panel, 0,
                                         TDEIcon::DefaultState, &pixmapFile);
                 PanelExeDialog dlg(TQString::null, TQString::null, url.path(),
-                                   pixmapFile, TQString::null, false, 0);
+                                   pixmapFile, TQString::null, false, nullptr);
                 if (dlg.exec() == TQDialog::Accepted)
                 {
                     // TDEIconloader returns a full path, we only want the name
@@ -1375,7 +1375,7 @@ void ContainerArea::dropEvent(TQDropEvent *ev)
     }
 
     saveContainerConfig();
-    _dragMoveAC = 0;
+    _dragMoveAC = nullptr;
     _dragIndicator->hide();
     Kicker::the()->setInsertionPoint(TQPoint());
     m_layout->setStretchEnabled(true);
@@ -1454,7 +1454,7 @@ void ContainerArea::setBackground()
     else if (_rootPixmap)
     {
         delete _rootPixmap;
-        _rootPixmap = 0;
+        _rootPixmap = nullptr;
     }
 
     unsetPalette();
@@ -1539,7 +1539,7 @@ void ContainerArea::immutabilityChanged(bool immutable)
 TQRect ContainerArea::availableSpaceFollowing(BaseContainer* a)
 {
     TQRect availableSpace = rect();
-    BaseContainer* b = 0;
+    BaseContainer* b = nullptr;
 
     if (a)
     {
@@ -1904,7 +1904,7 @@ void ContainerArea::showAddAppletDialog()
 {
     if (!m_addAppletDialog)
     {
-        m_addAppletDialog = new AddAppletDialog(this, this, 0);
+        m_addAppletDialog = new AddAppletDialog(this, this, nullptr);
         connect(m_addAppletDialog, TQ_SIGNAL(finished()), this, TQ_SLOT(addAppletDialogDone()));
     }
     else
@@ -1923,7 +1923,7 @@ void ContainerArea::showAddAppletDialog()
 void ContainerArea::addAppletDialogDone()
 {
     m_addAppletDialog->deleteLater();
-    m_addAppletDialog = 0;
+    m_addAppletDialog = nullptr;
 }
 
 const TQPixmap* ContainerArea::completeBackgroundPixmap() const

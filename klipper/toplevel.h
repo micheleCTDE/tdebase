@@ -105,7 +105,7 @@ protected:
      * @returns the contents of the selection or, if empty, the contents of
      * the clipboard.
      */
-    TQString clipboardContents( bool *isSelection = 0L );
+    TQString clipboardContents( bool *isSelection = nullptr );
 
     void removeFromHistory( const TQString& text );
     void setEmptyClipboard();
@@ -221,7 +221,7 @@ k_dcop:
     int newInstance();
     void quitProcess(); // not ASYNC
 public:
-    Klipper( TQWidget* parent = NULL );
+    Klipper( TQWidget* parent = nullptr );
 };
 
 #endif

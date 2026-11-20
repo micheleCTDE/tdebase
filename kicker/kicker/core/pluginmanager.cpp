@@ -40,7 +40,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pluginmanager.h"
 
 static KStaticDeleter<PluginManager> pluginManagerDeleter;
-PluginManager* PluginManager::m_self = 0;
+PluginManager* PluginManager::m_self = nullptr;
 
 PluginManager* PluginManager::the()
 {
@@ -142,7 +142,7 @@ KPanelApplet* PluginManager::loadApplet(const AppletInfo& info,
     {
         kdWarning() << "cannot open applet: " << info.library()
                     << " because of " << loader->lastErrorMessage() << endl;
-        return 0;
+        return nullptr;
     }
 
     KPanelApplet* (*init_ptr)(TQWidget *, const TQString&);
@@ -152,7 +152,7 @@ KPanelApplet* PluginManager::loadApplet(const AppletInfo& info,
     {
         kdWarning() << info.library() << " is not a kicker extension!" << endl;
         loader->unloadLibrary( TQFile::encodeName(info.library()) );
-        return 0;
+        return nullptr;
     }
 
     KPanelApplet* applet = init_ptr( parent, info.configFile() );
@@ -182,7 +182,7 @@ KPanelExtension* PluginManager::loadExtension(
     if( !lib ) {
         kdWarning() << "cannot open extension: " << info.library()
                     << " because of " << loader->lastErrorMessage() << endl;
-        return 0;
+        return nullptr;
     }
 
     KPanelExtension* (*init_ptr)(TQWidget *, const TQString&);
@@ -191,7 +191,7 @@ KPanelExtension* PluginManager::loadExtension(
     if(!init_ptr){
         kdWarning() << info.library() << " is not a kicker extension!" << endl;
         loader->unloadLibrary( TQFile::encodeName(info.library()) );
-        return 0;
+        return nullptr;
     }
 
     KPanelExtension* extension = init_ptr( parent, info.configFile() );
@@ -221,7 +221,7 @@ bool PluginManager::hasInstance( const AppletInfo& info ) const
 
 void PluginManager::slotPluginDestroyed(TQObject* object)
 {
-    AppletInfo* info = 0;
+    AppletInfo* info = nullptr;
     AppletInfo::Dict::iterator it = _dict.begin();
     for (; it != _dict.end(); ++it)
     {
@@ -262,21 +262,21 @@ AppletContainer* PluginManager::createAppletContainer(
     }
 
     if (desktopPath.isEmpty())
-        return 0;
+        return nullptr;
 
     AppletInfo info( desktopPath, configFile, AppletInfo::Applet );
 
     bool instanceFound = hasInstance(info);
     if (info.isUniqueApplet() && instanceFound)
     {
-        return 0;
+        return nullptr;
     }
 
     bool untrusted = m_untrustedApplets.find(desktopFile) != m_untrustedApplets.end();
     if (isStartup && untrusted)
     {
         // don't load extensions that bombed on us previously!
-        return 0;
+        return nullptr;
     }
     else if (!isStartup && !instanceFound && !untrusted)
     {
@@ -292,7 +292,7 @@ AppletContainer* PluginManager::createAppletContainer(
     if (!container->isValid())
     {
         delete container;
-        return 0;
+        return nullptr;
     }
 
     return container;
@@ -305,13 +305,13 @@ ExtensionContainer* PluginManager::createExtensionContainer(const TQString& desk
 {
     if (desktopFile.isEmpty())
     {
-        return 0;
+        return nullptr;
     }
 
     TQString desktopPath = TDEGlobal::dirs()->findResource("extensions", desktopFile);
     if (desktopPath.isEmpty())
     {
-        return 0;
+        return nullptr;
     }
 
     AppletInfo info( desktopPath, configFile, AppletInfo::Extension );
@@ -320,7 +320,7 @@ ExtensionContainer* PluginManager::createExtensionContainer(const TQString& desk
     bool instance = !internal && hasInstance(info);
     if (instance && info.isUniqueApplet())
     {
-        return 0;
+        return nullptr;
     }
 
     if (!internal)
@@ -329,7 +329,7 @@ ExtensionContainer* PluginManager::createExtensionContainer(const TQString& desk
         if (isStartup && untrusted)
         {
             // don't load extensions that bombed on us previously!
-            return 0;
+            return nullptr;
         }
         else if (!isStartup && !instance && !untrusted)
         {

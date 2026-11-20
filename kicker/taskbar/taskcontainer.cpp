@@ -130,15 +130,15 @@ bool is_process_resumable(pid_t pid) {
 
 TaskContainer::TaskContainer(Task::Ptr task, TaskBar* bar, TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent, const char *name)
     : TQToolButton(parent, name),
-      animationTimer(0, "TaskContainer::animationTimer"),
-      dragSwitchTimer(0, "TaskContainer::dragSwitchTimer"),
-      attentionTimer(0, "TaskContainer::attentionTimer"),
-      m_paintEventCompressionTimer(0, "TaskContainer::paintEventCompressionTimer"),
+      animationTimer(nullptr, "TaskContainer::animationTimer"),
+      dragSwitchTimer(nullptr, "TaskContainer::dragSwitchTimer"),
+      attentionTimer(nullptr, "TaskContainer::attentionTimer"),
+      m_paintEventCompressionTimer(nullptr, "TaskContainer::paintEventCompressionTimer"),
       currentFrame(0),
       attentionState(-1),
-      lastActivated(0),
-      m_menu(0),
-      m_startup(0),
+      lastActivated(nullptr),
+      m_menu(nullptr),
+      m_startup(nullptr),
       arrowType(TQt::UpArrow),
       taskBar(bar),
       discardNextMouseEvent(false),
@@ -162,15 +162,15 @@ TaskContainer::TaskContainer(Task::Ptr task, TaskBar* bar, TaskBarSettings* sett
 
 TaskContainer::TaskContainer(Startup::Ptr startup, PixmapList& startupFrames, TaskBar* bar, TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent, const char *name)
     : TQToolButton(parent, name),
-      animationTimer(0, "TaskContainer::animationTimer"),
-      dragSwitchTimer(0, "TaskContainer::dragSwitchTimer"),
-      attentionTimer(0, "TaskContainer::attentionTimer"),
-      m_paintEventCompressionTimer(0, "TaskContainer::paintEventCompressionTimer"),
+      animationTimer(nullptr, "TaskContainer::animationTimer"),
+      dragSwitchTimer(nullptr, "TaskContainer::dragSwitchTimer"),
+      attentionTimer(nullptr, "TaskContainer::attentionTimer"),
+      m_paintEventCompressionTimer(nullptr, "TaskContainer::paintEventCompressionTimer"),
       currentFrame(0),
       frames(startupFrames),
       attentionState(-1),
-      lastActivated(0),
-      m_menu(0),
+      lastActivated(nullptr),
+      m_menu(nullptr),
       m_startup(startup),
       arrowType(TQt::LeftArrow),
       taskBar(bar),
@@ -223,7 +223,7 @@ TaskContainer::~TaskContainer()
     if (m_menu)
     {
         delete m_menu;
-        m_menu = 0;
+        m_menu = nullptr;
     }
 
     stopTimers();
@@ -257,7 +257,7 @@ void TaskContainer::taskChanged(bool geometryOnlyChange)
     }
 
     const TQObject* source = sender();
-    Task::Ptr task = 0;
+    Task::Ptr task = nullptr;
     Task::List::const_iterator itEnd = tasks.constEnd();
     for (Task::List::const_iterator it = tasks.constBegin(); it != itEnd; ++it)
     {
@@ -280,7 +280,7 @@ void TaskContainer::taskChanged(bool geometryOnlyChange)
 void TaskContainer::iconChanged()
 {
     const TQObject* source = sender();
-    Task::Ptr task = 0;
+    Task::Ptr task = nullptr;
     Task::List::const_iterator itEnd = tasks.constEnd();
     for (Task::List::const_iterator it = tasks.constBegin(); it != itEnd; ++it)
     {
@@ -316,7 +316,7 @@ void TaskContainer::setLastActivated()
             return;
         }
     }
-    lastActivated = 0L;
+    lastActivated = nullptr;
 }
 
 
@@ -484,7 +484,7 @@ void TaskContainer::remove(Startup::Ptr startup)
         return;
     }
 
-    m_startup = 0;
+    m_startup = nullptr;
     animationTimer.stop();
     frames.clear();
 
@@ -607,7 +607,7 @@ void TaskContainer::drawButton(TQPainter *p)
     // get a pointer to the pixmap we're drawing on
     TQPixmap *pm((TQPixmap*)p->device());
     TQPixmap pixmap; // icon
-    Task::Ptr task = 0;
+    Task::Ptr task = nullptr;
     bool iconified = !READ_MERGED_TASKBAR_SETTING(showOnlyIconified);
     bool halo = READ_MERGED_TASKBAR_SETTING(haloText);
     bool alwaysDrawButtons = READ_MERGED_TASKBAR_SETTING(drawButtons);
@@ -1259,7 +1259,7 @@ void TaskContainer::popupMenu(int action)
             return;
         }
 
-        m_menu = new TaskRMBMenu(m_filteredTasks, taskBar->showAllWindows(), (READ_MERGED_TASKBAR_SETTING(allowDragAndDropReArrange))?makeTaskMoveMenu():NULL);
+        m_menu = new TaskRMBMenu(m_filteredTasks, taskBar->showAllWindows(), (READ_MERGED_TASKBAR_SETTING(allowDragAndDropReArrange))?makeTaskMoveMenu():nullptr);
     }
     else
     {
@@ -1296,7 +1296,7 @@ void TaskContainer::popupMenu(int action)
     if (m_menu) {
         delete m_menu;
     }
-    m_menu = 0;
+    m_menu = nullptr;
 }
 
 TQPopupMenu* TaskContainer::makeTaskMoveMenu()
@@ -1669,7 +1669,7 @@ void TaskContainer::updateFilteredTaskList()
             Atom type_ret;
             int format_ret;
             unsigned long nitems_ret = 0, unused = 0;
-            unsigned char *data_ret = 0;
+            unsigned char *data_ret = nullptr;
             if (XGetWindowProperty(TQPaintDevice::x11AppDisplay(), t->window(), net_wm_pid, 0l, 1l,
                                    False, XA_CARDINAL, &type_ret, &format_ret,
                                    &nitems_ret, &unused, &data_ret) == Success) {
@@ -1784,7 +1784,7 @@ void TaskContainer::updateKickerTip(KickerTip::Data& data)
                                                       TDEIcon::Small,
                                                       iconSize,
                                                       TDEIcon::DefaultState,
-                                                      0, true);
+                                                      nullptr, true);
         return;
     }
 

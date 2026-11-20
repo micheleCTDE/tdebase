@@ -44,10 +44,10 @@ class TDE_EXPORT PluginManager : public TQObject
 
 public:
     static PluginManager* the();
-    static AppletInfo::List applets(bool sort = true, AppletInfo::List* list = 0);
-    static AppletInfo::List extensions(bool sort = true, AppletInfo::List* list = 0);
-    static AppletInfo::List builtinButtons(bool sort = true, AppletInfo::List* list = 0);
-    static AppletInfo::List specialButtons(bool sort = true, AppletInfo::List* list = 0);
+    static AppletInfo::List applets(bool sort = true, AppletInfo::List* list = nullptr);
+    static AppletInfo::List extensions(bool sort = true, AppletInfo::List* list = nullptr);
+    static AppletInfo::List builtinButtons(bool sort = true, AppletInfo::List* list = nullptr);
+    static AppletInfo::List specialButtons(bool sort = true, AppletInfo::List* list = nullptr);
 
     AppletContainer* createAppletContainer(const TQString& desktopFile,
                                            bool isStartup,

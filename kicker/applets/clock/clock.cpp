@@ -83,24 +83,24 @@ TDEConfigDialogSingle::TDEConfigDialogSingle(Zone *zone, TQWidget *parent,
     setPlainCaption(i18n("Configure - Clock"));
     setIcon(SmallIcon("date"));
 
-    settings = new SettingsWidgetImp(prefs, zone, 0, "General");
+    settings = new SettingsWidgetImp(prefs, zone, nullptr, "General");
     connect(settings->kcfg_Type, TQ_SIGNAL(activated(int)), TQ_SLOT(selectPage(int)));
 
     settings->kcfg_PlainBackgroundColor->setDefaultColor(TDEApplication::palette().active().background());
     settings->kcfg_DateBackgroundColor->setDefaultColor(TDEApplication::palette().active().background());
 
     // Digital
-    digitalPage = new DigitalWidget(0, "DigitalClock");
+    digitalPage = new DigitalWidget(nullptr, "DigitalClock");
     settings->widgetStack->addWidget(digitalPage, 1);
     digitalPage->kcfg_DigitalBackgroundColor->setDefaultColor(TDEApplication::palette().active().background());
 
     // Analog
-    analogPage = new AnalogWidget(0, "AnalogClock");
+    analogPage = new AnalogWidget(nullptr, "AnalogClock");
     settings->widgetStack->addWidget(analogPage, 2);
     analogPage->kcfg_AnalogBackgroundColor->setDefaultColor(TDEApplication::palette().active().background());
 
     // Fuzzy
-    fuzzyPage = new FuzzyWidget(0, "FuzzyClock");
+    fuzzyPage = new FuzzyWidget(nullptr, "FuzzyClock");
     settings->widgetStack->addWidget(fuzzyPage, 3);
     fuzzyPage->kcfg_FuzzyBackgroundColor->setDefaultColor(TDEApplication::palette().active().background());
 
@@ -459,7 +459,7 @@ bool DigitalClock::showDayOfWeek()
 
 
 AnalogClock::AnalogClock(ClockApplet *applet, Prefs *prefs, TQWidget *parent, const char *name)
-    : TQFrame(parent, name), ClockWidget(applet, prefs), _spPx(NULL)
+    : TQFrame(parent, name), ClockWidget(applet, prefs), _spPx(nullptr)
 {
     setWFlags(TQt::WNoAutoErase);
     setBackgroundOrigin(AncestorOrigin);
@@ -887,9 +887,9 @@ bool FuzzyClock::showDayOfWeek()
 ClockApplet::ClockApplet(const TQString& configFile, Type t, int actions,
                          TQWidget *parent, const char *name)
     : KPanelApplet(configFile, t, actions, parent, name),
-      _calendar(0),
+      _calendar(nullptr),
       _disableCalendar(false),
-      _clock(0),
+      _clock(nullptr),
       _timer(new TQTimer(this, "ClockApplet::_timer")),
       m_layoutTimer(new TQTimer(this, "m_layoutTimer")),
       m_layoutDelay(0),
@@ -898,9 +898,9 @@ ClockApplet::ClockApplet(const TQString& configFile, Type t, int actions,
       TZoffset(0),
       _prefs(new Prefs(sharedConfig())),
       zone(new Zone(config())),
-      menu(0),
+      menu(nullptr),
       m_tooltip(this),
-      m_shadowEngine(0)
+      m_shadowEngine(nullptr)
 {
     DCOPObject::setObjId("ClockApplet");
     _prefs->readConfig();
@@ -952,9 +952,9 @@ ClockApplet::~ClockApplet()
 
     zone->writeSettings();
 
-    delete _prefs; _prefs = 0;
-    delete zone; zone = 0;
-    delete menu; menu = 0;
+    delete _prefs; _prefs = nullptr;
+    delete zone; zone = nullptr;
+    delete menu; menu = nullptr;
     config()->sync();
 }
 
@@ -1427,7 +1427,7 @@ void ClockApplet::slotUpdate()
 
 void ClockApplet::slotCalendarDeleted()
 {
-    _calendar = 0L;
+    _calendar = nullptr;
     // don't reopen the calendar immediately ...
     _disableCalendar = true;
     TQTimer::singleShot(100, this, TQ_SLOT(slotEnableCalendar()));

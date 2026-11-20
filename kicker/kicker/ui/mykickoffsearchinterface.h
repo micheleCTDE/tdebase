@@ -31,7 +31,7 @@ class MyKickoffSearchInterface :public KickoffSearchInterface
     TQ_OBJECT
 
 public:
-    MyKickoffSearchInterface( KMenu*, TQObject* parent, const char* name = 0 );
+    MyKickoffSearchInterface( KMenu*, TQObject* parent, const char* name = nullptr );
 
     bool anotherHitMenuItemAllowed(int cat);
     void addHitMenuItem(HitMenuItem* item);

@@ -43,7 +43,7 @@ public:
     TQString desktopFile() const { return desktopfile_; }
     bool isValid() const    { return !name_.isEmpty(); }
 
-    KPanelMenu* load(TQWidget *parent = 0, const char *name = 0);
+    KPanelMenu* load(TQWidget *parent = nullptr, const char *name = nullptr);
 
 private:
     TQString name_, comment_, icon_, library_, desktopfile_;

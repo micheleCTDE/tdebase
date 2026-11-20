@@ -84,9 +84,9 @@ class TDE_EXPORT KasBar : public TQWidget
 
    friend class KasItem;
 public:
-   KasBar( TQt::Orientation o, TQWidget *parent=0, const char *name=0, WFlags f=0 );
+   KasBar( TQt::Orientation o, TQWidget *parent=nullptr, const char *name=nullptr, WFlags f=0 );
    KasBar( TQt::Orientation o, KasBar *master, 
-	   TQWidget* parent=0, const char* name=0, WFlags f=0 );
+	   TQWidget* parent=nullptr, const char* name=nullptr, WFlags f=0 );
 
    virtual ~KasBar();
 
@@ -99,7 +99,7 @@ public:
    KasBar *master() const { return master_; }
 
    /** Creates a child bar of the kasbar. The child will inherit the appearance options. */
-   virtual KasBar *createChildBar( TQt::Orientation o, TQWidget *parent, const char *name=0 );
+   virtual KasBar *createChildBar( TQt::Orientation o, TQWidget *parent, const char *name=nullptr );
 
    /** Factory method that returns the singleton resources object. */
    virtual KasResources *resources();

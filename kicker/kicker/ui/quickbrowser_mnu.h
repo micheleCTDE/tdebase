@@ -31,7 +31,7 @@ class PanelQuickBrowser : public KPanelMenu
     TQ_OBJECT
 
 public:
-    PanelQuickBrowser(TQWidget *parent=0, const char *name=0);
+    PanelQuickBrowser(TQWidget *parent=nullptr, const char *name=nullptr);
 
 public slots:
     virtual void initialize();

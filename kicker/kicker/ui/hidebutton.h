@@ -28,7 +28,7 @@ class HideButton : public TQButton
   TQ_OBJECT
 
   public:
-    HideButton(TQWidget *parent, const char *name = 0);
+    HideButton(TQWidget *parent, const char *name = nullptr);
     void setArrowType(TQt::ArrowType arrow);
     void setPixmap(const TQPixmap &pix);
 

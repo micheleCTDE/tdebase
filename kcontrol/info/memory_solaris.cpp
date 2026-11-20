@@ -30,7 +30,7 @@ void KMemoryWidget::update() {
 	/*
 	 *  get a kstat handle first and update the user's kstat chain
 	 */
-	if( (kctl = kstat_open()) == NULL )
+	if( !(kctl = kstat_open()) )
 		return;
 	while( kstat_chain_update( kctl ) != 0 )
 		;
@@ -38,10 +38,10 @@ void KMemoryWidget::update() {
 	/*
 	 *  traverse the kstat chain to find the appropriate kstat
 	 */
-	if( (ksp = kstat_lookup( kctl, "unix", 0, "system_pages" )) == NULL )
+	if( !(ksp = kstat_lookup( kctl, "unix", 0, "system_pages" )) )
 		return;
 
-	if( kstat_read( kctl, ksp, NULL ) == -1 )
+	if( kstat_read( kctl, ksp, nullptr ) == -1 )
 		return;
 
 	/*
@@ -49,14 +49,14 @@ void KMemoryWidget::update() {
 	 */
 #if 0
 	kdata = (kstat_named_t *) kstat_data_lookup( ksp, "physmem" );
-	if( kdata != NULL ) {
+	if( kdata ) {
 		Memory_Info[TOTAL_MEM] = PAGETOK(kdata->value.ui32);
 	}
 #endif
 	Memory_Info[TOTAL_MEM] = PAGETOK(sysconf(_SC_PHYS_PAGES));
 
 	kdata = (kstat_named_t *) kstat_data_lookup( ksp, "freemem" );
-	if( kdata != NULL )
+	if( kdata )
 		Memory_Info[FREE_MEM] = PAGETOK(kdata->value.ui32);
 
 #warning "FIXME: Memory_Info[CACHED_MEM]"

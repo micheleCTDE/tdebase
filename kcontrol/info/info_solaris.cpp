@@ -52,7 +52,7 @@ bool GetInfo_CPU( TQListView *lBox ) {
 	/*
 	 *  get a kstat handle first and update the user's kstat chain
 	 */
-	if( (kctl = kstat_open()) == NULL ) {
+	if( !(kctl = kstat_open()) ) {
 		return false;
 	}
 	while( kstat_chain_update( kctl ) != 0 )
@@ -61,14 +61,14 @@ bool GetInfo_CPU( TQListView *lBox ) {
 	/*
 	 *  get the # of CPUs
 	 */
-	if( (ksp = kstat_lookup( kctl, "unix", 0, "system_misc" )) == NULL ) {
+	if( !(ksp = kstat_lookup( kctl, "unix", 0, "system_misc" )) ) {
 		return false;
 	}
-	if( kstat_read( kctl, ksp, NULL ) == -1 ) {
+	if( kstat_read( kctl, ksp, nullptr ) == -1 ) {
 		return false;
 	}
 	kdata = (kstat_named_t *) kstat_data_lookup( ksp, "ncpus" );
-	if( kdata != NULL ) {
+	if( kdata ) {
 		ncpus = kdata->value.ui32;
 	} else {
 		ncpus = 0;
@@ -85,43 +85,43 @@ bool GetInfo_CPU( TQListView *lBox ) {
 	 */
 	for( i = 0; i < ncpus; i++ ) {
 
-		if( (ksp = kstat_lookup( kctl, "cpu_info", i, NULL )) == NULL ){
+		if( !(ksp = kstat_lookup( kctl, "cpu_info", i, nullptr )) ){
 			return false;
 		}
 
-		if( kstat_read( kctl, ksp, NULL ) == -1 ) {
+		if( kstat_read( kctl, ksp, nullptr ) == -1 ) {
 			return false;
 		}
 
 		inst.setNum( i );
 		kdata = (kstat_named_t *) kstat_data_lookup( ksp, "cpu_type" );
-		if( kdata != NULL ) {
+		if( kdata ) {
 			strcpy( cputype, kdata->value.c );
 		} else {
 			sprintf( cputype, "???" );
 		}
 		kdata = (kstat_named_t *) kstat_data_lookup( ksp, "fpu_type" );
-		if( kdata != NULL ) {
+		if( kdata ) {
 			strcpy( fputype, kdata->value.c );
 		} else {
 			sprintf( fputype, "???" );
 		}
 		kdata = (kstat_named_t *) kstat_data_lookup( ksp, "clock_MHz" );
-		if( kdata != NULL ) {
+		if( kdata ) {
 			mhz.setNum( kdata->value.ul );
 		} else {
 			mhz.setNum( 0 );
 		}
 		kdata = (kstat_named_t *) kstat_data_lookup( ksp, "state" );
-		if( kdata != NULL ) {
+		if( kdata ) {
 			state = TQString( kdata->value.c );
 		} else {
 			state = "???";
 		}
 		kdata = (kstat_named_t *) kstat_data_lookup( ksp, "state_begin" );
-		if( kdata != NULL ) {
+		if( kdata ) {
 			state_begin = kdata->value.i32;
-			if( (timetxt = ctime( (time_t *) &state_begin )) != NULL ) {
+			if( (timetxt = ctime( (time_t *) &state_begin )) != nullptr ) {
 				ptr = strrchr( timetxt, '\n' );
 				*ptr = '\0';
 				state += " since " + TQString( timetxt );
@@ -173,7 +173,7 @@ bool GetInfo_Partitions( TQListView *lBox ) {
 	char		*timetxt;
 	char		*ptr;
 
-	if( (mnttab = fopen( MNTTAB, "r" )) == NULL ) {
+	if( !(mnttab = fopen( MNTTAB, "r" )) ) {
 		return false;
 	}
 
@@ -263,7 +263,7 @@ bool GetInfo_Partitions( TQListView *lBox ) {
 		 *  so that we get a one-line output for the QListViewItem
 		 */
 		mnttime = (time_t) atol( mnt.mnt_time );
-		if( (timetxt = ctime( &mnttime )) != NULL ) {
+		if( (timetxt = ctime( &mnttime )) != nullptr ) {
 			ptr = strrchr( timetxt, '\n' );
 			*ptr = '\0';
 		}
@@ -329,7 +329,7 @@ TQListViewItem *mktree( TQListViewItem *top, const char *path ) {
 	previous = (*top).firstChild();
 
 	token = strtok( str, "/" );
-	while( token != NULL ) {
+	while( token ) {
 		/*
 		 *  find insert pos:
 		 *  try to match the node at the current level
@@ -338,13 +338,13 @@ TQListViewItem *mktree( TQListViewItem *top, const char *path ) {
 		 *        no two nodes with identical names at the
 		 *        same level of the device tree
 		 */
-		while( result != NULL ) {
+		while( result ) {
 			if( strcmp( token, (*result).text( 0 ).latin1()) == 0 )
 				break;
 			previous = result;
 			result = (*result).nextSibling();
 		}
-		if( result == NULL ) {
+		if( !result ) {
 			/*
 			 *  we haven't found the node, create a new one
 			 */
@@ -356,8 +356,8 @@ TQListViewItem *mktree( TQListViewItem *top, const char *path ) {
 			 *  we've found the node
 			 */
 			parent = result;
-			previous = NULL;
-			if( (*result).firstChild() == NULL ) {
+			previous = nullptr;
+			if( !(*result).firstChild() ) {
 				/*
 				 *  create new node during next iteration
 				 */
@@ -370,7 +370,7 @@ TQListViewItem *mktree( TQListViewItem *top, const char *path ) {
 				result = (*result).firstChild();
 			}
 		}
-		token = strtok( NULL, "/" );
+		token = strtok( nullptr, "/" );
 	}
 	free( str );
 
@@ -463,7 +463,7 @@ int dump_minor_node( di_node_t node, di_minor_t minor, void *arg ) {
 			: i18n( "block special" ));
 	type = di_minor_nodetype( minor );
 	new TQListViewItem( item, i18n( "Nodetype:" ),
-		(type == NULL) ? "NULL" : type );
+		!type ? "NULL" : type );
 
 	if( (dev = di_minor_devt( minor )) != DDI_DEV_T_NONE ) {
 		majmin.sprintf( "%u/%u", major( dev ), minor( dev ));
@@ -607,7 +607,7 @@ int dump_node( di_node_t node, void *arg ) {
 	drivername = di_driver_name( node );
 	previous = new TQListViewItem( parent,
 		i18n( "Driver Name:" ),
-		(drivername == NULL)
+		!drivername
 			? i18n( "(driver not attached)" )
 			: drivername );
 	previous = new TQListViewItem( parent, previous,
@@ -660,7 +660,7 @@ int dump_node( di_node_t node, void *arg ) {
 		previous = new TQListViewItem( parent, previous, i18n( "Minor Nodes" ));
 		previous->setExpandable( true );
 		previous->setOpen( false );
-		di_walk_minor( node, NULL, 0, previous, dump_minor_node );
+		di_walk_minor( node, nullptr, 0, previous, dump_minor_node );
 	}
 
 	return( DI_WALK_CONTINUE );

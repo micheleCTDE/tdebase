@@ -94,14 +94,14 @@ KMemoryWidget::KMemoryWidget(TQWidget * parent, const char *name)
     TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcminfo"),
 		I18N_NOOP("TDE Panel Memory Information Control Module"),
-		0, 0, TDEAboutData::License_GPL,
+		nullptr, nullptr, TDEAboutData::License_GPL,
 		I18N_NOOP("(c) 1998 - 2002 Helge Deller"));
 
-    about->addAuthor("Helge Deller", 0, "deller@gmx.de");
+    about->addAuthor("Helge Deller", nullptr, "deller@gmx.de");
     setAboutData( about );
 
     TQString title, initial_str;
-    TQLabel *Widget = 0;
+    TQLabel *Widget = nullptr;
     int i, j;
 
     ram_colors_initialized =

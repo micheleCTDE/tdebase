@@ -84,8 +84,8 @@
 
 bool GetInfo_ReadfromFile(TQListView * lbox, const char *FileName,
 			  const TQChar& splitChar,
-			  TQListViewItem * lastitem = 0,
-			  TQListViewItem ** newlastitem = 0)
+			  TQListViewItem * lastitem = nullptr,
+			  TQListViewItem ** newlastitem = nullptr)
 {
     bool added = false;
     TQFile file(FileName);
@@ -154,7 +154,7 @@ bool GetInfo_DMA(TQListView * lBox)
     if (file.exists() && file.open(IO_ReadOnly)) {
 	TQTextStream stream(&file);
 	TQString line;
-	TQListViewItem *child=0L;
+	TQListViewItem *child=nullptr;
 	
 	while (!stream.atEnd()) {
 	    line = stream.readLine();
@@ -212,7 +212,7 @@ bool GetInfo_Sound(TQListView * lBox)
 bool GetInfo_Devices(TQListView * lBox)
 {
     TQFile file;
-    TQListViewItem *misc=0L;
+    TQListViewItem *misc=nullptr;
 
     lBox->setRootIsDecorated(true);
     lBox->addColumn(i18n("Devices"));
@@ -223,7 +223,7 @@ bool GetInfo_Devices(TQListView * lBox)
     if (file.exists() && file.open(IO_ReadOnly)) {
 	TQTextStream stream(&file);
 	TQString line;
-	TQListViewItem *parent=0L, *child=0L;
+	TQListViewItem *parent=nullptr, *child=nullptr;
 	
 	while (!stream.atEnd()) {
 	    line = stream.readLine();
@@ -260,7 +260,7 @@ bool GetInfo_Devices(TQListView * lBox)
     if (misc && file.exists() && file.open(IO_ReadOnly)) {
 	TQTextStream stream(&file);
 	TQString line;
-	TQListViewItem *child=0L;
+	TQListViewItem *child=nullptr;
 	
 	misc->setText(0,i18n("Miscellaneous Devices"));
 	misc->setPixmap(0,SmallIcon("memory"));
@@ -497,9 +497,9 @@ bool GetInfo_Partitions(TQListView * lbox)
 
     /* loop through all partitions... */
 #ifdef HAVE_FSTAB_H
-    while ((fstab_ent = getfsent()) != NULL)
+    while ((fstab_ent = getfsent()) != nullptr)
 #else
-    while ((mnt_ent = getmntent(fp)) != NULL)
+    while ((mnt_ent = getmntent(fp)) != nullptr)
 #endif
     {
 	total = avail = 0;	/* initialize size.. */
@@ -565,7 +565,7 @@ bool GetInfo_CD_ROM(TQListView * lBox)
 		TQRegExp rx("(.+):\\s+(\\S.*)");
 		TQTextStream stream(&file);
 		TQString line;
-		TQListViewItem *child = NULL;
+		TQListViewItem *child = nullptr;
 
 		while (!stream.atEnd()) {
 			line = stream.readLine();

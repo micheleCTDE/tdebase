@@ -20,7 +20,7 @@ void KMemoryWidget::update()
     FILE *pipe;
 
     len=sizeof(memory);
-    sysctlbyname("hw.physmem", &memory, &len, NULL, 0);
+    sysctlbyname("hw.physmem", &memory, &len, nullptr, 0);
   
     // Numerical values
 
@@ -40,14 +40,14 @@ void KMemoryWidget::update()
     // this code doing here.
 
     len = sizeof(vmem);
-    if (sysctlbyname("vm.vmmeter", &vmem, &len, NULL, 0) == 0) 
+    if (sysctlbyname("vm.vmmeter", &vmem, &len, nullptr, 0) == 0)
 	Memory_Info[SHARED_MEM]   = MEMORY(vmem.t_armshr) * PAGE_SIZE;
     else 
         Memory_Info[SHARED_MEM]   = NO_MEMORY_INFO;
 
     int buffers;
     len = sizeof (buffers);
-    if ((sysctlbyname("vfs.bufspace", &buffers, &len, NULL, 0) == -1) || !len)
+    if ((sysctlbyname("vfs.bufspace", &buffers, &len, nullptr, 0) == -1) || !len)
 	Memory_Info[BUFFER_MEM]   = NO_MEMORY_INFO;
     else
 	Memory_Info[BUFFER_MEM]   = MEMORY(buffers);
@@ -55,13 +55,13 @@ void KMemoryWidget::update()
     // total free physical memory (without swap space)
     int free;
     len = sizeof (buffers);
-    if ((sysctlbyname("vm.stats.vm.v_free_count", &free, &len, NULL, 0) == -1) || !len)
+    if ((sysctlbyname("vm.stats.vm.v_free_count", &free, &len, nullptr, 0) == -1) || !len)
 	Memory_Info[FREE_MEM]     = NO_MEMORY_INFO;
     else
 	Memory_Info[FREE_MEM]     = MEMORY(free) * getpagesize();
 
     // Q&D hack for swap display. Borrowed from xsysinfo-1.4
-    if ((pipe = popen("/usr/sbin/pstat -ks", "r")) == NULL) {
+    if (!(pipe = popen("/usr/sbin/pstat -ks", "r"))) {
 	used = total = 1;
 	return;
     }
@@ -73,8 +73,8 @@ void KMemoryWidget::update()
     pclose(pipe);
 
     strtok(buf, " ");
-    total_str = strtok(NULL, " ");
-    used_str = strtok(NULL, " ");
+    total_str = strtok(nullptr, " ");
+    used_str = strtok(nullptr, " ");
     used = atoi(used_str);
     total = atoi(total_str);
 

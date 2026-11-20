@@ -41,7 +41,7 @@ class HMSTimeWidget : public KIntSpinBox
 {
   TQ_OBJECT
  public:
-  HMSTimeWidget(TQWidget *parent=0, const char *name=0);
+  HMSTimeWidget(TQWidget *parent=nullptr, const char *name=nullptr);
  protected:
   TQString mapValueToText(int);
 };
@@ -50,7 +50,7 @@ class Dtime : public TQWidget
 {
   TQ_OBJECT
  public:
-  Dtime( TQWidget *parent=0, const char* name=0 );
+  Dtime( TQWidget *parent=nullptr, const char* name=nullptr );
 
   void	save();
   void	load();
@@ -100,7 +100,7 @@ class Kclock : public TQWidget
   TQ_OBJECT
 
 public:
-  Kclock( TQWidget *parent=0, const char *name=0 ) 
+  Kclock( TQWidget *parent=nullptr, const char *name=nullptr )
     : TQWidget(parent, name) {};
   
   void setTime(const TQTime&);
@@ -117,7 +117,7 @@ class KStrictIntValidator : public TQIntValidator
 {
 public:
   KStrictIntValidator(int bottom, int top, TQWidget * parent,
-		      const char * name = 0 )
+		      const char * name = nullptr )
     : TQIntValidator(bottom, top, parent, name) {};
   
   TQValidator::State validate( TQString & input, int & d ) const; 

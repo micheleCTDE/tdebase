@@ -44,7 +44,7 @@ KclockModule::KclockModule(TQWidget *parent, const char *name, const TQStringLis
 {
   TDEAboutData *about =
   new TDEAboutData(I18N_NOOP("kcmclock"), I18N_NOOP("TDE Clock Control Module"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   "(c) 1996 - 2001 Luca Montecchiani");
 
   about->addAuthor("Luca Montecchiani", I18N_NOOP("Original author"), "m.luca@usa.net");

@@ -74,7 +74,7 @@ void Tzone::currentZone()
     TQString localZone(i18n("Current local timezone: %1 (%2)"));
     TQCString result(100);
 
-    time_t now = time(0);
+    time_t now = time(nullptr);
     tzset();
     strftime(result.data(), result.size(), "%Z", localtime(&now));
     m_local->setText(localZone.arg(KTimezoneWidget::displayName(m_zoneDb.local())).arg(static_cast<const char *>(result)));
@@ -177,7 +177,7 @@ void Tzone::save()
 	}
 	else
 		if (!TDEIO::NetAccess::file_copy(KURL(tz),KURL("/etc/localtime")))
-			KMessageBox::error( 0,  i18n("Error setting new timezone."),
+			KMessageBox::error( nullptr,  i18n("Error setting new timezone."),
                         		    i18n("Timezone Error"));
 
         TQString val = ":" + tz;

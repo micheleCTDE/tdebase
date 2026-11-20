@@ -109,10 +109,10 @@ KCMNic::KCMNic(TQWidget *parent, const char * name, const TQStringList &)
    TDEAboutData *about =
    new TDEAboutData(I18N_NOOP("kcminfo"),
 	I18N_NOOP("TDE Panel System Information Control Module"),
-	0, 0, TDEAboutData::License_GPL,
+	nullptr, nullptr, TDEAboutData::License_GPL,
 	I18N_NOOP("(c) 2001 - 2002 Alexander Neundorf"));
 
-   about->addAuthor("Alexander Neundorf", 0, "neundorf@kde.org");
+   about->addAuthor("Alexander Neundorf", nullptr, "neundorf@kde.org");
    setAboutData( about );
 
 }
@@ -122,7 +122,7 @@ void KCMNic::update()
    m_list->clear();
    NICList *nics=findNICs();
    nics->setAutoDelete(true);
-   for (MyNIC* tmp=nics->first(); tmp!=0; tmp=nics->next())
+   for (MyNIC* tmp=nics->first(); tmp; tmp=nics->next())
       new TQListViewItem(m_list,tmp->name, tmp->addr, tmp->netmask, tmp->type, tmp->state, tmp->HWaddr);
    delete nics;
 }
@@ -175,7 +175,7 @@ NICList* findNICs()
 
       int flags;
       struct sockaddr_in *sinptr;
-      MyNIC *tmp=0;
+      MyNIC *tmp=nullptr;
       switch (ifr->ifr_addr.sa_family)
       {
       case AF_INET:
@@ -265,7 +265,7 @@ NICList* findNICs()
       getnameinfo(ifa->ifa_addr, ifa->ifa_addr->sa_len, buf, 127, 0, 0, NI_NUMERICHOST);
       tmp->addr = buf;
 
-      if (ifa->ifa_netmask != NULL) {
+      if (ifa->ifa_netmask) {
 	bzero(buf, 128);
 	getnameinfo(ifa->ifa_netmask, ifa->ifa_netmask->sa_len, buf, 127, 0, 0, NI_NUMERICHOST);
 	tmp->netmask = buf;

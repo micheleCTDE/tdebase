@@ -43,7 +43,7 @@ void KMemoryWidget::update()
   Memory_Info[SHARED_MEM]   = NO_MEMORY_INFO;
 #else
   FILE *kmem = fopen("/dev/kmem", "r");
-  if( kmem == 0 ) {
+  if( !kmem ) {
     Memory_Info[SHARED_MEM]   = NO_MEMORY_INFO; 
     return;
   }

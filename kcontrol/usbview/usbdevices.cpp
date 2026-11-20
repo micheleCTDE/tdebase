@@ -83,11 +83,11 @@ void USBDevice::parseSysDir(int bus, int parent, int level, TQString dname)
   if (_device == 1)
     _product += TQString(" (%1)").arg(_bus);
 
-  _vendorID = catFile(dname + "/idVendor").toUInt(0, 16);
-  _prodID = catFile(dname + "/idProduct").toUInt(0, 16);
+  _vendorID = catFile(dname + "/idVendor").toUInt(nullptr, 16);
+  _prodID = catFile(dname + "/idProduct").toUInt(nullptr, 16);
+  _class = catFile(dname + "/bDeviceClass").toUInt(nullptr, 16);
+  _sub = catFile(dname + "/bDeviceSubClass").toUInt(nullptr, 16);
 
-  _class = catFile(dname + "/bDeviceClass").toUInt(0, 16);
-  _sub = catFile(dname + "/bDeviceSubClass").toUInt(0, 16);
   _maxPacketSize = catFile(dname + "/bMaxPacketSize0").toUInt();
 
   _speed = catFile(dname + "/speed").toDouble();
@@ -156,7 +156,7 @@ USBDevice *USBDevice::find(int bus, int device)
   for ( ; it.current(); ++it)
     if (it.current()->bus() == bus && it.current()->device() == device)
       return it.current();
-  return 0;
+  return nullptr;
 }
 
 TQString USBDevice::product()
@@ -276,7 +276,7 @@ bool USBDevice::parse(TQString fname)
     }
 
   // read in the device infos
-  USBDevice *device = 0;
+  USBDevice *device = nullptr;
   int start=0, end;
   result.replace(TQRegExp("^\n"),"");
   while ((end = result.find('\n', start)) > 0)
@@ -436,10 +436,10 @@ bool USBDevice::parse(TQString fname)
 
 #ifdef Q_OS_FREEBSD
 	pbe = libusb20_be_alloc_default();
-	if (pbe == NULL)
+	if (!pbe)
 	    return (false);
 
-	pdev = NULL;
+	pdev = nullptr;
 
 	while ((pdev = libusb20_be_device_foreach(pbe, pdev))) {
 	    USBDevice *device = new USBDevice();

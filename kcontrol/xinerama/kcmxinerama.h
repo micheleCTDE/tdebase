@@ -33,7 +33,7 @@ class TQWidget;
 class KCMXinerama : public TDECModule {
 	TQ_OBJECT
 public:
-	KCMXinerama(TQWidget *parent = 0L, const char *name = 0L);
+	KCMXinerama(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual ~KCMXinerama();
 
 	void load();

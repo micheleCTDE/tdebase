@@ -69,10 +69,10 @@ USBViewer::USBViewer(TQWidget *parent, const char *name, const TQStringList &)
 
   TDEAboutData *about =
   new TDEAboutData(I18N_NOOP("kcmusb"), I18N_NOOP("TDE USB Viewer"),
-                0, 0, TDEAboutData::License_GPL,
+                nullptr, nullptr, TDEAboutData::License_GPL,
                 I18N_NOOP("(c) 2001 Matthias Hoelzer-Kluepfel"));
 
-  about->addAuthor("Matthias Hoelzer-Kluepfel", 0, "mhk@kde.org");
+  about->addAuthor("Matthias Hoelzer-Kluepfel", nullptr, "mhk@kde.org");
   about->addCredit("Leo Savernik", "Live Monitoring of USB Bus", "l.savernik@aon.at");
   setAboutData( about );
 

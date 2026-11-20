@@ -425,9 +425,9 @@ void KDisplayConfig::updateDraggableMonitorInformation (int monitor_id) {
 void KDisplayConfig::updateDraggableMonitorInformationInternal (int monitor_id, bool recurse) {
 	int i;
 	int j=0;
-	DraggableMonitor *primary_monitor = NULL;
-	DraggableMonitor *moved_monitor = NULL;
-	SingleScreenData *screendata = NULL;
+	DraggableMonitor *primary_monitor = nullptr;
+	DraggableMonitor *moved_monitor = nullptr;
+	SingleScreenData *screendata = nullptr;
 	TQObjectList monitors;
 
 	// Find the moved draggable monitor object
@@ -472,7 +472,7 @@ void KDisplayConfig::updateDraggableMonitorInformationInternal (int monitor_id, 
 			j=i;
 	}
 	monitors = base->monitorPhyArrange->childrenListObject();
-	primary_monitor = NULL;
+	primary_monitor = nullptr;
 	if ( monitors.count() ) {
 		for ( i = 0; i < int(monitors.count()); ++i ) {
 			if (::tqt_cast<DraggableMonitor*>(monitors.at( i ))) {
@@ -638,7 +638,7 @@ void KDisplayConfig::moveMonitor(DraggableMonitor* monitor, int realx, int realy
 		}
 	}
 	TQObjectList monitors = base->monitorPhyArrange->childrenListObject();
-	primary_monitor = NULL;
+	primary_monitor = nullptr;
 	if ( monitors.count() ) {
 		for ( i = 0; i < int(monitors.count()); ++i ) {
 			if (::tqt_cast<DraggableMonitor*>(monitors.at( i ))) {
@@ -741,7 +741,7 @@ void KDisplayConfig::setRealResolutionSliderValue(int index) {
 /**** KDisplayConfig ****/
 
 KDisplayConfig::KDisplayConfig(TQWidget *parent, const char *name, const TQStringList &)
-  : TDECModule(KDisplayCFactory::instance(), parent, name), iccTab(0), numberOfProfiles(0), numberOfScreens(0), m_randrsimple(0), activeProfileName(""), m_gammaApplyTimer(0)
+  : TDECModule(KDisplayCFactory::instance(), parent, name), iccTab(nullptr), numberOfProfiles(0), numberOfScreens(0), m_randrsimple(nullptr), activeProfileName(""), m_gammaApplyTimer(nullptr)
 {
 #ifdef WITH_TDEHWLIB
 	TDEHardwareDevices *hwdevices = TDEGlobal::hardwareDevices();
@@ -762,10 +762,10 @@ KDisplayConfig::KDisplayConfig(TQWidget *parent, const char *name, const TQStrin
 
 	TDEAboutData *about =
 		new TDEAboutData(I18N_NOOP("kcmdisplayconfig"), I18N_NOOP("TDE Display Profile Control Module"),
-			0, 0, TDEAboutData::License_GPL,
+			nullptr, nullptr, TDEAboutData::License_GPL,
 			I18N_NOOP("(c) 2011 Timothy Pearson"));
 
-	about->addAuthor("Timothy Pearson", 0, "kb9vqf@pearsoncomputing.net");
+	about->addAuthor("Timothy Pearson", nullptr, "kb9vqf@pearsoncomputing.net");
 	setAboutData( about );
 
 	m_gammaApplyTimer = new TQTimer();
@@ -853,11 +853,11 @@ KDisplayConfig::~KDisplayConfig()
 	delete systemconfig;
 	if (m_gammaApplyTimer) {
 		delete m_gammaApplyTimer;
-		m_gammaApplyTimer = 0;
+		m_gammaApplyTimer = nullptr;
 	}
 	if (m_randrsimple) {
 		delete m_randrsimple;
-		m_randrsimple = 0;
+		m_randrsimple = nullptr;
 	}
 }
 
@@ -914,7 +914,7 @@ void KDisplayConfig::identifyMonitors () {
 		if (!randr_screen_info->outputs[i]->cur_crtc) {
 			continue;
 		}
-		idWidget = new TQLabel(TQString("Screen\n%1").arg(i+1), (TQWidget*)0, "", TQt::WStyle_Customize | TQt::WStyle_NoBorder | TQt::WStyle_StaysOnTop | TQt::WX11BypassWM | TQt::WDestructiveClose);
+		idWidget = new TQLabel(TQString("Screen\n%1").arg(i+1), (TQWidget*)nullptr, "", TQt::WStyle_Customize | TQt::WStyle_NoBorder | TQt::WStyle_StaysOnTop | TQt::WX11BypassWM | TQt::WDestructiveClose);
 		widgetList.append(idWidget);
 		idWidget->resize(150, 100);
 		idWidget->setAlignment(TQt::AlignCenter);
@@ -1348,7 +1348,7 @@ void KDisplayConfig::updateDragDropDisplay() {
 			screendata = m_screenInfoArray[activeProfileName].at(i);
 			if (((j==0) && (screendata->is_primary==true)) || ((j==1) && (screendata->is_primary==false))) {	// This ensures that the primary monitor is always the first one created and placed on the configuration widget
 				bool isvisiblyrotated = ((screendata->current_rotation_index == ROTATION_90_DEGREES_INDEX) || (screendata->current_rotation_index == ROTATION_270_DEGREES_INDEX));
-				DraggableMonitor *m = new DraggableMonitor( base->monitorPhyArrange, 0, WStyle_Customize | WDestructiveClose | WStyle_NoBorder | WX11BypassWM );
+				DraggableMonitor *m = new DraggableMonitor( base->monitorPhyArrange, nullptr, WStyle_Customize | WDestructiveClose | WStyle_NoBorder | WX11BypassWM );
 				connect(m, TQ_SIGNAL(workspaceRelayoutNeeded()), this, TQ_SLOT(layoutDragDropDisplay()));
 				connect(m, TQ_SIGNAL(monitorSelected(int)), this, TQ_SLOT(selectScreen(int)));
 				connect(m, TQ_SIGNAL(monitorDragComplete(int)), this, TQ_SLOT(updateDraggableMonitorInformation(int)));
@@ -1927,7 +1927,7 @@ TDECModule* KDisplayConfig::addTab( const TQString name, const TQString label )
 	}
 	else {
 		delete page;
-		return NULL;
+		return nullptr;
 	}
 }
 
@@ -2004,7 +2004,7 @@ void KDisplayConfig::save()
 		}
 
 		// Write system configuration
-		systemconfig->setGroup(NULL);
+		systemconfig->setGroup(nullptr);
 		systemconfig->writeEntry("EnableDisplayControl", base->systemEnableSupport->isChecked());
 		systemconfig->writeEntry("EnableAutoStartProfile", base->systemEnableStartupProfile->isChecked());
 		systemconfig->writeEntry("StartupProfileName", startupProfileName);

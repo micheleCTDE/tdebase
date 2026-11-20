@@ -23,7 +23,7 @@
 #include "passworddlg.h"
 
 PasswordDlg::PasswordDlg() :
-        KDialogBase(NULL, "PasswordDlg", true, i18n("Unlock Storage Device"), (Cancel|User1),
+        KDialogBase(nullptr, "PasswordDlg", true, i18n("Unlock Storage Device"), (Cancel|User1),
         User1, false, KGuiItem(i18n("Unlock"), "unlocked" ))
 {
 	unlockDialog = new UnlockDialog(this);

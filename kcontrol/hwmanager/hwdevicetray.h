@@ -35,7 +35,7 @@ class HwDeviceSystemTray : public KSystemTray
 	TQ_OBJECT
 
 public:
-	HwDeviceSystemTray(TQWidget* parent = 0, const char *name = 0);
+	HwDeviceSystemTray(TQWidget* parent = nullptr, const char *name = nullptr);
 	~HwDeviceSystemTray();
 
 	TDEGlobalAccel *globalKeys;

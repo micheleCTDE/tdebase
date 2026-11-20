@@ -54,14 +54,14 @@ void KRandrPassivePopup::startWatchingWidget( TQWidget* widget_P )
 	Window* children;
 	unsigned int nchildren;
 	XQueryTree( tqt_xdisplay(), win, &root, &parent, &children, &nchildren );
-	if( children != NULL )
+	if( children )
 	    XFree( children );
 	if( win == root ) // huh?
 	    break;
 	win = parent;
 	
 	TQWidget* widget = TQWidget::find( win );
-	if( widget != NULL )
+	if( widget )
 	    {
 	    widget->installEventFilter( this );
 	    watched_widgets.append( widget );
@@ -81,7 +81,7 @@ void KRandrPassivePopup::startWatchingWidget( TQWidget* widget_P )
 	if( XGetWindowProperty( tqt_xdisplay(), win, wm_state, 0, 0, False, AnyPropertyType,
 	    &type, &format, &nitems, &after, &data ) == Success )
 	    {
-	    if( data != NULL )
+	    if( data )
 		XFree( data );
 	    if( type != None ) // toplevel window
 		break;

@@ -32,7 +32,7 @@
 #include <sys/types.h>
 #include <sys/param.h>
 #include <sys/sysctl.h>
-#include <stdio.h>	/* for NULL */
+#include <stdio.h>
 #include <stdlib.h>	/* for malloc(3) */
 
 #include <tqfile.h>
@@ -56,7 +56,7 @@ bool GetInfo_CPU(TQListView *lBox)
 	{ 1, HW_MACHINE,	"Machine" },
 	{ 0, HW_NCPU,		"Number of CPUs" },
 	{ 0, HW_PAGESIZE,	"Pagesize" },
-	{ 0,0,0 }
+	{ 0,0,nullptr }
 	};
   hw_info_mib_list_t *hw_info_mib;
 
@@ -73,9 +73,9 @@ bool GetInfo_CPU(TQListView *lBox)
 	mib[0] = CTL_HW;
 	mib[1] = hw_info_mib->name;
 	if ( hw_info_mib->string ) {
-		sysctl(mib,2,NULL,&len,NULL,0);
+		sysctl(mib,2,nullptr,&len,nullptr,0);
 		if ( (buf = (char*)malloc(len)) ) {
-			sysctl(mib,2,buf,&len,NULL,0);
+			sysctl(mib,2,buf,&len,nullptr,0);
 			value = TQString::fromLocal8Bit(buf);
 			free(buf);
 		}
@@ -85,7 +85,7 @@ bool GetInfo_CPU(TQListView *lBox)
 	}
 	else {
 		len = sizeof(num);
-		sysctl(mib,2,&num,&len,NULL,0);
+		sysctl(mib,2,&num,&len,nullptr,0);
 		value.sprintf("%d", num);
 	}
 	new TQListViewItem(lBox, hw_info_mib->title, value);
@@ -101,10 +101,10 @@ static bool GetDmesgInfo(TQListView *lBox, const char *filter,
 {
         TQFile *dmesg = new TQFile("/var/run/dmesg.boot");
 	bool usepipe=false;
-	FILE *pipe=NULL;
+	FILE *pipe=nullptr;
 	TQTextStream *t;
 	bool seencpu=false;
-	void *opaque=NULL;
+	void *opaque=nullptr;
 	TQString s;
 	bool found=false;
 
@@ -119,7 +119,7 @@ static bool GetDmesgInfo(TQListView *lBox, const char *filter,
 		t = new TQTextStream(pipe, IO_ReadOnly);
 	}
 
-	TQListViewItem *olditem = NULL;
+	TQListViewItem *olditem = nullptr;
 	while(!(s = t->readLine()).isNull()) {
 		if (!seencpu) {
 			if (s.contains("cpu"))
@@ -206,21 +206,21 @@ bool GetInfo_DMA (TQListView *)
 
 bool GetInfo_PCI (TQListView *lbox)
 {
-	if (!GetDmesgInfo(lbox, "at pci", NULL))
+	if (!GetDmesgInfo(lbox, "at pci", nullptr))
 		new TQListViewItem(lbox, i18n("No PCI devices found."));
 	return true;
 }
 
 bool GetInfo_IO_Ports (TQListView *lbox)
 {
-	if (!GetDmesgInfo(lbox, "port 0x", NULL))
+	if (!GetDmesgInfo(lbox, "port 0x", nullptr))
 		new TQListViewItem(lbox, i18n("No I/O port devices found."));
 	return true;
 }
 
 bool GetInfo_Sound (TQListView *lbox)
 {
-	if (!GetDmesgInfo(lbox, "audio", NULL))
+	if (!GetDmesgInfo(lbox, "audio", nullptr))
 		new TQListViewItem(lbox, i18n("No audio devices found."));
 
 	// append information on any audio devices found
@@ -241,7 +241,7 @@ bool GetInfo_Sound (TQListView *lbox)
 			strncpy(dev, start, len);
 			dev[len] = '\0';
 
-			GetDmesgInfo(lbox, dev, NULL);
+			GetDmesgInfo(lbox, dev, nullptr);
 
 			free(dev);
 		}
@@ -252,13 +252,13 @@ bool GetInfo_Sound (TQListView *lbox)
 
 bool GetInfo_Devices (TQListView *lBox)
 {
-	(void) GetDmesgInfo(lBox, NULL, NULL);
+	(void) GetDmesgInfo(lBox, nullptr, nullptr);
 	return true;
 }
 
 bool GetInfo_SCSI (TQListView *lbox)
 {
-	if (!GetDmesgInfo(lbox, "scsibus", NULL))
+	if (!GetDmesgInfo(lbox, "scsibus", nullptr))
 		new TQListViewItem(lbox, i18n("No SCSI devices found."));
 	return true;
 }
@@ -282,7 +282,7 @@ bool GetInfo_Partitions (TQListView *lbox)
 	lbox->addColumn(i18n("FS Type"));
 	lbox->addColumn(i18n("Mount Options"));
 
-	TQListViewItem *olditem = 0;
+	TQListViewItem *olditem = nullptr;
 	while (!(s = t->readLine()).isNull()) {
 		orig_line = line = strdup(s.latin1());
 

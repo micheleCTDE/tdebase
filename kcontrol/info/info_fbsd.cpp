@@ -83,7 +83,7 @@ bool GetInfo_CPU (TQListView *lBox)
 	size_t len;
 
 	len = sizeof(ncpu);
-	sysctlbyname("hw.ncpu", &ncpu, &len, NULL, 0);
+	sysctlbyname("hw.ncpu", &ncpu, &len, nullptr, 0);
 
 	TQString cpustring;
 	for (int i = ncpu; i > 0; i--) {
@@ -92,13 +92,13 @@ bool GetInfo_CPU (TQListView *lBox)
 		int i_buf;
 
 		// get the processor model
-		sysctlbyname("hw.model", NULL, &len, NULL, 0);
+		sysctlbyname("hw.model", nullptr, &len, nullptr, 0);
 		buf = new char[len];
-		sysctlbyname("hw.model", buf, &len, NULL, 0);
+		sysctlbyname("hw.model", buf, &len, nullptr, 0);
 
 		// get the TSC speed if we can
 		len = sizeof(i_buf);
-		if (sysctlbyname("machdep.tsc_freq", &i_buf, &len, NULL, 0) != -1) {
+		if (sysctlbyname("machdep.tsc_freq", &i_buf, &len, nullptr, 0) != -1) {
 			cpustring = i18n("CPU %1: %2, %3 MHz").arg(i).arg(buf).arg(i_buf/1000000);
 		} else {
 			cpustring = i18n("CPU %1: %2, unknown speed").arg(i).arg(buf);
@@ -162,7 +162,7 @@ bool GetInfo_Sound (TQListView *lbox)
 	TQFile *sndstat = new TQFile("/dev/sndstat");
 	TQTextStream *t;
 	TQString s;
-	TQListViewItem *olditem = 0;
+	TQListViewItem *olditem = nullptr;
 
 	if (!sndstat->exists() || !sndstat->open(IO_ReadOnly)) {
 
@@ -188,12 +188,12 @@ bool GetInfo_SCSI (TQListView *lbox)
 	TQFile *camcontrol = new TQFile("/sbin/camcontrol");
 	TQTextStream *t;
 	TQString s;
-	TQListViewItem *olditem = 0;
+	TQListViewItem *olditem = nullptr;
 
 	if (!camcontrol->exists()) {
 		s = i18n ("SCSI subsystem could not be queried: /sbin/camcontrol could not be found");
 		olditem = new TQListViewItem(lbox, olditem, s);
-	} else if ((pipe = popen("/sbin/camcontrol devlist 2>&1", "r")) == NULL) {
+	} else if (!(pipe = popen("/sbin/camcontrol devlist 2>&1", "r"))) {
 		s = i18n ("SCSI subsystem could not be queried: /sbin/camcontrol could not be executed");
 		olditem = new TQListViewItem(lbox, olditem, s);
 	} else {
@@ -227,7 +227,7 @@ bool GetInfo_PCI (TQListView *lbox)
 	FILE *pipe;
 	TQFile *pcicontrol;
 	TQString s, cmd;
-	TQListViewItem *olditem = 0;
+	TQListViewItem *olditem = nullptr;
 
 	pcicontrol = new TQFile("/usr/sbin/pciconf");
 
@@ -240,7 +240,7 @@ bool GetInfo_PCI (TQListView *lbox)
 			if (!pcicontrol->exists()) {
 				TQString s;
 				s = i18n("Could not find any programs with which to query your system's PCI information");
-				(void) new TQListViewItem(lbox, 0, s);
+				(void) new TQListViewItem(lbox, nullptr, s);
 				delete pcicontrol;
 				return true;
 			} else {
@@ -254,7 +254,7 @@ bool GetInfo_PCI (TQListView *lbox)
 	}
 	delete pcicontrol;
 
-	if ((pipe = popen(cmd.latin1(), "r")) == NULL) {
+	if (!(pipe = popen(cmd.latin1(), "r"))) {
 		s = i18n ("PCI subsystem could not be queried: %1 could not be executed").arg(cmd);
 		olditem = new TQListViewItem(lbox, olditem, s);
 	} else {
@@ -284,14 +284,14 @@ bool GetInfo_Partitions (TQListView *lbox)
 		TQString s;
 		s = i18n("Could not check filesystem info: ");
 		s += strerror(s_err);
-		(void)new TQListViewItem(lbox, 0, s);
+		(void)new TQListViewItem(lbox, nullptr, s);
 	} else {
 		lbox->addColumn(i18n("Device"));
 		lbox->addColumn(i18n("Mount Point"));
 		lbox->addColumn(i18n("FS Type"));
 		lbox->addColumn(i18n("Mount Options"));
 
-		while ((fstab_ent=getfsent())!=NULL) {
+		while ((fstab_ent=getfsent())!=nullptr) {
 			new TQListViewItem(lbox, fstab_ent->fs_spec,
 					  fstab_ent->fs_file, fstab_ent->fs_vfstype,
 					  fstab_ent->fs_mntops);
@@ -389,7 +389,7 @@ int print_irq(struct devinfo_rman *rman, void *arg)
 {
 	TQListView *lbox = (TQListView *)arg;
         if (strcmp(rman->dm_desc, "Interrupt request lines")==0) {
-		(void)new TQListViewItem(lbox, 0, rman->dm_desc);
+		(void)new TQListViewItem(lbox, nullptr, rman->dm_desc);
 		devinfo_foreach_rman_resource(rman, print_resource, arg);
         }
         return(0);
@@ -443,7 +443,7 @@ int print_resource(struct devinfo_res *res, void *arg)
 	}
 
         dev = devinfo_handle_to_device(res->dr_device);
-        if ((dev != NULL) && (dev->dd_name[0] != 0)) {
+        if (dev && dev->dd_name[0] != 0) {
                 tmp.sprintf(" (%s)", dev->dd_name);
         } else {
                 tmp.sprintf(" ----");

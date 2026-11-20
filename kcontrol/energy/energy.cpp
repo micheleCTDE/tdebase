@@ -241,9 +241,9 @@ connect(logo, TQ_SIGNAL(leftClickedURL(const TQString&)), TQ_SLOT(openURL(const 
        " display is still physically turned on.") );
 
     } else {
-        m_pStandbySlider = 0;
-        m_pSuspendSlider = 0;
-        m_pOffSlider = 0;
+        m_pStandbySlider = nullptr;
+        m_pSuspendSlider = nullptr;
+        m_pOffSlider = nullptr;
         if(m_bKPowersave) {
             TQPushButton* btnKPowersave = new TQPushButton(this);
             btnKPowersave->setText(i18n("Configure KPowersave..."));

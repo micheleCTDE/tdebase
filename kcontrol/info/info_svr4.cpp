@@ -33,7 +33,7 @@ bool GetInfo_ReadfromFile( TQListView *lBox, char *Name, char splitchar  )
   char buf[512];
 
   TQFile *file = new TQFile(Name);
-  TQListViewItem* olditem = 0;
+  TQListViewItem* olditem = nullptr;
 
   if(!file->open(IO_ReadOnly)) {
     delete file; 

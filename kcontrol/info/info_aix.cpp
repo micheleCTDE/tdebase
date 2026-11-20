@@ -41,13 +41,13 @@
 char *
 device_description(struct CuDv *cudv)
 {
-  char *desc = NULL;
+  char *desc = nullptr;
   struct PdDv *pddv = cudv->PdDvLn;  /* link to Predefined Devices database */
   nl_catd cat;
 
   cat = catopen("/usr/lib/methods/devices.cat", NL_CAT_LOCALE);
   if ((int)cat == -1)
-    return NULL;
+    return nullptr;
 
   desc = strdup( catgets(cat, pddv->setno, pddv->msgno, "N/A") );
   catclose(cat);
@@ -63,7 +63,7 @@ list_devices(TQListView *lBox, char *criteria)
   int i;
   char *cudv_desc;
   TQString cudv_status;
-  TQListViewItem *lastitem = NULL;
+  TQListViewItem *lastitem = nullptr;
 
   lBox->addColumn(i18n("Name"));
   lBox->addColumn(i18n("Status"));
@@ -289,7 +289,7 @@ GetInfo_CPU( TQListView *lBox )
   char model_ID[21] = "";  /* information for table lookup */
   char cpu_ID[7] = "";    /* unique CPU ID */
   int i;
-  TQListViewItem *lastitem = NULL;
+  TQListViewItem *lastitem = nullptr;
 
   lBox->addColumn(i18n("Information"));
   lBox->addColumn(i18n("Value"));
@@ -453,7 +453,7 @@ GetInfo_Partitions ( TQListView *lbox )
         lbox->addColumn(Title[n] );
 	}
 
-	while ((fstab_ent=getfsent())!=NULL) {
+	while ((fstab_ent=getfsent())!=nullptr) {
 		/* fstab_ent->fs_type holds only "rw","xx","ro"... */
 		memset(&svfs,0,sizeof(svfs)); 
 		statvfs(fstab_ent->fs_file,&svfs);

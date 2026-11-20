@@ -47,7 +47,7 @@ class View1394: public TDECModule
 {
    TQ_OBJECT
    public:
-      View1394(TQWidget *parent = 0L, const char *name = 0L);
+      View1394(TQWidget *parent = nullptr, const char *name = nullptr);
       virtual ~View1394();
 
    public slots: // Public slots

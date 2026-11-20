@@ -191,7 +191,7 @@ void HwDeviceSystemTray::quitApp()
 	KSimpleConfig *config = new KSimpleConfig("tdehwdevicetrayrc");
 
 	TQString tmp1 = i18n("Start device monitor automatically when you log in?");
-	int tmp2 = KMessageBox::questionYesNo(0, tmp1, i18n("Question"), i18n("Start Automatically"), i18n("Do Not Start"));
+	int tmp2 = KMessageBox::questionYesNo(nullptr, tmp1, i18n("Question"), i18n("Start Automatically"), i18n("Do Not Start"));
 	config->setGroup("General");
 	config->writeEntry("Autostart", tmp2 == KMessageBox::Yes);
 	config->sync();
@@ -617,7 +617,7 @@ void HwDeviceSystemTray::slotEditShortcutKeys() {
 
 	if (dlg->exec() == TQDialog::Accepted) {
 		dlg->commitShortcuts();
-		globalKeys->writeSettings(0, true);
+		globalKeys->writeSettings(nullptr, true);
 		globalKeys->updateConnections();
 	}
 

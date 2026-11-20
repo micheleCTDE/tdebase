@@ -35,7 +35,7 @@ class SchemaEditor : public SchemaDialog
   TQ_OBJECT 
   public:
     /** constructor */
-    SchemaEditor(TQWidget* parent=0, const char *name=0);
+    SchemaEditor(TQWidget* parent=nullptr, const char *name=nullptr);
     /** destructor */
     ~SchemaEditor();
 

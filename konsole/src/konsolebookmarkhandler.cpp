@@ -48,7 +48,7 @@ KonsoleBookmarkHandler::KonsoleBookmarkHandler( KonsoleApp *konsole, bool toplev
         if ( TQFile::exists( old_bm_file ) )
             // We want sync here... 
             if ( !TDEIO::NetAccess::copy( KURL( old_bm_file ), 
-                                   KURL ( new_bm_file ), 0 ) ) {
+                                   KURL ( new_bm_file ), nullptr ) ) {
                 kdWarning()<<TDEIO::NetAccess::lastErrorString()<<endl;
             }
     }
@@ -70,7 +70,7 @@ KonsoleBookmarkHandler::KonsoleBookmarkHandler( KonsoleApp *konsole, bool toplev
                                             konsole->actionCollection(), true );
     } else {
         m_bookmarkMenu = new KonsoleBookmarkMenu( manager, this, m_menu,
-                                            NULL, false /* Not toplevel */
+                                            nullptr, false /* Not toplevel */
 					    ,false      /* No 'Add Bookmark' */);
     }
 }

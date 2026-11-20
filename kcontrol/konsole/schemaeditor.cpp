@@ -233,7 +233,7 @@ void SchemaEditor::loadAllSchema(TQString currentFile)
     disconnect(schemaList, TQ_SIGNAL(highlighted(int)), this, TQ_SLOT(readSchema(int)));
     schemaList->clear();
 
-    TQListBoxItem* currentItem = 0;
+    TQListBoxItem* currentItem = nullptr;
     for (it = list.begin(); it != list.end(); ++it) {
 
 	TQString name = (*it);
@@ -241,7 +241,7 @@ void SchemaEditor::loadAllSchema(TQString currentFile)
 	TQString title = readSchemaTitle(name);
 
 	// Only insert new items so that local items override global
-	if (schemaList->findItem(title, ExactMatch) == 0) {
+	if (!schemaList->findItem(title, ExactMatch)) {
 	    if (title.isNull() || title.isEmpty())
 		title=i18n("untitled");
 
@@ -268,7 +268,7 @@ void SchemaEditor::imageSelect()
             start= list.last();
     }
 
-    KURL url = KFileDialog::getImageOpenURL(start, 0, i18n("Select Background Image"));
+    KURL url = KFileDialog::getImageOpenURL(start, nullptr, i18n("Select Background Image"));
 // KURL url=KFileDialog::getOpenURL(start,"",0,i18n("Select Background Image"));
     if(!url.path().isEmpty())
     {
@@ -465,11 +465,11 @@ TQString SchemaEditor::readSchemaTitle(const TQString & file)
 	fPath = locate("data", file);
 
     if (fPath.isNull())
-	return 0;
+	return nullptr;
 
     FILE *sysin = fopen(TQFile::encodeName(fPath), "r");
     if (!sysin)
-	return 0;
+	return nullptr;
 
 
     char line[100];
@@ -480,7 +480,7 @@ TQString SchemaEditor::readSchemaTitle(const TQString & file)
 		return i18n(line + 6);
 	    }
 
-    return 0;
+    return nullptr;
 }
 
 void SchemaEditor::schemaListChanged()

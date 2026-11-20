@@ -31,7 +31,7 @@ class KCMKonsole
 	TQ_OBJECT
 
 public:
-	KCMKonsole (TQWidget *parent = 0, const char *name = 0, const TQStringList& = 0);
+	KCMKonsole (TQWidget *parent = nullptr, const char *name = nullptr, const TQStringList& = nullptr);
 	
 	void load();
 	void load(bool useDefaults);

@@ -63,34 +63,34 @@ static const char description[] =
 //   { "T <title>",       0, 0 },
 static TDECmdLineOptions options[] =
 {
-   { "name <name>",     I18N_NOOP("Set window class"), 0 },
-   { "ls",              I18N_NOOP("Start login shell"), 0 },
-   { "T <title>",       I18N_NOOP("Set the window title"), 0 },
+   { "name <name>",     I18N_NOOP("Set window class"), nullptr },
+   { "ls",              I18N_NOOP("Start login shell"), nullptr },
+   { "T <title>",       I18N_NOOP("Set the window title"), nullptr },
    { "tn <terminal>",   I18N_NOOP("Specify terminal type as set in the TERM\nenvironment variable"), "xterm" },
-   { "noclose",         I18N_NOOP("Do not close Konsole when command exits"), 0 },
-   { "nohist",          I18N_NOOP("Do not save lines in history"), 0 },
-   { "nomenubar",       I18N_NOOP("Do not display menubar"), 0 },
-   { "notabbar",        0, 0 },
-   { "notoolbar",       I18N_NOOP("Do not display tab bar"), 0 },
-   { "noframe",         I18N_NOOP("Do not display frame"), 0 },
-   { "noscrollbar",     I18N_NOOP("Do not display scrollbar"), 0 },
-   { "noxft",           I18N_NOOP("Do not use Xft (anti-aliasing)"), 0 },
-   { "vt_sz CCxLL",     I18N_NOOP("Terminal size in columns x lines"), 0 },
-   { "noresize",        I18N_NOOP("Terminal size is fixed"), 0 },
-   { "type <type>",     I18N_NOOP("Start with given session type"), 0 },
-   { "types",           I18N_NOOP("List available session types"), 0 },
-   { "keytab <name>",   I18N_NOOP("Set keytab to 'name'"), 0 },
-   { "keytabs",         I18N_NOOP("List available keytabs"), 0 },
-   { "profile <name>",  I18N_NOOP("Start with given session profile"), 0 },
-   { "profiles",        I18N_NOOP("List available session profiles"), 0 },
-   { "schema <name> | <file>",   I18N_NOOP("Set schema to 'name' or use 'file'"), 0 },
-   { "schemas",         0, 0 },
-   { "schemata",        I18N_NOOP("List available schemata"), 0 },
-   { "script",          I18N_NOOP("Enable extended DCOP TQt functions"), 0 },
-   { "workdir <dir>",   I18N_NOOP("Change working directory to 'dir'"), 0 },
-   { "!e <command>",    I18N_NOOP("Execute 'command' instead of shell"), 0 },
+   { "noclose",         I18N_NOOP("Do not close Konsole when command exits"), nullptr },
+   { "nohist",          I18N_NOOP("Do not save lines in history"), nullptr },
+   { "nomenubar",       I18N_NOOP("Do not display menubar"), nullptr },
+   { "notabbar",        nullptr, nullptr },
+   { "notoolbar",       I18N_NOOP("Do not display tab bar"), nullptr },
+   { "noframe",         I18N_NOOP("Do not display frame"), nullptr },
+   { "noscrollbar",     I18N_NOOP("Do not display scrollbar"), nullptr },
+   { "noxft",           I18N_NOOP("Do not use Xft (anti-aliasing)"), nullptr },
+   { "vt_sz CCxLL",     I18N_NOOP("Terminal size in columns x lines"), nullptr },
+   { "noresize",        I18N_NOOP("Terminal size is fixed"), nullptr },
+   { "type <type>",     I18N_NOOP("Start with given session type"), nullptr },
+   { "types",           I18N_NOOP("List available session types"), nullptr },
+   { "keytab <name>",   I18N_NOOP("Set keytab to 'name'"), nullptr },
+   { "keytabs",         I18N_NOOP("List available keytabs"), nullptr },
+   { "profile <name>",  I18N_NOOP("Start with given session profile"), nullptr },
+   { "profiles",        I18N_NOOP("List available session profiles"), nullptr },
+   { "schema <name> | <file>",   I18N_NOOP("Set schema to 'name' or use 'file'"), nullptr },
+   { "schemas",         nullptr, nullptr },
+   { "schemata",        I18N_NOOP("List available schemata"), nullptr },
+   { "script",          I18N_NOOP("Enable extended DCOP TQt functions"), nullptr },
+   { "workdir <dir>",   I18N_NOOP("Change working directory to 'dir'"), nullptr },
+   { "!e <command>",    I18N_NOOP("Execute 'command' instead of shell"), nullptr },
    // WABA: All options after -e are treated as arguments.
-   { "+[args]",         I18N_NOOP("Arguments for 'command'"), 0 },
+   { "+[args]",         I18N_NOOP("Arguments for 'command'"), nullptr },
    TDECmdLineLastOption
 };
 
@@ -105,7 +105,7 @@ bool argb_visual = false;
 const char* konsole_shell(TQStrList &args)
 {
   const char* shell = getenv("SHELL");
-  if (shell == NULL || *shell == '\0') shell = "/bin/sh";
+  if (!shell || *shell == '\0') shell = "/bin/sh";
   if (login_shell)
   {
     char* t = const_cast<char*>(strrchr(shell,'/'));
@@ -252,7 +252,7 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
   if( qtargs->isSet("font") )
       kdWarning() << "The TQt option -fn, --font has no effect." << endl;
 
-  TDEApplication* a = NULL;
+  TDEApplication* a = nullptr;
 #ifdef COMPOSITE
   a = new TDEApplication(TDEApplication::openX11RGBADisplay());
   argb_visual = a->isX11CompositionAvailable();
@@ -282,7 +282,7 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
 
   TQStrList eargs;
 
-  const char* shell = 0;
+  const char* shell = nullptr;
   if (!args->getOption("e").isEmpty())
   {
      if (args->isSet("ls"))
@@ -371,7 +371,7 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
   if (args->isSet("schema"))
     schema = args->getOption("schema");
 
-  TDEConfig * sessionconfig = 0;
+  TDEConfig * sessionconfig = nullptr;
   TQString profile = "";
   if (args->isSet("profile")) {
     profile = args->getOption("profile");
@@ -404,7 +404,7 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
   if ( !sz.isEmpty() )
   {
     char *ls = strchr( sz.data(), 'x' );
-    if ( ls != NULL )
+    if ( ls )
     {
        *ls='\0';
        ls++;
@@ -602,7 +602,7 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
   list->first();
   while( list->current())
   {
-    if( list->current()->parentWidget() != NULL || !list->current()->testWFlags( TQt::WDestructiveClose ) )
+    if( list->current()->parentWidget() || !list->current()->testWFlags( TQt::WDestructiveClose ) )
     {
         list->remove();
         continue;
@@ -611,7 +611,7 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
   }
   TQWidgetListIt it(*list);
   TQWidget * w;
-  while( (w=it.current()) != 0 ) {
+  while( (w=it.current()) != nullptr ) {
      ++it;
      delete w;
   }

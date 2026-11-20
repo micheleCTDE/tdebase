@@ -53,7 +53,7 @@ namespace Konsole
 
 TESession::TESession(TEWidget* _te, const TQString &_term, ulong _winId, const TQString &_sessionId, const TQString &_initial_cwd)
    : DCOPObject( _sessionId.latin1() )
-   , sh(0)
+   , sh(nullptr)
    , connected(true)
    , monitorActivity(false)
    , monitorSilence(false)
@@ -72,8 +72,8 @@ TESession::TESession(TEWidget* _te, const TQString &_term, ulong _winId, const T
    , cwd("")
    , initial_cwd(_initial_cwd)
    , zmodemBusy(false)
-   , zmodemProc(0)
-   , zmodemProgress(0)
+   , zmodemProc(nullptr)
+   , zmodemProgress(nullptr)
    , encoding_no(0)
 {
   //kdDebug(1211)<<"TESession ctor() new TEPty"<<endl;
@@ -652,7 +652,7 @@ void TESession::startZModem(const TQString &zmodem, const TQString &dir, const T
   zmodemProc->start(KProcIO::NotifyOnExit, false);
 
   // Override the read-processing of KProcIO
-  disconnect(zmodemProc,TQ_SIGNAL (receivedStdout (TDEProcess *, char *, int)), 0, 0);
+  disconnect(zmodemProc,TQ_SIGNAL (receivedStdout (TDEProcess *, char *, int)), nullptr, nullptr);
   connect(zmodemProc,TQ_SIGNAL (receivedStdout (TDEProcess *, char *, int)),
           this, TQ_SLOT(zmodemSendBlock(TDEProcess *, char *, int)));
   connect(zmodemProc,TQ_SIGNAL (receivedStderr (TDEProcess *, char *, int)),
@@ -730,7 +730,7 @@ void TESession::zmodemDone()
   if (zmodemProc)
   {
     delete zmodemProc;
-    zmodemProc = 0;
+    zmodemProc = nullptr;
     zmodemBusy = false;
 
     disconnect( sh,TQ_SIGNAL(block_in(const char*,int)), this ,TQ_SLOT(zmodemRcvBlock(const char*,int)) );

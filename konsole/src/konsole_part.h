@@ -58,8 +58,8 @@ public:
     konsoleFactory();
     virtual ~konsoleFactory();
 
-    virtual KParts::Part* createPartObject(TQWidget *parentWidget = 0, const char *widgetName = 0,
-                                     TQObject* parent = 0, const char* name = 0,
+    virtual KParts::Part* createPartObject(TQWidget *parentWidget = nullptr, const char *widgetName = nullptr,
+                                     TQObject* parent = nullptr, const char* name = nullptr,
                                      const char* classname = "KParts::Part",
                                      const TQStringList &args = TQStringList());
 
@@ -77,7 +77,7 @@ class konsolePart: public KParts::ReadOnlyPart, public TerminalInterface, public
     TQ_OBJECT
 	public:
     konsolePart(TQWidget *parentWidget, const char *widgetName, TQObject * parent, const char *name,
-                const char *classname = 0, const TQString &title = TQString::null);
+                const char *classname = nullptr, const TQString &title = TQString::null);
     virtual ~konsolePart();
 
 signals:

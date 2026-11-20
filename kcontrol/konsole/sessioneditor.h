@@ -33,7 +33,7 @@ class SessionEditor : public SessionDialog
 {
   TQ_OBJECT 
   public:
-    SessionEditor(TQWidget* parent=0, const char *name=0);
+    SessionEditor(TQWidget* parent=nullptr, const char *name=nullptr);
     ~SessionEditor();
  
     bool isModified() const { return sesMod; }

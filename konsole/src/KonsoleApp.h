@@ -96,8 +96,8 @@ public:
   void newSession(const TQString &program, const TQStrList &args, const TQString &term, const TQString &icon, const TQString &title, const TQString &cwd);
   void setSchema(const TQString & path);
   void setEncoding(int);
-  void setSessionTitle(TQString&, TESession* = 0);
-  void setSessionEncoding(const TQString&, TESession* = 0);
+  void setSessionTitle(TQString&, TESession* = nullptr);
+  void setSessionEncoding(const TQString&, TESession* = nullptr);
 
   void enableFullScripting(bool b);
   void enableFixedSize(bool b);
@@ -149,14 +149,14 @@ private slots:
   void activateSession();
   void activateSession(TESession*);
   void closeCurrentSession();
-  void confirmCloseCurrentSession(TESession* _se=0);
+  void confirmCloseCurrentSession(TESession* _se=nullptr);
   void doneSession(TESession*);
   void slotCouldNotClose();
   void toggleFullScreen();
   bool fullScreen();
   void setFullScreen(bool on);
   void schema_menu_activated(int item);
-  void pixmap_menu_activated(int item, TEWidget* tewidget=0);
+  void pixmap_menu_activated(int item, TEWidget* tewidget=nullptr);
   void keytab_menu_activated(int item);
   void schema_menu_check();
   void attachSession(TESession*);
@@ -173,7 +173,7 @@ private slots:
   void setImageSize(int columns, int lines);
   void notifySessionState(TESession* session,int state);
   void notifySize(int columns, int lines);
-  void updateTitle(TESession* _se=0);
+  void updateTitle(TESession* _se=nullptr);
   void prevSession();
   void nextSession();
   void activateMenu();
@@ -181,7 +181,7 @@ private slots:
   void moveSessionLeft();
   void moveSessionRight();
   void allowPrevNext();
-  void setSchema(int n, TEWidget* tewidget=0);   // no slot necessary?
+  void setSchema(int n, TEWidget* tewidget=nullptr);   // no slot necessary?
   void sendSignal(int n);
   void slotClearTerminal();
   void slotResetClearTerminal();
@@ -271,12 +271,12 @@ private:
   void makeBasicGUI();
   void runSession(TESession* s);
   void addSession(TESession* s);
-  void detachSession(TESession* _se=0);
+  void detachSession(TESession* _se=nullptr);
   void setColorPixmaps();
   void renameSession(TESession* ses);
 
-  void setSchema(ColorSchema* s, TEWidget* tewidget=0);
-  void setMasterMode(bool _state, TESession* _se=0);
+  void setSchema(ColorSchema* s, TEWidget* tewidget=nullptr);
+  void setMasterMode(bool _state, TESession* _se=nullptr);
 
   void buildSessionMenus();
   void addSessionCommand(const TQString & path);
@@ -518,7 +518,7 @@ class KonsoleFind : public KEdFind
 {
     TQ_OBJECT
 public:
-  KonsoleFind( TQWidget *parent = 0, const char *name=0, bool modal=true );
+  KonsoleFind( TQWidget *parent = nullptr, const char *name=nullptr, bool modal=true );
   bool reg_exp() const;
 
 private slots:

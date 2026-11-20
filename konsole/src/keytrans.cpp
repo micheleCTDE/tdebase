@@ -124,7 +124,7 @@ KeyTrans::KeyEntry* KeyTrans::addEntry(int ref, int key, int bits, int mask, int
     }
   }
   tableX.append(new KeyEntry(ref,key,bits,mask,cmd,txt));
-  return (KeyEntry*)NULL;
+  return (KeyEntry*)nullptr;
 }
 
 bool KeyTrans::findEntry(int key, int bits, int* cmd, const char** txt, int* len,
@@ -345,7 +345,7 @@ public:
   TQDict<TQObject> oprsyms;
 };
 
-static KeyTransSymbols * syms = 0L;
+static KeyTransSymbols * syms = nullptr;
 
 // parser ----------------------------------------------------------------------------------
 /* Syntax
@@ -357,7 +357,7 @@ void KeyTrans::readConfig()
 {
    if (m_fileRead) return;
    m_fileRead=true;
-   TQIODevice* buf(0);
+   TQIODevice* buf(nullptr);
    if (m_path=="[buildin]")
    {
       TQCString txt =
@@ -672,7 +672,7 @@ KeyTransSymbols::KeyTransSymbols()
 
 static int keytab_serial = 0; //FIXME: remove,localize
 
-static TQIntDict<KeyTrans> * numb2keymap = 0L;
+static TQIntDict<KeyTrans> * numb2keymap = nullptr;
 
 KeyTrans* KeyTrans::find(int numb)
 {

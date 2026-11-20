@@ -55,9 +55,9 @@ KCMKonsole::KCMKonsole(TQWidget * parent, const char *name, const TQStringList&)
 
     TDEAboutData *ab=new TDEAboutData( "kcmkonsole", I18N_NOOP("KCM Konsole"),
        "0.2",I18N_NOOP("KControl module for Konsole configuration"), TDEAboutData::License_GPL,
-       "(c) 2001, Andrea Rizzi", 0, 0, "rizzi@kde.org");
+       "(c) 2001, Andrea Rizzi", nullptr, nullptr, "rizzi@kde.org");
 
-    ab->addAuthor("Andrea Rizzi",0, "rizzi@kde.org");
+    ab->addAuthor("Andrea Rizzi",nullptr, "rizzi@kde.org");
     setAboutData( ab );
 
     connect(dialog->terminalSizeHintCB,TQ_SIGNAL(toggled(bool)), TQ_SLOT( changed() ));

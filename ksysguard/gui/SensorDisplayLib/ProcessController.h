@@ -54,7 +54,7 @@ class ProcessController : public KSGRD::SensorDisplay
 	TQ_OBJECT
 
 public:
-	ProcessController(TQWidget* parent = 0, const char* name = 0, const TQString &title = TQString::null, bool nf = false);
+	ProcessController(TQWidget* parent = nullptr, const char* name = nullptr, const TQString &title = TQString::null, bool nf = false);
 	virtual ~ProcessController() { }
 
 	void resizeEvent(TQResizeEvent*);

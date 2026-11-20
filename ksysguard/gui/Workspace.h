@@ -37,7 +37,7 @@ class Workspace : public TQTabWidget
   TQ_OBJECT
 
   public:
-    Workspace( TQWidget* parent, const char* name = 0 );
+    Workspace( TQWidget* parent, const char* name = nullptr );
     ~Workspace();
 
     void saveProperties( TDEConfig* );

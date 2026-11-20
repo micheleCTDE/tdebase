@@ -56,9 +56,9 @@ SensorDisplay::SensorDisplay( TQWidget *parent, const char *name,
   mModified = false;
   mShowUnit = false;
   mTimerId = NONE;
-  mFrame = 0;
-  mErrorIndicator = 0;
-  mPlotterWdg = 0;
+  mFrame = nullptr;
+  mErrorIndicator = nullptr;
+  mPlotterWdg = nullptr;
 
   setTimerOn( true );
   TQWhatsThis::add( this, "dummy" );
@@ -87,7 +87,7 @@ SensorDisplay::SensorDisplay( TQWidget *parent, const char *name,
 
 SensorDisplay::~SensorDisplay()
 {
-  if ( SensorMgr != 0 )
+  if ( SensorMgr )
     SensorMgr->disconnectClient( this );
 
   killTimer( mTimerId );
@@ -434,7 +434,7 @@ void SensorDisplay::setSensorOk( bool ok )
 {
   if ( ok ) {
     delete mErrorIndicator;
-    mErrorIndicator = 0;
+    mErrorIndicator = nullptr;
   } else {
     if ( mErrorIndicator )
       return;

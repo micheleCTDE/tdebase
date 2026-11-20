@@ -176,10 +176,10 @@ void SensorAgent::disconnectClient( SensorClient *client )
 {
   for ( SensorRequest *req = mInputFIFO.first(); req; req = mInputFIFO.next() )
     if ( req->client() == client )
-      req->setClient( 0 );
+      req->setClient( nullptr );
   for ( SensorRequest *req = mProcessingFIFO.first(); req; req = mProcessingFIFO.next() )
     if ( req->client() == client )
-      req->setClient( 0 );
+      req->setClient( nullptr );
 }
 
 SensorManager *SensorAgent::sensorManager()

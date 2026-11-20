@@ -36,7 +36,7 @@ class MultiMeter : public KSGRD::SensorDisplay
 	TQ_OBJECT
 
 public:
-	MultiMeter(TQWidget* parent = 0, const char* name = 0,
+	MultiMeter(TQWidget* parent = nullptr, const char* name = nullptr,
 			   const TQString& = TQString::null, double min = 0, double max = 0, bool nf = false, bool isApplet = false);
 	virtual ~MultiMeter()
 	{

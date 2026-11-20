@@ -32,7 +32,7 @@
 using namespace KSGRD;
 
 SensorShellAgent::SensorShellAgent( SensorManager *sm )
-  : SensorAgent( sm ), mDaemon( 0 )
+  : SensorAgent( sm ), mDaemon( nullptr )
 {
 }
 
@@ -41,7 +41,7 @@ SensorShellAgent::~SensorShellAgent()
   if ( mDaemon ) {
     mDaemon->writeStdin( "quit\n", strlen( "quit\n" ) );
     delete mDaemon;
-    mDaemon = 0;
+    mDaemon = nullptr;
   }
 }
 	

@@ -34,7 +34,7 @@ class SensorLoggerDlg : public KDialogBase
 
   public:
 
-    SensorLoggerDlg( TQWidget *parent=0, const char *name=0 );
+    SensorLoggerDlg( TQWidget *parent=nullptr, const char *name=nullptr );
 
     TQString fileName() const;
     int timerInterval() const;

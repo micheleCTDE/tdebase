@@ -41,7 +41,7 @@ class PrivateListView : public TQListView
 public:
   enum ColumnType { Text, Int, Float, Time, DiskStat };
 
-	PrivateListView(TQWidget *parent = 0, const char *name = 0);
+	PrivateListView(TQWidget *parent = nullptr, const char *name = nullptr);
 	
 	void addColumn(const TQString& label, const TQString& type);
 	void removeColumns(void);
@@ -55,7 +55,7 @@ private:
 class PrivateListViewItem : public TQListViewItem
 {
 public:
-	PrivateListViewItem(PrivateListView *parent = 0);
+	PrivateListViewItem(PrivateListView *parent = nullptr);
 
 	void paintCell(TQPainter *p, const TQColorGroup &, int column, int width, int alignment) {
 		TQColorGroup cgroup = _parent->colorGroup();
@@ -76,7 +76,7 @@ class ListView : public KSGRD::SensorDisplay
 {
 	TQ_OBJECT
 public:
-	ListView(TQWidget* parent = 0, const char* name = 0,
+	ListView(TQWidget* parent = nullptr, const char* name = nullptr,
 			const TQString& = TQString::null, int min = 0, int max = 0);
 	~ListView() {}
 

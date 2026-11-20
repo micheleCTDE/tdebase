@@ -47,11 +47,11 @@ FancyPlotterSettings::FancyPlotterSettings( TQWidget* parent, const char* name )
   : KDialogBase( Tabbed, i18n( "Signal Plotter Settings" ), Ok | Apply | Cancel,
                  Ok, parent, name, false, true )
 {
-  TQFrame *page = 0;
-  TQGridLayout *pageLayout = 0;
-  TQGridLayout *boxLayout = 0;
-  TQGroupBox *groupBox = 0;
-  TQLabel *label = 0;
+  TQFrame *page = nullptr;
+  TQGridLayout *pageLayout = nullptr;
+  TQGridLayout *boxLayout = nullptr;
+  TQGroupBox *groupBox = nullptr;
+  TQLabel *label = nullptr;
 
   // Style page
   page = addPage( i18n( "Style" ) );
@@ -571,7 +571,7 @@ void FancyPlotterSettings::removeSensor()
      * items can be deleted without forcing the user to select a new
      * item between the deletes. If all items are deleted, the buttons
      * are disabled again. */
-    TQListViewItem* newSelected = 0;
+    TQListViewItem* newSelected = nullptr;
     if ( lvi->itemBelow() ) {
       lvi->itemBelow()->setSelected( true );
       newSelected = lvi->itemBelow();
@@ -579,7 +579,7 @@ void FancyPlotterSettings::removeSensor()
       lvi->itemAbove()->setSelected( true );
       newSelected = lvi->itemAbove();
     } else
-      selectionChanged( 0 );
+      selectionChanged( nullptr );
 
     delete lvi;
 
@@ -597,7 +597,7 @@ void FancyPlotterSettings::removeSensor()
 
 void FancyPlotterSettings::moveUpSensor()
 {
-  if ( mSensorView->currentItem() != 0 ) {
+  if ( mSensorView->currentItem() ) {
     TQListViewItem* item = mSensorView->currentItem()->itemAbove();
     if ( item ) {
       if ( item->itemAbove() )
@@ -616,7 +616,7 @@ void FancyPlotterSettings::moveUpSensor()
 
 void FancyPlotterSettings::moveDownSensor()
 {
-  if ( mSensorView->currentItem() != 0 ) {
+  if ( mSensorView->currentItem() ) {
     if ( mSensorView->currentItem()->itemBelow() )
       mSensorView->currentItem()->moveItem( mSensorView->currentItem()->itemBelow() );
 
@@ -626,7 +626,7 @@ void FancyPlotterSettings::moveDownSensor()
 
 void FancyPlotterSettings::selectionChanged( TQListViewItem *item )
 {
-  bool state = ( item != 0 );
+  bool state = item != nullptr;
 
   mEditButton->setEnabled( state );
   mRemoveButton->setEnabled( state );

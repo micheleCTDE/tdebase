@@ -34,7 +34,7 @@ class MultiMeterSettings : public KDialogBase
 
   public:
 
-    MultiMeterSettings( TQWidget *parent=0, const char *name=0 );
+    MultiMeterSettings( TQWidget *parent=nullptr, const char *name=nullptr );
 
     TQString title();
     bool showUnit();

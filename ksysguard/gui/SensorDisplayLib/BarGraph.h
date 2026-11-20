@@ -35,7 +35,7 @@ class BarGraph : public TQWidget
   friend class DancingBars;
 
   public:
-    BarGraph( TQWidget *parent, const char *name = 0 );
+    BarGraph( TQWidget *parent, const char *name = nullptr );
     ~BarGraph();
 
     bool addBar( const TQString &footer );

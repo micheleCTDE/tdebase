@@ -178,10 +178,10 @@ bool Workspace::saveOnQuit()
 
 void Workspace::loadWorkSheet()
 {
-  KFileDialog dlg( 0, i18n( "*.sgrd|Sensor Files" ), this,
+  KFileDialog dlg( nullptr, i18n( "*.sgrd|Sensor Files" ), this,
                    "LoadFileDialog", true );
 
-  KURL url = dlg.getOpenURL( mWorkDir, "*.sgrd", 0, i18n( "Select Worksheet to Load" ) );
+  KURL url = dlg.getOpenURL( mWorkDir, "*.sgrd", nullptr, i18n( "Select Worksheet to Load" ) );
 
   loadWorkSheet( url );
 }
@@ -232,10 +232,10 @@ void Workspace::saveWorkSheet( WorkSheet *sheet )
 
   TQString fileName = sheet->fileName();
   if ( fileName.isEmpty() ) {
-    KFileDialog dlg( 0, i18n( "*.sgrd|Sensor Files" ), this,
+    KFileDialog dlg( nullptr, i18n( "*.sgrd|Sensor Files" ), this,
                      "LoadFileDialog", true );
     fileName = dlg.getSaveFileName( mWorkDir + "/" + tabLabel( sheet ) +
-                                    ".sgrd", "*.sgrd", 0,
+                                    ".sgrd", "*.sgrd", nullptr,
                                     i18n( "Save Current Worksheet As" ) );
     if ( fileName.isEmpty() )
       return;
@@ -272,7 +272,7 @@ void Workspace::saveWorkSheetAs( WorkSheet *sheet )
 
   TQString fileName;
   do {
-    KFileDialog dlg( 0, "*.sgrd", this, "LoadFileDialog", true );
+    KFileDialog dlg( nullptr, "*.sgrd", this, "LoadFileDialog", true );
     fileName = dlg.getSaveFileName( mWorkDir + "/" + tabLabel( currentPage() ) +
                                     ".sgrd", "*.sgrd" );
     if ( fileName.isEmpty() )
@@ -325,7 +325,7 @@ void Workspace::deleteWorkSheet()
 void Workspace::removeAllWorkSheets()
 {
   WorkSheet *sheet;
-  while ( ( sheet = (WorkSheet*)currentPage() ) != 0 ) {
+  while ( ( sheet = (WorkSheet*)currentPage() ) != nullptr ) {
     removePage( sheet );
     mSheetList.remove( sheet );
   }
@@ -366,7 +366,7 @@ WorkSheet *Workspace::restoreWorkSheet( const TQString &fileName, const TQString
 
   if ( !sheet->load( fileName ) ) {
     delete sheet;
-    return NULL;
+    return nullptr;
   }
   
   mSheetList.append( sheet );
@@ -422,7 +422,7 @@ void Workspace::updateCaption( TQWidget* wdg )
   else
     emit setCaption( TQString::null, false );
 
-  for ( WorkSheet* s = mSheetList.first(); s != 0; s = mSheetList.next() )
+  for ( WorkSheet* s = mSheetList.first(); s; s = mSheetList.next() )
     ((WorkSheet*)s)->setIsOnTop( s == wdg );
 }
 

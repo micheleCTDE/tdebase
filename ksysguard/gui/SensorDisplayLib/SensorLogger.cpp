@@ -192,7 +192,7 @@ SensorLogger::addSensor(const TQString& hostName, const TQString& sensorName, co
 	}
 
 	delete sld;
-	sld = 0;
+	sld = nullptr;
 
 	return (true);
 }
@@ -224,7 +224,7 @@ SensorLogger::editSensor(LogSensor* sensor)
 	}
 
 	delete sld;
-	sld = 0;
+	sld = nullptr;
 
 	return (true);
 }
@@ -248,7 +248,7 @@ SensorLogger::configureSettings()
 		applySettings();
 
 	delete sls;
-	sls = 0;
+	sls = nullptr;
 }
 
 void
@@ -323,7 +323,7 @@ SensorLogger::saveSettings(TQDomDocument& doc, TQDomElement& element, bool save)
 	saveColor(element, "backgroundColor", monitor->colorGroup().base());
 	saveColor(element, "alarmColor", monitor->colorGroup().foreground());
 
-	for (LogSensor* sensor = logSensors.first(); sensor != 0; sensor = logSensors.next())
+	for (LogSensor* sensor = logSensors.first(); sensor; sensor = logSensors.next())
 	{
 		TQDomElement log = doc.createElement("logsensors");
 		log.setAttribute("sensorName", sensor->getSensorName());
@@ -362,14 +362,14 @@ SensorLogger::resizeEvent(TQResizeEvent*)
 LogSensor*
 SensorLogger::getLogSensor(TQListViewItem* item)
 {
-	for (LogSensor* sensor = logSensors.first(); sensor != 0; sensor = logSensors.next())
+	for (LogSensor* sensor = logSensors.first(); sensor; sensor = logSensors.next())
 	{
 		if (item == sensor->getListViewItem()) {
 			return sensor;
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 void

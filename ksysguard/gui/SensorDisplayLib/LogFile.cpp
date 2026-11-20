@@ -108,7 +108,7 @@ void LogFile::configureSettings(void)
 	}
 
 	delete lfs;
-	lfs = 0;
+	lfs = nullptr;
 }
 
 void LogFile::settingsFontSelection()

@@ -51,7 +51,7 @@ class FancyPlotter : public KSGRD::SensorDisplay
   TQ_OBJECT
 
   public:
-    FancyPlotter( TQWidget* parent = 0, const char* name = 0,
+    FancyPlotter( TQWidget* parent = nullptr, const char* name = nullptr,
                   const TQString& title = TQString::null, double min = 0,
                   double max = 100, bool noFrame = false, bool isApplet = false );
     virtual ~FancyPlotter();

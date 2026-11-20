@@ -47,9 +47,9 @@ class WorkSheet : public TQWidget, public KSGRD::SensorBoard
   TQ_OBJECT
 
   public:
-    WorkSheet( TQWidget* parent, const char *name = 0 );
+    WorkSheet( TQWidget* parent, const char *name = nullptr );
     WorkSheet( uint rows, uint columns, uint interval, TQWidget* parent,
-               const char *name = 0  );
+               const char *name = nullptr  );
     ~WorkSheet();
 
     bool load( const TQString &fileName );
@@ -101,7 +101,7 @@ class WorkSheet : public TQWidget, public KSGRD::SensorBoard
     bool replaceDisplay( uint row, uint column, TQDomElement& element );
 
     void replaceDisplay( uint row, uint column,
-                         KSGRD::SensorDisplay* display = 0 );
+                         KSGRD::SensorDisplay* display = nullptr );
 
     void collectHosts( TQStringList &list );
 
@@ -109,7 +109,7 @@ class WorkSheet : public TQWidget, public KSGRD::SensorBoard
 
     void resizeGrid( uint rows, uint columns );
 
-    KSGRD::SensorDisplay* currentDisplay( uint* row = 0, uint* column = 0 );
+    KSGRD::SensorDisplay* currentDisplay( uint* row = nullptr, uint* column = nullptr );
 
     void fixTabOrder();
 

@@ -110,7 +110,7 @@ void DancingBars::configureSettings()
     applySettings();
 
   delete mSettingsDialog;
-  mSettingsDialog = 0;
+  mSettingsDialog = nullptr;
 }
 
 void DancingBars::applySettings()

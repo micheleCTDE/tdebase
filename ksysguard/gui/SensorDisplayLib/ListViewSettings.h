@@ -34,7 +34,7 @@ class ListViewSettings : public KDialogBase
 
   public:
 
-    ListViewSettings( TQWidget *parent=0, const char *name=0 );
+    ListViewSettings( TQWidget *parent=nullptr, const char *name=nullptr );
 
     TQString title() const;
     TQColor textColor() const;

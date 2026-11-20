@@ -208,7 +208,7 @@ MultiMeter::configureSettings()
 		applySettings();
 
 	delete mms;
-	mms = 0;
+	mms = nullptr;
 }
 
 void

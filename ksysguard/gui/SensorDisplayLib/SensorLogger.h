@@ -40,7 +40,7 @@ class SensorLoggerSettings;
 class SLListViewItem : public TQListViewItem
 {
 public:
-	SLListViewItem(TQListView *parent = 0);
+	SLListViewItem(TQListView *parent = nullptr);
 
 	void setTextColor(const TQColor& color) { textColor = color; }
 
@@ -143,7 +143,7 @@ class SensorLogger : public KSGRD::SensorDisplay
 {
 	TQ_OBJECT
 public:
-	SensorLogger(TQWidget *parent = 0, const char *name = 0, const TQString& title = 0);
+	SensorLogger(TQWidget *parent = nullptr, const char *name = nullptr, const TQString& title = nullptr);
 	~SensorLogger(void);
 
 	bool addSensor(const TQString& hostName, const TQString& sensorName, const TQString& sensorType,

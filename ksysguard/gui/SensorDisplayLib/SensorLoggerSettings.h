@@ -34,7 +34,7 @@ class SensorLoggerSettings : public KDialogBase
 
   public:
 
-    SensorLoggerSettings( TQWidget *parent=0, const char *name=0 );
+    SensorLoggerSettings( TQWidget *parent=nullptr, const char *name=nullptr );
 
     TQString title();
     TQColor foregroundColor();

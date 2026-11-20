@@ -28,7 +28,7 @@ class TQSpinBox;
 class KSGAppletSettings : public KDialogBase
 {
   public:
-    KSGAppletSettings( TQWidget *parent = 0, const char *name = 0 );
+    KSGAppletSettings( TQWidget *parent = nullptr, const char *name = nullptr );
     ~KSGAppletSettings();
 
     void setNumDisplay( int );

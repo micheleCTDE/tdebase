@@ -41,7 +41,7 @@ class DancingBars : public KSGRD::SensorDisplay
   TQ_OBJECT
 
   public:
-    DancingBars( TQWidget *parent = 0, const char *name = 0,
+    DancingBars( TQWidget *parent = nullptr, const char *name = nullptr,
                  const TQString &title = TQString::null, int min = 0,
                  int max = 100, bool noFrame = false, bool isApplet = false );
     virtual ~DancingBars();

@@ -74,7 +74,7 @@ public:
     enum ColumnType { Text, Int, Float, Time };
 
 	/// The constructor.
-	ProcessList(TQWidget* parent = 0, const char* name = 0);
+	ProcessList(TQWidget* parent = nullptr, const char* name = nullptr);
 
 	/// The destructor.
 	~ProcessList();

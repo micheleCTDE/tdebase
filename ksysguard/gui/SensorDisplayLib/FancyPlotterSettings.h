@@ -41,7 +41,7 @@ class FancyPlotterSettings : public KDialogBase
   TQ_OBJECT
 
   public:
-    FancyPlotterSettings( TQWidget* parent = 0, const char* name = 0 );
+    FancyPlotterSettings( TQWidget* parent = nullptr, const char* name = nullptr );
     ~FancyPlotterSettings();
 
     void setTitle( const TQString &title );

@@ -78,7 +78,7 @@ InfoNodeItem::InfoNodeItem( InfoCategoryItem *parent, const TQString &text )
 
 InfoTree::InfoTree( TQObject *parent, const char *name )
   : TreeBuilder( parent, name ),
-    m_parentItem( 0 )
+    m_parentItem( nullptr )
 {
 }
 
@@ -161,7 +161,7 @@ void InfoTree::parseInfoDirFile( const TQString &infoDirFileName )
         InfoNodeItem *item = new InfoNodeItem( catItem, appName );
         item->entry()->setUrl( url );
 
-        InfoCategoryItem *alphabSection = 0;
+        InfoCategoryItem *alphabSection = nullptr;
         for ( TQListViewItem* it=m_alphabItem->firstChild(); it; it=it->nextSibling() ) {
           if ( it->text( 0 ) == appName[ 0 ].upper() ) {
             alphabSection = static_cast<InfoCategoryItem *>( it );
@@ -169,7 +169,7 @@ void InfoTree::parseInfoDirFile( const TQString &infoDirFileName )
           }
         }
 
-        if ( alphabSection == 0 )
+        if ( !alphabSection )
           alphabSection = new InfoCategoryItem( m_alphabItem, appName[ 0 ].upper() );
 
         item = new InfoNodeItem( alphabSection, appName );

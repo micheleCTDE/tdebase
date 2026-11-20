@@ -32,7 +32,7 @@ class TreeBuilder : public TQObject
 {
 	TQ_OBJECT
 	public:
-		TreeBuilder( TQObject *parent, const char *name = 0 );
+		TreeBuilder( TQObject *parent, const char *name = nullptr );
 
 		virtual void build( NavigatorItem *item ) = 0;
 

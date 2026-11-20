@@ -40,7 +40,7 @@ class TDEListDebugDialog : public KAbstractDebugDialog
   TQ_OBJECT
 
 public:
-  TDEListDebugDialog( TQStringList areaList, TQWidget *parent=0, const char *name=0, bool modal=true );
+  TDEListDebugDialog( TQStringList areaList, TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
   virtual ~TDEListDebugDialog() {}
 
   void activateArea( TQCString area, bool activate );

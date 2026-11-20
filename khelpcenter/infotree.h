@@ -31,7 +31,7 @@ namespace KHC
   {
     TQ_OBJECT
     public:
-      InfoTree( TQObject *parent, const char *name = 0 );
+      InfoTree( TQObject *parent, const char *name = nullptr );
 
       virtual void build( NavigatorItem  *parentItem );
 

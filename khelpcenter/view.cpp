@@ -105,7 +105,7 @@ void View::showAboutPage()
 
     mState = About;
 
-    emit started( 0 );
+    emit started( nullptr );
 
     TQTextStream t( &f );
 

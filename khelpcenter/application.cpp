@@ -26,7 +26,7 @@
 
 using namespace KHC;
 
-Application::Application() : KUniqueApplication(), mMainWindow( 0 )
+Application::Application() : KUniqueApplication(), mMainWindow( nullptr )
 {
 }
 
@@ -65,9 +65,9 @@ extern "C" int TDE_EXPORT kdemain( int argc, char **argv )
                         TDEAboutData::License_GPL,
                         I18N_NOOP("(c) 1999-2003, The KHelpCenter developers") );
 
-  aboutData.addAuthor( "Timothy Pearson", 0, "kb9vqf@pearsoncomputing.net" );
-  aboutData.addAuthor( "Cornelius Schumacher", 0, "schumacher@kde.org" );
-  aboutData.addAuthor( "Frerich Raabe", 0, "raabe@kde.org" );
+  aboutData.addAuthor( "Timothy Pearson", nullptr, "kb9vqf@pearsoncomputing.net" );
+  aboutData.addAuthor( "Cornelius Schumacher", nullptr, "schumacher@kde.org" );
+  aboutData.addAuthor( "Frerich Raabe", nullptr, "raabe@kde.org" );
   aboutData.addAuthor( "Matthias Elter", I18N_NOOP("Original Author"),
                        "me@kde.org" );
   aboutData.addAuthor( "Wojciech Smigaj", I18N_NOOP("Info page support"),

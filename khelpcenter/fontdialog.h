@@ -35,7 +35,7 @@ class FontDialog : public KDialogBase
 {
 	TQ_OBJECT
 	public:
-		FontDialog( TQWidget *parent, const char *name = 0 );
+		FontDialog( TQWidget *parent, const char *name = nullptr );
 
 	protected slots:
 		virtual void slotOk();

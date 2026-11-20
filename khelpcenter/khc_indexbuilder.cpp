@@ -162,8 +162,8 @@ void IndexBuilder::quit()
 
 static TDECmdLineOptions options[] =
 {
-  { "+cmdfile", I18N_NOOP("Document to be indexed"), 0 },
-  { "+indexdir", I18N_NOOP("Index directory"), 0 },
+  { "+cmdfile", I18N_NOOP("Document to be indexed"), nullptr },
+  { "+indexdir", I18N_NOOP("Index directory"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -176,7 +176,7 @@ int main( int argc, char **argv )
                         TDEAboutData::License_GPL,
                         I18N_NOOP("(c) 2003, The KHelpCenter developers") );
 
-  aboutData.addAuthor( "Cornelius Schumacher", 0, "schumacher@kde.org" );
+  aboutData.addAuthor( "Cornelius Schumacher", nullptr, "schumacher@kde.org" );
 
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options );

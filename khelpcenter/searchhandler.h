@@ -34,7 +34,7 @@ namespace KHC {
 class SearchJob
 {
   public:
-    SearchJob() : mProcess( 0 ), mKioJob( 0 ) {}
+    SearchJob() : mProcess( nullptr ), mKioJob( nullptr ) {}
 
     DocEntry *mEntry;
   

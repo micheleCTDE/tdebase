@@ -45,7 +45,7 @@ class Toplevel : public KDialogBase
   TQ_OBJECT
 
 public:
-  Toplevel(KrashConfig *krash, TQWidget *parent = 0, const char * name = 0);
+  Toplevel(KrashConfig *krash, TQWidget *parent = nullptr, const char * name = nullptr);
   ~Toplevel();
 
 private:

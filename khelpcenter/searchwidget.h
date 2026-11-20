@@ -51,7 +51,7 @@ class SearchWidget : public TQWidget, public DCOPObject
     ASYNC searchIndexUpdated(); // called from kcmhelpcenter
 
   public:
-    SearchWidget ( SearchEngine *, TQWidget *parent = 0 );
+    SearchWidget ( SearchEngine *, TQWidget *parent = nullptr );
     ~SearchWidget();
 
     TQString method();

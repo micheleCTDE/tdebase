@@ -65,7 +65,7 @@ void NavigatorItem::init( DocEntry *entry )
 {
   mEntry = entry;
   mAutoDeleteDocEntry = false;
-  mToc = 0;
+  mToc = nullptr;
 
   updateItem();
 }

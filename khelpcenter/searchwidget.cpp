@@ -246,7 +246,7 @@ class ScopeTraverser : public DocEntryTraverser
 {
   public:
     ScopeTraverser( SearchWidget *widget, int level ) :
-      mWidget( widget ), mLevel( level ), mParentItem( 0 ) {}
+      mWidget( widget ), mLevel( level ), mParentItem( nullptr ) {}
 
     ~ScopeTraverser()
     {
@@ -258,7 +258,7 @@ class ScopeTraverser : public DocEntryTraverser
       if ( mWidget->engine()->canSearch( entry ) &&
            ( !mWidget->engine()->needsIndex( entry ) || 
            entry->indexExists( Prefs::indexDirectory() ) ) ) {
-        ScopeItem *item = 0;
+        ScopeItem *item = nullptr;
         if ( mParentItem ) {
           item = new ScopeItem( mParentItem, entry );
         } else {
@@ -275,7 +275,7 @@ class ScopeTraverser : public DocEntryTraverser
         return this;
       } else {
         ScopeTraverser *t = new ScopeTraverser( mWidget, mLevel + 1 );
-        TQListViewItem *item = 0;
+        TQListViewItem *item = nullptr;
         if ( mParentItem ) {
           item = new TQListViewItem( mParentItem, entry->name() );
         } else {

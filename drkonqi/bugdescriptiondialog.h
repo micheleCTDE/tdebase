@@ -39,7 +39,7 @@ class TDEUI_EXPORT BugDescriptionDialog : public KDialogBase
 		* since KHelpMenu takes care of the menu item
 		* for "Report Bug..." and of creating a BugDescriptionDialog dialog.
 		*/
-		BugDescriptionDialog( TQWidget * parent = 0L, bool modal=true, const TDEAboutData *aboutData = 0L );
+		BugDescriptionDialog( TQWidget * parent = nullptr, bool modal=true, const TDEAboutData *aboutData = nullptr );
 		/**
 		* Destructor
 		*/

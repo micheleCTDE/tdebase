@@ -35,7 +35,7 @@ class ScrollKeeperTreeBuilder : public TQObject
 {
   TQ_OBJECT
   public:
-    ScrollKeeperTreeBuilder( TQObject *parent, const char *name = 0 );
+    ScrollKeeperTreeBuilder( TQObject *parent, const char *name = nullptr );
 
     NavigatorItem *build( NavigatorItem *parent, NavigatorItem *after );
 

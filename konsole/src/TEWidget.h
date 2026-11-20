@@ -53,7 +53,7 @@ class TEWidget : public TQFrame
   friend class KonsoleApp;
 public:
 
-    TEWidget(TQWidget *parent=0, const char *name=0);
+    TEWidget(TQWidget *parent=nullptr, const char *name=nullptr);
     virtual ~TEWidget();
 
     void setBlendColor(const TQRgb color) { blend_color = color; }

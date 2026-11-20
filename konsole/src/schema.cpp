@@ -154,7 +154,7 @@ ColorSchema::ColorSchema(const TQString& pathname)
 ColorSchema::ColorSchema()
 :m_fileRead(false)
 ,fRelPath(TQString::null)
-,lastRead(0L)
+,lastRead(nullptr)
 {
   setDefaultSchema();
   m_numb = 0;
@@ -163,7 +163,7 @@ ColorSchema::ColorSchema()
 ColorSchema::ColorSchema(TDEConfig& c)
 :m_fileRead(false)
 ,fRelPath(TQString::null)
-,lastRead(0L)
+,lastRead(nullptr)
 {
   clearSchema();
 
@@ -508,7 +508,7 @@ ColorSchema *ColorSchemaList::find(const TQString& path)
          append(newSchema);
       return newSchema;
    };
-   return 0;
+   return nullptr;
 }
 
 ColorSchema *ColorSchemaList::find(int i)
@@ -524,7 +524,7 @@ ColorSchema *ColorSchemaList::find(int i)
     ++it;
   }
 
-  return 0;
+  return nullptr;
 }
 
 bool ColorSchemaList::updateAllSchemaTimes(const TQDateTime& now)

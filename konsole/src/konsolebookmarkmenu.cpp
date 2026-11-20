@@ -128,7 +128,7 @@ void KonsoleBookmarkMenu::fillBookmarkMenu()
     {
       // kdDebug(1203) << "Creating bookmark submenu named " << bm.text() << endl;
       TDEActionMenu * actionMenu = new TDEActionMenu( text, bm.icon(),
-                                                  m_actionCollection, 0L );
+                                                  m_actionCollection, nullptr );
       actionMenu->plug( m_parentMenu );
       m_actions.append( actionMenu );
       KonsoleBookmarkMenu *subMenu = new KonsoleBookmarkMenu( m_pManager,

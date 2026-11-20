@@ -66,7 +66,7 @@ KWrited::KWrited() : TQTextEdit()
   int pref_width, pref_height;
 
   setFont(TDEGlobalSettings::fixedFont());
-  pref_width = (2 * TDEGlobalSettings::desktopGeometry(0).width()) / 3;
+  pref_width = (2 * TDEGlobalSettings::desktopGeometry(nullptr).width()) / 3;
   pref_height = fontMetrics().lineSpacing() * 10;
   setMinimumWidth(pref_width);
   setMinimumHeight(pref_height);

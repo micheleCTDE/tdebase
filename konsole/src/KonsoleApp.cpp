@@ -170,12 +170,12 @@ class KonsoleFontSelectAction : public TDESelectAction {
 public:
     KonsoleFontSelectAction(const TQString &text, int accel,
                             const TQObject* receiver, const char* slot,
-                            TQObject* parent, const char* name = 0 )
+                            TQObject* parent, const char* name = nullptr )
         : TDESelectAction(text, accel, receiver, slot, parent, name) {}
     KonsoleFontSelectAction( const TQString &text, const TQIconSet& pix,
                              int accel, const TQObject* receiver,
                              const char* slot, TQObject* parent,
-                             const char* name = 0 )
+                             const char* name = nullptr )
         : TDESelectAction(text, pix, accel, receiver, slot, parent, name) {}
 
     virtual void slotActivated( int index );
@@ -194,18 +194,18 @@ void KonsoleFontSelectAction::slotActivated(int index) {
 KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbaron, bool frameon, bool scrollbaron,
                  TQCString type, bool b_inRestore, const int wanted_tabbar, const TQString &workdir )
 :DCOPObject( "konsole" )
-,TDEMainWindow(0, name)
-,m_defaultSession(0)
+,TDEMainWindow(nullptr, name)
+,m_defaultSession(nullptr)
 ,m_defaultSessionFilename("")
-,tabwidget(0)
-,te(0)
-,se(0)
-,se_previous(0)
-,m_initialSession(0)
-,colors(0)
-,tWinModule(0)
-,menubar(0)
-,statusbar(0)
+,tabwidget(nullptr)
+,te(nullptr)
+,se(nullptr)
+,se_previous(nullptr)
+,m_initialSession(nullptr)
+,colors(nullptr)
+,tWinModule(nullptr)
+,menubar(nullptr)
+,statusbar(nullptr)
 ,m_session_string(i18n("&Session"))
 ,m_edit_string(i18n("&Edit"))
 ,m_view_string(i18n("&View"))
@@ -218,38 +218,38 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,m_bookmarks_id(-1)
 ,m_options_id(-1)
 ,m_help_id(-1)
-,m_session(0)
-,m_edit(0)
-,m_view(0)
-,m_bookmarks(0)
-,m_bookmarksSession(0)
-,m_options(0)
-,m_schema(0)
-,m_keytab(0)
-,m_tabbarSessionsCommands(0)
-,m_signals(0)
-,m_help(0)
-,m_rightButton(0)
-,m_zmodemUpload(0)
-,monitorActivity(0)
-,monitorSilence(0)
-,masterMode(0)
-,showMenubar(0)
-,m_fullscreen(0)
-,selectSize(0)
-,selectScrollbar(0)
-,selectTabbar(0)
-,selectBell(0)
-,selectSetEncoding(0)
-,m_clearHistory(0)
-,m_findHistory(0)
-,m_saveHistory(0)
-,m_detachSession(0)
-,m_moveSessionLeft(0)
-,m_moveSessionRight(0)
-,bookmarkHandler(0)
-,bookmarkHandlerSession(0)
-,m_finddialog(0)
+,m_session(nullptr)
+,m_edit(nullptr)
+,m_view(nullptr)
+,m_bookmarks(nullptr)
+,m_bookmarksSession(nullptr)
+,m_options(nullptr)
+,m_schema(nullptr)
+,m_keytab(nullptr)
+,m_tabbarSessionsCommands(nullptr)
+,m_signals(nullptr)
+,m_help(nullptr)
+,m_rightButton(nullptr)
+,m_zmodemUpload(nullptr)
+,monitorActivity(nullptr)
+,monitorSilence(nullptr)
+,masterMode(nullptr)
+,showMenubar(nullptr)
+,m_fullscreen(nullptr)
+,selectSize(nullptr)
+,selectScrollbar(nullptr)
+,selectTabbar(nullptr)
+,selectBell(nullptr)
+,selectSetEncoding(nullptr)
+,m_clearHistory(nullptr)
+,m_findHistory(nullptr)
+,m_saveHistory(nullptr)
+,m_detachSession(nullptr)
+,m_moveSessionLeft(nullptr)
+,m_moveSessionRight(nullptr)
+,bookmarkHandler(nullptr)
+,bookmarkHandlerSession(nullptr)
+,m_finddialog(nullptr)
 ,m_find_pattern("")
 ,cmd_serial(0)
 ,cmd_first_screen(-1)
@@ -284,12 +284,12 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,b_selectAllHistory(true)
 ,m_histSize(DEFAULT_HISTORY_SIZE)
 ,m_separator_id(-1)
-,m_newSessionButton(0)
-,m_removeSessionButton(0)
-,sessionNumberMapper(0)
-,sl_sessionShortCuts(0)
+,m_newSessionButton(nullptr)
+,m_removeSessionButton(nullptr)
+,sessionNumberMapper(nullptr)
+,sl_sessionShortCuts(nullptr)
 ,s_workDir(workdir)
-,m_filterData(0)
+,m_filterData(nullptr)
 {
   isRestored = b_inRestore;
   connect( &m_closeTimeout, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotCouldNotClose()));
@@ -389,10 +389,10 @@ KonsoleApp::~KonsoleApp()
        delete m_defaultSession;
 
     delete colors;
-    colors=0;
+    colors=nullptr;
 
     delete tWinModule;
-    tWinModule = 0;
+    tWinModule = nullptr;
 }
 
 void KonsoleApp::setAutoClose(bool on)
@@ -571,7 +571,7 @@ void KonsoleApp::makeGUI()
 
    m_view->insertSeparator();
    TDERadioAction *ra = session2action.find(se);
-   if (ra!=0) ra->plug(m_view);
+   if (ra) ra->plug(m_view);
 
    //bookmarks menu
    if (bookmarkHandler)
@@ -642,7 +642,7 @@ void KonsoleApp::makeGUI()
       checkBitmapFonts();
       TDEActionMenu* m_fontsizes = new TDEActionMenu( i18n( "Font" ),
                                                   SmallIconSet( "text" ),
-                                                  actions, 0L );
+                                                  actions, nullptr );
       m_fontsizes->insert( new TDEAction( i18n( "&Enlarge Font" ),
                            SmallIconSet( "fontsizeup" ), 0, this,
                            TQ_SLOT( biggerFont() ), actions,
@@ -792,7 +792,7 @@ void KonsoleApp::makeGUI()
       m_schema->setItemChecked(i,false);
 
    m_schema->setItemChecked(curr_schema,true);
-   while (se == NULL) {}
+   while (!se) {}
    se->setSchemaNo(curr_schema);
 
    // insert keymaps into menu
@@ -1048,7 +1048,7 @@ void KonsoleApp::makeBasicGUI()
   }
 
   if (tdeApp->authorizeTDEAction("help"))
-     m_help = helpMenu(0, false);
+     m_help = helpMenu(nullptr, false);
 
   if (tdeApp->authorizeTDEAction("konsole_rmb")) {
      m_rightButton = new TDEPopupMenu(this);
@@ -1164,7 +1164,7 @@ void KonsoleApp::makeBasicGUI()
                                     TQ_SLOT( slotToggleMenubar() ), m_shortcuts, "show_menubar" );
   showMenubar->setCheckedState( KGuiItem( i18n("Hide &Menubar"), "showmenu", TQString::null, TQString::null ) );
 
-  m_fullscreen = KStdAction::fullScreen(0, 0, m_shortcuts, this );
+  m_fullscreen = KStdAction::fullScreen(nullptr, nullptr, m_shortcuts, this );
   connect( m_fullscreen,TQ_SIGNAL(toggled(bool)), this,TQ_SLOT(updateFullScreen(bool)));
   m_fullscreen->setChecked(b_fullscreen);
 
@@ -1909,7 +1909,7 @@ void KonsoleApp::slotInstallBitmapFonts()
             {
                 TQString sf = "fonts/" + *it;
                 if ( TDEIO::NetAccess::copy( locate( "appdata", sf ),
-                                            "fonts:/Personal/", 0 ) )
+                                            "fonts:/Personal/", nullptr ) )
                 {
                     b_installBitmapFonts = false;
                     // TODO: Remove the Install from the Fonts sub-menu.
@@ -2131,7 +2131,7 @@ void KonsoleApp::slotConfigureKeys()
                                                "\n\n"
                                                "You are currently using the following Ctrl+<key> combinations:" ),
                                                ctrlKeys,
-                                               i18n( "Choice of Shortcut Keys" ), 0);
+                                               i18n( "Choice of Shortcut Keys" ), nullptr);
   }
 }
 
@@ -2611,7 +2611,7 @@ void KonsoleApp::activateSession(TQWidget* w)
 
 void KonsoleApp::activateSession(const TQString &sessionId)
 {
-  TESession* activate=NULL;
+  TESession* activate=nullptr;
 
   sessions.first();
   while(sessions.current())
@@ -2630,7 +2630,7 @@ void KonsoleApp::activateSession(const TQString &sessionId)
  */
 void KonsoleApp::activateSession()
 {
-  TESession* s = NULL;
+  TESession* s = nullptr;
   // finds the session based on which button was activated
   TQPtrDictIterator<TESession> it( action2session ); // iterator for dict
   while ( it.current() )
@@ -2639,7 +2639,7 @@ void KonsoleApp::activateSession()
     if (ra->isChecked()) { s = it.current(); break; }
     ++it;
   }
-  if (s!=NULL) activateSession(s);
+  if (s) activateSession(s);
 }
 
 void KonsoleApp::activateSession(TESession *s)
@@ -3072,7 +3072,7 @@ void KonsoleApp::newSession(const TQString& sURL, const TQString& title)
      args.append(host.latin1());
      if (url.port() && !isSSH)
        args.append(TQCString().setNum(url.port()));
-     newSession( NULL, protocol.latin1() /* protocol */, args /* arguments */,
+     newSession( nullptr, protocol.latin1() /* protocol */, args /* arguments */,
                  TQString::null /*term*/, TQString::null /*icon*/,
  	        title.isEmpty() ? path : title /*title*/, TQString::null /*cwd*/);
      return;
@@ -3107,7 +3107,7 @@ void KonsoleApp::doneSession(TESession* s)
 {
 
   if (s == se_previous)
-    se_previous = 0;
+    se_previous = nullptr;
 
   if (se_previous)
     activateSession(se_previous);
@@ -3132,11 +3132,11 @@ void KonsoleApp::doneSession(TESession* s)
   delete s;
 
   if (s == se_previous)
-    se_previous = 0;
+    se_previous = nullptr;
 
   if (s == se)
   { // pick a new session
-    se = 0;
+    se = nullptr;
     if (sessions.count())
     {
       se = sessions.at(sessionIndex ? sessionIndex - 1 : 0);
@@ -3364,9 +3364,9 @@ void KonsoleApp::notifySessionState(TESession* session, int state)
       && m_tabViewMode != ShowTextOnly) {
 
     TQPixmap normal = TDEGlobal::instance()->iconLoader()->loadIcon(state_iconname,
-                       TDEIcon::Small, 0, TDEIcon::DefaultState, 0L, true);
+                       TDEIcon::Small, 0, TDEIcon::DefaultState, nullptr, true);
     TQPixmap active = TDEGlobal::instance()->iconLoader()->loadIcon(state_iconname,
-                       TDEIcon::Small, 0, TDEIcon::ActiveState, 0L, true);
+                       TDEIcon::Small, 0, TDEIcon::ActiveState, nullptr, true);
 
     // make sure they are not larger than 16x16
     if (normal.width() > 16 || normal.height() > 16)
@@ -3481,7 +3481,7 @@ void KonsoleApp::addSessionCommand(const TQString &path)
   if ( m_shortcuts->action( name.latin1() ) ) {
     sessionAction = m_shortcuts->action( name.latin1() );
   } else {
-    sessionAction = new TDEAction( comment, 0, this, 0, m_shortcuts, name.latin1() );
+    sessionAction = new TDEAction( comment, 0, this, nullptr, m_shortcuts, name.latin1() );
   }
   connect( sessionAction, TQ_SIGNAL( activated() ), sessionNumberMapper, TQ_SLOT( map() ) );
   sessionNumberMapper->setMapping( sessionAction, cmd_serial );
@@ -3789,7 +3789,7 @@ void KonsoleApp::detachSession(TESession* _se) {
 
   if (_se==se) {
     if (se == se_previous)
-      se_previous=NULL;
+      se_previous=nullptr;
 
     // pick a new session
     if (se_previous)
@@ -3924,7 +3924,7 @@ HistoryTypeDialog::HistoryTypeDialog(const HistoryType& histType,
                                      TQWidget *parent)
   : KDialogBase(Plain, i18n("History Configuration"),
                 Help | Default | Ok | Cancel, Ok,
-                parent, 0, true, true)
+                parent, nullptr, true, true)
 {
   TQFrame *mainFrame = plainPage();
 
@@ -4160,10 +4160,10 @@ void KonsoleApp::slotSaveHistory()
 {
   // FIXME - mostLocalURL can't handle non-existing files yet, so this
   //         code doesn't work.
-  KURL s_url = KFileDialog::getSaveURL(TQString::null, TQString::null, 0L, i18n("Save History"));
+  KURL s_url = KFileDialog::getSaveURL(TQString::null, TQString::null, nullptr, i18n("Save History"));
   if( s_url.isEmpty())
       return;
-  KURL url = TDEIO::NetAccess::mostLocalURL( s_url, 0 );
+  KURL url = TDEIO::NetAccess::mostLocalURL( s_url, nullptr );
 
   if( !url.isLocalFile() ) {
     KMessageBox::sorry(this, i18n("This is not a local file.\n"));
@@ -4335,7 +4335,7 @@ unsigned int SizeDialog::lines() const
 //////////////////////////////////////////////////////////////////////
 
 KonsoleFind::KonsoleFind( TQWidget *parent, const char *name, bool /*modal*/ )
-  : KEdFind( parent, name, false ), m_editorDialog(0), m_editRegExp(0)
+  : KEdFind( parent, name, false ), m_editorDialog(nullptr), m_editRegExp(nullptr)
 {
   TQHBox* row = new TQHBox( (TQWidget*)group );
   m_asRegExp = new TQCheckBox( i18n("As &regular expression"), row, "asRegexp" );
@@ -4350,7 +4350,7 @@ KonsoleFind::KonsoleFind( TQWidget *parent, const char *name, bool /*modal*/ )
 
 void KonsoleFind::slotEditRegExp()
 {
-  if ( m_editorDialog == 0 )
+  if ( !m_editorDialog )
     m_editorDialog = KParts::ComponentFactory::createInstanceFromQuery<TQDialog>( "KRegExpEditor/KRegExpEditor", TQString(), this );
 
   assert( m_editorDialog );
@@ -4445,7 +4445,7 @@ void KonsoleApp::enableFixedSize(bool b)
     if (b_fixedSize)
     {
       delete m_fullscreen;
-      m_fullscreen = 0;
+      m_fullscreen = nullptr;
     }
 }
 

@@ -32,7 +32,7 @@ class PrintSettings : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	PrintSettings(TQWidget *parent = 0, const char *name = 0);
+	PrintSettings(TQWidget *parent = nullptr, const char *name = nullptr);
 	~PrintSettings();
 
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);

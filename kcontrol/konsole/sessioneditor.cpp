@@ -132,11 +132,11 @@ TQString SessionEditor::readKeymapTitle(const TQString & file)
   removeButton->setEnabled( TQFileInfo (fPath).isWritable () );
 
   if (fPath.isNull())
-    return 0;
+    return nullptr;
 
   FILE *sysin = fopen(TQFile::encodeName(fPath), "r");
   if (!sysin)
-    return 0;
+    return nullptr;
 
   char line[100];
   int len;
@@ -154,7 +154,7 @@ TQString SessionEditor::readKeymapTitle(const TQString & file)
 	return temp;
       }
 
-  return 0;
+  return nullptr;
 }
 
 void SessionEditor::loadAllSession(TQString currentFile)
@@ -162,7 +162,7 @@ void SessionEditor::loadAllSession(TQString currentFile)
   TQStringList list = TDEGlobal::dirs()->findAllResources("data", "konsole/*.desktop", false, true);
   sessionList->clear();
 
-  TQListBoxItem* currentItem = 0;
+  TQListBoxItem* currentItem = nullptr;
   for (TQStringList::ConstIterator it = list.begin(); it != list.end(); ++it) {
 
     TQString name = (*it);
@@ -225,7 +225,7 @@ void SessionEditor::readSession(int num)
         str = co->readEntry("KeyTab","");
         i=0;
         counter=0;
-        for (TQString *it = keytabFilename.first(); it != 0; it = keytabFilename.next()) {
+        for (TQString *it = keytabFilename.first(); it; it = keytabFilename.next()) {
             if (str == (*it))
                 i = counter;
             counter++;
@@ -235,7 +235,7 @@ void SessionEditor::readSession(int num)
         str = co->readEntry("Schema","");
         i=0;
         counter=0;
-        for (TQString *it = schemaFilename.first(); it != 0; it = schemaFilename.next()) {
+        for (TQString *it = schemaFilename.first(); it; it = schemaFilename.next()) {
             if (str == (*it))
                 i = counter;
             counter++;

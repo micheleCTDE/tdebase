@@ -48,7 +48,7 @@ TerminalHere::TerminalHere() : TDEApplication()
 
 static TDECmdLineOptions options[] =
 {
-  { "wd <dir>",   I18N_NOOP("Set working directory to 'dir'"), 0 },
+  { "wd <dir>",   I18N_NOOP("Set working directory to 'dir'"), nullptr },
 	TDECmdLineLastOption
 };
 

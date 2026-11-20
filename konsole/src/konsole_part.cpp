@@ -61,8 +61,8 @@ K_EXPORT_COMPONENT_FACTORY( libkonsolepart, konsoleFactory )
 /**
  * We need one static instance of the factory for our C 'main' function
  */
-TDEInstance *konsoleFactory::s_instance = 0L;
-TDEAboutData *konsoleFactory::s_aboutData = 0;
+TDEInstance *konsoleFactory::s_instance = nullptr;
+TDEAboutData *konsoleFactory::s_aboutData = nullptr;
 
 konsoleFactory::konsoleFactory()
 {
@@ -76,8 +76,8 @@ konsoleFactory::~konsoleFactory()
   if ( s_aboutData )
     delete s_aboutData;
 
-  s_instance = 0;
-  s_aboutData = 0;
+  s_instance = nullptr;
+  s_aboutData = nullptr;
 }
 
 KParts::Part *konsoleFactory::createPartObject(TQWidget *parentWidget, const char *widgetName,
@@ -112,22 +112,22 @@ TDEInstance *konsoleFactory::instance()
 konsolePart::konsolePart(TQWidget *_parentWidget, const char *widgetName, TQObject *parent, const char *name,
        const char *classname, const TQString &title)
   : KParts::ReadOnlyPart(parent, name)
-,te(0)
-,se(0)
-,colors(0)
-,rootxpm(0)
-,blinkingCursor(0)
-,showFrame(0)
-,metaAsAlt(0)
-,m_useKonsoleSettings(0)
-,selectBell(0)
-,selectLineSpacing(0)
-,selectScrollbar(0)
-,m_keytab(0)
-,m_schema(0)
-,m_signals(0)
-,m_options(0)
-,m_popupMenu(0)
+,te(nullptr)
+,se(nullptr)
+,colors(nullptr)
+,rootxpm(nullptr)
+,blinkingCursor(nullptr)
+,showFrame(nullptr)
+,metaAsAlt(nullptr)
+,m_useKonsoleSettings(nullptr)
+,selectBell(nullptr)
+,selectLineSpacing(nullptr)
+,selectScrollbar(nullptr)
+,m_keytab(nullptr)
+,m_schema(nullptr)
+,m_signals(nullptr)
+,m_options(nullptr)
+,m_popupMenu(nullptr)
 ,s_title(title)
 ,b_useKonsoleSettings(false)
 ,b_selectAllHistory(true)
@@ -151,7 +151,7 @@ konsolePart::konsolePart(TQWidget *_parentWidget, const char *widgetName, TQObje
 
 
   const char* shell = getenv("SHELL");
-  if (shell == NULL || *shell == '\0') shell = "/bin/sh";
+  if (!shell || *shell == '\0') shell = "/bin/sh";
   eargs.append(shell);
   te = new TEWidget(parentWidget,widgetName);
   te->setMinimumSize(150,70);    // allow resizing, cause resize in TEWidget
@@ -258,7 +258,7 @@ void konsolePart::sessionDestroyed()
 {
 //  kdDebug(1211) << "sessionDestroyed()" << endl;
   disconnect( se, TQ_SIGNAL( destroyed() ), this, TQ_SLOT( sessionDestroyed() ) );
-  se = 0;
+  se = nullptr;
   if (b_autoDestroy)
       delete this;
 }
@@ -283,11 +283,11 @@ konsolePart::~konsolePart()
     disconnect( se, TQ_SIGNAL( destroyed() ), this, TQ_SLOT( sessionDestroyed() ) );
 //    kdDebug(1211) << "Deleting se session" << endl;
     delete se;
-    se=0;
+    se=nullptr;
   }
 
   if (colors) delete colors;
-  colors=0;
+  colors=nullptr;
 
   //te is deleted by the framework
 }
@@ -304,7 +304,7 @@ bool konsolePart::openURL( const KURL & url )
   m_url = url;
   emit setWindowCaption( url.prettyURL() );
 //  kdDebug(1211) << "Set Window Caption to " << url.prettyURL() << "\n";
-  emit started( 0 );
+  emit started( nullptr );
 
   if ( url.isLocalFile() ) {
       struct stat buff;
@@ -378,7 +378,7 @@ void konsolePart::makeGUI()
      selectBell->setItems(bellitems);
      selectBell->plug(m_options);
 
-      m_fontsizes = new TDEActionMenu( i18n( "Font" ), SmallIconSet( "text" ), settingsActions, 0L );
+      m_fontsizes = new TDEActionMenu( i18n( "Font" ), SmallIconSet( "text" ), settingsActions, nullptr );
       m_fontsizes->insert( new TDEAction( i18n( "&Enlarge Font" ), SmallIconSet( "zoom-in" ), 0, this, TQ_SLOT( biggerFont() ), settingsActions, "enlarge_font" ) );
       m_fontsizes->insert( new TDEAction( i18n( "&Shrink Font" ), SmallIconSet( "zoom-out" ), 0, this, TQ_SLOT( smallerFont() ), settingsActions, "shrink_font" ) );
       m_fontsizes->insert( new TDEAction( i18n( "Se&lect..." ), SmallIconSet( "font-x-generic" ), 0, this, TQ_SLOT( slotSelectFont() ), settingsActions, "select_font" ) );
@@ -460,7 +460,7 @@ void konsolePart::makeGUI()
      // Use Konsole's Settings
      m_options->insertSeparator();
      m_useKonsoleSettings = new TDEToggleAction( i18n("&Use Konsole's Settings"),
-                          0, this, TQ_SLOT(slotUseKonsoleSettings()), 0, "use_konsole_settings" );
+                          0, this, TQ_SLOT(slotUseKonsoleSettings()), nullptr, "use_konsole_settings" );
      m_useKonsoleSettings->plug(m_options);
 
      // Save Settings
@@ -631,7 +631,7 @@ void konsolePart::readProperties()
     if (rootxpm) {
       rootxpm->stop();
       delete rootxpm;
-      rootxpm=0;
+      rootxpm=nullptr;
     }
     pixmap_menu_activated(sch->alignment());
   }
@@ -826,7 +826,7 @@ void konsolePart::setSchema(ColorSchema* s)
     if (rootxpm) {
       rootxpm->stop();
       delete rootxpm;
-      rootxpm=0;
+      rootxpm=nullptr;
     }
     pixmap_menu_activated(s->alignment());
   }
@@ -1101,7 +1101,7 @@ void konsoleBrowserExtension::emitOpenURLRequest(const KURL &url)
 const char* sensibleShell()
 {
   const char* shell = getenv("SHELL");
-  if (shell == NULL || *shell == '\0') shell = "/bin/sh";
+  if (!shell || *shell == '\0') shell = "/bin/sh";
   return shell;
 }
 

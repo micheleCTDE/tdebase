@@ -99,13 +99,13 @@ namespace Konsole
 
 Emulation::Emulation(TEWidget* w)
 : m_gui(w),
-  m_currentScreen(0),
+  m_currentScreen(nullptr),
   m_connected(false),
   m_listenToKeyPress(false),
   m_metaKeyMode(false),
-  m_codec(0),
-  m_decoder(0),
-  m_keyTranslator(0),
+  m_codec(nullptr),
+  m_decoder(nullptr),
+  m_keyTranslator(nullptr),
   m_bracketedPasteMode(false),
   m_findPos(-1)
 {

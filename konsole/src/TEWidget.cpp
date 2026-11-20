@@ -326,12 +326,12 @@ TEWidget::TEWidget(TQWidget *parent, const char *name)
 ,font_w(1)
 ,font_a(1)
 ,screen_num(0)
-,screen(NULL)
+,screen(nullptr)
 ,lines(1)
 ,columns(1)
 ,contentHeight(1)
 ,contentWidth(1)
-,image(0)
+,image(nullptr)
 ,resizing(false)
 ,terminalSizeHint(false)
 ,terminalSizeStartup(true)
@@ -355,11 +355,11 @@ TEWidget::TEWidget(TQWidget *parent, const char *name)
 ,printerFriendly(false)
 ,printerBold(false)
 ,isFixedSize(false)
-,m_drop(0)
+,m_drop(nullptr)
 ,possibleTripleClick(false)
-,mResizeWidget(0)
-,mResizeLabel(0)
-,mResizeTimer(0)
+,mResizeWidget(nullptr)
+,mResizeLabel(nullptr)
+,mResizeTimer(nullptr)
 ,m_lineSpacing(0)
 ,colorsSwapped(false)
 ,rimX(1)
@@ -926,7 +926,7 @@ void TEWidget::setImage(const Character* const newimg, int lines, int columns)
            fixed_font = false;
         drawAttrStr(paint,
                     TQRect(bX+tLx+font_w*x,bY+tLy+font_h*y,font_w*len,font_h),
-                    unistr, &ext[x], pm != NULL, true);
+                    unistr, &ext[x], pm, true);
         fixed_font = save_fixed_font;
         x += len - 1;
       }
@@ -1018,7 +1018,7 @@ void TEWidget::paintEvent( TQPaintEvent* pe )
 
   TQRect rect = pe->rect().intersect(contentsRect());
 
-  paintContents(paint, rect, pm != 0);
+  paintContents(paint, rect, pm);
 
   drawFrame( &paint );
 
@@ -2247,7 +2247,7 @@ enum dropPopupOptions { paste, cd, cp, ln, mv };
 
 void TEWidget::dropEvent(TQDropEvent* event)
 {
-   if (m_drop==0)
+   if (!m_drop)
    {
       m_drop = new TDEPopupMenu(this);
       m_drop->insertItem( i18n("Paste"), paste );
@@ -2281,7 +2281,7 @@ void TEWidget::dropEvent(TQDropEvent* event)
           dropText += " ";
 	  m_drop->setItemEnabled(cd,false);
         }
-        KURL url = TDEIO::NetAccess::mostLocalURL( *it, 0 );
+        KURL url = TDEIO::NetAccess::mostLocalURL( *it, nullptr );
         TQString tmp;
         if (url.isLocalFile()) {
           tmp = url.path(); // local URL : remove protocol. This helps "ln" & "cd" and doesn't harm the others

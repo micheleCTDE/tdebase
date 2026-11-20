@@ -77,8 +77,8 @@ public:
     XrmOptionDescRec* options;
     int numOptions;
 };
-static QXtEventLoopPrivate *static_d = 0;
-static XEvent* last_xevent = 0;
+static QXtEventLoopPrivate *static_d = nullptr;
+static XEvent* last_xevent = nullptr;
 
 
 /*! \internal
@@ -107,7 +107,7 @@ XEvent* QXtEventLoop::lastEvent()
 
 
 QXtEventLoopPrivate::QXtEventLoopPrivate()
-    : appContext(NULL), ownContext(NULL),
+    : appContext(nullptr), ownContext(nullptr),
       activate_timers(false), timerid(0)
 {
 }
@@ -145,7 +145,7 @@ void QXtEventLoopPrivate::unhook()
       if ( ownContext )
           XtDestroyApplicationContext( ownContext );
      */
-    appContext = ownContext = 0;
+    appContext = ownContext = nullptr;
 }
 
 extern bool tqt_try_modal( TQWidget *, XEvent * ); // defined in qapplication_x11.cpp
@@ -155,7 +155,7 @@ Boolean qmotif_event_dispatcher( XEvent *event )
 
     TQWidgetIntDict *mapper = &static_d->mapper;
     TQWidget* qMotif = mapper->find( event->xany.window );
-    if ( !qMotif && TQWidget::find( event->xany.window) == 0 ) {
+    if ( !qMotif && !TQWidget::find( event->xany.window) ) {
 	// event is not for Qt, try Xt
 	Display* dpy = TQPaintDevice::x11AppDisplay();
 	Widget w = XtWindowToWidget( dpy, event->xany.window );
@@ -175,7 +175,7 @@ Boolean qmotif_event_dispatcher( XEvent *event )
 
     last_xevent = event;
     bool delivered = ( tqApp->x11ProcessEvent( event ) != -1 );
-    last_xevent = 0;
+    last_xevent = nullptr;
     if ( qMotif ) {
 	switch ( event->type ) {
 	case EnterNotify:
@@ -433,7 +433,7 @@ bool QXtEventLoop::processEvents( ProcessEventsFlags flags )
     if ( ttw != -1 ) {
 	d->timerid =
 	    XtAppAddTimeOut( d->appContext, ttw,
-			     qmotif_timeout_handler, 0 );
+			     qmotif_timeout_handler, nullptr );
     }
 
     // get the pending event mask from Xt and process the next event

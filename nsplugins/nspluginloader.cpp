@@ -51,12 +51,12 @@
 
 #include <config.h>
 
-NSPluginLoader *NSPluginLoader::s_instance = 0;
+NSPluginLoader *NSPluginLoader::s_instance = nullptr;
 int NSPluginLoader::s_refCount = 0;
 
 
 NSPluginInstance::NSPluginInstance(TQWidget *parent)
-  : EMBEDCLASS(parent), _loader( NULL ), shown( false ), inited( false ), resize_count( 0 ), stub( NULL )
+  : EMBEDCLASS(parent), _loader( nullptr ), shown( false ), inited( false ), resize_count( 0 ), stub( nullptr )
 {
 }
 
@@ -72,7 +72,7 @@ void NSPluginInstance::init(const TQCString& app, const TQCString& obj)
         connect(_button, TQ_SIGNAL(clicked()), this, TQ_SLOT(loadPlugin()));
         show();
     } else {
-        _button = 0L;
+        _button = nullptr;
         // Protection against repeated NPSetWindow() - Flash v9,0,115,0 doesn't handle
         // repeated NPSetWindow() calls properly, which happens when NSPluginInstance is first
         // shown and then resized. Which is what happens with TDEHTML. Therefore use 'shown'
@@ -87,7 +87,7 @@ void NSPluginInstance::init(const TQCString& app, const TQCString& obj)
 void NSPluginInstance::loadPlugin()
 {
     delete _button;
-    _button = 0;
+    _button = nullptr;
     doLoadPlugin();
 }
 
@@ -194,7 +194,7 @@ void NSPluginInstance::shutdown()
 
 
 NSPluginLoader::NSPluginLoader()
-   : TQObject(), _mapping(7, false), _viewer(0)
+   : TQObject(), _mapping(7, false), _viewer(nullptr)
 {
   scanPlugins();
   _mapping.setAutoDelete( true );
@@ -233,7 +233,7 @@ void NSPluginLoader::release()
    if (s_refCount==0)
    {
       delete s_instance;
-      s_instance = 0;
+      s_instance = nullptr;
    }
 }
 
@@ -407,7 +407,7 @@ bool NSPluginLoader::loadViewer(const TQString &mimeType)
    // get viewer dcop interface
    _viewer = new NSPluginViewerIface_stub( _dcopid, "viewer" );
 
-   return _viewer!=0;
+   return _viewer != nullptr;
 }
 
 
@@ -421,8 +421,8 @@ void NSPluginLoader::unloadViewer()
       kdDebug() << "Shutdown viewer" << endl;
       delete _viewer;
       delete _process;
-      _viewer = 0;
-      _process = 0;
+      _viewer = nullptr;
+      _process = nullptr;
    }
 
    kdDebug() << "<- NSPluginLoader::unloadViewer" << endl;
@@ -448,8 +448,8 @@ void NSPluginLoader::processTerminated(TDEProcess *proc)
       kdDebug() << "Viewer process  terminated" << endl;
       delete _viewer;
       delete _process;
-      _viewer = 0;
-      _process = 0;
+      _viewer = nullptr;
+      _process = nullptr;
    }
 }
 
@@ -469,7 +469,7 @@ NSPluginInstance *NSPluginLoader::newInstance(TQWidget *parent, TQString url,
       if ( !_viewer )
       {
          kdDebug() << "No viewer dcop stub found" << endl;
-         return 0;
+         return nullptr;
       }
    }
 
@@ -484,7 +484,7 @@ NSPluginInstance *NSPluginLoader::newInstance(TQWidget *parent, TQString url,
    if (mime.isEmpty())
    {
       kdDebug() << "Unknown MimeType" << endl;
-      return 0;
+      return nullptr;
    }
 
    // lookup plugin for mime type
@@ -492,7 +492,7 @@ NSPluginInstance *NSPluginLoader::newInstance(TQWidget *parent, TQString url,
    if (plugin_name.isEmpty())
    {
       kdDebug() << "No suitable plugin" << endl;
-      return 0;
+      return nullptr;
    }
 
    // get plugin class object
@@ -500,7 +500,7 @@ NSPluginInstance *NSPluginLoader::newInstance(TQWidget *parent, TQString url,
    if ( cls_ref.isNull() )
    {
       kdDebug() << "Couldn't create plugin class" << endl;
-      return 0;
+      return nullptr;
    }
    NSPluginClassIface_stub *cls = new NSPluginClassIface_stub( cls_ref.app(), cls_ref.object() );
 
@@ -517,7 +517,7 @@ NSPluginInstance *NSPluginLoader::newInstance(TQWidget *parent, TQString url,
    {
       kdDebug() << "Couldn't create plugin instance" << endl;
       delete plugin;
-      return 0;
+      return nullptr;
    }
 
    plugin->init( inst_ref.app(), inst_ref.object() );

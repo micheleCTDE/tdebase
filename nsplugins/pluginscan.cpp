@@ -104,10 +104,10 @@ extern "C" void __pure_virtual()
 // yet expect to have it available in the hosting application.
 void pullInXt()
 {
-    XtFree( NULL );
+    XtFree( nullptr );
 }
 
-TDEConfig *infoConfig = 0;
+TDEConfig *infoConfig = nullptr;
 
 
 bool isPluginMimeType( TQString fname )
@@ -247,15 +247,15 @@ int tryCheck(int write_fd, const TQString &absFile)
     if ( func_GetValue ) {
 
         // get name
-        char *buf = 0;
-        NPError err = func_GetValue( 0, NPPVpluginNameString,
+        char *buf = nullptr;
+        NPError err = func_GetValue( nullptr, NPPVpluginNameString,
                                      (void*)&buf );
         if ( err==NPERR_NO_ERROR )
             name = TQString::fromLatin1( buf );
         kdDebug() << "name = " << name << endl;
 
         // get name
-        NPError nperr = func_GetValue( 0, NPPVpluginDescriptionString,
+        NPError nperr = func_GetValue( nullptr, NPPVpluginDescriptionString,
                                      (void*)&buf );
         if ( nperr==NPERR_NO_ERROR )
             description = TQString::fromLatin1( buf );
@@ -510,7 +510,7 @@ void sigChildHandler(int)
    // (Richard Stevens, Advanced programming in the Unix Environment)
    int saved_errno = errno;
 
-   while (waitpid(-1, 0, WNOHANG) == 0)
+   while (waitpid(-1, nullptr, WNOHANG) == 0)
    	;
 
    errno = saved_errno;
@@ -518,7 +518,7 @@ void sigChildHandler(int)
 
 static TDECmdLineOptions options[] =
 {
-   { "verbose",     I18N_NOOP("Show progress output for GUI"), 0 },
+   { "verbose",     I18N_NOOP("Show progress output for GUI"), nullptr },
    TDECmdLineLastOption
 };
 
@@ -547,7 +547,7 @@ int main( int argc, char **argv )
     sigemptyset(&(act.sa_mask));
     sigaddset(&(act.sa_mask), SIGCHLD);
     // Make sure we don't block this signal. gdb tends to do that :-(
-    sigprocmask(SIG_UNBLOCK, &(act.sa_mask), 0);
+    sigprocmask(SIG_UNBLOCK, &(act.sa_mask), nullptr);
 
     act.sa_flags = SA_NOCLDSTOP;
 
@@ -558,7 +558,7 @@ int main( int argc, char **argv )
     act.sa_flags |= SA_RESTART;
 #endif
 
-    sigaction( SIGCHLD, &act, 0 );
+    sigaction( SIGCHLD, &act, nullptr );
 
     pullInXt();
 

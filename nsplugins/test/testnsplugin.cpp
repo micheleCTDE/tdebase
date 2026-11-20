@@ -123,7 +123,7 @@ void TestNSPlugin::viewDestroyed( NSPluginInstance *inst )
 int main(int argc, char *argv[])
 {
    kdDebug() << "main" << endl;
-   setvbuf( stderr, NULL, _IONBF, 0 );
+   setvbuf( stderr, nullptr, _IONBF, 0 );
    TDECmdLineArgs::init(argc, argv, "nsplugin", "A Netscape Plugin test program", "0.1");
 
    TDEApplication app("nsplugin");

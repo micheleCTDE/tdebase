@@ -67,8 +67,8 @@ public:
   PluginFactory();
   virtual ~PluginFactory();
 
-  virtual KParts::Part * createPartObject(TQWidget *parentWidget = 0, const char *widgetName = 0,
-  		            	    TQObject *parent = 0, const char *name = 0,
+  virtual KParts::Part * createPartObject(TQWidget *parentWidget = nullptr, const char *widgetName = nullptr,
+  			            TQObject *parent = nullptr, const char *name = nullptr,
   			            const char *classname = "KParts::Part",
    			            const TQStringList &args = TQStringList());
 
@@ -87,7 +87,7 @@ class PluginCanvasWidget : public TQWidget
   TQ_OBJECT
 public:
 
-  PluginCanvasWidget(TQWidget *parent=0, const char *name=0)
+  PluginCanvasWidget(TQWidget *parent=nullptr, const char *name=nullptr)
     : TQWidget(parent,name) {}
 
 protected:

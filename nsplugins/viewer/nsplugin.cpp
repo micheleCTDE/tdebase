@@ -252,7 +252,7 @@ NPError g_NPN_GetURL(NPP instance, const char *url, const char *target)
    NSPluginInstance *inst = static_cast<NSPluginInstance*>(instance->ndata);
    if (inst) {
       inst->requestURL( TQString::fromLatin1(url), TQString::null,
-                        TQString::fromLatin1(target), 0 );
+                        TQString::fromLatin1(target), nullptr );
    }
 
    return NPERR_NO_ERROR;
@@ -458,7 +458,7 @@ NPError g_NPN_PostURL(NPP instance, const char* url, const char* target,
    NSPluginInstance *inst = static_cast<NSPluginInstance*>(instance->ndata);
    if (inst && !inst->normalizedURL(TQString::fromLatin1(url)).isNull()) {
       inst->postURL( TQString::fromLatin1(url), postdata, args.contentType(),
-                     TQString::fromLatin1(target), 0L, args, false );
+                     TQString::fromLatin1(target), nullptr, args, false );
    } else {
       // Unsupported / insecure
       return NPERR_INVALID_URL;
@@ -537,7 +537,7 @@ JRIEnv *g_NPN_GetJavaEnv()
    kdDebug(1431) << "g_NPN_GetJavaEnv() [unimplemented]" << endl;
    // FIXME - what do these do?  I can't find docs, and even Mozilla doesn't
    //         implement them
-   return 0;
+   return nullptr;
 }
 
 
@@ -546,7 +546,7 @@ jref g_NPN_GetJavaPeer(NPP /*instance*/)
    kdDebug(1431) << "g_NPN_GetJavaPeer() [unimplemented]" << endl;
    // FIXME - what do these do?  I can't find docs, and even Mozilla doesn't
    //         implement them
-   return 0;
+   return nullptr;
 }
 
 
@@ -577,7 +577,7 @@ NSPluginInstance::forwarder(Widget w, XtPointer cl_data, XEvent * event, Boolean
   Q_UNUSED(w);
   NSPluginInstance *inst = (NSPluginInstance*)cl_data;
   *cont = True;
-  if (inst->_form == 0 || event->xkey.window == XtWindow(inst->_form))
+  if (!inst->_form || event->xkey.window == XtWindow(inst->_form))
     return;
   *cont = False;
   event->xkey.window = XtWindow(inst->_form);
@@ -607,7 +607,7 @@ NSPluginInstance::NSPluginInstance(NPP privateData, NPPluginFuncs *pluginFuncs,
    _waitingRequests.setAutoDelete( true );
    _callback = new NSPluginCallbackIface_stub( appId.latin1(), callbackId.latin1() );
    _xembed_window = xembed;
-   _toplevel = _form = 0;
+   _toplevel = _form = nullptr;
 
    KURL base(src);
    base.setFileName( TQString::null );
@@ -649,7 +649,7 @@ NSPluginInstance::NSPluginInstance(NPP privateData, NPPluginFuncs *pluginFuncs,
       XtRealizeWidget(_toplevel);
 
       // Create form window that is searched for by flash plugin
-      _form = XtVaCreateWidget("form", compositeWidgetClass, _toplevel, NULL);
+      _form = XtVaCreateWidget("form", compositeWidgetClass, _toplevel, (XtPointer)nullptr);
       XtSetArg(args[nargs], XtNvisual, TQPaintDevice::x11AppVisual()); nargs++;
       XtSetArg(args[nargs], XtNdepth, TQPaintDevice::x11AppDepth()); nargs++;
       XtSetArg(args[nargs], XtNcolormap, TQPaintDevice::x11AppColormap()); nargs++;
@@ -694,7 +694,7 @@ void NSPluginInstance::destroy()
 
 	shutdown();
 
-        for( NSPluginStreamBase *s=_streams.first(); s!=0; ) {
+        for( NSPluginStreamBase *s=_streams.first(); s; ) {
             NSPluginStreamBase *next = _streams.next();
             s->stop();
             s = next;
@@ -704,10 +704,10 @@ void NSPluginInstance::destroy()
 
         kdDebug(1431) << "delete callbacks" << endl;
         delete _callback;
-        _callback = 0;
+        _callback = nullptr;
 
         kdDebug(1431) << "destroy plugin" << endl;
-        NPSavedData *saved = 0;
+        NPSavedData *saved = nullptr;
 
         // As of 7/31/01, nsplugin crashes when used with Qt
         // linked with libGL if the destroy function is called.
@@ -725,15 +725,15 @@ void NSPluginInstance::destroy()
         if (saved)
           g_NPN_MemFree(saved);
 
-        if( _form != 0 ) {
+        if( _form ) {
             XtRemoveEventHandler(_form, (KeyPressMask|KeyReleaseMask), 
                                  False, forwarder, (XtPointer)this);
             XtRemoveEventHandler(_toplevel, (KeyPressMask|KeyReleaseMask), 
                                  False, forwarder, (XtPointer)this);
             XtDestroyWidget(_form);
-    	    _form = 0;
+    	    _form = nullptr;
             XtDestroyWidget(_toplevel);
-	    _toplevel = 0;
+	    _toplevel = nullptr;
         }
 
         if (_npp) {
@@ -919,7 +919,7 @@ int NSPluginInstance::setWindow(TQ_INT8 remove)
 {
    if (remove)
    {
-      NPSetWindow(0);
+      NPSetWindow(nullptr);
       return NPERR_NO_ERROR;
    }
 
@@ -989,7 +989,7 @@ void NSPluginInstance::resizePlugin(TQ_INT32 w, TQ_INT32 h)
    _width = w;
    _height = h;
 
-   if( _form != 0 ) {
+   if( _form ) {
       XResizeWindow(tqt_xdisplay(), XtWindow(_form), w, h);
       XResizeWindow(tqt_xdisplay(), XtWindow(_toplevel), w, h);
 
@@ -1054,7 +1054,7 @@ void NSPluginInstance::javascriptResult(TQ_INT32 id, TQString result) {
 
 NPError NSPluginInstance::NPGetValue(NPPVariable variable, void *value)
 {
-    if( value==0 ) {
+    if( !value ) {
         kdDebug() << "FIXME: value==0 in NSPluginInstance::NPGetValue" << endl;
         return NPERR_GENERIC_ERROR;
     }
@@ -1070,7 +1070,7 @@ NPError NSPluginInstance::NPGetValue(NPPVariable variable, void *value)
 
 NPError NSPluginInstance::NPSetValue(NPNVariable variable, void *value)
 {
-    if( value==0 ) {
+    if( !value ) {
         kdDebug() << "FIXME: value==0 in NSPluginInstance::NPSetValue" << endl;
         return NPERR_GENERIC_ERROR;
     }
@@ -1086,7 +1086,7 @@ NPError NSPluginInstance::NPSetValue(NPNVariable variable, void *value)
 
 NPError NSPluginInstance::NPSetWindow(NPWindow *window)
 {
-    if( window==0 ) {
+    if( !window ) {
         kdDebug() << "FIXME: window==0 in NSPluginInstance::NPSetWindow" << endl;
         return NPERR_GENERIC_ERROR;
     }
@@ -1102,7 +1102,7 @@ NPError NSPluginInstance::NPSetWindow(NPWindow *window)
 
 NPError NSPluginInstance::NPDestroyStream(NPStream *stream, NPReason reason)
 {
-    if( stream==0 ) {
+    if( !stream ) {
         kdDebug() << "FIXME: stream==0 in NSPluginInstance::NPDestroyStream" << endl;
         return NPERR_GENERIC_ERROR;
     }
@@ -1118,12 +1118,12 @@ NPError NSPluginInstance::NPDestroyStream(NPStream *stream, NPReason reason)
 
 NPError NSPluginInstance::NPNewStream(NPMIMEType type, NPStream *stream, NPBool seekable, uint16 *stype)
 {
-    if( stream==0 ) {
+    if( !stream ) {
         kdDebug() << "FIXME: stream==0 in NSPluginInstance::NPNewStream" << endl;
         return NPERR_GENERIC_ERROR;
     }
 
-    if( stype==0 ) {
+    if( !stype ) {
         kdDebug() << "FIXME: stype==0 in NSPluginInstance::NPNewStream" << endl;
         return NPERR_GENERIC_ERROR;
     }
@@ -1139,12 +1139,12 @@ NPError NSPluginInstance::NPNewStream(NPMIMEType type, NPStream *stream, NPBool 
 
 void NSPluginInstance::NPStreamAsFile(NPStream *stream, const char *fname)
 {
-    if( stream==0 ) {
+    if( !stream ) {
         kdDebug() << "FIXME: stream==0 in NSPluginInstance::NPStreamAsFile" << endl;
         return;
     }
 
-    if( fname==0 ) {
+    if( !fname ) {
         kdDebug() << "FIXME: fname==0 in NSPluginInstance::NPStreamAsFile" << endl;
         return;
     }
@@ -1158,12 +1158,12 @@ void NSPluginInstance::NPStreamAsFile(NPStream *stream, const char *fname)
 
 int32 NSPluginInstance::NPWrite(NPStream *stream, int32 offset, int32 len, void *buf)
 {
-    if( stream==0 ) {
+    if( !stream ) {
         kdDebug() << "FIXME: stream==0 in NSPluginInstance::NPWrite" << endl;
         return 0;
     }
 
-    if( buf==0 ) {
+    if( !buf ) {
         kdDebug() << "FIXME: buf==0 in NSPluginInstance::NPWrite" << endl;
         return 0;
     }
@@ -1177,7 +1177,7 @@ int32 NSPluginInstance::NPWrite(NPStream *stream, int32 offset, int32 len, void 
 
 int32 NSPluginInstance::NPWriteReady(NPStream *stream)
 {
-    if( stream==0 ) {
+    if( !stream ) {
         kdDebug() << "FIXME: stream==0 in NSPluginInstance::NPWriteReady" << endl;
         return 0;
     }
@@ -1231,12 +1231,12 @@ void NSPluginInstance::gotFocusOut()
 
 #include <dlfcn.h>
 // Prevent plugins from polling the keyboard regardless of focus.
-static int (*real_xquerykeymap)( Display*, char[32] ) = NULL;
+static int (*real_xquerykeymap)( Display*, char[32] ) = nullptr;
 
 extern "C" TDE_EXPORT
 int XQueryKeymap( Display* dpy, char k[32] )
 {
-    if( real_xquerykeymap == NULL )
+    if( !real_xquerykeymap )
         real_xquerykeymap = (int (*)( Display*, char[32] )) dlsym( RTLD_NEXT, "XQueryKeymap" );
     if( has_focus )
         return real_xquerykeymap( dpy, k );
@@ -1343,9 +1343,9 @@ NSPluginClass::NSPluginClass( const TQString &library,
     _constructed = false;
     _error = true;
     _instances.setAutoDelete( true );
-    _NP_GetMIMEDescription = 0;
-    _NP_Initialize = 0;
-    _NP_Shutdown = 0;
+    _NP_GetMIMEDescription = nullptr;
+    _NP_Initialize = nullptr;
+    _NP_Shutdown = nullptr;
 
     _timer = new TQTimer( this );
     connect( _timer, TQ_SIGNAL(timeout()), TQ_SLOT(timer()) );
@@ -1387,9 +1387,9 @@ NSPluginClass::NSPluginClass( const TQString &library,
             kdDebug(1431) << "Calling gtk_init for the plugin" << endl;
             // Prevent gtk_init() from replacing the X error handlers, since the Gtk
             // handlers abort when they receive an X error, thus killing the viewer.
-            int (*old_error_handler)(Display*,XErrorEvent*) = XSetErrorHandler(0);
-            int (*old_io_error_handler)(Display*) = XSetIOErrorHandler(0);
-            gtkInit(0, 0);
+            int (*old_error_handler)(Display*,XErrorEvent*) = XSetErrorHandler(nullptr);
+            int (*old_io_error_handler)(Display*) = XSetIOErrorHandler(nullptr);
+            gtkInit(nullptr, nullptr);
             XSetErrorHandler(old_error_handler);
             XSetIOErrorHandler(old_io_error_handler);
             s_initedGTK = true;
@@ -1414,7 +1414,7 @@ NSPluginClass::~NSPluginClass()
 void NSPluginClass::timer()
 {
     // delete instances
-    for ( NSPluginInstance *it=_trash.first(); it!=0; it=_trash.next() )
+    for ( NSPluginInstance *it=_trash.first(); it; it=_trash.next() )
         _instances.remove(it);
 
     _trash.clear();
@@ -1522,11 +1522,11 @@ DCOPRef NSPluginClass::newInstance( TQString url, TQString mimeType, TQ_INT8 emb
                                            // since the nsplugin plays with
                                            // this thing
    memset(npp, 0, sizeof(NPP_t));
-   npp->ndata = NULL;
+   npp->ndata = nullptr;
 
    // create plugin instance
    NPError error = _pluginFuncs.newp(mime, npp, embed ? NP_EMBED : NP_FULL,
-                                     argc, _argn, _argv, 0);
+                                     argc, _argn, _argv, nullptr);
    kdDebug(1431) << "NPP_New = " << (int)error << endl;
 
    // don't use bool here, it can be 1 byte, but some plugins write it as int, and I can't find what the spec says
@@ -1559,9 +1559,9 @@ DCOPRef NSPluginClass::newInstance( TQString url, TQString mimeType, TQ_INT8 emb
    // create source stream
    if ( !src.isEmpty() ) {
        if (doPost) {
-           inst->postURL(src, postData, mimeType, TQString::null, 0, KParts::URLArgs(), false);
+           inst->postURL(src, postData, mimeType, TQString::null, nullptr, KParts::URLArgs(), false);
        } else {
-           inst->requestURL( src, mimeType, TQString::null, 0, false, reload );
+           inst->requestURL( src, mimeType, TQString::null, nullptr, false, reload );
        }
    }
 
@@ -1580,7 +1580,7 @@ void NSPluginClass::destroyInstance( NSPluginInstance* inst )
 /****************************************************************************/
 
 NSPluginStreamBase::NSPluginStreamBase( NSPluginInstance *instance )
-   : TQObject( instance ), _instance(instance), _stream(0), _tempFile(0L),
+   : TQObject( instance ), _instance(instance), _stream(nullptr), _tempFile(nullptr),
      _pos(0), _queue(0), _queuePos(0), _error(false)
 {
    _informed = false;
@@ -1594,11 +1594,11 @@ NSPluginStreamBase::~NSPluginStreamBase()
       if (_stream && _stream->url)
           free(const_cast<char*>(_stream->url));
       delete _stream;
-      _stream = 0;
+      _stream = nullptr;
    }
 
    delete _tempFile;
-   _tempFile = 0;
+   _tempFile = nullptr;
 }
 
 
@@ -1622,7 +1622,7 @@ void NSPluginStreamBase::inform()
         kdDebug(1431) << "NewStream stype=" << _streamType << " url=" << _url << " mime=" << _mimeType << endl;
 
         // prepare data transfer
-        _tempFile = 0L;
+        _tempFile = nullptr;
 
         if ( _streamType==NP_ASFILE || _streamType==NP_ASFILEONLY ) {
             _onlyAsFile = _streamType==NP_ASFILEONLY;
@@ -1670,10 +1670,10 @@ bool NSPluginStreamBase::create( const TQString& url, const TQString& mimeType, 
     _stream->ndata = this;
     _stream->url = strdup(url.ascii());
     _stream->end = 0;
-    _stream->pdata = 0;
+    _stream->pdata = nullptr;
     _stream->lastmodified = 0;
     _stream->notifyData = _notifyData;
-    _stream->headers = 0;
+    _stream->headers = nullptr;
 
     _mimeType = mimeType;
 
@@ -1792,7 +1792,7 @@ void NSPluginStreamBase::finish( bool err )
         if ( _tempFile ) {
             _tempFile->close();
             _instance->addTempFile( _tempFile );
-            _tempFile = 0;
+            _tempFile = nullptr;
         }
 
         if ( !_fileURL.isEmpty() ) {
@@ -1819,7 +1819,7 @@ void NSPluginStreamBase::finish( bool err )
     if (_stream && _stream->url)
         free(const_cast<char *>(_stream->url));
     delete _stream;
-    _stream = 0;
+    _stream = nullptr;
 
     // destroy NSPluginStream object
     emit finished( this );
@@ -1875,7 +1875,7 @@ void NSPluginBufStream::timer()
 /****************************************************************************/
 
 NSPluginStream::NSPluginStream( NSPluginInstance *instance )
-    : NSPluginStreamBase( instance ), _job(0)
+    : NSPluginStreamBase( instance ), _job(nullptr)
 {
    _resumeTimer = new TQTimer( this );
    connect(_resumeTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(resume()));
@@ -1994,7 +1994,7 @@ void NSPluginStream::resume()
 void NSPluginStream::result(TDEIO::Job *job)
 {
    int err = job->error();
-   _job = 0;
+   _job = nullptr;
    finish( err!=0 || error() );
 }
 

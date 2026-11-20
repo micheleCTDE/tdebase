@@ -216,7 +216,7 @@ int main(int argc, char** argv)
    // trap X errors
    kdDebug(1430) << "1 - XSetErrorHandler" << endl;
    XSetErrorHandler(x_errhandler);
-   setvbuf( stderr, NULL, _IONBF, 0 );
+   setvbuf( stderr, nullptr, _IONBF, 0 );
 
    kdDebug(1430) << "2 - parseCommandLine" << endl;
    parseCommandLine(argc, argv);
@@ -253,7 +253,7 @@ int main(int argc, char** argv)
    DCOPClient *dcop = app.dcopClient();
    if (!dcop->attach())
    {
-      KMessageBox::error(NULL,
+      KMessageBox::error(nullptr,
                             i18n("There was an error connecting to the Desktop "
                                  "communications server. Please make sure that "
                                  "the 'dcopserver' process has been started, and "
@@ -263,7 +263,7 @@ int main(int argc, char** argv)
    }
 
    kdDebug(1430) << "6 - dcop->registerAs" << endl;
-   if (g_dcopId != 0)
+   if (g_dcopId)
       g_dcopId = dcop->registerAs( g_dcopId, false );
    else
       g_dcopId = dcop->registerAs("nspluginviewer");
@@ -272,7 +272,7 @@ int main(int argc, char** argv)
 
    // create dcop interface
    kdDebug(1430) << "7 - new NSPluginViewer" << endl;
-   NSPluginViewer *viewer = new NSPluginViewer( "viewer", 0 );
+   NSPluginViewer *viewer = new NSPluginViewer( "viewer", nullptr );
 
    // start main loop
 #if TQT_VERSION < 0x030100

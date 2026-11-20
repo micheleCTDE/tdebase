@@ -121,7 +121,7 @@ TQListViewItem* TopLevel::addGroupItem( TQListViewItem *parent, const TQString &
 {
   KServiceGroup::Ptr root = KServiceGroup::group( relPath );
   if( !root )
-		  return 0L;
+		  return nullptr;
   KServiceGroup::List list = root->entries();
 
   KServiceGroup::List::ConstIterator it;
@@ -156,7 +156,7 @@ TQListViewItem* TopLevel::addGroupItem( TQListViewItem *parent, const TQString &
     }
   }
 
-  return 0;
+  return nullptr;
 }
 
 void TopLevel::slotScan()
@@ -212,7 +212,7 @@ void TopLevel::slotScan()
       relPath = relPath.left( relPath.findRev( '/' ) + 1 );
       TQStringList dirList = TQStringList::split( '/', relPath );
 
-      TQListViewItem *dirItem = 0;
+      TQListViewItem *dirItem = nullptr;
       TQString tmpRelPath = TQString::null;
 
       TQStringList::Iterator tmpIt;

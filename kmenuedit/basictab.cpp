@@ -50,8 +50,8 @@
 BasicTab::BasicTab( TQWidget *parent, const char *name )
   : TQWidget(parent, name)
 {
-    _menuFolderInfo = 0;
-    _menuEntryInfo = 0;
+    _menuFolderInfo = nullptr;
+    _menuEntryInfo = nullptr;
 
     TQGridLayout *layout = new TQGridLayout(this, 6, 2,
                                           KDialog::marginHint(),
@@ -283,7 +283,7 @@ void BasicTab::setFolderInfo(MenuFolderInfo *folderInfo)
 {
     blockSignals(true);
     _menuFolderInfo = folderInfo;
-    _menuEntryInfo = 0;
+    _menuEntryInfo = nullptr;
 
     _nameEdit->setText(folderInfo->caption);
     _descriptionEdit->setText(folderInfo->genericname);
@@ -310,7 +310,7 @@ void BasicTab::setFolderInfo(MenuFolderInfo *folderInfo)
 void BasicTab::setEntryInfo(MenuEntryInfo *entryInfo)
 {
     blockSignals(true);
-    _menuFolderInfo = 0;
+    _menuFolderInfo = nullptr;
     _menuEntryInfo = entryInfo;
     
     if (!entryInfo)

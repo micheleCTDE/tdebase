@@ -33,12 +33,12 @@ static const char version[] = "0.7";
 
 static const TDECmdLineOptions options[] =
 {
-	{ "+[menu]", I18N_NOOP("Sub menu to pre-select"), 0 },
-	{ "+[menu-id]", I18N_NOOP("Menu entry to pre-select"), 0 },
+	{ "+[menu]", I18N_NOOP("Sub menu to pre-select"), nullptr },
+	{ "+[menu-id]", I18N_NOOP("Menu entry to pre-select"), nullptr },
 	TDECmdLineLastOption
 };
 
-static KMenuEdit *menuEdit = 0;
+static KMenuEdit *menuEdit = nullptr;
 
 class KMenuApplication : public TDEUniqueApplication
 {

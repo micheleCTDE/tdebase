@@ -31,7 +31,7 @@ class KFindLanguage;
 class KCountryPage : public KCountryPageDlg  {
 	TQ_OBJECT
 public:
-	KCountryPage(TQWidget *parent=0, const char *name=0);
+	KCountryPage(TQWidget *parent=nullptr, const char *name=nullptr);
 	~KCountryPage();
 
 	void loadCountryList(KLanguageButton *combo);

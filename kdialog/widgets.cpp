@@ -59,7 +59,7 @@ void Widgets::handleXGeometry(TQWidget * dlg)
 bool Widgets::inputBox(TQWidget *parent, const TQString& title, const TQString& text, const TQString& init, TQString &result)
 {
   bool ok;
-  TQString str = KInputDialog::text( title, text, init, &ok, parent, 0, 0, TQString::null );
+  TQString str = KInputDialog::text( title, text, init, &ok, parent, nullptr, nullptr, TQString::null );
   if ( ok )
     result = str;
   return ok;
@@ -84,7 +84,7 @@ bool Widgets::passwordBox(TQWidget *parent, const TQString& title, const TQStrin
 int Widgets::textBox(TQWidget *parent, int width, int height, const TQString& title, const TQString& file)
 {
 //  KTextBox dlg(parent, 0, true, width, height, file);
-  KDialogBase dlg( parent, 0, true, title, KDialogBase::Ok, KDialogBase::Ok );
+  KDialogBase dlg( parent, nullptr, true, title, KDialogBase::Ok, KDialogBase::Ok );
 
   tdeApp->setTopWidget( &dlg );
   KTextEdit *edit = new KTextEdit( dlg.makeVBoxMainWidget() );
@@ -117,7 +117,7 @@ int Widgets::textBox(TQWidget *parent, int width, int height, const TQString& ti
 int Widgets::textInputBox(TQWidget *parent, int width, int height, const TQString& title, const TQStringList& args, TQCString &result)
 {
 //  KTextBox dlg(parent, 0, true, width, height, file);
-  KDialogBase dlg( parent, 0, true, title, KDialogBase::Ok, KDialogBase::Ok );
+  KDialogBase dlg( parent, nullptr, true, title, KDialogBase::Ok, KDialogBase::Ok );
 
   tdeApp->setTopWidget( &dlg );
   TQVBox* vbox = dlg.makeVBoxMainWidget();
@@ -149,7 +149,7 @@ int Widgets::textInputBox(TQWidget *parent, int width, int height, const TQStrin
 bool Widgets::comboBox(TQWidget *parent, const TQString& title, const TQString& text, const TQStringList& args, 
 		       const TQString& defaultEntry, TQString &result)
 {
-  KDialogBase dlg( parent, 0, true, title, KDialogBase::Ok|KDialogBase::Cancel,
+  KDialogBase dlg( parent, nullptr, true, title, KDialogBase::Ok|KDialogBase::Cancel,
                    KDialogBase::Ok );
 
   tdeApp->setTopWidget( &dlg );

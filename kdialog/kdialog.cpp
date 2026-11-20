@@ -62,43 +62,43 @@ extern "C" { int XSetTransientForHint( Display *, unsigned long, unsigned long )
 
 static TDECmdLineOptions options[] =
 {
-    { "yesno <text>", I18N_NOOP("Question message box with yes/no buttons"), 0 },
-    { "yesnocancel <text>", I18N_NOOP("Question message box with yes/no/cancel buttons"), 0 },
-    { "warningyesno <text>", I18N_NOOP("Warning message box with yes/no buttons"), 0 },
-    { "warningcontinuecancel <text>", I18N_NOOP("Warning message box with continue/cancel buttons"), 0 },
-    { "warningyesnocancel <text>", I18N_NOOP("Warning message box with yes/no/cancel buttons"), 0 },
-    { "sorry <text>", I18N_NOOP("'Sorry' message box"), 0 },
-    { "error <text>", I18N_NOOP("'Error' message box"), 0 },
-    { "msgbox <text>", I18N_NOOP("Message Box dialog"), 0 },
-    { "inputbox <text> <init>", I18N_NOOP("Input Box dialog"), 0 },
-    { "password <text>", I18N_NOOP("Password dialog"), 0 },
-    { "textbox <file> [width] [height]", I18N_NOOP("Text Box dialog"), 0 },
-    { "textinputbox <text> <init> [width] [height]", I18N_NOOP("Text Input Box dialog"), 0 },
-    { "combobox <text> [tag item] [tag item] ...", I18N_NOOP("ComboBox dialog"), 0 },
-    { "menu <text> [tag item] [tag item] ...", I18N_NOOP("Menu dialog"), 0 },
-    { "checklist <text> [tag item status] ...", I18N_NOOP("Check List dialog"), 0 },
-    { "radiolist <text> [tag item status] ...", I18N_NOOP("Radio List dialog"), 0 },
-    { "passivepopup <text> <timeout>", I18N_NOOP("Passive Popup"), 0 },
-    { "getopenfilename [startDir] [filter]", I18N_NOOP("File dialog to open an existing file"), 0 },
-    { "getsavefilename [startDir] [filter]", I18N_NOOP("File dialog to save a file"), 0 },
-    { "getexistingdirectory [startDir]", I18N_NOOP("File dialog to select an existing directory"), 0 },
-    { "getopenurl [startDir] [filter]", I18N_NOOP("File dialog to open an existing URL"), 0 },
-    { "getsaveurl [startDir] [filter]", I18N_NOOP("File dialog to save a URL"), 0 },
-    { "geticon [group] [context]", I18N_NOOP("Icon chooser dialog"), 0 },
-    { "progressbar <text> [totalsteps]", I18N_NOOP("Progress bar dialog, returns a DCOP reference for communication"), 0},
+    { "yesno <text>", I18N_NOOP("Question message box with yes/no buttons"), nullptr },
+    { "yesnocancel <text>", I18N_NOOP("Question message box with yes/no/cancel buttons"), nullptr },
+    { "warningyesno <text>", I18N_NOOP("Warning message box with yes/no buttons"), nullptr },
+    { "warningcontinuecancel <text>", I18N_NOOP("Warning message box with continue/cancel buttons"), nullptr },
+    { "warningyesnocancel <text>", I18N_NOOP("Warning message box with yes/no/cancel buttons"), nullptr },
+    { "sorry <text>", I18N_NOOP("'Sorry' message box"), nullptr },
+    { "error <text>", I18N_NOOP("'Error' message box"), nullptr },
+    { "msgbox <text>", I18N_NOOP("Message Box dialog"), nullptr },
+    { "inputbox <text> <init>", I18N_NOOP("Input Box dialog"), nullptr },
+    { "password <text>", I18N_NOOP("Password dialog"), nullptr },
+    { "textbox <file> [width] [height]", I18N_NOOP("Text Box dialog"), nullptr },
+    { "textinputbox <text> <init> [width] [height]", I18N_NOOP("Text Input Box dialog"), nullptr },
+    { "combobox <text> [tag item] [tag item] ...", I18N_NOOP("ComboBox dialog"), nullptr },
+    { "menu <text> [tag item] [tag item] ...", I18N_NOOP("Menu dialog"), nullptr },
+    { "checklist <text> [tag item status] ...", I18N_NOOP("Check List dialog"), nullptr },
+    { "radiolist <text> [tag item status] ...", I18N_NOOP("Radio List dialog"), nullptr },
+    { "passivepopup <text> <timeout>", I18N_NOOP("Passive Popup"), nullptr },
+    { "getopenfilename [startDir] [filter]", I18N_NOOP("File dialog to open an existing file"), nullptr },
+    { "getsavefilename [startDir] [filter]", I18N_NOOP("File dialog to save a file"), nullptr },
+    { "getexistingdirectory [startDir]", I18N_NOOP("File dialog to select an existing directory"), nullptr },
+    { "getopenurl [startDir] [filter]", I18N_NOOP("File dialog to open an existing URL"), nullptr },
+    { "getsaveurl [startDir] [filter]", I18N_NOOP("File dialog to save a URL"), nullptr },
+    { "geticon [group] [context]", I18N_NOOP("Icon chooser dialog"), nullptr },
+    { "progressbar <text> [totalsteps]", I18N_NOOP("Progress bar dialog, returns a DCOP reference for communication"), nullptr},
 
     // TODO gauge stuff, reading values from stdin
 
-    { "title <text>", I18N_NOOP("Dialog title"), 0 },
-    { "default <text>", I18N_NOOP("Default entry to use for combobox and menu"), 0 },
-    { "multiple", I18N_NOOP("Allows the --getopenurl and --getopenfilename options to return multiple files"), 0 },
-    { "separate-output", I18N_NOOP("Return list items on separate lines (for checklist option and file open with --multiple)"), 0 },
-    { "print-winid", I18N_NOOP("Outputs the winId of each dialog"), 0 },
-    { "embed <winid>", I18N_NOOP("Makes the dialog transient for an X app specified by winid"), 0 },
-    { "attach <winid>", I18N_NOOP("Alias for --embed <winid>"), 0 },
-    { "dontagain <file:entry>", I18N_NOOP("Config file and option name for saving the \"dont-show/ask-again\" state"), 0 },
+    { "title <text>", I18N_NOOP("Dialog title"), nullptr },
+    { "default <text>", I18N_NOOP("Default entry to use for combobox and menu"), nullptr },
+    { "multiple", I18N_NOOP("Allows the --getopenurl and --getopenfilename options to return multiple files"), nullptr },
+    { "separate-output", I18N_NOOP("Return list items on separate lines (for checklist option and file open with --multiple)"), nullptr },
+    { "print-winid", I18N_NOOP("Outputs the winId of each dialog"), nullptr },
+    { "embed <winid>", I18N_NOOP("Makes the dialog transient for an X app specified by winid"), nullptr },
+    { "attach <winid>", I18N_NOOP("Alias for --embed <winid>"), nullptr },
+    { "dontagain <file:entry>", I18N_NOOP("Config file and option name for saving the \"dont-show/ask-again\" state"), nullptr },
 
-    { "+[arg]", I18N_NOOP("Arguments - depending on main option"), 0 },
+    { "+[arg]", I18N_NOOP("Arguments - depending on main option"), nullptr },
     TDECmdLineLastOption
 };
 
@@ -233,7 +233,7 @@ static int directCommand(TDECmdLineArgs *args)
 
     if ( !option.isEmpty() )
     {
-        TDEConfig* dontagaincfg = NULL;
+        TDEConfig* dontagaincfg = nullptr;
         // --dontagain
         TQString dontagain; // TQString::null
         if (args->isSet("dontagain"))
@@ -260,10 +260,10 @@ static int directCommand(TDECmdLineArgs *args)
 
         if ( type == KMessageBox::WarningContinueCancel ) {
             /* TODO configurable button texts*/
-            ret = KMessageBox::messageBox( 0, type, text, title, KStdGuiItem::cont(),
+            ret = KMessageBox::messageBox( nullptr, type, text, title, KStdGuiItem::cont(),
                 KStdGuiItem::no(), dontagain );
         } else {
-            ret = KMessageBox::messageBox( 0, type, text, title /*, TODO configurable button texts*/,
+            ret = KMessageBox::messageBox( nullptr, type, text, title /*, TODO configurable button texts*/,
                 KStdGuiItem::yes(), KStdGuiItem::no(), dontagain );
         }
         delete dontagaincfg;
@@ -282,7 +282,7 @@ static int directCommand(TDECmdLineArgs *args)
       if (args->count() > 0)
           init = TQString::fromLocal8Bit(args->arg(0));
 
-      bool retcode = Widgets::inputBox(0, title, TQString::fromLocal8Bit(args->getOption("inputbox")), init, result);
+      bool retcode = Widgets::inputBox(nullptr, title, TQString::fromLocal8Bit(args->getOption("inputbox")), init, result);
       cout << result.local8Bit().data() << endl;
       return retcode ? 0 : 1;
     }
@@ -292,7 +292,7 @@ static int directCommand(TDECmdLineArgs *args)
     if (args->isSet("password"))
     {
       TQString result;
-      bool retcode = Widgets::passwordBox(0, title, TQString::fromLocal8Bit(args->getOption("password")), result);
+      bool retcode = Widgets::passwordBox(nullptr, title, TQString::fromLocal8Bit(args->getOption("password")), result);
       cout << result.local8Bit().data() << endl;
       return retcode ? 0 : 1;
     }
@@ -308,9 +308,9 @@ static int directCommand(TDECmdLineArgs *args)
 	KPassivePopup *popup = KPassivePopup::message( KPassivePopup::Balloon, // style
 						       title,
 						       TQString::fromLocal8Bit( args->getOption("passivepopup") ),
-						       0, // icon
-						       (TQWidget*)0UL, // parent
-						       0, // name
+						       nullptr, // icon
+						       (TQWidget*)nullptr, // parent
+						       nullptr, // name
 						       duration );
 	TQTimer *timer = new TQTimer();
 	TQObject::connect( timer, TQ_SIGNAL( timeout() ), tdeApp, TQ_SLOT( quit() ) );
@@ -344,7 +344,7 @@ static int directCommand(TDECmdLineArgs *args)
             h = TQString::fromLocal8Bit(args->arg(1)).toInt();
         }
 
-        return Widgets::textBox(0, w, h, title, TQString::fromLocal8Bit(args->getOption("textbox")));
+        return Widgets::textBox(nullptr, w, h, title, TQString::fromLocal8Bit(args->getOption("textbox")));
     }
 
     // --textinputbox file [width] [height]
@@ -367,7 +367,7 @@ static int directCommand(TDECmdLineArgs *args)
       }
 
       TQCString result;
-      int ret = Widgets::textInputBox(0, w, h, title, list, result);
+      int ret = Widgets::textInputBox(nullptr, w, h, title, list, result);
       cout << result.data() << endl;
       return ret;
     }
@@ -384,7 +384,7 @@ static int directCommand(TDECmdLineArgs *args)
 	        defaultEntry = args->getOption("default");
 	    }
             TQString result;
-	    bool retcode = Widgets::comboBox(0, title, text, list, defaultEntry, result);
+	    bool retcode = Widgets::comboBox(nullptr, title, text, list, defaultEntry, result);
             cout << result.local8Bit().data() << endl;
             return retcode ? 0 : 1;
         }
@@ -403,7 +403,7 @@ static int directCommand(TDECmdLineArgs *args)
 	        defaultEntry = args->getOption("default");
 	    }
             TQString result;
-            bool retcode = Widgets::listBox(0, title, text, list, defaultEntry, result);
+            bool retcode = Widgets::listBox(nullptr, title, text, list, defaultEntry, result);
             if (1 == retcode) { // OK was selected
 	        cout << result.local8Bit().data() << endl;
 	    }
@@ -423,7 +423,7 @@ static int directCommand(TDECmdLineArgs *args)
             TQString text = TQString::fromLocal8Bit(args->getOption("checklist"));
             TQStringList result;
 
-            bool retcode = Widgets::checkList(0, title, text, list, separateOutput, result);
+            bool retcode = Widgets::checkList(nullptr, title, text, list, separateOutput, result);
 
             unsigned int i;
             for (i=0; i<result.count(); i++)
@@ -445,7 +445,7 @@ static int directCommand(TDECmdLineArgs *args)
 
             TQString text = TQString::fromLocal8Bit(args->getOption("radiolist"));
             TQString result;
-            bool retcode = Widgets::radioBox(0, title, text, list, result);
+            bool retcode = Widgets::radioBox(nullptr, title, text, list, result);
             cout << result.local8Bit().data() << endl;
             exit( retcode ? 0 : 1 );
         }
@@ -460,7 +460,7 @@ static int directCommand(TDECmdLineArgs *args)
         if (args->count() >= 1)  {
             filter = TQString::fromLocal8Bit(args->arg(0));
         }
-	KFileDialog dlg(startDir, filter, 0, "filedialog", true);
+	KFileDialog dlg(startDir, filter, nullptr, "filedialog", true);
 	dlg.setOperationMode( KFileDialog::Opening );
 
 	if (args->isSet("multiple")) {
@@ -505,7 +505,7 @@ static int directCommand(TDECmdLineArgs *args)
         }
 	// copied from KFileDialog::getSaveFileName(), so we can add geometry
 	bool specialDir = ( startDir.at(0) == ':' );
-	KFileDialog dlg( specialDir ? startDir : TQString::null, filter, 0, "filedialog", true );
+	KFileDialog dlg( specialDir ? startDir : TQString::null, filter, nullptr, "filedialog", true );
 	if ( !specialDir )
 	    dlg.setSelection( startDir );
 	dlg.setOperationMode( KFileDialog::Saving );
@@ -542,7 +542,7 @@ static int directCommand(TDECmdLineArgs *args)
 							   title, true, true);
 #else
 	KURL url;
-	KDirSelectDialog myDialog( startDir, true, 0,
+	KDirSelectDialog myDialog( startDir, true, nullptr,
 				   "kdirselect dialog", true );
 
 	tdeApp->setTopWidget( &myDialog );
@@ -572,7 +572,7 @@ static int directCommand(TDECmdLineArgs *args)
         if (args->count() >= 1)  {
             filter = TQString::fromLocal8Bit(args->arg(0));
         }
-	KFileDialog dlg(startDir, filter, 0, "filedialog", true);
+	KFileDialog dlg(startDir, filter, nullptr, "filedialog", true);
 	dlg.setOperationMode( KFileDialog::Opening );
 
 	if (args->isSet("multiple")) {
@@ -648,7 +648,7 @@ static int directCommand(TDECmdLineArgs *args)
         else if ( contextStr == TQString::fromLatin1( "Status" ) )
             context = TDEIcon::StatusIcon;
 
-	TDEIconDialog dlg(0, "icon dialog");
+	TDEIconDialog dlg(nullptr, "icon dialog");
 	tdeApp->setTopWidget( &dlg );
 	dlg.setup( group, context);
 	if (!title.isNull())
@@ -678,7 +678,7 @@ static int directCommand(TDECmdLineArgs *args)
        if (args->count() == 1)
            totalsteps = TQString::fromLocal8Bit(args->arg(0)).toInt();
 
-       return Widgets::progressBar(0, title, text, totalsteps) ? 1 : 0;
+       return Widgets::progressBar(nullptr, title, text, totalsteps) ? 1 : 0;
     }
 
     TDECmdLineArgs::usage();
@@ -693,12 +693,12 @@ int main(int argc, char *argv[])
 			TDEAboutData::License_GPL,
                         "(C) 2000, Nick Thompson");
   aboutData.addAuthor("David Faure", I18N_NOOP("Current maintainer"),"faure@kde.org");
-  aboutData.addAuthor("Brad Hards", 0, "bradh@frogmouth.net");
-  aboutData.addAuthor("Nick Thompson",0, 0/*"nickthompson@lucent.com" bounces*/);
-  aboutData.addAuthor("Matthias Hölzer",0,"hoelzer@kde.org");
-  aboutData.addAuthor("David Gümbel",0,"david.guembel@gmx.net");
-  aboutData.addAuthor("Richard Moore",0,"rich@kde.org");
-  aboutData.addAuthor("Dawit Alemayehu",0,"adawit@kde.org");
+  aboutData.addAuthor("Brad Hards", nullptr, "bradh@frogmouth.net");
+  aboutData.addAuthor("Nick Thompson",nullptr, nullptr/*"nickthompson@lucent.com" bounces*/);
+  aboutData.addAuthor("Matthias Hölzer",nullptr,"hoelzer@kde.org");
+  aboutData.addAuthor("David Gümbel",nullptr,"david.guembel@gmx.net");
+  aboutData.addAuthor("Richard Moore",nullptr,"rich@kde.org");
+  aboutData.addAuthor("Dawit Alemayehu",nullptr,"adawit@kde.org");
 
   TDECmdLineArgs::init(argc, argv, &aboutData);
   TDECmdLineArgs::addCmdLineOptions( options ); // Add our own options.

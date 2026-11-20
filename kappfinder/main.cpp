@@ -27,7 +27,7 @@
 static const char description[] = I18N_NOOP( "TDE's application finder" );
 
 static TDECmdLineOptions options[] = {
-  { "dir <dir>", I18N_NOOP( "Install .desktop files into directory <dir>" ), 0 },
+  { "dir <dir>", I18N_NOOP( "Install .desktop files into directory <dir>" ), nullptr },
   TDECmdLineLastOption
 };
 
@@ -36,8 +36,8 @@ int main( int argc, char *argv[] )
   TDEAboutData aboutData( "kappfinder", I18N_NOOP( "KAppfinder" ),
                         "1.0", description, TDEAboutData::License_GPL,
                         "(c) 1998-2000, Matthias Hoelzer-Kluepfel" );
-  aboutData.addAuthor( "Matthias Hoelzer-Kluepfel", 0, "hoelzer@kde.org" );
-  aboutData.addAuthor( "Tobias Koenig", 0, "tokoe@kde.org" );
+  aboutData.addAuthor( "Matthias Hoelzer-Kluepfel", nullptr, "hoelzer@kde.org" );
+  aboutData.addAuthor( "Tobias Koenig", nullptr, "tokoe@kde.org" );
 
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options );

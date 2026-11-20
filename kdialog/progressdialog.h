@@ -27,7 +27,7 @@ class ProgressDialog : public KProgressDialog, virtual public ProgressDialogIfac
     TQ_OBJECT
 
     public:
-      ProgressDialog(TQWidget* parent = 0, const TQString& caption = TQString::null, const TQString& text = TQString::null, int totalSteps = 100);
+      ProgressDialog(TQWidget* parent = nullptr, const TQString& caption = TQString::null, const TQString& text = TQString::null, int totalSteps = 100);
       
       void setTotalSteps( int );
       int totalSteps() const;

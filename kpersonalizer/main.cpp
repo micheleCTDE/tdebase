@@ -28,8 +28,8 @@ static const char description[] = I18N_NOOP("KPersonalizer");
 
 static TDECmdLineOptions options[] =
 {
-	{ "r", I18N_NOOP("Personalizer is restarted by itself"), 0 },
-	{ "before-session", I18N_NOOP("Personalizer is running before Trinity session"), 0 },
+	{ "r", I18N_NOOP("Personalizer is restarted by itself"), nullptr },
+	{ "before-session", I18N_NOOP("Personalizer is running before Trinity session"), nullptr },
         TDECmdLineLastOption
 };
 
@@ -37,11 +37,11 @@ int main(int argc, char *argv[])
 {
 	TDEAboutData aboutData( "kpersonalizer", I18N_NOOP("KPersonalizer"),
 		VERSION, description, TDEAboutData::License_GPL,
-		"(c) 2001, Ralf Nolden", 0, 0, "nolden@kde.org");
-	aboutData.addAuthor("Ralf Nolden",0, "nolden@kde.org");
-	aboutData.addAuthor("Carsten Wolff",0, "wolff@kde.org");
-	aboutData.addAuthor("qwertz",0, "kraftw@gmx.de");
-	aboutData.addAuthor("Bernhard Rosenkraenzer", 0, "bero@redhat.com");
+		"(c) 2001, Ralf Nolden", nullptr, nullptr, "nolden@kde.org");
+	aboutData.addAuthor("Ralf Nolden",nullptr, "nolden@kde.org");
+	aboutData.addAuthor("Carsten Wolff",nullptr, "wolff@kde.org");
+	aboutData.addAuthor("qwertz",nullptr, "kraftw@gmx.de");
+	aboutData.addAuthor("Bernhard Rosenkraenzer", nullptr, "bero@redhat.com");
 	TDECmdLineArgs::init( argc, argv, &aboutData );
 	TDECmdLineArgs::addCmdLineOptions( options ); // Add our own options.
 

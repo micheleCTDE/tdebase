@@ -41,7 +41,7 @@ bool KHotKeys::init()
 {
     khotkeys_inited = true;
     KLibrary* lib = KLibLoader::self()->library( "kcm_khotkeys.la" );
-    if( lib == NULL ) return false;
+    if( !lib ) return false;
 
     khotkeys_init_2 = ( void (*)(void)) ( lib->symbol( "khotkeys_init" ));
     khotkeys_cleanup_2 = ( void (*)(void)) ( lib->symbol( "khotkeys_cleanup" ));
@@ -143,6 +143,6 @@ KService::Ptr KHotKeys::findMenuEntry( const TQString &shortcut_P )
     if( !khotkeys_inited )
         init();
     if (!khotkeys_find_menu_entry_2)
-        return 0;
+        return nullptr;
     return khotkeys_find_menu_entry_2(shortcut_P);
 }

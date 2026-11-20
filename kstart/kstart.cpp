@@ -56,7 +56,7 @@ KStart::KStart()
     else {
         // connect to window add to get the NEW windows
         connect(twinmodule, TQ_SIGNAL(windowAdded(WId)), TQ_SLOT(windowAdded(WId)));
-        if (windowtitle != 0)
+        if (windowtitle)
     	    twinmodule->doNotManage( windowtitle );
     }
     // propagate the app startup notification info to the started app
@@ -82,14 +82,14 @@ KStart::KStart()
 void KStart::sendRule() {
     KXMessages msg;
     TQCString message;
-    if( windowtitle != 0 )
+    if( windowtitle )
         message += "title=" + windowtitle + "\ntitlematch=3\n"; // 3 = regexp match
-    if( windowclass != 0 )
+    if( windowclass )
         message += "wmclass=" + windowclass + "\nwmclassmatch=1\n" // 1 = exact match
             + "wmclasscomplete="
             // if windowclass contains a space (i.e. 2 words, use whole WM_CLASS)
             + ( windowclass.contains( ' ' ) ? "true" : "false" ) + "\n";
-    if( (windowtitle != 0) || (windowclass != 0) ) {
+    if (windowtitle || windowclass) {
         // always ignore these window types
         message += "types=" + TQCString().setNum( -1U &
             ~( NET::TopMenuMask | NET::ToolbarMask | NET::DesktopMask | NET::SplashMask | NET::MenuMask )) + "\n";
@@ -143,13 +143,13 @@ void KStart::windowAdded(WId w){
         || info.windowType( SUPPORTED_WINDOW_TYPES_MASK ) == NET::Desktop )
         return;
 
-    if ( windowtitle != 0 ) {
+    if ( windowtitle ) {
 	TQString title = info.name().lower();
 	TQRegExp r( windowtitle.lower());
 	if (r.match(title) == -1)
 	    return; // no match
     }
-    if ( windowclass != 0 ) {
+    if ( windowclass ) {
         XClassHint hint;
         if( !XGetClassHint( tqt_xdisplay(), w, &hint ))
             return;
@@ -161,7 +161,7 @@ void KStart::windowAdded(WId w){
         if( cls != windowclass )
             return;
     }
-    if( (windowtitle == 0) && (windowclass == 0) ) {
+    if (!windowtitle && !windowclass) {
         // accept only "normal" windows
         if( info.windowType( SUPPORTED_WINDOW_TYPES_MASK ) != NET::Unknown
             && info.windowType( SUPPORTED_WINDOW_TYPES_MASK ) != NET::Normal
@@ -252,34 +252,34 @@ void KStart::applyStyle(WId w ) {
 // David, 05/03/2000
 static TDECmdLineOptions options[] =
 {
-  { "!+command", I18N_NOOP("Command to execute"), 0 },
+  { "!+command", I18N_NOOP("Command to execute"), nullptr },
   // "!" means: all options after command are treated as arguments to the command
-  { "window <regexp>", I18N_NOOP("A regular expression matching the window title"), 0 },
+  { "window <regexp>", I18N_NOOP("A regular expression matching the window title"), nullptr },
   { "windowclass <class>", I18N_NOOP("A string matching the window class (WM_CLASS property)\n"
                   "The window class can be found out by running\n"
                   "'xprop | grep WM_CLASS' and clicking on a window\n"
                   "(use either both parts separated by a space or only the right part).\n"
                   "NOTE: If you specify neither window title nor window class,\n"
                   "then the very first window to appear will be taken;\n"
-                  "omitting both options is NOT recommended."), 0 },
-  { "desktop <number>", I18N_NOOP("Desktop on which to make the window appear"), 0 },
-  { "currentdesktop", I18N_NOOP("Make the window appear on the desktop that was active\nwhen starting the application"), 0 },
-  { "alldesktops", I18N_NOOP("Make the window appear on all desktops"), 0 },
-  { "iconify", I18N_NOOP("Iconify the window"), 0 },
-  { "maximize", I18N_NOOP("Maximize the window"), 0 },
-  { "maximize-vertically", I18N_NOOP("Maximize the window vertically"), 0 },
-  { "maximize-horizontally", I18N_NOOP("Maximize the window horizontally"), 0 },
-  { "fullscreen", I18N_NOOP("Show window fullscreen"), 0 },
-  { "type <type>", I18N_NOOP("The window type: Normal, Desktop, Dock, Tool, \nMenu, Dialog, TopMenu or Override"), 0 },
+                  "omitting both options is NOT recommended."), nullptr },
+  { "desktop <number>", I18N_NOOP("Desktop on which to make the window appear"), nullptr },
+  { "currentdesktop", I18N_NOOP("Make the window appear on the desktop that was active\nwhen starting the application"), nullptr },
+  { "alldesktops", I18N_NOOP("Make the window appear on all desktops"), nullptr },
+  { "iconify", I18N_NOOP("Iconify the window"), nullptr },
+  { "maximize", I18N_NOOP("Maximize the window"), nullptr },
+  { "maximize-vertically", I18N_NOOP("Maximize the window vertically"), nullptr },
+  { "maximize-horizontally", I18N_NOOP("Maximize the window horizontally"), nullptr },
+  { "fullscreen", I18N_NOOP("Show window fullscreen"), nullptr },
+  { "type <type>", I18N_NOOP("The window type: Normal, Desktop, Dock, Tool, \nMenu, Dialog, TopMenu or Override"), nullptr },
   { "activate", I18N_NOOP("Jump to the window even if it is started on a \n"
-                          "different virtual desktop"), 0 },
-  { "ontop", 0, 0 },
-  { "keepabove", I18N_NOOP("Try to keep the window above other windows"), 0 },
-  { "onbottom", 0, 0 },
-  { "keepbelow", I18N_NOOP("Try to keep the window below other windows"), 0 },
-  { "skiptaskbar", I18N_NOOP("The window does not get an entry in the taskbar"), 0 },
-  { "skippager", I18N_NOOP("The window does not get an entry on the pager"), 0 },
-  { "tosystray", I18N_NOOP("The window is sent to the system tray in Kicker"), 0 },
+                          "different virtual desktop"), nullptr },
+  { "ontop", nullptr, nullptr },
+  { "keepabove", I18N_NOOP("Try to keep the window above other windows"), nullptr },
+  { "onbottom", nullptr, nullptr },
+  { "keepbelow", I18N_NOOP("Try to keep the window below other windows"), nullptr },
+  { "skiptaskbar", I18N_NOOP("The window does not get an entry in the taskbar"), nullptr },
+  { "skippager", I18N_NOOP("The window does not get an entry on the pager"), nullptr },
+  { "tosystray", I18N_NOOP("The window is sent to the system tray in Kicker"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -294,9 +294,9 @@ int main( int argc, char *argv[] )
       TDEAboutData::License_GPL,
        "(C) 1997-2000 Matthias Ettrich (ettrich@kde.org)" );
 
-  aboutData.addAuthor( "Matthias Ettrich", 0, "ettrich@kde.org" );
-  aboutData.addAuthor( "David Faure", 0, "faure@kde.org" );
-  aboutData.addAuthor( "Richard J. Moore", 0, "rich@kde.org" );
+  aboutData.addAuthor( "Matthias Ettrich", nullptr, "ettrich@kde.org" );
+  aboutData.addAuthor( "David Faure", nullptr, "faure@kde.org" );
+  aboutData.addAuthor( "Richard J. Moore", nullptr, "rich@kde.org" );
 
   TDECmdLineArgs::init( argc, argv, &aboutData );
 
@@ -322,7 +322,7 @@ int main( int argc, char *argv[] )
 
   windowtitle = args->getOption( "window" );
   windowclass = args->getOption( "windowclass" );
-  if( windowclass != 0 )
+  if( windowclass )
       windowclass = windowclass.lower();
   
   if( windowtitle.isEmpty() && windowclass.isEmpty())

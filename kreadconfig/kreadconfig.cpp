@@ -34,11 +34,11 @@
 
 static TDECmdLineOptions options[] =
 {
-	{ "file <file>", I18N_NOOP("Use <file> instead of global config"), 0 },
+	{ "file <file>", I18N_NOOP("Use <file> instead of global config"), nullptr },
 	{ "group <group>", I18N_NOOP("Group to look in"), "TDE" },
-        { "key <key>", I18N_NOOP("Key to look for"), 0 },
-        { "default <default>", I18N_NOOP("Default value"), 0 },
-	{ "type <type>", I18N_NOOP("Type of variable"), 0 },
+        { "key <key>", I18N_NOOP("Key to look for"), nullptr },
+        { "default <default>", I18N_NOOP("Default value"), nullptr },
+	{ "type <type>", I18N_NOOP("Type of variable"), nullptr },
         TDECmdLineLastOption
 };
 int main(int argc, char **argv)
@@ -48,7 +48,7 @@ int main(int argc, char **argv)
 		I18N_NOOP("Read TDEConfig entries - for use in shell scripts"),
 		TDEAboutData::License_GPL,
 		"(c) 2001 Red Hat, Inc.");
-	aboutData.addAuthor("Bernhard Rosenkraenzer", 0, "bero@redhat.com");
+	aboutData.addAuthor("Bernhard Rosenkraenzer", nullptr, "bero@redhat.com");
 	TDECmdLineArgs::init(argc, argv, &aboutData);
 	TDECmdLineArgs::addCmdLineOptions(options);
 	TDECmdLineArgs *args=TDECmdLineArgs::parsedArgs();

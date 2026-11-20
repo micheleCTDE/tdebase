@@ -30,10 +30,10 @@
 // MenuFolderInfo
 //
 
-static TQStringList *s_allShortcuts = 0;
-static TQStringList *s_newShortcuts = 0;
-static TQStringList *s_freeShortcuts = 0;
-static TQStringList *s_deletedApps = 0;
+static TQStringList *s_allShortcuts = nullptr;
+static TQStringList *s_newShortcuts = nullptr;
+static TQStringList *s_freeShortcuts = nullptr;
+static TQStringList *s_deletedApps = nullptr;
 
 // Add separator
 void MenuFolderInfo::add(MenuSeparatorInfo *info, bool initial)
@@ -186,14 +186,14 @@ void MenuFolderInfo::save(MenuFile *menuFile)
          KHotKeys::menuEntryDeleted(*it);
       }
       delete s_deletedApps;
-      s_deletedApps = 0;
+      s_deletedApps = nullptr;
    }
 
    if (dirty)
    {
       TQString local = TDEDesktopFile::locateLocal(directoryFile);
 
-      TDEConfig *df = 0;
+      TDEConfig *df = nullptr;
       if (directoryFile != local)
       {
          TDEConfig orig(directoryFile, true, false, "apps");
@@ -274,7 +274,7 @@ KService::Ptr MenuFolderInfo::findServiceShortcut(const TDEShortcut&cut)
       if (entryInfo->shortCut == cut)
          return entryInfo->service;
    }
-   return 0;
+   return nullptr;
 }
 
 void MenuFolderInfo::setInUse(bool inUse)

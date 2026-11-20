@@ -29,7 +29,7 @@ class TDEListBoxDialog : public KDialogBase
 
 public:
 
-  TDEListBoxDialog(TQString text, TQWidget *parent=0);
+  TDEListBoxDialog(TQString text, TQWidget *parent=nullptr);
   ~TDEListBoxDialog() {};
 
   TQListBox &getTable() { return *table; };

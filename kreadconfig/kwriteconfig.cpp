@@ -16,11 +16,11 @@
 
 static TDECmdLineOptions options[] =
 {
-	{ "file <file>", I18N_NOOP("Use <file> instead of global config"), 0 },
+	{ "file <file>", I18N_NOOP("Use <file> instead of global config"), nullptr },
 	{ "group <group>", I18N_NOOP("Group to look in"), "TDE" },
-        { "key <key>", I18N_NOOP("Key to look for"), 0 },
-	{ "type <type>", I18N_NOOP("Type of variable. Use \"bool\" for a boolean, otherwise it is treated as a string"), 0 },
-	{ "+value", I18N_NOOP( "The value to write. Mandatory, on a shell use '' for empty" ), 0 },
+        { "key <key>", I18N_NOOP("Key to look for"), nullptr },
+	{ "type <type>", I18N_NOOP("Type of variable. Use \"bool\" for a boolean, otherwise it is treated as a string"), nullptr },
+	{ "+value", I18N_NOOP( "The value to write. Mandatory, on a shell use '' for empty" ), nullptr },
         TDECmdLineLastOption
 };
 int main(int argc, char **argv)
@@ -30,7 +30,7 @@ int main(int argc, char **argv)
 		I18N_NOOP("Write TDEConfig entries - for use in shell scripts"),
 		TDEAboutData::License_GPL,
 		"(c) 2001 Red Hat, Inc. & Lu�s Pedro Coelho");
-	aboutData.addAuthor("Lu�s Pedro Coelho", 0, "luis_pedro@netcabo.pt");
+	aboutData.addAuthor("Lu�s Pedro Coelho", nullptr, "luis_pedro@netcabo.pt");
 	aboutData.addAuthor("Bernhard Rosenkraenzer", "Wrote kreadconfig on which this is based", "bero@redhat.com");
 	TDECmdLineArgs::init(argc, argv, &aboutData);
 	TDECmdLineArgs::addCmdLineOptions(options);

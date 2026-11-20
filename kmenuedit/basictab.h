@@ -43,7 +43,7 @@ class BasicTab : public TQWidget
     TQ_OBJECT
 
 public:
-    BasicTab( TQWidget *parent=0, const char *name=0 );
+    BasicTab( TQWidget *parent=nullptr, const char *name=nullptr );
 
     void apply();
 signals:

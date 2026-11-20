@@ -27,7 +27,7 @@
 #include "tdelocale.h"
 
 TDEListBoxDialog::TDEListBoxDialog(TQString text, TQWidget *parent)
-    : KDialogBase( parent, 0, true, TQString::null, Ok|Cancel, Ok, true )
+    : KDialogBase( parent, nullptr, true, TQString::null, Ok|Cancel, Ok, true )
 {
   TQVBox *page = makeVBoxMainWidget();
 

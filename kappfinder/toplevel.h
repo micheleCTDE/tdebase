@@ -38,7 +38,7 @@ class TopLevel : public KDialog
   TQ_OBJECT
 
   public:
-    TopLevel( const TQString &destDir, TQWidget *parent = 0, const char *name = 0 );
+    TopLevel( const TQString &destDir, TQWidget *parent = nullptr, const char *name = nullptr );
     ~TopLevel();
 
   public slots:

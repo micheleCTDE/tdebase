@@ -81,7 +81,7 @@ TDEStylePage::TDEStylePage(TQWidget *parent, const char *name ) : TDEStylePageDl
 	// Note: if the default is changed here it needs to be changed in tdebase/twin/plugins.cpp
 	//       and tdebase/twin/kcmtwin/twindecoration/twindecoration.cpp as well.
 	defaultKWinStyle = TQPixmap::defaultDepth() > 8 ? "twin_plastik" : "twin_quartz";
-	appliedStyle = NULL;
+	appliedStyle = nullptr;
 
 	getAvailability();
 	getUserDefaults();
@@ -117,7 +117,7 @@ void TDEStylePage::saveStyle(bool curSettings){
 void TDEStylePage::saveKWin(bool curSettings){
 	TQString twin = origKWinStyle;
 	if(curSettings) {
-		TDEDesktopFile* kdf = 0L;
+		TDEDesktopFile* kdf = nullptr;
 		TDEStandardDirs* kstd = TDEGlobal::dirs();
 		if (cde->isSelected() && twin_cde_exist)
 			kdf = new TDEDesktopFile(kstd->findResource("data", "twin/cde.desktop"));
@@ -234,9 +234,9 @@ void TDEStylePage::saveIcons(bool curSettings) {
 	TDEGlobal::config()->setGroup("Icons");
 	TDEGlobal::config()->writeEntry("Theme", theme, true, true);
 	TDEIconTheme icontheme(theme);
-	const char * const groups[] = { "Desktop", "Toolbar", "MainToolbar", "Small", 0L };
+	const char * const groups[] = { "Desktop", "Toolbar", "MainToolbar", "Small", nullptr };
 	for (TDEIcon::Group i=TDEIcon::FirstGroup; i<TDEIcon::LastGroup; i++) {
-		if (groups[i] == 0L)
+		if (!groups[i])
 			break;
 		TDEGlobal::config()->setGroup(TQString::fromLatin1(groups[i]) + "Icons");
 		TDEGlobal::config()->writeEntry("Size", icontheme.defaultSize(i));
@@ -558,7 +558,7 @@ void TDEStylePage::setStyleRecursive(TQWidget* w, TQPalette &palette, TQStyle* s
 	// Apply the style to each child widget.
 	TQPtrListIterator<TQObject> childit(children);
 	TQObject *child;
-	while ((child = childit.current()) != 0) {
+	while ((child = childit.current()) != nullptr) {
 		++childit;
 		if (child->isWidgetType())
 			setStyleRecursive((TQWidget *) child, palette, s);

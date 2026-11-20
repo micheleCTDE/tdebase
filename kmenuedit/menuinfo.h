@@ -142,9 +142,9 @@ public:
 class MenuEntryInfo : public MenuInfo
 {
 public:
-    MenuEntryInfo(const KService::Ptr &_service, TDEDesktopFile *_df = 0) 
+    MenuEntryInfo(const KService::Ptr &_service, TDEDesktopFile *_df = nullptr)
      : service(_service), df(_df), 
-       shortcutLoaded(false), shortcutDirty(false), dirty(_df != 0), hidden(false)
+       shortcutLoaded(false), shortcutDirty(false), dirty(_df != nullptr), hidden(false)
     {
        caption = service->name();
        description = service->genericName();

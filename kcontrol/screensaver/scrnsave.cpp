@@ -74,12 +74,12 @@ static TQString findExe(const TQString &exe) {
 KScreenSaver::KScreenSaver(TQWidget *parent, const char *name, const TQStringList&)
     : TDECModule(KSSFactory::instance(), parent, name)
 {
-    mSetupProc = 0;
-    mPreviewProc = 0;
-    mTestWin = 0;
-    mTestProc = 0;
+    mSetupProc = nullptr;
+    mPreviewProc = nullptr;
+    mTestWin = nullptr;
+    mTestProc = nullptr;
     mPrevSelected = -2;
-    mMonitor = 0;
+    mMonitor = nullptr;
     mTesting = false;
 
     struct stat st;
@@ -313,11 +313,11 @@ KScreenSaver::KScreenSaver(TQWidget *parent, const char *name, const TQStringLis
 
     TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcmscreensaver"), I18N_NOOP("TDE Screen Saver Control Module"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   I18N_NOOP("(c) 1997-2002 Martin R. Jones\n"
                   "(c) 2003-2004 Chris Howells"));
-    about->addAuthor("Chris Howells", 0, "howells@kde.org");
-    about->addAuthor("Martin R. Jones", 0, "jones@kde.org");
+    about->addAuthor("Chris Howells", nullptr, "howells@kde.org");
+    about->addAuthor("Martin R. Jones", nullptr, "jones@kde.org");
 
     setAboutData( about );
 
@@ -363,7 +363,7 @@ KScreenSaver::~KScreenSaver()
         {
             int pid = mPreviewProc->pid();
             mPreviewProc->kill( );
-            waitpid(pid, (int *) 0,0);
+            waitpid(pid, (int *) nullptr,0);
         }
         delete mPreviewProc;
     }
@@ -390,8 +390,8 @@ void KScreenSaver::load( bool useDefaults )
 //if no saver was selected, the "Reset" and the "Enable screensaver", it is only called when starting and when pressing reset, aleXXX
 //    mSelected = -1;
     int i = 0;
-    TQListViewItem *selectedItem = 0;
-    for (SaverConfig* saver = mSaverList.first(); saver != 0; saver = mSaverList.next()) {
+    TQListViewItem *selectedItem = nullptr;
+    for (SaverConfig* saver = mSaverList.first(); saver; saver = mSaverList.next()) {
         if (saver->file() == mSaver)
         {
             selectedItem = mSaverListView->findItem ( saver->name(), 0 );
@@ -560,7 +560,7 @@ void KScreenSaver::findSavers()
     }
 
     if ( (unsigned)mNumLoaded == mSaverFileList.count() ) {
-        TQListViewItem *selectedItem = 0;
+        TQListViewItem *selectedItem = nullptr;
         int categoryCount = 0;
         int indx = 0;
 
@@ -570,7 +570,7 @@ void KScreenSaver::findSavers()
 
         mSelected = -1;
         mSaverListView->clear();
-        for ( SaverConfig *s = mSaverList.first(); s != 0; s = mSaverList.next())
+        for ( SaverConfig *s = mSaverList.first(); s; s = mSaverList.next())
         {
             TQListViewItem *item;
             if (s->category().isEmpty())
@@ -751,7 +751,7 @@ void KScreenSaver::slotScreenSaver(TQListViewItem *item)
       return;
 
     int i = 0, indx = -1;
-    for (SaverConfig* saver = mSaverList.first(); saver != 0; saver = mSaverList.next()) {
+    for (SaverConfig* saver = mSaverList.first(); saver; saver = mSaverList.next()) {
         if ( item->parent() )
         {
             if (  item->parent()->text( 0 ) == saver->category() && saver->name() == item->text (0))

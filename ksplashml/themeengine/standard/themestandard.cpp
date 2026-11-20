@@ -31,7 +31,7 @@
 #include "wndstatus.h"
 
 ThemeStandard::ThemeStandard( TQWidget *parent, const char *name, const TQStringList &args )
-  :ThemeEngine( parent, name, args ), mIcon(0L), mPrevIcon(0L), mIconCount(0), mStdIconWidth(-1),
+  :ThemeEngine( parent, name, args ), mIcon(nullptr), mPrevIcon(nullptr), mIconCount(0), mStdIconWidth(-1),
   mIconPos(WndIcon::HBottomLeft), mSbAtTop(false), mSbVisible(true), mSbPbVisible(true), mSbFontName("helvetica"),
   mSbFontSz(16), mSbFontBold(true), mSbFontItalic(false), mSbFont(TQFont()), mSbFg(TQColor()), mSbBg(TQColor()),
   mSbIcon("system-run"), mIconsVisible(true), mIconsJumping(true), mSplashScreen("(Default)")

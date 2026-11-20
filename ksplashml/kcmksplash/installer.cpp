@@ -171,10 +171,10 @@ void SplashInstaller::addNewTheme(const KURL &srcURL)
   url.setPath(locateLocal("tmp",filename));
 
   // Remove file from temporary directory if it aleady exists - usually the result of a failed install.
-  if ( TDEIO::NetAccess::exists( url, true, 0 ) )
-    TDEIO::NetAccess::del( url, 0 );
+  if ( TDEIO::NetAccess::exists( url, true, nullptr ) )
+    TDEIO::NetAccess::del( url, nullptr );
+  bool rc = TDEIO::NetAccess::copy(srcURL, url, nullptr);
 
-  bool rc = TDEIO::NetAccess::copy(srcURL, url, 0);
   if (!rc)
   {
     kdWarning() << "Failed to copy theme " << srcURL.fileName()
@@ -208,7 +208,7 @@ void SplashInstaller::addNewTheme(const KURL &srcURL)
   // TODO: Warn the user if we overwrite something.
   ad->copyTo(locateLocal("ksplashthemes","/"));
   tarFile.close();
-  TDEIO::NetAccess::del( url, 0 );
+  TDEIO::NetAccess::del( url, nullptr );
 
   // TODO: Update only the entries from this installation.
   readThemesList();
@@ -343,17 +343,17 @@ void SplashInstaller::slotSetTheme(int id)
       if (i >= 0)
         themeName = path.mid(i+1);
       url.setPath( path + "/Theme.rc" );
-      if (!TDEIO::NetAccess::exists(url, true, 0))
+      if (!TDEIO::NetAccess::exists(url, true, nullptr))
       {
         url.setPath( path + "/Theme.RC" );
-        if (!TDEIO::NetAccess::exists(url, true, 0))
+        if (!TDEIO::NetAccess::exists(url, true, nullptr))
         {
           url.setPath( path + "/theme.rc" );
-          if (!TDEIO::NetAccess::exists(url, true, 0))
+          if (!TDEIO::NetAccess::exists(url, true, nullptr))
             url.setPath( path + "/" + themeName + ".rc" );
         }
       }
-      if (TDEIO::NetAccess::exists(url, true, 0))
+      if (TDEIO::NetAccess::exists(url, true, nullptr))
       {
         TDEConfig cnf(url.path());
         cnf.setGroup( TQString("KSplash Theme: %1").arg(themeName) );
@@ -391,7 +391,7 @@ void SplashInstaller::slotSetTheme(int id)
     if (!enabled)
     {
       url.setPath( path + "/" + "Preview.png" );
-      if (TDEIO::NetAccess::exists(url, true, 0))
+      if (TDEIO::NetAccess::exists(url, true, nullptr))
         mPreview->setPixmap(TQPixmap(url.path()));
       else
         mPreview->setText(i18n("(Could not load theme)"));
@@ -400,7 +400,7 @@ void SplashInstaller::slotSetTheme(int id)
     else
     {
       url.setPath( path + "/" + "Preview.png" );
-      if (TDEIO::NetAccess::exists(url, true, 0))
+      if (TDEIO::NetAccess::exists(url, true, nullptr))
         mPreview->setPixmap(TQPixmap(url.path()));
       else
         mPreview->setText(i18n("No preview available."));
@@ -417,7 +417,7 @@ void SplashInstaller::slotAdd()
   static TQString path;
   if (path.isEmpty()) path = TQDir::homeDirPath();
 
-  KFileDialog dlg(path, "*.tgz *.tar.gz *.tar.bz2|" + i18n( "KSplash Theme Files" ), 0, 0, true);
+  KFileDialog dlg(path, "*.tgz *.tar.gz *.tar.bz2|" + i18n( "KSplash Theme Files" ), nullptr, nullptr, true);
   dlg.setCaption(i18n("Add Theme"));
   if (!dlg.exec())
     return;

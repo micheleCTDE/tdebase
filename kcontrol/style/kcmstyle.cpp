@@ -114,7 +114,7 @@ K_EXPORT_COMPONENT_FACTORY( kcm_kcmstyle, GeneralFactory )
 
 
 KCMStyle::KCMStyle( TQWidget* parent, const char* name )
-	: TDECModule( parent, name ), appliedStyle(NULL)
+	: TDECModule( parent, name ), appliedStyle(nullptr)
 {
     setQuickHelp( i18n("<h1>Style</h1>"
 			"This module allows you to modify the visual appearance "
@@ -131,12 +131,12 @@ KCMStyle::KCMStyle( TQWidget* parent, const char* name )
 	TDEAboutData *about =
 		new TDEAboutData( I18N_NOOP("kcmstyle"),
 						I18N_NOOP("TDE Style Module"),
-						0, 0, TDEAboutData::License_GPL,
+						nullptr, nullptr, TDEAboutData::License_GPL,
 						I18N_NOOP("(c) 2002 Karol Szwed, Daniel Molkentin"));
 
-	about->addAuthor("Karol Szwed", 0, "gallium@kde.org");
-	about->addAuthor("Daniel Molkentin", 0, "molkentin@kde.org");
-	about->addAuthor("Ralf Nolden", 0, "nolden@kde.org");
+	about->addAuthor("Karol Szwed", nullptr, "gallium@kde.org");
+	about->addAuthor("Daniel Molkentin", nullptr, "molkentin@kde.org");
+	about->addAuthor("Ralf Nolden", nullptr, "nolden@kde.org");
 	setAboutData( about );
 
 	// Setup pages and mainLayout
@@ -780,7 +780,7 @@ void KCMStyle::loadStyle( TDEConfig& config )
 	{
 		TQString id = (*it).lower();
 		// Find the entry.
-		if ( (entry = styleEntries.find(id)) != 0 )
+		if ( (entry = styleEntries.find(id)) != nullptr )
 		{
 			// Do not add hidden entries
 			if (entry->hidden)
@@ -896,7 +896,7 @@ void KCMStyle::setStyleRecursive(TQWidget* w, TQStyle* s)
 	// Apply the style to each child widget.
 	TQPtrListIterator<TQObject> childit(children);
 	TQObject *child;
-	while ((child = childit.current()) != 0)
+	while ((child = childit.current()) != nullptr)
 	{
 		++childit;
 		if (child->isWidgetType())

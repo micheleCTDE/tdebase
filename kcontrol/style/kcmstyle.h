@@ -65,7 +65,7 @@ class KCMStyle : public TDECModule
 	TQ_OBJECT
 
 public:
-	KCMStyle( TQWidget* parent = 0, const char* name = 0 );
+	KCMStyle( TQWidget* parent = nullptr, const char* name = nullptr );
 	~KCMStyle();
 
 	virtual void load();

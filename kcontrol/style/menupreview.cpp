@@ -30,8 +30,8 @@
 
 
 MenuPreview::MenuPreview( TQWidget* parent, int opacity, PreviewMode pvm )
-	: TQWidget( parent, 0, (WFlags)(WStyle_Customize | WRepaintNoErase) ),
-	pixBackground(NULL), pixOverlay(NULL), pixBlended(NULL)
+	: TQWidget( parent, nullptr, (WFlags)(WStyle_Customize | WRepaintNoErase) ),
+	pixBackground(nullptr), pixOverlay(nullptr), pixBlended(nullptr)
 {
 	setFixedSize(150, 150);
 	setFocusPolicy( TQWidget::NoFocus );

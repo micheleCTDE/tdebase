@@ -56,8 +56,8 @@ KBackgroundRenderer::KBackgroundRenderer(int desk, int screen, bool drawBackgrou
     m_enableBusyCursor = false;
     m_pDirs = TDEGlobal::dirs();
     m_rSize = m_Size = drawBackgroundPerScreen ? TDEApplication::desktop()->screenGeometry(screen).size() : TDEApplication::desktop()->geometry().size();
-    m_pProc = 0L;
-    m_Tempfile = 0L;
+    m_pProc = nullptr;
+    m_Tempfile = nullptr;
     m_bPreview = false;
     m_Cached = false;
     m_TilingEnabled = false;
@@ -71,7 +71,7 @@ KBackgroundRenderer::~KBackgroundRenderer()
 {
     cleanup();
     delete m_Tempfile;
-    m_Tempfile = 0;
+    m_Tempfile = nullptr;
 }
 
 
@@ -753,7 +753,7 @@ void KBackgroundRenderer::slotBackgroundDone(TDEProcess *process)
     }
 
     m_Tempfile->unlink();
-    delete m_Tempfile; m_Tempfile = 0;
+    delete m_Tempfile; m_Tempfile = nullptr;
     m_pTimer->start(0, true);
     setBusyCursor(false);
 }
@@ -887,7 +887,7 @@ void KBackgroundRenderer::cleanup()
     m_Image = TQImage();
     m_Pixmap = TQPixmap();
     m_Wallpaper = TQImage();
-    delete m_pProc; m_pProc = 0L;
+    delete m_pProc; m_pProc = nullptr;
     m_State = 0;
     m_WallpaperRect = TQRect();
     m_Cached = false;
@@ -992,7 +992,7 @@ void KBackgroundRenderer::saveCacheFile()
         fullWallpaperBlend(); // generate from m_Pixmap
     TQString f = cacheFileName();
     if( TDEStandardDirs::exists( f ) || m_Cached )
-        utime( TQFile::encodeName( f ), NULL );
+        utime( TQFile::encodeName( f ), nullptr );
     else {
         m_Image.save( f, "PNG" );
         // remove old entries from the cache
@@ -1010,7 +1010,7 @@ void KBackgroundRenderer::saveCacheFile()
                     break;
                 // keep everything newer than 10 minutes if the total size is less than 50M (just in case)
                 if( size < 50 * 1024 * 1024
-                    && ( time_t ) info->lastModified().toTime_t() >= time( NULL ) - 10 * 60 )
+                    && ( time_t ) info->lastModified().toTime_t() >= time( nullptr ) - 10 * 60 )
                     break;
                 size -= info->size();
                 TQFile::remove( info->absFilePath());
@@ -1022,7 +1022,7 @@ void KBackgroundRenderer::saveCacheFile()
 //BEGIN class KVirtualBGRenderer
 KVirtualBGRenderer::KVirtualBGRenderer( int desk, TDEConfig *config )
 {
-    m_pPixmap = 0l;
+    m_pPixmap = nullptr;
     m_desk = desk;
     m_numRenderers = 0;
     m_scaleX = 1;
@@ -1313,7 +1313,7 @@ void KVirtualBGRenderer::start()
     if (m_pPixmap)
     {
         delete m_pPixmap;
-        m_pPixmap = 0l;
+        m_pPixmap = nullptr;
     }
 
     if (m_numRenderers > 1)
@@ -1346,7 +1346,7 @@ void KVirtualBGRenderer::cleanup()
         m_renderer[i]->cleanup();
 
     delete m_pPixmap;
-    m_pPixmap = 0l;
+    m_pPixmap = nullptr;
 }
 
 void KVirtualBGRenderer::saveCacheFile()

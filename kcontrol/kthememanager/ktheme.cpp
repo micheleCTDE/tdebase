@@ -88,7 +88,7 @@ bool KTheme::load( const KURL & url )
     kdDebug() << "Loading theme from URL: " << url << endl;
 
     TQString tmpFile;
-    if ( !TDEIO::NetAccess::download( url, tmpFile, 0L ) )
+    if ( !TDEIO::NetAccess::download( url, tmpFile, nullptr ) )
         return false;
 
     kdDebug() << "Theme is in temp file: " << tmpFile << endl;
@@ -690,7 +690,7 @@ void KTheme::apply()
 bool KTheme::remove( const TQString & name )
 {
     kdDebug() << "Going to remove theme: " << name << endl;
-    return TDEIO::NetAccess::del( TDEGlobal::dirs()->saveLocation( "themes", name + "/" ), 0L );
+    return TDEIO::NetAccess::del( TDEGlobal::dirs()->saveLocation( "themes", name + "/" ), nullptr );
 }
 
 void KTheme::setProperty( const TQString & name, const TQString & value, TQDomElement parent )

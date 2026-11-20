@@ -21,7 +21,7 @@ class KRandomSetup : public KDialogBase
 {
 	TQ_OBJECT
 	public:
-		KRandomSetup( TQWidget *parent = NULL, const char *name = NULL );
+		KRandomSetup( TQWidget *parent = nullptr, const char *name = nullptr );
 
 	private:
 

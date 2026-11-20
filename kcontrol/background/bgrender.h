@@ -42,7 +42,7 @@ class KBackgroundRenderer:
     TQ_OBJECT
 
 public:
-    KBackgroundRenderer(int desk, int screen, bool drawBackgroundPerScreen, TDEConfig *config=0);
+    KBackgroundRenderer(int desk, int screen, bool drawBackgroundPerScreen, TDEConfig *config=nullptr);
     ~KBackgroundRenderer();
     
     void load(int desk, int screen, bool drawBackgroundPerScreen, bool reparseConfig=true);
@@ -124,7 +124,7 @@ class KVirtualBGRenderer : public TQObject
 {
     TQ_OBJECT
 public:
-    KVirtualBGRenderer(int desk, TDEConfig *config=0l);
+    KVirtualBGRenderer(int desk, TDEConfig *config=nullptr);
     ~KVirtualBGRenderer();
     
     KCrossBGRender * renderer(unsigned screen);

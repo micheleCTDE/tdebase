@@ -435,7 +435,7 @@ void BGDialog::slotIdentifyScreens()
    // Taken from PositionTab::showIdentify in tdebase/kcontrol/kicker/positiontab_impl.cpp
    for(unsigned s = 0; s < m_numScreens; s++)
    {
-      TQLabel *screenLabel = new TQLabel(0,"Screen Identify", (WFlags)(WDestructiveClose | WStyle_Customize | WX11BypassWM));
+      TQLabel *screenLabel = new TQLabel(nullptr,"Screen Identify", (WFlags)(WDestructiveClose | WStyle_Customize | WX11BypassWM));
 
       TQFont identifyFont(TDEGlobalSettings::generalFont());
       identifyFont.setPixelSize(100);

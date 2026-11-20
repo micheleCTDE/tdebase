@@ -52,9 +52,9 @@ static const char version[] = "2.0.0";
 
 static const TDECmdLineOptions options[] =
 {
-	{ "setup", I18N_NOOP("Setup screen saver"), 0 },
-	{ "window-id wid", I18N_NOOP("Run in the specified XWindow"), 0 },
-	{ "root", I18N_NOOP("Run in the root XWindow"), 0 },
+	{ "setup", I18N_NOOP("Setup screen saver"), nullptr },
+	{ "window-id wid", I18N_NOOP("Run in the specified XWindow"), nullptr },
+	{ "root", I18N_NOOP("Run in the root XWindow"), nullptr },
 	//  { "+-- [options]", I18N_NOOP("Options to pass to the screen saver"), 0 }
 	TDECmdLineLastOption
 };
@@ -81,7 +81,7 @@ bool hasDirectRendering () {
         dpy, TQApplication::desktop()->primaryScreen(), attribSingle
     );
     if (visinfo) {
-        GLXContext ctx = glXCreateContext ( dpy, visinfo, NULL, True );
+        GLXContext ctx = glXCreateContext ( dpy, visinfo, nullptr, True );
         if (glXIsDirect(dpy, ctx)) {
             glXDestroyContext (dpy,ctx);
             return true;
@@ -243,7 +243,7 @@ int main(int argc, char *argv[])
 			i++;
 		}
 
-		sargs[i] = 0;
+		sargs[i] = nullptr;
 
 		execv(exeFile.ascii(), sargs);
 	}

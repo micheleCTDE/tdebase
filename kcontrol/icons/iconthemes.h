@@ -35,7 +35,7 @@ class IconThemesConfig : public TDECModule
   TQ_OBJECT
 
 public:
-  IconThemesConfig(TQWidget *parent = 0L, const char *name = 0L);
+  IconThemesConfig(TQWidget *parent = nullptr, const char *name = nullptr);
   virtual ~IconThemesConfig();
 
   void loadThemes();

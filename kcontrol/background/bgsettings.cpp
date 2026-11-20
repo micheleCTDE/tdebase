@@ -44,7 +44,7 @@ KBackgroundPattern::KBackgroundPattern(TQString name)
     m_pDirs = TDEGlobal::dirs();
     m_pDirs->addResourceType("dtop_pattern", m_pDirs->kde_default("data") +
                              "kdesktop/patterns");
-    m_pConfig = 0L;
+    m_pConfig = nullptr;
 
     m_Name = name;
     if (m_Name.isEmpty())
@@ -211,10 +211,10 @@ KBackgroundProgram::KBackgroundProgram(TQString name)
     m_pDirs = TDEGlobal::dirs();
     m_pDirs->addResourceType("dtop_program", m_pDirs->kde_default("data") +
                              "kdesktop/programs");
-    m_pConfig = 0L;
+    m_pConfig = nullptr;
 
     // prevent updates when just constructed.
-    m_LastChange = (int) time(0L);
+    m_LastChange = (int) time(nullptr);
 
     m_Name = name;
     if (m_Name.isEmpty())
@@ -363,13 +363,13 @@ bool KBackgroundProgram::remove()
 
 bool KBackgroundProgram::needUpdate()
 {
-    return (m_LastChange + 60*m_Refresh <= time(0L));
+    return (m_LastChange + 60*m_Refresh <= time(nullptr));
 }
 
 
 void KBackgroundProgram::update()
 {
-    m_LastChange = (int) time(0L);
+    m_LastChange = (int) time(nullptr);
 }
 
 
@@ -969,7 +969,7 @@ void KBackgroundSettings::changeWallpaper(bool init)
     }
 
     m_CurrentWallpaperName = m_WallpaperFiles[ m_CurrentWallpaper ];
-    m_LastChange = (int) time(0L);
+    m_LastChange = (int) time(nullptr);
     m_pConfig->setGroup(configGroupName());
     m_pConfig->deleteEntry("CurrentWallpaper"); // obsolete, remember name
     m_pConfig->writeEntry("CurrentWallpaperName", m_CurrentWallpaperName);
@@ -1011,7 +1011,7 @@ bool KBackgroundSettings::needWallpaperChange()
     if (m_MultiMode == NoMulti || m_MultiMode == NoMultiRandom)
 	return false;
 
-    return ((m_LastChange + 60*m_Interval) <= time(0L));
+    return ((m_LastChange + 60*m_Interval) <= time(nullptr));
 }
 
 

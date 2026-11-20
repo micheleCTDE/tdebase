@@ -279,14 +279,14 @@ KColorScheme::KColorScheme(TQWidget *parent, const char *name, const TQStringLis
 
     load();
 
-    TDEAboutData* about = new TDEAboutData("kcmcolors", I18N_NOOP("Colors"), 0, 0,
+    TDEAboutData* about = new TDEAboutData("kcmcolors", I18N_NOOP("Colors"), nullptr, nullptr,
         TDEAboutData::License_GPL,
-        I18N_NOOP("(c) 1997-2005 Colors Developers"), 0, 0);
-    about->addAuthor("Mark Donohoe", 0, 0);
-    about->addAuthor("Matthias Hoelzer", 0, 0);
-    about->addAuthor("Matthias Ettrich", 0, 0);
-    about->addAuthor("Geert Jansen", 0, 0);
-    about->addAuthor("Waldo Bastian", 0, 0);
+        I18N_NOOP("(c) 1997-2005 Colors Developers"), nullptr, nullptr);
+    about->addAuthor("Mark Donohoe", nullptr, nullptr);
+    about->addAuthor("Matthias Hoelzer", nullptr, nullptr);
+    about->addAuthor("Matthias Ettrich", nullptr, nullptr);
+    about->addAuthor("Geert Jansen", nullptr, nullptr);
+    about->addAuthor("Waldo Bastian", nullptr, nullptr);
     setAboutData( about );
 }
 
@@ -486,7 +486,7 @@ void KColorScheme::slotRemove()
     if (!entry) return;
 
     if (unlink(TQFile::encodeName(entry->path).data())) {
-        KMessageBox::error( 0,
+        KMessageBox::error( nullptr,
           i18n("This color scheme could not be removed.\n"
            "Perhaps you do not have permission to alter the file"
            "system where the color scheme is stored." ));

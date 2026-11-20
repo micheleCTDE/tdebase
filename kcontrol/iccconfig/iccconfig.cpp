@@ -61,7 +61,7 @@ KSimpleConfig *systemconfig;
 /**** KICCConfig ****/
 
 KICCConfig::KICCConfig(TQWidget *parent, const char *name, const TQStringList &)
-  : TDECModule(KICCCFactory::instance(), parent, name), iccFileArray(NULL)
+  : TDECModule(KICCCFactory::instance(), parent, name), iccFileArray(nullptr)
 {
 
   TQVBoxLayout *layout = new TQVBoxLayout(this, KDialog::marginHint(), KDialog::spacingHint());
@@ -69,16 +69,16 @@ KICCConfig::KICCConfig(TQWidget *parent, const char *name, const TQStringList &)
       config = new KSimpleConfig( TQString::fromLatin1( "kiccconfigrc" ));
   }
   else {
-      config = NULL;
+      config = nullptr;
   }
   systemconfig = new KSimpleConfig( TQString::fromLatin1( KDE_CONFDIR "/kicc/kiccconfigrc" ));
 
   TDEAboutData *about =
   new TDEAboutData(I18N_NOOP("kcmiccconfig"), I18N_NOOP("TDE Color Profile Control Module"),
-                0, 0, TDEAboutData::License_GPL,
+                nullptr, nullptr, TDEAboutData::License_GPL,
                 I18N_NOOP("(c) 2009, 2010 Timothy Pearson\n(c) 2019 The Trinity Desktop Project"));
 
-  about->addAuthor("Timothy Pearson", 0, "kb9vqf@pearsoncomputing.net");
+  about->addAuthor("Timothy Pearson", nullptr, "kb9vqf@pearsoncomputing.net");
   setAboutData( about );
 
   base = new ICCConfigBase(this);
@@ -304,7 +304,7 @@ void KICCConfig::load(bool useDefaults )
   if (config) {
       config->setReadDefaults( useDefaults );
 
-      config->setGroup(NULL);
+      config->setGroup(nullptr);
       base->enableSupport->setChecked(config->readBoolEntry("EnableICC", false));
       base->randrScreenList->setEnabled(config->readBoolEntry("EnableICC", false));
       base->iccProfileList->setEnabled(config->readBoolEntry("EnableICC", false));
@@ -315,7 +315,7 @@ void KICCConfig::load(bool useDefaults )
 
       numberOfScreens = 0;
       if (randrsimple->isValid() == true) {
-          randr_display = XOpenDisplay(NULL);
+          randr_display = XOpenDisplay(nullptr);
           randr_screen_info = randrsimple->read_screen_info(randr_display);
           for (i = 0; i < randr_screen_info->n_output; i++) {
               output_info = randr_screen_info->outputs[i]->info;
@@ -366,7 +366,7 @@ void KICCConfig::load(bool useDefaults )
       base->deleteProfileButton->setEnabled(false);
   }
 
-  systemconfig->setGroup(NULL);
+  systemconfig->setGroup(nullptr);
   base->systemEnableSupport->setChecked(systemconfig->readBoolEntry("EnableICC", false));
   base->systemIccFile->setEnabled(systemconfig->readBoolEntry("EnableICC", false));
   base->systemIccFile->setURL(systemconfig->readEntry("ICCFile"));
@@ -383,14 +383,14 @@ void KICCConfig::save()
 	KRandrSimpleAPI *randrsimple = new KRandrSimpleAPI();
 
 	// Write system configuration
-	systemconfig->setGroup(NULL);
+	systemconfig->setGroup(nullptr);
 	systemconfig->writeEntry("EnableICC", base->systemEnableSupport->isChecked());
 	systemconfig->writeEntry("ICCFile", base->systemIccFile->url());
 	systemconfig->sync();
 
 	if (config) {
 		// Write user configuration
-		config->setGroup(NULL);
+		config->setGroup(nullptr);
 		config->writeEntry("DefaultProfile", m_defaultProfile);
 		config->writeEntry("EnableICC", base->enableSupport->isChecked());
 	

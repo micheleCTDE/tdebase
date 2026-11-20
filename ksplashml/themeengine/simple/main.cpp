@@ -38,8 +38,8 @@ int main( int argc, char* argv[])
     {
     if( fork() != 0 )
         return 0;
-    Display* dpy = XOpenDisplay( NULL );
-    if( dpy == NULL )
+    Display* dpy = XOpenDisplay( nullptr );
+    if( !dpy )
         return 1;
     bool test = false;
     if( argc == 2 && strcmp( argv[ 1 ], "--test" ) == 0 )
@@ -47,7 +47,7 @@ int main( int argc, char* argv[])
     int sx, sy, sw, sh;
 #ifdef HAVE_XINERAMA
     // Xinerama code from Qt
-    XineramaScreenInfo *xinerama_screeninfo = 0;
+    XineramaScreenInfo *xinerama_screeninfo = nullptr;
     int unused;
     bool use_xinerama = XineramaQueryExtension( dpy, &unused, &unused )
         && XineramaIsActive( dpy );
@@ -94,8 +94,8 @@ int main( int argc, char* argv[])
     int pos = 0;
     int state = 1; // cannot check dcop connection - make this state initial
     const int delay = 200; // ms
-    time_t final_time = time( NULL ) + 60;
-    time_t test_time = time( NULL ) + 1;
+    time_t final_time = time( nullptr ) + 60;
+    time_t test_time = time( nullptr ) + 1;
     Atom kde_splash_progress = XInternAtom( dpy, "_KDE_SPLASH_PROGRESS", False );
     for(;;)
         {
@@ -105,7 +105,7 @@ int main( int argc, char* argv[])
             XNextEvent( dpy, &ev );
             if( ev.type == ButtonPress && ev.xbutton.window == win && ev.xbutton.button == Button1 )
                 {
-                final_time = time( NULL );
+                final_time = time( nullptr );
                 break;
                 }
             if( ev.type == ConfigureNotify && ev.xconfigure.event == DefaultRootWindow( dpy ))
@@ -134,10 +134,10 @@ int main( int argc, char* argv[])
                     state = 6;
                 }
             }
-        if( test && time( NULL ) >= test_time )
+        if( test && time( nullptr ) >= test_time )
             {
             ++state;
-            test_time = time( NULL ) + 1;
+            test_time = time( nullptr ) + 1;
             }
         if( pos != state )
             {
@@ -146,7 +146,7 @@ int main( int argc, char* argv[])
 #ifdef DEBUG
                 fprintf( stderr, "POS: %d\n", pos );
 #endif
-                final_time = time( NULL ) + 60;
+                final_time = time( nullptr ) + 60;
                 XFillRectangle( dpy, pix, gc, frame + pos * segment, frame, segment, h - 2 * frame );
                 XSetWindowBackgroundPixmap( dpy, win, pix );
                 XClearWindow( dpy, win );
@@ -156,7 +156,7 @@ int main( int argc, char* argv[])
 #ifdef DEBUG
                     fprintf( stderr, "CLOSING DOWN\n" );
 #endif
-                    final_time = time( NULL ) + 2;
+                    final_time = time( nullptr ) + 2;
                     }
                 }
             }
@@ -166,8 +166,8 @@ int main( int argc, char* argv[])
         struct timeval tv;
         tv.tv_sec = 0;
         tv.tv_usec = delay * 1000;
-        select( XConnectionNumber( dpy ) + 1, &set, NULL, NULL, &tv );
-        if( time( NULL ) >= final_time )
+        select( XConnectionNumber( dpy ) + 1, &set, nullptr, nullptr, &tv );
+        if( time( nullptr ) >= final_time )
             {
 #ifdef DEBUG
             fprintf( stderr, "EXITING\n" );

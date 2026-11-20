@@ -151,7 +151,7 @@ void BGMultiWallpaperDialog::slotAdd()
 
     KFileDialog fileDialog(TDEGlobal::dirs()->findDirs("wallpaper", "").first(),
 			   mimeTypes.join( " " ), this,
-			   0L, true);
+			   nullptr, true);
 
     fileDialog.setCaption(i18n("Select Image"));
     KFile::Mode mode = static_cast<KFile::Mode> (KFile::Files |

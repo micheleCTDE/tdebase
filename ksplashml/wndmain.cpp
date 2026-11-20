@@ -38,7 +38,7 @@
 // KSplash::KSplash(): This is a hidden object. Its sole purpose
 // is to manage the other objects, which are presented on the screen.
 KSplash::KSplash(const char *name)
-    : DCOPObject( name ),  TQWidget( 0, name, (WFlags)(WStyle_Customize|WStyle_NoBorder|WX11BypassWM) ),
+    : DCOPObject( name ),  TQWidget( nullptr, name, (WFlags)(WStyle_Customize|WStyle_NoBorder|WX11BypassWM) ),
       mState( 0 ), mMaxProgress( 0 ), mStep( 0 )
 {
   hide(); // We never show this object.
@@ -350,7 +350,7 @@ ThemeEngine *KSplash::_loadThemeEngine( const TQString& pluginName, const TQStri
   //       TQString("ksplash") + pluginName.lower()
   // The object should be called as follows:
   //       TQString("Theme") + pluginName
-  KLibFactory *factory = 0L;
+  KLibFactory *factory = nullptr;
   TQString libName;
   TQString objName;
   // Replace this test by a "nodcop" command line option.
@@ -386,7 +386,7 @@ ThemeEngine *KSplash::_loadThemeEngine( const TQString& pluginName, const TQStri
     return static_cast<ThemeEngine *>(factory->create(this, "theme", objName.latin1(), themeTitle));
   }
   else
-    return 0L;
+    return nullptr;
 }
 
 void KSplash::slotSetText( const TQString& s )

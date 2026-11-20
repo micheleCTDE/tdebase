@@ -334,7 +334,7 @@ static void createGtkrc( bool exportColors, const TQColorGroup& cg, int version 
     // pfeiffer: so that we don't overwrite the user's gtkrc.
     // it is found via the GTK_RC_FILES environment variable.
     KSaveFile saveFile( locateLocal( "config", 2==version?"gtkrc-2.0":"gtkrc" ) ); 
-    if ( saveFile.status() != 0 || saveFile.textStream() == 0L )
+    if ( saveFile.status() != 0 || !saveFile.textStream() )
         return;
 
     TQTextStream& t = *saveFile.textStream();
@@ -608,7 +608,7 @@ void runRdb( uint flags )
     static Atom qt_settings_timestamp = 0;
     if (!qt_settings_timestamp) {
 	 TQString atomname("_QT_SETTINGS_TIMESTAMP_");
-	 atomname += XDisplayName( 0 ); // Use the $DISPLAY envvar.
+	 atomname += XDisplayName( nullptr ); // Use the $DISPLAY envvar.
 	 qt_settings_timestamp = XInternAtom( tqt_xdisplay(), atomname.latin1(), False);
     }
 

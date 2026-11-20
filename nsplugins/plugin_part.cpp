@@ -42,7 +42,7 @@ class PluginBrowserExtension : public KParts::BrowserExtension
     friend class PluginPart;
 public:
     PluginBrowserExtension( KParts::ReadOnlyPart *parent,
-                          const char *name = 0L )
+                          const char *name = nullptr )
         : KParts::BrowserExtension( parent, name ) {}
     ~PluginBrowserExtension() {}
 
@@ -51,7 +51,7 @@ public:
 
 
 PluginLiveConnectExtension::PluginLiveConnectExtension(PluginPart* part) 
-: KParts::LiveConnectExtension(part), _part(part), _retval(0L) {
+: KParts::LiveConnectExtension(part), _part(part), _retval(nullptr) {
 }
 
 PluginLiveConnectExtension::~PluginLiveConnectExtension() {
@@ -96,7 +96,7 @@ TQString PluginLiveConnectExtension::evalJavaScript( const TQString & script )
     TQString nsplugin("Undefined");
     _retval = &nsplugin;
     emit partEvent(0, "eval", args);
-    _retval = 0L;
+    _retval = nullptr;
     return nsplugin;
 }
 
@@ -145,13 +145,13 @@ void NSPluginCallback::evalJavaScript( int id, TQString script )
  * We need one static instance of the factory for our C 'main'
  * function
  */
-TDEInstance *PluginFactory::s_instance = 0L;
+TDEInstance *PluginFactory::s_instance = nullptr;
 
 
 PluginFactory::PluginFactory()
 {
     kdDebug(1432) << "PluginFactory::PluginFactory" << endl;
-    s_instance = 0;
+    s_instance = nullptr;
 
     // preload plugin loader
     _loader = NSPluginLoader::instance();
@@ -168,7 +168,7 @@ PluginFactory::~PluginFactory()
        delete s_instance->aboutData();
        delete s_instance;
    }
-   s_instance = 0;
+   s_instance = nullptr;
 }
 
 KParts::Part * PluginFactory::createPartObject(TQWidget *parentWidget, const char *widgetName,
@@ -203,8 +203,8 @@ TDEAboutData *PluginFactory::aboutData()
 
 PluginPart::PluginPart(TQWidget *parentWidget, const char *widgetName, TQObject *parent,
                        const char *name, const TQStringList &args)
-    : KParts::ReadOnlyPart(parent, name), _widget(0), _args(args),
-      _destructed(0L)
+    : KParts::ReadOnlyPart(parent, name), _widget(nullptr), _args(args),
+      _destructed(nullptr)
 {
     setInstance(PluginFactory::instance());
     kdDebug(1432) << "PluginPart::PluginPart" << endl;
@@ -314,8 +314,8 @@ bool PluginPart::openURL(const KURL &url)
     _widget->resize(_canvas->width(), _canvas->height());
     _widget->show();
 
-    kdDebug(1432) << "<- PluginPart::openURL = " << (inst!=0) << endl;
-    return inst != 0L;
+    kdDebug(1432) << "<- PluginPart::openURL = " << (inst != nullptr) << endl;
+    return inst != nullptr;
 }
 
 
@@ -323,7 +323,7 @@ bool PluginPart::closeURL()
 {
     kdDebug(1432) << "PluginPart::closeURL" << endl;
     delete _widget;
-    _widget = 0;
+    _widget = nullptr;
     return true;
 }
 
@@ -372,7 +372,7 @@ void PluginPart::evalJavaScript(int id, const TQString & script)
         TQString rc = _liveconnect->evalJavaScript(script);
         if (destructed)
             return;
-        _destructed = 0L;
+        _destructed = nullptr;
         kdDebug(1432) << "Liveconnect: script [" << script << "] evaluated to [" << rc << "]" << endl;
         NSPluginInstance *ni = dynamic_cast<NSPluginInstance*>(_widget.operator->());
         if (ni)

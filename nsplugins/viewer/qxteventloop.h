@@ -53,7 +53,7 @@ class QXtEventLoop : public TQEventLoop
     
 
 public:
-    QXtEventLoop( const char *applicationClass, XtAppContext context = NULL, XrmOptionDescRec *options = 0, int numOptions = 0);
+    QXtEventLoop( const char *applicationClass, XtAppContext context = nullptr, XrmOptionDescRec *options = nullptr, int numOptions = 0);
     ~QXtEventLoop();
 
     XtAppContext applicationContext() const;

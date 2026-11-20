@@ -167,12 +167,12 @@ public:
   NSPluginInstance( NPP privateData, NPPluginFuncs *pluginFuncs, KLibrary *handle,
 		    int width, int height, TQString src, TQString mime,
                     TQString appId, TQString callbackId, bool embed, WId xembed,
-		    TQObject *parent, const char* name=0 );
+		    TQObject *parent, const char* name=nullptr );
   ~NSPluginInstance();
 
   // DCOP functions
   void shutdown();
-  int winId() { return _form != 0 ? XtWindow(_form) : 0; }
+  int winId() { return _form ? XtWindow(_form) : 0; }
   int setWindow(TQ_INT8 remove=0);
   void resizePlugin(TQ_INT32 w, TQ_INT32 h);
   void javascriptResult(TQ_INT32 id, TQString result);
@@ -278,7 +278,7 @@ class NSPluginClass : public TQObject, virtual public NSPluginClassIface
   TQ_OBJECT
 public:
 
-  NSPluginClass( const TQString &library, TQObject *parent, const char *name=0 );
+  NSPluginClass( const TQString &library, TQObject *parent, const char *name=nullptr );
   ~NSPluginClass();
 
   TQString getMIMEDescription();
@@ -327,7 +327,7 @@ class NSPluginViewer : public TQObject, virtual public NSPluginViewerIface
 {
     TQ_OBJECT
 public:
-   NSPluginViewer( TQCString dcopId, TQObject *parent, const char *name=0 );
+   NSPluginViewer( TQCString dcopId, TQObject *parent, const char *name=nullptr );
    virtual ~NSPluginViewer();
 
    void shutdown();

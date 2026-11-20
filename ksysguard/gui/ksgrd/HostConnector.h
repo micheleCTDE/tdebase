@@ -34,7 +34,7 @@ class HostConnector : public KDialogBase
   TQ_OBJECT
 
   public:
-    HostConnector( TQWidget *parent, const char *name = 0 );
+    HostConnector( TQWidget *parent, const char *name = nullptr );
     ~HostConnector();
 
     void setHostNames( const TQStringList &list );

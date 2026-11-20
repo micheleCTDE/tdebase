@@ -35,7 +35,7 @@ class TDE_EXPORT TimerSettings : public KDialogBase
   TQ_OBJECT
 
   public:
-    TimerSettings( TQWidget *parent, const char *name = 0 );
+    TimerSettings( TQWidget *parent, const char *name = nullptr );
     ~TimerSettings();
 
     void setUseGlobalUpdate( bool value );

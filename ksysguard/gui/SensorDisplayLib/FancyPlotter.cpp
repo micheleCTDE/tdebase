@@ -42,7 +42,7 @@ FancyPlotter::FancyPlotter( TQWidget* parent, const char* name,
   : KSGRD::SensorDisplay( parent, name, title, nf, isApplet )
 {
   mBeams = 0;
-  mSettingsDialog = 0;
+  mSettingsDialog = nullptr;
 
   if ( noFrame() ) {
     mPlotter = new SignalPlotter( this );
@@ -120,7 +120,7 @@ void FancyPlotter::configureSettings()
 
 void FancyPlotter::killDialog() { 
   mSettingsDialog->delayedDestruct();
-  mSettingsDialog = 0;
+  mSettingsDialog = nullptr;
 }
 
 void FancyPlotter::applySettings()
@@ -145,7 +145,7 @@ void FancyPlotter::applySettings()
     mPlotter->setHorizontalScale( mSettingsDialog->horizontalScale() );
     // Can someone think of a useful TQResizeEvent to pass?
     // It doesn't really matter anyway because it's not used.
-    emit resizeEvent( 0 );
+    emit resizeEvent( nullptr );
   }
 
   mPlotter->setShowVerticalLines( mSettingsDialog->showVerticalLines() );

@@ -47,7 +47,7 @@ class TopLevel : public TDEMainWindow, public KSGRD::SensorClient, public DCOPOb
   K_DCOP
 
   public:
-    TopLevel( const char *name = 0 );
+    TopLevel( const char *name = nullptr );
 
   virtual void saveProperties( TDEConfig* );
   virtual void readProperties( TDEConfig* );

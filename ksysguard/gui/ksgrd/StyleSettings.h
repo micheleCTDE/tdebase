@@ -38,7 +38,7 @@ class StyleSettings : public KDialogBase
   TQ_OBJECT
 
   public:
-    StyleSettings( TQWidget *parent = 0, const char *name = 0 );
+    StyleSettings( TQWidget *parent = nullptr, const char *name = nullptr );
     ~StyleSettings();
 
     void setFirstForegroundColor( const TQColor &color );

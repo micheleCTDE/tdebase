@@ -153,9 +153,9 @@ SensorManager::SensorManager()
   mTypes.insert( "table", new TQString( i18n( "Process Controller" ) ) );
   mTypes.insert( "listview", new TQString( i18n( "Table" ) ) );
 
-  mBroadcaster = 0;
+  mBroadcaster = nullptr;
+  mHostConnector = new HostConnector( nullptr );
 
-  mHostConnector = new HostConnector( 0 );
 }
 
 SensorManager::~SensorManager()
@@ -167,7 +167,7 @@ bool SensorManager::engageHost( const TQString &hostName )
 {
   bool retVal = true;
 
-  if ( hostName.isEmpty() || mAgents.find( hostName ) == 0 ) {
+  if ( hostName.isEmpty() || !mAgents.find( hostName ) ) {
     if(hostName == "localhost") {
       //There was a bug where the xml file would end up not specifying to connect to localhost.
       //This work around makes sure we always connect to localhost
@@ -207,7 +207,7 @@ bool SensorManager::engage( const TQString &hostName, const TQString &shell,
 {
   SensorAgent *agent;
 
-  if ( ( agent = mAgents.find( hostName ) ) == 0 ) {
+  if ( !( agent = mAgents.find( hostName ) ) ) {
     if ( port == -1 )
       agent = new SensorShellAgent( this );
     else
@@ -258,7 +258,7 @@ bool SensorManager::disengage( const SensorAgent *agent )
 bool SensorManager::disengage( const TQString &hostName )
 {
   SensorAgent *agent;
-  if ( ( agent = mAgents.find( hostName ) ) != 0 ) {
+  if ( ( agent = mAgents.find( hostName ) ) != nullptr ) {
     mAgents.remove( hostName );
     emit update();
     return true;
@@ -271,7 +271,7 @@ bool SensorManager::resynchronize( const TQString &hostName )
 {
   SensorAgent *agent;
 
-  if ( ( agent = mAgents.find( hostName ) ) == 0 )
+  if ( !( agent = mAgents.find( hostName ) ) )
     return false;
 
   TQString shell, command;
@@ -363,7 +363,7 @@ bool SensorManager::hostInfo( const TQString &hostName, TQString &shell,
                               TQString &command, int &port )
 {
   SensorAgent *agent;
-  if ( ( agent = mAgents.find( hostName ) ) != 0 ) {
+  if ( ( agent = mAgents.find( hostName ) ) != nullptr ) {
     agent->hostInfo( shell, command, port );
     return true;
   }

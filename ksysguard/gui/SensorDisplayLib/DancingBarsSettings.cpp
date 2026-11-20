@@ -369,7 +369,7 @@ void DancingBarsSettings::removeSensor()
      * items can be deleted without forcing the user to select a new
      * item between the deletes. If all items are deleted, the buttons
      * are disabled again. */
-    TQListViewItem* newSelected = 0;
+    TQListViewItem* newSelected = nullptr;
     if ( lvi->itemBelow() ) {
       lvi->itemBelow()->setSelected( true );
       newSelected = lvi->itemBelow();
@@ -377,7 +377,7 @@ void DancingBarsSettings::removeSensor()
       lvi->itemAbove()->setSelected( true );
       newSelected = lvi->itemAbove();
     } else
-      selectionChanged( 0 );
+      selectionChanged( nullptr );
 
     delete lvi;
 
@@ -388,7 +388,7 @@ void DancingBarsSettings::removeSensor()
 
 void DancingBarsSettings::selectionChanged( TQListViewItem* lvi )
 {
-  bool state = ( lvi != 0 );
+  bool state = lvi != nullptr;
 
   mEditButton->setEnabled( state );
   mRemoveButton->setEnabled( state );

@@ -69,7 +69,7 @@ TopLevel* topLevel;
   TaskMan widget.
  */
 TopLevel::TopLevel( const char *name )
-  : TDEMainWindow( 0, name ), DCOPObject( "KSysGuardIface" )
+  : TDEMainWindow( nullptr, name ), DCOPObject( "KSysGuardIface" )
 {
   setPlainCaption( i18n( "KSysGuard" ) );
   mDontSaveSession = false;
@@ -82,7 +82,7 @@ TopLevel::TopLevel( const char *name )
 
   mSensorBrowser = new SensorBrowser( mSplitter, KSGRD::SensorMgr );
   
-  mServiceBrowser = new DNSSD::ServiceBrowser("_ksysguard._tcp", 0, true);
+  mServiceBrowser = new DNSSD::ServiceBrowser("_ksysguard._tcp", nullptr, true);
   connect(mServiceBrowser,TQ_SIGNAL(serviceAdded(DNSSD::RemoteService::Ptr)),this,
   	TQ_SLOT(serviceAdded(DNSSD::RemoteService::Ptr)));
 
@@ -302,7 +302,7 @@ void TopLevel::updateStatusBar()
     mTimerId = startTimer( 2000 );
 
   // call timerEvent to fill the status bar with real values
-  timerEvent( 0 );
+  timerEvent( nullptr );
 }
 
 void TopLevel::connectHost()
@@ -512,8 +512,8 @@ void TopLevel::setSwapInfo( long used, long free, const TQString &unit )
 }
 
 static const TDECmdLineOptions options[] = {
-  { "showprocesses", I18N_NOOP( "Show only process list of local host" ), 0 },
-  { "+[worksheet]", I18N_NOOP( "Optional worksheet files to load" ), 0 },
+  { "showprocesses", I18N_NOOP( "Show only process list of local host" ), nullptr },
+  { "+[worksheet]", I18N_NOOP( "Optional worksheet files to load" ), nullptr },
   TDECmdLineLastOption
 };
 
@@ -557,12 +557,12 @@ int main( int argc, char** argv )
                         KSYSGUARD_VERSION, Description, TDEAboutData::License_GPL,
                         I18N_NOOP( "(c) 1996-2002 The KSysGuard Developers" ) );
   aboutData.addAuthor( "Chris Schlaeger", "Current Maintainer", "cs@kde.org" );
-  aboutData.addAuthor( "Tobias Koenig", 0, "tokoe@kde.org" );
-  aboutData.addAuthor( "Nicolas Leclercq", 0, "nicknet@planete.net" );
-  aboutData.addAuthor( "Alex Sanda", 0, "alex@darkstart.ping.at" );
-  aboutData.addAuthor( "Bernd Johannes Wuebben", 0, "wuebben@math.cornell.edu" );
-  aboutData.addAuthor( "Ralf Mueller", 0, "rlaf@bj-ig.de" );
-  aboutData.addAuthor( "Hamish Rodda", 0, "rodda@kde.org" );
+  aboutData.addAuthor( "Tobias Koenig", nullptr, "tokoe@kde.org" );
+  aboutData.addAuthor( "Nicolas Leclercq", nullptr, "nicknet@planete.net" );
+  aboutData.addAuthor( "Alex Sanda", nullptr, "alex@darkstart.ping.at" );
+  aboutData.addAuthor( "Bernd Johannes Wuebben", nullptr, "wuebben@math.cornell.edu" );
+  aboutData.addAuthor( "Ralf Mueller", nullptr, "rlaf@bj-ig.de" );
+  aboutData.addAuthor( "Hamish Rodda", nullptr, "rodda@kde.org" );
   aboutData.addAuthor( "Torsten Kasch", I18N_NOOP( "Solaris Support\n"
                        "Parts derived (by permission) from the sunos5\n"
                        "module of William LeFebvre's \"top\" utility." ),

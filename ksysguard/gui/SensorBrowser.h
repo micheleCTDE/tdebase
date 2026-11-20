@@ -48,7 +48,7 @@ class SensorBrowser : public TDEListView, public KSGRD::SensorClient
   TQ_OBJECT
 
   public:
-    SensorBrowser( TQWidget* parent, KSGRD::SensorManager* sm, const char* name = 0 );
+    SensorBrowser( TQWidget* parent, KSGRD::SensorManager* sm, const char* name = nullptr );
     ~SensorBrowser();
 
     TQStringList listHosts();

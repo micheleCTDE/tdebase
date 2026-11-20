@@ -64,7 +64,7 @@ KSysGuardApplet::KSysGuardApplet( const TQString& configFile, Type type,
                                   const char *name )
   : KPanelApplet( configFile, type, actions, parent, name)
 {
-  mSettingsDlg = 0;
+  mSettingsDlg = nullptr;
 
   KSGRD::SensorMgr = new KSGRD::SensorManager();
 
@@ -88,14 +88,14 @@ KSysGuardApplet::~KSysGuardApplet()
   save();
 
   delete [] mDockList;
-  mDockList = 0;
+  mDockList = nullptr;
 
   delete mSettingsDlg;
-  mSettingsDlg = 0;
+  mSettingsDlg = nullptr;
 
 	delete KSGRD::Style;
 	delete KSGRD::SensorMgr;
-	KSGRD::SensorMgr = 0;
+	KSGRD::SensorMgr = nullptr;
 }
 
 int KSysGuardApplet::widthForHeight( int height ) const
@@ -133,7 +133,7 @@ void KSysGuardApplet::preferences()
 void KSysGuardApplet::preferencesFinished()
 {
   mSettingsDlg->delayedDestruct();
-  mSettingsDlg = 0;
+  mSettingsDlg = nullptr;
 }
 void KSysGuardApplet::applySettings()
 {
@@ -204,7 +204,7 @@ void KSysGuardApplet::dropEvent( TQDropEvent *e )
     if ( mDockList[ dock ]->isA( "TQFrame" ) ) {
       if ( sensorType == "integer" || sensorType == "float" ) {
         TDEPopupMenu popup;
-        TQWidget *wdg = 0;
+        TQWidget *wdg = nullptr;
 
         popup.insertTitle( i18n( "Select Display Type" ) );
         popup.insertItem( i18n( "&Signal Plotter" ), 1 );

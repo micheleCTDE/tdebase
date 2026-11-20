@@ -622,7 +622,7 @@ ProcessList::addProcess(KSGRD::SensorPSLine* p, ProcessLVI* pli)
 	{
 		pix = TDEGlobal::iconLoader()->loadIcon(name, TDEIcon::Small,
 							  TDEIcon::SizeSmall, TDEIcon::DefaultState,
-							  0L, true);
+							  nullptr, true);
 		if (pix.isNull() || !pix.mask())
 			pix = TDEGlobal::iconLoader()->loadIcon("unknownapp", TDEIcon::User,
 								  TDEIcon::SizeSmall);

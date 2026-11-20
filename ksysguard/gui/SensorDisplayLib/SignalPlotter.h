@@ -39,7 +39,7 @@ class SignalPlotter : public TQWidget
   TQ_OBJECT
 
   public:
-    SignalPlotter( TQWidget *parent = 0, const char *name = 0 );
+    SignalPlotter( TQWidget *parent = nullptr, const char *name = nullptr );
     ~SignalPlotter();
 
     bool addBeam( const TQColor &color );

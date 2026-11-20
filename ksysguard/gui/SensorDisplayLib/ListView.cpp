@@ -341,7 +341,7 @@ ListView::configureSettings()
 		applySettings();
 
 	delete lvs;
-	lvs = 0;
+	lvs = nullptr;
 }
 
 void

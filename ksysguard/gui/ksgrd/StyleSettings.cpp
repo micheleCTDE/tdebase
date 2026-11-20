@@ -195,7 +195,7 @@ void StyleSettings::editSensorColor()
 
 void StyleSettings::selectionChanged( TQListBoxItem *item )
 {
-  mEditColorButton->setEnabled( item != 0 );
+  mEditColorButton->setEnabled( item != nullptr );
 }
 
 #include "StyleSettings.moc"

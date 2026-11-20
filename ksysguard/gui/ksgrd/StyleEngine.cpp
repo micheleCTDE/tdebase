@@ -134,7 +134,7 @@ uint StyleEngine::numSensorColors() const
 
 void StyleEngine::configure()
 {
-  mSettingsDialog = new StyleSettings( 0 );
+  mSettingsDialog = new StyleSettings( nullptr );
 
   mSettingsDialog->setFirstForegroundColor( mFirstForegroundColor );
 	mSettingsDialog->setSecondForegroundColor( mSecondForegroundColor );
@@ -150,7 +150,7 @@ void StyleEngine::configure()
     apply();
 
   delete mSettingsDialog;
-  mSettingsDialog = 0;
+  mSettingsDialog = nullptr;
 }
 
 void StyleEngine::applyToWorksheet()

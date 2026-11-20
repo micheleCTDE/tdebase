@@ -48,9 +48,9 @@
 WorkSheet::WorkSheet( TQWidget *parent, const char *name )
   : TQWidget( parent, name )
 {
-  mGridLayout = 0;
+  mGridLayout = nullptr;
   mRows = mColumns = 0;
-  mDisplayList = 0;
+  mDisplayList = nullptr;
   mModified = false;
   mFileName = "";
 
@@ -62,8 +62,8 @@ WorkSheet::WorkSheet( uint rows, uint columns, uint interval, TQWidget* parent,
   : TQWidget( parent, name )
 {
   mRows = mColumns = 0;
-  mGridLayout = 0;
-  mDisplayList = 0;
+  mGridLayout = nullptr;
+  mDisplayList = nullptr;
   updateInterval( interval );
   mModified = false;
   mFileName = "";
@@ -315,14 +315,14 @@ KSGRD::SensorDisplay *WorkSheet::addDisplay( const TQString &hostName,
     TQString msg = i18n( "It is impossible to connect to \'%1\'." ).arg( hostName );
     KMessageBox::error( this, msg );
 
-    return 0;
+    return nullptr;
   }
 
   /* If the by 'row' and 'column' specified display is a TQGroupBox dummy
    * display we replace the widget. Otherwise we just try to add
    * the new sensor to an existing display. */
   if ( mDisplayList[ row ][ column ]->isA( "DummyDisplay" ) ) {
-    KSGRD::SensorDisplay* newDisplay = 0;
+    KSGRD::SensorDisplay* newDisplay = nullptr;
     /* If the sensor type is supported by more than one display
      * type we popup a menu so the user can select what display is
      * wanted. */
@@ -347,7 +347,7 @@ KSGRD::SensorDisplay *WorkSheet::addDisplay( const TQString &hostName,
           newDisplay = new SensorLogger( this, "SensorLogger", sensorDescr );
           break;
         default:
-          return 0;
+          return nullptr;
       }
     } else if ( sensorType == "listview" )
       newDisplay = new ListView( this, "ListView", sensorDescr );
@@ -359,7 +359,7 @@ KSGRD::SensorDisplay *WorkSheet::addDisplay( const TQString &hostName,
       newDisplay = new ProcessController( this );
     else {
       kdDebug(1215) << "Unkown sensor type: " <<  sensorType << endl;
-      return 0;
+      return nullptr;
     }
 
     replaceDisplay( row, column, newDisplay );
@@ -570,7 +570,7 @@ void WorkSheet::createGrid( uint rows, uint columns )
   for ( uint r = 0; r < mRows; ++r ) {
     mDisplayList[ r ] = new KSGRD::SensorDisplay*[ mColumns ];
     for ( uint c = 0; c < mColumns; ++c )
-      mDisplayList[ r ][ c ] = 0;
+      mDisplayList[ r ][ c ] = nullptr;
   }
 
   /* set stretch factors for rows and columns */
@@ -592,7 +592,7 @@ void WorkSheet::resizeGrid( uint newRows, uint newColumns )
       if ( c < mColumns && r < mRows )
         newDisplayList[ r ][ c ] = mDisplayList[ r ][ c ];
       else
-        newDisplayList[ r ][ c ] = 0;
+        newDisplayList[ r ][ c ] = nullptr;
     }
   }
 
@@ -638,7 +638,7 @@ void WorkSheet::resizeGrid( uint newRows, uint newColumns )
 }
 
 KSGRD::SensorDisplay *WorkSheet::display( uint row, uint column ) {
-  if(row >= mRows || column >= mColumns) return 0;
+  if(row >= mRows || column >= mColumns) return nullptr;
   return mDisplayList[row][column];
 }
 KSGRD::SensorDisplay *WorkSheet::currentDisplay( uint *row, uint *column )
@@ -653,7 +653,7 @@ KSGRD::SensorDisplay *WorkSheet::currentDisplay( uint *row, uint *column )
         return ( mDisplayList[ r ][ c ] );
       }
 
-  return 0;
+  return nullptr;
 }
 
 void WorkSheet::fixTabOrder()

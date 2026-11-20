@@ -56,8 +56,8 @@ class SensorDisplay : public TQWidget, public SensorClient
     /**
       Constructor.
      */
-    SensorDisplay( TQWidget *parent = 0, const char *name = 0, 
-                   const TQString& title = 0, bool nf = false, bool isApplet = false );
+    SensorDisplay( TQWidget *parent = nullptr, const char *name = nullptr,
+                   const TQString& title = nullptr, bool nf = false, bool isApplet = false );
 
     /**
       Destructor.

@@ -44,8 +44,8 @@ class KSysGuardApplet : public KPanelApplet, public KSGRD::SensorBoard
 
   public:
     KSysGuardApplet( const TQString& configFile, Type type = Normal,
-                     int actions = 0, TQWidget *parent = 0,
-                     const char *name = 0 );
+                     int actions = 0, TQWidget *parent = nullptr,
+                     const char *name = nullptr );
     virtual ~KSysGuardApplet();
 
     virtual int heightForWidth( int width ) const;

@@ -39,7 +39,7 @@ class LogFile : public KSGRD::SensorDisplay
 {
 	TQ_OBJECT
 public:
-	LogFile(TQWidget *parent = 0, const char *name = 0, const TQString& title = 0);
+	LogFile(TQWidget *parent = nullptr, const char *name = nullptr, const TQString& title = nullptr);
 	~LogFile(void);
 
 	bool addSensor(const TQString& hostName, const TQString& sensorName,

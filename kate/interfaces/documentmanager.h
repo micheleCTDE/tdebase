@@ -61,7 +61,7 @@ class TDE_EXPORT DocumentManager : public TQObject
     /** open a document and return a pointer to the document, if you specify a pointer != 0 to the id parameter
      * you will get the document id returned too
      */
-    class Document *openURL(const KURL&url,const TQString &encoding=TQString::null,uint *id =0);
+    class Document *openURL(const KURL&url,const TQString &encoding=TQString::null,uint *id =nullptr);
     /** close a document by pointer
      */
     bool closeDocument(class Document *document);

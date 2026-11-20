@@ -62,7 +62,7 @@
 #include <unistd.h>
 //END Includes
 
-KateExternalToolsCommand *KateExternalToolsCommand::s_self=0;
+KateExternalToolsCommand *KateExternalToolsCommand::s_self=nullptr;
 
 //BEGIN KateExternalTool
 KateExternalTool::KateExternalTool( const TQString &name,
@@ -720,7 +720,7 @@ void KateExternalToolsConfigWidget::apply()
 void KateExternalToolsConfigWidget::slotSelectionChanged()
 {
   // update button state
-  bool hs =  lbTools->selectedItem() != 0;
+  bool hs =  lbTools->selectedItem() != nullptr;
   btnEdit->setEnabled( hs && dynamic_cast<ToolItem*>(lbTools->selectedItem()) );
   btnRemove->setEnabled( hs );
   btnMoveUp->setEnabled( ( lbTools->currentItem() > 0 ) && hs );
@@ -731,7 +731,7 @@ void KateExternalToolsConfigWidget::slotNew()
 {
   // display a editor, and if it is OK'd, create a new tool and
   // create a listbox item for it
-  KateExternalToolServiceEditor editor( 0, this );
+  KateExternalToolServiceEditor editor( nullptr, this );
 
   if ( editor.exec() )
   {
@@ -794,7 +794,7 @@ void KateExternalToolsConfigWidget::slotEdit()
     {
       int idx = lbTools->index( lbTools->selectedItem() );
       lbTools->removeItem( idx );
-      lbTools->insertItem( new ToolItem( 0, t->icon.isEmpty() ? blankIcon() : SmallIcon( t->icon ), t ), idx );
+      lbTools->insertItem( new ToolItem( nullptr, t->icon.isEmpty() ? blankIcon() : SmallIcon( t->icon ), t ), idx );
     }
 
     slotChanged();
@@ -827,12 +827,12 @@ void KateExternalToolsConfigWidget::slotMoveUp()
   {
     KateExternalTool *tool = ((ToolItem*)item)->tool;
     lbTools->removeItem( idx );
-    lbTools->insertItem( new ToolItem( 0, tool->icon.isEmpty() ? blankIcon() : SmallIcon( tool->icon ), tool ), idx-1 );
+    lbTools->insertItem( new ToolItem( nullptr, tool->icon.isEmpty() ? blankIcon() : SmallIcon( tool->icon ), tool ), idx-1 );
   }
   else // a separator!
   {
     lbTools->removeItem( idx );
-    lbTools->insertItem( new TQListBoxText( 0, "---" ), idx-1 );
+    lbTools->insertItem( new TQListBoxText( nullptr, "---" ), idx-1 );
   }
 
   lbTools->setCurrentItem( idx - 1 );
@@ -855,12 +855,12 @@ void KateExternalToolsConfigWidget::slotMoveDown()
   {
     KateExternalTool *tool = ((ToolItem*)item)->tool;
     lbTools->removeItem( idx );
-    lbTools->insertItem( new ToolItem( 0, tool->icon.isEmpty() ? blankIcon() : SmallIcon( tool->icon ), tool ), idx+1 );
+    lbTools->insertItem( new ToolItem( nullptr, tool->icon.isEmpty() ? blankIcon() : SmallIcon( tool->icon ), tool ), idx+1 );
   }
   else // a separator!
   {
     lbTools->removeItem( idx );
-    lbTools->insertItem( new TQListBoxText( 0, "---" ), idx+1 );
+    lbTools->insertItem( new TQListBoxText( nullptr, "---" ), idx+1 );
   }
 
   lbTools->setCurrentItem( idx+1 );

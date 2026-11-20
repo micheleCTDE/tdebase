@@ -34,7 +34,7 @@ class KateTabWidget : public KTabWidget
     };
 
   public:
-    KateTabWidget(TQWidget* parent, const char* name=0);
+    KateTabWidget(TQWidget* parent, const char* name=nullptr);
     virtual ~KateTabWidget();
 
     virtual void addTab ( TQWidget * child, const TQString & label );

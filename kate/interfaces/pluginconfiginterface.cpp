@@ -57,7 +57,7 @@ unsigned int PluginConfigInterface::pluginConfigInterfaceNumber () const
 PluginConfigInterface *Kate::pluginConfigInterface (Plugin *plugin)
 {                       
   if (!plugin)
-    return 0;
+    return nullptr;
 
   return static_cast<PluginConfigInterface*>(plugin->tqt_cast("Kate::PluginConfigInterface"));
 }

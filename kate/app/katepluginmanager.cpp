@@ -71,7 +71,7 @@ void KatePluginManager::setupPluginList ()
 
       info.load = false;
       info.service = ptr;
-      info.plugin = 0L;
+      info.plugin = nullptr;
 
       m_pluginList.push_back (info);
     }
@@ -147,14 +147,14 @@ void KatePluginManager::loadPlugin (KatePluginInfo *item)
   if (pluginName.isEmpty())
     pluginName=item->service->library();
 
-  item->load = (item->plugin = Kate::createPlugin (TQFile::encodeName(item->service->library()), Kate::application(), 0, pluginName));
+  item->load = (item->plugin = Kate::createPlugin (TQFile::encodeName(item->service->library()), Kate::application(), nullptr, pluginName));
 }
 
 void KatePluginManager::unloadPlugin (KatePluginInfo *item)
 {
   disablePluginGUI (item);
   if (item->plugin) delete item->plugin;
-  item->plugin = 0L;
+  item->plugin = nullptr;
   item->load = false;
 }
 
@@ -212,9 +212,9 @@ Kate::Plugin *KatePluginManager::plugin(const TQString &name)
         break;
     }
   }
-  return 0;
+  return nullptr;
 }
 
 bool KatePluginManager::pluginAvailable(const TQString &){return false;}
-class Kate::Plugin *KatePluginManager::loadPlugin(const TQString &,bool ){return 0;}
+class Kate::Plugin *KatePluginManager::loadPlugin(const TQString &,bool ){return nullptr;}
 void KatePluginManager::unloadPlugin(const TQString &,bool){;}

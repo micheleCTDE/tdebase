@@ -36,7 +36,7 @@ class KatePluginListView : public TDEListView
   friend class KatePluginListItem;
 
   public:
-    KatePluginListView (TQWidget *parent = 0, const char *name = 0);
+    KatePluginListView (TQWidget *parent = nullptr, const char *name = nullptr);
 
   signals:
     void stateChange(KatePluginListItem *, bool);

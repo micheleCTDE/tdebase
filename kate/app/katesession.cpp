@@ -88,7 +88,7 @@ namespace
 KateSession::KateSession(const KateSessionManager &manager, const TQString &sessionName, 
                          const TQString &fileName) :
   m_manager(manager), m_sessionName(sessionName), m_filename(fileName),
-  m_readOnly(false), m_documents(), m_config(NULL)
+  m_readOnly(false), m_documents(), m_config(nullptr)
 {
   load(false);
 }
@@ -96,7 +96,7 @@ KateSession::KateSession(const KateSessionManager &manager, const TQString &sess
 //------------------------------------
 KateSession::KateSession(const KateSession &session, const TQString &newSessionName) :
   m_manager(session.m_manager), m_sessionName(newSessionName), m_filename(),
-  m_readOnly(false), m_documents(session.m_documents), m_config(NULL)
+  m_readOnly(false), m_documents(session.m_documents), m_config(nullptr)
 {
   createFilename();
   if (session.m_config)
@@ -295,7 +295,7 @@ void KateSession::createFilename()
     return;
   }
   
-  int s = time(0);
+  int s = time(nullptr);
   TQCString tname;
   TQString tmpName;
   while (true)
@@ -315,7 +315,7 @@ void KateSession::createFilename()
 
 //BEGIN KateSessionManager
 //------------------------------------
-KateSessionManager *KateSessionManager::ksm_instance = NULL;
+KateSessionManager *KateSessionManager::ksm_instance = nullptr;
 
 //------------------------------------
 KateSessionManager* KateSessionManager::self()
@@ -331,7 +331,7 @@ KateSessionManager* KateSessionManager::self()
 KateSessionManager::KateSessionManager() :
   m_baseDir(locateLocal("data", KSM_DIR)+"/"), m_configFile(m_baseDir + KSM_FILE),
   m_activeSessionId(INVALID_SESSION), m_lastSessionId(INVALID_SESSION), m_sessions(),
-  m_config(NULL), m_startupOption(STARTUP_NEW), m_switchOption(SWITCH_DISCARD)
+  m_config(nullptr), m_startupOption(STARTUP_NEW), m_switchOption(SWITCH_DISCARD)
 {
   // Session startup and switch options
   updateSessionOptions(SO_ALL);
@@ -558,7 +558,7 @@ KateSession* KateSessionManager::getSessionFromId(int sessionId)
 {
   if (sessionId < 0 || sessionId >= (int)m_sessions.count())
   {
-    return NULL;
+    return nullptr;
   }
 
   return m_sessions[sessionId];
@@ -823,7 +823,7 @@ KateSessionChooser::KateSessionChooser(TQWidget *parent)
  : KDialogBase(parent, "", true, i18n("Session Chooser"),
                KDialogBase::User1 | KDialogBase::User2 | KDialogBase::User3, KDialogBase::User2,
                true, KStdGuiItem::quit(), KGuiItem(i18n("Open Session"), "document-open"),
-               KGuiItem(i18n("New Session"), "document-new")), m_listview(NULL)
+               KGuiItem(i18n("New Session"), "document-new")), m_listview(nullptr)
 {
   TQHBox *page = new TQHBox(this);
   page->setMinimumSize(400, 200);

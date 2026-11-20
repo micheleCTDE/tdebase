@@ -104,7 +104,7 @@ KateDocManager *KateDocManager::self ()
 
 Kate::Document *KateDocManager::createDoc ()
 {
-  KTextEditor::Document *doc = (KTextEditor::Document *) m_factory->createPart (0, "", this, "", "KTextEditor::Document");
+  KTextEditor::Document *doc = (KTextEditor::Document *) m_factory->createPart (nullptr, "", this, "", "KTextEditor::Document");
 
   m_docList.append((Kate::Document *)doc);
   m_docDict.insert (doc->documentNumber(), (Kate::Document *)doc);
@@ -141,7 +141,7 @@ void KateDocManager::deleteDoc (Kate::Document *doc)
   if (activeId == id)
   {
     // special case of documentChanged, no longer any doc here !
-    m_currentDoc = 0;
+    m_currentDoc = nullptr;
 
     emit documentChanged ();
     emit m_documentManager->documentChanged ();
@@ -222,13 +222,13 @@ Kate::Document *KateDocManager::findDocumentByUrl( KURL url )
       return it.current();
   }
 
-  return 0L;
+  return nullptr;
 }
 
 bool KateDocManager::isOpen(KURL url)
 {
   // return just if we found some document with this url
-  return findDocumentByUrl (url) != 0;
+  return findDocumentByUrl (url) != nullptr;
 }
 
 Kate::Document *KateDocManager::openURL (const KURL& url,const TQString &encoding, uint *id, bool isTempFile)
@@ -484,7 +484,7 @@ void KateDocManager::restoreDocumentList (TDEConfig* config)
         i18n("Reopening files from the last session..."),
         TQString::null,
         count,
-        0,
+        nullptr,
         "openprog");
   
   KWin::setOnDesktop(pd->winId(), KWin::currentDesktop());
@@ -494,7 +494,7 @@ void KateDocManager::restoreDocumentList (TDEConfig* config)
   for (unsigned int i=0; i < count; i++)
   {
     config->setGroup(TQString("Document %1").arg(i));
-    Kate::Document *doc = 0;
+    Kate::Document *doc = nullptr;
 
     if (first)
     {

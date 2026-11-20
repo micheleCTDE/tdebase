@@ -52,7 +52,7 @@ namespace Kate
 class MessageView : public DockViewBase {
   TQ_OBJECT
   public:
-    MessageView( TQWidget *parent=0, const char *name=0 );
+    MessageView( TQWidget *parent=nullptr, const char *name=nullptr );
     ~MessageView();
     
   public slots:

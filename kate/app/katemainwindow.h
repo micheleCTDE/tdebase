@@ -105,7 +105,7 @@ class KateMainWindow : public KateMDI::MainWindow, virtual public KParts::PartBa
     bool queryCloseAllDocuments();
     bool queryClose_internal();
 
-    void openURL (const TQString &name=0L);
+    void openURL (const TQString &name=nullptr);
 
   public slots:
     /**
@@ -227,7 +227,7 @@ class KateSessionListActionMenu : public TDEActionMenu
   TQ_OBJECT
 
   public:
-    KateSessionListActionMenu(KateMainWindow *mw, const TQString &text, TQObject *parent = NULL, const char *name = NULL);
+    KateSessionListActionMenu(KateMainWindow *mw, const TQString &text, TQObject *parent = nullptr, const char *name = nullptr);
    ~KateSessionListActionMenu() {}
 
   public slots:

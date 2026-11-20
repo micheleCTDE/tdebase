@@ -70,7 +70,7 @@ PluginManager *Application::pluginManager ()
 MainWindow *Application::activeMainWindow ()
 {
   if (!d->app->activeMainWindow())
-    return 0;
+    return nullptr;
 
   return d->app->activeMainWindow()->mainWindow();
 }
@@ -85,7 +85,7 @@ MainWindow *Application::mainWindow (uint n)
   if (n < mainWindows ())
     return d->app->mainWindow (n)->mainWindow();
 
-  return 0;
+  return nullptr;
 }
 
 Application *application ()

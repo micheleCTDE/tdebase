@@ -57,7 +57,7 @@ class KateExternalToolsMenuAction : public TDEActionMenu
 
   TQ_OBJECT
   public:
-    KateExternalToolsMenuAction( const TQString &text=TQString::null, TQObject *parent=0, const char* name=0, class KateMainWindow *mw=0 );
+    KateExternalToolsMenuAction( const TQString &text=TQString::null, TQObject *parent=nullptr, const char* name=nullptr, class KateMainWindow *mw=nullptr );
     ~KateExternalToolsMenuAction() {};
 
     /**
@@ -205,8 +205,8 @@ class KateExternalToolServiceEditor : public KDialogBase
 
   public:
 
-    KateExternalToolServiceEditor( KateExternalTool *tool=0,
-    				   TQWidget *parent=0, const char *name=0 );
+    KateExternalToolServiceEditor( KateExternalTool *tool=nullptr,
+				   TQWidget *parent=nullptr, const char *name=nullptr );
 
     class TQLineEdit *leName, *leExecutable, *leMimetypes,*leCmdLine;
     class TQTextEdit *teCommand;

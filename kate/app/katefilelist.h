@@ -81,7 +81,7 @@ class KateFileList : public TDEListView
   friend class KFLConfigPage;
 
   public:
-    KateFileList (KateMainWindow *main, KateViewManager *_viewManager, TQWidget * parent = 0, const char * name = 0 );
+    KateFileList (KateMainWindow *main, KateViewManager *_viewManager, TQWidget * parent = nullptr, const char * name = nullptr );
     ~KateFileList ();
 
     int sortType () const { return m_sort; };
@@ -174,7 +174,7 @@ class KateFileList : public TDEListView
 class KFLConfigPage : public Kate::ConfigPage {
   TQ_OBJECT
   public:
-    KFLConfigPage( TQWidget* parent=0, const char *name=0, KateFileList *fl=0 );
+    KFLConfigPage( TQWidget* parent=nullptr, const char *name=nullptr, KateFileList *fl=nullptr );
     virtual ~KFLConfigPage() {};
 
     virtual void apply();

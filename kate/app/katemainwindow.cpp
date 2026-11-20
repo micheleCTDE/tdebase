@@ -87,7 +87,7 @@
 uint KateMainWindow::uniqueID = 1;
 
 KateMainWindow::KateMainWindow (TDEConfig *sconfig, const TQString &sgroup)
-  : KateMDI::MainWindow (0,(TQString(TQString("__KateMainWindow#%1").arg(uniqueID))).latin1())
+  : KateMDI::MainWindow (nullptr,(TQString(TQString("__KateMainWindow#%1").arg(uniqueID))).latin1())
 {
   // first the very important id
   myID = uniqueID;
@@ -95,8 +95,8 @@ KateMainWindow::KateMainWindow (TDEConfig *sconfig, const TQString &sgroup)
 
   m_modignore = false;
 
-  console = 0;
-  greptool = 0;
+  console = nullptr;
+  greptool = nullptr;
 
   // here we go, set some usable default sizes
   if (!initialGeometrySet())
@@ -272,7 +272,7 @@ void KateMainWindow::setupActions()
     externalTools->setWhatsThis( i18n("Launch external helper applications") );
   }
 
-  TDEToggleAction* showFullScreenAction = KStdAction::fullScreen( 0, 0, actionCollection(),this);
+  TDEToggleAction* showFullScreenAction = KStdAction::fullScreen( nullptr, nullptr, actionCollection(),this);
   connect( showFullScreenAction,TQ_SIGNAL(toggled(bool)), this,TQ_SLOT(slotFullScreen(bool)));
 
   documentOpenWith = new TDEActionMenu(i18n("Open W&ith"), actionCollection(), "file_open_with");
@@ -533,7 +533,7 @@ void KateMainWindow::slotGrepToolItemSelected(const TQString &filename,int linen
   KURL fileURL;
   fileURL.setPath( filename );
   m_viewManager->openURL( fileURL );
-  if ( m_viewManager->activeView() == 0 ) return;
+  if ( !m_viewManager->activeView() ) return;
   m_viewManager->activeView()->gotoLineNumber( linenumber );
   raise();
   setActiveWindow();

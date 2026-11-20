@@ -42,7 +42,7 @@ class KateVSStatusBar : public KStatusBar
   TQ_OBJECT
 
    public:
-      KateVSStatusBar ( KateViewSpace *parent = 0L, const char *name = 0L );
+      KateVSStatusBar ( KateViewSpace *parent = nullptr, const char *name = nullptr );
       virtual ~KateVSStatusBar ();
 
    public slots:
@@ -76,7 +76,7 @@ class KateViewSpace : public TQVBox
   TQ_OBJECT
 
   public:
-    KateViewSpace(KateViewSpaceContainer *, TQWidget* parent=0, const char* name=0);
+    KateViewSpace(KateViewSpaceContainer *, TQWidget* parent=nullptr, const char* name=nullptr);
     ~KateViewSpace();
     bool isActiveSpace();
     void setActive(bool b, bool showled=false);

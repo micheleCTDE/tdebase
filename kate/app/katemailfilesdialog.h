@@ -38,8 +38,8 @@ class KateMainWindow;
 class KateMailDialog : public KDialogBase {
   TQ_OBJECT
   public:
-    KateMailDialog( TQWidget *parent=0,
-                          KateMainWindow *mainwin=0 );
+    KateMailDialog( TQWidget *parent=nullptr,
+                          KateMainWindow *mainwin=nullptr );
     ~KateMailDialog() {};
 
     /**

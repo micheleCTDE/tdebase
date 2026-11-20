@@ -69,14 +69,14 @@ TQPtrList<KTextEditor::Document> KWrite::docList;
 TQPtrList<KWrite> KWrite::winList;
 
 KWrite::KWrite (KTextEditor::Document *doc)
-    : m_view(0),
-      m_recentFiles(0),
-      m_paShowPath(0),
-      m_paShowStatusBar(0)
+    : m_view(nullptr),
+      m_recentFiles(nullptr),
+      m_paShowPath(nullptr),
+      m_paShowStatusBar(nullptr)
 {
   if ( !doc )
   {
-    if ( !(doc = KTextEditor::EditorChooser::createDocument(0,"KTextEditor::Document")) )
+    if ( !(doc = KTextEditor::EditorChooser::createDocument(nullptr,"KTextEditor::Document")) )
     {
       KMessageBox::error(this, i18n("A TDE text-editor component could not be found;\n"
                                     "please check your TDE installation."));
@@ -86,7 +86,7 @@ KWrite::KWrite (KTextEditor::Document *doc)
     docList.append(doc);
   }
 
-  m_view = doc->createView (this, 0L);
+  m_view = doc->createView (this, nullptr);
 
   setCentralWidget(m_view);
 
@@ -509,7 +509,7 @@ void KWrite::restore()
   {
      buf = TQString("Document %1").arg(z);
      config->setGroup(buf);
-     doc=KTextEditor::EditorChooser::createDocument(0,"KTextEditor::Document");
+     doc=KTextEditor::EditorChooser::createDocument(nullptr,"KTextEditor::Document");
 
      if (KTextEditor::configInterface(doc))
        KTextEditor::configInterface(doc)->readSessionConfig(config);
@@ -527,11 +527,11 @@ void KWrite::restore()
 
 static TDECmdLineOptions options[] =
 {
-  { "stdin",    I18N_NOOP("Read the contents of stdin"), 0},
-  { "encoding <argument>",      I18N_NOOP("Set encoding for the file to open"), 0 },
-  { "line <argument>",      I18N_NOOP("Navigate to this line"), 0 },
-  { "column <argument>",      I18N_NOOP("Navigate to this column"), 0 },
-  { "+[URL]",   I18N_NOOP("Document to open"), 0 },
+  { "stdin",    I18N_NOOP("Read the contents of stdin"), nullptr},
+  { "encoding <argument>",      I18N_NOOP("Set encoding for the file to open"), nullptr },
+  { "line <argument>",      I18N_NOOP("Navigate to this line"), nullptr },
+  { "column <argument>",      I18N_NOOP("Navigate to this column"), nullptr },
+  { "+[URL]",   I18N_NOOP("Document to open"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -552,7 +552,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
                          I18N_NOOP("KWrite"),
                          kWriteVersion.latin1(),
                          I18N_NOOP( "KWrite - Text Editor" ), TDEAboutData::License_LGPL_V2,
-                         I18N_NOOP( "(c) 2000-2005 The Kate Authors" ), 0 );
+                         I18N_NOOP( "(c) 2000-2005 The Kate Authors" ), nullptr );
 
   aboutData.addAuthor ("Christoph Cullmann", I18N_NOOP("Maintainer"), "cullmann@kde.org", "http://www.babylon2k.de");
   aboutData.addAuthor ("Anders Lund", I18N_NOOP("Core Developer"), "anders@alweb.dk", "http://www.alweb.dk");
@@ -565,8 +565,8 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
   aboutData.addAuthor ("Michael McCallum", I18N_NOOP("Core Developer"), "gholam@xtra.co.nz");
   aboutData.addAuthor ("Jochen Wilhemly", I18N_NOOP( "KWrite Author" ), "digisnap@cs.tu-berlin.de" );
   aboutData.addAuthor ("Michael Koch",I18N_NOOP("KWrite port to KParts"), "koch@kde.org");
-  aboutData.addAuthor ("Christian Gebauer", 0, "gebauer@kde.org" );
-  aboutData.addAuthor ("Simon Hausmann", 0, "hausmann@kde.org" );
+  aboutData.addAuthor ("Christian Gebauer", nullptr, "gebauer@kde.org" );
+  aboutData.addAuthor ("Simon Hausmann", nullptr, "hausmann@kde.org" );
   aboutData.addAuthor ("Glen Parker",I18N_NOOP("KWrite Undo History, Kspell integration"), "glenebob@nwlink.com");
   aboutData.addAuthor ("Scott Manson",I18N_NOOP("KWrite XML Syntax highlighting support"), "sdmanson@alltel.net");
   aboutData.addAuthor ("John Firebaugh",I18N_NOOP("Patches and more"), "jfirebaugh@kde.org");
@@ -612,7 +612,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
     bool nav = false;
     int line = 0, column = 0;
 
-    TQTextCodec *codec = args->isSet("encoding") ? TQTextCodec::codecForName(args->getOption("encoding")) : 0;
+    TQTextCodec *codec = args->isSet("encoding") ? TQTextCodec::codecForName(args->getOption("encoding")) : nullptr;
 
     if (args->isSet ("line"))
     {

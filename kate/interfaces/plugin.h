@@ -39,7 +39,7 @@ class TDE_EXPORT Plugin : public TQObject
   TQ_OBJECT
 
   public:
-    Plugin (Application *application = 0, const char *name = 0 );
+    Plugin (Application *application = nullptr, const char *name = nullptr );
     virtual ~Plugin ();
 
     unsigned int pluginNumber () const;
@@ -52,7 +52,7 @@ class TDE_EXPORT Plugin : public TQObject
     unsigned int myPluginNumber;
 };
 
-TDE_EXPORT Plugin *createPlugin ( const char* libname, Application *application = 0, const char *name = 0,const TQStringList &args = TQStringList() );
+TDE_EXPORT Plugin *createPlugin ( const char* libname, Application *application = nullptr, const char *name = nullptr,const TQStringList &args = TQStringList() );
 
 /*
  * view plugin class

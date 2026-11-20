@@ -44,7 +44,7 @@ class Splitter : public TQSplitter
   
 
   public:
-    Splitter(Orientation o, TQWidget* parent=0, const char* name=0);
+    Splitter(Orientation o, TQWidget* parent=nullptr, const char* name=nullptr);
     ~Splitter();
 
     /** Since there is supposed to be only 2 childs of a katesplitter,
@@ -65,7 +65,7 @@ class ToggleToolViewAction : public TDEToggleAction
 
   public:
     ToggleToolViewAction ( const TQString& text, const TDEShortcut& cut,
-                           class ToolView *tv, TQObject* parent = 0, const char* name = 0 );
+                           class ToolView *tv, TQObject* parent = nullptr, const char* name = nullptr );
 
     virtual ~ToggleToolViewAction();
 
@@ -264,7 +264,7 @@ class MainWindow : public KParts::MainWindow
     /**
      * Constructor
      */
-    MainWindow (TQWidget* parentWidget = 0, const char* name = 0);
+    MainWindow (TQWidget* parentWidget = nullptr, const char* name = nullptr);
 
     /**
      * Destructor

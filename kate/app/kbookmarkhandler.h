@@ -35,7 +35,7 @@ class KBookmarkHandler : public TQObject, public KBookmarkOwner
     TQ_OBJECT
 
 public:
-    KBookmarkHandler( KateFileSelector *parent, TDEPopupMenu *tdepopupmenu=0 );
+    KBookmarkHandler( KateFileSelector *parent, TDEPopupMenu *tdepopupmenu=nullptr );
     ~KBookmarkHandler();
 
     // KBookmarkOwner interface:

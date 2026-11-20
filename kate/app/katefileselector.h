@@ -79,8 +79,8 @@ class KateFileSelector : public TQVBox
     /* When to sync to current document directory */
     enum AutoSyncEvent { DocumentChanged=1, GotVisible=2 };
 
-    KateFileSelector( KateMainWindow *mainWindow=0, KateViewManager *viewManager=0,
-                      TQWidget * parent = 0, const char * name = 0 );
+    KateFileSelector( KateMainWindow *mainWindow=nullptr, KateViewManager *viewManager=nullptr,
+                      TQWidget * parent = nullptr, const char * name = nullptr );
     ~KateFileSelector();
 
     void readConfig( TDEConfig *, const TQString & );
@@ -146,7 +146,7 @@ class KateFileSelector : public TQVBox
 class KFSConfigPage : public Kate::ConfigPage {
   TQ_OBJECT
   public:
-    KFSConfigPage( TQWidget* parent=0, const char *name=0, KateFileSelector *kfs=0);
+    KFSConfigPage( TQWidget* parent=nullptr, const char *name=nullptr, KateFileSelector *kfs=nullptr);
     virtual ~KFSConfigPage() {};
 
     virtual void apply();

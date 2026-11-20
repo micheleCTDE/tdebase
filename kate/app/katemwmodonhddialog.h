@@ -35,7 +35,7 @@ class KateMwModOnHdDialog : public KDialogBase
 {
   TQ_OBJECT
   public:
-    KateMwModOnHdDialog( DocVector docs, TQWidget *parent=0, const char *name=0 );
+    KateMwModOnHdDialog( DocVector docs, TQWidget *parent=nullptr, const char *name=nullptr );
     ~KateMwModOnHdDialog();
 
   protected slots:

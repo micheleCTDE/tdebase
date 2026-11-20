@@ -75,7 +75,7 @@ class KateSessionPanelToolBarParent: public TQFrame
   TQ_OBJECT
 
   public:
-    KateSessionPanelToolBarParent(TQWidget *parent) : TQFrame(parent), m_tbar(0) {}
+    KateSessionPanelToolBarParent(TQWidget *parent) : TQFrame(parent), m_tbar(nullptr) {}
    ~KateSessionPanelToolBarParent() {}
     void setToolBar(TDEToolBar *tbar);
 
@@ -115,8 +115,8 @@ class KateSessionPanel : public TQVBox
  	
   public:
 
-    KateSessionPanel(KateMainWindow *mainWindow=0, KateViewManager *viewManager=0,
-                     TQWidget *parent=0, const char *name=0);
+    KateSessionPanel(KateMainWindow *mainWindow=nullptr, KateViewManager *viewManager=nullptr,
+                     TQWidget *parent=nullptr, const char *name=nullptr);
     ~KateSessionPanel() {}
 
   signals:

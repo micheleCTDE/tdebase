@@ -56,13 +56,13 @@ class DockViewBase : public TQVBox {
   /**
       Create a KateDockViewBase.
   */
-  DockViewBase( TQWidget *parent=0, const char *name=0 );
+  DockViewBase( TQWidget *parent=nullptr, const char *name=nullptr );
   
   /**
       Create a KateDockViewBase with the title prefix @p prefix
       and the title @p title.
   */
-  DockViewBase( const TQString &prefix, const TQString &title, TQWidget *parent=0, const char *name=0 );
+  DockViewBase( const TQString &prefix, const TQString &title, TQWidget *parent=nullptr, const char *name=nullptr );
   
   ~DockViewBase();
   

@@ -97,7 +97,7 @@ Plugin *createPlugin ( const char* libname, Application *application, const char
 PluginViewInterface *pluginViewInterface (Plugin *plugin)
 {
   if (!plugin)
-    return 0;
+    return nullptr;
 
   return static_cast<PluginViewInterface*>(plugin->tqt_cast("Kate::PluginViewInterface"));
 }

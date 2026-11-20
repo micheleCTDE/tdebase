@@ -67,10 +67,10 @@ KateViewManager::KateViewManager (KateMainWindow *parent)
   // important, set them up, as we use them in other methodes
   setupActions ();
 
-  guiMergedView=0;
+  guiMergedView=nullptr;
 
   m_viewManager = new Kate::ViewManager (this);
-  m_currentContainer=0;
+  m_currentContainer=nullptr;
  connect(m_mainWindow->tabWidget(),TQ_SIGNAL(currentChanged(TQWidget*)),this,TQ_SLOT(tabChanged(TQWidget*)));
  slotNewTab();
  tabChanged(m_mainWindow->tabWidget()->currentPage());
@@ -277,7 +277,7 @@ KateViewSpace* KateViewManager::activeViewSpace ()
   if (m_currentContainer) {
     return m_currentContainer->activeViewSpace();
   }
-  return 0L;
+  return nullptr;
 }
 
 Kate::View* KateViewManager::activeView ()
@@ -285,7 +285,7 @@ Kate::View* KateViewManager::activeView ()
   if (m_currentContainer) {
     return m_currentContainer->activeView();
   }
-  return 0L;
+  return nullptr;
 }
 
 void KateViewManager::setActiveSpace ( KateViewSpace* vs )

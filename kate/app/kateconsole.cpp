@@ -41,7 +41,7 @@
 
 KateConsole::KateConsole (KateMainWindow *mw, KateMDI::ToolView* parent)
  : TQVBox (parent)
- , m_part (0)
+ , m_part (nullptr)
  , m_mw (mw)
  , m_toolView (parent)
 {
@@ -83,7 +83,7 @@ void KateConsole::loadConsoleIfNeeded()
 
 void KateConsole::slotDestroyed ()
 {
-  m_part = 0;
+  m_part = nullptr;
 
   // hide the dockwidget
   if (parentWidget())

@@ -147,7 +147,7 @@ KateSaveModifiedDialog::KateSaveModifiedDialog(TQWidget *parent, TQPtrList<Kate:
 	m_list->setResizeMode(TQListView::LastColumn);
 	if (0) {
 		m_projectRoot=new TQListViewItem(m_list,i18n("Projects"));
-	} else m_projectRoot=0;
+	} else m_projectRoot=nullptr;
 	if (documents.count()>0) {
 		m_documentRoot=new TQListViewItem(m_list,i18n("Documents"));
 		const uint docCnt=documents.count();
@@ -155,7 +155,7 @@ KateSaveModifiedDialog::KateSaveModifiedDialog(TQWidget *parent, TQPtrList<Kate:
 			new KateSaveModifiedDocumentCheckListItem(m_documentRoot,documents.at(i));
 		}
 		m_documentRoot->setOpen(true);
-	} else m_documentRoot=0;
+	} else m_documentRoot=nullptr;
 	connect(m_list, TQ_SIGNAL(clicked(TQListViewItem *)), TQ_SLOT(slotItemSelected()));
 	connect(m_list, TQ_SIGNAL(doubleClicked(TQListViewItem *)), TQ_SLOT(slotItemSelected()));
 	connect(m_list, TQ_SIGNAL(spacePressed(TQListViewItem *)), TQ_SLOT(slotItemSelected()));

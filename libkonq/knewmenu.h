@@ -57,8 +57,8 @@ public:
     /**
      * Constructor
      */
-    KNewMenu( TDEActionCollection * _collec, const char *name=0L );
-    KNewMenu( TDEActionCollection * _collec, TQWidget *parentWidget, const char *name=0L );
+    KNewMenu( TDEActionCollection * _collec, const char *name=nullptr );
+    KNewMenu( TDEActionCollection * _collec, TQWidget *parentWidget, const char *name=nullptr );
     virtual ~KNewMenu();
 
     /**

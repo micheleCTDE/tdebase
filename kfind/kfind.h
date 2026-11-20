@@ -23,7 +23,7 @@ class Kfind: public TQWidget
     TQ_OBJECT
 
 public:
-    Kfind(TQWidget * parent = 0, const char * name = 0);
+    Kfind(TQWidget * parent = nullptr, const char * name = nullptr);
     ~Kfind();
 
     void setURL( const KURL &url );

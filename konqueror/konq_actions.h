@@ -35,7 +35,7 @@ class KonqBidiHistoryAction : public TDEAction
 {
   TQ_OBJECT
 public:
-    KonqBidiHistoryAction( const TQString & text, TQObject* parent = 0, const char* name = 0 );
+    KonqBidiHistoryAction( const TQString & text, TQObject* parent = nullptr, const char* name = nullptr );
 
     virtual ~KonqBidiHistoryAction() {};
 
@@ -72,16 +72,16 @@ class KonqLogoAction : public TDEAction
 {
   TQ_OBJECT
 public:
-    KonqLogoAction( const TQString& text, int accel = 0, TQObject* parent = 0, const char* name = 0 );
+    KonqLogoAction( const TQString& text, int accel = 0, TQObject* parent = nullptr, const char* name = nullptr );
     KonqLogoAction( const TQString& text, int accel,
-	            TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+	            TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
     KonqLogoAction( const TQString& text, const TQIconSet& pix, int accel = 0,
-	            TQObject* parent = 0, const char* name = 0 );
+	            TQObject* parent = nullptr, const char* name = nullptr );
     KonqLogoAction( const TQString& text, const TQIconSet& pix, int accel,
-	            TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+	            TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
     // text missing !
     KonqLogoAction( const TQStringList& icons, TQObject* receiver,
-                    const char* slot, TQObject* parent, const char* name = 0 );
+                    const char* slot, TQObject* parent, const char* name = nullptr );
 
     virtual int plug( TQWidget *widget, int index = -1 );
     virtual void updateIcon(int id);

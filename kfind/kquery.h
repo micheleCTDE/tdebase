@@ -20,7 +20,7 @@ class KQuery : public TQObject
   TQ_OBJECT
 
  public:
-  KQuery(TQObject *parent = 0, const char * name = 0);
+  KQuery(TQObject *parent = nullptr, const char * name = nullptr);
   ~KQuery();
 
   void setSizeRange( int mode, TDEIO::filesize_t value1, TDEIO::filesize_t value2 );

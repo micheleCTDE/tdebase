@@ -52,7 +52,7 @@ protected slots:
     void slotDropped(TDEListView*,TQDropEvent*,TQListViewItem*,TQListViewItem*);
     void slotCreateFolder();
     void slotDelete();
-    void slotProperties(KonqSidebarBookmarkItem *bi = 0);
+    void slotProperties(KonqSidebarBookmarkItem *bi = nullptr);
     void slotOpenNewWindow();
     void slotOpenTab();
     void slotCopyLocation();
@@ -81,7 +81,7 @@ class BookmarkEditDialog : public KDialogBase
 
 public:
     BookmarkEditDialog( const TQString& title, const TQString& url,
-                        TQWidget * = 0, const char * = 0,
+                        TQWidget * = nullptr, const char * = nullptr,
                         const TQString& caption = i18n( "Add Bookmark" ) );
 
     TQString finalUrl() const;

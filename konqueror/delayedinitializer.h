@@ -26,7 +26,7 @@ class DelayedInitializer : public TQObject
 {
     TQ_OBJECT
 public:
-    DelayedInitializer( int eventType, TQObject *parent, const char *name = 0 );
+    DelayedInitializer( int eventType, TQObject *parent, const char *name = nullptr );
 
     virtual bool eventFilter( TQObject *receiver, TQEvent *event );
 

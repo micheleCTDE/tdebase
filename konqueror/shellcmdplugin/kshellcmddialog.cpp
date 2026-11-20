@@ -62,7 +62,7 @@ KShellCommandDialog::KShellCommandDialog(const TQString& title, const TQString& 
 KShellCommandDialog::~KShellCommandDialog()
 {
    delete m_shell;
-   m_shell=0;
+   m_shell=nullptr;
 }
 
 void KShellCommandDialog::disableStopButton()
@@ -73,14 +73,14 @@ void KShellCommandDialog::disableStopButton()
 void KShellCommandDialog::slotClose()
 {
    delete m_shell;
-   m_shell=0;
+   m_shell=nullptr;
    accept();
 }
 
 //blocking
 int KShellCommandDialog::executeCommand()
 {
-   if (m_shell==0)
+   if (!m_shell)
       return 0;
    //kdDebug()<<"---------- KShellCommandDialog::executeCommand()"<<endl;
    m_shell->exec();

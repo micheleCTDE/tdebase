@@ -40,7 +40,7 @@ class LIBKONQ_EXPORT KonqIconDrag : public TQIconDrag
     TQ_OBJECT
 
 public:
-    KonqIconDrag( TQWidget * dragSource, const char* name = 0 );
+    KonqIconDrag( TQWidget * dragSource, const char* name = nullptr );
     virtual ~KonqIconDrag() {}
 
     const char* format( int i ) const;
@@ -87,7 +87,7 @@ class LIBKONQ_EXPORT KonqDrag : public TQUriDrag
 public:
     // KDE4: remove, use KonqDrag constructor instead
     static KonqDrag * newDrag( const KURL::List & urls,
-                               bool move, TQWidget * dragSource = 0, const char* name = 0 );
+                               bool move, TQWidget * dragSource = nullptr, const char* name = nullptr );
 
     /**
      * Create a KonqDrag object.
@@ -97,7 +97,7 @@ public:
      * @param dragSource parent object
      * @since 3.5
      */
-    KonqDrag( const KURL::List & urls, const KURL::List& mostLocalUrls, bool cut, TQWidget * dragSource = 0 );
+    KonqDrag( const KURL::List & urls, const KURL::List& mostLocalUrls, bool cut, TQWidget * dragSource = nullptr );
 
 protected:
     // KDE4: remove

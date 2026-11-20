@@ -31,7 +31,7 @@ class KShellCommandDialog:public KDialog
 {
    TQ_OBJECT
    public:
-      KShellCommandDialog(const TQString& title, const TQString& command, TQWidget* parent=0, bool modal=false);
+      KShellCommandDialog(const TQString& title, const TQString& command, TQWidget* parent=nullptr, bool modal=false);
       virtual ~KShellCommandDialog();
       //blocking
       int executeCommand();

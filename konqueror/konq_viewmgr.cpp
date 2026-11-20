@@ -48,9 +48,9 @@ KonqViewManager::KonqViewManager( KonqMainWindow *mainWindow )
  : KParts::PartManager( mainWindow )
 {
   m_pMainWindow = mainWindow;
-  m_pDocContainer = 0L;
+  m_pDocContainer = nullptr;
+  m_pamProfiles = nullptr;
 
-  m_pamProfiles = 0L;
   m_bProfileListDirty = true;
   m_bLoadingProfile = false;
 
@@ -68,7 +68,7 @@ KonqView* KonqViewManager::Initialize( const TQString &serviceType, const TQStri
   if ( newViewFactory.isNull() )
   {
     kdDebug(1202) << "KonqViewManager::Initialize() No suitable factory found." << endl;
-    return 0;
+    return nullptr;
   }
 
   KonqView* childView = setupView( m_pMainWindow, newViewFactory, service, partServiceOffers, appServiceOffers, serviceType, false );
@@ -109,7 +109,7 @@ KonqView* KonqViewManager::splitView ( TQt::Orientation orientation,
   KonqViewFactory newViewFactory = createView( serviceType, serviceName, service, partServiceOffers, appServiceOffers, forceAutoEmbed );
 
   if( newViewFactory.isNull() )
-    return 0L; //do not split at all if we can't create the new view
+    return nullptr; //do not split at all if we can't create the new view
 
   assert( splitFrame );
 
@@ -209,7 +209,7 @@ KonqView* KonqViewManager::splitWindow( TQt::Orientation orientation,
 
   // Don't crash when doing things too quickly.
   if (!m_pMainWindow || !m_pMainWindow->currentView())
-    return 0L;
+    return nullptr;
 
   KURL url = m_pMainWindow->currentView()->url();
   TQString locationBarURL = m_pMainWindow->currentView()->locationBarURL();
@@ -220,7 +220,7 @@ KonqView* KonqViewManager::splitWindow( TQt::Orientation orientation,
   KonqViewFactory newViewFactory = createView( serviceType, serviceName, service, partServiceOffers, appServiceOffers );
 
   if( newViewFactory.isNull() )
-    return 0L; //do not split at all if we can't create the new view
+    return nullptr; //do not split at all if we can't create the new view
 
   KonqFrameBase* mainFrame = m_pMainWindow->childFrame();
 
@@ -230,7 +230,7 @@ KonqView* KonqViewManager::splitWindow( TQt::Orientation orientation,
   TQPoint pos = mainFrame->widget()->pos();
   m_pMainWindow->removeChildFrame( mainFrame );
 
-  KonqFrameContainer *newContainer = new KonqFrameContainer( orientation, m_pMainWindow, 0L);
+  KonqFrameContainer *newContainer = new KonqFrameContainer( orientation, m_pMainWindow, nullptr);
   connect(newContainer,TQ_SIGNAL(ctrlTabPressed()),m_pMainWindow,TQ_SLOT(slotCtrlTabPressed()));
 
   m_pMainWindow->insertChildFrame( newContainer );
@@ -313,7 +313,7 @@ KonqView* KonqViewManager::addTab(const TQString &serviceType, const TQString &s
   printFullHierarchy( m_pMainWindow );
 #endif
 
-  if (m_pDocContainer == 0L)
+  if (!m_pDocContainer)
   {
     if (m_pMainWindow &&
         m_pMainWindow->currentView() &&
@@ -321,7 +321,7 @@ KonqView* KonqViewManager::addTab(const TQString &serviceType, const TQString &s
        m_pDocContainer = m_pMainWindow->currentView()->frame();
     } else {
        kdDebug(1202) << "This view profile does not support tabs." << endl;
-       return 0L;
+       return nullptr;
     }
   }
 
@@ -331,7 +331,7 @@ KonqView* KonqViewManager::addTab(const TQString &serviceType, const TQString &s
   KonqViewFactory newViewFactory = createView( serviceType, serviceName, service, partServiceOffers, appServiceOffers, true /*forceAutoEmbed*/ );
 
   if( newViewFactory.isNull() )
-    return 0L; //do not split at all if we can't create the new view
+    return nullptr; //do not split at all if we can't create the new view
 
   if (m_pDocContainer->frameType() != "Tabs") convertDocContainer();
 
@@ -348,7 +348,7 @@ KonqView* KonqViewManager::addTab(const TQString &serviceType, const TQString &s
 
 KonqView* KonqViewManager::addTabFromHistory( int steps, bool openAfterCurrentPage )
 {
-  if (m_pDocContainer == 0L)
+  if (!m_pDocContainer)
   {
       if (m_pMainWindow &&
 	  m_pMainWindow->currentView() &&
@@ -356,7 +356,7 @@ KonqView* KonqViewManager::addTabFromHistory( int steps, bool openAfterCurrentPa
 	  m_pDocContainer = m_pMainWindow->currentView()->frame();
       } else {
 	  kdDebug(1202) << "This view profile does not support tabs." << endl;
-	  return 0L;
+	  return nullptr;
       }
   }
   if (m_pDocContainer->frameType() != "Tabs") convertDocContainer();
@@ -366,13 +366,12 @@ KonqView* KonqViewManager::addTabFromHistory( int steps, bool openAfterCurrentPa
 
   const HistoryEntry * he = m_pMainWindow->currentView()->historyAt(newPos);
   if(!he)
-      return 0L;
-
-  KonqView* newView = 0L;
+      return nullptr;
+  KonqView* newView = nullptr;
   newView  = addTab( he->strServiceType, he->strServiceName, false, openAfterCurrentPage );
 
   if(!newView)
-      return 0L;
+      return nullptr;
 
   newView->copyHistory(m_pMainWindow->currentView());
   newView->setHistoryPos(newPos);
@@ -390,7 +389,7 @@ void KonqViewManager::duplicateTab( KonqFrameBase* tab, bool openAfterCurrentPag
   printFullHierarchy( m_pMainWindow );
 #endif
 
-  if (m_pDocContainer == 0L)
+  if (!m_pDocContainer)
   {
     if (m_pMainWindow &&
         m_pMainWindow->currentView() &&
@@ -407,7 +406,7 @@ void KonqViewManager::duplicateTab( KonqFrameBase* tab, bool openAfterCurrentPag
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
 
   KonqFrameBase* currentFrame;
-  if ( tab == 0L )
+  if ( !tab )
     currentFrame = dynamic_cast<KonqFrameBase*>(tabContainer->currentPage());
   else
     currentFrame = tab;
@@ -424,7 +423,7 @@ void KonqViewManager::duplicateTab( KonqFrameBase* tab, bool openAfterCurrentPag
   TQString prefix = TQString::fromLatin1( currentFrame->frameType() ) + TQString::number(0);
   config.writeEntry( "RootItem", prefix );
   prefix.append( '_' );
-  currentFrame->saveConfig( &config, prefix, true, 0L, 0, 1);
+  currentFrame->saveConfig( &config, prefix, true, nullptr, 0, 1);
 
   TQString rootItem = config.readEntry( "RootItem", "empty" );
 
@@ -468,7 +467,7 @@ void KonqViewManager::breakOffTab( KonqFrameBase* tab )
   printFullHierarchy( m_pMainWindow );
 #endif
 
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
@@ -477,7 +476,7 @@ void KonqViewManager::breakOffTab( KonqFrameBase* tab )
   int height = m_pMainWindow->height();
 
   KonqFrameBase* currentFrame;
-  if ( tab == 0L )
+  if ( !tab )
     currentFrame = dynamic_cast<KonqFrameBase*>(tabContainer->currentPage());
   else
     currentFrame = tab;
@@ -495,10 +494,10 @@ void KonqViewManager::breakOffTab( KonqFrameBase* tab )
   config.writeEntry( "RootItem", prefix );
   prefix.append( '_' );
   config.writeEntry( TQString::fromLatin1( "docContainer" ).prepend( prefix ), true );
-  currentFrame->saveConfig( &config, prefix, true, 0L, 0, 1);
+  currentFrame->saveConfig( &config, prefix, true, nullptr, 0, 1);
 
   KonqMainWindow *mainWindow = new KonqMainWindow( KURL(), false );
-  if (mainWindow == 0L) return;
+  if (!mainWindow) return;
 
   mainWindow->viewManager()->loadViewProfile( config, "" );
 
@@ -540,7 +539,7 @@ void KonqViewManager::removeTab( KonqFrameBase* tab )
   printFullHierarchy( m_pMainWindow );
 #endif
 
-  if (m_pDocContainer == 0L)
+  if (!m_pDocContainer)
     return;
   if (m_pDocContainer->frameType() != "Tabs" )
     return;
@@ -548,7 +547,7 @@ void KonqViewManager::removeTab( KonqFrameBase* tab )
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
 
   KonqFrameBase* currentFrame;
-  if ( tab != 0L ) {
+  if ( tab ) {
     currentFrame = tab;
   } else {
     currentFrame = dynamic_cast<KonqFrameBase*>(tabContainer->currentPage());
@@ -561,7 +560,7 @@ void KonqViewManager::removeTab( KonqFrameBase* tab )
     return;
 
   if (currentFrame->widget() == tabContainer->currentPage())
-    setActivePart( 0L, true );
+    setActivePart( nullptr, true );
 
   tabContainer->removeChildFrame(currentFrame);
 
@@ -570,10 +569,10 @@ void KonqViewManager::removeTab( KonqFrameBase* tab )
 
   currentFrame->listViews( &viewList );
 
-  for ( it.toFirst(); it != 0L; ++it )
+  for ( it.toFirst(); it; ++it )
   {
     if (it.current() == m_pMainWindow->currentView())
-      setActivePart( 0L, true );
+      setActivePart( nullptr, true );
     m_pMainWindow->removeChildView( it.current() );
     delete it.current();
   }
@@ -591,7 +590,7 @@ void KonqViewManager::removeTab( KonqFrameBase* tab )
 
 void KonqViewManager::reloadAllTabs( )
 {
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
@@ -599,7 +598,7 @@ void KonqViewManager::reloadAllTabs( )
   TQPtrList<KonqFrameBase> frameList = *tabContainer->childFrameList();
   TQPtrListIterator<KonqFrameBase> it( frameList );
 
-  for ( it.toFirst(); it != 0L; ++it )
+  for ( it.toFirst(); it; ++it )
   {
       if ( it.current()->activeChildView())
       {
@@ -612,14 +611,14 @@ void KonqViewManager::reloadAllTabs( )
 void KonqViewManager::removeOtherTabs( KonqFrameBase* tab )
 {
 
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
 
   KonqFrameBase *currentFrame;
 
-  if ( tab == 0L )
+  if ( !tab )
     currentFrame = dynamic_cast<KonqFrameBase*>(tabContainer->currentPage());
   else
     currentFrame = tab;
@@ -631,7 +630,7 @@ void KonqViewManager::removeOtherTabs( KonqFrameBase* tab )
   TQPtrList<KonqFrameBase> frameList = *tabContainer->childFrameList();
   TQPtrListIterator<KonqFrameBase> it( frameList );
 
-  for ( it.toFirst(); it != 0L; ++it )
+  for ( it.toFirst(); it; ++it )
   {
     if( it.current() != currentFrame )
       removeTab(it.current());
@@ -641,7 +640,7 @@ void KonqViewManager::removeOtherTabs( KonqFrameBase* tab )
 
 void KonqViewManager::moveTabBackward()
 {
-    if (m_pDocContainer == 0L) return;
+    if (!m_pDocContainer) return;
     if (m_pDocContainer->frameType() != "Tabs") return;
     KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
     if( tabContainer->count() == 1 ) return;
@@ -653,7 +652,7 @@ void KonqViewManager::moveTabBackward()
 
 void KonqViewManager::moveTabForward()
 {
-    if (m_pDocContainer == 0L) return;
+    if (!m_pDocContainer) return;
     if (m_pDocContainer->frameType() != "Tabs") return;
     KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
     if( tabContainer->count() == 1 ) return;
@@ -664,7 +663,7 @@ void KonqViewManager::moveTabForward()
 
 void KonqViewManager::activateNextTab()
 {
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
@@ -682,7 +681,7 @@ void KonqViewManager::activateNextTab()
 
 void KonqViewManager::activatePrevTab()
 {
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
@@ -700,7 +699,7 @@ void KonqViewManager::activatePrevTab()
 
 void KonqViewManager::activateTab(int position)
 {
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
@@ -721,7 +720,7 @@ void KonqViewManager::showTab( KonqView *view )
 
 void KonqViewManager::updatePixmaps()
 {
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
@@ -730,7 +729,7 @@ void KonqViewManager::updatePixmaps()
   TQPtrListIterator<KonqView> it( viewList );
 
   tabContainer->listViews( &viewList );
-  for ( it.toFirst(); it != 0L; ++it )
+  for ( it.toFirst(); it; ++it )
     it.current()->setTabIcon( KURL::fromPathOrURL( it.current()->locationBarURL() ) );
 }
 
@@ -757,7 +756,7 @@ void KonqViewManager::removeView( KonqView *view )
     KonqFrameContainerBase* grandParentContainer = parentContainer->parentContainer();
     kdDebug(1202) << "grandParentContainer=" << grandParentContainer << endl;
 
-    setActivePart( 0L, true );
+    setActivePart( nullptr, true );
 
     int index = -1;
     TQValueList<int> splitterSizes;
@@ -774,7 +773,7 @@ void KonqViewManager::removeView( KonqView *view )
     KonqFrameBase* otherFrame = static_cast<KonqFrameContainer*>(parentContainer)->otherChild( frame );
     kdDebug(1202) << "otherFrame=" << otherFrame << endl;
 
-    if( otherFrame == 0L )
+    if( !otherFrame )
     {
         kdWarning(1202) << "KonqViewManager::removeView: This shouldn't happen!" << endl;
         return;
@@ -886,7 +885,7 @@ void KonqViewManager::slotPassiveModePartDeleted()
   kdDebug(1202) << "KonqViewManager::slotPassiveModePartDeleted part=" << part << endl;
   KonqView * view = m_pMainWindow->childView( part );
   kdDebug(1202) << "view=" << view << endl;
-  if ( view != 0L) // the child view still exists, so the part suicided
+  if ( view) // the child view still exists, so the part suicided
   {
     view->partDeleted(); // tell the child view that the part deleted itself
     removeView( view );
@@ -912,9 +911,9 @@ void KonqViewManager::viewCountChanged()
 void KonqViewManager::clear()
 {
   kdDebug(1202) << "KonqViewManager::clear" << endl;
-  setActivePart( 0L, true /* immediate */ );
+  setActivePart( nullptr, true /* immediate */ );
 
-  if (m_pMainWindow->childFrame() == 0L) return;
+  if (!m_pMainWindow->childFrame()) return;
 
   TQPtrList<KonqView> viewList;
 
@@ -934,7 +933,7 @@ void KonqViewManager::clear()
   m_pMainWindow->removeChildFrame( frame ); // will set childFrame() to NULL
   delete frame;
 
-  m_pDocContainer = 0L;
+  m_pDocContainer = nullptr;
 }
 
 KonqView *KonqViewManager::chooseNextView( KonqView *view )
@@ -954,7 +953,7 @@ KonqView *KonqViewManager::chooseNextView( KonqView *view )
        kdWarning() << "View " << view << " is not in list !" << endl;
      it = mapViews.begin();
      if ( it == end )
-       return 0L; // We have no view at all - this used to happen with totally-empty-profiles
+       return nullptr; // We have no view at all - this used to happen with totally-empty-profiles
    }
 
   KonqMainWindow::MapViews::Iterator startIt = it;
@@ -976,7 +975,7 @@ KonqView *KonqViewManager::chooseNextView( KonqView *view )
   }
 
   //kdDebug(1202) << "KonqViewManager::chooseNextView: returning 0L" << endl;
-  return 0L; // no next view found
+  return nullptr; // no next view found
 }
 
 KonqViewFactory KonqViewManager::createView( const TQString &serviceType,
@@ -1093,7 +1092,7 @@ void KonqViewManager::saveViewProfile( const TQString & fileName, const TQString
 void KonqViewManager::saveViewProfile( TDEConfig & cfg, bool saveURLs, bool saveWindowSize )
 {
   //kdDebug(1202) << "KonqViewManager::saveViewProfile" << endl;
-  if( m_pMainWindow->childFrame() != 0L ) {
+  if( m_pMainWindow->childFrame() ) {
     TQString prefix = TQString::fromLatin1( m_pMainWindow->childFrame()->frameType() )
                      + TQString::number(0);
     cfg.writeEntry( "RootItem", prefix );
@@ -1139,7 +1138,7 @@ void KonqViewManager::loadViewProfile( TDEConfig &cfg, const TQString & filename
       KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(docContainer());
       if ( tabContainer->count() > 1 )
       {
-          if ( KMessageBox::warningContinueCancel( 0,
+          if ( KMessageBox::warningContinueCancel( nullptr,
                   i18n("You have multiple tabs open in this window.\n"
                         "Loading a view profile will close them."),
                   i18n("Confirmation"),
@@ -1151,14 +1150,14 @@ void KonqViewManager::loadViewProfile( TDEConfig &cfg, const TQString & filename
       KonqView *originalView = m_pMainWindow->currentView();
       TQPtrList<KonqFrameBase> frameList = *tabContainer->childFrameList();
       TQPtrListIterator<KonqFrameBase> it( frameList );
-      for ( it.toFirst(); it != 0L; ++it )
+      for ( it.toFirst(); it; ++it )
       {
           KonqView *view = it.current()->activeChildView();
           if (view && view->part() && (view->part()->metaObject()->findProperty("modified") != -1)) {
             TQVariant prop = view->part()->property("modified");
             if (prop.isValid() && prop.toBool()) {
                 showTab( view );
-                if ( KMessageBox::warningContinueCancel( 0,
+                if ( KMessageBox::warningContinueCancel( nullptr,
                    i18n("This tab contains changes that have not been submitted.\nLoading a profile will discard these changes."),
                    i18n("Discard Changes?"), i18n("&Discard Changes"), "discardchangesloadprofile") != KMessageBox::Continue )
                 {
@@ -1176,7 +1175,7 @@ void KonqViewManager::loadViewProfile( TDEConfig &cfg, const TQString & filename
       if (view && view->part() && (view->part()->metaObject()->findProperty("modified") != -1)) {
         TQVariant prop = view->part()->property("modified");
         if (prop.isValid() && prop.toBool())
-            if ( KMessageBox::warningContinueCancel( 0,
+            if ( KMessageBox::warningContinueCancel( nullptr,
                i18n("This page contains changes that have not been submitted.\nLoading a profile will discard these changes."),
 	       i18n("Discard Changes?"), i18n("&Discard Changes"), "discardchangesloadprofile") != KMessageBox::Continue )
             return;
@@ -1225,7 +1224,7 @@ void KonqViewManager::loadViewProfile( TDEConfig &cfg, const TQString & filename
 
   //kdDebug(1202) << "KonqViewManager::loadViewProfile : after loadItem " << endl;
 
-  if (m_pDocContainer == 0L)
+  if (!m_pDocContainer)
   {
     if (m_pMainWindow &&
         m_pMainWindow->currentView() &&
@@ -1246,10 +1245,10 @@ void KonqViewManager::loadViewProfile( TDEConfig &cfg, const TQString & filename
 
   // Set an active part first so that we open the URL in the current view
   // (to set the location bar correctly and asap)
-  KonqView *nextChildView = 0L;
+  KonqView *nextChildView = nullptr;
   nextChildView = m_pMainWindow->activeChildView();
-  if (nextChildView == 0L) nextChildView = chooseNextView( 0L );
-  setActivePart( nextChildView ? nextChildView->part() : 0L, true /* immediate */);
+  if (!nextChildView) nextChildView = chooseNextView( nullptr );
+  setActivePart( nextChildView ? nextChildView->part() : nullptr, true /* immediate */);
 
   // #71164
   if ( !req.args.frameName.isEmpty() && nextChildView ) {
@@ -1330,7 +1329,7 @@ void KonqViewManager::setActivePart( KParts::Part *part, bool immediate )
     // Due to the single-shot timer below, we need to also make sure that
     // the mainwindow also has the right part active already
     KParts::Part* mainWindowActivePart = (m_pMainWindow && m_pMainWindow->currentView())
-                                         ? m_pMainWindow->currentView()->part() : 0;
+                                         ? m_pMainWindow->currentView()->part() : nullptr;
     if (part == activePart() && (!immediate || mainWindowActivePart == part))
     {
       if ( part )
@@ -1375,16 +1374,16 @@ void KonqViewManager::setActivePart( KParts::Part *part, bool immediate )
 void KonqViewManager::slotActivePartChanged ( KParts::Part *newPart )
 {
     //kdDebug(1202) << "KonqViewManager::slotActivePartChanged " << newPart << endl;
-    if (newPart == 0L) {
+    if (!newPart) {
       //kdDebug(1202) << "newPart = 0L , returning" << endl;
       return;
     }
     KonqView * view = m_pMainWindow->childView( static_cast<KParts::ReadOnlyPart *>(newPart) );
-    if (view == 0L) {
+    if (!view) {
       kdDebug(1202) << k_funcinfo << "No view associated with this part" << endl;
       return;
     }
-    if (view->frame()->parentContainer() == 0L) return;
+    if (!view->frame()->parentContainer()) return;
     if (!m_bLoadingProfile)  {
         view->frame()->statusbar()->updateActiveStatus();
         view->frame()->parentContainer()->setActiveChild( view->frame() );
@@ -1641,9 +1640,9 @@ void KonqViewManager::loadItem( TDEConfig &cfg, KonqFrameContainerBase *parent,
     {
         loadItem( cfg, newContainer, *it, defaultURL, openURL );
         TQWidget* currentPage = newContainer->currentPage();
-        if (currentPage != 0L) {
+        if (currentPage) {
           KonqView* activeChildView = dynamic_cast<KonqFrameBase*>(currentPage)->activeChildView();
-          if (activeChildView != 0L) {
+          if (activeChildView) {
             activeChildView->setCaption( activeChildView->caption() );
             activeChildView->setTabIcon( activeChildView->url() );
           }
@@ -1773,7 +1772,7 @@ void KonqViewManager::setLoading( KonqView *view, bool loading )
 
 void KonqViewManager::showHTML(bool b)
 {
-  if (m_pDocContainer == 0L) return;
+  if (!m_pDocContainer) return;
   if (m_pDocContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(m_pDocContainer);
@@ -1781,7 +1780,7 @@ void KonqViewManager::showHTML(bool b)
   TQPtrList<KonqFrameBase> frameList = *tabContainer->childFrameList();
   TQPtrListIterator<KonqFrameBase> it( frameList );
 
-  for ( it.toFirst(); it != 0L; ++it )
+  for ( it.toFirst(); it; ++it )
   {
       if ( it.current()->activeChildView() && it.current()->activeChildView() !=m_pMainWindow->currentView())
       {

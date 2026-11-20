@@ -56,7 +56,7 @@ public:
     /**
      * Constructor
      */
-    KonqIconViewWidget( TQWidget *parent = 0L, const char *name = 0L, WFlags f = 0, bool kdesktop = false );
+    KonqIconViewWidget( TQWidget *parent = nullptr, const char *name = nullptr, WFlags f = 0, bool kdesktop = false );
     virtual ~KonqIconViewWidget();
 
     /**
@@ -306,7 +306,7 @@ protected slots:
 
 protected:
     virtual TQDragObject *dragObject();
-    KonqIconDrag *konqDragObject( TQWidget * dragSource = 0L );
+    KonqIconDrag *konqDragObject( TQWidget * dragSource = nullptr );
     bool mimeTypeMatch( const TQString& mimeType, const TQStringList& mimeList ) const;
 
     virtual void drawBackground( TQPainter *p, const TQRect &r );

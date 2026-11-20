@@ -116,10 +116,10 @@ public:
 
 KonqSidebarTree::KonqSidebarTree( KonqSidebar_Tree *parent, TQWidget *parentWidget, int virt, const TQString& path )
     : TDEListView( parentWidget ),
-      m_currentTopLevelItem( 0 ),
+      m_currentTopLevelItem( nullptr ),
       m_toolTip( this ),
       m_scrollingLocked( false ),
-      m_collection( 0 )
+      m_collection( nullptr )
 {
     d = new KonqSidebarTree_Internal;
     d->m_dropMode = SidebarTreeMode;
@@ -139,8 +139,8 @@ KonqSidebarTree::KonqSidebarTree( KonqSidebar_Tree *parent, TQWidget *parentWidg
     connect( m_animationTimer, TQ_SIGNAL( timeout() ),
              this, TQ_SLOT( slotAnimation() ) );
 
-    m_currentBeforeDropItem = 0;
-    m_dropItem = 0;
+    m_currentBeforeDropItem = nullptr;
+    m_dropItem = nullptr;
     m_bOpeningFirstChild=false;
 
     addColumn( TQString::null );
@@ -206,7 +206,7 @@ void KonqSidebarTree::itemDestructed( KonqSidebarTreeItem *item )
 
     if (item == m_currentBeforeDropItem)
     {
-       m_currentBeforeDropItem = 0;
+       m_currentBeforeDropItem = nullptr;
     }
 }
 
@@ -220,7 +220,7 @@ void KonqSidebarTree::clearTree()
     m_lstModules.clear();
     m_topLevelItems.clear();
     m_mapCurrentOpeningFolders.clear();
-    m_currentBeforeDropItem = 0;
+    m_currentBeforeDropItem = nullptr;
     clear();
 
     if (m_dirtreeDir.type==VIRT_Folder)
@@ -258,7 +258,7 @@ void KonqSidebarTree::followURL( const KURL &url )
 
 void KonqSidebarTree::contentsDragEnterEvent( TQDragEnterEvent *ev )
 {
-    m_dropItem = 0;
+    m_dropItem = nullptr;
     m_currentBeforeDropItem = selectedItem();
     // Save the available formats
     m_lstDropFormats.clear();
@@ -274,7 +274,7 @@ void KonqSidebarTree::contentsDragMoveEvent( TQDragMoveEvent *e )
     // Accept drops on the background, if URLs
     if ( !item && m_lstDropFormats.contains("text/uri-list") )
     {
-        m_dropItem = 0;
+        m_dropItem = nullptr;
         e->acceptAction();
         if (selectedItem())
         setSelected( selectedItem(), false ); // no item selected
@@ -286,7 +286,7 @@ void KonqSidebarTree::contentsDragMoveEvent( TQDragMoveEvent *e )
 
         if ( !item->isSelectable() )
         {
-            m_dropItem = 0;
+            m_dropItem = nullptr;
             m_autoOpenTimer->stop();
             e->ignore();
             return;
@@ -315,8 +315,8 @@ void KonqSidebarTree::contentsDragLeaveEvent( TQDragLeaveEvent *ev )
         setSelected( m_currentBeforeDropItem, true );
     else
         setSelected( m_dropItem, false ); // no item selected
-    m_currentBeforeDropItem = 0;
-    m_dropItem = 0;
+    m_currentBeforeDropItem = nullptr;
+    m_dropItem = nullptr;
     m_lstDropFormats.clear();
 
     if (d->m_dropMode == TDEListViewMode) {
@@ -338,7 +338,7 @@ void KonqSidebarTree::contentsDropEvent( TQDropEvent *ev )
                for(KURL::List::ConstIterator it = urls.begin();
                    it != urls.end(); ++it)
                {
-                  addURL(0, *it);
+                  addURL(nullptr, *it);
                }
             }
         }
@@ -426,11 +426,11 @@ TQDragObject* KonqSidebarTree::dragObject()
 {
     KonqSidebarTreeItem* item = static_cast<KonqSidebarTreeItem *>( selectedItem() );
     if ( !item )
-        return 0;
+        return nullptr;
 
     TQDragObject* drag = item->dragObject( viewport(), false );
     if ( !drag )
-        return 0;
+        return nullptr;
 
     const TQPixmap *pix = item->pixmap(0);
     if ( pix && drag->pixmap().isNull() )
@@ -531,13 +531,13 @@ void KonqSidebarTree::rescanConfiguration()
     if (m_dirtreeDir.type==VIRT_Folder)
 	{
 	         kdDebug(1201)<<"KonqSidebarTree::rescanConfiguration()-->scanDir"<<endl;
-		 scanDir( 0, m_dirtreeDir.dir.path(), true);
+		 scanDir( nullptr, m_dirtreeDir.dir.path(), true);
 
 	}
 	else
 		{
 			    kdDebug(1201)<<"KonqSidebarTree::rescanConfiguration()-->loadTopLevel"<<endl;
-		            loadTopLevelItem( 0, m_dirtreeDir.dir.path() );
+		            loadTopLevelItem( nullptr, m_dirtreeDir.dir.path() );
 		}
 }
 
@@ -732,10 +732,10 @@ void KonqSidebarTree::loadTopLevelGroup( KonqSidebarTreeItem *parent, const TQSt
     if ( parent )
     {
         kdDebug(1201) << "KonqSidebarTree::loadTopLevelGroup Inserting new group under parent " << endl;
-        item = new KonqSidebarTreeTopLevelItem( parent, 0 /* no module */, path );
+        item = new KonqSidebarTreeTopLevelItem( parent, nullptr /* no module */, path );
     }
     else
-        item = new KonqSidebarTreeTopLevelItem( this, 0 /* no module */, path );
+        item = new KonqSidebarTreeTopLevelItem( this, nullptr /* no module */, path );
     item->setText( 0, name );
     item->setPixmap( 0, SmallIcon( icon ) );
     item->setListable( false );
@@ -768,7 +768,7 @@ void KonqSidebarTree::loadTopLevelItem( KonqSidebarTreeItem *parent,  const TQSt
         name.truncate( name.length() - 7 );
 
     name = cfg.readEntry( "Name", name );
-    KonqSidebarTreeModule * module = 0L;
+    KonqSidebarTreeModule * module = nullptr;
 
     // Here's where we need to create the right module...
     // ### TODO: make this TDETrader/KLibrary based.
@@ -780,13 +780,13 @@ void KonqSidebarTree::loadTopLevelItem( KonqSidebarTreeItem *parent,  const TQSt
 
     getModule func;
     func = getPluginFactory(moduleName);
-    if (func!=0)
+    if (func)
 	{
 		kdDebug(1201)<<"showHidden: "<<showHidden<<endl;
 		module=func(this,showHidden.upper()=="TRUE");
 	}
 
-    if (module==0) {kdDebug()<<"No Module loaded"<<endl; return;}
+    if (!module) {kdDebug()<<"No Module loaded"<<endl; return;}
 
     KonqSidebarTreeTopLevelItem *item;
     if ( parent )
@@ -900,7 +900,7 @@ bool KonqSidebarTree::tabSupport()
 
 void KonqSidebarTree::showToplevelContextMenu()
 {
-    KonqSidebarTreeTopLevelItem *item = 0;
+    KonqSidebarTreeTopLevelItem *item = nullptr;
     KonqSidebarTreeItem *treeItem = currentItem();
     if (treeItem && treeItem->isTopLevelItem())
         item = static_cast<KonqSidebarTreeTopLevelItem *>(treeItem);
@@ -954,7 +954,7 @@ void KonqSidebarTree::showToplevelContextMenu()
     menu->exec( TQCursor::pos() );
     delete menu;
 
-    m_currentTopLevelItem = 0;
+    m_currentTopLevelItem = nullptr;
 }
 
 void KonqSidebarTree::slotCreateFolder()
@@ -1031,8 +1031,8 @@ void KonqSidebarTree::slotCopyLocation()
 {
     if (!m_currentTopLevelItem) return;
     KURL url = m_currentTopLevelItem->externalURL();
-    tdeApp->clipboard()->setData( new KURLDrag(url, 0), TQClipboard::Selection );
-    tdeApp->clipboard()->setData( new KURLDrag(url, 0), TQClipboard::Clipboard );
+    tdeApp->clipboard()->setData( new KURLDrag(url, nullptr), TQClipboard::Selection );
+    tdeApp->clipboard()->setData( new KURLDrag(url, nullptr), TQClipboard::Clipboard );
 }
 
 ///////////////////////////////////////////////////////////////////

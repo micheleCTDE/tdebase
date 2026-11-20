@@ -57,7 +57,7 @@ void TDEHTMLPluginKTTSD::slotReadOut()
 {
     // The parent is assumed to be a TDEHTMLPart
     if ( !parent()->inherits("TDEHTMLPart") )
-       TQMessageBox::warning( 0, i18n( "Cannot Read source" ),
+       TQMessageBox::warning( nullptr, i18n( "Cannot Read source" ),
                                 i18n( "You cannot read anything except web pages with\n"
                                       "this plugin, sorry." ));
     else
@@ -68,7 +68,7 @@ void TDEHTMLPluginKTTSD::slotReadOut()
         {
             TQString error;
             if (tdeApp->startServiceByDesktopName("kttsd", TQStringList(), &error))
-                TQMessageBox::warning(0, i18n( "Starting KTTSD Failed"), error );
+                TQMessageBox::warning(nullptr, i18n( "Starting KTTSD Failed"), error );
         }
 
         // Find out if KTTSD supports xhtml (rich speak).
@@ -83,7 +83,7 @@ void TDEHTMLPluginKTTSD::slotReadOut()
         bool supportsXhtml = false;
         if ( !client->call("kttsd", "KSpeech", "supportsMarkup(TQString,uint)",
             data, replyType, replyData, true) )
-            TQMessageBox::warning( 0, i18n( "DCOP Call Failed" ),
+            TQMessageBox::warning( nullptr, i18n( "DCOP Call Failed" ),
                                      i18n( "The DCOP call supportsMarkup failed." ));
         else
         {
@@ -122,13 +122,13 @@ void TDEHTMLPluginKTTSD::slotReadOut()
         arg << query << "";
         if ( !client->call("kttsd", "KSpeech", "setText(TQString,TQString)",
             data, replyType, replyData, true) )
-            TQMessageBox::warning( 0, i18n( "DCOP Call Failed" ),
+            TQMessageBox::warning( nullptr, i18n( "DCOP Call Failed" ),
                                      i18n( "The DCOP call setText failed." ));
         dataBuf.at(0);
         arg << 0;
         if ( !client->call("kttsd", "KSpeech", "startText(uint)",
             data, replyType, replyData, true) )
-            TQMessageBox::warning( 0, i18n( "DCOP Call Failed" ),
+            TQMessageBox::warning( nullptr, i18n( "DCOP Call Failed" ),
                                      i18n( "The DCOP call startText failed." ));
     }
 }

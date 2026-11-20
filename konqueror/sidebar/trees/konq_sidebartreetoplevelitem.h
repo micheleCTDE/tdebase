@@ -39,7 +39,7 @@ public:
      * @param path the path to the desktop file that was the reason for creating this item
      */
     KonqSidebarTreeTopLevelItem( KonqSidebarTree *parent, KonqSidebarTreeModule * module, const TQString & path )
-        : KonqSidebarTreeItem(parent, 0L), m_module(module), m_path(path), m_bTopLevelGroup(false) { init(); }
+        : KonqSidebarTreeItem(parent, nullptr), m_module(module), m_path(path), m_bTopLevelGroup(false) { init(); }
 
     /**
      * Create a toplevel-item under a toplevel group
@@ -47,7 +47,7 @@ public:
      * @param path the path to the desktop file that was the reason for creating this item
      */
     KonqSidebarTreeTopLevelItem( KonqSidebarTreeItem *parentItem, KonqSidebarTreeModule * module, const TQString & path )
-        : KonqSidebarTreeItem( parentItem, 0L), m_module(module), m_path(path), m_bTopLevelGroup(false) { init(); }
+        : KonqSidebarTreeItem( parentItem, nullptr), m_module(module), m_path(path), m_bTopLevelGroup(false) { init(); }
 
     void init();
 

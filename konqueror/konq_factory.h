@@ -37,7 +37,7 @@ class TDEAboutData;
 class KonqViewFactory
 {
 public:
-  KonqViewFactory() : m_factory( 0L ), m_createBrowser( false ) {}
+  KonqViewFactory() : m_factory( nullptr ), m_createBrowser( false ) {}
 
   KonqViewFactory( KLibFactory *factory, const TQStringList &args, bool createBrowser );
 
@@ -68,14 +68,14 @@ class KonqFactory
 public:
   static KonqViewFactory createView( const TQString &serviceType,
 				     const TQString &serviceName = TQString::null,
-				     KService::Ptr *serviceImpl = 0,
-				     TDETrader::OfferList *partServiceOffers = 0,
-				     TDETrader::OfferList *appServiceOffers = 0,
+				     KService::Ptr *serviceImpl = nullptr,
+				     TDETrader::OfferList *partServiceOffers = nullptr,
+				     TDETrader::OfferList *appServiceOffers = nullptr,
 				     bool forceAutoEmbed = false );
 
   static void getOffers( const TQString & serviceType,
-                         TDETrader::OfferList *partServiceOffers = 0,
-                         TDETrader::OfferList *appServiceOffers = 0);
+                         TDETrader::OfferList *partServiceOffers = nullptr,
+                         TDETrader::OfferList *appServiceOffers = nullptr);
 
   static const TDEAboutData* aboutData();
 

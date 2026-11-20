@@ -61,7 +61,7 @@ public:
 
   // "Cut" icons : disable those whose URL is in lst, enable the rest //added for konqdirpart
   virtual void disableIcons( const KURL::List & ){};
-  virtual const KFileItem * currentItem(){return 0;};
+  virtual const KFileItem * currentItem(){return nullptr;};
 
 signals:
     // Konqueror connects directly to those signals

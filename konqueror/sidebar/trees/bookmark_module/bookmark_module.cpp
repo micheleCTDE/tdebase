@@ -37,8 +37,8 @@
 #include <kdebug.h>
 
 KonqSidebarBookmarkModule::KonqSidebarBookmarkModule( KonqSidebarTree * parentTree )
-    : TQObject( 0L ), KonqSidebarTreeModule( parentTree ),
-      m_topLevelItem( 0L ), m_ignoreOpenChange(true)
+    : TQObject( nullptr ), KonqSidebarTreeModule( parentTree ),
+      m_topLevelItem( nullptr ), m_ignoreOpenChange(true)
 {
     // formats handled by KBookmarkDrag:
     TQStringList formats;
@@ -179,7 +179,7 @@ void KonqSidebarBookmarkModule::slotMoved(TQListViewItem *i, TQListViewItem*, TQ
     } else {
         // No parent! This means the user dropped it before the top level item
         // And TDEListView has moved the item there, we need to correct it
-        tree()->moveItem(item, m_topLevelItem, 0L);
+        tree()->moveItem(item, m_topLevelItem, nullptr);
         parentGroup = KonqBookmarkManager::self()->root();
     }
 
@@ -349,7 +349,7 @@ void KonqSidebarBookmarkModule::slotProperties(KonqSidebarBookmarkItem *bi)
     KBookmark bookmark = bi->bookmark();
 
     TQString folder = bookmark.isGroup() ? TQString::null : bookmark.url().pathOrURL();
-    BookmarkEditDialog dlg( bookmark.fullText(), folder, 0, 0,
+    BookmarkEditDialog dlg( bookmark.fullText(), folder, nullptr, nullptr,
                             i18n("Bookmark Properties") );
     if ( dlg.exec() != KDialogBase::Accepted )
         return;
@@ -412,9 +412,9 @@ void KonqSidebarBookmarkModule::slotCopyLocation()
 
     if ( !bookmark.isGroup() )
     {
-        tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, 0),
+        tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, nullptr),
                                     TQClipboard::Selection );
-        tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, 0),
+        tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, nullptr),
                                     TQClipboard::Clipboard );
     }
 }
@@ -519,7 +519,7 @@ BookmarkEditDialog::BookmarkEditDialog(const TQString& title, const TQString& ur
   : KDialogBase(parent, name, true, caption,
                 (Ok|Cancel),
                 Ok, false, KGuiItem()),
-    m_title(0), m_location(0)
+    m_title(nullptr), m_location(nullptr)
 {
     setButtonOK( i18n( "&Update" ) );
 
@@ -558,7 +558,7 @@ void BookmarkEditDialog::slotCancel()
 
 TQString BookmarkEditDialog::finalUrl() const
 {
-    if (m_location!=0)
+    if (m_location)
         return m_location->text();
     else
         return TQString::null;
@@ -566,7 +566,7 @@ TQString BookmarkEditDialog::finalUrl() const
 
 TQString BookmarkEditDialog::finalTitle() const
 {
-    if (m_title!=0) 
+    if (m_title)
         return m_title->text();
     else
         return TQString::null;

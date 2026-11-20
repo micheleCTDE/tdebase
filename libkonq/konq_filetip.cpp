@@ -37,15 +37,15 @@
 //--------------------------------------------------------------------------------
 
 KonqFileTip::KonqFileTip( TQScrollView* parent )
-  : TQFrame( 0, 0, (WFlags)(WStyle_Customize | WStyle_NoBorder | WStyle_Tool | WStyle_StaysOnTop | WX11BypassWM) ),
+  : TQFrame( nullptr, nullptr, (WFlags)(WStyle_Customize | WStyle_NoBorder | WStyle_Tool | WStyle_StaysOnTop | WX11BypassWM) ),
     m_on( false ),
     m_preview( false ),
     m_filter( false ),
     m_corner( 0 ),
     m_num( 0 ),
     m_view( parent ),
-    m_item( 0 ),
-    m_previewJob( 0 )
+    m_item( nullptr ),
+    m_previewJob( nullptr )
 {
     m_iconLabel = new TQLabel(this);
     m_textLabel = new TQLabel(this);
@@ -69,7 +69,7 @@ KonqFileTip::~KonqFileTip()
 {
    if ( m_previewJob ) {
         m_previewJob->kill();
-        m_previewJob = 0;
+        m_previewJob = nullptr;
     }
 }
 
@@ -97,7 +97,7 @@ void KonqFileTip::setItem( KFileItem *item, const TQRect &rect, const TQPixmap *
 
     if ( m_previewJob ) {
         m_previewJob->kill();
-        m_previewJob = 0;
+        m_previewJob = nullptr;
     }
 
     m_rect = rect;
@@ -163,7 +163,7 @@ void KonqFileTip::reposition()
 
 void KonqFileTip::gotPreview( const KFileItem* item, const TQPixmap& pixmap )
 {
-    m_previewJob = 0;
+    m_previewJob = nullptr;
     if (item != m_item) return;
 
     m_iconLabel -> setPixmap(pixmap);
@@ -171,7 +171,7 @@ void KonqFileTip::gotPreview( const KFileItem* item, const TQPixmap& pixmap )
 
 void KonqFileTip::gotPreviewResult()
 {
-    m_previewJob = 0;
+    m_previewJob = nullptr;
 }
 
 void KonqFileTip::drawContents( TQPainter *p )
@@ -260,7 +260,7 @@ void KonqFileTip::startDelayed()
         KFileItemList oneItem;
         oneItem.append( m_item );
 
-        m_previewJob = TDEIO::filePreview( oneItem, 256, 256, 64, 70, true, true, 0);
+        m_previewJob = TDEIO::filePreview( oneItem, 256, 256, 64, 70, true, true, nullptr);
         connect( m_previewJob, TQ_SIGNAL( gotPreview( const KFileItem *, const TQPixmap & ) ),
                  this, TQ_SLOT( gotPreview( const KFileItem *, const TQPixmap & ) ) );
         connect( m_previewJob, TQ_SIGNAL( result( TDEIO::Job * ) ),

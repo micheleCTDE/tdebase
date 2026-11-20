@@ -48,7 +48,7 @@
 class KonqDirPart::KonqDirPartPrivate
 {
 public:
-    KonqDirPartPrivate() : dirLister( 0 ) {}
+    KonqDirPartPrivate() : dirLister( nullptr ) {}
     TQStringList mimeFilters;
     TDEToggleAction *aEnormousIcons;
     TDEToggleAction *aSmallMediumIcons;
@@ -126,8 +126,8 @@ int KonqDirPart::KonqDirPartPrivate::nearestIconSizeError(int size)
 
 KonqDirPart::KonqDirPart( TQObject *parent, const char *name )
             :KParts::ReadOnlyPart( parent, name ),
-    m_pProps( 0L ),
-    m_findPart( 0L )
+    m_pProps( nullptr ),
+    m_findPart( nullptr )
 {
     d = new KonqDirPartPrivate;
     resetCount();
@@ -230,7 +230,7 @@ KonqDirPart::~KonqDirPart()
     // Close the find part with us
     delete m_findPart;
     delete d;
-    d = 0;
+    d = nullptr;
 }
 
 void KonqDirPart::adjustIconSizes()
@@ -651,7 +651,7 @@ bool KonqDirPart::openURL(const KURL& url)
     {
         kdDebug(1203) << "KonqDirPart::openURL -> emit findClosed " << this << endl;
         delete m_findPart;
-        m_findPart = 0L;
+        m_findPart = nullptr;
         emit findClosed( this );
     }
 
@@ -695,7 +695,7 @@ void KonqDirPart::slotFindClosed()
 {
     kdDebug(1203) << "KonqDirPart::slotFindClosed -> emit findClosed " << this << endl;
     delete m_findPart;
-    m_findPart = 0L;
+    m_findPart = nullptr;
     emit findClosed( this );
     // reload where we were before
     openURL( url() );
@@ -709,7 +709,7 @@ void KonqDirPart::slotIconChanged( int group )
 
 void KonqDirPart::slotStartAnimationSearching()
 {
-  started(0);
+  started(nullptr);
 }
 
 void KonqDirPart::slotStopAnimationSearching()

@@ -53,7 +53,7 @@ HistorySidebarConfig::HistorySidebarConfig( TQWidget *parent, const char* name, 
 {
     TDEGlobal::locale()->insertCatalogue("konqueror");
 
-    m_settings = new KonqSidebarHistorySettings( 0, "history settings" );
+    m_settings = new KonqSidebarHistorySettings( nullptr, "history settings" );
     m_settings->readSettings( false );
 
     TQVBoxLayout *topLayout = new TQVBoxLayout(this, 0, KDialog::spacingHint());

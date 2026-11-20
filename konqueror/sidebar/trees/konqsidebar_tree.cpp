@@ -59,7 +59,7 @@ KonqSidebar_Tree::KonqSidebar_Tree(TDEInstance *instance,TQObject *parent,TQWidg
 
 KonqSidebar_Tree::~KonqSidebar_Tree(){;}
 
-void* KonqSidebar_Tree::provides(const TQString &) {return 0;}
+void* KonqSidebar_Tree::provides(const TQString &) {return nullptr;}
 
 //void KonqSidebar_Tree::emitStatusBarText (const TQString &) {;}
 
@@ -67,21 +67,21 @@ TQWidget *KonqSidebar_Tree::getWidget(){return widget;}
 
 void KonqSidebar_Tree::handleURL(const KURL &url)
     {
-	emit started( 0 );
+	emit started( nullptr );
         tree->followURL( url );
         emit completed();
     }
 
 void KonqSidebar_Tree::cut()
 {
-    TQDragObject * drag = static_cast<KonqSidebarTreeItem*>(tree->selectedItem())->dragObject( 0L, true );
+    TQDragObject * drag = static_cast<KonqSidebarTreeItem*>(tree->selectedItem())->dragObject( nullptr, true );
     if (drag)
         TQApplication::clipboard()->setData( drag );
 }
 
 void KonqSidebar_Tree::copy()
 {
-    TQDragObject * drag = static_cast<KonqSidebarTreeItem*>(tree->selectedItem())->dragObject( 0L );
+    TQDragObject * drag = static_cast<KonqSidebarTreeItem*>(tree->selectedItem())->dragObject( nullptr );
     if (drag)
         TQApplication::clipboard()->setData( drag );
 }

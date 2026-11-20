@@ -33,7 +33,7 @@
 
 KonqRun::KonqRun( KonqMainWindow* mainWindow, KonqView *_childView,
                   const KURL & _url, const KonqOpenURLRequest & req, bool trustedSource )
-    : KParts::BrowserRun( _url, req.args, _childView ? _childView->part() : 0L, mainWindow,
+    : KParts::BrowserRun( _url, req.args, _childView ? _childView->part() : nullptr, mainWindow,
                           //remove referrer if request was typed in manually.
                           // ### TODO: turn this off optionally.
                           !req.typedURL.isEmpty(), trustedSource,
@@ -52,7 +52,7 @@ KonqRun::~KonqRun()
 {
   //kdDebug(1202) << "KonqRun::~KonqRun() " << this << endl;
   if (m_pView && m_pView->run() == this)
-    m_pView->setRun(0L);
+    m_pView->setRun(nullptr);
 }
 
 void KonqRun::foundMimeType( const TQString & _type )
@@ -91,7 +91,7 @@ void KonqRun::foundMimeType( const TQString & _type )
       m_bFinished = m_pMainWindow->openView( mimeType, m_strURL, m_pView, m_req );
 
   if ( m_bFinished ) {
-    m_pMainWindow = 0L;
+    m_pMainWindow = nullptr;
     m_timer.start( 0, true );
     return;
   }
@@ -121,7 +121,7 @@ void KonqRun::foundMimeType( const TQString & _type )
   }
 
   if ( m_bFinished ) {
-    m_pMainWindow = 0L;
+    m_pMainWindow = nullptr;
     m_timer.start( 0, true );
     return;
   }
@@ -135,7 +135,7 @@ void KonqRun::handleError( TDEIO::Job *job )
   kdDebug(1202) << "KonqRun::handleError error:" << job->errorString() << endl;
   if (!m_mailto.isEmpty())
   {
-     m_job = 0;
+     m_job = nullptr;
      m_bFinished = true;
      m_timer.start( 0, true );
      return;

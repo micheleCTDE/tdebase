@@ -104,7 +104,7 @@ void KonqExtensionManager::apply()
 			TQPtrList<KParts::Plugin> plugins = KParts::Plugin::pluginObjects(d->mainWindow);
 			TQPtrListIterator<KParts::Plugin> it(plugins);
 			KParts::Plugin *plugin;
-			while((plugin = it.current()) != 0)
+			while((plugin = it.current()) != nullptr)
 			{
 				++it;
 				d->mainWindow->factory()->addClient(plugin);
@@ -116,7 +116,7 @@ void KonqExtensionManager::apply()
 			TQPtrList<KParts::Plugin> plugins = KParts::Plugin::pluginObjects( d->activePart );
 			TQPtrListIterator<KParts::Plugin> it(plugins);
 			KParts::Plugin *plugin;
-			while((plugin = it.current()) != 0)
+			while((plugin = it.current()) != nullptr)
 			{
 				++it;
 				d->activePart->factory()->addClient(plugin);

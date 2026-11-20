@@ -121,19 +121,19 @@
 template class TQPtrList<TQPixmap>;
 template class TQPtrList<TDEToggleAction>;
 
-TQPtrList<KonqMainWindow> *KonqMainWindow::s_lstViews = 0;
-TDEConfig * KonqMainWindow::s_comboConfig = 0;
-TDECompletion * KonqMainWindow::s_pCompletion = 0;
-TQFile * KonqMainWindow::s_crashlog_file = 0;
+TQPtrList<KonqMainWindow> *KonqMainWindow::s_lstViews = nullptr;
+TDEConfig * KonqMainWindow::s_comboConfig = nullptr;
+TDECompletion * KonqMainWindow::s_pCompletion = nullptr;
+TQFile * KonqMainWindow::s_crashlog_file = nullptr;
 bool KonqMainWindow::s_preloaded = false;
-KonqMainWindow* KonqMainWindow::s_preloadedWindow = 0;
+KonqMainWindow* KonqMainWindow::s_preloadedWindow = nullptr;
 int KonqMainWindow::s_initialMemoryUsage = -1;
 time_t KonqMainWindow::s_startupTime;
 int KonqMainWindow::s_preloadUsageCount;
 
 KonqOpenURLRequest KonqOpenURLRequest::null;
 
-static int current_memory_usage( int* limit = NULL );
+static int current_memory_usage( int* limit = nullptr );
 
 #include "konq_mainwindow_p.h"
 
@@ -143,7 +143,7 @@ KonqExtendedBookmarkOwner::KonqExtendedBookmarkOwner(KonqMainWindow *w)
 }
 
 KonqMainWindow::KonqMainWindow( const KURL &initialURL, bool openInitialURL, const char *name, const TQString& xmluiFile)
- : KParts::MainWindow( NoDCOPObject, 0L, name, (WFlags)(WDestructiveClose | WStyle_ContextHelp | TQt::WGroupLeader) )
+ : KParts::MainWindow( NoDCOPObject, nullptr, name, (WFlags)(WDestructiveClose | WStyle_ContextHelp | TQt::WGroupLeader) )
 {
   setPreloadedFlag( false );
 
@@ -154,20 +154,20 @@ KonqMainWindow::KonqMainWindow( const KURL &initialURL, bool openInitialURL, con
 
   m_urlCompletionStarted = false;
 
-  m_currentView = 0L;
-  m_pChildFrame = 0L;
-  m_pActiveChild = 0L;
-  m_pWorkingTab = 0L;
-  m_initialKonqRun = 0L;
-  m_pBookmarkMenu = 0L;
+  m_currentView = nullptr;
+  m_pChildFrame = nullptr;
+  m_pActiveChild = nullptr;
+  m_pWorkingTab = nullptr;
+  m_initialKonqRun = nullptr;
+  m_pBookmarkMenu = nullptr;
   m_dcopObject = new KonqMainWindowIface( this );
-  m_combo = 0L;
+  m_combo = nullptr;
   m_bURLEnterLock = false;
   m_bLocationBarConnected = false;
-  m_paBookmarkBar = 0L;
-  m_pURLCompletion = 0L;
+  m_paBookmarkBar = nullptr;
+  m_pURLCompletion = nullptr;
   m_goBuffer = 0;
-  m_configureDialog = 0L;
+  m_configureDialog = nullptr;
 
   m_bViewModeToggled = false;
 
@@ -180,9 +180,9 @@ KonqMainWindow::KonqMainWindow( const KURL &initialURL, bool openInitialURL, con
   m_openWithActions.setAutoDelete( true );
   m_viewModeActions.setAutoDelete( true );
   m_toolBarViewModeActions.setAutoDelete( true );
-  m_viewModeMenu = 0;
-  m_paDelete = 0;
-  m_bookmarkBarActionCollection = 0L;
+  m_viewModeMenu = nullptr;
+  m_paDelete = nullptr;
+  m_bookmarkBarActionCollection = nullptr;
   KonqExtendedBookmarkOwner *extOwner = new KonqExtendedBookmarkOwner( this );
   m_pBookmarksOwner = extOwner;
   connect( extOwner,
@@ -227,7 +227,7 @@ KonqMainWindow::KonqMainWindow( const KURL &initialURL, bool openInitialURL, con
 
   setStandardToolBarMenuEnabled( true );
 
-  createGUI( 0L );
+  createGUI( nullptr );
 
   connect(toolBarMenuAction(),TQ_SIGNAL(activated()),this,TQ_SLOT(slotForceSaveMainWindowSettings()) );
 
@@ -236,7 +236,7 @@ KonqMainWindow::KonqMainWindow( const KURL &initialURL, bool openInitialURL, con
   else
   {
     delete m_toggleViewGUIClient;
-    m_toggleViewGUIClient = 0;
+    m_toggleViewGUIClient = nullptr;
   }
 
   // Those menus are created by konqueror.rc so their address will never change
@@ -267,7 +267,7 @@ KonqMainWindow::KonqMainWindow( const KURL &initialURL, bool openInitialURL, con
   {
     KURL homeURL;
     homeURL.setPath( TQDir::homeDirPath() );
-    openURL( 0L, homeURL );
+    openURL( nullptr, homeURL );
   }
   else
       // silent
@@ -283,7 +283,7 @@ KonqMainWindow::KonqMainWindow( const KURL &initialURL, bool openInitialURL, con
   if( s_initialMemoryUsage == -1 )
   {
       s_initialMemoryUsage = current_memory_usage();
-      s_startupTime = time( NULL );
+      s_startupTime = time( nullptr );
       s_preloadUsageCount = 0;
   }
 }
@@ -300,7 +300,7 @@ KonqMainWindow::~KonqMainWindow()
     if ( s_lstViews->count() == 0 )
     {
       delete s_lstViews;
-      s_lstViews = 0;
+      s_lstViews = nullptr;
     }
   }
 
@@ -319,20 +319,20 @@ KonqMainWindow::~KonqMainWindow()
 
   KonqUndoManager::decRef();
 
-  if ( s_lstViews == 0 ) {
+  if ( !s_lstViews ) {
       delete KonqPixmapProvider::self();
       delete s_comboConfig;
-      s_comboConfig = 0L;
+      s_comboConfig = nullptr;
   }
 
   delete m_configureDialog;
-  m_configureDialog = 0L;
+  m_configureDialog = nullptr;
   delete m_dcopObject;
-  m_dcopObject = 0L;
+  m_dcopObject = nullptr;
   delete m_combo;
-  m_combo = 0L;
+  m_combo = nullptr;
   delete m_locationLabel;
-  m_locationLabel = 0L;
+  m_locationLabel = nullptr;
 
   kdDebug(1202) << "KonqMainWindow::~KonqMainWindow " << this << " done" << endl;
 }
@@ -350,7 +350,7 @@ TQWidget * KonqMainWindow::createContainer( TQWidget *parent, int index, const T
     if (!tdeApp->authorizeTDEAction("bookmarks"))
     {
         delete res;
-        return 0;
+        return nullptr;
     }
 
     if ( !m_bookmarkBarActionCollection )
@@ -426,7 +426,7 @@ static TQString detectNameFilter( KURL & url )
         if ( fileName.find( '*' ) != -1 || fileName.find( '[' ) != -1 || fileName.find( '?' ) != -1 )
         {
             // Check that a file or dir with all the special chars in the filename doesn't exist
-            if ( url.isLocalFile() ? !TQFile::exists( path ) : !TDEIO::NetAccess::exists( url, false, 0 ) )
+            if ( url.isLocalFile() ? !TQFile::exists( path ) : !TDEIO::NetAccess::exists( url, false, nullptr ) )
             {
                 nameFilter = fileName;
                 url.setFileName( TQString::null );
@@ -452,7 +452,7 @@ void KonqMainWindow::openFilteredURL( const TQString & url, KonqOpenURLRequest &
 
     m_currentDir = TQString::null;
 
-    openURL( 0L, filteredURL, TQString::null, req );
+    openURL( nullptr, filteredURL, TQString::null, req );
 
     // #4070: Give focus to view after URL was entered manually
     // Note: we do it here if the view mode (i.e. part) wasn't changed
@@ -506,7 +506,7 @@ void KonqMainWindow::openURL( KonqView *_view, const KURL &_url,
                 nEndPos++;
             aVarName = aValue.mid( nDollarPos+1, nEndPos-nDollarPos-1 );
           }
-          const char* pEnv = 0;
+          const char* pEnv = nullptr;
           if (!aVarName.isEmpty())
                pEnv = getenv( aVarName.ascii() );
           if( pEnv ) {
@@ -532,12 +532,12 @@ void KonqMainWindow::openURL( KonqView *_view, const KURL &_url,
   }
   else if ( !url.isValid() )
   {
-      KMessageBox::error(0, i18n("Malformed URL\n%1").arg(url.url()));
+      KMessageBox::error(nullptr, i18n("Malformed URL\n%1").arg(url.url()));
       return;
   }
   else if ( !KProtocolInfo::isKnownProtocol( url ) && url.protocol() != "about" )
   {
-      KMessageBox::error(0, i18n("Protocol not supported\n%1").arg(url.protocol()));
+      KMessageBox::error(nullptr, i18n("Protocol not supported\n%1").arg(url.protocol()));
       return;
   }
 
@@ -869,7 +869,7 @@ bool KonqMainWindow::openView( TQString serviceType, const KURL &_url, KonqView 
   {
       if (req.newTab)
       {
-          KonqFrameTabs* tabContainer = 0L;
+          KonqFrameTabs* tabContainer = nullptr;
           int index = 0;
           if ( m_pViewManager->docContainer() && m_pViewManager->docContainer()->frameType() == "Tabs")
           {
@@ -999,12 +999,12 @@ void KonqMainWindow::slotOpenURLRequest( const KURL &url, const KParts::URLArgs 
          frameName.lower() != _self &&
          frameName.lower() != _parent )
     {
-      KParts::BrowserHostExtension *hostExtension = 0;
-      KonqView *view = childView( callingPart, frameName, &hostExtension, 0 );
+      KParts::BrowserHostExtension *hostExtension = nullptr;
+      KonqView *view = childView( callingPart, frameName, &hostExtension, nullptr );
       if ( !view )
       {
-        KonqMainWindow *mainWindow = 0;
-        view = findChildView( callingPart, frameName, &mainWindow, &hostExtension, 0 );
+        KonqMainWindow *mainWindow = nullptr;
+        view = findChildView( callingPart, frameName, &mainWindow, &hostExtension, nullptr );
 
         if ( !view || !mainWindow )
         {
@@ -1061,12 +1061,12 @@ TQObject *KonqMainWindow::lastFrame( KonqView *view )
 {
   TQObject *nextFrame, *viewFrame;
   nextFrame = view->frame();
-  viewFrame = 0;
-  while ( nextFrame != 0 && ! nextFrame->inherits( "TQWidgetStack" ) ) {
+  viewFrame = nullptr;
+  while ( nextFrame && ! nextFrame->inherits( "TQWidgetStack" ) ) {
     viewFrame = nextFrame;
     nextFrame = nextFrame->parent();
   }
-  return nextFrame ? viewFrame : 0L;
+  return nextFrame ? viewFrame : nullptr;
 }
 
 // Linked-views feature, plus "sidebar follows URL opened in the active view" feature
@@ -1166,7 +1166,7 @@ void KonqMainWindow::slotCreateNewWindow( const KURL &url, const KParts::URLArgs
       if (TDEApplication::keyboardMouseState() & TQt::ShiftButton)
         req.newTabInFront = !req.newTabInFront;
       req.args = args;
-      openURL( 0L, url, TQString::null, req );
+      openURL( nullptr, url, TQString::null, req );
     }
     else
     {
@@ -1182,13 +1182,13 @@ void KonqMainWindow::slotCreateNewWindow( const KURL &url, const KParts::URLArgs
                   << " args.serviceType=" << args.serviceType
                   << " args.frameName=" << args.frameName << endl;
 
-    part = 0; // Make sure to be initialized in case of failure...
+    part = nullptr; // Make sure to be initialized in case of failure...
+    KonqMainWindow *mainWindow = nullptr;
 
-    KonqMainWindow *mainWindow = 0L;
     if ( !args.frameName.isEmpty() && args.frameName.lower() != "_blank" )
     {
-        KParts::BrowserHostExtension *hostExtension = 0;
-        KParts::ReadOnlyPart *ro_part = 0L;
+        KParts::BrowserHostExtension *hostExtension = nullptr;
+        KParts::ReadOnlyPart *ro_part = nullptr;
         KParts::BrowserExtension *be = ::tqt_cast<KParts::BrowserExtension *>(sender());
         if (be)
             ro_part = ::tqt_cast<KParts::ReadOnlyPart *>(be->parent());
@@ -1208,7 +1208,7 @@ void KonqMainWindow::slotCreateNewWindow( const KURL &url, const KParts::URLArgs
            newtabsinfront =! newtabsinfront;
 
         KonqView* newView = m_pViewManager->addTab(TQString::null, TQString::null, false, aftercurrentpage);
-        if (newView == 0L) return;
+        if (!newView) return;
 
         if (newtabsinfront)
           m_pViewManager->showTab( newView );
@@ -1228,16 +1228,16 @@ void KonqMainWindow::slotCreateNewWindow( const KURL &url, const KParts::URLArgs
     req.args = args;
 
     if ( args.serviceType.isEmpty() )
-      mainWindow->openURL( 0L, url, TQString::null, req );
-    else if ( !mainWindow->openView( args.serviceType, url, 0L, req ) )
+      mainWindow->openURL( nullptr, url, TQString::null, req );
+    else if ( !mainWindow->openView( args.serviceType, url, nullptr, req ) )
     {
       // we have problems. abort.
       delete mainWindow;
-      part = 0;
+      part = nullptr;
       return;
     }
 
-    KonqView * view = 0L;
+    KonqView * view = nullptr;
     // cannot use activePart/currentView, because the activation through the partmanager
     // is delayed by a singleshot timer (see KonqViewManager::setActivePart)
     if ( mainWindow->viewMap().count() )
@@ -1371,7 +1371,7 @@ void KonqMainWindow::slotDuplicateWindow()
   config.setGroup( "View Profile" );
   m_pViewManager->saveViewProfile( config, true, true );
 
-  KonqMainWindow *mainWindow = new KonqMainWindow( KURL(), false, 0, xmlFile());
+  KonqMainWindow *mainWindow = new KonqMainWindow( KURL(), false, nullptr, xmlFile());
   mainWindow->viewManager()->loadViewProfile( config, m_pViewManager->currentProfile() );
   if (mainWindow->currentView())
   {
@@ -1491,7 +1491,7 @@ void KonqMainWindow::slotOpenLocation()
   // Don't pre-fill the url, as it is auto-selected and thus overwrites the
   // X clipboard, making it impossible to paste in the url you really wanted.
   // Another example of why the X clipboard sux
-  KURLRequesterDlg dlg( TQString::null, this, 0, true);
+  KURLRequesterDlg dlg( TQString::null, this, nullptr, true);
   dlg.setCaption( i18n("Open Location") );
   // Set current directory for relative paths.
   // Testcase: konqueror www.kde.org; Ctrl+O; file in $HOME; would open http://$file
@@ -1925,58 +1925,58 @@ void KonqMainWindow::slotHome()
 
 void KonqMainWindow::slotGoSystem()
 {
-  openURL( 0L, KURL( "system:/" ) );
+  openURL( nullptr, KURL( "system:/" ) );
 }
 
 void KonqMainWindow::slotGoDesktop()
 {
-    openURL( 0L, KURL( TDEGlobalSettings::desktopPath() ) );
+    openURL( nullptr, KURL( TDEGlobalSettings::desktopPath() ) );
 }
 
 void KonqMainWindow::slotGoApplications()
 {
-  openURL( 0L, KURL( "programs:/" ) );
+  openURL( nullptr, KURL( "programs:/" ) );
 }
 
 void KonqMainWindow::slotGoMedia()
 {
-  openURL( 0L, KURL( "media:/" ) );
+  openURL( nullptr, KURL( "media:/" ) );
 }
 
 void KonqMainWindow::slotGoNetworkFolders()
 {
-    openURL( 0L, KURL( "remote:/" ) );
+    openURL( nullptr, KURL( "remote:/" ) );
 }
 
 void KonqMainWindow::slotGoSettings()
 {
-  openURL( 0L, KURL( "settings:/" ) );
+  openURL( nullptr, KURL( "settings:/" ) );
 }
 
 void KonqMainWindow::slotGoDirTree()
 {
   KURL u;
   u.setPath( locateLocal( "data", "konqueror/dirtree/" ) );
-  openURL( 0L, u );
+  openURL( nullptr, u );
 }
 
 void KonqMainWindow::slotGoTrash()
 {
-  openURL( 0L, KURL( "trash:/" ) );
+  openURL( nullptr, KURL( "trash:/" ) );
 }
 
 void KonqMainWindow::slotGoAutostart()
 {
   KURL u;
   u.setPath( TDEGlobalSettings::autostartPath() );
-  openURL( 0L, u );
+  openURL( nullptr, u );
 }
 
 void KonqMainWindow::slotGoHistory()
 {
   TDEAction *a = m_toggleViewGUIClient->action("konq_sidebartng");
   if (!a) {
-    KMessageBox::sorry(0L, i18n("Your sidebar is not functional or unavailable."), i18n("Show History Sidebar"));
+    KMessageBox::sorry(nullptr, i18n("Your sidebar is not functional or unavailable."), i18n("Show History Sidebar"));
     return;
   }
 
@@ -1995,7 +1995,7 @@ void KonqMainWindow::slotGoHistory()
       KService::Ptr svc = view->service();
       if (svc->desktopEntryName() == "konq_sidebartng") {
         if (!view->part()->openURL("sidebar:history.desktop"))
-          KMessageBox::sorry(0L, i18n("Cannot find running history plugin in your sidebar."), i18n("Show History Sidebar"));
+          KMessageBox::sorry(nullptr, i18n("Cannot find running history plugin in your sidebar."), i18n("Show History Sidebar"));
         break;
       }
     }
@@ -2009,7 +2009,7 @@ TQStringList KonqMainWindow::configModules() const
 
 void KonqMainWindow::slotConfigureExtensions()
 {
-    KonqExtensionManager extensionManager(0, this, m_currentView ? m_currentView->part() : 0);
+    KonqExtensionManager extensionManager(nullptr, this, m_currentView ? m_currentView->part() : nullptr);
     extensionManager.exec();
 }
 
@@ -2105,7 +2105,7 @@ void KonqMainWindow::slotRunFinished()
   const KonqRun *run = static_cast<const KonqRun *>( sender() );
 
   if ( run == m_initialKonqRun )
-      m_initialKonqRun = 0L;
+      m_initialKonqRun = nullptr;
 
   if ( !run->mailtoURL().isEmpty() )
   {
@@ -2201,7 +2201,7 @@ void KonqMainWindow::slotPartActivated( KParts::Part *part )
   kdDebug(1202) << "KonqMainWindow::slotPartActivated " << part << " "
                 <<  ( part && part->instance() && part->instance()->aboutData() ? part->instance()->aboutData()->appName() : "" ) << endl;
 
-  KonqView *newView = 0;
+  KonqView *newView = nullptr;
   KonqView *oldView = m_currentView;
 
   if ( part )
@@ -2217,7 +2217,7 @@ void KonqMainWindow::slotPartActivated( KParts::Part *part )
     }
   }
 
-  KParts::BrowserExtension *ext = 0;
+  KParts::BrowserExtension *ext = nullptr;
 
   if ( oldView )
   {
@@ -2242,7 +2242,7 @@ void KonqMainWindow::slotPartActivated( KParts::Part *part )
   {
     kdDebug(1202) << "KonqMainWindow::slotPartActivated: No part activated - returning" << endl;
     unplugViewModeActions();
-    createGUI( 0L );
+    createGUI( nullptr );
     KParts::MainWindow::setCaption( "" );
     KParts::MainWindow::setIcon( tdeApp->icon());
     return;
@@ -2284,7 +2284,7 @@ void KonqMainWindow::slotPartActivated( KParts::Part *part )
   // View-dependent GUI
 
   KParts::MainWindow::setCaption( m_currentView->caption() );
-  m_currentView->frame()->setTitle( m_currentView->caption() , 0L);
+  m_currentView->frame()->setTitle( m_currentView->caption() , nullptr);
   updateOpenWithActions();
   updateLocalPropsActions();
   updateViewActions(); // undo, lock, link and other view-dependent actions
@@ -2438,7 +2438,7 @@ KonqView * KonqMainWindow::childView( KParts::ReadOnlyPart *view )
   if ( it != m_mapViews.end() )
     return it.data();
   else
-    return 0L;
+    return nullptr;
 }
 
 KonqView * KonqMainWindow::childView( KParts::ReadOnlyPart *callingPart, const TQString &name, KParts::BrowserHostExtension **hostExtension, KParts::ReadOnlyPart **part )
@@ -2468,7 +2468,7 @@ KonqView * KonqMainWindow::childView( KParts::ReadOnlyPart *callingPart, const T
     {
       kdDebug() << "found existing view by name: " << view << endl;
       if ( hostExtension )
-        *hostExtension = 0;
+        *hostExtension = nullptr;
       if ( part )
         *part = view->part();
       return view;
@@ -2495,14 +2495,14 @@ KonqView * KonqMainWindow::childView( KParts::ReadOnlyPart *callingPart, const T
     }
   }
 
-  return 0;
+  return nullptr;
 }
 
 // static
 KonqView * KonqMainWindow::findChildView( KParts::ReadOnlyPart *callingPart, const TQString &name, KonqMainWindow **mainWindow, KParts::BrowserHostExtension **hostExtension, KParts::ReadOnlyPart **part )
 {
   if ( !s_lstViews )
-    return 0;
+    return nullptr;
 
   TQPtrListIterator<KonqMainWindow> it( *s_lstViews );
   for (; it.current(); ++it )
@@ -2516,7 +2516,7 @@ KonqView * KonqMainWindow::findChildView( KParts::ReadOnlyPart *callingPart, con
     }
   }
 
-  return 0;
+  return nullptr;
 }
 
 int KonqMainWindow::activeViewsCount() const
@@ -2564,7 +2564,7 @@ KParts::ReadOnlyPart * KonqMainWindow::currentPart() const
   if ( m_currentView )
     return m_currentView->part();
   else
-    return 0L;
+    return nullptr;
 }
 
 void KonqMainWindow::customEvent( TQCustomEvent *event )
@@ -2648,14 +2648,14 @@ void KonqMainWindow::slotFileNewAboutToShow()
 void KonqMainWindow::slotSplitViewHorizontal()
 {
   KonqView * newView = m_pViewManager->splitView( TQt::Horizontal );
-  if (newView == 0L) return;
+  if (!newView) return;
   newView->openURL( m_currentView->url(), m_currentView->locationBarURL() );
 }
 
 void KonqMainWindow::slotSplitViewVertical()
 {
   KonqView * newView = m_pViewManager->splitView( TQt::Vertical );
-  if (newView == 0L) return;
+  if (!newView) return;
   newView->openURL( m_currentView->url(), m_currentView->locationBarURL() );
 }
 
@@ -2665,16 +2665,16 @@ void KonqMainWindow::slotAddTab()
                                              TQString::null,
                                              false,
                                              KonqSettings::openAfterCurrentPage());
-  if (newView == 0L) return;
+  if (!newView) return;
   openURL( newView, KURL("about:blank"),TQString::null);
   m_pViewManager->showTab( newView );
   focusLocationBar();
-  m_pWorkingTab = 0L;
+  m_pWorkingTab = nullptr;
 }
 
 void KonqMainWindow::slotDuplicateTab()
 {
-  m_pViewManager->duplicateTab( 0, KonqSettings::openAfterCurrentPage() );
+  m_pViewManager->duplicateTab( nullptr, KonqSettings::openAfterCurrentPage() );
 }
 
 void KonqMainWindow::slotDuplicateTabPopup()
@@ -2743,7 +2743,7 @@ void KonqMainWindow::slotPopupThisWindow()
 {
     kdDebug(1202) << "KonqMainWindow::slotPopupThisWindow()" << endl;
 
-    openURL( 0L, popupItems.getFirst()->url() );
+    openURL( nullptr, popupItems.getFirst()->url() );
 }
 
 void KonqMainWindow::slotPopupNewTabAtFront()
@@ -2792,7 +2792,7 @@ void KonqMainWindow::popupNewTab(bool infront, bool openAfterCurrentPage)
     {
       req.newTabInFront = true;
     }
-    openURL( 0L, (*it)->url(), TQString::null, req );
+    openURL( nullptr, (*it)->url(), TQString::null, req );
   }
 }
 
@@ -2804,11 +2804,11 @@ void KonqMainWindow::openMultiURL( KURL::List url )
     {
         KonqView* newView = m_pViewManager->addTab();
         Q_ASSERT( newView );
-        if (newView == 0L) continue;
+        if (!newView) continue;
         openURL( newView, *it,TQString::null);
         m_pViewManager->showTab( newView );
         focusLocationBar();
-        m_pWorkingTab = 0L;
+        m_pWorkingTab = nullptr;
     }
 }
 
@@ -2957,7 +2957,7 @@ void KonqMainWindow::slotDumpDebugInfo()
 {
 #ifndef NDEBUG
   dumpViewList();
-  m_pViewManager->printFullHierarchy( 0L );
+  m_pViewManager->printFullHierarchy( nullptr );
 #endif
 }
 
@@ -3065,7 +3065,7 @@ KURL::List KonqMainWindow::currentURLs() const
       if (item) // Return list of selected items only if we have a selection
       {
         urls.clear();
-        for (; item!=0; item=tmpList.next())
+        for (; item; item=tmpList.next())
           urls.append(item->url());
       }
     }
@@ -3082,7 +3082,7 @@ KonqView * KonqMainWindow::otherView( KonqView * view ) const
     ++it;
   if ( it != m_mapViews.end() )
     return (*it);
-  return 0L;
+  return nullptr;
 }
 
 void KonqMainWindow::slotSaveViewProfile()
@@ -3174,7 +3174,7 @@ void KonqMainWindow::slotUpActivated( int id )
   kdDebug(1202) << "slotUpActivated. Start URL is " << u << endl;
   for ( int i = 0 ; i < m_paUp->popupMenu()->indexOf( id ) + 1 ; i ++ )
       u = u.upURL();
-  openURL( 0L, u );
+  openURL( nullptr, u );
 }
 
 void KonqMainWindow::slotGoMenuAboutToShow()
@@ -3285,7 +3285,7 @@ void KonqMainWindow::slotForwardActivated( int id )
 
 void KonqMainWindow::initCombo()
 {
-  m_combo = new KonqCombo( 0L, "history combo");
+  m_combo = new KonqCombo( nullptr, "history combo");
 
   m_combo->init( s_pCompletion );
 
@@ -3477,7 +3477,7 @@ bool KonqMainWindow::eventFilter(TQObject*obj,TQEvent *ev)
       return KParts::MainWindow::eventFilter( obj, ev );
     }
 
-    KParts::BrowserExtension * ext = 0;
+    KParts::BrowserExtension * ext = nullptr;
     if ( m_currentView )
         ext = m_currentView->browserExtension();
     TQStrList slotNames;
@@ -3755,7 +3755,7 @@ void KonqMainWindow::comboAction( int action, const TQString& url, const TQCStri
     if (!s_lstViews) // this happens in "konqueror --silent"
         return;
 
-    KonqCombo *combo = 0L;
+    KonqCombo *combo = nullptr;
     KonqMainWindow *window = s_lstViews->first();
     while ( window ) {
         if ( window->m_combo ) {
@@ -3853,7 +3853,7 @@ void KonqMainWindow::initActions()
 
   m_paFindFiles = new TDEToggleAction( i18n( "&Find File..." ), "filefind", TDEStdAccel::shortcut(TDEStdAccel::Find), this, TQ_SLOT( slotToolFind() ), actionCollection(), "findfile" );
 
-  m_paPrint = KStdAction::print( 0, 0, actionCollection(), "print" );
+  m_paPrint = KStdAction::print( nullptr, nullptr, actionCollection(), "print" );
   (void) KStdAction::quit( this, TQ_SLOT( close() ), actionCollection(), "quit" );
 
   m_ptaUseHTML = new TDEToggleAction( i18n( "&Use index.html" ), 0, this, TQ_SLOT( slotShowHTML() ), actionCollection(), "usehtml" );
@@ -3868,13 +3868,13 @@ void KonqMainWindow::initActions()
   connect( m_paUp->popupMenu(), TQ_SIGNAL( activated( int ) ), this, TQ_SLOT( slotUpActivated( int ) ) );
 
   TQPair< KGuiItem, KGuiItem > backForward = KStdGuiItem::backAndForward();
-  m_paBack = new TDEToolBarPopupAction( backForward.first, TDEStdAccel::shortcut(TDEStdAccel::Back), 0, "", actionCollection(), "back" );
+  m_paBack = new TDEToolBarPopupAction( backForward.first, TDEStdAccel::shortcut(TDEStdAccel::Back), nullptr, "", actionCollection(), "back" );
   connect( m_paBack, TQ_SIGNAL( activated( TDEAction::ActivationReason, TQt::ButtonState) ), this,
 	   TQ_SLOT( slotBack(TDEAction::ActivationReason, TQt::ButtonState) ) );
   connect( m_paBack->popupMenu(), TQ_SIGNAL( aboutToShow() ), this, TQ_SLOT( slotBackAboutToShow() ) );
   connect( m_paBack->popupMenu(), TQ_SIGNAL( activated( int ) ), this, TQ_SLOT( slotBackActivated( int ) ) );
 
-  m_paForward = new TDEToolBarPopupAction( backForward.second, TDEStdAccel::shortcut(TDEStdAccel::Forward), 0, "", actionCollection(), "forward" );
+  m_paForward = new TDEToolBarPopupAction( backForward.second, TDEStdAccel::shortcut(TDEStdAccel::Forward), nullptr, "", actionCollection(), "forward" );
   connect( m_paForward, TQ_SIGNAL( activated( TDEAction::ActivationReason, TQt::ButtonState) ), this,
 	   TQ_SLOT( slotForward(TDEAction::ActivationReason, TQt::ButtonState) ) );
   connect( m_paForward->popupMenu(), TQ_SIGNAL( aboutToShow() ), this, TQ_SLOT( slotForwardAboutToShow() ) );
@@ -3961,7 +3961,7 @@ void KonqMainWindow::initActions()
 
   m_pViewManager->setProfiles( m_pamLoadViewProfile );
 
-  m_ptaFullScreen = KStdAction::fullScreen( 0, 0, actionCollection(), this );
+  m_ptaFullScreen = KStdAction::fullScreen( nullptr, nullptr, actionCollection(), this );
   TDEShortcut fullScreenShortcut = m_ptaFullScreen->shortcut();
   fullScreenShortcut.append( KKey( Key_F11 ) );
   m_ptaFullScreen->setShortcut( fullScreenShortcut );
@@ -3980,13 +3980,13 @@ void KonqMainWindow::initActions()
            m_paUndo, TQ_SLOT( setText( const TQString & ) ) );
 
   // Those are connected to the browserextension directly
-  m_paCut = KStdAction::cut( 0, 0, actionCollection(), "cut" );
+  m_paCut = KStdAction::cut( nullptr, nullptr, actionCollection(), "cut" );
   TDEShortcut cutShortCut = m_paCut->shortcut();
   cutShortCut.remove( KKey( SHIFT + Key_Delete ) ); // used for deleting files
   m_paCut->setShortcut( cutShortCut );
 
-  m_paCopy = KStdAction::copy( 0, 0, actionCollection(), "copy" );
-  m_paPaste = KStdAction::paste( 0, 0, actionCollection(), "paste" );
+  m_paCopy = KStdAction::copy( nullptr, nullptr, actionCollection(), "copy" );
+  m_paPaste = KStdAction::paste( nullptr, nullptr, actionCollection(), "paste" );
   m_paStop = new TDEAction( i18n( "&Stop" ), "process-stop", Key_Escape, this, TQ_SLOT( slotStop() ), actionCollection(), "stop" );
 
   m_paRename = new TDEAction( i18n( "&Rename" ), "edit_rename", Key_F2, actionCollection(), "rename" );
@@ -4008,7 +4008,7 @@ void KonqMainWindow::initActions()
   m_locationLabel->setBuddy( m_combo );
 
   KWidgetAction* comboAction = new KWidgetAction( m_combo, i18n( "Location Bar" ), 0,
-                  0, 0, actionCollection(), "toolbar_url_combo" );
+                  nullptr, nullptr, actionCollection(), "toolbar_url_combo" );
   comboAction->setShortcutConfigurable( false );
   comboAction->setAutoSized( true );
 
@@ -4254,7 +4254,7 @@ void KonqMainWindow::updateViewActions()
 
   KonqFrameBase* docContainer = m_pViewManager->docContainer();
 
-  if ( docContainer == 0L && !(currentView() && currentView()->frame()))
+  if ( !docContainer && !(currentView() && currentView()->frame()))
   {
     m_paAddTab->setEnabled( false );
     m_paDuplicateTab->setEnabled( false );
@@ -4310,7 +4310,7 @@ void KonqMainWindow::updateViewActions()
        m_currentView->part()->inherits("KonqDirPart") )
   {
     KonqDirPart * dirPart = static_cast<KonqDirPart *>(m_currentView->part());
-    m_paFindFiles->setEnabled( dirPart->findPart() == 0 );
+    m_paFindFiles->setEnabled( !dirPart->findPart() );
 
     TQPtrList<TDEAction> lst;
     if (!m_paCopyFiles->isPlugged())
@@ -4536,7 +4536,7 @@ void KonqMainWindow::disableActionsNoView()
                                          "konqintro", "go_most_often", "do_desktop", "go_applications",
                                          "go_dirtree", "go_trash", "go_settings", "go_network_folders",
                                          "go_autostart", "go_url", "go_media", "go_history",
-                                         "options_configure_extensions", 0 };
+                                         "options_configure_extensions", nullptr };
     for ( int i = 0 ; s_enActions[i] ; ++i )
     {
         TDEAction * act = action(s_enActions[i]);
@@ -4614,7 +4614,7 @@ TQString KonqMainWindow::currentURL() const
 void KonqExtendedBookmarkOwner::slotFillBookmarksList( KExtendedBookmarkOwner::QStringPairList & list )
 {
   KonqFrameBase *docContainer = m_pKonqMainWindow->viewManager()->docContainer();
-  if (docContainer == 0L) return;
+  if (!docContainer) return;
   if (docContainer->frameType() != "Tabs") return;
 
   KonqFrameTabs* tabContainer = static_cast<KonqFrameTabs*>(docContainer);
@@ -4622,7 +4622,7 @@ void KonqExtendedBookmarkOwner::slotFillBookmarksList( KExtendedBookmarkOwner::Q
   TQPtrList<KonqFrameBase> frameList = *tabContainer->childFrameList();
   TQPtrListIterator<KonqFrameBase> it( frameList );
 
-  for ( it.toFirst(); it != 0L; ++it )
+  for ( it.toFirst(); it != nullptr; ++it )
   {
     if ( !it.current()->activeChildView() )
       continue;
@@ -4645,7 +4645,7 @@ TQString KonqMainWindow::currentTitle() const
 
 void KonqMainWindow::slotPopupMenu( const TQPoint &_global, const KURL &url, const TQString &_mimeType, mode_t _mode )
 {
-  slotPopupMenu( 0L, _global, url, _mimeType, _mode );
+  slotPopupMenu( nullptr, _global, url, _mimeType, _mode );
 }
 
 void KonqMainWindow::slotPopupMenu( KXMLGUIClient *client, const TQPoint &_global, const KURL &url, const TQString &_mimeType, mode_t _mode )
@@ -4666,7 +4666,7 @@ void KonqMainWindow::slotPopupMenu( KXMLGUIClient *client, const TQPoint &_globa
 
 void KonqMainWindow::slotPopupMenu( const TQPoint &_global, const KFileItemList &_items )
 {
-  slotPopupMenu( 0L, _global, _items );
+  slotPopupMenu( nullptr, _global, _items );
 }
 
 void KonqMainWindow::slotPopupMenu( KXMLGUIClient *client, const TQPoint &_global, const KFileItemList &_items )
@@ -4707,7 +4707,7 @@ void KonqMainWindow::slotPopupMenu( KXMLGUIClient *client, const TQPoint &_globa
   // This action collection is used to pass actions to KonqPopupMenu.
   // It has to be a TDEActionCollection instead of a TDEActionPtrList because we need
   // the actionStatusText signal...
-  TDEActionCollection popupMenuCollection( (TQWidget*)0 );
+  TDEActionCollection popupMenuCollection( (TQWidget*)nullptr );
   popupMenuCollection.insert( m_paBack );
   popupMenuCollection.insert( m_paForward );
   popupMenuCollection.insert( m_paUp );
@@ -4793,7 +4793,7 @@ void KonqMainWindow::slotPopupMenu( KXMLGUIClient *client, const TQPoint &_globa
 
 
   // Those actions go into the PopupMenuGUIClient, since that's the one defining them.
-  TDEAction *actNewWindow = 0L;
+  TDEAction *actNewWindow = nullptr;
   if (doTabHandling)
   {
       if (_args.forcesNewWindow()) {
@@ -5065,7 +5065,7 @@ void KonqMainWindow::updateOpenWithActions()
   TDETrader::OfferList::ConstIterator end = services.end();
   for (; it != end; ++it )
   {
-    TDEAction *action = new TDEAction( i18n( "Open with %1" ).arg( (*it)->name() ), 0, 0, (*it)->desktopEntryName().latin1() );
+    TDEAction *action = new TDEAction( i18n( "Open with %1" ).arg( (*it)->name() ), 0, nullptr, (*it)->desktopEntryName().latin1() );
     action->setIcon( (*it)->icon() );
 
     connect( action, TQ_SIGNAL( activated() ),
@@ -5101,7 +5101,7 @@ void KonqMainWindow::updateViewModeActions()
     delete m_viewModeMenu;
   }
 
-  m_viewModeMenu = 0;
+  m_viewModeMenu = nullptr;
   m_toolBarViewModeActions.clear();
   m_viewModeActions.clear();
 
@@ -5438,7 +5438,7 @@ void KonqMainWindow::setIcon( const TQPixmap& pix )
 
 void KonqMainWindow::slotIntro()
 {
-  openURL( 0L, KURL("about:konqueror") );
+  openURL( nullptr, KURL("about:konqueror") );
 }
 
 void KonqMainWindow::goURL()
@@ -5459,7 +5459,7 @@ void KonqMainWindow::slotLocationLabelActivated()
 
 void KonqMainWindow::slotOpenURL( const KURL& url )
 {
-    openURL( 0L, url );
+    openURL( nullptr, url );
 }
 
 bool KonqMainWindow::sidebarVisible() const
@@ -5477,11 +5477,11 @@ void KonqMainWindow::slotAddWebSideBar(const KURL& url, const TQString& name)
 
     TDEAction *a = m_toggleViewGUIClient->action("konq_sidebartng");
     if (!a) {
-        KMessageBox::sorry(0L, i18n("Your sidebar is not functional or unavailable. A new entry cannot be added."), i18n("Web Sidebar"));
+        KMessageBox::sorry(nullptr, i18n("Your sidebar is not functional or unavailable. A new entry cannot be added."), i18n("Web Sidebar"));
         return;
     }
 
-    int rc = KMessageBox::questionYesNo(0L,
+    int rc = KMessageBox::questionYesNo(nullptr,
               i18n("Add new web extension \"%1\" to your sidebar?")
                                 .arg(name.isEmpty() ? name : url.prettyURL()),
               i18n("Web Sidebar"),i18n("Add"),i18n("Do Not Add"));
@@ -5657,9 +5657,9 @@ static void hp_checkCommonPrefixes( TDECompletionMatches& matches, const TQStrin
         "ftp://ftp.",
         "file:",
         "file://",
-        NULL };
+        nullptr };
     for( const char* const *pos = prefixes;
-         *pos != NULL;
+         *pos;
          ++pos ) {
         TQString prefix = *pos;
         if( prefix.startsWith( s )) {
@@ -5766,8 +5766,8 @@ void KonqMainWindow::insertChildFrame( KonqFrameBase * frame, int /*index*/ )
  */
 void KonqMainWindow::removeChildFrame( KonqFrameBase * /*frame*/ )
 {
-  m_pChildFrame = 0L;
-  m_pActiveChild = 0L;
+  m_pChildFrame = nullptr;
+  m_pActiveChild = nullptr;
 }
 
 void KonqMainWindow::saveConfig( TDEConfig* config, const TQString &prefix, bool saveURLs, KonqFrameBase* docContainer, int id, int depth ) { if( m_pChildFrame ) m_pChildFrame->saveConfig( config, prefix, saveURLs, docContainer, id, depth); }
@@ -5779,7 +5779,7 @@ void KonqMainWindow::printFrameInfo( const TQString &spaces ) { if( m_pChildFram
 void KonqMainWindow::reparentFrame( TQWidget* /*parent*/,
                                     const TQPoint & /*p*/, bool /*showIt*/ ) { return; }
 
-KonqFrameContainerBase* KonqMainWindow::parentContainer()const { return 0L; }
+KonqFrameContainerBase* KonqMainWindow::parentContainer()const { return nullptr; }
 void KonqMainWindow::setParentContainer(KonqFrameContainerBase* /*parent*/) { return; }
 
 void KonqMainWindow::setTitle( const TQString &/*title*/ , TQWidget* /*sender*/) { return; }
@@ -5823,7 +5823,7 @@ void KonqMainWindow::setPreloadedFlag( bool preloaded )
         return; // was registered before calling this
     }
     delete s_preloadedWindow; // preloaded state was abandoned without reusing the window
-    s_preloadedWindow = NULL;
+    s_preloadedWindow = nullptr;
     tdeApp->enableSessionManagement(); // enable SM again
     DCOPRef ref( "kded", "konqy_preloader" );
     ref.send( "unregisterPreloadedKonqy", tdeApp->dcopClient()->appId());
@@ -5832,7 +5832,7 @@ void KonqMainWindow::setPreloadedFlag( bool preloaded )
 void KonqMainWindow::setPreloadedWindow( KonqMainWindow* window )
 {
     s_preloadedWindow = window;
-    if( window == NULL )
+    if( !window )
         return;
     window->viewManager()->clear();
     TDEIO::Scheduler::unregisterWindow( window );
@@ -5888,10 +5888,10 @@ bool KonqMainWindow::stayPreloaded()
     if( mainWindowList()->count() > 1 )
         return false;
     // not running in full KDE environment?
-    if( getenv( "TDE_FULL_SESSION" ) == NULL || getenv( "TDE_FULL_SESSION" )[ 0 ] == '\0' )
+    if( !getenv( "TDE_FULL_SESSION" ) || getenv( "TDE_FULL_SESSION" )[ 0 ] == '\0' )
         return false;
     // not the same user like the one running the session (most likely we're run via sudo or something)
-    if( getenv( "TDE_SESSION_UID" ) != NULL && uid_t( atoi( getenv( "TDE_SESSION_UID" ))) != getuid())
+    if( getenv( "TDE_SESSION_UID" ) && uid_t( atoi( getenv( "TDE_SESSION_UID" ))) != getuid())
         return false;
     if( KonqSettings::maxPreloadCount() == 0 )
         return false;
@@ -5943,7 +5943,7 @@ bool KonqMainWindow::checkPreloadResourceUsage()
 	kdDebug(1202) << "Not keeping for preloading due to high usage count" << endl;
 	return false;
     }
-    if( time( NULL ) > s_startupTime + 60 * 60 * ( usage != 0 ? 4 : 1 )) // running for too long?
+    if( time( nullptr ) > s_startupTime + 60 * 60 * ( usage != 0 ? 4 : 1 )) // running for too long?
     {
 	kdDebug(1202) << "Not keeping for preloading due to long usage time" << endl;
 	return false;
@@ -5968,7 +5968,7 @@ static int current_memory_usage( int* limit )
                 int pagesize = sysconf (_SC_PAGE_SIZE);
                 if( pagesize < 0 )
                     pagesize = 4096;
-                if( limit != NULL )
+                if( limit )
                     *limit = 16 * 1024 * 1024;
                 return usage * pagesize;
             }
@@ -6002,7 +6002,7 @@ static int current_memory_usage( int* limit )
     }
     // unlike /proc , this doesn't include things like size of dlopened modules,
     // and also doesn't include malloc overhead
-    if( limit != NULL )
+    if( limit )
         *limit = 6 * 1024 * 1024;
 #endif
     return usage_sum;

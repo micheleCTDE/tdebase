@@ -57,8 +57,8 @@ class KonqIconViewFactory : public KParts::Factory
 public:
    KonqIconViewFactory()
    {
-      s_defaultViewProps = 0;
-      s_instance = 0;
+      s_defaultViewProps = nullptr;
+      s_instance = nullptr;
    }
 
    virtual ~KonqIconViewFactory()
@@ -69,8 +69,8 @@ public:
       if ( s_defaultViewProps )
          delete s_defaultViewProps;
 
-      s_instance = 0;
-      s_defaultViewProps = 0;
+      s_instance = nullptr;
+      s_defaultViewProps = nullptr;
    }
 
     virtual KParts::Part* createPartObject( TQWidget *parentWidget, const char *,
@@ -93,7 +93,7 @@ public:
    static KonqPropsView *defaultViewProps()
    {
       if ( !s_defaultViewProps )
-         s_defaultViewProps = new KonqPropsView( instance(), 0L );
+         s_defaultViewProps = new KonqPropsView( instance(), nullptr );
 
       return s_defaultViewProps;
    }
@@ -103,8 +103,8 @@ public:
       static KonqPropsView *s_defaultViewProps;
 };
 
-TDEInstance *KonqIconViewFactory::s_instance = 0;
-KonqPropsView *KonqIconViewFactory::s_defaultViewProps = 0;
+TDEInstance *KonqIconViewFactory::s_instance = nullptr;
+KonqPropsView *KonqIconViewFactory::s_defaultViewProps = nullptr;
 
 
 K_EXPORT_COMPONENT_FACTORY( konq_iconview, KonqIconViewFactory )
@@ -168,10 +168,10 @@ void IconViewBrowserExtension::setNameFilter( const TQString &nameFilter )
 KonqKfmIconView::KonqKfmIconView( TQWidget *parentWidget, TQObject *parent, const char *name, const TQString& mode  )
     : KonqDirPart( parent, name )
     , m_bNeedSetCurrentItem( false )
-    , m_pEnsureVisible( 0 )
-    , m_paOutstandingOverlaysTimer( 0 )
-    , m_paOutstandingFreeSpaceOverlaysTimer( 0 )
-    , m_pTimeoutRefreshTimer( 0 )
+    , m_pEnsureVisible( nullptr )
+    , m_paOutstandingOverlaysTimer( nullptr )
+    , m_paOutstandingFreeSpaceOverlaysTimer( nullptr )
+    , m_pTimeoutRefreshTimer( nullptr )
     , m_itemDict( 43 )
 {
     kdDebug(1202) << "+KonqKfmIconView" << endl;
@@ -279,7 +279,7 @@ KonqKfmIconView::KonqKfmIconView( TQWidget *parentWidget, TQObject *parent, cons
     //enable menu item representing the saved sorting criterion
     TQString sortcrit = KonqIconViewFactory::defaultViewProps()->sortCriterion();
     TDERadioAction *sort_action = dynamic_cast<TDERadioAction *>(actionCollection()->action(sortcrit.latin1()));
-    if(sort_action!=NULL) sort_action->activate();
+    if(sort_action) sort_action->activate();
 
     m_paSortDirsFirst = new TDEToggleAction( i18n( "Folders First" ), 0, actionCollection(), "sort_directoriesfirst" );
     TDEToggleAction *aSortDescending = new TDEToggleAction( i18n( "Descending" ), 0, actionCollection(), "sort_descend" );
@@ -438,7 +438,7 @@ KonqKfmIconView::~KonqKfmIconView()
 
 const KFileItem * KonqKfmIconView::currentItem()
 {
-    return m_pIconView->currentItem() ? static_cast<KFileIVI *>(m_pIconView->currentItem())->item() : 0L;
+    return m_pIconView->currentItem() ? static_cast<KFileIVI *>(m_pIconView->currentItem())->item() : nullptr;
 }
 
 void KonqKfmIconView::slotPreview( bool toggle )
@@ -480,7 +480,7 @@ void KonqKfmIconView::slotPreview( bool toggle )
                 else
                 {
                     KService::Ptr serv = KService::serviceByDesktopName( *it );
-                    Q_ASSERT( serv != 0L );
+                    Q_ASSERT( serv );
                     if ( serv ) {
                         bool previewRunning = m_pIconView->isPreviewRunning();
                         if ( previewRunning )
@@ -834,7 +834,7 @@ void KonqKfmIconView::slotContextMenuRequested(TQIconViewItem* _item, const TQPo
             popupFlags |= KParts::BrowserExtension::NoDeletion;
     }
 
-    emit m_extension->popupMenu( 0L, _global, items, KParts::URLArgs(), popupFlags);
+    emit m_extension->popupMenu( nullptr, _global, items, KParts::URLArgs(), popupFlags);
 }
 
 void KonqKfmIconView::slotMouseButtonPressed(int _button, TQIconViewItem* _item, const TQPoint&)
@@ -867,7 +867,7 @@ void KonqKfmIconView::slotMouseButtonPressed(int _button, TQIconViewItem* _item,
 
         KParts::BrowserExtension::PopupFlags popupFlags = KParts::BrowserExtension::ShowNavigationItems | KParts::BrowserExtension::ShowUp;
 
-        emit m_extension->popupMenu( 0L, TQCursor::pos(), items, KParts::URLArgs(), popupFlags );
+        emit m_extension->popupMenu( nullptr, TQCursor::pos(), items, KParts::URLArgs(), popupFlags );
 
         if ( delRootItem )
             delete item; // we just created it
@@ -878,7 +878,7 @@ void KonqKfmIconView::slotMouseButtonClicked(int _button, TQIconViewItem* _item,
 {
     if (_button == TQt::MidButton)
     {
-        mmbClicked( _item ? static_cast<KFileIVI*>(_item)->item() : 0L );
+        mmbClicked( _item ? static_cast<KFileIVI*>(_item)->item() : nullptr );
     }
     else if (!_item && _button == TQt::LeftButton)
     {
@@ -918,7 +918,7 @@ void KonqKfmIconView::slotStarted()
     // Only emit started if this comes after openURL, i.e. it's not for an update.
     // We don't want to start a spinning wheel during updates.
     if ( m_bLoading )
-        emit started( 0 );
+        emit started( nullptr );
 
     // An update may come in while we are still processing icons...
     // So don't clear the list.
@@ -955,7 +955,7 @@ void KonqKfmIconView::slotCanceled( const KURL& url )
     }
     if ( m_pEnsureVisible ){
         m_pIconView->ensureItemVisible( m_pEnsureVisible );
-        m_pEnsureVisible = 0;
+        m_pEnsureVisible = nullptr;
     }
 }
 
@@ -994,7 +994,7 @@ void KonqKfmIconView::slotCompleted()
 
     if ( m_pEnsureVisible ) {
         m_pIconView->ensureItemVisible( m_pEnsureVisible );
-        m_pEnsureVisible = 0;
+        m_pEnsureVisible = nullptr;
     }
 
     m_bUpdateContentsPosAfterListing = false;
@@ -1110,7 +1110,7 @@ void KonqKfmIconView::slotDeleteItem( KFileItem * _fileitem )
     if ( _fileitem == m_dirLister->rootItem() )
     {
         m_pIconView->stopImagePreview();
-        m_pIconView->setRootItem( 0L );
+        m_pIconView->setRootItem( nullptr );
         return;
     }
 
@@ -1491,7 +1491,7 @@ void KonqKfmIconView::slotOnViewport()
 {
     KFileItemList lst = m_pIconView->selectedFileItems();
     emitCounts( lst, false );
-    emitMouseOver( 0 );
+    emitMouseOver( nullptr );
 }
 
 void KonqKfmIconView::setViewMode( const TQString &mode )
@@ -1569,11 +1569,11 @@ void KonqKfmIconView::disableIcons( const KURL::List & lst )
 }
 
 
-SpringLoadingManager *SpringLoadingManager::s_self = 0L;
+SpringLoadingManager *SpringLoadingManager::s_self = nullptr;
 static KStaticDeleter<SpringLoadingManager> s_springManagerDeleter;
 
 SpringLoadingManager::SpringLoadingManager()
-    : m_startPart(0L)
+    : m_startPart(nullptr)
 {
     connect( &m_endTimer, TQ_SIGNAL( timeout() ),
              this, TQ_SLOT( finished() ) );
@@ -1592,7 +1592,7 @@ SpringLoadingManager &SpringLoadingManager::self()
 
 bool SpringLoadingManager::exists()
 {
-    return s_self!=0L;
+    return s_self;
 }
 
 
@@ -1604,7 +1604,7 @@ void SpringLoadingManager::springLoadTrigger(KonqKfmIconView *view,
         return;
 
     // We start a new spring loading chain
-    if ( m_startPart==0L )
+    if ( !m_startPart )
     {
         m_startURL = view->url();
         m_startPart = view;
@@ -1669,7 +1669,7 @@ void SpringLoadingManager::finished()
     m_startURL = KURL();
 
     KParts::ReadOnlyPart *part = m_startPart;
-    m_startPart = 0L;
+    m_startPart = nullptr;
 
     KonqKfmIconView *view = static_cast<KonqKfmIconView*>(part);
     view->openURL(url);
@@ -1677,8 +1677,8 @@ void SpringLoadingManager::finished()
     emit view->extension()->setLocationBarURL( prettyURL );
 
     deleteLater();
-    s_self = 0L;
-    s_springManagerDeleter.setObject(s_self, static_cast<SpringLoadingManager*>(0L));
+    s_self = nullptr;
+    s_springManagerDeleter.setObject(s_self, static_cast<SpringLoadingManager*>(nullptr));
 }
 
 

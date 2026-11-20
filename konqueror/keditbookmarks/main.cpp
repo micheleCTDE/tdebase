@@ -39,21 +39,19 @@
 #include <kbookmarkexporter.h>
 
 static TDECmdLineOptions options[] = {
-    {"importmoz <filename>", I18N_NOOP("Import bookmarks from a file in Mozilla format"), 0},
-    {"importns <filename>", I18N_NOOP("Import bookmarks from a file in Netscape (4.x and earlier) format"), 0},
-    {"importie <filename>", I18N_NOOP("Import bookmarks from a file in Internet Explorer's Favorites format"), 0},
-    {"importopera <filename>", I18N_NOOP("Import bookmarks from a file in Opera format"), 0},
-
-    {"exportmoz <filename>", I18N_NOOP("Export bookmarks to a file in Mozilla format"), 0},
-    {"exportns <filename>", I18N_NOOP("Export bookmarks to a file in Netscape (4.x and earlier) format"), 0},
-    {"exporthtml <filename>", I18N_NOOP("Export bookmarks to a file in a printable HTML format"), 0},
-    {"exportie <filename>", I18N_NOOP("Export bookmarks to a file in Internet Explorer's Favorites format"), 0},
-    {"exportopera <filename>", I18N_NOOP("Export bookmarks to a file in Opera format"), 0},
-
-    {"address <address>", I18N_NOOP("Open at the given position in the bookmarks file"), 0},
-    {"customcaption <caption>", I18N_NOOP("Set the user readable caption for example \"Konsole\""), 0},
-    {"nobrowser", I18N_NOOP("Hide all browser related functions"), 0},
-    {"+[file]", I18N_NOOP("File to edit"), 0},
+    {"importmoz <filename>", I18N_NOOP("Import bookmarks from a file in Mozilla format"), nullptr},
+    {"importns <filename>", I18N_NOOP("Import bookmarks from a file in Netscape (4.x and earlier) format"), nullptr},
+    {"importie <filename>", I18N_NOOP("Import bookmarks from a file in Internet Explorer's Favorites format"), nullptr},
+    {"importopera <filename>", I18N_NOOP("Import bookmarks from a file in Opera format"), nullptr},
+    {"exportmoz <filename>", I18N_NOOP("Export bookmarks to a file in Mozilla format"), nullptr},
+    {"exportns <filename>", I18N_NOOP("Export bookmarks to a file in Netscape (4.x and earlier) format"), nullptr},
+    {"exporthtml <filename>", I18N_NOOP("Export bookmarks to a file in a printable HTML format"), nullptr},
+    {"exportie <filename>", I18N_NOOP("Export bookmarks to a file in Internet Explorer's Favorites format"), nullptr},
+    {"exportopera <filename>", I18N_NOOP("Export bookmarks to a file in Opera format"), nullptr},
+    {"address <address>", I18N_NOOP("Open at the given position in the bookmarks file"), nullptr},
+    {"customcaption <caption>", I18N_NOOP("Set the user readable caption for example \"Konsole\""), nullptr},
+    {"nobrowser", I18N_NOOP("Hide all browser related functions"), nullptr},
+    {"+[file]", I18N_NOOP("File to edit"), nullptr},
     TDECmdLineLastOption
 };
 
@@ -90,7 +88,7 @@ static int askUser(TDEApplication &app, TQString filename, bool &readonly) {
     if (app.dcopClient()->registerAs(requestedName, false) == requestedName)
         return true;
 
-    int ret = KMessageBox::warningYesNo(0, 
+    int ret = KMessageBox::warningYesNo(nullptr,
             i18n("Another instance of %1 is already running, do you really "
                 "want to open another instance or continue work in the same instance?\n"
                 "Please note that, unfortunately, duplicate views are read-only.").arg(tdeApp->caption()), 
@@ -144,7 +142,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv) {
         CurrentMgr::self()->createManager(filename);
         CurrentMgr::ExportType exportType = CurrentMgr::MozillaExport; // uumm.. can i just set it to -1 ?
         int got = 0;
-        const char *arg, *arg2 = 0, *importType = 0;
+        const char *arg, *arg2 = nullptr, *importType = nullptr;
         if (arg = "exportmoz",   args->isSet(arg)) { exportType = CurrentMgr::MozillaExport;  arg2 = arg; got++; }
         if (arg = "exportns",    args->isSet(arg)) { exportType = CurrentMgr::NetscapeExport; arg2 = arg; got++; }
         if (arg = "exporthtml",  args->isSet(arg)) { exportType = CurrentMgr::HTMLExport;     arg2 = arg; got++; }

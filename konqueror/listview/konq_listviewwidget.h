@@ -93,7 +93,7 @@ public:
    {
       KonqBaseListViewItem *m_p;
 
-      iterator() : m_p( 0L ) { }
+      iterator() : m_p( nullptr ) { }
       iterator( KonqBaseListViewItem *_b ) : m_p( _b ) { }
       iterator( const iterator& _it ) : m_p( _it.m_p ) { }
 

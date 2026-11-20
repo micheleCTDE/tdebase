@@ -54,7 +54,7 @@
 #include <kbookmarkdrag.h>
 #include <kbookmarkmanager.h>
 
-CmdHistory* CmdHistory::s_self = 0;
+CmdHistory* CmdHistory::s_self = nullptr;
 
 CmdHistory::CmdHistory(TDEActionCollection *collection)
     : m_commandHistory(collection) {
@@ -117,7 +117,7 @@ void CmdHistory::clearHistory() {
 
 /* -------------------------- */
 
-CurrentMgr *CurrentMgr::s_mgr = 0;
+CurrentMgr *CurrentMgr::s_mgr = nullptr;
 
 KBookmark CurrentMgr::bookmarkAt(const TQString &a) {
     return self()->mgr()->findByAddress(a);
@@ -132,7 +132,7 @@ bool CurrentMgr::showNSBookmarks() const { return mgr()->showNSBookmarks(); }
 void CurrentMgr::createManager(const TQString &filename) {
     if (m_mgr) {
         kdDebug()<<"ERROR calling createManager twice"<<endl;
-        disconnect(m_mgr, 0, 0, 0);
+        disconnect(m_mgr, nullptr, nullptr, nullptr);
         // still todo - delete old m_mgr
     }
 
@@ -189,12 +189,12 @@ TQString CurrentMgr::makeTimeStr(int b)
 
 /* -------------------------- */
 
-KEBApp *KEBApp::s_topLevel = 0;
+KEBApp *KEBApp::s_topLevel = nullptr;
 
 KEBApp::KEBApp(
     const TQString &bookmarksFile, bool readonly,
     const TQString &address, bool browser, const TQString &caption
-) : TDEMainWindow(), m_dcopIface(0), m_bookmarksFilename(bookmarksFile),
+) : TDEMainWindow(), m_dcopIface(nullptr), m_bookmarksFilename(bookmarksFile),
     m_caption(caption), m_readOnly(readonly), m_browser(browser) {
 
     m_cmdHistory = new CmdHistory(actionCollection());
@@ -216,7 +216,7 @@ KEBApp::KEBApp(
 
     TQLabel *lbl = new TQLabel(i18n("Se&arch:"), quicksearch, "tde toolbar widget");
 
-    TDEListViewSearchLine *searchLineEdit = new KEBSearchLine(quicksearch, 0, "TDEListViewSearchLine");
+    TDEListViewSearchLine *searchLineEdit = new KEBSearchLine(quicksearch, nullptr, "TDEListViewSearchLine");
     quicksearch->setStretchableWidget(searchLineEdit);
     lbl->setBuddy(searchLineEdit);
     connect(resetQuickSearch, TQ_SIGNAL(activated()), searchLineEdit, TQ_SLOT(clear()));
@@ -281,7 +281,7 @@ void KEBApp::updateStatus(TQString url)
 }
 
 KEBApp::~KEBApp() {
-    s_topLevel = 0;
+    s_topLevel = nullptr;
     delete m_cmdHistory;
     delete m_dcopIface;
     delete ActionsImpl::self();

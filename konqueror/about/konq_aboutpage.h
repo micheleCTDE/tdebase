@@ -10,7 +10,7 @@ class TDEInstance;
 class KonqAboutPageFactory : public KParts::Factory
 {
 public:
-    KonqAboutPageFactory( TQObject *parent = 0, const char *name = 0 );
+    KonqAboutPageFactory( TQObject *parent = nullptr, const char *name = nullptr );
     virtual ~KonqAboutPageFactory();
 
     virtual KParts::Part *createPartObject( TQWidget *parentWidget, const char *widgetName,

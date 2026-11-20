@@ -214,7 +214,7 @@ public:
   /**
    * see KonqViewManager::removePart
    */
-  void partDeleted() { m_pPart = 0L; }
+  void partDeleted() { m_pPart = nullptr; }
 
   KParts::BrowserExtension *browserExtension() const;
 

@@ -35,7 +35,7 @@ KonqInfoListViewWidget::KonqInfoListViewWidget( KonqListView* parent,
                                                 TQWidget* parentWidget)
   : KonqBaseListViewWidget(parent, parentWidget)
 {
-    m_metaInfoJob = 0;
+    m_metaInfoJob = nullptr;
 
     m_mtSelector = new TDESelectAction(i18n("View &As"), 0, this,
                                      TQ_SLOT(slotSelectMimeType()),
@@ -278,7 +278,7 @@ void KonqInfoListViewWidget::slotClear()
 {
     m_metaInfoTodo.clear();
     delete m_metaInfoJob;
-    m_metaInfoJob = 0;
+    m_metaInfoJob = nullptr;
     m_favorite = KonqILVMimeType();
 
     KonqBaseListViewWidget::slotClear();
@@ -303,7 +303,7 @@ void KonqInfoListViewWidget::slotMetaInfo(const KFileItem* item)
 
 void KonqInfoListViewWidget::slotMetaInfoResult()
 {
-    m_metaInfoJob = 0;
+    m_metaInfoJob = nullptr;
     if (m_metaInfoTodo.isEmpty())
     {
        m_bTopLevelComplete = false;

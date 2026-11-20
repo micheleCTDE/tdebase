@@ -46,7 +46,7 @@ public:
         EntryContextMenu  = 2
     };
 
-    KonqSidebarHistoryModule( KonqSidebarTree * parentTree, const char * name = 0 );
+    KonqSidebarHistoryModule( KonqSidebarTree * parentTree, const char * name = nullptr );
     virtual ~KonqSidebarHistoryModule();
 
     virtual void addTopLevelItem( KonqSidebarTreeTopLevelItem * item );

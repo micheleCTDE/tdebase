@@ -151,7 +151,7 @@ void KonqFrameStatusBar::splitFrameMenu()
 
    // We have to ship the remove view action ourselves,
    // since this may not be the active view (passive view)
-   TDEAction actRemoveView(i18n("Close View"), "view_remove", 0, m_pParentKonqFrame, TQ_SLOT(slotRemoveView()), (TQObject*)0, "removethisview");
+   TDEAction actRemoveView(i18n("Close View"), "view_remove", 0, m_pParentKonqFrame, TQ_SLOT(slotRemoveView()), (TQObject*)nullptr, "removethisview");
    //KonqView * nextView = mw->viewManager()->chooseNextView( m_pParentKonqFrame->childView() );
    actRemoveView.setEnabled( mw->mainViewsCount() > 1 || m_pParentKonqFrame->childView()->isToggleView() || m_pParentKonqFrame->childView()->isPassiveMode() );
 
@@ -241,7 +241,7 @@ void KonqFrameStatusBar::slotSpeedProgress( int bytesPerSecond )
 
 void KonqFrameStatusBar::slotConnectToNewView(KonqView *, KParts::ReadOnlyPart *,KParts::ReadOnlyPart *newOne)
 {
-   if (newOne!=0)
+   if (newOne)
       connect(newOne,TQ_SIGNAL(setStatusBarText(const TQString &)),this,TQ_SLOT(slotDisplayStatusText(const TQString&)));
    slotDisplayStatusText( TQString::null );
 }
@@ -296,15 +296,15 @@ KonqFrame::KonqFrame( TQWidget* parent, KonqFrameContainerBase *parentContainer,
 {
    //kdDebug(1202) << "KonqFrame::KonqFrame()" << endl;
 
-   m_pLayout = 0L;
-   m_pView = 0L;
+   m_pLayout = nullptr;
+   m_pView = nullptr;
 
    // the frame statusbar
    m_pStatusBar = new KonqFrameStatusBar( this, "KonquerorFrameStatusBar");
    m_pStatusBar->setSizePolicy(TQSizePolicy( TQSizePolicy::Expanding, TQSizePolicy::Fixed ));
    connect(m_pStatusBar, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotStatusBarClicked()));
    connect( m_pStatusBar, TQ_SIGNAL( linkedViewClicked( bool ) ), this, TQ_SLOT( slotLinkedViewClicked( bool ) ) );
-   m_separator = 0;
+   m_separator = nullptr;
    m_pParentContainer = parentContainer;
 }
 
@@ -365,13 +365,13 @@ KParts::ReadOnlyPart *KonqFrame::attach( const KonqViewFactory &viewFactory )
    // We don't want that deleting the widget deletes the part automatically
    // because we already have that taken care of in KParts...
 
-   m_pPart = factory.create( this, "view widget", 0, "" );
+   m_pPart = factory.create( this, "view widget", nullptr, "" );
 
    assert( m_pPart->widget() );
 
    attachInternal();
 
-   m_pStatusBar->slotConnectToNewView(0, 0,m_pPart);
+   m_pStatusBar->slotConnectToNewView(nullptr, nullptr,m_pPart);
 
    return m_pPart;
 }
@@ -411,7 +411,7 @@ void KonqFrame::insertTopWidget( TQWidget * widget )
 {
     assert(m_pLayout);
     m_pLayout->insertWidget( 0, widget );
-    if (widget!=0)
+    if (widget)
        widget->installEventFilter(this);
 }
 
@@ -490,9 +490,9 @@ KonqFrameContainer::KonqFrameContainer( Orientation o,
   : TQSplitter( o, parent, name ), m_bAboutToBeDeleted(false)
 {
   m_pParentContainer = parentContainer;
-  m_pFirstChild = 0L;
-  m_pSecondChild = 0L;
-  m_pActiveChild = 0L;
+  m_pFirstChild = nullptr;
+  m_pSecondChild = nullptr;
+  m_pActiveChild = nullptr;
   setOpaqueResize( TDEGlobalSettings::opaqueResize() );
 }
 
@@ -571,7 +571,7 @@ KonqFrameBase* KonqFrameContainer::otherChild( KonqFrameBase* child )
       return secondChild();
    else if( secondChild() == child )
       return firstChild();
-   return 0L;
+   return nullptr;
 }
 
 void KonqFrameContainer::printFrameInfo( const TQString& spaces )
@@ -581,12 +581,12 @@ void KonqFrameContainer::printFrameInfo( const TQString& spaces )
         if (!m_pActiveChild)
             kdDebug(1202) << "WARNING: " << this << " has a null active child!" << endl;
         KonqFrameBase* child = firstChild();
-        if (child != 0L)
+        if (child)
             child->printFrameInfo(spaces + "  ");
         else
             kdDebug(1202) << spaces << "  Null child" << endl;
         child = secondChild();
-        if (child != 0L)
+        if (child)
             child->printFrameInfo(spaces + "  ");
         else
             kdDebug(1202) << spaces << "  Null child" << endl;
@@ -650,10 +650,10 @@ void KonqFrameContainer::removeChildFrame( KonqFrameBase * frame )
   if( m_pFirstChild == frame )
   {
     m_pFirstChild = m_pSecondChild;
-    m_pSecondChild = 0L;
+    m_pSecondChild = nullptr;
   }
   else if( m_pSecondChild == frame )
-    m_pSecondChild = 0L;
+    m_pSecondChild = nullptr;
 
   else
     kdWarning(1202) << this << " Can't find this child:" << frame << endl;

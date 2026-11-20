@@ -27,7 +27,7 @@
 
 #include "konq_pixmapprovider.h"
 
-KonqPixmapProvider * KonqPixmapProvider::s_self = 0L;
+KonqPixmapProvider * KonqPixmapProvider::s_self = nullptr;
 
 KonqPixmapProvider * KonqPixmapProvider::self()
 {
@@ -45,7 +45,7 @@ KonqPixmapProvider::KonqPixmapProvider( TQObject *parent, const char *name )
 
 KonqPixmapProvider::~KonqPixmapProvider()
 {
-    s_self = 0L;
+    s_self = nullptr;
 }
 
 // at first, tries to find the iconname in the cache

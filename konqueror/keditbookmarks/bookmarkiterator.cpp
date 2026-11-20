@@ -46,7 +46,7 @@ void BookmarkIterator::slotCancelTest(BookmarkIterator *test) {
 
 KEBListViewItem* BookmarkIterator::curItem() const {
     if (!m_bk.hasParent())
-        return 0;
+        return nullptr;
     return ListView::self()->getItemAtAddress(m_bk.address());
 }
 

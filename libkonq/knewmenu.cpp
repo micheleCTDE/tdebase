@@ -48,15 +48,15 @@
 #include <tqlabel.h>
 #include <tqpopupmenu.h>
 
-TQValueList<KNewMenu::Entry> * KNewMenu::s_templatesList = 0L;
+TQValueList<KNewMenu::Entry> * KNewMenu::s_templatesList = nullptr;
 int KNewMenu::s_templatesVersion = 0;
 bool KNewMenu::s_filesParsed = false;
-KDirWatch * KNewMenu::s_pDirWatch = 0L;
+KDirWatch * KNewMenu::s_pDirWatch = nullptr;
 
 class KNewMenu::KNewMenuPrivate
 {
 public:
-    KNewMenuPrivate() : m_parentWidget(0) {}
+    KNewMenuPrivate() : m_parentWidget(nullptr) {}
     TDEActionCollection * m_actionCollection;
     TQString m_destPath;
     TQWidget *m_parentWidget;
@@ -204,7 +204,7 @@ void KNewMenu::fillMenu()
     popupMenu()->clear();
     d->m_menuDev->popupMenu()->clear();
 
-    TDEAction *linkURL = 0, *linkApp = 0;  // these shall be put at special positions
+    TDEAction *linkURL = nullptr, *linkApp = nullptr;  // these shall be put at special positions
 
     int i = 1; // was 2 when there was Folder
     TQValueList<Entry>::Iterator templ = s_templatesList->begin();
@@ -383,7 +383,7 @@ void KNewMenu::slotNewFile()
 
     if ( !TQFile::exists( entry.templatePath ) ) {
         kdWarning(1203) << entry.templatePath << " doesn't exist" << endl;
-        KMessageBox::sorry( 0L, i18n("<qt>The template file <b>%1</b> does not exist.</qt>").arg(entry.templatePath));
+        KMessageBox::sorry( nullptr, i18n("<qt>The template file <b>%1</b> does not exist.</qt>").arg(entry.templatePath));
         return;
     }
     m_isURLDesktopFile = false;
@@ -513,7 +513,7 @@ void KNewMenu::slotResult( TDEIO::Job * job )
             else
             {
                 // Normal (local) file. Need to "touch" it, tdeio_file copied the mtime.
-                (void) ::utime( TQFile::encodeName( destURL.path() ), 0 );
+                (void) ::utime( TQFile::encodeName( destURL.path() ), nullptr );
             }
         }
     }
@@ -522,14 +522,14 @@ void KNewMenu::slotResult( TDEIO::Job * job )
 //////////
 
 KURLDesktopFileDlg::KURLDesktopFileDlg( const TQString& textFileName, const TQString& textUrl )
-    : KDialogBase( Plain, TQString::null, Ok|Cancel|User1, Ok, 0L /*parent*/, 0L, true,
+    : KDialogBase( Plain, TQString::null, Ok|Cancel|User1, Ok, nullptr /*parent*/, nullptr, true,
                    true, KStdGuiItem::clear() )
 {
     initDialog( textFileName, TQString::null, textUrl, TQString::null );
 }
 
 KURLDesktopFileDlg::KURLDesktopFileDlg( const TQString& textFileName, const TQString& textUrl, TQWidget *parent )
-    : KDialogBase( Plain, TQString::null, Ok|Cancel|User1, Ok, parent, 0L, true,
+    : KDialogBase( Plain, TQString::null, Ok|Cancel|User1, Ok, parent, nullptr, true,
                    true, KStdGuiItem::clear() )
 {
     initDialog( textFileName, TQString::null, textUrl, TQString::null );
@@ -544,7 +544,7 @@ void KURLDesktopFileDlg::initDialog( const TQString& textFileName, const TQStrin
     topLayout->addWidget( fileNameBox );
 
     TQLabel * label = new TQLabel( textFileName, fileNameBox );
-    m_leFileName = new KLineEdit( fileNameBox, 0L );
+    m_leFileName = new KLineEdit( fileNameBox, nullptr );
     m_leFileName->setMinimumWidth(m_leFileName->sizeHint().width() * 3);
     label->setBuddy(m_leFileName);  // please "scheck" style
     m_leFileName->setText( defaultName );

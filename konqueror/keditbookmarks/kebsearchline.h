@@ -26,7 +26,7 @@ class KEBSearchLine : public TDEListViewSearchLine
 {
     TQ_OBJECT
 public:
-    KEBSearchLine(TQWidget *parent = 0, TDEListView *listView = 0, const char *name = 0);
+    KEBSearchLine(TQWidget *parent = nullptr, TDEListView *listView = nullptr, const char *name = nullptr);
 
     KEBSearchLine(TQWidget *parent, const char *name);
 

@@ -29,7 +29,7 @@
 #include "konqsidebariface_p.h"
 
 KonqSidebarDirTreeModule::KonqSidebarDirTreeModule( KonqSidebarTree * parentTree , bool showHidden)
-    : KonqSidebarTreeModule( parentTree, showHidden ), m_dirLister(0L), m_topLevelItem(0L)
+    : KonqSidebarTreeModule( parentTree, showHidden ), m_dirLister(nullptr), m_topLevelItem(nullptr)
 {
     bool universalMode=false;
     /* Doesn't work reliable :-(
@@ -146,7 +146,7 @@ void KonqSidebarDirTreeModule::addSubDir( KonqSidebarTreeItem *item )
 // other items with the same key.
 static void remove(TQDict<KonqSidebarTreeItem> &dict, const TQString &key, KonqSidebarTreeItem *item)
 {
-   TQPtrList<KonqSidebarTreeItem> *otherItems = 0;
+   TQPtrList<KonqSidebarTreeItem> *otherItems = nullptr;
    while (true) {
       KonqSidebarTreeItem *takeItem = dict.take(key);
       if (!takeItem || (takeItem == item)) {
@@ -176,7 +176,7 @@ static void remove(TQDict<KonqSidebarTreeItem> &dict, const TQString &key, KonqS
 // be deleted by the caller.
 static void lookupItems(TQDict<KonqSidebarTreeItem> &dict, const TQString &key, KonqSidebarTreeItem *&item, TQPtrList<KonqSidebarTreeItem> *&itemList)
 {
-   itemList = 0;
+   itemList = nullptr;
    item = dict.take(key);
    if (!item) {
        return;
@@ -205,7 +205,7 @@ static void lookupItems(TQDict<KonqSidebarTreeItem> &dict, const TQString &key, 
 // other items with the same key.
 static void remove(TQPtrDict<KonqSidebarTreeItem> &dict, void *key, KonqSidebarTreeItem *item)
 {
-   TQPtrList<KonqSidebarTreeItem> *otherItems = 0;
+   TQPtrList<KonqSidebarTreeItem> *otherItems = nullptr;
    while (true) {
       KonqSidebarTreeItem *takeItem = dict.take(key);
       if (!takeItem || (takeItem == item)) {
@@ -233,7 +233,7 @@ static void remove(TQPtrDict<KonqSidebarTreeItem> &dict, void *key, KonqSidebarT
 // be deleted by the caller.
 static void lookupItems(TQPtrDict<KonqSidebarTreeItem> &dict, void *key, KonqSidebarTreeItem *&item, TQPtrList<KonqSidebarTreeItem> *&itemList)
 {
-   itemList = 0;
+   itemList = nullptr;
    item = dict.take(key);
    if (!item) {
        return;
@@ -265,7 +265,7 @@ void KonqSidebarDirTreeModule::removeSubDir( KonqSidebarTreeItem *item, bool chi
     if ( item->firstChild() )
     {
         KonqSidebarTreeItem * it = static_cast<KonqSidebarTreeItem *>(item->firstChild());
-        KonqSidebarTreeItem * next = 0L;
+        KonqSidebarTreeItem * next = nullptr;
         while ( it ) {
             next = static_cast<KonqSidebarTreeItem *>(it->nextSibling());
             removeSubDir( it );
@@ -345,7 +345,7 @@ void KonqSidebarDirTreeModule::listDirectory( KonqSidebarTreeItem *item )
         if (openItem->childCount()) {
             break;
         }
-        openItem = itemList ? itemList->take(0) : 0;
+        openItem = itemList ? itemList->take(0) : nullptr;
     }
     delete itemList;
 
@@ -361,7 +361,7 @@ void KonqSidebarDirTreeModule::listDirectory( KonqSidebarTreeItem *item )
           {
 	      KMimeType::Ptr ptr;
 
-	      if ( fileItem->url().isLocalFile() && (((ptr=fileItem->mimeTypePtrFast())!=0) && (ptr->is("inode/directory") || m_showArchivesAsFolders) && ((!ptr->property("X-TDE-LocalProtocol").toString().isEmpty()) ))) {
+	      if ( fileItem->url().isLocalFile() && ((ptr=fileItem->mimeTypePtrFast()) != nullptr && (ptr->is("inode/directory") || m_showArchivesAsFolders) && ((!ptr->property("X-TDE-LocalProtocol").toString().isEmpty()) ))) {
 		kdDebug()<<"Something not really a directory"<<endl;
 	      } else {
 //	              kdError() << "Item " << fileItem->url().prettyURL() << " is not a directory!" << endl;
@@ -383,7 +383,7 @@ void KonqSidebarDirTreeModule::listDirectory( KonqSidebarTreeItem *item )
     m_dirLister->setShowingDotFiles( showHidden());
 
     if (tree()->isOpeningFirstChild()) {
-	m_dirLister->setAutoErrorHandlingEnabled(false,0);
+	m_dirLister->setAutoErrorHandlingEnabled(false,nullptr);
     }
     else {
 	m_dirLister->setAutoErrorHandlingEnabled(true,tree());
@@ -429,7 +429,7 @@ void KonqSidebarDirTreeModule::slotNewItems( const KFileItemList& entries )
             if (! fileItem->isDir() ) {
                 KMimeType::Ptr ptr;
 
-                if ( fileItem->url().isLocalFile() && (( (ptr=fileItem->mimeTypePtrFast())!=0) && (ptr->is("inode/directory") || m_showArchivesAsFolders) &&  ((!ptr->property("X-TDE-LocalProtocol").toString().isEmpty()) ))) {
+                if ( fileItem->url().isLocalFile() && ((ptr=fileItem->mimeTypePtrFast()) != nullptr && (ptr->is("inode/directory") || m_showArchivesAsFolders) &&  ((!ptr->property("X-TDE-LocalProtocol").toString().isEmpty()) ))) {
                     kdDebug()<<"Something really a directory"<<endl;
                 }
                 else {
@@ -442,7 +442,7 @@ void KonqSidebarDirTreeModule::slotNewItems( const KFileItemList& entries )
             dirTreeItem->setPixmap( 0, fileItem->pixmap( size ) );
             dirTreeItem->setText( 0, TDEIO::decodeFileName( fileItem->name() ) );
         }
-    } while ((parentItem = parentItemList ? parentItemList->take(0) : 0));
+    } while ((parentItem = parentItemList ? parentItemList->take(0) : nullptr));
     delete parentItemList;
 }
 
@@ -499,7 +499,7 @@ void KonqSidebarDirTreeModule::slotRefreshItems( const KFileItemList &entries )
                 dirTreeItem->setText( 0, TDEIO::decodeFileName( fileItem->name() ) );
             }
 
-        } while ((item = itemList ? itemList->take(0) : 0));
+        } while ((item = itemList ? itemList->take(0) : nullptr));
         delete itemList;
     }
 }
@@ -515,7 +515,7 @@ void KonqSidebarDirTreeModule::slotDeleteItem( KFileItem *fileItem )
     while (item) {
         removeSubDir( item );
         delete item;
-        item = itemList ? itemList->take(0) : 0;
+        item = itemList ? itemList->take(0) : nullptr;
     }
     delete itemList;
 }
@@ -545,7 +545,7 @@ void KonqSidebarDirTreeModule::slotRedirection( const KURL & oldUrl, const KURL 
 
         kdDebug(1201) << "Updating url of " << item << " to " << newUrlStr << endl;
 
-    } while ((item = itemList ? itemList->take(0) : 0));
+    } while ((item = itemList ? itemList->take(0) : nullptr));
     delete itemList;
 }
 
@@ -561,7 +561,7 @@ void KonqSidebarDirTreeModule::slotListingStopped( const KURL & url )
     }
 
     TQPtrList<KonqSidebarTreeItem> *itemList;
-    KonqSidebarTreeItem * item = NULL;
+    KonqSidebarTreeItem * item = nullptr;
     lookupItems(m_dictSubDirs, urlToStop, item, itemList);
 
     while (item) {
@@ -570,7 +570,7 @@ void KonqSidebarDirTreeModule::slotListingStopped( const KURL & url )
             item->repaint();
         }
         m_pTree->stopAnimation( item );
-        item = itemList ? itemList->take(0) : 0;
+        item = itemList ? itemList->take(0) : nullptr;
     }
     delete itemList;
 
@@ -593,7 +593,7 @@ void KonqSidebarDirTreeModule::followURL( const KURL & url )
     }
 
     KURL uParent( url );
-    KonqSidebarTreeItem * parentItem = 0L;
+    KonqSidebarTreeItem * parentItem = nullptr;
     // Go up to the first known parent
     do {
         uParent = uParent.upURL();

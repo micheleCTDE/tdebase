@@ -215,7 +215,7 @@ void KonqListViewItem::setPixmap( int column, const TQPixmap& pm )
       m_pixmaps.resize( column+1 );
 
    delete current;
-   m_pixmaps[column] = pm.isNull() ? 0 : new TQPixmap( pm );
+   m_pixmaps[column] = pm.isNull() ? nullptr : new TQPixmap( pm );
 
    int newWidth = pm.isNull() ? 0 : pm.width();
    int newHeight = pm.isNull() ? 0 : pm.height();
@@ -249,11 +249,11 @@ const TQPixmap* KonqListViewItem::pixmap( int column ) const
 {
    bool ok;
    if ((int)m_pixmaps.count() <= column)
-      return 0;
+      return nullptr;
 
    TQPixmap *pm = m_pixmaps.at( column, &ok );
    if( !ok )
-      return 0;
+      return nullptr;
    return pm;
 }
 
@@ -429,9 +429,9 @@ KonqBaseListViewItem::KonqBaseListViewItem(KonqBaseListViewWidget *_listViewWidg
 KonqBaseListViewItem::~KonqBaseListViewItem()
 {
    if (m_pListViewWidget->m_activeItem == this)
-      m_pListViewWidget->m_activeItem = 0;
+      m_pListViewWidget->m_activeItem = nullptr;
    if (m_pListViewWidget->m_dragOverItem == this)
-      m_pListViewWidget->m_dragOverItem = 0;
+      m_pListViewWidget->m_dragOverItem = nullptr;
 
    if (m_pListViewWidget->m_selected)
       m_pListViewWidget->m_selected->removeRef(this);

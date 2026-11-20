@@ -15,7 +15,7 @@ static const char description[] =
 
 static TDECmdLineOptions options[] =
 {
-  { "+[searchpath]", I18N_NOOP("Path(s) to search"), 0 },
+  { "+[searchpath]", I18N_NOOP("Path(s) to search"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -30,17 +30,17 @@ int main( int argc, char ** argv )
   aboutData.addAuthor("Mark W. Webb", I18N_NOOP("Developer"), "markwebb@adelphia.net");
   aboutData.addAuthor("Beppe Grimaldi", I18N_NOOP("UI Design & more search options"), "grimalkin@ciaoweb.it");
   aboutData.addAuthor("Martin Hartig");
-  aboutData.addAuthor("Stephan Kulow", 0, "coolo@kde.org");
-  aboutData.addAuthor("Mario Weilguni",0, "mweilguni@sime.com");
-  aboutData.addAuthor("Alex Zepeda",0, "zipzippy@sonic.net");
-  aboutData.addAuthor("Miroslav Fl�r",0, "flidr@kky.zcu.cz");
-  aboutData.addAuthor("Harri Porten",0, "porten@kde.org");
-  aboutData.addAuthor("Dima Rogozin",0, "dima@mercury.co.il");
-  aboutData.addAuthor("Carsten Pfeiffer",0, "pfeiffer@kde.org");
-  aboutData.addAuthor("Hans Petter Bieker", 0, "bieker@kde.org");
+  aboutData.addAuthor("Stephan Kulow", nullptr, "coolo@kde.org");
+  aboutData.addAuthor("Mario Weilguni",nullptr, "mweilguni@sime.com");
+  aboutData.addAuthor("Alex Zepeda",nullptr, "zipzippy@sonic.net");
+  aboutData.addAuthor("Miroslav Fl�r",nullptr, "flidr@kky.zcu.cz");
+  aboutData.addAuthor("Harri Porten",nullptr, "porten@kde.org");
+  aboutData.addAuthor("Dima Rogozin",nullptr, "dima@mercury.co.il");
+  aboutData.addAuthor("Carsten Pfeiffer",nullptr, "pfeiffer@kde.org");
+  aboutData.addAuthor("Hans Petter Bieker", nullptr, "bieker@kde.org");
   aboutData.addAuthor("Waldo Bastian", I18N_NOOP("UI Design"), "bastian@kde.org");
-  aboutData.addAuthor("Alexander Neundorf", 0, "neundorf@kde.org");
-  aboutData.addAuthor("Clarence Dang", 0, "dang@kde.org");
+  aboutData.addAuthor("Alexander Neundorf", nullptr, "neundorf@kde.org");
+  aboutData.addAuthor("Clarence Dang", nullptr, "dang@kde.org");
 
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options );
@@ -58,7 +58,7 @@ int main( int argc, char ** argv )
     url = TQDir::homeDirPath();
   args->clear();
 
-  KfindDlg kfinddlg(url, 0, "dialog");
+  KfindDlg kfinddlg(url, nullptr, "dialog");
   return kfinddlg.exec();
 }
 

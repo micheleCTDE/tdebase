@@ -81,8 +81,8 @@ KFileIVI::KFileIVI( KonqIconViewWidget *iconview, KFileItem* fileitem, int size 
             setMouseOverAnimation( "unknown" );
     }
     d->m_progress = -1;
-    d->m_directoryOverlay = 0;
-    d->m_freeSpaceOverlay = 0;
+    d->m_directoryOverlay = nullptr;
+    d->m_freeSpaceOverlay = nullptr;
 }
 
 KFileIVI::~KFileIVI()
@@ -160,7 +160,7 @@ void KFileIVI::setOverlayProgressBar( const int progress )
 KIVDirectoryOverlay* KFileIVI::setShowDirectoryOverlay( bool show )
 {
     if ( !m_fileitem->isDir() || m_fileitem->iconName() != "folder" )
-        return 0;
+        return nullptr;
 
     if (show) {
         if (!d->m_directoryOverlay)
@@ -168,9 +168,9 @@ KIVDirectoryOverlay* KFileIVI::setShowDirectoryOverlay( bool show )
         return d->m_directoryOverlay;
     } else {
         delete d->m_directoryOverlay;
-        d->m_directoryOverlay = 0;
+        d->m_directoryOverlay = nullptr;
         setOverlay(TQString());
-        return 0;
+        return nullptr;
     }
 }
 
@@ -182,7 +182,7 @@ bool KFileIVI::showDirectoryOverlay(  )
 KIVFreeSpaceOverlay* KFileIVI::setShowFreeSpaceOverlay( bool show )
 {
     if ( !m_fileitem->mimetype().startsWith("media/") ) {
-        return 0;
+        return nullptr;
     }
 
     if (show) {
@@ -191,9 +191,9 @@ KIVFreeSpaceOverlay* KFileIVI::setShowFreeSpaceOverlay( bool show )
         return d->m_freeSpaceOverlay;
     } else {
         delete d->m_freeSpaceOverlay;
-        d->m_freeSpaceOverlay = 0;
+        d->m_freeSpaceOverlay = nullptr;
         setOverlayProgressBar(-1);
-        return 0;
+        return nullptr;
     }
 }
 
@@ -629,7 +629,7 @@ class KFileIVILineEdit : public TQTextEdit
     friend class KFileIVI;
 
     public:
-        KFileIVILineEdit(const TQString &text, TQWidget *parent, KFileIVI *theItem, const char* name = 0);
+        KFileIVILineEdit(const TQString &text, TQWidget *parent, KFileIVI *theItem, const char* name = nullptr);
 
     protected:
         void keyPressEvent(TQKeyEvent *e);
@@ -738,7 +738,7 @@ void KFileIVI::rename()
     view->viewport()->setFocusProxy(m_renameBox);
     m_renameBox->setFocus();
     m_renameBox->show();
-    Q_ASSERT(view->renamingItem() == nullptr);
+    Q_ASSERT(!view->renamingItem());
     view->setRenamingItem(this);
 }
 

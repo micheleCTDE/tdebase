@@ -48,7 +48,7 @@ class KonqProfileDlg : public KDialogBase
 {
   TQ_OBJECT
 public:
-  KonqProfileDlg( KonqViewManager *manager, const TQString &preselectProfile, TQWidget *parent = 0L );
+  KonqProfileDlg( KonqViewManager *manager, const TQString &preselectProfile, TQWidget *parent = nullptr );
   ~KonqProfileDlg();
 
   /**

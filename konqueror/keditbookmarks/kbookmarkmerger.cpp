@@ -39,14 +39,14 @@
 
 static const TDECmdLineOptions cmdLineOptions[] =
 {
-	{ "+directory", I18N_NOOP( "Directory to scan for extra bookmarks" ), 0 },
+	{ "+directory", I18N_NOOP( "Directory to scan for extra bookmarks" ), nullptr },
 	TDECmdLineLastOption
 };
 
 // The code for this function was taken from kdesktop/kcheckrunning.cpp
 static bool kdeIsRunning()
 {
-	Display *dpy = XOpenDisplay( NULL );
+	Display *dpy = XOpenDisplay( nullptr );
 	if ( !dpy ) {
 		return false;
 	}

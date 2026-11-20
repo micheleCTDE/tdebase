@@ -66,7 +66,7 @@ class KonqCheckBox : public TQCheckBox
 {
     TQ_OBJECT // for classname
 public:
-    KonqCheckBox(TQWidget *parent=0, const char *name=0)
+    KonqCheckBox(TQWidget *parent=nullptr, const char *name=nullptr)
       :TQCheckBox( parent, name ) {}
 protected:
     void drawButton( TQPainter * );
@@ -83,7 +83,7 @@ class KonqFrameStatusBar : public KStatusBar
   TQ_OBJECT
 
    public:
-      KonqFrameStatusBar( KonqFrame *_parent = 0L, const char *_name = 0L );
+      KonqFrameStatusBar( KonqFrame *_parent = nullptr, const char *_name = nullptr );
       virtual ~KonqFrameStatusBar();
 
       /**
@@ -201,8 +201,8 @@ class KonqFrame : public TQWidget, public KonqFrameBase
   TQ_OBJECT
 
 public:
-  KonqFrame( TQWidget* parent, KonqFrameContainerBase *parentContainer = 0L,
-             const char *name = 0L );
+  KonqFrame( TQWidget* parent, KonqFrameContainerBase *parentContainer = nullptr,
+             const char *name = nullptr );
   virtual ~KonqFrame();
 
   /**
@@ -327,7 +327,7 @@ public:
   virtual void activateChild() { if (m_pActiveChild) m_pActiveChild->activateChild(); }
 
   virtual KonqView* activeChildView() { if (m_pActiveChild) return m_pActiveChild->activeChildView();
-                                        else return 0L; }
+                                        else return nullptr; }
 
 protected:
   KonqFrameContainerBase() {}
@@ -352,7 +352,7 @@ public:
   KonqFrameContainer( Orientation o,
                       TQWidget* parent,
                       KonqFrameContainerBase* parentContainer,
-                      const char * name = 0);
+                      const char * name = nullptr);
   virtual ~KonqFrameContainer();
 
   virtual void listViews( ChildViewList *viewList );

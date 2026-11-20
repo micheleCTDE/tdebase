@@ -80,7 +80,7 @@ KonqPropsView::KonqPropsView( TDEInstance * instance, KonqPropsView * defaultPro
     : m_bSaveViewPropertiesLocally( false ), // will be overridden by setSave... anyway
     // if this is the default properties instance, then keep config object for saving
     m_dotDirExists( true ), // HACK so that enterDir returns true initially
-    m_currentConfig( defaultProps ? 0L : instance->config() ),
+    m_currentConfig( defaultProps ? nullptr : instance->config() ),
     m_defaultProps( defaultProps )
 {
 
@@ -88,7 +88,7 @@ KonqPropsView::KonqPropsView( TDEInstance * instance, KonqPropsView * defaultPro
   TDEConfigGroupSaver cgs(config, "Settings");
 
   d = new Private;
-  d->previewsToShow = 0;
+  d->previewsToShow = nullptr;
   d->caseInsensitiveSort=config->readBoolEntry( "CaseInsensitiveSort", true );
 
   m_iIconSize = config->readNumEntry( "IconSize", 0 );
@@ -193,7 +193,7 @@ KonqPropsView::~KonqPropsView()
 {
    delete d->previewsToShow;
    delete d;
-   d=0;
+   d=nullptr;
 }
 
 bool KonqPropsView::enterDir( const KURL & dir )
@@ -279,7 +279,7 @@ bool KonqPropsView::enterDir( const KURL & dir )
   //if there is or was a .directory then the settings probably have changed
   bool configChanged=(m_dotDirExists|| dotDirExists);
   m_dotDirExists = dotDirExists;
-  m_currentConfig = 0L; // new dir, not current config for saving yet
+  m_currentConfig = nullptr; // new dir, not current config for saving yet
   //kdDebug(1203) << "KonqPropsView::enterDir returning " << configChanged << endl;
   return configChanged;
 }
@@ -293,7 +293,7 @@ void KonqPropsView::setSaveViewPropertiesLocally( bool value )
         delete m_currentConfig; // points to a TDESimpleConfig
 
     m_bSaveViewPropertiesLocally = value;
-    m_currentConfig = 0L; // mark as dirty
+    m_currentConfig = nullptr; // mark as dirty
 }
 
 void KonqPropsView::setIconSize( int size )
@@ -490,7 +490,7 @@ void KonqPropsView::setShowingPreview( const TQString &preview, bool show )
     }
 
     delete d->previewsToShow;
-    d->previewsToShow = 0;
+    d->previewsToShow = nullptr;
 }
 
 void KonqPropsView::setShowingPreview( bool show )
@@ -511,7 +511,7 @@ void KonqPropsView::setShowingPreview( bool show )
     }
 
     delete d->previewsToShow;
-    d->previewsToShow = 0;
+    d->previewsToShow = nullptr;
 }
 
 bool KonqPropsView::isShowingPreview()

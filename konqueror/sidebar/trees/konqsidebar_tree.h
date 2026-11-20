@@ -18,7 +18,7 @@ class KonqSidebar_Tree: public KonqSidebarPlugin
         {
                 TQ_OBJECT
                 public:
-                KonqSidebar_Tree(TDEInstance *instance,TQObject *parent,TQWidget *widgetParent, TQString &desktopName_, const char* name=0);
+                KonqSidebar_Tree(TDEInstance *instance,TQObject *parent,TQWidget *widgetParent, TQString &desktopName_, const char* name=nullptr);
                 ~KonqSidebar_Tree();
                 virtual void *provides(const TQString &);
 //		void emitStatusBarText (const TQString &);

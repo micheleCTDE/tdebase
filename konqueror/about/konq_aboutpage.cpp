@@ -21,12 +21,12 @@
 
 K_EXPORT_COMPONENT_FACTORY( konq_aboutpage, KonqAboutPageFactory )
 
-TDEInstance *KonqAboutPageFactory::s_instance = 0;
-TQString *KonqAboutPageFactory::s_launch_html = 0;
-TQString *KonqAboutPageFactory::s_intro_html = 0;
-TQString *KonqAboutPageFactory::s_specs_html = 0;
-TQString *KonqAboutPageFactory::s_tips_html = 0;
-TQString *KonqAboutPageFactory::s_plugins_html = 0;
+TDEInstance *KonqAboutPageFactory::s_instance = nullptr;
+TQString *KonqAboutPageFactory::s_launch_html = nullptr;
+TQString *KonqAboutPageFactory::s_intro_html = nullptr;
+TQString *KonqAboutPageFactory::s_specs_html = nullptr;
+TQString *KonqAboutPageFactory::s_tips_html = nullptr;
+TQString *KonqAboutPageFactory::s_plugins_html = nullptr;
 
 KonqAboutPageFactory::KonqAboutPageFactory( TQObject *parent, const char *name )
     : KParts::Factory( parent, name )
@@ -37,17 +37,17 @@ KonqAboutPageFactory::KonqAboutPageFactory( TQObject *parent, const char *name )
 KonqAboutPageFactory::~KonqAboutPageFactory()
 {
     delete s_instance;
-    s_instance = 0;
+    s_instance = nullptr;
     delete s_launch_html;
-    s_launch_html = 0;
+    s_launch_html = nullptr;
     delete s_intro_html;
-    s_intro_html = 0;
+    s_intro_html = nullptr;
     delete s_specs_html;
-    s_specs_html = 0;
+    s_specs_html = nullptr;
     delete s_tips_html;
-    s_tips_html = 0;
+    s_tips_html = nullptr;
     delete s_plugins_html;
-    s_plugins_html = 0;
+    s_plugins_html = nullptr;
 }
 
 KParts::Part *KonqAboutPageFactory::createPartObject( TQWidget *parentWidget, const char *widgetName,

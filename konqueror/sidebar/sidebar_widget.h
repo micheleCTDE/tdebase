@@ -75,7 +75,7 @@ class addBackEnd: public TQObject
 	TQ_OBJECT
 public:
 	addBackEnd(TQWidget *parent,class TQPopupMenu *addmenu, bool universal,
-                   const TQString &currentProfile, const char *name=0);
+                   const TQString &currentProfile, const char *name=nullptr);
 	~addBackEnd(){;}
 protected slots:
 	void aboutToShowAddMenu();

@@ -16,7 +16,7 @@ KQuery::KQuery(TQObject *parent, const char * name)
   : TQObject(parent, name),
     m_sizemode(0), m_sizeboundary1(0), m_sizeboundary2(0),
     m_timeFrom(0), m_timeTo(0),
-    job(0), m_insideCheckEntries(false), m_result(0)
+    job(nullptr), m_insideCheckEntries(false), m_result(0)
 {
   m_regexps.setAutoDelete(true);
   m_fileItems.setAutoDelete(true);
@@ -76,7 +76,7 @@ void KQuery::start()
     processLocate->clearArguments();
     *processLocate << "locate";
     *processLocate << m_url.path(1).latin1();
-    bufferLocate=NULL;
+    bufferLocate=nullptr;
     bufferLocateLength=0;
     processLocate->start(TDEProcess::NotifyOnExit,TDEProcess::AllOutput);
     return;
@@ -96,7 +96,7 @@ void KQuery::start()
 void KQuery::slotResult( TDEIO::Job * _job )
 {
   if (job != _job) return;
-  job = 0;
+  job = nullptr;
 
   m_result=_job->error();
   checkEntries();
@@ -105,7 +105,7 @@ void KQuery::slotResult( TDEIO::Job * _job )
 void KQuery::slotCanceled( TDEIO::Job * _job )
 {
   if (job != _job) return;
-  job = 0;
+  job = nullptr;
 
   m_fileItems.clear();
   m_result=TDEIO::ERR_USER_CANCELED;
@@ -114,7 +114,7 @@ void KQuery::slotCanceled( TDEIO::Job * _job )
 
 void KQuery::slotListEntries(TDEIO::Job*, const TDEIO::UDSEntryList& list)
 {
-  KFileItem * file = 0;
+  KFileItem * file = nullptr;
   TDEIO::UDSEntryListConstIterator end = list.end();
   for (TDEIO::UDSEntryListConstIterator it = list.begin(); it != end; ++it)
   {
@@ -130,7 +130,7 @@ void KQuery::checkEntries()
      return;
   m_insideCheckEntries=true;
   metaKeyRx=new TQRegExp(m_metainfokey,true,true);
-  KFileItem * file = 0;
+  KFileItem * file = nullptr;
   while ((file=m_fileItems.dequeue()))
   {
      processQuery(file);
@@ -138,14 +138,14 @@ void KQuery::checkEntries()
   }
   delete metaKeyRx;
   m_insideCheckEntries=false;
-  if (job==0)
+  if (!job)
      emit result(m_result);
 }
 
 /* List of files found using slocate */
 void KQuery::slotListEntries( TQStringList  list )
 {
-  KFileItem * file = 0;
+  KFileItem * file = nullptr;
   metaKeyRx=new TQRegExp(m_metainfokey,true,true);
 
   TQStringList::Iterator it = list.begin();
@@ -297,7 +297,7 @@ void KQuery::processQuery( KFileItem* file)
        // FIXME: doesn't work with non local files
 
        TQString filename;
-       TQTextStream* stream=0;
+       TQTextStream* stream=nullptr;
        TQFile qf;
        TQRegExp xmlTags;
        TQByteArray zippedXmlFileContent;
@@ -480,7 +480,7 @@ void KQuery::setUseFileIndex(bool useLocate)
 
 void KQuery::slotreceivedSdterr(TDEProcess* ,char* str,int)
 {
-  KMessageBox::error(NULL, TQString(str), i18n("Error while using locate"));
+  KMessageBox::error(nullptr, TQString(str), i18n("Error while using locate"));
 }
 
 void KQuery::slotreceivedSdtout(TDEProcess*,char* str,int l)
@@ -500,7 +500,7 @@ void KQuery::slotendProcessLocate(TDEProcess*)
   TQStringList strlist;
   int i,j,k;
 
-  if((bufferLocateLength==0)||(bufferLocate==NULL))
+  if (bufferLocateLength == 0 || !bufferLocate)
   {
     emit result(0);
     return;
@@ -524,7 +524,7 @@ void KQuery::slotendProcessLocate(TDEProcess*)
   }while(i<bufferLocateLength);
   bufferLocateLength=0;
   free(bufferLocate);
-  bufferLocate=NULL;
+  bufferLocate=nullptr;
   slotListEntries(strlist );
   emit result(0);
 }

@@ -62,7 +62,7 @@ class CKCmFontInst : public TDECModule
 
     public:
 
-    CKCmFontInst(TQWidget *parent=NULL, const char *name=NULL, const TQStringList &list=TQStringList());
+    CKCmFontInst(TQWidget *parent=nullptr, const char *name=nullptr, const TQStringList &list=TQStringList());
     virtual ~CKCmFontInst();
 
     void    setMimeTypes(bool showBitmap);

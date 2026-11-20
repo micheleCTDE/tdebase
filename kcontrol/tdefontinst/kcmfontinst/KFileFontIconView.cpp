@@ -53,7 +53,7 @@ void CKFileFontIconView::contentsDragMoveEvent(TQDragMoveEvent *e)
 
 void CKFileFontIconView::contentsDropEvent(TQDropEvent *e)
 {
-    contentsDragLeaveEvent(NULL);
+    contentsDragLeaveEvent(nullptr);
 
     if(acceptDrag(e))
         KFileIconView::contentsDropEvent(e);

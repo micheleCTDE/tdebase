@@ -154,7 +154,7 @@ void CXConfig::addPath(const TQString &dir, bool unscaled)
         {
             TPath *path=findPath(ds);
 
-            if(NULL==path)
+            if(!path)
                 itsPaths.append(new TPath(ds, unscaled, TPath::DIR, false));
         }
     }
@@ -164,7 +164,7 @@ bool CXConfig::inPath(TPath::EType type)
 {
     if(itsOk && X11==itsType)
     {
-        TPath *path=NULL;
+        TPath *path=nullptr;
 
         for(path=itsPaths.first(); path; path=itsPaths.next())
             if(type==path->type)
@@ -196,23 +196,23 @@ void CXConfig::refreshPaths(bool xfs)
 
 CXConfig::TPath * CXConfig::findPath(const TQString &dir)
 {
-    TPath   *path=NULL;
+    TPath   *path=nullptr;
     TQString ds(Misc::dirSyntax(dir));
  
     for(path=itsPaths.first(); path; path=itsPaths.next())
         if(path->dir==ds)
             return path;
  
-    return NULL;
+    return nullptr;
 }
 
 static void processPath(char *str, TQString &path, bool &unscaled)
 {
-    char *unsc=NULL;
+    char *unsc=nullptr;
 
     unscaled=false;
  
-    if(NULL!=(unsc=strstr(str, UNSCALED)))
+    if((unsc=strstr(str, UNSCALED)) != nullptr)
     {
         *unsc='\0';
         unscaled=true;
@@ -262,7 +262,7 @@ static char * locateSection(char *buffer, const char *section)
     const char *sectionMarker   ="Section";
     const int   sectionMarkerLen=7;
 
-    char *s=NULL,
+    char *s=nullptr,
          *buf=buffer;
 
     do
@@ -275,7 +275,7 @@ static char * locateSection(char *buffer, const char *section)
 
             buf=s+sectionMarkerLen;
             if(com)
-                s=NULL;
+                s=nullptr;
             else
             {
                 // Skip any whitespace
@@ -287,7 +287,7 @@ static char * locateSection(char *buffer, const char *section)
                     for(s+=strlen(section); s && isWhitespace(*s); s++)
                         ;
                 else
-                    s=NULL;
+                    s=nullptr;
             }
         }
         else
@@ -303,7 +303,7 @@ static const int   endSectionMarkerLen=10;
 
 static char *locateEndSection(char *buffer)
 {
-    char *s=NULL,
+    char *s=nullptr,
          *buf=buffer;
 
     do
@@ -316,7 +316,7 @@ static char *locateEndSection(char *buffer)
 
             buf=s+endSectionMarkerLen;
             if(com)
-                s=NULL;
+                s=nullptr;
         }
         else
             break;
@@ -333,7 +333,7 @@ static char * getItem(char **start, char **end, const char *key, unsigned int &s
 
     unsigned int keyLen=strlen(key);
 
-    char *s=NULL,
+    char *s=nullptr,
          *buf=*start;
 
     do
@@ -346,7 +346,7 @@ static char * getItem(char **start, char **end, const char *key, unsigned int &s
 
             buf=s+keyLen;
             if(com)
-                s=NULL;
+                s=nullptr;
             else
             {
                 char *beg=s;
@@ -380,10 +380,10 @@ static char * getItem(char **start, char **end, const char *key, unsigned int &s
                         return item;
                     }
                     else
-                        s=NULL;
+                        s=nullptr;
                 }
                 else
-                    s=NULL;
+                    s=nullptr;
             }
         }
         else
@@ -391,7 +391,7 @@ static char * getItem(char **start, char **end, const char *key, unsigned int &s
     }
     while(!s);
 
-    return NULL;
+    return nullptr;
 }
 
 bool CXConfig::processX11(bool read)
@@ -422,19 +422,19 @@ bool CXConfig::processX11(bool read)
 
                 if(x11.good())
                 {
-                    char *filesStart=NULL,
-                         *filesEnd=NULL;
+                    char *filesStart=nullptr,
+                         *filesEnd=nullptr;
 
                     closed=true;
                     x11.close();
                     buffer[size]='\0';
 
-                    if(NULL!=(filesStart=locateSection(buffer, "\"Files\"")) && NULL!=(filesEnd=locateEndSection(filesStart)))
+                    if((filesStart=locateSection(buffer, "\"Files\"")) && (filesEnd=locateEndSection(filesStart)))
                     {
                         char *pos=filesStart,
                              *item;
 
-                        while(NULL!=(item=getItem(&pos, &filesEnd, "FontPath", size, !read, buffer)))
+                        while(nullptr!=(item=getItem(&pos, &filesEnd, "FontPath", size, !read, buffer)))
                             if(read) // Then save paths...
                             {
                                 TQString path;
@@ -442,7 +442,7 @@ bool CXConfig::processX11(bool read)
 
                                 processPath(item, path, unscaled);
 
-                                if(NULL==findPath(path))
+                                if(!findPath(path))
                                     itsPaths.append(new TPath(path, unscaled, TPath::getType(path)));
                             }
 
@@ -458,17 +458,17 @@ bool CXConfig::processX11(bool read)
                             if(fstream)
                             {
                                 char  *from=buffer,
-                                      *modStart=NULL,
-                                      *modEnd=NULL;
+                                      *modStart=nullptr,
+                                      *modEnd=nullptr;
                                 bool  foundFt=false;
                                 TPath *path;
 
                                 // Check if "freetype" OR "xtt" is loaded for usage of TTF's
-                                if(NULL!=(modStart=locateSection(buffer, "\"Module\"")) && NULL!=(modEnd=locateEndSection(modStart)))
+                                if((modStart=locateSection(buffer, "\"Module\"")) && (modEnd=locateEndSection(modStart)))
                                 { 
                                     pos=modStart;
 
-                                    while(NULL!=(item=getItem(&pos, &modEnd, "Load", size, false, buffer)) && !foundFt)
+                                    while(nullptr!=(item=getItem(&pos, &modEnd, "Load", size, false, buffer)) && !foundFt)
                                         if(0==strcmp(item, "freetype") || 0==strcmp(item, "xtt"))
                                             foundFt=true;
                                 }
@@ -545,10 +545,10 @@ static bool isXfsKey(const char *str)
         "snf-format",
         "trusted-clients",
         "use-syslog",
-        NULL
+        nullptr
     };
  
-    for(unsigned int key=0; NULL!=constKeys[key]; ++key)
+    for(unsigned int key=0; constKeys[key]; ++key)
         if(strstr(str, constKeys[key])==str)
         {
             unsigned int sLen=strlen(str),
@@ -607,7 +607,7 @@ static char * getXfsPath(char *buffer, unsigned int &totalSize, unsigned int off
             }
     }
 
-    return found ? path : NULL;
+    return found ? path : nullptr;
 }
 
 bool CXConfig::processXfs(bool read)
@@ -639,7 +639,7 @@ bool CXConfig::processXfs(bool read)
                 if(xfs.good())
                 {
                     const char *constCatalogueStr="catalogue";
-                    char *cat=NULL;
+                    char *cat=nullptr;
                     bool found=false,
                          formatError=false;
  
@@ -649,7 +649,7 @@ bool CXConfig::processXfs(bool read)
  
                     // Now remove the directory lists from the buffer...
                     do
-                        if(NULL!=(cat=strstr(buffer, constCatalogueStr)))
+                        if((cat=strstr(buffer, constCatalogueStr)) != nullptr)
                         {
                             cat+=strlen(constCatalogueStr);
  
@@ -678,14 +678,14 @@ bool CXConfig::processXfs(bool read)
                                                     char *path;
  
                                                     cat=&cat[i+1]; // skip equals sign
-                                                    while(NULL!=(path=getXfsPath(cat, size, size-(cat-buffer))))
+                                                    while(nullptr!=(path=getXfsPath(cat, size, size-(cat-buffer))))
                                                         if(read)
                                                         {
                                                             TQString str;
                                                             bool    unscaled;
                                                             processPath(path, str, unscaled);
  
-                                                            if(NULL==findPath(path))
+                                                            if(!findPath(path))
                                                                 itsPaths.append(new TPath(str, unscaled));
                                                         }
  
@@ -699,7 +699,7 @@ bool CXConfig::processXfs(bool read)
                                                         if(fstream)
                                                         {
                                                             bool  first=true;
-                                                            TPath *p=NULL;
+                                                            TPath *p=nullptr;
 
                                                             fwrite(buffer, 1, cat-buffer, fstream);
                                                             fputc(' ', fstream);
@@ -731,7 +731,7 @@ bool CXConfig::processXfs(bool read)
                                 }
                             }
                         }
-                    while(NULL!=cat && !found && !formatError);
+                    while(cat && !found && !formatError);
                 }
                 delete [] buffer;
             }

@@ -125,7 +125,7 @@ bool CFontViewPart::openURL(const KURL &url)
     if(KFI_TDEIO_FONTS_PROTOCOL==url.protocol() || url.isLocalFile())
     {
         m_url=url;
-        emit started(0);
+        emit started(nullptr);
         m_file = m_url.path();
         bool ret=openFile();
         if (ret)
@@ -255,7 +255,7 @@ void CFontViewPart::install()
 void CFontViewPart::changeText()
 {
     bool             status;
-    TQRegExpValidator validator(TQRegExp(".*"), 0L);
+    TQRegExpValidator validator(TQRegExp(".*"), nullptr);
     TQString          oldStr(itsPreview->engine().getPreviewString()),
                      newStr(KInputDialog::getText(i18n("Preview String"), i18n("Please enter new string:"),
                                                   oldStr, &status, itsFrame,

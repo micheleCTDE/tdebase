@@ -121,7 +121,7 @@ TQString CFontEngine::weightStr(enum EWeight w)
 
 CFontEngine::EWeight CFontEngine::strToWeight(const char *str)
 {
-    if(NULL==str)
+    if(!str)
         return WEIGHT_MEDIUM; // WEIGHT_UNKNOWN;
     else if(kasciistricmp(str, "Bold")==0)
         return WEIGHT_BOLD;
@@ -278,12 +278,12 @@ bool CFontEngine::openFontFt(const TQString &file)
         }
         else // TrueType...
         {
-            TT_Postscript *post=NULL;
-            TT_OS2        *os2=NULL;
-            TT_Header     *head=NULL;
+            TT_Postscript *post=nullptr;
+            TT_OS2        *os2=nullptr;
+            TT_Header     *head=nullptr;
             bool          gotItalic=false;
 
-            if(NULL==(os2=(TT_OS2 *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_os2)) || 0xFFFF==os2->version)
+            if(!(os2=(TT_OS2 *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_os2)) || 0xFFFF==os2->version)
                 itsWeight=WEIGHT_UNKNOWN;
             else
             {
@@ -315,17 +315,17 @@ bool CFontEngine::openFontFt(const TQString &file)
             }
 
             if(WEIGHT_UNKNOWN==itsWeight)
-                itsWeight=NULL!=(head=(TT_Header *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_head)) && head->Mac_Style & 1
+                itsWeight=(head=(TT_Header *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_head)) && head->Mac_Style & 1
                              ? WEIGHT_BOLD
                              : WEIGHT_MEDIUM;
 
-            if(!gotItalic && (head!=NULL || NULL!=(head=(TT_Header *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_head))))
+            if(!gotItalic && (head || (head=(TT_Header *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_head)) != nullptr))
             {
                 gotItalic=true;
                 itsItalic=head->Mac_Style & 2 ? ITALIC_ITALIC: ITALIC_NONE;
             }
 
-            if(!gotItalic && NULL!=(post=(TT_Postscript *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_post)))
+            if(!gotItalic && (post=(TT_Postscript *)FT_Get_Sfnt_Table(itsFt.face, ft_sfnt_post)))
             {
                 struct TFixed
                 {

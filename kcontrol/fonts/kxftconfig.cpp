@@ -330,7 +330,7 @@ static char * getKey(char *data, const char *key)
         else
             start=entry+strlen(key);
 
-    return NULL;
+    return nullptr;
 }
 
 static bool skipToken(char **ptr, const char *token)
@@ -386,7 +386,7 @@ static KXftConfig::ListItem * getFirstItem(TQPtrList<KXftConfig::ListItem> &list
     for(cur=list.first(); cur; cur=list.next())
         if(!cur->added())
             return cur;
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -397,7 +397,7 @@ static KXftConfig::ListItem * getLastItem(TQPtrList<KXftConfig::ListItem> &list)
     for(cur=list.last(); cur; cur=list.prev())
         if(!cur->added())
             return cur;
-    return NULL;
+    return nullptr;
 }
 
 #ifndef HAVE_FONTCONFIG
@@ -420,7 +420,7 @@ KXftConfig::KXftConfig(int required, bool system)
             m_doc("fontconfig"),
 #else
             m_size(0),
-            m_data(NULL),
+            m_data(nullptr),
 #endif
             m_system(system)
 {
@@ -454,7 +454,7 @@ KXftConfig::~KXftConfig()
 {
 #ifndef HAVE_FONTCONFIG
     delete [] m_data;
-    m_data=NULL;
+    m_data=nullptr;
 #endif
 }
 
@@ -497,7 +497,7 @@ bool KXftConfig::reset()
 
     m_size=0;
     delete [] m_data;
-    m_data=NULL;
+    m_data=nullptr;
 
     if(f.open(IO_Raw|IO_ReadOnly))
     {
@@ -675,8 +675,8 @@ bool KXftConfig::apply()
     
             if(f)
             {
-                ListItem *ldi=m_required&Dirs ? getLastItem(m_dirs) : NULL,
-                        *lfi=m_required&SymbolFamilies ? getLastItem(m_symbolFamilies) : NULL;
+                ListItem *ldi=m_required&Dirs ? getLastItem(m_dirs) : nullptr,
+                        *lfi=m_required&SymbolFamilies ? getLastItem(m_symbolFamilies) : nullptr;
                 char     *pos=m_data;
                 bool     finished=false,
                         pixel=false;
@@ -684,33 +684,33 @@ bool KXftConfig::apply()
                 while(!finished)
                 {
                     int      type=0;
-                    ListItem *fdi=NULL,
-                            *ffi=NULL;
-                    Item     *first=NULL;
+                    ListItem *fdi=nullptr,
+                            *ffi=nullptr;
+                    Item     *first=nullptr;
     
-                    if(m_required&Dirs && NULL!=(fdi=getFirstItem(m_dirs)) && (NULL==first || fdi->start < first->start))
+                    if(m_required&Dirs && (fdi=getFirstItem(m_dirs)) != nullptr && (!first || fdi->start < first->start))
                     {
                         first=fdi;
                         type=Dirs;
                     }
-                    if(m_required&SymbolFamilies && NULL!=(ffi=getFirstItem(m_symbolFamilies)) && (NULL==first || ffi->start < first->start))
+                    if(m_required&SymbolFamilies && (ffi=getFirstItem(m_symbolFamilies)) != nullptr && (!first || ffi->start < first->start))
                     {
                         first=ffi;
                         type=SymbolFamilies;
                     }
-                    if(m_required&SubPixelType && NULL!=m_subPixel.start && (NULL==first || m_subPixel.start < first->start))
+                    if(m_required&SubPixelType && m_subPixel.start && (!first || m_subPixel.start < first->start))
                     {
                         first=&m_subPixel;
                         type=SubPixelType;
                     }
                     if(m_required&ExcludeRange)
-                        if(NULL!=m_excludeRange.start && (NULL==first || m_excludeRange.start < first->start))
+                        if(m_excludeRange.start && (!first || m_excludeRange.start < first->start))
                         {
                             first=&m_excludeRange;
                             type=ExcludeRange;
                             pixel=false;
                         }
-                        else if(NULL!=m_excludePixelRange.start && (NULL==first || m_excludePixelRange.start < first->start))
+                        else if(m_excludePixelRange.start && (!first || m_excludePixelRange.start < first->start))
                         {
                             first=&m_excludePixelRange;
                             type=ExcludeRange;
@@ -742,12 +742,12 @@ bool KXftConfig::apply()
                         case SubPixelType:
                             if(!first->toBeRemoved)
                                 outputSubPixelType(f, false);
-                            m_subPixel.start=NULL;
+                            m_subPixel.start=nullptr;
                             break;
                         case ExcludeRange:
                             if(!first->toBeRemoved)
                                 outputExcludeRange(f, false, pixel);
-                            m_excludeRange.start=NULL;
+                            m_excludeRange.start=nullptr;
                             break;
                         case 0: // 0 => All read in entries written...
                             if(m_size && (pos < m_data+m_size))
@@ -952,7 +952,7 @@ bool KXftConfig::hasDir(const TQString &d)
 
     return false;
 #else
-    return NULL!=findItem(m_dirs, dir);
+    return findItem(m_dirs, dir);
 #endif
 }
 
@@ -995,7 +995,7 @@ void KXftConfig::addItem(TQPtrList<ListItem> &list, const TQString &i)
     {
         list.append(new ListItem(i
 #ifndef HAVE_FONTCONFIG
-                                 , NULL, NULL
+                                 , nullptr, nullptr
 #endif
                                 ));
         m_madeChanges=true;
@@ -1131,9 +1131,9 @@ void KXftConfig::readContents()
 #else
     static const int constMaxDataLen=2048;
 
-    char *from=NULL,
+    char *from=nullptr,
          *ptr=m_data,
-         *eostr=NULL,
+         *eostr=nullptr,
          data[constMaxDataLen];
 
     if(m_required&Dirs)
@@ -1147,11 +1147,11 @@ void KXftConfig::readContents()
             if(*ptr=='\"')
             {
                 ptr++;
-                if(NULL!=(eostr=strchr(ptr, '\"')) && eostr-ptr<constMaxDataLen)
+                if((eostr=strchr(ptr, '\"')) != nullptr && eostr-ptr<constMaxDataLen)
                 {
                     memcpy(data, ptr, eostr-ptr);
                     data[eostr-ptr]='\0';
-                    if(NULL==strchr(data, '\n'))
+                    if(!strchr(data, '\n'))
                     {
                         ptr=eostr+1;
 
@@ -1183,11 +1183,11 @@ void KXftConfig::readContents()
                     if(*ptr=='\"')
                     {
                         ptr++;
-                        if(NULL!=(eostr=strchr(ptr, '\"')) && eostr-ptr<constMaxDataLen)
+                        if((eostr=strchr(ptr, '\"')) != nullptr && eostr-ptr<constMaxDataLen)
                         {
                             memcpy(data, ptr, eostr-ptr);
                             data[eostr-ptr]='\0';
-                            if(NULL==strchr(data, '\n'))
+                            if(!strchr(data, '\n'))
                             {
                                 ptr=eostr+1;
 
@@ -1425,7 +1425,7 @@ void KXftConfig::outputNewDirs(std::ofstream &f)
     ListItem *item;
 
     for(item=m_dirs.first(); item; item=m_dirs.next())
-        if(!item->toBeRemoved && NULL==item->start)
+        if(!item->toBeRemoved && !item->start)
             outputDir(f, item->str);
     m_dirs.clear();
 }
@@ -1440,14 +1440,14 @@ void KXftConfig::outputNewSymbolFamilies(std::ofstream &f)
     ListItem *item;
 
     for(item=m_symbolFamilies.first(); item; item=m_symbolFamilies.next())
-        if(!item->toBeRemoved && NULL==item->start)
+        if(!item->toBeRemoved && !item->start)
             outputSymbolFamily(f, item->str);
     m_symbolFamilies.clear();
 }
 
 void KXftConfig::outputSubPixelType(std::ofstream &f, bool ifNew)
 {
-    if((ifNew && NULL==m_subPixel.end) || (!ifNew && NULL!=m_subPixel.end))
+    if((ifNew && !m_subPixel.end) || (!ifNew && m_subPixel.end))
         f << "match edit rgba = " << toStr(m_subPixel.type) << ';' << endl;
 }
 
@@ -1455,7 +1455,7 @@ void KXftConfig::outputExcludeRange(std::ofstream &f, bool ifNew, bool pixel)
 {
     Exclude &range=pixel ? m_excludePixelRange : m_excludeRange;
 
-    if(((ifNew && NULL==range.end) || (!ifNew && NULL!=range.end)) &&
+    if(((ifNew && !range.end) || (!ifNew && range.end)) &&
        (!equal(range.from,0) || !equal(range.to,0)))
     {
         if(pixel)
@@ -1515,10 +1515,10 @@ void KXftConfig::applyAntiAliasing()
 bool KXftConfig::aliasingEnabled()
 {
     FcPattern *pattern = FcPatternCreate();
-    FcConfigSubstitute(0, pattern, FcMatchPattern);
+    FcConfigSubstitute(nullptr, pattern, FcMatchPattern);
     FcDefaultSubstitute(pattern);
     FcResult result;
-    FcPattern *f = FcFontMatch( 0, pattern, &result );
+    FcPattern *f = FcFontMatch( nullptr, pattern, &result );
     FcBool antialiased = FcTrue;
     FcPatternGetBool( f, FC_ANTIALIAS, 0, &antialiased );
     FcPatternDestroy( f );

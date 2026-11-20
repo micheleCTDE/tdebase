@@ -42,7 +42,7 @@ static void addEntry(int face, TQString &existing, const TQString &add)
 
 static int strToWeight(const TQString &str)
 {
-    if(NULL==str)
+    if(!str)
         return FC_WEIGHT_MEDIUM;
     else if(str.contains("Bold", false))
         return FC_WEIGHT_BOLD;
@@ -156,7 +156,7 @@ static const FoundryMap map[]=   // These are (mainly) taken from type1inst
     { "PUBLISHERS PARADISE",                "Paradise",    8},
     { "Publishers Paradise",                "Paradise",    0},
     { "Allied Corporation",                 "Allied",      6},
-    { NULL,                                 NULL,          0}
+    { nullptr,                              nullptr,       0}
 };
 
 static const char * getFoundry(const char *notice)
@@ -164,11 +164,11 @@ static const char * getFoundry(const char *notice)
     const FoundryMap *entry;
 
     if(notice)
-        for(entry=map; NULL!=entry->foundry; entry++)
-            if(NULL!=strstr(notice, entry->noticeStr))
+        for(entry=map; entry->foundry; entry++)
+            if(strstr(notice, entry->noticeStr))
                 return entry->foundry;
     
-    return NULL;
+    return nullptr;
 }
 
 static bool readAfm(const TQString &file, TQString &full, TQString &family, TQString &foundry, TQString &weight,
@@ -327,7 +327,7 @@ bool KFileFontPlugin::readInfo(KFileMetaInfo& info, uint what)
 
     what=0;
 
-    if(!fontsProt && !fileProt && TDEIO::NetAccess::download(url, fName, NULL))
+    if(!fontsProt && !fileProt && TDEIO::NetAccess::download(url, fName, nullptr))
     {
         downloaded=true;
         url=KURL(fName);
@@ -371,7 +371,7 @@ bool KFileFontPlugin::readInfo(KFileMetaInfo& info, uint what)
 
                                 const FoundryMap *entry;
 
-                                for(entry=map; NULL!=entry->foundry; entry++)
+                                for(entry=map; entry->foundry; entry++)
                                     if(foundryAll.length()==entry->len && foundryAll.contains(entry->foundry, false))
                                     {
                                         foundryAll=entry->foundry;

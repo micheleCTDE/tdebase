@@ -36,7 +36,7 @@ namespace KFI
 {
 
 CPrintDialog::CPrintDialog(TQWidget *parent)
-            : KDialogBase(Plain, i18n("Print Font Samples"), Ok|Cancel, Ok, parent, NULL, true, false)
+            : KDialogBase(Plain, i18n("Print Font Samples"), Ok|Cancel, Ok, parent, nullptr, true, false)
 {
     TQFrame      *page=plainPage();
     TQGridLayout *layout=new TQGridLayout(page, 1, 1, 0, spacingHint());

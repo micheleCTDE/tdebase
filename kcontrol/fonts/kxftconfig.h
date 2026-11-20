@@ -69,8 +69,8 @@ class KXftConfig
         TQDomNode node;
 #else
         Item(char *s, char *e) : start(s), end(e), toBeRemoved(false) {}
-        virtual void reset()                                          { start=end=NULL; toBeRemoved=false; }
-        bool         added()                                          { return NULL==start; }
+        virtual void reset()                                          { start=end=nullptr; toBeRemoved=false; }
+        bool         added()                                          { return !start; }
 
         char *start,
              *end;
@@ -85,7 +85,7 @@ class KXftConfig
         ListItem(const TQString &st, TQDomNode &n) : Item(n), str(st) {}
         ListItem(const TQString &st)              : str(st)          {}
 #else
-        ListItem(const TQString &st, char *s=NULL, char *e=NULL) : Item(s, e), str(st) {}
+        ListItem(const TQString &st, char *s=nullptr, char *e=nullptr) : Item(s, e), str(st) {}
 #endif
 
         TQString str;
@@ -106,7 +106,7 @@ class KXftConfig
         SubPixel(Type t, TQDomNode &n) : Item(n), type(t) {}
         SubPixel(Type t=None)         : type(t)          {}
 #else
-        SubPixel(Type t=None, char *s=NULL, char *e=NULL) : Item(s, e), type(t) {}
+        SubPixel(Type t=None, char *s=nullptr, char *e=nullptr) : Item(s, e), type(t) {}
 #endif
         void reset() { Item::reset(); type=None; }
 
@@ -119,7 +119,7 @@ class KXftConfig
         Exclude(double f, double t, TQDomNode &n) : Item(n), from(f), to(t) {}
         Exclude(double f=0, double t=0)          : from(f), to(t)          {}
 #else
-        Exclude(double f=0, double t=0, char *s=NULL, char *e=NULL) : Item(s, e), from(f), to(t) {}
+        Exclude(double f=0, double t=0, char *s=nullptr, char *e=nullptr) : Item(s, e), from(f), to(t) {}
 #endif
         void reset() { Item::reset(); from=to=0; }
 

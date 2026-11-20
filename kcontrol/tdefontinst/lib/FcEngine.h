@@ -88,8 +88,8 @@ class TDE_EXPORT CFcEngine
     bool      parseUrl(const KURL &url, int faceNo, bool all=false);
     void      parseName(const TQString &name, int faceNo, bool all=false);
 #ifdef HAVE_XFT
-    XftFont * getFont(int size, TQPixmap *pix=NULL);
-    void      getSizes(TQPixmap *pix=NULL);
+    XftFont * getFont(int size, TQPixmap *pix=nullptr);
+    void      getSizes(TQPixmap *pix=nullptr);
 #endif
 
     private:

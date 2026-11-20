@@ -8,7 +8,7 @@ class KSWidget : public QXEmbed
 {
     TQ_OBJECT
 public:
-    KSWidget( TQWidget *parent = NULL, const char* name = NULL, int flags = 0 );
+    KSWidget( TQWidget *parent = nullptr, const char* name = nullptr, int flags = 0 );
     virtual ~KSWidget();
 private:
     Colormap colormap;

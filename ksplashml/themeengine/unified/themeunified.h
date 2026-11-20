@@ -70,7 +70,7 @@ public slots:
       if (i == 3) {
           if (mSysModalDialog) {
               KSMModalDialog* temp = mSysModalDialog;
-              mSysModalDialog = NULL;
+              mSysModalDialog = nullptr;
               temp->closeSMDialog();
           }
       }

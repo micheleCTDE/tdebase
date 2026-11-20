@@ -54,7 +54,7 @@ class TDE_EXPORT ThemeEngine: public TQVBox
 public:
   ThemeEngine( TQWidget *parent, const char *name, const TQStringList &args );
   virtual ~ThemeEngine() = 0;
-  virtual const ThemeEngineConfig *config( TQWidget *, TDEConfig * ) { return 0L; }
+  virtual const ThemeEngineConfig *config( TQWidget *, TDEConfig * ) { return nullptr; }
   virtual ObjKsTheme *ksTheme() { return mTheme; }
   virtual bool eventFilter( TQObject* o, TQEvent* e );
 

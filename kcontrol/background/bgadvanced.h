@@ -98,8 +98,8 @@ class KProgramEditDialog: public KDialogBase
     TQ_OBJECT
 
 public:
-    KProgramEditDialog(const TQString &program=TQString::null, TQWidget *parent=0L,
-	    char *name=0L);
+    KProgramEditDialog(const TQString &program=TQString::null, TQWidget *parent=nullptr,
+	    char *name=nullptr);
 
     /** The program name is here in case the user changed it */
     TQString program()const;

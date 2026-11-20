@@ -29,7 +29,7 @@
 #include "objkstheme.moc"
 
 ObjKsTheme::ObjKsTheme( const TQString& theme )
-  :mActiveTheme (theme), mThemeDir("/"), mThemeConfig (0L), mThemePrefix( "Themes/" ), d(0)
+  :mActiveTheme (theme), mThemeDir("/"), mThemeConfig (nullptr), mThemePrefix( "Themes/" ), d(nullptr)
 {
   // Get Xinerama config.
   TDEConfig *config = tdeApp->config();
@@ -63,7 +63,7 @@ bool ObjKsTheme::loadThemeRc( const TQString& activeTheme, bool force )
   //kdDebug() << "ObjKsTheme::loadThemeRc: " << activeTheme << endl;
   TQString prefix("Themes/");
   TQString themeFile;
-  TDEConfig *cf = 0L;
+  TDEConfig *cf = nullptr;
 
   // Try our best to find a theme file.
   themeFile = locate( "appdata", prefix + activeTheme + "/" + TQString("Theme.rc") );

@@ -69,17 +69,17 @@ KBackground::KBackground(TQWidget *parent, const char *name, const TQStringList 
 
     TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcmbackground"), I18N_NOOP("TDE Background Control Module"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   I18N_NOOP("(c) 2009,2010 Timothy Pearson"));
 
-    about->addAuthor("Timothy Pearson", 0, "kb9vqf@pearsoncomputing.net");
-    about->addAuthor("Waldo Bastian", 0, "bastian@kde.org");
-    about->addAuthor("George Staikos", 0, "staikos@kde.org");
-    about->addAuthor("Martin R. Jones", 0, "jones@kde.org");
-    about->addAuthor("Matthias Hoelzer-Kluepfel", 0, "mhk@kde.org");
-    about->addAuthor("Stephan Kulow", 0, "coolo@kde.org");
-    about->addAuthor("Mark Donohoe", 0, 0);
-    about->addAuthor("Matej Koss", 0 , 0);
+    about->addAuthor("Timothy Pearson", nullptr, "kb9vqf@pearsoncomputing.net");
+    about->addAuthor("Waldo Bastian", nullptr, "bastian@kde.org");
+    about->addAuthor("George Staikos", nullptr, "staikos@kde.org");
+    about->addAuthor("Martin R. Jones", nullptr, "jones@kde.org");
+    about->addAuthor("Matthias Hoelzer-Kluepfel", nullptr, "mhk@kde.org");
+    about->addAuthor("Stephan Kulow", nullptr, "coolo@kde.org");
+    about->addAuthor("Mark Donohoe", nullptr, nullptr);
+    about->addAuthor("Matej Koss", nullptr , nullptr);
 
     setAboutData( about );
 }

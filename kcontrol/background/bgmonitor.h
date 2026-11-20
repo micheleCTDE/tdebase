@@ -40,7 +40,7 @@ class BGMonitorArrangement : public TQWidget
 {
     TQ_OBJECT
 public:
-    BGMonitorArrangement(TQWidget *parent, const char *name=0L);
+    BGMonitorArrangement(TQWidget *parent, const char *name=nullptr);
 
     /**
      * Splits up the pixmap according to monitor geometries and sets each
@@ -77,7 +77,7 @@ protected:
 class BGMonitorLabel : public TQLabel
 {
 public:
-    BGMonitorLabel(TQWidget *parent, const char *name=0L);
+    BGMonitorLabel(TQWidget *parent, const char *name=nullptr);
 
     BGMonitor * monitor() const { return m_pBGMonitor; }
     void updateMonitorGeometry();
@@ -99,7 +99,7 @@ class BGMonitor : public TQLabel
 {
     TQ_OBJECT
 public:
-    BGMonitor(TQWidget *parent, const char *name=0L);
+    BGMonitor(TQWidget *parent, const char *name=nullptr);
 
 signals:
     void imageDropped(const TQString &);

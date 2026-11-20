@@ -64,7 +64,7 @@ class WidgetCanvas : public TQWidget
     TQ_OBJECT
 
 public:
-    WidgetCanvas( TQWidget *parent=0, const char *name=0 );
+    WidgetCanvas( TQWidget *parent=nullptr, const char *name=nullptr );
     void drawSampleWidgets();
     void resetTitlebarPixmaps(const TQColor &active,
 			      const TQColor &inactive);

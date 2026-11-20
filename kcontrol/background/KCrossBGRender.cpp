@@ -248,7 +248,7 @@ TQPixmap KCrossBGRender::getCurrentPixmap()
 		TQImage p2;
 
 		if (!tmp.load(current.pix2) )
-			return NULL;
+			return nullptr;
 
 		p2 = tmp.smoothScale(TQApplication::desktop()->screenGeometry().size());
 		//TQPainter p(&p2);
@@ -356,7 +356,7 @@ void KCrossBGRender::createStatic(TQDomElement docElem)
 	
 	secs += duration;
 
-	KBGCrossEvent l = {false, file, NULL, startTime,endTime};
+	KBGCrossEvent l = {false, file, nullptr, startTime,endTime};
 	timeList.append(l);
 }
 

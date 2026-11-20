@@ -63,7 +63,7 @@ ThemeUnified::~ThemeUnified()
 {
   if (mSysModalDialog) {
     KSMModalDialog* temp = mSysModalDialog;
-    mSysModalDialog = NULL;
+    mSysModalDialog = nullptr;
     temp->closeSMDialog();
   }
 }

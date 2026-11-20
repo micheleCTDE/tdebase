@@ -62,7 +62,7 @@ class kthememanager: public TDECModule
 {
     TQ_OBJECT
 public:
-    kthememanager( TQWidget *parent=0, const char *name=0 );
+    kthememanager( TQWidget *parent=nullptr, const char *name=nullptr );
     virtual ~kthememanager();
 
     /**

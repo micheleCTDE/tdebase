@@ -42,13 +42,13 @@
 #include "config.h"
 
 kthememanager::kthememanager( TQWidget *parent, const char *name )
-    : TDECModule( parent, name ), m_theme( 0 ), m_origTheme( 0 )
+    : TDECModule( parent, name ), m_theme( nullptr ), m_origTheme( nullptr )
 {
 
     TDEAboutData *about = new TDEAboutData("kthememanager", I18N_NOOP("TDE Theme Manager"),
                                        "0.4", I18N_NOOP("This control module handles installing, removing and "
                                                         "creating visual TDE themes."),
-                                       TDEAboutData::License_GPL, "(c) 2003, 2004, 2006 Lukáš Tinkl", 0);
+                                       TDEAboutData::License_GPL, "(c) 2003, 2004, 2006 Lukáš Tinkl", nullptr);
     setAboutData( about );
 
     setQuickHelp( i18n("This control module handles installing, removing and "
@@ -111,7 +111,7 @@ void kthememanager::init()
 void kthememanager::updateButton()
 {
     TQListViewItem * cur = dlg->lvThemes->currentItem();
-    bool enable = (cur != 0);
+    bool enable = (cur != nullptr);
     if (enable) {
         enable = TQFile(TDEGlobal::dirs()->saveLocation( "themes",  cur->text( 0 ) + "/"+ cur->text( 0 )+ ".xml" ,false)).exists() ;
     }
@@ -168,7 +168,7 @@ void kthememanager::save()
         conf.sync();
 
         delete m_theme;
-        m_theme = 0;
+        m_theme = nullptr;
 
     }
 }
@@ -201,7 +201,7 @@ float kthememanager::getThemeVersion( const TQString & themeName )
 
     for ( it = themes.begin(); it != themes.end(); ++it )
     {
-        KTheme theme( 0L, ( *it ) );
+        KTheme theme( nullptr, ( *it ) );
         TQString name = theme.name();
         bool ok = false;
         float version = theme.version().toFloat( &ok );
@@ -236,7 +236,7 @@ void kthememanager::addNewTheme( const KURL & url )
         }
 
         delete m_theme;
-        m_theme = 0;
+        m_theme = nullptr;
         updateButton();
     }
 }
@@ -262,7 +262,7 @@ void kthememanager::slotRemoveTheme()
 
 bool kthememanager::themeExist(const TQString &_themeName)
 {
-    return ( dlg->lvThemes->findItem( _themeName, 0 )!=0 );
+    return ( dlg->lvThemes->findItem( _themeName, 0 ) != nullptr );
 }
 
 void kthememanager::slotCreateTheme()
@@ -309,7 +309,7 @@ void kthememanager::slotCreateTheme()
                 KMessageBox::error( this, i18n( "An error occurred while creating your theme." ),
                                     i18n( "Theme Not Created" ) );
             delete m_theme;
-            m_theme = 0;
+            m_theme = nullptr;
 
             listThemes();
         }

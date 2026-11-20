@@ -60,7 +60,7 @@ ThemeDefault::ThemeDefault( TQWidget *parent, const char *name, const TQStringLi
     :ThemeEngine( parent, name, args )
 {
 
-  mActivePixmap = mInactivePixmap = 0L;
+  mActivePixmap = mInactivePixmap = nullptr;
   mState = 0;
   for (int i=0; i<MAX_ICONS; ++i)
     mIconOffsets[i]=0;
@@ -78,9 +78,9 @@ ThemeDefault::ThemeDefault( TQWidget *parent, const char *name, const TQStringLi
   }
   else
   {
-    mFlashTimer = 0L;
-    mFlashPixmap1 = 0L;
-    mFlashPixmap2 = 0L;
+    mFlashTimer = nullptr;
+    mFlashPixmap1 = nullptr;
+    mFlashPixmap2 = nullptr;
   }
 }
 

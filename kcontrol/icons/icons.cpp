@@ -58,7 +58,7 @@ TDEIconConfig::TDEIconConfig(TQWidget *parent, const char *name)
     KSeparator *sep = new KSeparator( KSeparator::HLine, this );
     top->addWidget(sep, 1, 1);
     // Preview at (2,0) - (2, 1)
-    TQGridLayout *g_lay = new TQGridLayout(4, 3, KDialog::marginHint(), 0);
+    TQGridLayout *g_lay = new TQGridLayout(4, 3, KDialog::marginHint(), nullptr);
     top->addMultiCellLayout(g_lay, 2, 2, 0, 1);
     g_lay->addRowSpacing(0, fontMetrics().lineSpacing());
 

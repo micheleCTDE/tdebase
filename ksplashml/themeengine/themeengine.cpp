@@ -41,7 +41,7 @@ struct ThemeEngine::ThemeEnginePrivate
 };
 
 ThemeEngine::ThemeEngine( TQWidget *, const char *, const TQStringList& args )
-  : TQVBox( 0, "wndSplash", (WFlags)(WStyle_Customize|WX11BypassWM) ), d(0), mUseWM(false)
+  : TQVBox( nullptr, "wndSplash", (WFlags)(WStyle_Customize|WX11BypassWM) ), d(nullptr), mUseWM(false)
 {
   d = new ThemeEnginePrivate;
   tdeApp->installX11EventFilter( this );

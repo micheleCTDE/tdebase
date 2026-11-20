@@ -17,7 +17,7 @@
 class AdvancedDialog : public AdvancedDialogImpl
 {
 public:
-	AdvancedDialog(TQWidget *parent = 0, const char *name = 0);
+	AdvancedDialog(TQWidget *parent = nullptr, const char *name = nullptr);
 	~AdvancedDialog();
 	void setMode(TQComboBox *box, int i);
 	int mode(TQComboBox *box);
@@ -29,7 +29,7 @@ class KScreenSaverAdvancedDialog : public KDialogBase
 {
     TQ_OBJECT
 public:
-    KScreenSaverAdvancedDialog(TQWidget *parent, const char* name = 0);
+    KScreenSaverAdvancedDialog(TQWidget *parent, const char* name = nullptr);
       
 public slots:
     void slotOk();

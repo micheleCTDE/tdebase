@@ -58,7 +58,7 @@ class TDEIconConfig: public TDECModule
     TQ_OBJECT
 
 public:
-    TDEIconConfig(TQWidget *parent, const char *name=0);
+    TDEIconConfig(TQWidget *parent, const char *name=nullptr);
     ~TDEIconConfig();
 
     virtual void load();
@@ -128,7 +128,7 @@ class TDEIconEffectSetupDialog: public KDialogBase
 public:
     TDEIconEffectSetupDialog(const Effect &, const Effect &,
                            const TQString &, const TQImage &,
-			   TQWidget *parent=0L, char *name=0L);
+			   TQWidget *parent=nullptr, char *name=nullptr);
     ~TDEIconEffectSetupDialog();
     Effect effect() { return mEffect; }
 

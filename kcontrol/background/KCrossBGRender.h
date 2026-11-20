@@ -45,7 +45,7 @@ class KCrossBGRender: public KBackgroundRenderer{
 TQ_OBJECT
 
 public:
-	KCrossBGRender(int desk, int screen, bool drawBackgroundPerScreen, TDEConfig *config=0);
+	KCrossBGRender(int desk, int screen, bool drawBackgroundPerScreen, TDEConfig *config=nullptr);
 	~KCrossBGRender();
 
 	bool needWallpaperChange();

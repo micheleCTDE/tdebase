@@ -33,7 +33,7 @@ class KNewThemeDlg: public KDialogBase
 {
     TQ_OBJECT
 public:
-    KNewThemeDlg( TQWidget * parent = 0, const char * name = 0);
+    KNewThemeDlg( TQWidget * parent = nullptr, const char * name = nullptr);
     ~KNewThemeDlg();
 
     TQString getName() const;

@@ -117,7 +117,7 @@ TQListViewItem *IconThemesConfig::iconThemeItem(const TQString &name)
   for ( item=m_iconThemes->firstChild(); item ; item=item->nextSibling() )
     if (m_themeNames[item->text(0)]==name) return item;
 
-  return 0L;
+  return nullptr;
 }
 
 void IconThemesConfig::loadThemes()
@@ -233,7 +233,7 @@ bool IconThemesConfig::installThemes(const TQStringList &themes, const TQString 
     currentTheme = dynamic_cast<KArchiveDirectory*>(
                      const_cast<KArchiveEntry*>(
                        rootDir->entry(*it)));
-    if (currentTheme == NULL) {
+    if (!currentTheme) {
       // we tell back that something went wrong, but try to install as much
       // as possible
       everythingOk = false;
@@ -256,8 +256,8 @@ TQStringList IconThemesConfig::findThemeDirs(const TQString &archiveName)
   archive.open(IO_ReadOnly);
   const KArchiveDirectory* themeDir = archive.directory();
 
-  KArchiveEntry* possibleDir = 0L;
-  KArchiveDirectory* subDir = 0L;
+  KArchiveEntry* possibleDir = nullptr;
+  KArchiveDirectory* subDir = nullptr;
 
   // iterate all the dirs looking for an index.theme or index.desktop file
   TQStringList entries = themeDir->entries();
@@ -267,8 +267,8 @@ TQStringList IconThemesConfig::findThemeDirs(const TQString &archiveName)
     possibleDir = const_cast<KArchiveEntry*>(themeDir->entry(*it));
     if (possibleDir->isDirectory()) {
       subDir = dynamic_cast<KArchiveDirectory*>( possibleDir );
-      if (subDir && (subDir->entry("index.theme") != NULL ||
-                     subDir->entry("index.desktop") != NULL))
+      if (subDir && (subDir->entry("index.theme") ||
+                     subDir->entry("index.desktop")))
         foundThemes.append(subDir->name());
     }
   }
@@ -306,7 +306,7 @@ void IconThemesConfig::removeSelectedTheme()
 
   loadThemes();
 
-  TQListViewItem *item=0L;
+  TQListViewItem *item=nullptr;
   //Fallback to the default if we've deleted the current theme
   if (!deletingCurrentTheme)
      item=iconThemeItem(TDEIconTheme::current());

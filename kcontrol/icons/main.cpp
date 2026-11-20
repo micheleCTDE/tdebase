@@ -54,10 +54,10 @@ IconModule::IconModule(TQWidget *parent, const char *name, const TQStringList &)
   TDEAboutData* about = new TDEAboutData("kcmicons", I18N_NOOP("Icons"), "3.0",
 	      I18N_NOOP("Icons Control Panel Module"),
 	      TDEAboutData::License_GPL,
- 	      I18N_NOOP("(c) 2000-2003 Geert Jansen"), 0, 0);
-  about->addAuthor("Geert Jansen", 0, "jansen@kde.org");
-  about->addAuthor("Antonio Larrosa Jimenez", 0, "larrosa@kde.org");
-  about->addCredit("Torsten Rahn", 0, "torsten@kde.org");
+	      I18N_NOOP("(c) 2000-2003 Geert Jansen"), nullptr, nullptr);
+  about->addAuthor("Geert Jansen", nullptr, "jansen@kde.org");
+  about->addAuthor("Antonio Larrosa Jimenez", nullptr, "larrosa@kde.org");
+  about->addCredit("Torsten Rahn", nullptr, "torsten@kde.org");
   setAboutData( about );
 }
 

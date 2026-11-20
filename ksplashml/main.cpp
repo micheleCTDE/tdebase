@@ -28,11 +28,11 @@
 #include "wndmain.h"
 
 static TDECmdLineOptions options[] = {
-  { "managed", I18N_NOOP("Execute KSplash in MANAGED mode"),0 },
-  { "test", I18N_NOOP("Run in test mode"), 0 },
-  { "nofork", I18N_NOOP("Do not fork into the background"), 0 },
+  { "managed", I18N_NOOP("Execute KSplash in MANAGED mode"),nullptr },
+  { "test", I18N_NOOP("Run in test mode"), nullptr },
+  { "nofork", I18N_NOOP("Do not fork into the background"), nullptr },
   { "theme <argument>", I18N_NOOP("Override theme"), "" },
-  { "nodcop", I18N_NOOP("Do not attempt to start DCOP server"),0 },
+  { "nodcop", I18N_NOOP("Do not attempt to start DCOP server"),nullptr },
   { "steps <number>", I18N_NOOP("Number of steps"), "7" },
   TDECmdLineLastOption
 };

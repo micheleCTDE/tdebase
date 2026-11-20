@@ -36,7 +36,7 @@ class KBlankSetup : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	KBlankSetup( TQWidget *parent = NULL, const char *name = NULL );
+	KBlankSetup( TQWidget *parent = nullptr, const char *name = nullptr );
 
 protected:
 	void readSettings();

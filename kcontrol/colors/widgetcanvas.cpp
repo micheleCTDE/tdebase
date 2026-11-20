@@ -24,21 +24,20 @@
 #include "widgetcanvas.moc"
 #include "stdclient_bitmaps.h"
 
-static TQPixmap* close_pix = 0;
-static TQPixmap* maximize_pix = 0;
-static TQPixmap* minimize_pix = 0;
-static TQPixmap* normalize_pix = 0;
-static TQPixmap* pinup_pix = 0;
-static TQPixmap* pindown_pix = 0;
-static TQPixmap* menu_pix = 0;
-
-static TQPixmap* dis_close_pix = 0;
-static TQPixmap* dis_maximize_pix = 0;
-static TQPixmap* dis_minimize_pix = 0;
-static TQPixmap* dis_normalize_pix = 0;
-static TQPixmap* dis_pinup_pix = 0;
-static TQPixmap* dis_pindown_pix = 0;
-static TQPixmap* dis_menu_pix = 0;
+static TQPixmap* close_pix = nullptr;
+static TQPixmap* maximize_pix = nullptr;
+static TQPixmap* minimize_pix = nullptr;
+static TQPixmap* normalize_pix = nullptr;
+static TQPixmap* pinup_pix = nullptr;
+static TQPixmap* pindown_pix = nullptr;
+static TQPixmap* menu_pix = nullptr;
+static TQPixmap* dis_close_pix = nullptr;
+static TQPixmap* dis_maximize_pix = nullptr;
+static TQPixmap* dis_minimize_pix = nullptr;
+static TQPixmap* dis_normalize_pix = nullptr;
+static TQPixmap* dis_pinup_pix = nullptr;
+static TQPixmap* dis_pindown_pix = nullptr;
+static TQPixmap* dis_menu_pix = nullptr;
 
 
 WidgetCanvas::WidgetCanvas( TQWidget *parent, const char *name )
@@ -293,7 +292,7 @@ void WidgetCanvas::drawSampleWidgets()
     TQFont menuFont = c->readFontEntry("menuFont", &defaultMenuFont);
 
     delete c;
-    c = 0;
+    c = nullptr;
 
     // Calculate the highlight and lowloght from contrast value and create
     // color group from color scheme.
@@ -326,7 +325,7 @@ void WidgetCanvas::drawSampleWidgets()
     pm.fill( back );
     TQPainter::redirect( vertScrollBar, &pm );
     vertScrollBar->repaint();
-    TQPainter::redirect( vertScrollBar, 0 );
+    TQPainter::redirect( vertScrollBar, nullptr );
     vertScrollBar->hide();
 
     // Reset the titlebar pixmaps
@@ -583,7 +582,7 @@ void WidgetCanvas::drawSampleWidgets()
     // Valance
 
     qDrawWinPanel ( &paint, 0, 0, width(), height(),
-                    parentWidget()->colorGroup(), true, 0);
+                    parentWidget()->colorGroup(), true, nullptr);
 
     // Stop the painting
 

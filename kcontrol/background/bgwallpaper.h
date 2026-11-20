@@ -46,7 +46,7 @@ class BGMultiWallpaperDialog : public KDialogBase
 {
    TQ_OBJECT
 public:
-   BGMultiWallpaperDialog(KBackgroundSettings *settings, TQWidget *parent, const char *name=0);
+   BGMultiWallpaperDialog(KBackgroundSettings *settings, TQWidget *parent, const char *name=nullptr);
 
 public slots:
    void slotAdd();

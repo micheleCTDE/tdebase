@@ -1183,7 +1183,7 @@ bool TDEBackend::setMountoptions(const TQString &name, const TQStringList &optio
 
 	TQMap<TQString,TQString> valids = MediaManagerUtils::splitOptions(options);
 
-	const char *names[] = { "use_defaults", "ro", "quiet", "atime", "uid", "utf8", "flush", "sync", 0 };
+	const char *names[] = { "use_defaults", "ro", "quiet", "atime", "uid", "utf8", "flush", "sync", nullptr };
 	for (int index = 0; names[index]; ++index) {
 		if (valids.contains(names[index])) {
 			config.writeEntry(names[index], valids[names[index]] == "true");
@@ -1233,7 +1233,7 @@ TQStringVariantMap TDEBackend::mount(const Medium *medium)
 		data.completed = false;
 		data.medium = medium;
 
-		TDEIO::Job *job = TDEIO::mount(false, 0, medium->deviceNode(), mountPoint);
+		TDEIO::Job *job = TDEIO::mount(false, nullptr, medium->deviceNode(), mountPoint);
 		connect(job, TQ_SIGNAL(result(TDEIO::Job*)), TQ_SLOT(slotResult(TDEIO::Job*)));
 		mount_jobs[job] = &data;
 		// The caller expects the device to be mounted when the function
@@ -1392,7 +1392,7 @@ TQStringVariantMap TDEBackend::unmount(const TQString &id)
 		// Failed as BUSY
 		TQString processesUsingDev = listUsingProcesses(medium);
 		if (!processesUsingDev.isNull()) {
-			if (KMessageBox::warningYesNo(0, i18n("The device <b>%1</b> (%2) named <b>'%3'</b> and currently "
+			if (KMessageBox::warningYesNo(nullptr, i18n("The device <b>%1</b> (%2) named <b>'%3'</b> and currently "
 			    "mounted at <b>%4</b> can not be unmounted at this time.<p>%5<p><b>Would you like to forcibly "
 			    "terminate these processes?</b><br><i>All unsaved data would be lost</i>").arg("system:/media/" +
 			    medium->name()).arg(medium->deviceNode()).arg(medium->prettyLabel()).arg(medium->prettyBaseURL().pathOrURL())
@@ -1714,7 +1714,7 @@ TQString TDEBackend::listUsingProcesses(const Medium* medium)
 {
 	TQString proclist, fullmsg;
 	TQString fuserpath = TDEStandardDirs::findExe("fuser", TQString("/sbin:/usr/sbin:") + getenv( "PATH" ));
-	FILE *fuser = NULL;
+	FILE *fuser = nullptr;
 
 	uint counter = 0;
 	if (!fuserpath.isEmpty()) {
@@ -1755,7 +1755,7 @@ TQString TDEBackend::killUsingProcesses(const Medium* medium)
 {
 	TQString proclist, fullmsg;
 	TQString fuserpath = TDEStandardDirs::findExe("fuser", TQString("/sbin:/usr/sbin:") + getenv( "PATH" ));
-	FILE *fuser = NULL;
+	FILE *fuser = nullptr;
 
 	uint counter = 0;
 	if (!fuserpath.isEmpty()) {

@@ -40,10 +40,10 @@ KSocksConfig::KSocksConfig(TQWidget *parent)
 
   TDEAboutData *about =
   new TDEAboutData(I18N_NOOP("kcmsocks"), I18N_NOOP("TDE SOCKS Control Module"),
-                0, 0, TDEAboutData::License_GPL,
+                nullptr, nullptr, TDEAboutData::License_GPL,
                 I18N_NOOP("(c) 2001 George Staikos"));
 
-  about->addAuthor("George Staikos", 0, "staikos@kde.org");
+  about->addAuthor("George Staikos", nullptr, "staikos@kde.org");
 
   setAboutData( about );
 
@@ -88,7 +88,7 @@ void KSocksConfig::configChanged()
 
 void KSocksConfig::enableChanged()
 {
-  KMessageBox::information(NULL,
+  KMessageBox::information(nullptr,
                            i18n("These changes will only apply to newly "
                                 "started applications."),
                            i18n("SOCKS Support"),
@@ -122,12 +122,12 @@ void KSocksConfig::testClicked()
             // it would be best to warn, though.
 
   if (KSocks::self()->hasSocks()) {
-     KMessageBox::information(NULL,
+     KMessageBox::information(nullptr,
                               i18n("Success: SOCKS was found and initialized."),
                               i18n("SOCKS Support"));
      // Eventually we could actually attempt to connect to a site here.
   } else {
-      KMessageBox::information(NULL,
+      KMessageBox::information(nullptr,
                                i18n("SOCKS could not be loaded."),
                                i18n("SOCKS Support"));
   }

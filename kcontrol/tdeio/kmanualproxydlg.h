@@ -33,7 +33,7 @@ class KManualProxyDlg : public KProxyDialogBase
   TQ_OBJECT
   
 public:
-  KManualProxyDlg( TQWidget* parent = 0, const char* name = 0 );
+  KManualProxyDlg( TQWidget* parent = nullptr, const char* name = nullptr );
   ~KManualProxyDlg() {};
   
   virtual void setProxyData( const KProxyData &data );
@@ -59,7 +59,7 @@ protected slots:
   
 private:
   TQString urlFromInput( const KLineEdit* edit, const TQSpinBox* spin ) const;
-  bool isValidURL( const TQString&, KURL* = 0 ) const;
+  bool isValidURL( const TQString&, KURL* = nullptr ) const;
   bool handleDuplicate( const TQString& );
   bool getException ( TQString&, const TQString&,
                       const TQString& value = TQString::null );

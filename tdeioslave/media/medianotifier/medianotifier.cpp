@@ -71,7 +71,7 @@ MediaNotifier::MediaNotifier(const TQCString &name) : KDEDModule(name)
 	m_freeTimer = new TQTimer( this );
 	connect( m_freeTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( checkFreeDiskSpace() ) );
 	m_freeTimer->start( 1000*6*2 /* 20 minutes */ );
-	m_freeDialog = 0;
+	m_freeDialog = nullptr;
 }
 
 MediaNotifier::~MediaNotifier()
@@ -228,7 +228,7 @@ bool MediaNotifier::execAutorun( const KFileItem &medium, const TQString &path,
 	KGuiItem no = KStdGuiItem::no();
 	int options = KMessageBox::Notify | KMessageBox::Dangerous;
 
-	int answer = KMessageBox::warningYesNo( 0L, text, caption, yes, no,
+	int answer = KMessageBox::warningYesNo( nullptr, text, caption, yes, no,
 	                                        TQString::null, options );
 
 	if ( answer == KMessageBox::Yes )
@@ -302,7 +302,7 @@ bool MediaNotifier::execAutoopen( const KFileItem &medium, const TQString &path,
 	KGuiItem no = KStdGuiItem::no();
 	int options = KMessageBox::Notify | KMessageBox::Dangerous;
 
-	int answer = KMessageBox::warningYesNo( 0L, text, caption, yes, no,
+	int answer = KMessageBox::warningYesNo( nullptr, text, caption, yes, no,
 	                                        TQString::null, options );
 
 	// TODO: Take case of the "UNLESS" part?
@@ -338,7 +338,7 @@ void MediaNotifier::notify( KFileItem &medium )
 
 	NotifierSettings *settings = new NotifierSettings();
 	
-	if ( settings->autoActionForMimetype( medium.mimetype() )==0L )
+	if ( !settings->autoActionForMimetype( medium.mimetype() ) )
 	{
 		TQValueList<NotifierAction*> actions = settings->actionsForMimetype( medium.mimetype() );
 		
@@ -397,7 +397,7 @@ void MediaNotifier::checkFreeDiskSpace()
                 i18n( "Low Disk Space" ),
                 KDialogBase::Yes | KDialogBase::No,
                 KDialogBase::Yes, KDialogBase::No,
-                0, "warningYesNo", false, true,
+                nullptr, "warningYesNo", false, true,
                 i18n( "Start Konqueror" ), KStdGuiItem::cancel());
 
             TQString text = i18n( "You are running low on disk space on your home partition (currently %1% free), would you like to "
@@ -425,11 +425,11 @@ void MediaNotifier::slotFreeCancel()
 
 void MediaNotifier::slotFreeFinished( KMessageBox::ButtonCode res )
 {
-    TQCheckBox *checkbox = ::tqt_cast<TQCheckBox*>( m_freeDialog->child( 0, "TQCheckBox" ) );
+    TQCheckBox *checkbox = ::tqt_cast<TQCheckBox*>( m_freeDialog->child( nullptr, "TQCheckBox" ) );
     if ( checkbox && checkbox->isChecked() )
         KMessageBox::saveDontShowAgainYesNo("dontagainfreespace", res);
     m_freeDialog->delayedDestruct();
-    m_freeDialog = 0;
+    m_freeDialog = nullptr;
 
     if ( res == KMessageBox::Continue ) // start Konqi
     {

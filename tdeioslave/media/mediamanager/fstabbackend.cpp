@@ -106,8 +106,8 @@ TQStringVariantMap FstabBackend::mount(const TQString &id)
 			result["result"] = false;
 			return result;
 		}
-    TDEIO::Job *job = TDEIO::mount(false, 0, medium->deviceNode(), medium->mountPoint());
-    TDEIO::NetAccess::synchronousRun(job, 0);
+    TDEIO::Job *job = TDEIO::mount(false, nullptr, medium->deviceNode(), medium->mountPoint());
+    TDEIO::NetAccess::synchronousRun(job, nullptr);
 		result["result"] = true;
 		return result;
 }
@@ -122,7 +122,7 @@ TQStringVariantMap FstabBackend::unmount(const TQString &id)
 			return result;
 		}
     TDEIO::Job *job = TDEIO::unmount(medium->mountPoint(), false);
-    TDEIO::NetAccess::synchronousRun(job, 0);
+    TDEIO::NetAccess::synchronousRun(job, nullptr);
 		result["result"] = true;
 		return result;
 }

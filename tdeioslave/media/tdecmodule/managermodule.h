@@ -30,7 +30,7 @@ class ManagerModule : public TDECModule
 	TQ_OBJECT
 
 public:
-	ManagerModule( TQWidget* parent = 0, const char* name = 0);
+	ManagerModule( TQWidget* parent = nullptr, const char* name = nullptr);
 
 	void load();
 	void save();

@@ -57,7 +57,7 @@ int kdemain( int argc, char **argv )
 LDAPProtocol::LDAPProtocol( const TQCString &protocol, const TQCString &pool, 
   const TQCString &app ) : SlaveBase( protocol, pool, app )
 {
-  mLDAP = 0; mTLS = 0; mVer = 3; mAuthSASL = false;
+  mLDAP = nullptr; mTLS = 0; mVer = 3; mAuthSASL = false;
   mRealm = ""; mBindName = "";
   mTimeLimit = mSizeLimit = 0;
   kdDebug(7125) << "LDAPProtocol::LDAPProtocol (" << protocol << ")" << endl;
@@ -71,7 +71,7 @@ LDAPProtocol::~LDAPProtocol()
 void LDAPProtocol::LDAPErr( const KURL &url, int err )
 {
 
-  char *errmsg = 0;
+  char *errmsg = nullptr;
   if ( mLDAP ) {
     if ( err == LDAP_SUCCESS ) ldap_get_option( mLDAP, LDAP_OPT_ERROR_NUMBER, &err );
     if ( err != LDAP_SUCCESS ) ldap_get_option( mLDAP, LDAP_OPT_ERROR_STRING, &errmsg );
@@ -189,16 +189,16 @@ void LDAPProtocol::controlsFromMetaData( LDAPControl ***serverctrls,
 
 int LDAPProtocol::asyncSearch( LDAPUrl &usrc ) 
 {
-  char **attrs = 0;
+  char **attrs = nullptr;
   int msgid;
-  LDAPControl **serverctrls = 0, **clientctrls = 0;
+  LDAPControl **serverctrls = nullptr, **clientctrls = nullptr;
   
   int count = usrc.attributes().count();
   if ( count > 0 ) {
     attrs = static_cast<char**>( malloc((count+1) * sizeof(char*)) );
     for (int i=0; i<count; i++)
       attrs[i] = strdup( (*usrc.attributes().at(i)).utf8() );
-    attrs[count] = 0;
+    attrs[count] = nullptr;
   }  
   
   int retval, scope = LDAP_SCOPE_BASE;
@@ -222,7 +222,7 @@ int LDAPProtocol::asyncSearch( LDAPUrl &usrc )
   retval = ldap_search_ext( mLDAP, usrc.dn().utf8(), scope, 
     usrc.filter().isEmpty() ? TQCString() : usrc.filter().utf8(), attrs, 0, 
     serverctrls, clientctrls,
-    0, mSizeLimit, &msgid );
+    nullptr, mSizeLimit, &msgid );
 
   ldap_controls_free( serverctrls );
   ldap_controls_free( clientctrls );
@@ -246,7 +246,7 @@ TQCString LDAPProtocol::LDAPEntryAsLDIF( LDAPMessage *message )
   TQByteArray tmp;
   
   char *dn = ldap_get_dn( mLDAP, message );
-  if ( dn == NULL ) return TQCString( "" );
+  if ( !dn ) return TQCString( "" );
   tmp.setRawData( dn, strlen( dn ) );
   result += LDIF::assembleLine( "dn", tmp ) + '\n';
   tmp.resetRawData( dn, strlen( dn ) );
@@ -254,13 +254,13 @@ TQCString LDAPProtocol::LDAPEntryAsLDIF( LDAPMessage *message )
 
   // iterate over the attributes    
   name = ldap_first_attribute(mLDAP, message, &entry);
-  while ( name != 0 )
+  while ( name )
   {
     // print the values
     bvals = ldap_get_values_len(mLDAP, message, name);
     if ( bvals ) {
       
-      for ( int i = 0; bvals[i] != 0; i++ ) {
+      for ( int i = 0; bvals[i]; i++ ) {
         char* val = bvals[i]->bv_val;
         unsigned long len = bvals[i]->bv_len;
         tmp.setRawData( val, len );
@@ -292,20 +292,20 @@ void LDAPProtocol::addControlOp( LDAPControl ***pctrls, const TQString &oid,
     ctrl->ldctl_value.bv_val = (char*) malloc( vallen );
     memcpy( ctrl->ldctl_value.bv_val, value.data(), vallen );
   } else {
-    ctrl->ldctl_value.bv_val = 0;
+    ctrl->ldctl_value.bv_val = nullptr;
   }
   ctrl->ldctl_iscritical = critical;
   ctrl->ldctl_oid = strdup( oid.utf8() );
   
   uint i = 0;
   
-  if ( ctrls == 0 ) {
+  if ( !ctrls ) {
     ctrls = (LDAPControl **) malloc ( 2 * sizeof( LDAPControl* ) );
-    ctrls[ 0 ] = 0;
-    ctrls[ 1 ] = 0;
+    ctrls[ 0 ] = nullptr;
+    ctrls[ 1 ] = nullptr;
   } else {
-    while ( ctrls[ i ] != 0 ) i++;  
-    ctrls[ i + 1 ] = 0;
+    while ( ctrls[ i ] ) i++;
+    ctrls[ i + 1 ] = nullptr;
     ctrls = (LDAPControl **) realloc( ctrls, (i + 2) * sizeof( LDAPControl * ) );
   }
   ctrls[ i ] = ctrl;
@@ -325,30 +325,30 @@ void LDAPProtocol::addModOp( LDAPMod ***pmods, int mod_type, const TQString &att
 
   uint i = 0;
   
-  if ( mods == 0 ) {
+  if ( !mods ) {
     mods = (LDAPMod **) malloc ( 2 * sizeof( LDAPMod* ) );
     mods[ 0 ] = (LDAPMod*) malloc( sizeof( LDAPMod ) );
-    mods[ 1 ] = 0;
+    mods[ 1 ] = nullptr;
     memset( mods[ 0 ], 0, sizeof( LDAPMod ) );
   } else {
-    while( mods[ i ] != 0 && 
+    while( mods[ i ] &&
       ( strcmp( attr.utf8(),mods[i]->mod_type ) != 0 ||
       ( mods[ i ]->mod_op & ~LDAP_MOD_BVALUES ) != mod_type ) ) i++;
     
-    if ( mods[ i ] == 0 ) {
+    if ( !mods[ i ] ) {
       mods = ( LDAPMod ** )realloc( mods, (i + 2) * sizeof( LDAPMod * ) );
-      if ( mods == 0 ) {
+      if ( !mods ) {
         kdError() << "addModOp: realloc" << endl;
         return;
       }
-      mods[ i + 1 ] = 0;
+      mods[ i + 1 ] = nullptr;
       mods[ i ] = ( LDAPMod* ) malloc( sizeof( LDAPMod ) );
       memset( mods[ i ], 0, sizeof( LDAPMod ) );
     }
   }
 
   mods[ i ]->mod_op = mod_type | LDAP_MOD_BVALUES;
-  if ( mods[ i ]->mod_type == 0 ) mods[ i ]->mod_type = strdup( attr.utf8() );
+  if ( !mods[ i ]->mod_type ) mods[ i ]->mod_type = strdup( attr.utf8() );
   
   *pmods = mods;
   
@@ -360,22 +360,22 @@ void LDAPProtocol::addModOp( LDAPMod ***pmods, int mod_type, const TQString &att
   berval -> bv_len = vallen;
   memcpy( berval -> bv_val, value.data(), vallen );
   
-  if ( mods[ i ] -> mod_vals.modv_bvals == 0 ) {
+  if ( !mods[ i ]->mod_vals.modv_bvals ) {
     mods[ i ]->mod_vals.modv_bvals = ( BerValue** ) malloc( sizeof( BerValue* ) * 2 );
     mods[ i ]->mod_vals.modv_bvals[ 0 ] = berval;
-    mods[ i ]->mod_vals.modv_bvals[ 1 ] = 0;
+    mods[ i ]->mod_vals.modv_bvals[ 1 ] = nullptr;
     kdDebug(7125) << "addModOp: new bervalue struct " << endl;
   } else {
     uint j = 0;
-    while ( mods[ i ]->mod_vals.modv_bvals[ j ] != 0 ) j++;
+    while ( mods[ i ]->mod_vals.modv_bvals[ j ] ) j++;
     mods[ i ]->mod_vals.modv_bvals = ( BerValue ** ) 
       realloc( mods[ i ]->mod_vals.modv_bvals, (j + 2) * sizeof( BerValue* ) );
-    if ( mods[ i ]->mod_vals.modv_bvals == 0 ) {
+    if ( !mods[ i ]->mod_vals.modv_bvals ) {
       kdError() << "addModOp: realloc" << endl;
       return;
     }
     mods[ i ]->mod_vals.modv_bvals[ j ] = berval;     
-    mods[ i ]->mod_vals.modv_bvals[ j+1 ] = 0;     
+    mods[ i ]->mod_vals.modv_bvals[ j+1 ] = nullptr;
     kdDebug(7125) << j << ". new bervalue " << endl;
   }
 }
@@ -492,7 +492,7 @@ void LDAPProtocol::setHost( const TQString& host, int port,
     mPort = port;
   else {
     struct servent *pse;
-    if ( (pse = getservbyname(mProtocol, "tcp")) == NULL )
+    if ( !(pse = getservbyname(mProtocol, "tcp")) )
       if ( mProtocol == "ldaps" ) 
         mPort = 636;
       else
@@ -584,7 +584,7 @@ int LDAPProtocol::saslInteract( void *in )
         break;
     }
     if ( value.isEmpty() ) {
-      interact->result = NULL;
+      interact->result = nullptr;
       interact->len = 0;
     } else {
       interact->result = strdup( value.utf8() );
@@ -632,7 +632,7 @@ void LDAPProtocol::openConnection()
 
   if ( mTLS ) {
     kdDebug(7125) << "start TLS" << endl;
-    if ( ( ret = ldap_start_tls_s( mLDAP, NULL, NULL ) ) != LDAP_SUCCESS ) {
+    if ( ( ret = ldap_start_tls_s( mLDAP, nullptr, nullptr ) ) != LDAP_SUCCESS ) {
       LDAPErr( Url );
       return;
     }
@@ -698,8 +698,8 @@ void LDAPProtocol::openConnection()
     ret = 
 #if defined HAVE_SASL_H || defined HAVE_SASL_SASL_H
       mAuthSASL ? 
-        ldap_sasl_interactive_bind_s( mLDAP, NULL, mechanism.utf8(), 
-          NULL, NULL, LDAP_SASL_INTERACTIVE, &kldap_sasl_interact, this ) :
+        ldap_sasl_interactive_bind_s( mLDAP, nullptr, mechanism.utf8(),
+          nullptr, nullptr, LDAP_SASL_INTERACTIVE, &kldap_sasl_interact, this ) :
 #endif          
         ldap_simple_bind_s( mLDAP, mBindName.utf8(), mPassword.utf8() );
     
@@ -727,7 +727,7 @@ void LDAPProtocol::openConnection()
 void LDAPProtocol::closeConnection()
 {
   if (mLDAP) ldap_unbind(mLDAP);
-  mLDAP = 0;
+  mLDAP = nullptr;
   kdDebug(7125) << "connection closed!" << endl;
 }
 
@@ -761,7 +761,7 @@ void LDAPProtocol::get( const KURL &_url )
   TQByteArray array;
   
   while( true ) {
-    ret = ldap_result( mLDAP, id, 0, NULL, &msg );
+    ret = ldap_result( mLDAP, id, 0, nullptr, &msg );
     if ( ret == -1 ) {
       LDAPErr( _url );
       return;
@@ -830,7 +830,7 @@ void LDAPProtocol::stat( const KURL &_url )
   
   kdDebug(7125) << "stat() getting result" << endl;
   do {
-    ret = ldap_result( mLDAP, id, 0, NULL, &msg );
+    ret = ldap_result( mLDAP, id, 0, nullptr, &msg );
     if ( ret == -1 ) {
       LDAPErr( _url );
       return;
@@ -900,8 +900,8 @@ void LDAPProtocol::put( const KURL &_url, int, bool overwrite, bool )
     return;
   }
 
-  LDAPMod **lmod = 0;
-  LDAPControl **serverctrls = 0, **clientctrls = 0;
+  LDAPMod **lmod = nullptr;
+  LDAPControl **serverctrls = nullptr, **clientctrls = nullptr;
   TQByteArray buffer;
   int result = 0;
   LDIF::ParseVal ret;
@@ -1083,7 +1083,7 @@ void LDAPProtocol::listDir( const KURL &_url )
   UDSEntry uds;
 
   while( true ) {
-    ret = ldap_result( mLDAP, id, 0, NULL, &msg );
+    ret = ldap_result( mLDAP, id, 0, nullptr, &msg );
     if ( ret == -1 ) {
       LDAPErr( _url );
       return;
@@ -1115,7 +1115,7 @@ void LDAPProtocol::listDir( const KURL &_url )
         if ( (id2 = asyncSearch( usrc2 )) != -1 ) {
           while ( true ) {
             kdDebug(7125) << " next result " << endl;
-            ret2 = ldap_result( mLDAP, id2, 0, NULL, &msg2 );
+            ret2 = ldap_result( mLDAP, id2, 0, nullptr, &msg2 );
             if ( ret2 == -1 ) break;
             if ( ret2 == LDAP_RES_SEARCH_RESULT ) {
               ldap_msgfree( msg2 );

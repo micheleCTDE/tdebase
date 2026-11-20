@@ -169,7 +169,7 @@ void KCookiesPolicies::changePressed()
 bool KCookiesPolicies::handleDuplicate( const TQString& domain, int advice )
 {
   TQListViewItem* item = dlg->lvDomainPolicy->firstChild();
-  while ( item != 0 )
+  while (item)
   {
     if ( item->text(0) == domain )
     {
@@ -197,10 +197,10 @@ bool KCookiesPolicies::handleDuplicate( const TQString& domain, int advice )
 
 void KCookiesPolicies::deletePressed()
 {
-  TQListViewItem* nextItem = 0L;
+  TQListViewItem* nextItem = nullptr;
   TQListViewItem* item = dlg->lvDomainPolicy->firstChild ();
 
-  while (item != 0L)
+  while (item)
   {
     if (dlg->lvDomainPolicy->isSelected (item))
     {
@@ -268,7 +268,7 @@ void KCookiesPolicies::selectionChanged ()
 
   d_itemsSelected = 0;
 
-  while (item != 0L)
+  while (item)
   {
     if (dlg->lvDomainPolicy->isSelected (item))
       d_itemsSelected++;
@@ -405,7 +405,7 @@ void KCookiesPolicies::save()
   else
   {
     if (!DCOPRef("kded", "kcookiejar").send("reloadPolicy"))
-      KMessageBox::sorry(0, i18n("Unable to communicate with the cookie handler service.\n"
+      KMessageBox::sorry(nullptr, i18n("Unable to communicate with the cookie handler service.\n"
                                  "Any changes you made will not take effect until the service "
                                  "is restarted."));
   }

@@ -88,7 +88,7 @@ void SMBSlave::get( const KURL& kurl )
         if(buf)
         {
 	    bool isFirstPacket = true;
-            lasttime = starttime = time(NULL);
+            lasttime = starttime = time(nullptr);
             while(1)
             {
                 bytesread = smbc_read(filefd, buf, MAX_XFER_BUF_SIZE);

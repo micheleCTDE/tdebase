@@ -36,7 +36,7 @@ extern "C"
 }
 
 HTMLCreator::HTMLCreator()
-    : m_html(0)
+    : m_html(nullptr)
 {
 }
 

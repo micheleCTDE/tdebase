@@ -218,7 +218,7 @@ bool UserAgentDlg::handleDuplicate( const TQString& site,
                                         const TQString& alias )
 {
   TQListViewItem* item = dlg->lvDomainPolicyList->firstChild();
-  while ( item != 0 )
+  while (item)
   {
     if ( item->text(0) == site )
     {
@@ -292,11 +292,11 @@ void UserAgentDlg::changePressed()
 void UserAgentDlg::deletePressed()
 {
   TQListViewItem* item;
-  TQListViewItem* nextItem = 0;
+  TQListViewItem* nextItem = nullptr;
 
   item = dlg->lvDomainPolicyList->firstChild ();
 
-  while (item != 0L)
+  while (item)
   {
     if (dlg->lvDomainPolicyList->isSelected (item))
     {
@@ -368,7 +368,7 @@ void UserAgentDlg::selectionChanged ()
   d_itemsSelected = 0;
   item = dlg->lvDomainPolicyList->firstChild ();
 
-  while (item != 0L)
+  while (item)
   {
     if (dlg->lvDomainPolicyList->isSelected (item))
       d_itemsSelected++;

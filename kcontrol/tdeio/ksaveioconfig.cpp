@@ -36,10 +36,10 @@ public:
   TDEConfig* http_config;
 };
 
-static KSaveIOConfigPrivate *ksiocpref = 0;
+static KSaveIOConfigPrivate *ksiocpref = nullptr;
 static KStaticDeleter<KSaveIOConfigPrivate> ksiocp;
 
-KSaveIOConfigPrivate::KSaveIOConfigPrivate (): config(0), http_config(0)
+KSaveIOConfigPrivate::KSaveIOConfigPrivate (): config(nullptr), http_config(nullptr)
 {
   ksiocp.setObject (ksiocpref, this);
 }
@@ -49,7 +49,7 @@ KSaveIOConfigPrivate::~KSaveIOConfigPrivate ()
   delete config;
 }
 
-KSaveIOConfigPrivate* KSaveIOConfig::d = 0;
+KSaveIOConfigPrivate* KSaveIOConfig::d = nullptr;
 
 TDEConfig* KSaveIOConfig::config()
 {
@@ -76,7 +76,7 @@ TDEConfig* KSaveIOConfig::http_config()
 void KSaveIOConfig::reparseConfiguration ()
 {
   delete d->config;
-  d->config = 0;
+  d->config = nullptr;
 }
 
 void KSaveIOConfig::setReadTimeout( int _timeout )

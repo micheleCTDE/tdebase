@@ -50,7 +50,7 @@
 
 using namespace TDEIO;
 
-MANProtocol *MANProtocol::_self = 0;
+MANProtocol *MANProtocol::_self = nullptr;
 
 #define SGML2ROFF_DIRS "/usr/lib/sgml"
 
@@ -135,7 +135,7 @@ MANProtocol *MANProtocol::self() { return _self; }
 
 MANProtocol::~MANProtocol()
 {
-    _self = 0;
+    _self = nullptr;
 }
 
 void MANProtocol::parseWhatIs( TQMap<TQString, TQString> &i, TQTextStream &t, const TQString &mark )
@@ -325,7 +325,7 @@ TQStringList MANProtocol::findPages(const TQString &_section,
             const TQString man = TQString("man");
             const TQString sman = TQString("sman");
 
-            while ( (ep = ::readdir( dp )) != 0L ) {
+            while ( (ep = ::readdir( dp )) != nullptr ) {
                 const TQString file = TQFile::decodeName( ep->d_name );
                 TQString sect = TQString::null;
 
@@ -372,7 +372,7 @@ void MANProtocol::findManPagesInSection(const TQString &dir, const TQString &tit
 
     struct dirent *ep;
 
-    while ( (ep = ::readdir( dp )) != 0L ) {
+    while ( (ep = ::readdir( dp )) != nullptr ) {
         if ( ep->d_name[0] != '.' ) {
 
             TQString name = TQFile::decodeName( ep->d_name );
@@ -513,7 +513,7 @@ void MANProtocol::get(const KURL& url )
        scan_man_page(buf);
        delete [] buf;
 
-       output(0); // flush
+       output(nullptr); // flush
 
        m_outputBuffer.close();
        data(m_outputBuffer.buffer());
@@ -538,7 +538,7 @@ char *MANProtocol::readManPage(const char *_filename)
 {
     TQCString filename = _filename;
 
-    char *buf = NULL;
+    char *buf = nullptr;
 
     /* Determine type of man page file by checking its path. Determination by
      * MIME type with KMimeType doesn't work reliablely. E.g., Solaris 7:
@@ -603,7 +603,7 @@ char *MANProtocol::readManPage(const char *_filename)
             if ( !fd || !fd->open(IO_ReadOnly))
             {
                delete fd;
-               return 0;
+               return nullptr;
             }
             TQByteArray array(fd->readAll());
             kdDebug(7107) << "read " << array.size() << endl;
@@ -611,7 +611,7 @@ char *MANProtocol::readManPage(const char *_filename)
             delete fd;
 
             if (array.isEmpty())
-                return 0;
+                return nullptr;
 
             len = array.size();
             buf = new char[len + 4];
@@ -964,7 +964,7 @@ void MANProtocol::constructPath(TQStringList& constr_path, TQStringList constr_c
         "/usr/ncd/man",
         "/usr/newsprint/man",
 				TDE_MANDIR,
-        NULL };
+        nullptr };
 
 
     int i = 0;
@@ -1372,11 +1372,11 @@ void MANProtocol::showIndex(const TQString& section)
 	    end--;
 
 	if ( end < begin )
-	    manpage_end = 0;
+	    manpage_end = nullptr;
 	else
 	    manpage_end = end;
 
-	if (NULL == manpage_end)
+	if (!manpage_end)
 	{
 	    // no '.' ending ???
 	    // set the pointer past the end of the filename
@@ -1413,7 +1413,7 @@ void MANProtocol::showIndex(const TQString& section)
     // While printing avoid duplicate man page names
     //
 
-    struct man_index_t dummy_index = {0l,0l,0};
+    struct man_index_t dummy_index = {nullptr,nullptr,0};
     struct man_index_t *last_index = &dummy_index;
 
 #ifdef _USE_QSORT

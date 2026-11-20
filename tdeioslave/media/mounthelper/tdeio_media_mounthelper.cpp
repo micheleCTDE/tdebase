@@ -280,7 +280,7 @@ void MountHelper::error()
 			prettyErrorString = TQString("<qt>%1</qt>").arg(m_errorStr);
 		}
 	}
-	KMessageBox::error(0, prettyErrorString);
+	KMessageBox::error(nullptr, prettyErrorString);
 }
 
 void MountHelper::errorAndExit()
@@ -314,14 +314,14 @@ void MountHelper::slotCancel()
 
 static TDECmdLineOptions options[] =
 {
-	{ "m", I18N_NOOP("Mount given URL"), 0 },
-	{ "u", I18N_NOOP("Unmount given URL"), 0 },
-	{ "k", I18N_NOOP("Unlock given URL"), 0 },
-	{ "l", I18N_NOOP("Lock given URL"), 0 },
-	{ "e", I18N_NOOP("Eject given URL"), 0},
-	{ "s", I18N_NOOP("Safely remove (unmount and eject) given URL"), 0},
-	{ "f", I18N_NOOP("Open real medium folder"), 0},
-	{"!+URL", I18N_NOOP("media:/URL to mount/unmount/unlock/lock/eject/remove"), 0 },
+	{ "m", I18N_NOOP("Mount given URL"), nullptr },
+	{ "u", I18N_NOOP("Unmount given URL"), nullptr },
+	{ "k", I18N_NOOP("Unlock given URL"), nullptr },
+	{ "l", I18N_NOOP("Lock given URL"), nullptr },
+	{ "e", I18N_NOOP("Eject given URL"), nullptr},
+	{ "s", I18N_NOOP("Safely remove (unmount and eject) given URL"), nullptr},
+	{ "f", I18N_NOOP("Open real medium folder"), nullptr},
+	{"!+URL", I18N_NOOP("media:/URL to mount/unmount/unlock/lock/eject/remove"), nullptr },
 	TDECmdLineLastOption
 };
 

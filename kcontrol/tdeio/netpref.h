@@ -17,7 +17,7 @@ class KIOPreferences : public TDECModule
     TQ_OBJECT
 
 public:
-    KIOPreferences( TQWidget* parent = 0);
+    KIOPreferences( TQWidget* parent = nullptr);
     ~KIOPreferences();
 
     void load();

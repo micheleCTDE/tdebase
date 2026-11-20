@@ -88,7 +88,7 @@ bool Program::start()
       //0.2 sec
       tv.tv_sec=0;
       tv.tv_usec=1000*200;
-      int result=::select(notificationPipe[0]+1,&notifSet,0,0,&tv);
+      int result=::select(notificationPipe[0]+1,&notifSet,nullptr,nullptr,&tv);
 /*      if (result<1)
       {
          kdDebug(7101)<<"**** waiting for notification: failed "<<result<<endl;
@@ -141,7 +141,7 @@ bool Program::start()
          strcpy(arglist[c], (*it).latin1());
          c++;
       }
-      arglist[mArgs.count()]=0;
+      arglist[mArgs.count()]=nullptr;
       //make parsing easier
       putenv(strdup("LANG=C"));
       execvp(arglist[0], arglist);
@@ -181,7 +181,7 @@ int Program::select(int secs, int usecs, bool& stdoutReceived, bool& stderrRecei
    if (stdinFD()>maxFD) maxFD=stdinFD();*/
    maxFD++;
 
-   int result=::select(maxFD,&readFDs,/*&writeFDs*/0,0,&tv);
+   int result=::select(maxFD,&readFDs,/*&writeFDs*/nullptr,nullptr,&tv);
    if (result>0)
    {
       stdoutReceived=FD_ISSET(stdoutFD(),&readFDs);

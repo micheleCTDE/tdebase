@@ -36,7 +36,7 @@ class UserAgentDlg : public TDECModule
   TQ_OBJECT
 
 public:
-  UserAgentDlg ( TQWidget * parent = 0) ;
+  UserAgentDlg ( TQWidget * parent = nullptr) ;
   ~UserAgentDlg();
 
   virtual void load();

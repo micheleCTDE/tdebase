@@ -327,7 +327,7 @@ void SMBSlave::listDir( const KURL& kurl )
    m_current_url = kurl;
 
    int                 dirfd;
-   struct smbc_dirent  *dirp = NULL;
+   struct smbc_dirent  *dirp = nullptr;
    UDSEntry    udsentry;
    UDSAtom     atom;
 
@@ -338,7 +338,7 @@ void SMBSlave::listDir( const KURL& kurl )
        do {
            kdDebug(TDEIO_SMB) << "smbc_readdir " << endl;
            dirp = smbc_readdir(dirfd);
-           if(dirp == 0)
+           if(!dirp)
                break;
 
            // Set name

@@ -30,7 +30,7 @@ class LanBrowser : public TDECModule
 {
    TQ_OBJECT
    public:
-      LanBrowser(TQWidget *parent=0);
+      LanBrowser(TQWidget *parent=nullptr);
       virtual void load();
       virtual void save();
 

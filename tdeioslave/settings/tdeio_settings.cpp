@@ -80,7 +80,7 @@ static void createFileEntry(TDEIO::UDSEntry& entry, const TQString& name, const 
 	addAtom(entry, TDEIO::UDS_SIZE, 0);
 	addAtom(entry, TDEIO::UDS_LOCAL_PATH, 0, localPath);
 	addAtom(entry, TDEIO::UDS_CREATION_TIME, 1);
-	addAtom(entry, TDEIO::UDS_MODIFICATION_TIME, time(0));
+	addAtom(entry, TDEIO::UDS_MODIFICATION_TIME, time(nullptr));
 	addAtom(entry, TDEIO::UDS_ICON_NAME, 0, iconName);
 }
 
@@ -132,7 +132,7 @@ KServiceGroup::Ptr SettingsProtocol::findGroup(const TQString &relPath)
 	while (!rest.isEmpty()) {
 		KServiceGroup::Ptr tmp = KServiceGroup::group(alreadyFound);
 		if (!tmp || !tmp->isValid())
-			return 0;
+			return nullptr;
 
 		KServiceGroup::List list = tmp->entries(true, true);
 		KServiceGroup::List::ConstIterator it = list.begin();
@@ -157,7 +157,7 @@ KServiceGroup::Ptr SettingsProtocol::findGroup(const TQString &relPath)
 		if (!found) {
 			kdDebug() << "Group with caption " << rest.front() << " not found within "
 				  << alreadyFound << endl;
-			return 0;
+			return nullptr;
 		}
 
 	}

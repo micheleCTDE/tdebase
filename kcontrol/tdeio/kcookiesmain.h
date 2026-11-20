@@ -17,7 +17,7 @@ class KCookiesMain : public TDECModule
 {
     TQ_OBJECT
 public:
-    KCookiesMain(TQWidget *parent = 0L);
+    KCookiesMain(TQWidget *parent = nullptr);
     ~KCookiesMain();
 
     KCookiesPolicies* policyDlg() { return policies; }

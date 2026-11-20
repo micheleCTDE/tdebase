@@ -32,7 +32,7 @@ class ServiceConfigDialog : public KDialogBase
 public:
 	ServiceConfigDialog(NotifierServiceAction *action,
 	                    const TQStringList &mimetypesList,
-	                    TQWidget* parent = 0, const char* name = 0);
+	                    TQWidget* parent = nullptr, const char* name = nullptr);
 	
 public slots:
 	void slotOk();

@@ -75,9 +75,9 @@ void MediaManager::loadBackends()
         delete b;
     }
 
-    mp_removableBackend = 0L;
-    m_tdebackend = 0L;
-    m_fstabbackend = 0L;
+    mp_removableBackend = nullptr;
+    m_tdebackend = nullptr;
+    m_fstabbackend = nullptr;
 
 #ifdef COMPILE_TDEHARDWAREBACKEND
     if ( MediaManagerSettings::self()->tdeHardwareBackendEnabled() )

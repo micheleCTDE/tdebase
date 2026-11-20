@@ -623,7 +623,7 @@ static CSTRDEF standardchar[] = {
 /* static char eqndelimopen=0, eqndelimclose=0; */
 static char escapesym='\\', nobreaksym='\'', controlsym='.', fieldsym=0, padsym=0;
 
-static char *buffer=NULL;
+static char *buffer=nullptr;
 static int buffpos=0, buffmax=0;
 static bool scaninbuff=false;
 static int itemdepth=0;
@@ -674,7 +674,7 @@ static const char *includedirs[] = {
     "/usr/X11R6/include",
     "/usr/openwin/include",
     "/usr/include/g++",
-    0
+    nullptr
 };
 
 static bool ignore_links=false;
@@ -716,7 +716,7 @@ static void add_links(char *c)
     idtest[3]=strstr(c,"ftp.");
     idtest[4]=strchr(c+1,'(');
     idtest[5]=strstr(c+1,".h&gt;");
-    for (i=0; i<numtests; ++i) nr += (idtest[i]!=NULL);
+    for (i=0; i<numtests; ++i) nr += (idtest[i]!=nullptr);
     while (nr) {
 	j=-1;
 	for (i=0; i<numtests; i++)
@@ -771,7 +771,7 @@ static void add_links(char *c)
 	    /* check section */
 	    g=strchr(f,')');
             // The character before f must alphanumeric, the end of a HTML tag or the end of a &nbsp;
-            if (g!=NULL && f>c && (g-f)<12 && (isalnum(f[-1]) || f[-1]=='>' || ( f[-1] == ';' ) ) &&
+            if (g && f>c && (g-f)<12 && (isalnum(f[-1]) || f[-1]=='>' || ( f[-1] == ';' ) ) &&
 		isdigit(f[1]) && f[1]!='0' && ((g-f)<=2 || isalpha(f[2])))
 	    {
 		ok = true;
@@ -940,7 +940,7 @@ static void add_links(char *c)
 	if (idtest[3] && idtest[3]<c) idtest[3]=strstr(c,"ftp.");
 	if (idtest[4] && idtest[4]<=c) idtest[4]=strchr(c+1,'(');
 	if (idtest[5] && idtest[5]<=c) idtest[5]=strstr(c+1,".h&gt;");
-        for (i=0; i<numtests; i++) nr += (idtest[i]!=NULL);
+        for (i=0; i<numtests; i++) nr += (idtest[i]!=nullptr);
     }
     output_real(c);
 }
@@ -1852,7 +1852,7 @@ public:
 
     void init() {
         delete [] contents;
-        contents = 0;
+        contents = nullptr;
         size = 0;
         align = 0;
         valign = 0;
@@ -1892,7 +1892,7 @@ public:
     TABLEROW() {
         test = new char;
         items.setAutoDelete(true);
-        prev = 0; next = 0;
+        prev = nullptr; next = nullptr;
     }
     ~TABLEROW() {
         delete test;
@@ -1917,7 +1917,7 @@ private:
     TQPtrList<TABLEITEM> items;
 };
 
-TABLEITEM::TABLEITEM(TABLEROW *row) : contents(0), _parent(row) {
+TABLEITEM::TABLEITEM(TABLEROW *row) : contents(nullptr), _parent(row) {
      init();
      _parent->addItem(this);
 }
@@ -1935,7 +1935,7 @@ TABLEROW *TABLEROW::copyLayout() const {
 
 static const char *tableopt[]= { "center", "expand", "box", "allbox",
                                  "doublebox", "tab", "linesize",
-                                 "delim", NULL };
+                                 "delim", nullptr };
 static int tableoptl[] = { 6,6,3,6,9,3,8,5,0};
 
 
@@ -2016,7 +2016,7 @@ static char *scan_format(char *c, TABLEROW **result, int *maxcol)
 	    currow->next=new TABLEROW();
 	    currow->next->prev=currow;
 	    currow=currow->next;
-	    currow->next=NULL;
+	    currow->next=nullptr;
 	    curfield=new TABLEITEM(currow);
 	    c++;
 	    break;
@@ -2064,7 +2064,7 @@ static char *scan_table(char *c)
     TQCString oldfont;
     int oldsize,oldfillout;
     char itemsep='\t';
-    TABLEROW *layout=NULL, *currow;
+    TABLEROW *layout=nullptr, *currow;
     int curfield = -1;
     while (*c++!='\n');
     h=c;
@@ -2120,7 +2120,7 @@ static char *scan_table(char *c)
 		    currow->prev=currow->prev->next;
 		} else {
 		    currow->prev=layout=new TABLEROW();
-		    currow->prev->prev=NULL;
+		    currow->prev->prev=nullptr;
 		    currow->prev->next=currow;
 		}
 		TABLEITEM *newitem = new TABLEITEM(currow->prev);
@@ -2144,7 +2144,7 @@ static char *scan_table(char *c)
 	    c=strstr(h,"\nT}");
 	    c++;
 	    *c='\0';
-	    g=NULL;
+	    g=nullptr;
 	    scan_troff(h,0,&g);
 	    scan_troff(itemreset, 0, &g);
 	    *c='T';
@@ -2164,7 +2164,7 @@ static char *scan_table(char *c)
 	    while (*c++!='\n');
 	    hr=currow;
 	    currow=currow->prev;
-	    hr->prev=NULL;
+	    hr->prev=nullptr;
 	    c=scan_format(c,&hr, &i);
 	    hr->prev=currow;
 	    currow->next=hr;
@@ -2175,10 +2175,10 @@ static char *scan_table(char *c)
 	    finished=1;
 	    while (*c++!='\n');
 	    if (currow->prev)
-		currow->prev->next=NULL;
-	    currow->prev=NULL;
+		currow->prev->next=nullptr;
+	    currow->prev=nullptr;
             clear_table(currow);
-            currow = 0;
+            currow = nullptr;
         } else if (*c=='.' && c[-1]=='\n' && !isdigit(c[1])) {
 	    /* skip troff request inside table (usually only .sp ) */
 	    while (*c++!='\n');
@@ -2196,7 +2196,7 @@ static char *scan_table(char *c)
 		}
 		h=h+3;
 	    } else {
-		g=NULL;
+		g=nullptr;
 		h=scan_troff(h,1,&g);
 		scan_troff(itemreset,0, &g);
 		if (currow->has(curfield)) {
@@ -2348,8 +2348,8 @@ static char *scan_expression( char *c, int *result, const unsigned int numLoop )
 	/* ?string1?string2?
 	** test if string1 equals string2.
 	*/
-	char *st1=NULL, *st2=NULL, *h;
-	char *tcmp=NULL;
+	char *st1=nullptr, *st2=nullptr, *h;
+	char *tcmp=nullptr;
 	char sep;
 	sep=*c;
 	if (sep=='\\') {
@@ -2598,7 +2598,7 @@ static const char *abbrev_list[] = {
     "4ASSY", "Sun-4 Assembly Language Reference",
     "SARCH", "<FONT SIZE=\"-1\">SPARC</FONT> Architecture Manual",
     "KR", "The C Programming Language",
-    NULL, NULL };
+    nullptr, nullptr };
 
 static const char *lookup_abbrev(char *c)
 {
@@ -2730,8 +2730,8 @@ static const char *section_list[] = {
     "L", "Local Commands",
 #endif
     // The defaults
-    NULL, "Misc. Reference Manual Pages",
-    NULL, NULL
+    nullptr, "Misc. Reference Manual Pages",
+    nullptr, nullptr
 };
 
 static const char *section_name(char *c)
@@ -2806,9 +2806,9 @@ static void request_while( char*& c, int j, bool mdoc )
                 break;
             }
             if ( mdoc )
-                scan_troff_mandoc( help, false, 0 );
+                scan_troff_mandoc( help, false, nullptr );
             else
-                scan_troff( help, false, 0 );
+                scan_troff( help, false, nullptr );
         }
         delete[] liveloop;
     }
@@ -2837,7 +2837,7 @@ static void request_mixed_fonts( char*& c, int j, const char* font1, const char*
         }
         wordlist[i][-1]=' ';
         out_html( set_font( (i&1) ? font2 : font1 ) );
-        scan_troff(wordlist[i],1,NULL);
+        scan_troff(wordlist[i],1,nullptr);
     }
     out_html(set_font("R"));
     if (mode)
@@ -3029,7 +3029,7 @@ static int get_request(char *req, int len)
         "Cd", "Cm", "Ic", "Ms", "Or", "Sy", "Dv", "Ev", "Fr", "Li", "No", "Ns",
         "Tn", "nN", "%A", "%D", "%N", "%O", "%P", "%Q", "%V", "%B", "%J", "%R",
         "%T", "An", "Aq", "Bq", "Qq", "UR", "UE", "UN", "troff", "nroff", "als",
-        "rr", "rnn", "aln", "shift", "while", "do", "Dx", 0 };
+        "rr", "rnn", "aln", "shift", "while", "do", "Dx", nullptr };
     int r = 0;
     while (requests[r] && tqstrncmp(req, requests[r], len)) r++;
     return requests[r] ? r : REQ_UNKNOWN;
@@ -3047,7 +3047,7 @@ static char* process_quote(char* c, int j, const char* open, const char* close)
     c+=j;
     if (*c=='\n') c++; // ### TODO: why? Quote requests cannot be empty!
     out_html(open);
-    c=scan_troff_mandoc(c,1,0);
+    c=scan_troff_mandoc(c,1,nullptr);
     out_html(close);
     out_html(NEWLINE);
     if (fillout)
@@ -3117,7 +3117,7 @@ static char *scan_request(char *c)
 
     int i=0;
     bool mode=false;
-    char *h=0;
+    char *h=nullptr;
     char *wordlist[max_wordlist];
     int words;
     char *sl;
@@ -3159,7 +3159,7 @@ static char *scan_request(char *c)
             for (i=1;i<words; i++) wordlist[i][-1]='\0';
             for (i=0; i<words; i++)
             {
-                char *h=NULL;
+                char *h=nullptr;
                 if (mandoc_command)
                     scan_troff_mandoc(wordlist[i],1,&h);
                 else
@@ -3167,7 +3167,7 @@ static char *scan_request(char *c)
                 wordlist[i] = tqstrdup(h);
                 delete [] h;
             }
-            for ( i=words; i<max_wordlist; i++ ) wordlist[i]=NULL;
+            for ( i=words; i<max_wordlist; i++ ) wordlist[i]=nullptr;
             if ( !(*it).m_output.isEmpty() )
             {
                 //kdDebug(7107) << "Macro content is: " << endl << (*it).m_output << endl;
@@ -3185,9 +3185,9 @@ static char *scan_request(char *c)
                 }
                 const int onff=newline_for_fun;
                 if (mandoc_command)
-                    scan_troff_mandoc( work + 1, 0, NULL );
+                    scan_troff_mandoc( work + 1, 0, nullptr );
                 else
-                    scan_troff( work + 1, 0, NULL);
+                    scan_troff( work + 1, 0, nullptr);
                 delete[] work;
                 newline_for_fun=onff;
                 s_argumentList = oldArgumentList;
@@ -3214,13 +3214,13 @@ static char *scan_request(char *c)
                     }
                     // ### TODO find a way to display it to the user
                     kdDebug(7107) << "Aborting: .ab " << (c+j) << endl;
-                    return 0;
+                    return nullptr;
                     break;
                 }
         	case REQ_An: // mdoc(7) "Author Name"
                 {
                     c+=j;
-                    c=scan_troff_mandoc(c,1,0);
+                    c=scan_troff_mandoc(c,1,nullptr);
                     break;
                 }
                 case REQ_di: // groff(7) "end current DIversion"
@@ -3238,7 +3238,7 @@ static char *scan_request(char *c)
                     h=c;
                     while (*c && tqstrncmp(c,".di",3)) while (*c && *c++!='\n');
                     *c='\0';
-                    char* result=0;
+                    char* result=nullptr;
                     scan_troff(h,0,&result);
                     TQMap<TQCString,StringDefinition>::iterator it=s_stringDefinitionMap.find(name);
                     if (it==s_stringDefinitionMap.end())
@@ -3273,7 +3273,7 @@ static char *scan_request(char *c)
                     if (*c && *c=='"') c++;
                     single_escape=true;
                     curpos=0;
-                    char* result=0;
+                    char* result=nullptr;
                     c=scan_troff(c,1,&result);
                     TQMap<TQCString,StringDefinition>::iterator it=s_stringDefinitionMap.find(name);
                     if (it==s_stringDefinitionMap.end())
@@ -3355,7 +3355,7 @@ static char *scan_request(char *c)
                         out_html("<CENTER>\n");
                         while (i && *c)
                         {
-                            char *line=NULL;
+                            char *line=nullptr;
                             c=scan_troff(c,1, &line);
                             if (line && tqstrncmp(line, "<BR>", 4))
                             {
@@ -3388,7 +3388,7 @@ static char *scan_request(char *c)
                 }
                 case REQ_ex: // groff(7) "EXit"
                 {
-                    return 0;
+                    return nullptr;
                     break;
                 }
                 case REQ_fc: // groff(7) "set Field and pad Character"
@@ -3441,7 +3441,7 @@ static char *scan_request(char *c)
                     {
                         c=c+j;
                         c[-1]='\n';
-                        c=scan_troff(c,1,NULL);
+                        c=scan_troff(c,1,nullptr);
                     }
                     else
                         c=skip_till_newline(c+j);
@@ -3469,7 +3469,7 @@ static char *scan_request(char *c)
                     {
                         *c='\n';
                         c++;
-                        c=scan_troff(c,1,NULL);
+                        c=scan_troff(c,1,nullptr);
                     }
                     else
                         c=skip_till_newline(c);
@@ -3547,7 +3547,7 @@ static char *scan_request(char *c)
                 case REQ_so: // groff(7) "Include SOurce file"
                 {
                     char *buf;
-                    char *name=NULL;
+                    char *name=nullptr;
                     curpos=0;
                     c=c+j;
                     if (*c=='/')
@@ -3577,7 +3577,7 @@ static char *scan_request(char *c)
                         out_html("</BLOCKQUOTE>\n");
                     }
                     else
-                        scan_troff(buf+1,0,NULL);
+                        scan_troff(buf+1,0,nullptr);
                     delete [] buf;
                     delete [] name;
     
@@ -3631,10 +3631,10 @@ static char *scan_request(char *c)
                 {
                     /* parse one line in a certain font */
                     out_html( set_font( mode?"B":"I" ) );
-                    fill_words(c, wordlist, &words, false, 0);
+                    fill_words(c, wordlist, &words, false, nullptr);
                     c=c+j;
                     if (*c=='\n') c++;
-                    c=scan_troff(c, 1, NULL);
+                    c=scan_troff(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html(NEWLINE);
                     if (fillout)
@@ -3657,7 +3657,7 @@ static char *scan_request(char *c)
                             out_html( set_font ( "R" ) );
                         else
                             out_html( set_font ( "B" ) );
-                        scan_troff(wordlist[i],1,NULL);
+                        scan_troff(wordlist[i],1,nullptr);
                         out_html(" ");
                     }
                     // In the mdoc synopsis, there are automatical line breaks (### TODO: before or after?)
@@ -3688,7 +3688,7 @@ static char *scan_request(char *c)
                                 out_html( set_font( "I" ) );
                             else
                                 out_html( set_font( "B" ) );
-                            scan_troff(wordlist[i],1,NULL);
+                            scan_troff(wordlist[i],1,nullptr);
                             out_html( set_font( "R" ) );
                             if (i==0)
                             {
@@ -3716,7 +3716,7 @@ static char *scan_request(char *c)
                     if (*c=='\n') c++;
                     char *eol=strchr(c,'\n');
                     char *semicolon=strchr(c,';');
-                    if ((semicolon!=0) && (semicolon<eol)) *semicolon=' ';
+                    if (semicolon && semicolon < eol) *semicolon=' ';
         
                     sl=fill_words(c, wordlist, &words, true, &c);
                     // Normally a .Fo has only one parameter
@@ -3724,7 +3724,7 @@ static char *scan_request(char *c)
                     {
                         wordlist[i][-1]=' ';
                         out_html(set_font(font[i&1]));
-                        scan_troff(wordlist[i],1,NULL);
+                        scan_troff(wordlist[i],1,nullptr);
                         if (i==0)
                         {
                             out_html(" (");
@@ -3782,7 +3782,7 @@ static char *scan_request(char *c)
                     for (i=0; i<words; i++)
                     {
                         wordlist[i][-1]=' ';
-                        scan_troff(wordlist[i],1,NULL);
+                        scan_troff(wordlist[i],1,nullptr);
                     }
                     out_html(set_font("R"));
                     if (!fillout)
@@ -3855,7 +3855,7 @@ static char *scan_request(char *c)
                     }
                     out_html("<DT>");
                     if (words)
-                        scan_troff(wordlist[0], 1,NULL);
+                        scan_troff(wordlist[0], 1,nullptr);
                     out_html("<DD>");
                     curpos=0;
                     break;
@@ -3880,7 +3880,7 @@ static char *scan_request(char *c)
                             // We have a comment, so skip the line
                             c=skip_till_newline(c);
                         }
-                        c=scan_troff(c,1,NULL);
+                        c=scan_troff(c,1,nullptr);
                         out_html("<DD>");
                     }
                     curpos=0;
@@ -3932,7 +3932,7 @@ static char *scan_request(char *c)
                 case REQ_Rs: // mdoc(7) "Relative margin Start"
                 case REQ_RS: // man(7) "Relative margin Start"
                 {
-                    sl=fill_words(c+j, wordlist, &words, true, 0);
+                    sl=fill_words(c+j, wordlist, &words, true, nullptr);
                     j=1;
                     if (words>0) scan_expression(wordlist[0], &j);
                     if (j>=0)
@@ -3963,7 +3963,7 @@ static char *scan_request(char *c)
                     out_html(set_font("B"));
                     out_html("<small>");
                     trans_char(c,'"','\a'); // ### VERIFY
-                    c=scan_troff(c+j, 1, NULL);
+                    c=scan_troff(c+j, 1, nullptr);
                     out_html("</small>");
                     out_html(set_font("R"));
                     break;
@@ -3974,7 +3974,7 @@ static char *scan_request(char *c)
                     if (*c=='\n') c++;
                     out_html("<small>");
                     trans_char(c,'"','\a'); // ### VERIFY
-                    c=scan_troff(c,1,NULL);
+                    c=scan_troff(c,1,nullptr);
                     out_html("</small>");
                     break;
                 }
@@ -4015,7 +4015,7 @@ static char *scan_request(char *c)
                     else
                         out_html("\n<H2>");
                     mandoc_synopsis = tqstrncmp(c, "SYNOPSIS", 8) == 0;
-                    c = mandoc_command ? scan_troff_mandoc(c,1,NULL) : scan_troff(c,1,NULL);
+                    c = mandoc_command ? scan_troff_mandoc(c,1,nullptr) : scan_troff(c,1,nullptr);
                     if (mode)
                         out_html("</H3>\n");
                     else
@@ -4033,7 +4033,7 @@ static char *scan_request(char *c)
                     trans_char(c,'"','\a');
                     c=c+j;
                     if (*c=='\n') c++;
-                    c=scan_troff(c, 1, NULL);
+                    c=scan_troff(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html(NEWLINE);
                     if (fillout)
@@ -4078,7 +4078,7 @@ static char *scan_request(char *c)
                             out_html("\">\n");
 #endif
                             out_html("<TITLE>");
-                                out_html(scan_troff(wordlist[0], 0, NULL));
+                                out_html(scan_troff(wordlist[0], 0, nullptr));
                             out_html( " Manpage</TITLE>\n");
                             out_html( "<link rel=\"stylesheet\" href=\"");
                             out_html(htmlPath);
@@ -4106,22 +4106,22 @@ static char *scan_request(char *c)
                             out_html("/top-left.png\" style=\"margin: 0pt\" alt=\"Top left\">\n");
                             out_html("</div>\n");
                             out_html("<div style=\"position: absolute; top: 25pt; right: 100pt; text-align: right; font-size: xx-large; font-weight: bold; text-shadow: #fff 0pt 0pt 5pt; color: #444\">\n");
-                            out_html( scan_troff(wordlist[0], 0, NULL ) );
+                            out_html( scan_troff(wordlist[0], 0, nullptr ) );
                             out_html("</div>\n");
                             out_html("</div>\n");
                             out_html("<div style=\"margin-left: 5em; margin-right: 5em;\">\n");
                             out_html("<h1>" );
-                                out_html( scan_troff(wordlist[0], 0, NULL ) );
+                                out_html( scan_troff(wordlist[0], 0, nullptr ) );
                             out_html( "</h1>\n" );
                             if (words>1)
                             {
                                 out_html("Section: " );
                                 if (!mandoc_command && words>4)
-                                    out_html(scan_troff(wordlist[4], 0, NULL) );
+                                    out_html(scan_troff(wordlist[4], 0, nullptr) );
                                 else
                                     out_html(section_name(wordlist[1]));
                                 out_html(" (");
-                                out_html(scan_troff(wordlist[1], 0, NULL));
+                                out_html(scan_troff(wordlist[1], 0, nullptr));
                                 out_html(")\n");
                             }
                             else
@@ -4411,12 +4411,12 @@ static char *scan_request(char *c)
                         {
                             /* Don't allow embedded comms after a newline */
                             c++;
-                            c=scan_troff(c,1,NULL);
+                            c=scan_troff(c,1,nullptr);
                         }
                         else
                         {
                             /* Do allow embedded comms on the same line. */
-                            c=scan_troff_mandoc(c,1,NULL);
+                            c=scan_troff_mandoc(c,1,nullptr);
                         }
                         out_html(set_font("R"));
                         out_html(NEWLINE);
@@ -4425,7 +4425,7 @@ static char *scan_request(char *c)
                     else if (dl_set[itemdepth] & (BL_BULLET_LIST | BL_ENUM_LIST))
                     {
                         out_html("<LI>");
-                        c=scan_troff_mandoc(c,1,NULL);
+                        c=scan_troff_mandoc(c,1,nullptr);
                         out_html(NEWLINE);
                     }
                     if (fillout)
@@ -4442,7 +4442,7 @@ static char *scan_request(char *c)
                     trans_char(c,'"','\a');
                     c=c+j;
                     if (*c=='\n') c++;
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(NEWLINE);
                     if (fillout)
                         curpos++;
@@ -4494,9 +4494,9 @@ static char *scan_request(char *c)
                     else if (request==REQ_Dx)
                         out_html("DragonFly ");
                     if (parsable)
-                        c=scan_troff_mandoc(c,1,0);
+                        c=scan_troff_mandoc(c,1,nullptr);
                     else
-                        c=scan_troff(c,1,0);
+                        c=scan_troff(c,1,nullptr);
                     if (fillout)
                         curpos++;
                     else
@@ -4509,7 +4509,7 @@ static char *scan_request(char *c)
                     out_html(NEWLINE);
                     out_html("<BLOCKQUOTE>");
                     if (*c=='\n') c++;
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html("</BLOCKQUOTE>");
                     if (fillout)
                         curpos++;
@@ -4632,7 +4632,7 @@ static char *scan_request(char *c)
                     }
                     *bufptr = '\n';
                     bufptr[1] = 0;
-                    scan_troff_mandoc(buff, 1, NULL);
+                    scan_troff_mandoc(buff, 1, nullptr);
                     out_html(NEWLINE);
                     if (fillout)
                         curpos++;
@@ -4656,14 +4656,14 @@ static char *scan_request(char *c)
                         {
                             if (ispunct(wordlist[i][0]) && wordlist[i][0]!='-')
                             {
-                                scan_troff_mandoc(wordlist[i], 1, NULL);
+                                scan_troff_mandoc(wordlist[i], 1, nullptr);
                             }
                             else
                             {
                                 if (i>0)
                                     out_html(" "); // Put a space between flags
                                 out_html("-");
-                                scan_troff_mandoc(wordlist[i], 1, NULL);
+                                scan_troff_mandoc(wordlist[i], 1, nullptr);
                             }
                         }
                     }
@@ -4681,7 +4681,7 @@ static char *scan_request(char *c)
                     trans_char(c,'"','\a');
                     c=c+j;
                     if (*c=='\n') c++;
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(NEWLINE);
                     if (fillout)
                         curpos++;
@@ -4726,7 +4726,7 @@ static char *scan_request(char *c)
                     if (*c=='\n') c++;
                     out_html(set_font("R"));
                     out_html("[");
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html("]");
                     out_html(NEWLINE);
@@ -4743,7 +4743,7 @@ static char *scan_request(char *c)
                     if (*c=='\n') c++;
                     out_html(set_font("R"));
                     out_html("[");
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     if (fillout)
                         curpos++;
                     else
@@ -4754,7 +4754,7 @@ static char *scan_request(char *c)
                 {
                     trans_char(c,'"','\a');
                     c=c+j;
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html("]");
                     if (fillout)
@@ -4785,7 +4785,7 @@ static char *scan_request(char *c)
                      */
                     if (*sp) *sp = '\n';
                     out_html("`");	/* Quote the text */
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html("'");
                     out_html(NEWLINE);
                     if (fillout)
@@ -4806,7 +4806,7 @@ static char *scan_request(char *c)
                         out_html("file ...");
                     }
                     else
-                        c=scan_troff_mandoc(c, 1, NULL);
+                        c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html(NEWLINE);
                     if (fillout)
@@ -4821,7 +4821,7 @@ static char *scan_request(char *c)
                     trans_char(c,'"','\a');
                     c+=j;
                     if (*c=='\n') c++;
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html("</em>");
                     out_html(NEWLINE);
                     if (fillout)
@@ -4839,7 +4839,7 @@ static char *scan_request(char *c)
                     trans_char(c,'"','\a');
                     c=c+j;
                     if (*c=='\n') c++;
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html(NEWLINE);
                     if (fillout)
@@ -4854,7 +4854,7 @@ static char *scan_request(char *c)
                     c=c+j;
                     if (*c=='\n') c++;
                     out_html(" - ");
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(NEWLINE);
                     if (fillout)
                         curpos++;
@@ -4897,7 +4897,7 @@ static char *scan_request(char *c)
                     if ((tolower(*c) >= 'a' && tolower(*c) <= 'z' ) || (*c >= '0' && *c <= '9'))
                     {
                         // alphanumeric argument
-                        c=scan_troff_mandoc(c, 1, NULL);
+                        c=scan_troff_mandoc(c, 1, nullptr);
                         out_html(set_font("R"));
                         out_html(NEWLINE);
                     }
@@ -4929,7 +4929,7 @@ static char *scan_request(char *c)
                     trans_char(c,'"','\a');
                     c=c+j;
                     if (*c=='\n') c++;
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html(NEWLINE);
                     if (fillout)
@@ -4952,7 +4952,7 @@ static char *scan_request(char *c)
                     c=c+j;
                     if (*c=='\n') c++;
                     out_html(set_font("B"));
-                    c=scan_troff_mandoc(c, 1, NULL);
+                    c=scan_troff_mandoc(c, 1, nullptr);
                     out_html(set_font("R"));
                     out_html(NEWLINE);
                     if (fillout)
@@ -4971,7 +4971,7 @@ static char *scan_request(char *c)
                 {
                     c=c+j;
                     if (*c=='\n') c++;
-                    c=scan_troff(c, 1, NULL); /* Don't allow embedded mandoc coms */
+                    c=scan_troff(c, 1, nullptr); /* Don't allow embedded mandoc coms */
                     if (fillout)
                         curpos++;
                     else
@@ -4986,7 +4986,7 @@ static char *scan_request(char *c)
                     c=c+j;
                     out_html(set_font("I"));
                     if (*c=='\n') c++;
-                    c=scan_troff(c, 1, NULL); /* Don't allow embedded mandoc coms */
+                    c=scan_troff(c, 1, nullptr); /* Don't allow embedded mandoc coms */
                     out_html(set_font("R"));
                     if (fillout)
                         curpos++;
@@ -5011,7 +5011,7 @@ static char *scan_request(char *c)
                     {
                         // We cannot find the URL, assume :
                         ur_ignore=true;
-                        h=0;
+                        h=nullptr;
                     }
                     if (!ur_ignore && words>0)
                     {
@@ -5256,7 +5256,7 @@ static char *scan_request(char *c)
                         trans_char(c,'"','\a');
                         if (*c=='\n') c++;
                         out_html(set_font("R"));
-                        c=scan_troff(c, 1, NULL);
+                        c=scan_troff(c, 1, nullptr);
                         out_html(NEWLINE);
                         if (fillout)
                             curpos++;
@@ -5536,7 +5536,7 @@ void scan_man_page(const char *man_page)
 
     kdDebug(7107) << "Parse man page" << endl;
 
-    scan_troff(buf+1,0,NULL);
+    scan_troff(buf+1,0,nullptr);
 
     kdDebug(7107) << "Man page parsed!" << endl;
 
@@ -5588,7 +5588,7 @@ void scan_man_page(const char *man_page)
 
     // reinit static variables for reuse
     delete [] buffer;
-    buffer = 0;
+    buffer = nullptr;
 
     escapesym='\\';
     nobreaksym='\'';
@@ -5620,18 +5620,18 @@ void output_real(const char *insert)
 char *read_man_page(const char *filename)
 {
     int man_pipe = 0;
-    char *man_buf = NULL;
+    char *man_buf = nullptr;
+    FILE *man_stream = nullptr;
 
-    FILE *man_stream = NULL;
     struct stat stbuf;
     size_t buf_size;
     if (stat(filename, &stbuf) == -1) {
         std::cerr << "read_man_page: can't find " << filename << endl;
-        return NULL;
+        return nullptr;
     }
     if (!S_ISREG(stbuf.st_mode)) {
         std::cerr << "read_man_page: no file " << filename << endl;
-        return NULL;
+        return nullptr;
     }
     buf_size = stbuf.st_size;
     man_buf = stralloc(buf_size+5);
@@ -5644,7 +5644,7 @@ char *read_man_page(const char *filename)
             man_buf[buf_size + 1] = man_buf[buf_size + 2] = '\0';
         }
         else {
-            man_buf = NULL;
+            man_buf = nullptr;
         }
         fclose(man_stream);
     }
@@ -5668,7 +5668,7 @@ int main(int argc, char **argv)
     } else {
         DIR *dir = opendir(".");
         struct dirent *ent;
-        while ((ent = readdir(dir)) != NULL) {
+        while ((ent = readdir(dir)) != nullptr) {
             cerr << "converting " << ent->d_name << endl;
             char *buf = read_man_page(ent->d_name);
             if (buf) {

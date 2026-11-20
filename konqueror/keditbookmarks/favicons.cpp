@@ -27,7 +27,7 @@
 #include <tdelocale.h>
 #include <tdeapplication.h>
 
-FavIconsItrHolder *FavIconsItrHolder::s_self = 0;
+FavIconsItrHolder *FavIconsItrHolder::s_self = nullptr;
 
 FavIconsItrHolder::FavIconsItrHolder() 
     : BookmarkIteratorHolder() {
@@ -59,7 +59,7 @@ void FavIconsItrHolder::addAffectedBookmark( const TQString & address )
 
 FavIconsItr::FavIconsItr(TQValueList<KBookmark> bks)
     : BookmarkIterator(bks) {
-    m_updater = 0;
+    m_updater = nullptr;
 }
 
 FavIconsItr::~FavIconsItr() {

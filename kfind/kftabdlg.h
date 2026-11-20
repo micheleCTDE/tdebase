@@ -34,7 +34,7 @@ class KfindTabWidget: public TQTabWidget
   TQ_OBJECT
 
 public:
-  KfindTabWidget(TQWidget * parent = 0, const char *name=0);
+  KfindTabWidget(TQWidget * parent = nullptr, const char *name=nullptr);
   virtual ~KfindTabWidget();
   void initMimeTypes();
   void initSpecialMimeTypes();
@@ -124,7 +124,7 @@ class KDigitValidator : public TQValidator
   TQ_OBJECT
 
 public:
-  KDigitValidator(TQWidget * parent, const char *name = 0 );
+  KDigitValidator(TQWidget * parent, const char *name = nullptr );
   ~KDigitValidator();
 
   TQValidator::State validate(TQString & input, int &) const;

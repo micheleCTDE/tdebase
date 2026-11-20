@@ -53,7 +53,7 @@ ColumnInfo::ColumnInfo()
    ,udsId(0)
    ,type(TQVariant::Invalid)
    ,displayThisOne(false)
-   ,toggleThisOne(0)
+   ,toggleThisOne(nullptr)
 {}
 
 
@@ -86,14 +86,14 @@ void ColumnInfo::setData(const TQString& n, const TQString& desktopName, int kio
 
 KonqBaseListViewWidget::KonqBaseListViewWidget( KonqListView *parent, TQWidget *parentWidget)
    : TDEListView(parentWidget)
-   ,sortedByColumn(0)
+   ,sortedByColumn(nullptr)
    ,m_pBrowserView(parent)
    ,m_dirLister(new KDirLister( true /*m_showIcons==false*/))
-   ,m_dragOverItem(0)
-   ,m_activeItem(0)
-   ,m_selected(0)
-   ,m_scrollTimer(0)
-   ,m_rubber(0)
+   ,m_dragOverItem(nullptr)
+   ,m_activeItem(nullptr)
+   ,m_selected(nullptr)
+   ,m_scrollTimer(nullptr)
+   ,m_rubber(nullptr)
    ,m_showIcons(true)
    ,m_bCaseInsensitive(true)
    ,m_bUpdateContentsPosAfterListing(false)
@@ -103,7 +103,7 @@ KonqBaseListViewWidget::KonqBaseListViewWidget( KonqListView *parent, TQWidget *
    ,m_sortOrder(0)
    ,m_filenameColumn(0)
    ,m_itemToGoTo("")
-   ,m_backgroundTimer(0)
+   ,m_backgroundTimer(nullptr)
    ,m_fileTip(new KonqFileTip(this))
 {
    kdDebug(1202) << "+KonqBaseListViewWidget" << endl;
@@ -187,7 +187,7 @@ KonqBaseListViewWidget::~KonqBaseListViewWidget()
 {
    kdDebug(1202) << "-KonqBaseListViewWidget" << endl;
 
-   delete m_selected; m_selected = 0;
+   delete m_selected; m_selected = nullptr;
 
    // TODO: this is a hack, better fix the connections of m_dirLister if possible!
    m_dirLister->disconnect( this );
@@ -243,7 +243,7 @@ void KonqBaseListViewWidget::readProtocolConfig( const KURL & url )
           t = TQVariant::DateTime;
       else
           kdWarning() << "Unsupported ExtraType '" << type << "'" << endl;
-      confColumns[extraIndex++].setData( column, TQString("Extra%1").arg(num), TDEIO::UDS_EXTRA, t, 0);
+      confColumns[extraIndex++].setData( column, TQString("Extra%1").arg(num), TDEIO::UDS_EXTRA, t, nullptr);
    }
 
    //disable everything
@@ -411,7 +411,7 @@ void KonqBaseListViewWidget::contentsMousePressEvent( TQMouseEvent *e ) {
 	if ( m_rubber ) {
 		TQRect r( m_rubber->normalize() );
 		delete m_rubber;
-		m_rubber = 0;
+		m_rubber = nullptr;
 		repaintContents( r, false );
 	}
 
@@ -420,7 +420,7 @@ void KonqBaseListViewWidget::contentsMousePressEvent( TQMouseEvent *e ) {
 
 	TQPoint vp = contentsToViewport( e->pos() );
 	KonqBaseListViewItem* item = isExecuteArea( vp ) ?
-		static_cast<KonqBaseListViewItem*>( itemAt( vp ) ) : 0L;
+		static_cast<KonqBaseListViewItem*>( itemAt( vp ) ) : nullptr;
 
 	if ( item ) {
 		TDEListView::contentsMousePressEvent( e );
@@ -430,7 +430,7 @@ void KonqBaseListViewWidget::contentsMousePressEvent( TQMouseEvent *e ) {
 			m_rubber = new TQRect( e->x(), e->y(), 0, 0 );
 			clearSelection();
 			emit selectionChanged();
-			m_fileTip->setItem( 0 );
+			m_fileTip->setItem( nullptr );
 		}
 		if ( e->button() != TQt::RightButton ) {
 			TQListView::contentsMousePressEvent( e );
@@ -448,7 +448,7 @@ void KonqBaseListViewWidget::contentsMouseReleaseEvent( TQMouseEvent *e ) {
 		resetKeyboardSelectionOperation();
 		TQRect r( m_rubber->normalize() );
 		delete m_rubber;
-		m_rubber = 0;
+		m_rubber = nullptr;
 		repaintContents( r, false );
 	}
 
@@ -456,10 +456,10 @@ void KonqBaseListViewWidget::contentsMouseReleaseEvent( TQMouseEvent *e ) {
 		disconnect( m_scrollTimer, TQ_SIGNAL( timeout() ), this, TQ_SLOT( slotAutoScroll() ) );
 		m_scrollTimer->stop();
 		delete m_scrollTimer;
-		m_scrollTimer = 0;
+		m_scrollTimer = nullptr;
 	}
 
-	delete m_selected; m_selected = 0;
+	delete m_selected; m_selected = nullptr;
 	TDEListView::contentsMouseReleaseEvent( e );
 }
 
@@ -473,11 +473,11 @@ void KonqBaseListViewWidget::contentsMouseMoveEvent( TQMouseEvent *e )
 
    TQPoint vp = contentsToViewport( e->pos() );
    KonqBaseListViewItem* item = isExecuteArea( vp ) ?
-         static_cast<KonqBaseListViewItem *>( itemAt( vp ) ) : 0;
+         static_cast<KonqBaseListViewItem *>( itemAt( vp ) ) : nullptr;
 
    if ( item != m_activeItem )
    {
-      if ( m_activeItem != 0 )
+      if ( m_activeItem )
          m_activeItem->setActive( false );
 
       m_activeItem = item;
@@ -497,9 +497,9 @@ void KonqBaseListViewWidget::contentsMouseMoveEvent( TQMouseEvent *e )
       else
       {
          reportItemCounts();
-         m_pBrowserView->emitMouseOver( 0 );
+         m_pBrowserView->emitMouseOver( nullptr );
 
-         m_fileTip->setItem( 0 );
+         m_fileTip->setItem( nullptr );
          setShowToolTips( true );
       }
    }
@@ -510,16 +510,16 @@ void KonqBaseListViewWidget::contentsMouseMoveEvent( TQMouseEvent *e )
 void KonqBaseListViewWidget::contentsWheelEvent( TQWheelEvent *e )
 {
    // when scrolling with mousewheel, stop possible pending filetip
-   m_fileTip->setItem( 0 );
+   m_fileTip->setItem( nullptr );
 
-   if ( m_activeItem != 0 )
+   if ( m_activeItem )
    {
       m_activeItem->setActive( false );
-      m_activeItem = 0;
+      m_activeItem = nullptr;
    }
 
    reportItemCounts();
-   m_pBrowserView->emitMouseOver( 0 );
+   m_pBrowserView->emitMouseOver( nullptr );
    TDEListView::contentsWheelEvent( e );
 }
 
@@ -529,13 +529,13 @@ void KonqBaseListViewWidget::contentsMouseDoubleClickEvent(TQMouseEvent *e)
   {
     TQRect r(m_rubber->normalize());
     delete m_rubber;
-    m_rubber = NULL;
+    m_rubber = nullptr;
     repaintContents(r, false);
   }
 
   TQPoint vp = contentsToViewport(e->pos());
   KonqBaseListViewItem* item = isExecuteArea(vp) ?
-    static_cast<KonqBaseListViewItem*>(itemAt(vp)) : NULL;
+    static_cast<KonqBaseListViewItem*>(itemAt(vp)) : nullptr;
 
   if (item)
   {
@@ -560,16 +560,16 @@ void KonqBaseListViewWidget::contentsMouseDoubleClickEvent(TQMouseEvent *e)
 
 void KonqBaseListViewWidget::leaveEvent( TQEvent *e )
 {
-   if ( m_activeItem != 0 )
+   if ( m_activeItem )
    {
       m_activeItem->setActive( false );
-      m_activeItem = 0;
+      m_activeItem = nullptr;
    }
 
    reportItemCounts();
-   m_pBrowserView->emitMouseOver( 0 );
+   m_pBrowserView->emitMouseOver( nullptr );
 
-   m_fileTip->setItem( 0 );
+   m_fileTip->setItem( nullptr );
 
    TDEListView::leaveEvent( e );
 }
@@ -773,7 +773,7 @@ void KonqBaseListViewWidget::slotAutoScroll()
                   this, TQ_SLOT( slotAutoScroll() ) );
       m_scrollTimer->stop();
       delete m_scrollTimer;
-      m_scrollTimer = 0;
+      m_scrollTimer = nullptr;
    }
 }
 
@@ -796,7 +796,7 @@ void KonqBaseListViewWidget::viewportResizeEvent(TQResizeEvent * e)
 void KonqBaseListViewWidget::viewportDragMoveEvent( TQDragMoveEvent *_ev )
 {
    KonqBaseListViewItem *item =
-       isExecuteArea( _ev->pos() ) ? (KonqBaseListViewItem*)itemAt( _ev->pos() ) : 0L;
+       isExecuteArea( _ev->pos() ) ? (KonqBaseListViewItem*)itemAt( _ev->pos() ) : nullptr;
 
    // Unselect previous drag-over-item
    if ( m_dragOverItem && m_dragOverItem != item )
@@ -806,7 +806,7 @@ void KonqBaseListViewWidget::viewportDragMoveEvent( TQDragMoveEvent *_ev )
    if ( !item )
    {
       _ev->acceptAction();
-      m_dragOverItem = 0L;
+      m_dragOverItem = nullptr;
       return;
    }
 
@@ -822,13 +822,13 @@ void KonqBaseListViewWidget::viewportDragMoveEvent( TQDragMoveEvent *_ev )
    else
    {
       _ev->ignore();
-      m_dragOverItem = 0L;
+      m_dragOverItem = nullptr;
    }
 }
 
 void KonqBaseListViewWidget::viewportDragEnterEvent( TQDragEnterEvent *_ev )
 {
-   m_dragOverItem = 0L;
+   m_dragOverItem = nullptr;
 
    // By default we accept any format
    _ev->acceptAction();
@@ -836,9 +836,9 @@ void KonqBaseListViewWidget::viewportDragEnterEvent( TQDragEnterEvent *_ev )
 
 void KonqBaseListViewWidget::viewportDragLeaveEvent( TQDragLeaveEvent * )
 {
-   if ( m_dragOverItem != 0L )
+   if ( m_dragOverItem )
       setSelected( m_dragOverItem, false );
-   m_dragOverItem = 0L;
+   m_dragOverItem = nullptr;
 }
 
 void KonqBaseListViewWidget::viewportDropEvent( TQDropEvent *ev  )
@@ -846,15 +846,15 @@ void KonqBaseListViewWidget::viewportDropEvent( TQDropEvent *ev  )
    if ( m_dirLister->url().isEmpty() )
       return;
    kdDebug() << "KonqBaseListViewWidget::viewportDropEvent" << endl;
-   if ( m_dragOverItem != 0L )
+   if ( m_dragOverItem )
       setSelected( m_dragOverItem, false );
-   m_dragOverItem = 0L;
+   m_dragOverItem = nullptr;
 
    ev->accept();
 
    // We dropped on an item only if we dropped on the Name column.
    KonqBaseListViewItem *item =
-       isExecuteArea( ev->pos() ) ? (KonqBaseListViewItem*)itemAt( ev->pos() ) : 0;
+       isExecuteArea( ev->pos() ) ? (KonqBaseListViewItem*)itemAt( ev->pos() ) : nullptr;
 
    KFileItem * destItem = (item) ? item->item() : m_dirLister->rootItem();
    KURL u = destItem ? destItem->url() : url();
@@ -865,7 +865,7 @@ void KonqBaseListViewWidget::viewportDropEvent( TQDropEvent *ev  )
 
 void KonqBaseListViewWidget::startDrag()
 {
-   m_fileTip->setItem( 0 );
+   m_fileTip->setItem( nullptr );
    KURL::List urls = selectedUrls( false );
 
    TQListViewItem * m_pressedItem = currentItem();
@@ -896,7 +896,7 @@ void KonqBaseListViewWidget::startDrag()
 void KonqBaseListViewWidget::slotItemRenamed( TQListViewItem *item, const TQString &name, int col )
 {
    Q_ASSERT( col == 0 );
-   Q_ASSERT( item != 0 );
+   Q_ASSERT( item );
 
    // The correct behavior is to show the old name until the rename has successfully
    // completed. Unfortunately, TDEListView forces us to allow the text to be changed
@@ -977,7 +977,7 @@ void KonqBaseListViewWidget::slotMouseButtonClicked2( int _button,
       if ( _item && isExecuteArea( viewport()->mapFromGlobal(pos) ) )
          m_pBrowserView->mmbClicked( static_cast<KonqBaseListViewItem *>(_item)->item() );
       else // MMB on background
-         m_pBrowserView->mmbClicked( 0 );
+         m_pBrowserView->mmbClicked( nullptr );
    }
 }
 
@@ -985,7 +985,7 @@ void KonqBaseListViewWidget::slotExecuted( TQListViewItem *item )
 {
    if ( !item )
       return;
-   m_fileTip->setItem( 0 );
+   m_fileTip->setItem( nullptr );
    // isExecuteArea() checks whether the mouse pointer is
    // over an area where an action should be triggered
    // (i.e. the Name column, including pixmap and "+")
@@ -1054,7 +1054,7 @@ void KonqBaseListViewWidget::slotReturnPressed( TQListViewItem *_item )
    {
          m_pBrowserView->lmbClicked( fileItem );
 
-	 if (_item->pixmap(0) != 0)
+	 if (_item->pixmap(0))
 	 {
 	   // Rect of the TQListViewItem's pixmap area.
            TQRect rect = _item->listView()->itemRect(_item);
@@ -1062,12 +1062,12 @@ void KonqBaseListViewWidget::slotReturnPressed( TQListViewItem *_item )
 	   // calculate nesting depth
 	   int nestingDepth = 0;
 	   for (TQListViewItem *currentItem = _item->parent();
-	        currentItem != 0;
+	        currentItem;
 	        currentItem = currentItem->parent())
 	  	  nestingDepth++;
 	
 	   // no parent no indent
-	   if (_item->parent() == 0)
+	   if (!_item->parent())
 		nestingDepth = 0;
 	
 	   // Root decoration means additional indent
@@ -1091,18 +1091,18 @@ void KonqBaseListViewWidget::slotReturnPressed( TQListViewItem *_item )
 	 }
    }
    else
-      KMessageBox::information( 0, i18n("You must take the file out of the trash before being able to use it.") );
+      KMessageBox::information( nullptr, i18n("You must take the file out of the trash before being able to use it.") );
 }
 
 void KonqBaseListViewWidget::slotPopupMenu( TQListViewItem *i, const TQPoint &point, int c )
 {
   kdDebug(1202) << "KonqBaseListViewWidget::slotPopupMenu" << endl;
-  popupMenu( point, ( i != 0 && c == -1 ) ); // i != 0 && c == -1 when activated by keyboard
+  popupMenu( point, ( i && c == -1 ) ); // i != 0 && c == -1 when activated by keyboard
 }
 
 void KonqBaseListViewWidget::popupMenu( const TQPoint& _global, bool alwaysForSelectedFiles )
 {
-   m_fileTip->setItem( 0 );
+   m_fileTip->setItem( nullptr );
 
    KFileItemList lstItems;
    KParts::BrowserExtension::PopupFlags popupFlags = KParts::BrowserExtension::DefaultPopupItems;
@@ -1118,7 +1118,7 @@ void KonqBaseListViewWidget::popupMenu( const TQPoint& _global, bool alwaysForSe
           lstItems.append( item->item() );
    }
 
-   KFileItem *rootItem = 0L;
+   KFileItem *rootItem = nullptr;
    bool deleteRootItem = false;
    if ( lstItems.count() == 0 ) // emit popup for background
    {
@@ -1140,7 +1140,7 @@ void KonqBaseListViewWidget::popupMenu( const TQPoint& _global, bool alwaysForSe
       lstItems.append( rootItem );
       popupFlags = KParts::BrowserExtension::ShowNavigationItems | KParts::BrowserExtension::ShowUp;
    }
-   emit m_pBrowserView->extension()->popupMenu( 0, _global, lstItems, KParts::URLArgs(), popupFlags );
+   emit m_pBrowserView->extension()->popupMenu( nullptr, _global, lstItems, KParts::URLArgs(), popupFlags );
 
    if ( deleteRootItem )
       delete rootItem; // we just created it
@@ -1259,7 +1259,7 @@ void KonqBaseListViewWidget::setComplete()
    // Show totals
    reportItemCounts();
 
-   m_pBrowserView->emitMouseOver( 0 );
+   m_pBrowserView->emitMouseOver( nullptr );
 
    if ( !isUpdatesEnabled() || !viewport()->isUpdatesEnabled() )
    {
@@ -1277,7 +1277,7 @@ void KonqBaseListViewWidget::slotStarted()
    //kdDebug(1202) << k_funcinfo << endl;
 
    if (!m_bTopLevelComplete)
-      emit m_pBrowserView->started( 0 );
+      emit m_pBrowserView->started( nullptr );
 }
 
 void KonqBaseListViewWidget::slotCompleted()
@@ -1302,9 +1302,9 @@ void KonqBaseListViewWidget::slotClear()
 {
    //kdDebug(1202) << k_funcinfo << endl;
 
-   m_activeItem = 0;
-   m_fileTip->setItem( 0 );
-   delete m_selected; m_selected = 0;
+   m_activeItem = nullptr;
+   m_fileTip->setItem( nullptr );
+   delete m_selected; m_selected = nullptr;
    m_pBrowserView->resetCount();
    m_pBrowserView->lstPendingMimeIconItems().clear();
 
@@ -1367,8 +1367,8 @@ void KonqBaseListViewWidget::slotDeleteItem( KFileItem * _fileitem )
       m_pBrowserView->lstPendingMimeIconItems().remove( &(*it) );
 
       if ( m_activeItem == &(*it) ) {
-          m_fileTip->setItem( 0 );
-          m_activeItem = 0;
+          m_fileTip->setItem( nullptr );
+          m_activeItem = nullptr;
       }
 
       delete &(*it);

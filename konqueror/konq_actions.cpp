@@ -85,7 +85,7 @@ KonqBidiHistoryAction::KonqBidiHistoryAction ( const TQString & text, TQObject* 
 {
   setShortcutConfigurable(false);
   m_firstIndex = 0;
-  m_goMenu = 0L;
+  m_goMenu = nullptr;
 }
 
 int KonqBidiHistoryAction::plug( TQWidget *widget, int index )
@@ -192,7 +192,7 @@ KonqLogoAction::KonqLogoAction( const TQString& text, const TQIconSet& pix,int a
 KonqLogoAction::KonqLogoAction( const TQStringList& icons, TQObject* receiver,
                                 const char* slot, TQObject* parent,
                                 const char* name )
-    : TDEAction( 0L, 0, receiver, slot, parent, name ) // text missing !
+    : TDEAction( nullptr, 0, receiver, slot, parent, name ) // text missing !
 {
   iconList = icons;
 }
@@ -345,7 +345,7 @@ void KonqViewModeAction::slotPopupAboutToHide()
 }
 
 
-MostOftenList * KonqMostOftenURLSAction::s_mostEntries = 0L;
+MostOftenList * KonqMostOftenURLSAction::s_mostEntries = nullptr;
 uint KonqMostOftenURLSAction::s_maxEntries = 0;
 
 KonqMostOftenURLSAction::KonqMostOftenURLSAction( const TQString& text,
@@ -459,7 +459,7 @@ void KonqMostOftenURLSAction::slotFillMenu()
         // This prevents crashes when another process tells us to remove an entry.
         m_popupList.prepend( entry->url );
 
-	entry = (id > 0) ? s_mostEntries->at( --id ) : 0L;
+	entry = (id > 0) ? s_mostEntries->at( --id ) : nullptr;
     }
     setEnabled( !s_mostEntries->isEmpty() );
     Q_ASSERT( s_mostEntries->count() == m_popupList.count() );

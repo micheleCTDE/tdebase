@@ -35,7 +35,7 @@
 
 #include <assert.h>
 
-TDEAboutData *KonqFactory::s_aboutData = 0;
+TDEAboutData *KonqFactory::s_aboutData = nullptr;
 
 KonqViewFactory::KonqViewFactory( KLibFactory *factory, const TQStringList &args,
                                   bool createBrowser )
@@ -49,9 +49,9 @@ KParts::ReadOnlyPart *KonqViewFactory::create( TQWidget *parentWidget, const cha
                                                TQObject * parent, const char *name )
 {
   if ( !m_factory )
-    return 0L;
+    return nullptr;
+  TQObject *obj = nullptr;
 
-  TQObject *obj = 0L;
 
   if ( m_factory->inherits( "KParts::Factory" ) )
   {
@@ -121,7 +121,7 @@ KonqViewFactory KonqFactory::createView( const TQString &serviceType,
     }
   }
 
-  KService::Ptr service = 0L;
+  KService::Ptr service = nullptr;
 
   // Look for this service
   if ( !serviceName.isEmpty() )
@@ -137,14 +137,14 @@ KonqViewFactory KonqFactory::createView( const TQString &serviceType,
       }
   }
 
-  KLibFactory *factory = 0L;
+  KLibFactory *factory = nullptr;
 
   if ( service )
   {
     kdDebug(1202) << "Trying to open lib for requested service " << service->desktopEntryName() << endl;
     factory = KLibLoader::self()->factory( TQFile::encodeName(service->library()) );
     if ( !factory )
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            i18n("There was an error loading the module %1.\nThe diagnostics is:\n%2")
                            .arg(service->name()).arg(KLibLoader::self()->lastErrorMessage()));
   }
@@ -162,7 +162,7 @@ KonqViewFactory KonqFactory::createView( const TQString &serviceType,
       // Try loading factory
       factory = KLibLoader::self()->factory( TQFile::encodeName(service->library()) );
       if ( !factory )
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            i18n("There was an error loading the module %1.\nThe diagnostics is:\n%2")
                            .arg(service->name()).arg(KLibLoader::self()->lastErrorMessage()));
       // If this works, we exit the loop.
@@ -220,7 +220,7 @@ const TDEAboutData *KonqFactory::aboutData()
                         I18N_NOOP("Web browser, file manager, ..."),
                         TDEAboutData::License_GPL,
                         I18N_NOOP("(c) 2011-2014, The Trinity Desktop project\n(c) 1999-2010, The Konqueror developers"),
-                        0,
+                        nullptr,
                         I18N_NOOP("https://www.trinitydesktop.org") );
     s_aboutData->addAuthor( "Timothy Pearson", I18N_NOOP("Maintainer, Trinity bugfixes"), "kb9vqf@pearsoncomputing.net" );
     s_aboutData->addAuthor( "David Faure", I18N_NOOP("developer (framework, parts, JavaScript, I/O lib) and maintainer"), "faure@kde.org" );

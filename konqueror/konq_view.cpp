@@ -73,9 +73,9 @@ KonqView::KonqView( KonqViewFactory &viewFactory,
   m_bLockHistory = false;
   m_doPost = false;
   m_pMainWindow = mainWindow;
-  m_pRun = 0L;
-  m_pPart = 0L;
-  m_dcopObject = 0L;
+  m_pRun = nullptr;
+  m_pPart = nullptr;
+  m_dcopObject = nullptr;
 
   m_randID = TDEApplication::random();
 
@@ -123,7 +123,7 @@ KonqView::~KonqView()
   }
 
   // We did so ourselves for passive views
-  if (m_pPart != 0L)
+  if (m_pPart)
   {
     finishedWithCurrentURL();
     if ( isPassiveMode() )
@@ -132,7 +132,7 @@ KonqView::~KonqView()
     delete m_pPart;
   }
 
-  setRun( 0L );
+  setRun( nullptr );
   //kdDebug(1202) << "KonqView::~KonqView " << this << " done" << endl;
 }
 
@@ -326,7 +326,7 @@ bool KonqView::changeViewMode( const TQString &serviceType,
 
   kdDebug(1202) << "Switching view modes..." << endl;
   TDETrader::OfferList partServiceOffers, appServiceOffers;
-  KService::Ptr service = 0L;
+  KService::Ptr service = nullptr;
   KonqViewFactory viewFactory = KonqFactory::createView( serviceType, serviceName, &service, &partServiceOffers, &appServiceOffers, forceAutoEmbed );
 
   if ( viewFactory.isNull() )
@@ -670,7 +670,7 @@ void KonqView::setPageSecurity( int pageSecurity )
 
 void KonqView::setTabIcon( const KURL &url )
 {
-  if (!m_bPassiveMode) frame()->setTabIcon( url, 0L );
+  if (!m_bPassiveMode) frame()->setTabIcon( url, nullptr );
 }
 
 void KonqView::setCaption( const TQString & caption )
@@ -688,7 +688,7 @@ void KonqView::setCaption( const TQString & caption )
   }
 
   m_caption = adjustedCaption;
-  if (!m_bPassiveMode) frame()->setTitle( adjustedCaption , 0L );
+  if (!m_bPassiveMode) frame()->setTitle( adjustedCaption , nullptr );
 }
 
 void KonqView::slotOpenURLNotify()
@@ -873,7 +873,7 @@ void KonqView::restoreHistory()
 const HistoryEntry * KonqView::historyAt(const int pos)
 {
     if(pos<0 || pos>=(int)m_lstHistory.count())
-	return 0L;
+	return nullptr;
     int oldpos = m_lstHistory.at();
     const HistoryEntry* h = m_lstHistory.at(pos);
     m_lstHistory.at( oldpos );
@@ -951,7 +951,7 @@ void KonqView::stop()
       setPageSecurity( history().current()->pageSecurity );
     }
 
-    setRun( 0L );
+    setRun( nullptr );
     m_pKonqFrame->statusbar()->slotLoadingProgress( -1 );
   }
   if ( !m_bLockHistory && m_lstHistory.count() > 0 )
@@ -1054,7 +1054,7 @@ KParts::BrowserHostExtension* KonqView::hostExtension( KParts::ReadOnlyPart *par
     KParts::BrowserHostExtension *ext = KParts::BrowserHostExtension::childObject( part );
 
   if ( !ext )
-    return 0;
+    return nullptr;
 
   if ( ext->frameNames().contains( name ) )
     return ext;
@@ -1068,7 +1068,7 @@ KParts::BrowserHostExtension* KonqView::hostExtension( KParts::ReadOnlyPart *par
       return childHost;
   }
 
-  return 0;
+  return nullptr;
 }
 
 bool KonqView::callExtensionMethod( const char *methodName )
@@ -1364,7 +1364,7 @@ bool KonqView::prepareReload( KParts::URLArgs& args )
     // Repost form data if this URL is the result of a POST HTML form.
     if ( m_doPost && !args.redirectedRequest() )
     {
-        if ( KMessageBox::warningContinueCancel( 0, i18n(
+        if ( KMessageBox::warningContinueCancel( nullptr, i18n(
             "The page you are trying to view is the result of posted form data. "
             "If you resend the data, any action the form carried out (such as search or online purchase) will be repeated. "),
             i18n( "Warning" ), i18n( "Resend" ) ) == KMessageBox::Continue )

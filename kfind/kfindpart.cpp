@@ -181,7 +181,7 @@ void KFindPart::saveState( TQDataStream& stream )
   //Now we'll save the search result
   KFileItem *fileitem=m_lstFileItems.first();
   stream << m_lstFileItems.count();
-  while(fileitem!=NULL)
+  while(fileitem)
   {
         stream << *fileitem;
         fileitem=m_lstFileItems.next();

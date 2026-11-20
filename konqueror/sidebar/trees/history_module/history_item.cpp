@@ -31,7 +31,7 @@
 #define MYMODULE static_cast<KonqSidebarHistoryModule*>(module())
 #define MYGROUP static_cast<KonqSidebarHistoryGroupItem*>(parent())
 
-KonqSidebarHistorySettings * KonqSidebarHistoryItem::s_settings = 0L;
+KonqSidebarHistorySettings * KonqSidebarHistoryItem::s_settings = nullptr;
 
 KonqSidebarHistoryItem::KonqSidebarHistoryItem( const KonqHistoryEntry *entry,
 				  KonqSidebarTreeItem * parentItem,
@@ -188,7 +188,7 @@ void KonqSidebarHistoryGroupItem::remove()
 KonqSidebarHistoryItem * KonqSidebarHistoryGroupItem::findChild(const KonqHistoryEntry *entry) const
 {
     TQListViewItem *child = firstChild();
-    KonqSidebarHistoryItem *item = 0L;
+    KonqSidebarHistoryItem *item = nullptr;
 
     while ( child ) {
 	item = static_cast<KonqSidebarHistoryItem *>( child );
@@ -198,7 +198,7 @@ KonqSidebarHistoryItem * KonqSidebarHistoryGroupItem::findChild(const KonqHistor
 	child = child->nextSibling();
     }
 
-    return 0L;
+    return nullptr;
 }
 
 void KonqSidebarHistoryGroupItem::itemSelected()

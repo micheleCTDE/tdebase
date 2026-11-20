@@ -103,7 +103,7 @@ public:
   /**
    * Duplicates the specified tab, or else the current one if none is specified
    */
-  void duplicateTab( KonqFrameBase* tab = 0L, bool openAfterCurrentPage = false );
+  void duplicateTab( KonqFrameBase* tab = nullptr, bool openAfterCurrentPage = false );
 
   /**
    * creates a new tab from a history entry  
@@ -115,7 +115,7 @@ public:
    * Break the current tab off into a new window,
    * if none is specified, the current one is used
    */
-  void breakOffTab( KonqFrameBase* tab = 0L );
+  void breakOffTab( KonqFrameBase* tab = nullptr );
 
   /**
    * Guess!:-)
@@ -127,13 +127,13 @@ public:
    * Removes specified tab, if none is specified it remvoe the current tab
    * Also takes care of setting another view as active if the active view was in this tab
    */
-  void removeTab( KonqFrameBase* tab = 0L );
+  void removeTab( KonqFrameBase* tab = nullptr );
 
   /**
    * Removes all, but the specified tab. If no tab is specified every tab, but the current will be removed
    * Also takes care of setting the specified tab as active if the active view was not in this tab
    */
-  void removeOtherTabs( KonqFrameBase* tab = 0L );
+  void removeOtherTabs( KonqFrameBase* tab = nullptr );
 
   /**
    * Locates and activates the next tab
@@ -264,7 +264,7 @@ public:
   /**
    * Reimplemented from PartManager
    */
-  virtual void setActivePart( KParts::Part *part, TQWidget *widget = 0L );
+  virtual void setActivePart( KParts::Part *part, TQWidget *widget = nullptr );
 
   void setActivePart( KParts::Part *part, bool immediate );
 
@@ -273,7 +273,7 @@ public:
   /**
    *   The widget is the one which you are referring to.
    */
-  static TQSize readConfigSize( TDEConfig &cfg, TQWidget *widget = NULL);
+  static TQSize readConfigSize( TDEConfig &cfg, TQWidget *widget = nullptr);
 
 #ifndef NDEBUG
   void printFullHierarchy( KonqFrameContainerBase * container );

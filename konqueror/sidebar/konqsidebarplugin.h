@@ -34,7 +34,7 @@ class TDE_EXPORT KonqSidebarPlugin : public TQObject
 {
 	TQ_OBJECT
 	public:
-		KonqSidebarPlugin(TDEInstance *instance,TQObject *parent,TQWidget *widgetParent,TQString &desktopName_, const char* name=0);
+		KonqSidebarPlugin(TDEInstance *instance,TQObject *parent,TQWidget *widgetParent,TQString &desktopName_, const char* name=nullptr);
 		~KonqSidebarPlugin();
 		virtual TQWidget *getWidget()=0;
 		virtual void *provides(const TQString &)=0;

@@ -48,7 +48,7 @@ class KonqFrameTabs : public KTabWidget, public KonqFrameContainerBase
 
 public:
   KonqFrameTabs(TQWidget* parent, KonqFrameContainerBase* parentContainer,
-		KonqViewManager* viewManager, const char * name = 0);
+		KonqViewManager* viewManager, const char * name = nullptr);
   virtual ~KonqFrameTabs();
 
   virtual void listViews( ChildViewList *viewList );

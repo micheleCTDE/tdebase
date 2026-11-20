@@ -44,7 +44,7 @@ const char* KonqIconDrag::format( int i ) const
         return "text/plain;charset=UTF-8";
     // warning, don't add anything here without checking KonqIconDrag2
 
-    else return 0;
+    else return nullptr;
 }
 
 TQByteArray KonqIconDrag::encodedData( const char* mime ) const
@@ -220,7 +220,7 @@ const char* KonqDrag::format( int i ) const
         return "text/plain";
     else if ( i == 3 )
         return "application/x-tde-urilist";
-    else return 0;
+    else return nullptr;
 }
 
 TQByteArray KonqDrag::encodedData( const char* mime ) const

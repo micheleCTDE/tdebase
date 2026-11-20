@@ -36,18 +36,18 @@
 #include "history_settings.h"
 
 static KStaticDeleter<KonqSidebarHistorySettings> sd;
-KonqSidebarHistorySettings * KonqSidebarHistoryModule::s_settings = 0L;
+KonqSidebarHistorySettings * KonqSidebarHistoryModule::s_settings = nullptr;
 
 KonqSidebarHistoryModule::KonqSidebarHistoryModule( KonqSidebarTree * parentTree, const char *name )
-    : TQObject( 0L, name ), KonqSidebarTreeModule( parentTree ),
+    : TQObject( nullptr, name ), KonqSidebarTreeModule( parentTree ),
       m_dict( 349 ),
-      m_topLevelItem( 0L ),
-      m_dlg( 0L ),
+      m_topLevelItem( nullptr ),
+      m_dlg( nullptr ),
       m_initialized( false )
 {
     if ( !s_settings ) {
 	sd.setObject( s_settings,
-                      new KonqSidebarHistorySettings( 0, "history settings" ));
+                      new KonqSidebarHistorySettings( nullptr, "history settings" ));
 	s_settings->readSettings( true );
     }
 

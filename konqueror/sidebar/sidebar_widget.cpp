@@ -245,9 +245,9 @@ Sidebar_Widget::Sidebar_Widget(TQWidget *parent, KParts::ReadOnlyPart *par, cons
 	m_somethingVisible = false;
 	m_initial = true;
 	m_noUpdate = false;
-	m_layout = 0;
-	m_currentButton = 0;
-	m_activeModule = 0;
+	m_layout = nullptr;
+	m_currentButton = nullptr;
+	m_activeModule = nullptr;
 	m_userMovedSplitter = false;
         //kdDebug() << "**** Sidebar_Widget:SidebarWidget()"<<endl;
 	if (universalMode)
@@ -273,7 +273,7 @@ Sidebar_Widget::Sidebar_Widget(TQWidget *parent, KParts::ReadOnlyPart *par, cons
 		
 	m_area = new KDockArea(this);
 	m_area->setSizePolicy(TQSizePolicy(TQSizePolicy::Expanding, TQSizePolicy::Expanding));
-	m_mainDockWidget = m_area->createDockWidget("free", 0);
+	m_mainDockWidget = m_area->createDockWidget("free", nullptr);
 	m_mainDockWidget->setWidget(new TQWidget(m_mainDockWidget));
 	m_area->setMainDockWidget(m_mainDockWidget);
 	m_area->setMinimumWidth(0);
@@ -299,7 +299,7 @@ Sidebar_Widget::Sidebar_Widget(TQWidget *parent, KParts::ReadOnlyPart *par, cons
 	connect(m_menu, TQ_SIGNAL(activated(int)),
 		this, TQ_SLOT(activatedMenu(int)));
 
-	m_buttonPopup = 0;
+	m_buttonPopup = nullptr;
 	addBackEnd *ab = new addBackEnd(this, addMenu, universalMode,
                                         currentProfile,
                                         "Sidebar_Widget-addBackEnd");
@@ -833,7 +833,7 @@ bool Sidebar_Widget::addButton(const TQString &desktoppath,int pos)
 	if (pos == -1)
 	{
 	  	m_buttonBar->appendTab(SmallIcon(icon), lastbtn, name);
-		ButtonInfo *bi = new ButtonInfo(desktoppath, ((KonqSidebar*)m_partParent),0, url, lib, name,
+		ButtonInfo *bi = new ButtonInfo(desktoppath, ((KonqSidebar*)m_partParent),nullptr, url, lib, name,
 						icon, this);
 		/*int id=*/m_buttons.insert(lastbtn, bi);
 		KMultiTabBarTab *tab = m_buttonBar->tab(lastbtn);
@@ -859,7 +859,7 @@ bool Sidebar_Widget::eventFilter(TQObject *obj, TQEvent *ev)
 			if (bt)
 			{
 				kdDebug()<<"Request for popup"<<endl;
-				m_currentButton = 0;
+				m_currentButton = nullptr;
 				for (uint i=0;i<m_buttons.count();i++)
 				{
 					if (bt==m_buttonBar->tab(i))
@@ -927,12 +927,12 @@ KonqSidebarPlugin *Sidebar_Widget::loadModule(TQWidget *par,TQString &desktopNam
 			KonqSidebarPlugin* (*func)(TDEInstance*,TQObject *, TQWidget*, TQString&, const char *);
 			func = (KonqSidebarPlugin* (*)(TDEInstance*,TQObject *, TQWidget *, TQString&, const char *)) create;
 			TQString fullPath(m_path+desktopName);
-			return  (KonqSidebarPlugin*)func(getInstance(),bi,par,fullPath,0);
+			return  (KonqSidebarPlugin*)func(getInstance(),bi,par,fullPath,nullptr);
 		}
 	} else {
 		kdWarning() << "Module " << lib_name << " doesn't specify a library!" << endl;
 	}
-	return 0;
+	return nullptr;
 }
 
 KParts::BrowserExtension *Sidebar_Widget::getExtension()
@@ -947,13 +947,13 @@ bool Sidebar_Widget::createView( ButtonInfo *data)
 	confFile = new KSimpleConfig(data->file,true);
 	confFile->setGroup("Desktop Entry");
 
-	data->dock = m_area->createDockWidget(confFile->readEntry("Name",i18n("Unknown")),0);
+	data->dock = m_area->createDockWidget(confFile->readEntry("Name",i18n("Unknown")),nullptr);
 	data->module = loadModule(data->dock,data->file,data->libName,data);
 
-	if (data->module == 0)
+	if (!data->module)
 	{
 		delete data->dock;
-		data->dock = 0;
+		data->dock = nullptr;
 		ret = false;
 	} else {
 		data->dock->setWidget(data->module->getWidget());
@@ -1319,9 +1319,9 @@ void Sidebar_Widget::resizeEvent(TQResizeEvent* ev)
 
 TQSplitter *Sidebar_Widget::splitter() const
 {
-	if (m_universalMode) return 0;
+	if (m_universalMode) return nullptr;
 	TQObject *p = parent();
-	if (!p) return 0;
+	if (!p) return nullptr;
 	p = p->parent();
 	return static_cast<TQSplitter*>(p);
 }

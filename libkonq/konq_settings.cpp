@@ -41,7 +41,7 @@ struct KonqFMSettingsPrivate
 };
 
 //static
-KonqFMSettings * KonqFMSettings::s_pSettings = 0L;
+KonqFMSettings * KonqFMSettings::s_pSettings = nullptr;
 
 //static
 KonqFMSettings * KonqFMSettings::settings()

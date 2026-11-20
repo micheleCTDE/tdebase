@@ -36,7 +36,7 @@ public:
     /**
      * Constructor.
      */
-    KonqFavIconMgr(TQObject *parent = 0, const char *name = 0);
+    KonqFavIconMgr(TQObject *parent = nullptr, const char *name = nullptr);
 
     /**
      * Downloads an icon from @p iconURL and associates @p url with it.

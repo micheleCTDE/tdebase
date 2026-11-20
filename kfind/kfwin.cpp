@@ -107,7 +107,7 @@ TQString KfFileLVI::key(int column, bool) const
 KfindWindow::KfindWindow( TQWidget *parent, const char *name )
   : TDEListView( parent, name )
 ,m_baseDir("")
-,m_menu(0)
+,m_menu(nullptr)
 {
   setSelectionMode( TQListView::Extended );
   setShowSortIndicator( true );
@@ -232,7 +232,7 @@ void KfindWindow::saveResults()
 	.arg(i18n("KFind Results File"));
 
       item = firstChild();
-      while(item != NULL)
+      while(item)
 	{
 	  TQString path=((KfFileLVI*)item)->fileitem.url().url();
 	  TQString pretty=((KfFileLVI*)item)->fileitem.url().htmlURL();
@@ -246,7 +246,7 @@ void KfindWindow::saveResults()
     }
     else {
       item = firstChild();
-      while(item != NULL)
+      while(item)
       {
 	TQString path=((KfFileLVI*)item)->fileitem.url().url();
 	stream << path << endl;
@@ -268,7 +268,7 @@ void KfindWindow::selectionHasChanged()
   emit resultSelected(true);
 
   TQListViewItem *item = firstChild();
-  while(item != 0L)
+  while(item)
   {
     if(isSelected(item)) {
       emit resultSelected( true );
@@ -325,7 +325,7 @@ void KfindWindow::openBinding()
 
 void KfindWindow::slotExecute(TQListViewItem* item)
 {
-   if (item==0)
+   if (!item)
       return;
   ((KfFileLVI*)item)->fileitem.run();
 }
@@ -354,7 +354,7 @@ TQDragObject * KfindWindow::dragObject()
   }
 
   if ( uris.count() <= 0 )
-     return 0;
+     return nullptr;
 
   TQUriDrag *ud = new KURLDrag( uris, (TQWidget *) this, "kfind uridrag" );
 
@@ -400,7 +400,7 @@ void KfindWindow::slotContextMenu(TDEListView *,TQListViewItem *item,const TQPoi
      return;
   };
 
-  if (m_menu==0)
+  if (!m_menu)
      m_menu = new TDEPopupMenu(this);
   else
      m_menu->clear();

@@ -67,7 +67,7 @@
 #include <kbookmarkimporter_opera.h>
 #include <kbookmarkexporter.h>
 
-ActionsImpl* ActionsImpl::s_self = 0;
+ActionsImpl* ActionsImpl::s_self = nullptr;
 
 // decoupled from resetActions in toplevel.cpp
 // as resetActions simply uses the action groups
@@ -342,7 +342,7 @@ void ActionsImpl::slotCopy() {
     Q_ASSERT(ListView::self()->selectedItemsMap().count() != 0);
     TQValueList<KBookmark> bookmarks
         = ListView::self()->itemsToBookmarks(ListView::self()->selectedItemsMap());
-    KBookmarkDrag* data = KBookmarkDrag::newDrag(bookmarks, 0 /* not this ! */);
+    KBookmarkDrag* data = KBookmarkDrag::newDrag(bookmarks, nullptr /* not this ! */);
     kapp->clipboard()->setData(data, TQClipboard::Clipboard);
 }
 
@@ -453,7 +453,7 @@ void ActionsImpl::slotDelayedPrint() {
     Q_ASSERT(s_part);
     DCOPRef(s_appId, s_objId).send("print", false);
     delete s_part;
-    s_part = 0;
+    s_part = nullptr;
 }
 
 /* -------------------------------------- */

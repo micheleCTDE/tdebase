@@ -32,7 +32,7 @@ class HistorySidebarConfig : public TDECModule
   TQ_OBJECT
 
 public:
-  HistorySidebarConfig( TQWidget *parent=0, const char* name=0, const TQStringList &list=TQStringList() );
+  HistorySidebarConfig( TQWidget *parent=nullptr, const char* name=nullptr, const TQStringList &list=TQStringList() );
 
   void load();
   void save();

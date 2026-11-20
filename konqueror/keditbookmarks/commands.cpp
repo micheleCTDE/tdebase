@@ -639,7 +639,7 @@ KEBMacroCommand* CmdGen::insertMimeSource(
 ) {
     TQMimeSource *data = _data;
     bool modified = false;
-    const char *format = 0;
+    const char *format = nullptr;
     for (int i = 0; format = data->format(i), format; i++) {
         // qt docs don't say if encodedData(blah) where
         // blah is not a stored mimetype should return null
@@ -672,7 +672,7 @@ KEBMacroCommand* CmdGen::insertMimeSource(
                     title = url.prettyURL();
                 urlBks << KBookmark::standaloneBookmark(title, url, df.readIcon());
             }
-            KBookmarkDrag *mydrag = KBookmarkDrag::newDrag(urlBks, 0);
+            KBookmarkDrag *mydrag = KBookmarkDrag::newDrag(urlBks, nullptr);
             modified = true;
             data = mydrag;
         }
@@ -681,7 +681,7 @@ KEBMacroCommand* CmdGen::insertMimeSource(
     {
         if (modified) // Shouldn't happen
             delete data;
-        return 0;
+        return nullptr;
     }
     KEBMacroCommand *mcmd = new KEBMacroCommand(cmdName);
     TQString currentAddress = addr;

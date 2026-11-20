@@ -59,7 +59,7 @@
 
 KonqFrameTabs::KonqFrameTabs(TQWidget* parent, KonqFrameContainerBase* parentContainer,
                              KonqViewManager* viewManager, const char * name)
-  : KTabWidget(parent, name), m_rightWidget(0), m_leftWidget(0), m_alwaysTabBar(false),
+  : KTabWidget(parent, name), m_rightWidget(nullptr), m_leftWidget(nullptr), m_alwaysTabBar(false),
     m_closeOtherTabsId(0)
 {
   TDEAcceleratorManager::setNoAccel(this);
@@ -75,7 +75,7 @@ KonqFrameTabs::KonqFrameTabs(TQWidget* parent, KonqFrameContainerBase* parentCon
   m_pParentContainer = parentContainer;
   m_pChildFrameList = new TQPtrList<KonqFrameBase>;
   m_pChildFrameList->setAutoDelete(false);
-  m_pActiveChild = 0L;
+  m_pActiveChild = nullptr;
   m_pViewManager = viewManager;
 
   connect( this, TQ_SIGNAL( currentChanged ( TQWidget * ) ),
@@ -252,7 +252,7 @@ void KonqFrameTabs::printFrameInfo( const TQString& spaces )
   int childFrameCount = m_pChildFrameList->count();
   for (int i = 0 ; i < childFrameCount ; i++) {
     child = m_pChildFrameList->at(i);
-    if (child != 0L)
+    if (child)
       child->printFrameInfo(spaces + "  ");
     else
       kdDebug(1202) << spaces << "  Null child" << endl;
@@ -306,7 +306,7 @@ void KonqFrameTabs::insertChildFrame( KonqFrameBase* frame, int index )
       if (m_rightWidget)
         m_rightWidget->setEnabled( m_pChildFrameList->count()>1 );
       KonqView* activeChildView = frame->activeChildView();
-      if (activeChildView != 0L) {
+      if (activeChildView) {
         activeChildView->setCaption( activeChildView->caption() );
         activeChildView->setTabIcon( activeChildView->url() );
       }
@@ -512,7 +512,7 @@ void KonqFrameTabs::slotMouseMiddleClick()
   KURL filteredURL ( KonqMisc::konqFilteredURL( this, TQApplication::clipboard()->text() ) );
   if ( !filteredURL.isEmpty() ) {
     KonqView* newView = m_pViewManager->addTab(TQString::null, TQString::null, false, false);
-    if (newView == 0L) return;
+    if (!newView) return;
     m_pViewManager->mainWindow()->openURL( newView, filteredURL, TQString::null );
     m_pViewManager->showTab( newView );
     m_pViewManager->mainWindow()->focusLocationBar();
@@ -551,7 +551,7 @@ void KonqFrameTabs::slotReceivedDropEvent( TQDropEvent *e )
   bool ok = KURLDrag::decode( e, lstDragURLs );
   if ( ok && lstDragURLs.first().isValid() ) {
     KonqView* newView = m_pViewManager->addTab(TQString::null, TQString::null, false, false);
-    if (newView == 0L) return;
+    if (!newView) return;
     m_pViewManager->mainWindow()->openURL( newView, lstDragURLs.first(), TQString::null );
     m_pViewManager->showTab( newView );
     m_pViewManager->mainWindow()->focusLocationBar();

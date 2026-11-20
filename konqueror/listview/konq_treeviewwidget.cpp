@@ -195,7 +195,7 @@ void KonqTreeViewWidget::slotNewItems( const KFileItemList &entries )
     TQPtrListIterator<KFileItem> kit( entries );
     KURL dir( (*kit)->url().upURL() );
 
-    KonqListViewDir *parentDir = 0L;
+    KonqListViewDir *parentDir = nullptr;
     if ( !m_url.equals( dir, true ) ) // ignore trailing slash
         parentDir = m_dictSubDirs[ dir.url(-1) ];
 
@@ -207,8 +207,8 @@ void KonqTreeViewWidget::slotNewItems( const KFileItemList &entries )
 
     for ( ; kit.current(); ++kit )
     {
-        KonqListViewDir *dirItem = 0;
-        KonqListViewItem *fileItem = 0;
+        KonqListViewDir *dirItem = nullptr;
+        KonqListViewItem *fileItem = nullptr;
 
         if ( parentDir ) // adding under a directory item
         {

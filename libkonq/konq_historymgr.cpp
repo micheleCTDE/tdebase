@@ -321,7 +321,7 @@ void KonqHistoryManager::addToHistory( bool pending, const KURL& _url,
 	// If there is no entry for the url yet, we just store the url.
 	KonqHistoryEntry *oldEntry = findEntry( url );
 	m_pending.insert( u, oldEntry ?
-                          new KonqHistoryEntry( *oldEntry ) : 0L );
+                          new KonqHistoryEntry( *oldEntry ) : nullptr );
     }
 
     // notify all konqueror instances about the entry
@@ -638,7 +638,7 @@ KonqHistoryEntry * KonqHistoryManager::createFallbackEntry(const TQString& item)
     }
 
 
-    KonqHistoryEntry *entry = 0L;
+    KonqHistoryEntry *entry = nullptr;
     KURL u( item.left( len ));
     if ( u.isValid() ) {
 	entry = new KonqHistoryEntry;
@@ -656,7 +656,7 @@ KonqHistoryEntry * KonqHistoryManager::findEntry( const KURL& url )
 {
     // small optimization (dict lookup) for items _not_ in our history
     if ( !KParts::HistoryProvider::contains( url.url() ) )
-        return 0L;
+        return nullptr;
 
     return m_history.findEntry( url );
 }
@@ -710,7 +710,7 @@ KonqHistoryEntry * KonqHistoryList::findEntry( const KURL& url )
 	entry = prev();
     }
 
-    return 0L;
+    return nullptr;
 }
 
 // sort by lastVisited date (oldest go first)

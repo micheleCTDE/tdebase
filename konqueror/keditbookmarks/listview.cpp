@@ -53,10 +53,10 @@
 
 // #define DEBUG_ADDRESSES
 
-ListView* ListView::s_self = 0;
+ListView* ListView::s_self = nullptr;
 
 int ListView::s_myrenamecolumn = -1;
-KEBListViewItem *ListView::s_myrenameitem = 0;
+KEBListViewItem *ListView::s_myrenameitem = nullptr;
 
 TQStringList ListView::s_selected_addresses;
 TQString ListView::s_current_address;
@@ -254,11 +254,11 @@ TQValueVector<KEBListViewItem *> ListView::selectedItemsMap() const
 KEBListViewItem * ListView::firstSelected() const
 {
     if(mSelectedItems.isEmpty())
-        return 0L;
+        return nullptr;
 
     TQValueVector<KEBListViewItem *> selected = selectedItemsMap(); 
     if(selected.isEmpty())
-        return 0L;
+        return nullptr;
     else
         return *(selected.constBegin());
 }
@@ -294,7 +294,7 @@ TQValueList<TQString> ListView::selectedAddresses()
 
 TQValueList<KBookmark> ListView::selectedBookmarksExpanded() const {
     TQValueList<KBookmark> bookmarks;
-    for (TQListViewItemIterator it(m_listView); it.current() != 0; ++it) {
+    for (TQListViewItemIterator it(m_listView); it.current(); ++it) {
         if (!it.current()->isSelected())
             continue;
         if(it.current() == m_listView->firstChild()) // root case
@@ -328,7 +328,7 @@ void ListView::selectedBookmarksExpandedHelper(KEBListViewItem * item, TQValueLi
 
 TQValueList<KBookmark> ListView::allBookmarks() const {
     TQValueList<KBookmark> bookmarks;
-    for (TQListViewItemIterator it(m_listView); it.current() != 0; ++it)
+    for (TQListViewItemIterator it(m_listView); it.current(); ++it)
     {
         KEBListViewItem * item = static_cast<KEBListViewItem *>(it.current());
         if (!item->isEmptyFolderPadder() && (item->childCount() == 0))
@@ -364,16 +364,16 @@ KEBListViewItem* ListView::getItemAtAddress(const TQString &address) const {
 
     for (TQStringList::Iterator it = addresses.begin(); it != addresses.end(); ++it) {
         if (item = item->firstChild(), !item)
-            return 0;
+            return nullptr;
         for (unsigned int i = 0; i < (*it).toUInt(); ++i)
             if (item = item->nextSibling(), !item)
-                return 0;
+                return nullptr;
     }
     return static_cast<KEBListViewItem *>(item);
 }
 
 void ListView::setOpen(bool open) {
-    for (TQListViewItemIterator it(m_listView); it.current() != 0; ++it)
+    for (TQListViewItemIterator it(m_listView); it.current(); ++it)
         if (it.current()->parent())
             it.current()->setOpen(open);
 }
@@ -418,7 +418,7 @@ void ListView::handleDropped(KEBListView *, TQDropEvent *e, TQListViewItem *newP
         ? (static_cast<KEBListViewItem *>(newParent)->bookmark().address() + "/0")
         : (KBookmark::nextAddress(itemAfter->bookmark().address()));
 
-    KEBMacroCommand *mcmd = 0;
+    KEBMacroCommand *mcmd = nullptr;
 
     if (!inApp) {
         mcmd = CmdGen::insertMimeSource(i18n("Drop Items"), e, newAddress);
@@ -474,7 +474,7 @@ void ListView::updateTree() {
 }
 
 void ListView::fillWithGroup(KEBListView *lv, KBookmarkGroup group, KEBListViewItem *parentItem) {
-    KEBListViewItem *lastItem = 0;
+    KEBListViewItem *lastItem = nullptr;
     if (!parentItem) 
     {
         lv->clear();
@@ -488,7 +488,7 @@ void ListView::fillWithGroup(KEBListView *lv, KBookmarkGroup group, KEBListViewI
         return;
     }
     for (KBookmark bk = group.first(); !bk.isNull(); bk = group.next(bk)) {
-        KEBListViewItem *item = 0;
+        KEBListViewItem *item = nullptr;
         if (bk.isGroup()) {
             KBookmarkGroup grp = bk.toGroup();
             item = (parentItem)
@@ -563,7 +563,7 @@ void ListView::handleDoubleClicked(KEBListView *lv, TQListViewItem *item, const 
 void ListView::handleItemRenamed(KEBListView *lv, TQListViewItem *item, const TQString &newText, int column) {
     Q_ASSERT(item);
     KBookmark bk = static_cast<KEBListViewItem *>(item)->bookmark();
-    KCommand *cmd = 0;
+    KCommand *cmd = nullptr;
     if (column == KEBListView::NameColumn) {
         if (newText.isEmpty()) {
             // can't have an empty name, therefore undo the user action
@@ -634,7 +634,7 @@ void ListView::renameNextCell(bool fwd) {
 
 class KeyPressEater : public TQObject {
     public:
-        KeyPressEater( TQWidget *parent = 0, const char *name = 0 )
+        KeyPressEater( TQWidget *parent = nullptr, const char *name = nullptr )
             : TQObject(parent, name) {
             m_allowedToTab = true;
         }

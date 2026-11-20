@@ -50,7 +50,7 @@ public:
 };
 
 KfindTabWidget::KfindTabWidget(TQWidget *parent, const char *name)
-  : TQTabWidget( parent, name ), regExpDialog(0)
+  : TQTabWidget( parent, name ), regExpDialog(nullptr)
 {
     // This validator will be used for all numeric edit fields
     //KDigitValidator *digitV = new KDigitValidator(this);
@@ -76,7 +76,7 @@ KfindTabWidget::KfindTabWidget(TQWidget *parent, const char *name)
     subdirsCb->setChecked(true);
     caseSensCb->setChecked(false);
     useLocateCb->setChecked(false);
-    if(TDEStandardDirs::findExe("locate")==NULL)
+    if(!TDEStandardDirs::findExe("locate"))
     	useLocateCb->setEnabled(false);
 
     nameBox->setDuplicatesEnabled(false);
@@ -271,7 +271,7 @@ KfindTabWidget::KfindTabWidget(TQWidget *parent, const char *name)
 	   "program files and images).</qt>");
     TQToolTip::add(binaryContextCb,binaryTooltip);
 
-    TQPushButton* editRegExp = 0;
+    TQPushButton* editRegExp = nullptr;
     if ( !TDETrader::self()->query("KRegExpEditor/KRegExpEditor").isEmpty() ) {
       // The editor is available, so lets use it.
       editRegExp = new TQPushButton(i18n("&Edit..."), pages[2], "editRegExp");
@@ -567,7 +567,7 @@ bool KfindTabWidget::isDateValid()
     str = i18n("Unable to search dates in the future.");
 
   if (!str.isNull()) {
-    KMessageBox::sorry(0, str);
+    KMessageBox::sorry(nullptr, str);
     return false;
   }
   return true;
@@ -658,7 +658,7 @@ void KfindTabWidget::setQuery(KQuery *query)
     }
     else
     {
-       time_t cur = time(NULL);
+       time_t cur = time(nullptr);
        time_t minutes = cur;
 
        switch (betweenType->currentItem())

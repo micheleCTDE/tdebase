@@ -110,7 +110,7 @@ void KonqyPreloader::updateCount()
 	if( !check_always_preloaded_timer.isActive())
 	    {
 	    if( kapp->tdeinitExec( TQString::fromLatin1( "konqueror" ),
-		TQStringList() << TQString::fromLatin1( "--preload" ), NULL, NULL, "0" ) == 0 )
+		TQStringList() << TQString::fromLatin1( "--preload" ), nullptr, nullptr, "0" ) == 0 )
 		{
 		kdDebug( 1202 ) << "Preloading Konqueror instance" << endl;
 	        check_always_preloaded_timer.start( 5000, true );

@@ -68,7 +68,7 @@ class KonqInfoListViewWidget : public KonqBaseListViewWidget
        */
       struct KonqILVMimeType
       {
-          KonqILVMimeType() : mimetype(0), count(0), hasPlugin(false) {};
+          KonqILVMimeType() : mimetype(nullptr), count(0), hasPlugin(false) {};
 
           KMimeType::Ptr  mimetype;
           int             count;

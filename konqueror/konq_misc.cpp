@@ -77,7 +77,7 @@ KonqMainWindow * KonqMisc::createSimpleWindow( const KURL & _url, const TQString
 
   KonqMainWindow *win = new KonqMainWindow( KURL(), false );
   win->setInitialFrameName( frameName );
-  win->openURL( 0L, url );
+  win->openURL( nullptr, url );
   win->show();
 
   return win;
@@ -91,7 +91,7 @@ KonqMainWindow * KonqMisc::createSimpleWindow( const KURL & url, const KParts::U
   req.args = args;
   req.tempFile = tempFile;
   KonqMainWindow *win = new KonqMainWindow( KURL(), false );
-  win->openURL( 0L, url, TQString::null, req );
+  win->openURL( nullptr, url, TQString::null, req );
   win->show();
 
   return win;
@@ -126,11 +126,11 @@ KonqMainWindow * KonqMisc::createBrowserWindowFromProfile( const TQString &path,
       if ( forbidUseHTML )
           mainWindow->setShowHTML( false );
   }
-  else if( KonqMainWindow::isPreloaded() && KonqMainWindow::preloadedWindow() != NULL )
+  else if( KonqMainWindow::isPreloaded() && KonqMainWindow::preloadedWindow() )
   {
       mainWindow = KonqMainWindow::preloadedWindow();
       TDEStartupInfo::setWindowStartupId( mainWindow->winId(), kapp->startupId());
-      KonqMainWindow::setPreloadedWindow( NULL );
+      KonqMainWindow::setPreloadedWindow( nullptr );
       KonqMainWindow::setPreloadedFlag( false );
       mainWindow->resetWindow();
       mainWindow->reparseConfiguration();
@@ -149,7 +149,7 @@ KonqMainWindow * KonqMisc::createBrowserWindowFromProfile( const TQString &path,
       cfg.setGroup( "Profile" );
       TQString xmluiFile=cfg.readEntry("XMLUIFile","konqueror.rc");
 
-      mainWindow = new KonqMainWindow( KURL(), false, 0, xmluiFile );
+      mainWindow = new KonqMainWindow( KURL(), false, nullptr, xmluiFile );
       if ( forbidUseHTML )
           mainWindow->setShowHTML( false );
       KonqOpenURLRequest req;
@@ -170,16 +170,16 @@ KonqMainWindow * KonqMisc::newWindowFromHistory( KonqView* view, int steps )
 
   const HistoryEntry * he = view->historyAt(newPos);  
   if(!he)
-      return 0L;
+      return nullptr;
 
   KonqMainWindow* mainwindow = createNewWindow(he->url, KParts::URLArgs(), 
 					       false, TQStringList(), false, /*openURL*/false);
   if(!mainwindow)
-      return 0L;
+      return nullptr;
   KonqView* newView = mainwindow->currentView();  
      
   if(!newView)
-      return 0L;
+      return nullptr;
 
   newView->copyHistory(view);
   newView->setHistoryPos(newPos);
@@ -221,7 +221,7 @@ TQString KonqMisc::konqFilteredURL( TQWidget* parent, const TQString& _url, cons
 }
 
 KonqDraggableLabel::KonqDraggableLabel( KonqMainWindow* mw, const TQString& text )
-  : TQLabel( text, 0L, "tde toolbar widget" )	// Use this name for it to be styled!
+  : TQLabel( text, nullptr, "tde toolbar widget" )	// Use this name for it to be styled!
   , m_mw(mw)
 {
   setBackgroundMode( TQt::PaletteButton );
@@ -275,7 +275,7 @@ void KonqDraggableLabel::dropEvent( TQDropEvent* ev )
 
 void KonqDraggableLabel::delayedOpenURL()
 {
-    m_mw->openURL( 0L, _savedLst.first() );
+    m_mw->openURL( nullptr, _savedLst.first() );
 }
 
 #include "konq_misc.moc"

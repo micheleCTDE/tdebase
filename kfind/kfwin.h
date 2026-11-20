@@ -33,7 +33,7 @@ class KfindWindow: public   TDEListView
 {
   TQ_OBJECT
 public:
-  KfindWindow( TQWidget * parent = 0, const char * name = 0 );
+  KfindWindow( TQWidget * parent = nullptr, const char * name = nullptr );
 
   void beginSearch(const KURL& baseUrl);
   void endSearch();

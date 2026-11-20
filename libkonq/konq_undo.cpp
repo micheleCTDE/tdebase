@@ -158,7 +158,7 @@ void KonqCommandRecorder::slotCopyingLinkDone( TDEIO::Job *, const KURL &from, c
   d->m_cmd.m_opStack.prepend( op );
 }
 
-KonqUndoManager *KonqUndoManager::s_self = 0;
+KonqUndoManager *KonqUndoManager::s_self = nullptr;
 unsigned long KonqUndoManager::s_refCnt = 0;
 
 class KonqUndoManager::KonqUndoManagerPrivate
@@ -167,7 +167,7 @@ public:
   KonqUndoManagerPrivate()
   {
       m_uiserver = new UIServer_stub( "tdeio_uiserver", "UIServer" );
-      m_undoJob = 0;
+      m_undoJob = nullptr;
   }
   ~KonqUndoManagerPrivate()
   {
@@ -203,7 +203,7 @@ KonqUndoManager::KonqUndoManager()
   d = new KonqUndoManagerPrivate;
   d->m_syncronized = initializeFromKDesky();
   d->m_lock = false;
-  d->m_currentJob = 0;
+  d->m_currentJob = nullptr;
 }
 
 KonqUndoManager::~KonqUndoManager()
@@ -222,7 +222,7 @@ void KonqUndoManager::decRef()
   if ( s_refCnt == 0 && s_self )
   {
     delete s_self;
-    s_self = 0;
+    s_self = nullptr;
   }
 }
 
@@ -290,7 +290,7 @@ void KonqUndoManager::undo()
       // Because undo can happen with an accidental Ctrl-Z, we want to always confirm.
       if ( !KonqOperations::askDeleteConfirmation( fileCleanupStack, KonqOperations::DEL,
                                                    KonqOperations::FORCE_CONFIRMATION,
-                                                   0 /* TODO parent */ ) )
+                                                   nullptr /* TODO parent */ ) )
           return;
   }
 
@@ -358,12 +358,12 @@ void KonqUndoManager::stopUndo( bool step )
     d->m_dirCleanupStack.clear();
     d->m_fileCleanupStack.clear();
     d->m_undoState = REMOVINGDIRS;
-    d->m_undoJob = 0;
+    d->m_undoJob = nullptr;
 
     if ( d->m_currentJob )
         d->m_currentJob->kill( true );
 
-    d->m_currentJob = 0;
+    d->m_currentJob = nullptr;
 
     if ( step )
         undoStep();
@@ -374,13 +374,13 @@ void KonqUndoManager::slotResult( TDEIO::Job *job )
   d->m_uiserver->jobFinished( d->m_uiserverJobId );
   if ( job->error() )
   {
-    job->showErrorDialog( 0L );
-    d->m_currentJob = 0;
+    job->showErrorDialog( nullptr );
+    d->m_currentJob = nullptr;
     stopUndo( false );
     if ( d->m_undoJob )
     {
         delete d->m_undoJob;
-        d->m_undoJob = 0;
+        d->m_undoJob = nullptr;
     }
   }
 
@@ -396,7 +396,7 @@ void KonqUndoManager::addDirToUpdate( const KURL& url )
 
 void KonqUndoManager::undoStep()
 {
-  d->m_currentJob = 0;
+  d->m_currentJob = nullptr;
 
   if ( d->m_undoState == MAKINGDIRS )
       undoMakingDirectories();
@@ -514,13 +514,13 @@ void KonqUndoManager::undoRemovingDirectories()
     else
     {
       d->m_current.m_valid = false;
-      d->m_currentJob = 0;
+      d->m_currentJob = nullptr;
       if ( d->m_undoJob )
       {
           kdDebug(1203) << "KonqUndoManager::undoStep deleting undojob" << endl;
           d->m_uiserver->jobFinished( d->m_uiserverJobId );
           delete d->m_undoJob;
-          d->m_undoJob = 0;
+          d->m_undoJob = nullptr;
       }
       KDirNotify_stub allDirNotify( "*", "KDirNotify*" );
       TQValueList<KURL>::ConstIterator it = d->m_dirsToUpdate.begin();

@@ -61,10 +61,10 @@ bool s_interactive = true;
 
 static const TDECmdLineOptions options[] =
 {
-   { "noninteractive", I18N_NOOP("Non interactive use: no message boxes"), 0},
-   { "commands", I18N_NOOP("Show available commands"), 0},
-   { "+command", I18N_NOOP("Command (see --commands)"), 0},
-   { "+[URL(s)]", I18N_NOOP("Arguments for command"), 0},
+   { "noninteractive", I18N_NOOP("Non interactive use: no message boxes"), nullptr},
+   { "commands", I18N_NOOP("Show available commands"), nullptr},
+   { "+command", I18N_NOOP("Command (see --commands)"), nullptr},
+   { "+[URL(s)]", I18N_NOOP("Arguments for command"), nullptr},
    TDECmdLineLastOption
 };
 
@@ -227,20 +227,20 @@ static bool startNewKonqueror( TQString url, TQString mimetype, const TQString& 
     KService::Ptr serv;
     if( offers.count() > 0 )
         serv = offers.first();
-    return serv == NULL || !allowed_parts.contains( serv->desktopEntryName() + TQString::fromLatin1(".desktop") );
+    return !serv || !allowed_parts.contains( serv->desktopEntryName() + TQString::fromLatin1(".desktop") );
 }
 
 static int currentScreen()
 {
-    if( tqt_xdisplay() != NULL )
+    if( tqt_xdisplay() )
         return tqt_xscreen();
     // case when there's no TDEApplication instance
     const char* env = getenv( "DISPLAY" );
-    if( env == NULL )
+    if( !env )
         return 0;
     const char* dotpos = strrchr( env, '.' );
     const char* colonpos = strrchr( env, ':' );
-    if( dotpos != NULL && colonpos != NULL && dotpos > colonpos )
+    if( dotpos && colonpos && dotpos > colonpos )
         return atoi( dotpos + 1 );
     return 0;
 }
@@ -287,11 +287,11 @@ void clientApp::sendASNChange()
     data.addPid( 0 );   // say there's another process for this ASN with unknown PID
     data.setHostname(); // ( no need to bother to get this konqy's PID )
     Display* dpy = tqt_xdisplay();
-    if( dpy == NULL ) // we may be running without TQApplication here
-        dpy = XOpenDisplay( NULL );
-    if( dpy != NULL )
+    if( !dpy ) // we may be running without TQApplication here
+        dpy = XOpenDisplay( nullptr );
+    if( dpy )
         TDEStartupInfo::sendChangeX( dpy, id, data );
-    if( dpy != NULL && dpy != tqt_xdisplay())
+    if( dpy && dpy != tqt_xdisplay())
         XCloseDisplay( dpy );
 }
 
@@ -322,7 +322,7 @@ bool clientApp::createNewWindow(const KURL & url, bool newTab, bool tempFile, co
             clientApp app;
             TDEStartupInfo::appStarted();
 
-            KRun * run = new KRun( url, 0, 0, false, false /* no progress window */ ); // TODO pass tempFile [needs support in the KRun ctor]
+            KRun * run = new KRun( url, nullptr, 0, false, false /* no progress window */ ); // TODO pass tempFile [needs support in the KRun ctor]
             TQObject::connect( run, TQ_SIGNAL( finished() ), &app, TQ_SLOT( delayedQuit() ));
             TQObject::connect( run, TQ_SIGNAL( error() ), &app, TQ_SLOT( delayedQuit() ));
             app.exec();
@@ -392,7 +392,7 @@ bool clientApp::openProfile( const TQString & profileName, const TQString & url,
   {
     TQString error;
     if ( TDEApplication::startServiceByDesktopPath( TQString::fromLatin1("konqueror.desktop"),
-        TQString::fromLatin1("--silent"), &error, &appId, NULL, startup_id_str ) > 0 )
+        TQString::fromLatin1("--silent"), &error, &appId, nullptr, startup_id_str ) > 0 )
     {
       kdError() << "Couldn't start konqueror from konqueror.desktop: " << error << endl;
       return false;
@@ -519,7 +519,7 @@ bool clientApp::doIt()
     }
     else if ( argc == 2 )
     {
-      KRun * run = new KRun( args->url(1), 0, 0, false, false /* no progress window */ );
+      KRun * run = new KRun( args->url(1), nullptr, 0, false, false /* no progress window */ );
       TQObject::connect( run, TQ_SIGNAL( finished() ), &app, TQ_SLOT( delayedQuit() ));
       TQObject::connect( run, TQ_SIGNAL( error() ), &app, TQ_SLOT( delayedQuit() ));
       app.exec();
@@ -537,7 +537,7 @@ bool clientApp::doIt()
   }
   else if ( command == "openBrowser" )
   {
-    KRun * run = new KRun( "http://default.browser", 0, 0, false, false /* no progress window */ );
+    KRun * run = new KRun( "http://default.browser", nullptr, 0, false, false /* no progress window */ );
     TQObject::connect( run, TQ_SIGNAL( finished() ), &app, TQ_SLOT( delayedQuit() ));
     TQObject::connect( run, TQ_SIGNAL( error() ), &app, TQ_SLOT( delayedQuit() ));
     app.exec();
@@ -566,7 +566,7 @@ bool clientApp::doIt()
           KURL src = KURLRequesterDlg::getURL();
           if (!src.isEmpty()) {
              if (!src.isValid()) {
-                KMessageBox::error(0, i18n("Unable to download from an invalid URL."));
+                KMessageBox::error(nullptr, i18n("Unable to download from an invalid URL."));
                 continue;
              }
              srcLst.append(src);

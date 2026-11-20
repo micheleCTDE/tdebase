@@ -38,13 +38,13 @@
 
 static const TDECmdLineOptions options[] =
 {
-  { "silent", I18N_NOOP("Start without a default window"), 0 },
-  { "preload", I18N_NOOP("Preload for later use"), 0 },
-  { "profile <profile>",   I18N_NOOP("Profile to open"), 0 },
-  { "profiles", I18N_NOOP("List available profiles"), 0 },
-  { "mimetype <mimetype>",   I18N_NOOP("Mimetype to use for this URL (e.g. text/html or inode/directory)"), 0 },
-  { "select", I18N_NOOP("For URLs that point to files, opens the directory and selects the file, instead of opening the actual file"), 0 },
-  { "+[URL]",   I18N_NOOP("Location to open"), 0 },
+  { "silent", I18N_NOOP("Start without a default window"), nullptr },
+  { "preload", I18N_NOOP("Preload for later use"), nullptr },
+  { "profile <profile>",   I18N_NOOP("Profile to open"), nullptr },
+  { "profiles", I18N_NOOP("List available profiles"), nullptr },
+  { "mimetype <mimetype>",   I18N_NOOP("Mimetype to use for this URL (e.g. text/html or inode/directory)"), nullptr },
+  { "select", I18N_NOOP("For URLs that point to files, opens the directory and selects the file, instead of opening the actual file"), nullptr },
+  { "+[URL]",   I18N_NOOP("Location to open"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -163,7 +163,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
          else
          {
              KURL::List urlList;
-             KonqMainWindow * mainwin = 0L;
+             KonqMainWindow * mainwin = nullptr;
              for ( int i = 0; i < args->count(); i++ )
              {
                  // KonqMisc::konqFilteredURL doesn't cope with local files... A bit of hackery below
@@ -174,7 +174,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
                  if (url.isLocalFile() && TQFile::exists(url.path())) // "konqueror index.html"
                      urlToOpen = url;
                  else
-                     urlToOpen = KURL( KonqMisc::konqFilteredURL(0L, TQString::fromLocal8Bit(args->arg(i))) ); // "konqueror slashdot.org"
+                     urlToOpen = KURL( KonqMisc::konqFilteredURL(nullptr, TQString::fromLocal8Bit(args->arg(i))) ); // "konqueror slashdot.org"
 
                  if ( !mainwin ) {
                      KParts::URLArgs urlargs;
@@ -209,7 +209,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
   // any parts loaded when KLibLoader::cleanUp is called.
   // Their deletion was postponed in their event()
   // (and Qt doesn't delete WDestructiveClose widgets on exit anyway :(  )
-  while( KonqMainWindow::mainWindowList() != NULL )
+  while( KonqMainWindow::mainWindowList() != nullptr )
   { // the list will be deleted by last KonqMainWindow
       delete KonqMainWindow::mainWindowList()->first();
   }

@@ -36,7 +36,7 @@
 
 #include "konq_combo.h"
 
-TDEConfig * KonqCombo::s_config = 0L;
+TDEConfig * KonqCombo::s_config = nullptr;
 const int KonqCombo::temporary = 0;
 
 static TQString titleOfURL( const TQString& urlStr )
@@ -79,14 +79,14 @@ private:
 class KonqComboLineEdit : public KLineEdit
 {
 public:
-    KonqComboLineEdit( TQWidget *parent=0, const char *name=0 );
+    KonqComboLineEdit( TQWidget *parent=nullptr, const char *name=nullptr );
     void setCompletedItems( const TQStringList& items );
 };
 
 class KonqComboCompletionBox : public TDECompletionBox
 {
 public:
-    KonqComboCompletionBox( TQWidget *parent, const char *name = 0 );
+    KonqComboCompletionBox( TQWidget *parent, const char *name = nullptr );
     void setItems( const TQStringList& items );
     void insertStringList( const TQStringList & list, int index = -1 );
 };
@@ -243,7 +243,7 @@ void KonqCombo::applyPermanent()
 
 void KonqCombo::insertItem( const TQString &text, int index, const TQString& title )
 {
-    KonqComboListBoxPixmap* item = new KonqComboListBoxPixmap( 0, text, title );
+    KonqComboListBoxPixmap* item = new KonqComboListBoxPixmap( nullptr, text, title );
     listBox()->insertItem( item, index );
 }
 
@@ -346,7 +346,7 @@ void KonqCombo::loadItems()
 
 void KonqCombo::slotSetIcon( int index )
 {
-    if( pixmap( index ) == NULL )
+    if( !pixmap( index ) )
         // on-demand icon loading
         updateItem( KonqPixmapProvider::self()->pixmapFor( text( index ),
                     TDEIcon::SizeSmall ), text( index ), index, 
@@ -358,7 +358,7 @@ void KonqCombo::popup()
 {
   for( int i = 0; i < count(); ++i )
     {
-        if( pixmap( i ) == NULL || pixmap( i )->isNull() )
+        if( !pixmap( i ) || pixmap( i )->isNull() )
         {
             // on-demand icon loading
             updateItem( KonqPixmapProvider::self()->pixmapFor( text( i ),

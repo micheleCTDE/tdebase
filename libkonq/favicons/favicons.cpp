@@ -150,7 +150,7 @@ bool FaviconsModule::isIconOld(const TQString &icon)
     if (stat(TQFile::encodeName(icon), &st) != 0)
         return true; // Trigger a new download on error
 
-    return (time(0) - st.st_mtime) > 604800; // arbitrary value (one week)
+    return (time(nullptr) - st.st_mtime) > 604800; // arbitrary value (one week)
 }
 
 void FaviconsModule::setIconForURL(const KURL &url, const KURL &iconURL)
@@ -239,7 +239,7 @@ void FaviconsModule::slotResult(TDEIO::Job *job)
 
             iconName = "favicons/" + iconName;
 
-            io.setIODevice(0);
+            io.setIODevice(nullptr);
             io.setFileName(d->faviconsDir + iconName + ".png");
             io.setFormat("PNG");
             if (!io.write())

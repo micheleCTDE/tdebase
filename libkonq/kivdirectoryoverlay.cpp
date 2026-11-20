@@ -36,13 +36,13 @@
 #include "kivdirectoryoverlay.h"
 
 KIVDirectoryOverlay::KIVDirectoryOverlay(KFileIVI* directory)
-: m_lister(0), m_foundItems(false),
-  m_containsFolder(false), m_popularIcons(0)
+: m_lister(nullptr), m_foundItems(false),
+  m_containsFolder(false), m_popularIcons(nullptr)
 {
     if (!m_lister)
     {
         m_lister = new KDirLister;
-        m_lister->setAutoErrorHandlingEnabled(false, 0);
+        m_lister->setAutoErrorHandlingEnabled(false, nullptr);
         connect(m_lister, TQ_SIGNAL(completed()), TQ_SLOT(slotCompleted()));
         connect(m_lister, TQ_SIGNAL(newItems( const KFileItemList& )), TQ_SLOT(slotNewItems( const KFileItemList& )));
         m_lister->setShowingDotFiles(false);
@@ -105,7 +105,7 @@ void KIVDirectoryOverlay::slotCompleted()
     }
 
     delete m_popularIcons;
-    m_popularIcons = 0;
+    m_popularIcons = nullptr;
 
     emit finished();
 }
@@ -117,7 +117,7 @@ void KIVDirectoryOverlay::slotNewItems( const KFileItemList& items )
     KFileItemListIterator files( items );
 
     KFileItem* file;
-    for ( ; (file = files.current()) != 0; ++files ) {
+    for ( ; (file = files.current()) != nullptr; ++files ) {
         if ( file -> isFile() ) {
 
         TQString iconName = file -> iconName();

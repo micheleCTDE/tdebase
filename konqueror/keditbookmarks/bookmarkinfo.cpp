@@ -143,7 +143,7 @@ void BookmarkInfoWidget::commitTitle()
     {
         emit updateListViewItem();
         CurrentMgr::self()->notifyManagers(CurrentMgr::bookmarkAt(titlecmd->affectedBookmarks()).toGroup());
-        titlecmd = 0;
+        titlecmd = nullptr;
     }
 }
 
@@ -173,7 +173,7 @@ void BookmarkInfoWidget::commitURL()
     {
         emit updateListViewItem();
         CurrentMgr::self()->notifyManagers(CurrentMgr::bookmarkAt(urlcmd->affectedBookmarks()).toGroup());
-        urlcmd = 0;
+        urlcmd = nullptr;
     }
 }
 
@@ -204,7 +204,7 @@ void BookmarkInfoWidget::commitComment()
     {
         emit updateListViewItem();
         CurrentMgr::self()->notifyManagers( CurrentMgr::bookmarkAt( commentcmd->affectedBookmarks() ).toGroup());
-        commentcmd = 0;
+        commentcmd = nullptr;
     }
 }
 
@@ -233,9 +233,9 @@ BookmarkInfoWidget::BookmarkInfoWidget(TQWidget *parent, const char *name)
     timer = new TQTimer(this);
     connect(timer, TQ_SIGNAL( timeout() ), TQ_SLOT( commitChanges()));
 
-    titlecmd = 0;
-    urlcmd = 0;
-    commentcmd = 0;
+    titlecmd = nullptr;
+    urlcmd = nullptr;
+    commentcmd = nullptr;
 
     TQBoxLayout *vbox = new TQVBoxLayout(this);
     TQGridLayout *grid = new TQGridLayout(vbox, 3, 4, 4);

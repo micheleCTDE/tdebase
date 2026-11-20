@@ -73,7 +73,7 @@ class KonqPopupMenuGUIBuilder : public KXMLGUIBuilder
 {
 public:
   KonqPopupMenuGUIBuilder( TQPopupMenu *menu )
-  : KXMLGUIBuilder( 0 )
+  : KXMLGUIBuilder( nullptr )
   {
     m_menu = menu;
   }
@@ -97,7 +97,7 @@ public:
 class KonqPopupMenu::KonqPopupMenuPrivate
 {
 public:
-  KonqPopupMenuPrivate() : m_parentWidget( 0 ),
+  KonqPopupMenuPrivate() : m_parentWidget( nullptr ),
                            m_itemFlags( KParts::BrowserExtension::DefaultPopupItems )
   {
   }
@@ -193,12 +193,12 @@ KonqPopupMenu::KonqPopupMenu( KBookmarkManager *mgr, const KFileItemList &items,
                               TDEActionCollection & actions,
                               KNewMenu * newMenu,
                               bool showProperties )
-    : TQPopupMenu( 0L, "konq_popupmenu" ),
-      m_actions( actions ), m_ownActions( static_cast<TQWidget *>( 0 ), "KonqPopupMenu::m_ownActions" ),
+    : TQPopupMenu( nullptr, "konq_popupmenu" ),
+      m_actions( actions ), m_ownActions( static_cast<TQWidget *>( nullptr ), "KonqPopupMenu::m_ownActions" ),
 		  m_pMenuNew( newMenu ), m_sViewURL(viewURL), m_lstItems(items), m_pManager(mgr)
 {
     KonqPopupFlags kpf = ( showProperties ? ShowProperties : IsLink ) | ShowNewWindow;
-    init(0, kpf, KParts::BrowserExtension::DefaultPopupItems);
+    init(nullptr, kpf, KParts::BrowserExtension::DefaultPopupItems);
 }
 
 KonqPopupMenu::KonqPopupMenu( KBookmarkManager *mgr, const KFileItemList &items,
@@ -207,7 +207,7 @@ KonqPopupMenu::KonqPopupMenu( KBookmarkManager *mgr, const KFileItemList &items,
                               KNewMenu * newMenu,
                               TQWidget * parentWidget,
                               bool showProperties )
-    : TQPopupMenu( parentWidget, "konq_popupmenu" ), m_actions( actions ), m_ownActions( static_cast<TQWidget *>( 0 ), "KonqPopupMenu::m_ownActions" ), m_pMenuNew( newMenu ), m_sViewURL(viewURL), m_lstItems(items), m_pManager(mgr)
+    : TQPopupMenu( parentWidget, "konq_popupmenu" ), m_actions( actions ), m_ownActions( static_cast<TQWidget *>( nullptr ), "KonqPopupMenu::m_ownActions" ), m_pMenuNew( newMenu ), m_sViewURL(viewURL), m_lstItems(items), m_pManager(mgr)
 {
     KonqPopupFlags kpf = ( showProperties ? ShowProperties : IsLink ) | ShowNewWindow;
     init(parentWidget, kpf, KParts::BrowserExtension::DefaultPopupItems);
@@ -220,7 +220,7 @@ KonqPopupMenu::KonqPopupMenu( KBookmarkManager *mgr, const KFileItemList &items,
                               TQWidget * parentWidget,
                               KonqPopupFlags kpf,
                               KParts::BrowserExtension::PopupFlags flags)
-  : TQPopupMenu( parentWidget, "konq_popupmenu" ), m_actions( actions ), m_ownActions( static_cast<TQWidget *>( 0 ), "KonqPopupMenu::m_ownActions" ), m_pMenuNew( newMenu ), m_sViewURL(viewURL), m_lstItems(items), m_pManager(mgr)
+  : TQPopupMenu( parentWidget, "konq_popupmenu" ), m_actions( actions ), m_ownActions( static_cast<TQWidget *>( nullptr ), "KonqPopupMenu::m_ownActions" ), m_pMenuNew( newMenu ), m_sViewURL(viewURL), m_lstItems(items), m_pManager(mgr)
 {
     init(parentWidget, kpf, flags);
 }
@@ -607,7 +607,7 @@ void KonqPopupMenu::setup(KonqPopupFlags kpf)
     addGroup( "editactions" );
 
     if (d->m_itemFlags & KParts::BrowserExtension::ShowTextSelectionItems) {
-      addMerge( 0 );
+      addMerge( nullptr );
       m_factory->addClient( this );
       return;
     }
@@ -1011,7 +1011,7 @@ void KonqPopupMenu::setup(KonqPopupFlags kpf)
         }
     }
 
-    addMerge( 0 );
+    addMerge( nullptr );
     //kdDebug() << k_funcinfo << domDocument().toString() << endl;
 
     m_factory->addClient( this );

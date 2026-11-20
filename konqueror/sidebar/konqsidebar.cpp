@@ -28,7 +28,7 @@ KonqSidebar::KonqSidebar( TQWidget *parentWidget, const char *widgetName,
 {
 	// we need an instance
 	setInstance( KonqSidebarFactory::instance() );
-	m_extension = 0;
+	m_extension = nullptr;
 	// this should be your custom internal widget
 	m_widget = new Sidebar_Widget( parentWidget, this, widgetName ,universalMode, parentWidget->topLevelWidget()->property("currentProfile").toString() );
 	m_extension = new KonqSidebarBrowserExtension( this, m_widget,"KonqSidebar::BrowserExtension" );
@@ -81,8 +81,8 @@ void KonqSidebar::customEvent(TQCustomEvent* ev)
 #include <tdelocale.h>
 #include <tdeinstance.h>
 
-TDEInstance*  KonqSidebarFactory::s_instance = 0L;
-TDEAboutData* KonqSidebarFactory::s_about = 0L;
+TDEInstance*  KonqSidebarFactory::s_instance = nullptr;
+TDEAboutData* KonqSidebarFactory::s_about = nullptr;
 
 KonqSidebarFactory::KonqSidebarFactory()
     : KParts::Factory()
@@ -92,9 +92,9 @@ KonqSidebarFactory::KonqSidebarFactory()
 KonqSidebarFactory::~KonqSidebarFactory()
 {
 	delete s_instance;
-	s_instance = 0L;
+	s_instance = nullptr;
 	delete s_about;
-	s_about = 0L;
+	s_about = nullptr;
 }
 
 KParts::Part* KonqSidebarFactory::createPartObject( TQWidget *parentWidget, const char *widgetName,
@@ -116,7 +116,7 @@ TDEInstance* KonqSidebarFactory::instance()
 	if( !s_instance )
 	{
 		s_about = new TDEAboutData("konqsidebartng", I18N_NOOP("Extended Sidebar"), "0.1");
-		s_about->addAuthor("Joseph WENNINGER", 0, "jowenn@bigfoot.com");
+		s_about->addAuthor("Joseph WENNINGER", nullptr, "jowenn@bigfoot.com");
 		s_instance = new TDEInstance(s_about);
 	}
 	return s_instance;

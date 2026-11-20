@@ -36,7 +36,7 @@ class ImportCommand : public TQObject, public KCommand, public IKEBCommand
    TQ_OBJECT
 public:
    ImportCommand()
-      : KCommand(), m_utf8(false), m_folder(false), m_cleanUpCmd(0L)
+      : KCommand(), m_utf8(false), m_folder(false), m_cleanUpCmd(nullptr)
    { ; }
 
    virtual void import(const TQString &fileName, bool folder) = 0;

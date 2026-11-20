@@ -96,7 +96,7 @@ DCOPRef KonquerorIface::createNewWindow( const TQString &url, const TQString &mi
     KParts::URLArgs args;
     args.serviceType = mimetype;
     // Filter the URL, so that "kfmclient openURL gg:foo" works also when konq is already running
-    KURL finalURL = KonqMisc::konqFilteredURL( 0, url );
+    KURL finalURL = KonqMisc::konqFilteredURL( nullptr, url );
     KonqMainWindow *res = KonqMisc::createNewWindow( finalURL, args, false, TQStringList(), tempFile );
     if ( !res )
         return DCOPRef();
@@ -246,7 +246,7 @@ bool KonquerorIface::processCanBeReused( int screen )
     if( KonqMainWindow::isPreloaded())
         return false; // will be handled by preloading related code instead
     TQPtrList<KonqMainWindow>* windows = KonqMainWindow::mainWindowList();
-    if( windows == NULL )
+    if( !windows )
         return true;
     TQStringList allowed_parts = KonqSettings::safeParts();
     bool all_parts_allowed = false;
@@ -270,7 +270,7 @@ bool KonquerorIface::processCanBeReused( int screen )
     if( all_parts_allowed )
         return true;
     for( TQPtrListIterator<KonqMainWindow> it1( *windows );
-         it1 != NULL;
+         it1;
          ++it1 )
     {
         kdDebug(1202) << "processCanBeReused: count=" << (*it1)->viewCount() << endl;

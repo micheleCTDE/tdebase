@@ -63,7 +63,7 @@ public:
    */
   bool isDefaultProperties() const {
       // No parent -> we are the default properties
-      return m_defaultProps == 0L;
+      return !m_defaultProps;
   }
 
   /**

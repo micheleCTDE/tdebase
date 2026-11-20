@@ -77,7 +77,7 @@ KfindDlg::KfindDlg(const KURL & url, TQWidget *parent, const char *name)
 	  TQ_SLOT(addFile(const KFileItem*,const TQString&)));
   connect(query, TQ_SIGNAL(result(int)), TQ_SLOT(slotResult(int)));
 
-  dirwatch=NULL;
+  dirwatch=nullptr;
 }
 
 KfindDlg::~KfindDlg()
@@ -118,7 +118,7 @@ void KfindDlg::startSearch()
   enableButton(User1, true); // Enable "Stop"
   enableButton(User2, false); // Disable "Save As..."
 
-  if(dirwatch!=NULL)
+  if(dirwatch)
     delete dirwatch;
   dirwatch=new KDirWatch();
   connect(dirwatch, TQ_SIGNAL(created(const TQString&)), this, TQ_SLOT(slotNewItems(const TQString&)));

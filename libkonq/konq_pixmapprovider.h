@@ -63,7 +63,7 @@ public:
     TQString iconNameFor( const TQString& url );
 
 protected:
-    KonqPixmapProvider( TQObject *parent=0, const char *name=0 );
+    KonqPixmapProvider( TQObject *parent=nullptr, const char *name=nullptr );
 
     /**
      * Overridden from KonqFavIconMgr to update the cache

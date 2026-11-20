@@ -22,8 +22,8 @@ class KDateCombo : public TQComboBox  {
    TQ_OBJECT
 
 public:
-	KDateCombo(TQWidget *parent=0, const char *name=0);
-	KDateCombo(const TQDate & date, TQWidget *parent=0, const char *name=0);
+	KDateCombo(TQWidget *parent=nullptr, const char *name=nullptr);
+	KDateCombo(const TQDate & date, TQWidget *parent=nullptr, const char *name=nullptr);
 	~KDateCombo();
 
 	TQDate & getDate(TQDate *currentDate);

@@ -101,7 +101,7 @@ public:
   enum ComboAction { ComboClear, ComboAdd, ComboRemove };
   enum PageSecurity { NotCrypted, Encrypted, Mixed };
 
-  KonqMainWindow( const KURL &initialURL = KURL(), bool openInitialURL = true, const char *name = 0, const TQString& xmluiFile="konqueror.rc");
+  KonqMainWindow( const KURL &initialURL = KURL(), bool openInitialURL = true, const char *name = nullptr, const TQString& xmluiFile="konqueror.rc");
   ~KonqMainWindow();
 
 
@@ -375,7 +375,7 @@ public slots:
   void slotShowHTML();
   void slotLockView();
   void slotLinkView();
-  void slotReload( KonqView* view = 0L );
+  void slotReload( KonqView* view = nullptr );
   void slotStop();
   void slotReloadStop();
 

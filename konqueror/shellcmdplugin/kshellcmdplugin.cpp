@@ -42,10 +42,10 @@ void KShellCmdPlugin::slotExecuteShellCommand()
    KonqDirPart * part = dynamic_cast<KonqDirPart *>(parent());
    if ( !part )
    {
-      KMessageBox::sorry(0L, "KShellCmdPlugin::slotExecuteShellCommand: Program error, please report a bug.");
+      KMessageBox::sorry(nullptr, "KShellCmdPlugin::slotExecuteShellCommand: Program error, please report a bug.");
       return;
    }
-   KURL url = TDEIO::NetAccess::mostLocalURL(part->url(),NULL);
+   KURL url = TDEIO::NetAccess::mostLocalURL(part->url(),nullptr);
    if ( !url.isLocalFile() )
    {
       KMessageBox::sorry(part->widget(),i18n("Executing shell commands works only on local directories."));

@@ -46,7 +46,7 @@ private:
 };
 
 KonqSoundPlayerImpl::KonqSoundPlayerImpl()
-	: m_player(0)
+	: m_player(nullptr)
 {
 	m_soundServer = Arts::Reference("global:Arts_SoundServerV2");
 	m_factory = new KDE::PlayObjectFactory(m_soundServer);
@@ -98,7 +98,7 @@ void KonqSoundPlayerImpl::play(const TQString &fileName)
 void KonqSoundPlayerImpl::stop()
 {
 	delete m_player;
-	m_player = 0;
+	m_player = nullptr;
 }
 
 bool KonqSoundPlayerImpl::isPlaying()
@@ -109,12 +109,12 @@ bool KonqSoundPlayerImpl::isPlaying()
 class KonqSoundFactory : public KLibFactory
 {
 public:
-	KonqSoundFactory(TQObject *parent = 0, const char *name = 0)
+	KonqSoundFactory(TQObject *parent = nullptr, const char *name = nullptr)
 		: KLibFactory(parent, name) {};
 	virtual ~KonqSoundFactory() {};
 
 protected:
-	virtual TQObject *createObject(TQObject * = 0, const char * = 0,
+	virtual TQObject *createObject(TQObject * = nullptr, const char * = nullptr,
 		const char *className = "TQObject", const TQStringList &args = TQStringList());
 };
 
@@ -123,7 +123,7 @@ TQObject *KonqSoundFactory::createObject(TQObject *, const char *,
 {
 	if (qstrcmp(className, "KonqSoundPlayer") == 0)
 		return new KonqSoundPlayerImpl();
-	return 0;
+	return nullptr;
 }
 
 extern "C"

@@ -58,7 +58,7 @@ class LIBKONQ_EXPORT KonqFileTip : public TQFrame
       @param pixmap the pixmap to be shown. If 0, no pixmap is shown
       */
     void setItem( KFileItem *item, const TQRect &rect = TQRect(),
-                  const TQPixmap *pixmap = 0 );
+                  const TQPixmap *pixmap = nullptr );
 
     virtual bool eventFilter( TQObject *, TQEvent *e );
 

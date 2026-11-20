@@ -40,7 +40,7 @@ public slots:
 class BookmarkInfoWidget : public TQWidget {
     TQ_OBJECT
 public:
-    BookmarkInfoWidget(TQWidget * = 0, const char * = 0);
+    BookmarkInfoWidget(TQWidget * = nullptr, const char * = nullptr);
     void showBookmark(const KBookmark &bk);
     void saveBookmark(const KBookmark &bk);
     KBookmark bookmark() { return m_bk; }

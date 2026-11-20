@@ -29,7 +29,7 @@ int main(int argc, char **argv) {
 	TDEAboutData about("knetattach", I18N_NOOP("TDE Network Wizard"), "1.0",
 		I18N_NOOP("TDE Network Wizard"),
 		TDEAboutData::License_GPL,
-		I18N_NOOP("(c) 2004 George Staikos"), 0);
+		I18N_NOOP("(c) 2004 George Staikos"), nullptr);
 
 	about.addAuthor("George Staikos", I18N_NOOP("Primary author and maintainer"), "staikos@kde.org");
 

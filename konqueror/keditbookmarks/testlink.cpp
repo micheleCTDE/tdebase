@@ -34,7 +34,7 @@
 
 #include <tdeaction.h>
 
-TestLinkItrHolder *TestLinkItrHolder::s_self = 0;
+TestLinkItrHolder *TestLinkItrHolder::s_self = nullptr;
 
 TestLinkItrHolder::TestLinkItrHolder() 
     : BookmarkIteratorHolder() {
@@ -65,7 +65,7 @@ void TestLinkItrHolder::addAffectedBookmark( const TQString & address )
 
 TestLinkItr::TestLinkItr(TQValueList<KBookmark> bks)
     : BookmarkIterator(bks) {
-    m_job = 0;
+    m_job = nullptr;
 }
 
 TestLinkItr::~TestLinkItr() {
@@ -131,7 +131,7 @@ void TestLinkItr::slotJobData(TDEIO::Job *job, const TQByteArray &data) {
 }
 
 void TestLinkItr::slotJobResult(TDEIO::Job *job) {
-    m_job = 0;
+    m_job = nullptr;
     if ( !curItem() ) return;
 
     TDEIO::TransferJob *transfer = (TDEIO::TransferJob *)job;
@@ -330,7 +330,7 @@ static const TQString updateNsInfoMod(const TQString &_nsinfo, const TQString &n
     nm.toInt(&numValid);
 
     TQString tmp;
-    tmp  =  "ADD_DATE=\"" + ((nCreate.isEmpty()) ? TQString::number(time(0)) : nCreate) + "\"";
+    tmp  =  "ADD_DATE=\"" + ((nCreate.isEmpty()) ? TQString::number(time(nullptr)) : nCreate) + "\"";
     tmp += " LAST_VISIT=\"" + ((nAccess.isEmpty()) ? TQString("0") : nAccess) + "\"";
     tmp += " LAST_MODIFIED=\"" + ((numValid) ? nm : TQString("1")) + "\"";
 

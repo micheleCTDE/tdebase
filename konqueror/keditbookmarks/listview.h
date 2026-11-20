@@ -194,7 +194,7 @@ public slots:
 private:
    void updateTree();
    void selectedBookmarksExpandedHelper(KEBListViewItem * item, TQValueList<KBookmark> & bookmarks) const;
-   void fillWithGroup(KEBListView *, KBookmarkGroup, KEBListViewItem * = 0);
+   void fillWithGroup(KEBListView *, KBookmarkGroup, KEBListViewItem * = nullptr);
 
    ListView();
 

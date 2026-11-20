@@ -64,7 +64,7 @@ KBookmarkManager * KonqBookmarkManager::s_bookmarkManager;
 
 KonqOperations::KonqOperations( TQWidget *parent )
     : TQObject( parent, "KonqOperations" ),
-      m_method( UNKNOWN ), m_info(0L), m_pasteInfo(0L)
+      m_method( UNKNOWN ), m_info(nullptr), m_pasteInfo(nullptr)
 {
 }
 
@@ -97,13 +97,13 @@ void KonqOperations::del( TQWidget * parent, int method, const KURL::List & sele
 
 void KonqOperations::emptyTrash()
 {
-  KonqOperations *op = new KonqOperations( 0L );
+  KonqOperations *op = new KonqOperations( nullptr );
   op->_del( EMPTYTRASH, KURL("trash:/"), SKIP_CONFIRMATION );
 }
 
 void KonqOperations::restoreTrashedItems( const KURL::List& urls )
 {
-  KonqOperations *op = new KonqOperations( 0L );
+  KonqOperations *op = new KonqOperations( nullptr );
   op->_restoreTrashedItems( urls );
 }
 
@@ -158,7 +158,7 @@ void KonqOperations::copy( TQWidget * parent, int method, const KURL::List & sel
   }
 
   KonqOperations * op = new KonqOperations( parent );
-  TDEIO::Job* job(0);
+  TDEIO::Job* job(nullptr);
   if (method==LINK)
      job= TDEIO::link( selectedURLs, destUrl);
   else if (method==MOVE)
@@ -440,7 +440,7 @@ void KonqOperations::asyncDrop( const KFileItem * destItem )
                 stringList.append((*it).url());
             }
             if ( TDEApplication::startServiceByDesktopPath( m_destURL.path(), stringList, &error ) > 0 )
-                KMessageBox::error( 0L, error );
+                KMessageBox::error( nullptr, error );
         }
         else
         {
@@ -599,7 +599,7 @@ void KonqOperations::doFileCopy()
         }
     }
 
-    TDEIO::Job * job = 0;
+    TDEIO::Job * job = nullptr;
     switch ( action ) {
     case TQDropEvent::Move :
         job = TDEIO::move( lst, m_destURL );
@@ -671,7 +671,7 @@ void KonqOperations::setOperation( TDEIO::Job * job, int method, const KURL::Lis
         }
     }
     else // for link
-        slotResult( 0L );
+        slotResult( nullptr );
 }
 
 void KonqOperations::slotAboutToCreate(TDEIO::Job *, const TQValueList<TDEIO::CopyInfo> &files)
@@ -681,7 +681,7 @@ void KonqOperations::slotAboutToCreate(TDEIO::Job *, const TQValueList<TDEIO::Co
 
 void KonqOperations::statURL( const KURL & url, const TQObject *receiver, const char *member )
 {
-    KonqOperations * op = new KonqOperations( 0L );
+    KonqOperations * op = new KonqOperations( nullptr );
     op->_statURL( url, receiver, member );
     op->m_method = STAT;
 }
@@ -752,7 +752,7 @@ void KonqOperations::newDir( TQWidget * parent, const KURL & baseURL )
            url = baseURL;
            url.addPath( name );
         }
-        KonqOperations::mkdir( 0L, url );
+        KonqOperations::mkdir( nullptr, url );
     }
 }
 

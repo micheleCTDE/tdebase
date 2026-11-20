@@ -30,7 +30,7 @@ class KShellCommandExecutor:public TQTextView
 {
    TQ_OBJECT
    public:
-      KShellCommandExecutor(const TQString& command, TQWidget* parent=0);
+      KShellCommandExecutor(const TQString& command, TQWidget* parent=nullptr);
       virtual ~KShellCommandExecutor();
       int exec();
    signals:

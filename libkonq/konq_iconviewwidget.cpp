@@ -57,23 +57,23 @@
 struct KonqIconViewWidgetPrivate
 {
     KonqIconViewWidgetPrivate() {
-        pActiveItem = 0;
-        pRenamingItem = 0;
+        pActiveItem = nullptr;
+        pRenamingItem = nullptr;
         bSoundPreviews = false;
-        pSoundItem = 0;
+        pSoundItem = nullptr;
         bSoundItemClicked = false;
-        pSoundPlayer = 0;
-        pSoundTimer = 0;
-        pPreviewJob = 0;
+        pSoundPlayer = nullptr;
+        pSoundTimer = nullptr;
+        pPreviewJob = nullptr;
         bAllowSetWallpaper = false;
 
         doAnimations = true;
-        m_movie = 0L;
+        m_movie = nullptr;
         m_movieBlocked = 0;
-        pFileTip = 0;
-        pActivateDoubleClick = 0L;
+        pFileTip = nullptr;
+        pActivateDoubleClick = nullptr;
         bCaseInsensitive = true;
-        pPreviewMimeTypes = 0L;
+        pPreviewMimeTypes = nullptr;
 	bProgramsURLdrag = false;
     }
     ~KonqIconViewWidgetPrivate() {
@@ -118,7 +118,7 @@ struct KonqIconViewWidgetPrivate
 
 KonqIconViewWidget::KonqIconViewWidget( TQWidget * parent, const char * name, WFlags f, bool kdesktop )
     : TDEIconView( parent, name, f ),
-      m_rootItem( 0L ), m_size( 0 ) /* default is DesktopIcon size */,
+      m_rootItem( nullptr ), m_size( 0 ) /* default is DesktopIcon size */,
       m_bDesktop( kdesktop ),
       m_bSetGridX( !kdesktop ) /* No line breaking on the desktop */
 {
@@ -252,7 +252,7 @@ void KonqIconViewWidget::slotOnItem( TQIconViewItem *_item )
 {
     KFileIVI* item = static_cast<KFileIVI *>( _item );
     // Reset icon of previous item
-    if( d->pActiveItem != 0L && d->pActiveItem != item )
+    if( d->pActiveItem && d->pActiveItem != item )
     {
         if ( d->m_movie && d->pActiveItem->isAnimated() )
         {
@@ -263,16 +263,16 @@ void KonqIconViewWidget::slotOnItem( TQIconViewItem *_item )
         else {
             d->pActiveItem->setActive( false );
         }
-        d->pActiveItem = 0L;
-        d->pFileTip->setItem( 0L );
+        d->pActiveItem = nullptr;
+        d->pFileTip->setItem( nullptr );
     }
 
     // Stop sound
-    if (d->pSoundPlayer != 0 && item != d->pSoundItem)
+    if (d->pSoundPlayer && item != d->pSoundItem)
     {
         d->pSoundPlayer->stop();
 
-        d->pSoundItem = 0;
+        d->pSoundItem = nullptr;
         if (d->pSoundTimer && d->pSoundTimer->isActive())
             d->pSoundTimer->stop();
     }
@@ -349,16 +349,16 @@ void KonqIconViewWidget::slotOnItem( TQIconViewItem *_item )
         {
             // No effect. If we want to underline on hover, we should
             // force the IVI to repaint here, though!
-            d->pActiveItem = 0L;
-            d->pFileTip->setItem( 0L );
+            d->pActiveItem = nullptr;
+            d->pFileTip->setItem( nullptr );
         }
     } // bMousePressed
     else
     {
         // All features disabled during mouse clicking, e.g. rectangular
         // selection
-        d->pActiveItem = 0L;
-        d->pFileTip->setItem( 0L );
+        d->pActiveItem = nullptr;
+        d->pFileTip->setItem( nullptr );
     }
 
     // ## shouldn't this be disabled during rectangular selection too ?
@@ -383,7 +383,7 @@ void KonqIconViewWidget::slotOnItem( TQIconViewItem *_item )
     {
         if (d->pSoundPlayer)
             d->pSoundPlayer->stop();
-        d->pSoundItem = 0;
+        d->pSoundItem = nullptr;
         if (d->pSoundTimer && d->pSoundTimer->isActive())
             d->pSoundTimer->stop();
     }
@@ -391,15 +391,15 @@ void KonqIconViewWidget::slotOnItem( TQIconViewItem *_item )
 
 void KonqIconViewWidget::slotOnViewport()
 {
-    d->pFileTip->setItem( 0L );
+    d->pFileTip->setItem( nullptr );
 
     if (d->pSoundPlayer)
       d->pSoundPlayer->stop();
-    d->pSoundItem = 0;
+    d->pSoundItem = nullptr;
     if (d->pSoundTimer && d->pSoundTimer->isActive())
       d->pSoundTimer->stop();
 
-    if (d->pActiveItem == 0L)
+    if (!d->pActiveItem)
         return;
 
     if ( d->doAnimations && d->m_movie && d->pActiveItem->isAnimated() )
@@ -424,7 +424,7 @@ void KonqIconViewWidget::slotOnViewport()
     {
         d->pActiveItem->setActive( false );
     }
-    d->pActiveItem = 0L;
+    d->pActiveItem = nullptr;
 }
 
 void KonqIconViewWidget::slotStartSoundPreview()
@@ -459,7 +459,7 @@ void KonqIconViewWidget::slotPreview(const KFileItem *item, const TQPixmap &pix)
 
 void KonqIconViewWidget::slotPreviewResult()
 {
-    d->pPreviewJob = 0;
+    d->pPreviewJob = nullptr;
     emit imagePreviewFinished();
 }
 
@@ -524,18 +524,18 @@ void KonqIconViewWidget::slotReenableAnimation()
 
 void KonqIconViewWidget::clear()
 {
-    d->pFileTip->setItem( 0L );
+    d->pFileTip->setItem( nullptr );
     stopImagePreview(); // Just in case
     TDEIconView::clear();
-    d->pActiveItem = 0L;
+    d->pActiveItem = nullptr;
 }
 
 void KonqIconViewWidget::takeItem( TQIconViewItem *item )
 {
     if ( d->pActiveItem == static_cast<KFileIVI *>(item) )
     {
-        d->pFileTip->setItem( 0L );
-        d->pActiveItem = 0L;
+        d->pFileTip->setItem( nullptr );
+        d->pActiveItem = nullptr;
     }
 
     if ( d->pPreviewJob )
@@ -551,8 +551,8 @@ void KonqIconViewWidget::setThumbnailPixmap( KFileIVI * item, const TQPixmap & p
     {
         if ( d->pActiveItem == item )
         {
-            d->pFileTip->setItem( 0L );
-            d->pActiveItem = 0L;
+            d->pFileTip->setItem( nullptr );
+            d->pActiveItem = nullptr;
         }
         item->setThumbnailPixmap( pixmap );
         if ( m_bSetGridX &&  item->width() > gridX() )
@@ -634,7 +634,7 @@ void KonqIconViewWidget::disableSoundPreviews()
 
     if (d->pSoundPlayer)
       d->pSoundPlayer->stop();
-    d->pSoundItem = 0;
+    d->pSoundItem = nullptr;
     if (d->pSoundTimer && d->pSoundTimer->isActive())
       d->pSoundTimer->stop();
 }
@@ -857,8 +857,8 @@ void KonqIconViewWidget::startImagePreview( const TQStringList &, bool force )
       KLibFactory *factory = KLibLoader::self()->factory("konq_sound");
       if (factory)
         d->pSoundPlayer = static_cast<KonqSoundPlayer *>(
-          factory->create(this, 0, "KonqSoundPlayer"));
-      d->bSoundPreviews = (d->pSoundPlayer != 0L);
+          factory->create(this, nullptr, "KonqSoundPlayer"));
+      d->bSoundPreviews = (d->pSoundPlayer != nullptr);
     }
 
     KFileItemList items;
@@ -902,7 +902,7 @@ void KonqIconViewWidget::stopImagePreview()
     if (d->pPreviewJob)
     {
         d->pPreviewJob->kill();
-        d->pPreviewJob = 0;
+        d->pPreviewJob = nullptr;
         // Now that previews are updated in-place, calling
         // arrangeItemsInGrid() here is not needed anymore
     }
@@ -973,7 +973,7 @@ void KonqIconViewWidget::drawBackground( TQPainter *p, const TQRect &r , const T
 TQDragObject * KonqIconViewWidget::dragObject()
 {
     if ( !currentItem() )
-        return 0;
+        return nullptr;
 
     return konqDragObject( viewport() );
 }
@@ -1152,7 +1152,7 @@ void KonqIconViewWidget::renameCurrentItem()
 void KonqIconViewWidget::renameSelectedItem()
 {
     kdDebug(1203) << " -- KonqIconViewWidget::renameSelectedItem() -- " << endl;
-    TQIconViewItem *item = 0L;
+    TQIconViewItem *item = nullptr;
     TQIconViewItem *it = firstItem();
     for (; it; it = it->nextItem() )
         if ( it->isVisible() && it->isSelected() && !item )
@@ -1251,7 +1251,7 @@ void KonqIconViewWidget::contentsMouseMoveEvent( TQMouseEvent *e )
         {
             if (d->pSoundPlayer)
                 d->pSoundPlayer->stop();
-            d->pSoundItem = 0;
+            d->pSoundItem = nullptr;
             if (d->pSoundTimer && d->pSoundTimer->isActive())
                 d->pSoundTimer->stop();
         }
@@ -1343,7 +1343,7 @@ void KonqIconViewWidget::doubleClickTimeout()
 void KonqIconViewWidget::wheelEvent(TQWheelEvent* e)
 {
     // when scrolling with mousewheel, stop possible pending filetip
-    d->pFileTip->setItem( 0 );
+    d->pFileTip->setItem( nullptr );
 
     if (e->state() == ControlButton)
     {
@@ -1381,7 +1381,7 @@ void KonqIconViewWidget::mousePressChangeValue()
 
   // Once we click on the item, we don't want a tooltip
   // Fixes part of #86968
-  d->pFileTip->setItem( 0 );
+  d->pFileTip->setItem( nullptr );
 }
 
 void KonqIconViewWidget::contentsMousePressEvent( TQMouseEvent *e )
@@ -1501,7 +1501,7 @@ void KonqIconViewWidget::slotSaveIconPositions()
 
 void KonqIconViewWidget::insertInGrid(TQIconViewItem *item)
 {
-    if (0L == item)
+    if (!item)
         return;
 
     if (!m_IconRect.isValid())
@@ -1604,7 +1604,7 @@ void KonqIconViewWidget::lineupIcons()
     for ( i = 0; i < nx ; i++ ) {
         bins[i] = new Bin*[ny];
         for ( j = 0; j < ny; j++ )
-            bins[i][j] = 0L;
+            bins[i][j] = nullptr;
     }
 
     // Insert items into grid
@@ -1757,7 +1757,7 @@ void KonqIconViewWidget::lineupIcons()
                 }
             }
             delete bin;
-            bins[i][j] = 0L;
+            bins[i][j] = nullptr;
         }
     }
 
@@ -1929,7 +1929,7 @@ bool KonqIconViewWidget::canPreview( KFileItem* item )
     if ( !TDEGlobalSettings::showFilePreview( url() ) )
         return false;
 
-    if ( d->pPreviewMimeTypes == 0L )
+    if ( !d->pPreviewMimeTypes )
         updatePreviewMimeTypes();
 
     return mimeTypeMatch( item->mimetype(), *( d->pPreviewMimeTypes ) );
@@ -1937,7 +1937,7 @@ bool KonqIconViewWidget::canPreview( KFileItem* item )
 
 void KonqIconViewWidget::updatePreviewMimeTypes()
 {
-    if ( d->pPreviewMimeTypes == 0L )
+    if ( !d->pPreviewMimeTypes )
         d->pPreviewMimeTypes = new TQStringList;
     else
         d->pPreviewMimeTypes->clear();

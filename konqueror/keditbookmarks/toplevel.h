@@ -100,7 +100,7 @@ protected slots:
     void slotBookmarksChanged(const TQString &, const TQString &);
 
 private:
-    CurrentMgr() : m_mgr(0), ignorenext(0) { ; }
+    CurrentMgr() : m_mgr(nullptr), ignorenext(0) { ; }
     KBookmarkManager *m_mgr;
     static CurrentMgr *s_mgr;
     uint ignorenext;

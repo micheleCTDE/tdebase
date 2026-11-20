@@ -52,8 +52,8 @@
 
 KonqListViewFactory::KonqListViewFactory()
 {
-  s_instance = 0;
-  s_defaultViewProps = 0;
+  s_instance = nullptr;
+  s_defaultViewProps = nullptr;
 }
 
 KonqListViewFactory::~KonqListViewFactory()
@@ -61,8 +61,8 @@ KonqListViewFactory::~KonqListViewFactory()
   delete s_instance;
   delete s_defaultViewProps;
 
-  s_instance = 0;
-  s_defaultViewProps = 0;
+  s_instance = nullptr;
+  s_defaultViewProps = nullptr;
 }
 
 KParts::Part* KonqListViewFactory::createPartObject( TQWidget *parentWidget, const char *, TQObject *parent, const char *name, const char*, const TQStringList &args )
@@ -84,14 +84,14 @@ TDEInstance *KonqListViewFactory::instance()
 KonqPropsView *KonqListViewFactory::defaultViewProps()
 {
   if ( !s_defaultViewProps )
-    s_defaultViewProps = new KonqPropsView( instance(),0L );
+    s_defaultViewProps = new KonqPropsView( instance(),nullptr );
     //s_defaultViewProps = KonqPropsView::defaultProps( instance() );
 
   return s_defaultViewProps;
 }
 
-TDEInstance *KonqListViewFactory::s_instance = 0;
-KonqPropsView *KonqListViewFactory::s_defaultViewProps = 0;
+TDEInstance *KonqListViewFactory::s_instance = nullptr;
+KonqPropsView *KonqListViewFactory::s_defaultViewProps = nullptr;
 
 K_EXPORT_COMPONENT_FACTORY( konq_listview, KonqListViewFactory )
 
@@ -140,7 +140,7 @@ void ListViewBrowserExtension::updateActions()
   emit enableAction( "del", canDel > 0 );
   emit enableAction( "properties", lstItems.count() > 0 && KPropertiesDialog::canDisplay( lstItems ) );
   emit enableAction( "editMimeType", ( lstItems.count() == 1 ) );
-  emit enableAction( "rename", ( m_listView->listViewWidget()->currentItem() != 0 ) && !bInTrash );
+  emit enableAction( "rename", m_listView->listViewWidget()->currentItem() && !bInTrash );
 }
 
 void ListViewBrowserExtension::copySelection( bool move )
@@ -228,7 +228,7 @@ void ListViewBrowserExtension::editMimeType()
 
 KonqListView::KonqListView( TQWidget *parentWidget, TQObject *parent, const char *name, const TQString& mode )
  : KonqDirPart( parent, name )
-,m_headerTimer(0)
+,m_headerTimer(nullptr)
 {
    setInstance( KonqListViewFactory::instance(), false );
 
@@ -460,9 +460,9 @@ void KonqListView::slotUnselectAll()
 
 void KonqListView::slotInvertSelection()
 {
-   if ((m_pListView->automaticSelection())
-       && (m_pListView->currentItem()!=0)
-       && (m_pListView->currentItem()->isSelected()))
+   if (m_pListView->automaticSelection()
+       && m_pListView->currentItem()
+       && m_pListView->currentItem()->isSelected())
       m_pListView->currentItem()->setSelected(false);
 
    m_pListView->invertSelection();
@@ -794,8 +794,8 @@ void KonqListView::headerDragged(int sec, int from, int to)
 
 const KFileItem * KonqListView::currentItem()
 {
-   if (m_pListView==0 || m_pListView->currentItem()==0)
-      return 0L;
+   if (!m_pListView || !m_pListView->currentItem())
+      return nullptr;
    return static_cast<KonqListViewItem *>(m_pListView->currentItem())->item();
 }
 
@@ -917,13 +917,13 @@ void KonqListView::setupActions()
   // can be set from the 'Configure Shortcuts..." dialog.
   // The real actions are performed in the TDEListViewLineEdit::keyPressEvent() in tdeui
   m_paRenameMoveNext = new TDEAction(i18n( "&Rename and move to next item" ), Key_Tab,
-                              NULL, NULL, actionCollection(), "renameMoveNext" );
+                              nullptr, nullptr, actionCollection(), "renameMoveNext" );
   m_paRenameMoveNext->setWhatsThis(i18n("Pressing this button completes the current rename operation,"
                                   "moves to the next item and starts a new rename operation."));
   m_paRenameMoveNext->setToolTip( i18n("Complete rename operation and move the next item"));
   m_paRenameMoveNext->setEnabled(false);
   m_paRenameMovePrev = new TDEAction( i18n( "&Rename and move to previous item" ), SHIFT+Key_BackTab,
-                              NULL, NULL, actionCollection(), "renameMovePrev" );
+                              nullptr, nullptr, actionCollection(), "renameMovePrev" );
   m_paRenameMovePrev->setWhatsThis(i18n("Pressing this button completes the current rename operation,"
                                   "moves to the previous item and starts a new rename operation."));
   m_paRenameMovePrev->setToolTip( i18n("Complete rename operation and move the previous item"));

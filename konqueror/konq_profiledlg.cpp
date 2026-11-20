@@ -118,8 +118,8 @@ KonqProfileDlg::KonqProfileDlg( KonqViewManager *manager, const TQString & prese
   connect( m_pProfileNameLineEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
            this, TQ_SLOT( slotTextChanged( const TQString & ) ) );
 
-  enableButton( BTN_RENAME, m_pListView->selectedItem ()!=0 );
-  enableButton( BTN_DELETE, m_pListView->selectedItem ()!=0 );
+  enableButton( BTN_RENAME, m_pListView->selectedItem () != nullptr );
+  enableButton( BTN_DELETE, m_pListView->selectedItem () != nullptr );
 
   resize( sizeHint() );
 }
@@ -185,8 +185,8 @@ void KonqProfileDlg::slotUser2() // Delete button
   if ( it != m_mapEntries.end() && TQFile::remove( it.data() ) )
       loadAllProfiles();
 
-  enableButton( BTN_RENAME, m_pListView->selectedItem() != 0 );
-  enableButton( BTN_DELETE, m_pListView->selectedItem() != 0 );
+  enableButton( BTN_RENAME, m_pListView->selectedItem() != nullptr );
+  enableButton( BTN_DELETE, m_pListView->selectedItem() != nullptr );
 }
 
 void KonqProfileDlg::slotUser1() // Rename button

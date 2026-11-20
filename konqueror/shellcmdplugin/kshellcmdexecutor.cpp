@@ -33,10 +33,10 @@
 
 KShellCommandExecutor::KShellCommandExecutor(const TQString& command, TQWidget* parent)
 :TQTextView(parent)
-,m_shellProcess(0)
+,m_shellProcess(nullptr)
 ,m_command(command)
-,m_readNotifier(0)
-,m_writeNotifier(0)
+,m_readNotifier(nullptr)
+,m_writeNotifier(nullptr)
 {
    setTextFormat(PlainText);
    setFont( TDEGlobalSettings::fixedFont() );
@@ -44,7 +44,7 @@ KShellCommandExecutor::KShellCommandExecutor(const TQString& command, TQWidget* 
 
 KShellCommandExecutor::~KShellCommandExecutor()
 {
-   if (m_shellProcess!=0)
+   if (m_shellProcess)
    {
       ::kill(m_shellProcess->pid()+1, SIGTERM);
       delete m_shellProcess;
@@ -55,14 +55,14 @@ int KShellCommandExecutor::exec()
 {
    //kdDebug()<<"---------- KShellCommandExecutor::exec()"<<endl;
    setText("");
-   if (m_shellProcess!=0)
+   if (m_shellProcess)
    {
       ::kill(m_shellProcess->pid(),SIGTERM);
       delete m_shellProcess;
    };
-   if (m_readNotifier!=0)
+   if (m_readNotifier)
       delete m_readNotifier;
-   if (m_writeNotifier!=0)
+   if (m_writeNotifier)
       delete m_writeNotifier;
 
    m_shellProcess=new PtyProcess();
@@ -137,19 +137,19 @@ void KShellCommandExecutor::writeDataToShell()
 void KShellCommandExecutor::slotFinished()
 {
    setTextFormat(PlainText);
-   if (m_shellProcess!=0)
+   if (m_shellProcess)
    {
       delete m_readNotifier;
-      m_readNotifier = 0;
+      m_readNotifier = nullptr;
       delete m_writeNotifier;
-      m_writeNotifier = 0;
+      m_writeNotifier = nullptr;
 
       //kdDebug()<<"slotFinished: pid: "<<m_shellProcess->pid()<<endl;
       ::kill(m_shellProcess->pid()+1, SIGTERM);
       ::kill(m_shellProcess->pid(), SIGTERM);
    };
    delete m_shellProcess;
-   m_shellProcess=0;
+   m_shellProcess=nullptr;
    emit finished();
 }
 

@@ -75,7 +75,7 @@ KonqSideBarWebModule::KonqSideBarWebModule(TDEInstance *instance, TQObject *pare
 
 KonqSideBarWebModule::~KonqSideBarWebModule() {
 	delete _htmlPart;
-	_htmlPart = 0L;
+	_htmlPart = nullptr;
 }
 
 
@@ -84,7 +84,7 @@ TQWidget *KonqSideBarWebModule::getWidget() {
 }
 
 void KonqSideBarWebModule::setAutoReload(){
-	KDialogBase dlg(0, "", true, i18n("Set Refresh Timeout (0 disables)"),
+	KDialogBase dlg(nullptr, "", true, i18n("Set Refresh Timeout (0 disables)"),
 			KDialogBase::Ok|KDialogBase::Cancel);
 	TQHBox *hbox = dlg.makeHBoxMainWidget();
 	
@@ -110,7 +110,7 @@ void KonqSideBarWebModule::setAutoReload(){
 }
 
 void *KonqSideBarWebModule::provides(const TQString &) {
-	return 0L;
+	return nullptr;
 }
 
 

@@ -56,7 +56,7 @@ ImportCommand* ImportCommand::importerFactory(const TQCString &type) {
     else if (type == "NS") return new NSImportCommand();
     else {
         kdError() << "ImportCommand::importerFactory() - invalid type (" << type << ")!" << endl;
-        return 0;
+        return nullptr;
     }
 }
 
@@ -66,7 +66,7 @@ ImportCommand* ImportCommand::performImport(const TQCString &type, TQWidget *top
     TQString mydirname = importer->requestFilename();
     if (mydirname.isEmpty()) {
         delete importer;
-        return 0;
+        return nullptr;
     }
 
     int answer =
@@ -77,7 +77,7 @@ ImportCommand* ImportCommand::performImport(const TQCString &type, TQWidget *top
 
     if (answer == KMessageBox::Cancel) {
         delete importer;
-        return 0;
+        return nullptr;
     }
 
     importer->import(mydirname, answer == KMessageBox::Yes);

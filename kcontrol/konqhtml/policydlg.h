@@ -47,7 +47,7 @@ public:
      * @param parent parent widget this belongs to
      * @param name internal name
      */
-    PolicyDialog(Policies *policies, TQWidget *parent = 0, const char *name = 0 );
+    PolicyDialog(Policies *policies, TQWidget *parent = nullptr, const char *name = nullptr );
 
     virtual ~PolicyDialog() {};
 

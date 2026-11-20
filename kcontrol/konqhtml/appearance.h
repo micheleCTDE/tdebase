@@ -22,7 +22,7 @@ class KAppearanceOptions : public TDECModule
 {
   TQ_OBJECT
 public:
-  KAppearanceOptions(TDEConfig *config, TQString group, TQWidget *parent=0, const char *name=0);
+  KAppearanceOptions(TDEConfig *config, TQString group, TQWidget *parent=nullptr, const char *name=nullptr);
   ~KAppearanceOptions();
 
   virtual void load();

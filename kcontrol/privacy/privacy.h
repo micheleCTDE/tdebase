@@ -33,7 +33,7 @@ class Privacy: public TDECModule
     TQ_OBJECT
 
 public:
-    Privacy( TQWidget *parent=0, const char *name=0 );
+    Privacy( TQWidget *parent=nullptr, const char *name=nullptr );
     ~Privacy();
 
     virtual void load();

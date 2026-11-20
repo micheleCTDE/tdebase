@@ -44,7 +44,7 @@ class KPreviewOptions : public TDECModule
 {
     TQ_OBJECT
 public:
-    KPreviewOptions( TQWidget *parent = 0L, const char *name = 0L );
+    KPreviewOptions( TQWidget *parent = nullptr, const char *name = nullptr );
     virtual void load();
     virtual void save();
     virtual void defaults();

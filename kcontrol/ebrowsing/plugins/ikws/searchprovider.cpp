@@ -99,14 +99,14 @@ SearchProvider *SearchProvider::findByDesktopName(const TQString &name)
 {
     KService::Ptr service =
         KService::serviceByDesktopPath(TQString("searchproviders/%1.desktop").arg(name));
-    return service ? new SearchProvider(service) : 0;
+    return service ? new SearchProvider(service) : nullptr;
 }
 
 SearchProvider *SearchProvider::findByKey(const TQString &key)
 {
     TDETrader::OfferList providers =
         TDETrader::self()->query("SearchProvider", TQString("'%1' in Keys").arg(key));
-    return providers.count() ? new SearchProvider(providers[0]) : 0;
+    return providers.count() ? new SearchProvider(providers[0]) : nullptr;
 }
 
 const TQString& SearchProvider::searchCategoryName(const TQString& category)

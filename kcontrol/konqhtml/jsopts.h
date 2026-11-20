@@ -36,7 +36,7 @@ class JSDomainListView : public DomainListView {
   TQ_OBJECT
 public:
   JSDomainListView(TDEConfig *config,const TQString &group,KJavaScriptOptions *opt,
-  		TQWidget *parent,const char *name = 0);
+		TQWidget *parent,const char *name = nullptr);
   virtual ~JSDomainListView();
 
   /** remnant for importing pre KDE 3.2 settings
@@ -58,7 +58,7 @@ class KJavaScriptOptions : public TDECModule
 {
   TQ_OBJECT
 public:
-  KJavaScriptOptions( TDEConfig* config, TQString group, TQWidget* parent = 0, const char* name = 0 );
+  KJavaScriptOptions( TDEConfig* config, TQString group, TQWidget* parent = nullptr, const char* name = nullptr );
 
   virtual void load();
   virtual void load( bool useDefaults );

@@ -32,7 +32,7 @@ class FilterOptions : public TDECModule
     TQ_OBJECT
 
 public:
-    FilterOptions(TQWidget *parent = 0, const char *name = 0);
+    FilterOptions(TQWidget *parent = nullptr, const char *name = nullptr);
 
     void load( bool useDefaults );
     void save();

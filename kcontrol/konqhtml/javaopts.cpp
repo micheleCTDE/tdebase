@@ -36,7 +36,7 @@ JavaPolicies::JavaPolicies(TDEConfig* config, const TQString &group, bool global
 	Policies(config,group,global,domain,"java.","EnableJava") {
 }
 
-JavaPolicies::JavaPolicies() : Policies(0,TQString::null,false,
+JavaPolicies::JavaPolicies() : Policies(nullptr,TQString::null,false,
 	TQString::null,TQString::null,TQString::null) {
 }
 

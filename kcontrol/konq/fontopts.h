@@ -53,7 +53,7 @@ class KonqFontOptions : public TDECModule
 {
   TQ_OBJECT
 public:
-  KonqFontOptions(TDEConfig *config, TQString group, bool desktop, TQWidget *parent=0, const char *name=0);
+  KonqFontOptions(TDEConfig *config, TQString group, bool desktop, TQWidget *parent=nullptr, const char *name=nullptr);
   TQString quickHelp() const;
 
   virtual void load();

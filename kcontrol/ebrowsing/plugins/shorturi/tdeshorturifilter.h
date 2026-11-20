@@ -49,7 +49,7 @@ public:
      * @param parent the parent of this class.
      * @param name the internal name for this object.
      */
-    TDEShortURIFilter( TQObject *parent = 0, const char *name = 0,
+    TDEShortURIFilter( TQObject *parent = nullptr, const char *name = nullptr,
 	             const TQStringList &args = TQStringList() );
 
     /**

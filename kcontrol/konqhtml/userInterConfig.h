@@ -28,7 +28,7 @@ class userInterConfig : public TDECModule
 
 public:
     userInterConfig(TDEConfig *config, TQString group,
-                    TQWidget *parent = 0, const char *name = 0);
+                    TQWidget *parent = nullptr, const char *name = nullptr);
 
     void load();
     void save();

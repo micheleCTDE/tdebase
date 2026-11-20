@@ -79,7 +79,7 @@ class StatisticsView: public TQWidget
 {
   TQ_OBJECT
 public:
-  StatisticsView(TQWidget *parent=0, TDEConfig *config=0, const char *name=0);
+  StatisticsView(TQWidget *parent=nullptr, TDEConfig *config=nullptr, const char *name=nullptr);
   virtual ~StatisticsView() {};
   void saveSettings() {};
   void loadSettings() {};

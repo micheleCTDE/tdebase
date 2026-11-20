@@ -163,7 +163,7 @@ void KDesktopConfig::load( bool useDefaults )
   _numInput->setEnabled(!twinconfig->entryIsImmutable("Number"));
 
   delete twinconfig;
-  twinconfig = 0;
+  twinconfig = nullptr;
 
   TQString configfile;
   if (konq_screen_number == 0)
@@ -184,7 +184,7 @@ void KDesktopConfig::load( bool useDefaults )
      _wheelOption->setEnabled( false );
 
   delete config;
-  config = 0;
+  config = nullptr;
 
   _numInput->setValue(n);
   emit changed( useDefaults );

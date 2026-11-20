@@ -87,16 +87,16 @@ KJSParts::KJSParts(TDEConfig *config, TQWidget *parent, const char *name)
 {
   TDEAboutData *about =
   new TDEAboutData(I18N_NOOP("kcmkonqhtml"), I18N_NOOP("Konqueror Browsing Control Module"),
-                0, 0, TDEAboutData::License_GPL,
+                nullptr, nullptr, TDEAboutData::License_GPL,
                 I18N_NOOP("(c) 1999 - 2001 The Konqueror Developers"));
 
-  about->addAuthor("Waldo Bastian",0,"bastian@kde.org");
-  about->addAuthor("David Faure",0,"faure@kde.org");
-  about->addAuthor("Matthias Kalle Dalheimer",0,"kalle@kde.org");
-  about->addAuthor("Lars Knoll",0,"knoll@kde.org");
-  about->addAuthor("Dirk Mueller",0,"mueller@kde.org");
-  about->addAuthor("Daniel Molkentin",0,"molkentin@kde.org");
-  about->addAuthor("Wynn Wilkes",0,"wynnw@caldera.com");
+  about->addAuthor("Waldo Bastian",nullptr,"bastian@kde.org");
+  about->addAuthor("David Faure",nullptr,"faure@kde.org");
+  about->addAuthor("Matthias Kalle Dalheimer",nullptr,"kalle@kde.org");
+  about->addAuthor("Lars Knoll",nullptr,"knoll@kde.org");
+  about->addAuthor("Dirk Mueller",nullptr,"mueller@kde.org");
+  about->addAuthor("Daniel Molkentin",nullptr,"molkentin@kde.org");
+  about->addAuthor("Wynn Wilkes",nullptr,"wynnw@caldera.com");
   
   about->addCredit("Leo Savernik",I18N_NOOP("JavaScript access controls\n"
     			"Per-domain policies extensions"),

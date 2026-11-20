@@ -31,7 +31,7 @@ class KBrowserOptions : public TDECModule
 {
   TQ_OBJECT
 public:
-  KBrowserOptions(TDEConfig *config, TQString group, TQWidget *parent=0, const char *name=0);
+  KBrowserOptions(TDEConfig *config, TQString group, TQWidget *parent=nullptr, const char *name=nullptr);
 
   virtual void load();
   virtual void save();

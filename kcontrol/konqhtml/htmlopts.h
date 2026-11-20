@@ -36,7 +36,7 @@ class KMiscHTMLOptions : public TDECModule
     TQ_OBJECT
 
 public:
-    KMiscHTMLOptions(TDEConfig *config, TQString group, TQWidget *parent = 0L, const char *name = 0L );
+    KMiscHTMLOptions(TDEConfig *config, TQString group, TQWidget *parent = nullptr, const char *name = nullptr );
 	~KMiscHTMLOptions();
     virtual void load();
     virtual void load( bool useDefaults );

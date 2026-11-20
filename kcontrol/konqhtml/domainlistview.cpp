@@ -99,7 +99,7 @@ DomainListView::~DomainListView() {
 void DomainListView::updateButton()
 {
     TQListViewItem *index = domainSpecificLV->currentItem();
-    bool enable = ( index != 0 );
+    bool enable = ( index != nullptr );
     changeDomainPB->setEnabled( enable );
     deleteDomainPB->setEnabled( enable );
 
@@ -128,9 +128,9 @@ void DomainListView::addPressed()
 void DomainListView::changePressed()
 {
     TQListViewItem *index = domainSpecificLV->currentItem();
-    if ( index == 0 )
+    if ( !index )
     {
-        KMessageBox::information( 0, i18n("You must first select a policy to be changed." ) );
+        KMessageBox::information( nullptr, i18n("You must first select a policy to be changed." ) );
         return;
     }
 
@@ -157,9 +157,9 @@ void DomainListView::changePressed()
 void DomainListView::deletePressed()
 {
     TQListViewItem *index = domainSpecificLV->currentItem();
-    if ( index == 0 )
+    if ( !index )
     {
-        KMessageBox::information( 0, i18n("You must first select a policy to delete." ) );
+        KMessageBox::information( nullptr, i18n("You must first select a policy to delete." ) );
         return;
     }
 

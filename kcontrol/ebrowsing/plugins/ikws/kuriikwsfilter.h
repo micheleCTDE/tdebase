@@ -34,7 +34,7 @@ class KAutoWebSearch : public KURIFilterPlugin, public DCOPObject
     K_DCOP
     TQ_OBJECT
 public:
-    KAutoWebSearch(TQObject *parent = 0, const char *name = 0,
+    KAutoWebSearch(TQObject *parent = nullptr, const char *name = nullptr,
                    const TQStringList &args = TQStringList() );
     ~KAutoWebSearch();
 

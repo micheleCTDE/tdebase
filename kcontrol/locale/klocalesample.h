@@ -37,7 +37,7 @@ class TDELocaleSample : public TQWidget
   TQ_OBJECT
 public:
   TDELocaleSample(TDELocale *_locale,
-                TQWidget *parent = 0, const char*name = 0);
+                TQWidget *parent = nullptr, const char*name = nullptr);
   virtual ~TDELocaleSample();
 
 public slots:

@@ -16,8 +16,8 @@ class TQComboBox;
 class NewTypeDialog : public KDialogBase
 {
 public:
-  NewTypeDialog(TQStringList groups, TQWidget *parent = 0, 
-		const char *name = 0);
+  NewTypeDialog(TQStringList groups, TQWidget *parent = nullptr,
+		const char *name = nullptr);
   TQString group() const;
   TQString text() const;
 private:

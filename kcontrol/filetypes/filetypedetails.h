@@ -22,7 +22,7 @@ class FileTypeDetails : public TQTabWidget
 {
   TQ_OBJECT
 public:
-  FileTypeDetails(TQWidget *parent = 0, const char *name = 0);
+  FileTypeDetails(TQWidget *parent = nullptr, const char *name = nullptr);
 
   void setTypeItem( TypesListItem * item );
 

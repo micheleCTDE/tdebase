@@ -119,7 +119,7 @@ void ModuleIconView::fill()
 
   c = 0;
   TQPtrList<ConfigModule> moduleList = _modules->modules(_path);
-  for (ConfigModule *module=moduleList.first(); module != 0; module=moduleList.next())
+  for (ConfigModule *module=moduleList.first(); module; module=moduleList.next())
   {
      icon = loadIcon( module->icon() );
 

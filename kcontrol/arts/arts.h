@@ -52,7 +52,7 @@ class KArtsModule : public TDECModule
 
 public:
 
-  KArtsModule(TQWidget *parent=0, const char *name=0);
+  KArtsModule(TQWidget *parent=nullptr, const char *name=nullptr);
   ~KArtsModule();
   void saveParams( void );
 

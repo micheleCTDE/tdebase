@@ -42,7 +42,7 @@ class ProxyWidget : public TQWidget
 
 public:
 
-  ProxyWidget(TDECModule *client, TQString title, const char *name=0, bool run_as_root = false);
+  ProxyWidget(TDECModule *client, TQString title, const char *name=nullptr, bool run_as_root = false);
   ~ProxyWidget();
 
   TQString quickHelp() const;

@@ -160,7 +160,7 @@ void AboutWidget::updatePixmap()
         content += "<table class=\"kc_table\">\n";
         // traverse the list
         TQListViewItem* pEntry = _category;
-        while (pEntry != NULL)
+        while (pEntry)
         {
             TQString szName;
             TQString szComment;

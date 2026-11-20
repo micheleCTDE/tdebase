@@ -40,7 +40,7 @@ class TDELocaleConfigMoney : public TQWidget
   TQ_OBJECT
 
 public:
-  TDELocaleConfigMoney(TDELocale *locale, TQWidget *parent = 0, const char *name = 0);
+  TDELocaleConfigMoney(TDELocale *locale, TQWidget *parent = nullptr, const char *name = nullptr);
   virtual ~TDELocaleConfigMoney();
 
   void save();

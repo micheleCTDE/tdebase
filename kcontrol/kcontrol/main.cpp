@@ -50,7 +50,7 @@
 
 KControlApp::KControlApp()
   : TDEUniqueApplication()
-  , toplevel(0)
+  , toplevel(nullptr)
 {
   toplevel = new TopLevel();
 
@@ -114,10 +114,10 @@ extern "C" TDE_EXPORT int kdemain(int argc, char *argv[])
   aboutData->addAuthor("Timothy Pearson", I18N_NOOP("Current Maintainer"), "kb9vqf@pearsoncomputing.net");
   aboutData->addAuthor("Daniel Molkentin", I18N_NOOP("Previous Maintainer"), "molkentin@kde.org");
 
-  aboutData->addAuthor("Matthias Hoelzer-Kluepfel",0, "hoelzer@kde.org");
-  aboutData->addAuthor("Matthias Elter",0, "elter@kde.org");
-  aboutData->addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
-  aboutData->addAuthor("Waldo Bastian",0, "bastian@kde.org");
+  aboutData->addAuthor("Matthias Hoelzer-Kluepfel",nullptr, "hoelzer@kde.org");
+  aboutData->addAuthor("Matthias Elter",nullptr, "elter@kde.org");
+  aboutData->addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
+  aboutData->addAuthor("Waldo Bastian",nullptr, "bastian@kde.org");
 
   TDECmdLineArgs::init( argc, argv, aboutData );
   TDEUniqueApplication::addCmdLineOptions();

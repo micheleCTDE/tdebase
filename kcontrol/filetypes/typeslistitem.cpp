@@ -64,7 +64,7 @@ TypesListItem::~TypesListItem()
 void TypesListItem::initMeta( const TQString & major )
 {
   m_bFullInit = true;
-  m_mimetype = 0L;
+  m_mimetype = nullptr;
   m_major = major;
   TDESharedConfig::Ptr config = TDESharedConfig::openConfig("konquerorrc", false, false);
   config->setGroup("EmbedSettings");
@@ -349,7 +349,7 @@ void TypesListItem::sync()
         // The service was in m_appServices but has been removed
         // create a new .desktop file without this mimetype
 
-        if( s_changedServices == NULL )
+        if( !s_changedServices )
             deleter.setObject( s_changedServices, new TQMap< TQString, TQStringList > );
         TQStringList mimeTypeList = s_changedServices->contains( pService->desktopEntryPath())
             ? (*s_changedServices)[ pService->desktopEntryPath() ] : pService->serviceTypes();
@@ -434,9 +434,9 @@ static bool inheritsMimetype(KMimeType::Ptr m, const TQStringList &mimeTypeList)
 KMimeType::Ptr TypesListItem::findImplicitAssociation(const TQString &desktop)
 {
     KService::Ptr s = KService::serviceByDesktopPath(desktop);
-    if (!s) return 0; // Hey, where did that one go?
+    if (!s) return nullptr; // Hey, where did that one go?
+    if( !s_changedServices )
 
-    if( s_changedServices == NULL )
        deleter.setObject( s_changedServices, new TQMap< TQString, TQStringList > );
     TQStringList mimeTypeList = s_changedServices->contains( s->desktopEntryPath())
        ? (*s_changedServices)[ s->desktopEntryPath() ] : s->serviceTypes();
@@ -449,7 +449,7 @@ KMimeType::Ptr TypesListItem::findImplicitAssociation(const TQString &desktop)
           return KMimeType::mimeType(*it);
        }
     }
-    return 0;
+    return nullptr;
 }
 
 void TypesListItem::saveServices( TDEConfig & profile, TQStringList services, const TQString & genericServiceType )
@@ -475,7 +475,7 @@ void TypesListItem::saveServices( TDEConfig & profile, TQStringList services, co
     profile.writeEntry("Preference", i);
 
     // merge new mimetype
-    if( s_changedServices == NULL )
+    if( !s_changedServices )
        deleter.setObject( s_changedServices, new TQMap< TQString, TQStringList > );
     TQStringList mimeTypeList = s_changedServices->contains( pService->desktopEntryPath())
        ? (*s_changedServices)[ pService->desktopEntryPath() ] : pService->serviceTypes();

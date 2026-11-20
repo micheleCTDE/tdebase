@@ -60,7 +60,7 @@ bool KServiceListItem::isImmutable()
 KServiceListWidget::KServiceListWidget(int kind, TQWidget *parent, const char *name)
   : TQGroupBox( kind == SERVICELIST_APPLICATIONS ? i18n("Application Preference Order")
                : i18n("Services Preference Order"), parent, name ),
-    m_kind( kind ), m_item( 0L )
+    m_kind( kind ), m_item( nullptr )
 {
   TQWidget * gb = this;
   TQGridLayout * grid = new TQGridLayout(gb, 7, 2, KDialog::marginHint(),
@@ -234,10 +234,10 @@ void KServiceListWidget::addService()
   if (!m_item)
       return;
 
-  KService::Ptr service = 0L;
+  KService::Ptr service = nullptr;
   if ( m_kind == SERVICELIST_APPLICATIONS )
   {
-      KOpenWithDlg dlg(m_item->name(), TQString::null, 0L);
+      KOpenWithDlg dlg(m_item->name(), TQString::null, nullptr);
       dlg.setSaveNewApplications(true);
       if (dlg.exec() != TQDialog::Accepted)
           return;
@@ -250,7 +250,7 @@ void KServiceListWidget::addService()
   }
   else
   {
-      KServiceSelectDlg dlg(m_item->name(), TQString::null, 0L);
+      KServiceSelectDlg dlg(m_item->name(), TQString::null, nullptr);
       if (dlg.exec() != TQDialog::Accepted)
           return;
        service = dlg.service();
@@ -309,7 +309,7 @@ void KServiceListWidget::editService()
       KURL serviceURL;
       serviceURL.setPath( path );
       KFileItem item( serviceURL, "application/x-desktop", KFileItem::Unknown );
-      KPropertiesDialog dlg( &item, this, 0, true /*modal*/, false /*no auto-show*/ );
+      KPropertiesDialog dlg( &item, this, nullptr, true /*modal*/, false /*no auto-show*/ );
       if ( dlg.exec() != TQDialog::Accepted )
         return;
 

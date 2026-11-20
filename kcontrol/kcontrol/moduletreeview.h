@@ -35,9 +35,9 @@ class ModuleTreeItem : public TQListViewItem
 {
 
 public:
-  ModuleTreeItem(TQListViewItem *parent, ConfigModule *module = 0);
+  ModuleTreeItem(TQListViewItem *parent, ConfigModule *module = nullptr);
   ModuleTreeItem(TQListViewItem *parent, const TQString& text);
-  ModuleTreeItem(TQListView *parent, ConfigModule *module = 0);
+  ModuleTreeItem(TQListView *parent, ConfigModule *module = nullptr);
   ModuleTreeItem(TQListView *parent, const TQString& text);
 
   void setTag(const TQString& tag) { _tag = tag; }
@@ -72,7 +72,7 @@ class ModuleTreeView : public TDEListView
   TQ_OBJECT
 
 public:
-  ModuleTreeView(ConfigModuleList *list, TQWidget * parent = 0, const char * name = 0);
+  ModuleTreeView(ConfigModuleList *list, TQWidget * parent = nullptr, const char * name = nullptr);
 
   void makeSelected(ConfigModule* module);
   void makeVisible(ConfigModule *module);

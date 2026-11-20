@@ -32,7 +32,7 @@ class LaunchConfig : public TDECModule
 
   public:
 
-    LaunchConfig(TQWidget * parent = 0, const char * name = 0, const TQStringList &list = TQStringList() );
+    LaunchConfig(TQWidget * parent = nullptr, const char * name = nullptr, const TQStringList &list = TQStringList() );
 
     virtual ~LaunchConfig();
 

@@ -47,8 +47,8 @@ template class TQPtrList<ConfigModule>;
 
 
 ConfigModule::ConfigModule(const KService::Ptr &s)
-  : TDECModuleInfo(s), _changed(false), _module(0), _embedWidget(0),
-    _rootProcess(0), _embedFrame(0), _embedStack(0)
+  : TDECModuleInfo(s), _changed(false), _module(nullptr), _embedWidget(nullptr),
+    _rootProcess(nullptr), _embedFrame(nullptr), _embedStack(nullptr)
 {
 }
 
@@ -64,10 +64,10 @@ ProxyWidget *ConfigModule::module()
 
   bool run_as_root = needsRootPrivileges() && (getuid() != 0);
 
-  TDECModule *modWidget = 0;
+  TDECModule *modWidget = nullptr;
 
   if (run_as_root && isHiddenByDefault())
-     modWidget = new KCRootOnly(0, "root_only");
+     modWidget = new KCRootOnly(nullptr, "root_only");
   else
       modWidget = TDECModuleLoader::loadModule(*this);
 
@@ -84,7 +84,7 @@ ProxyWidget *ConfigModule::module()
       return _module;
     }
 
-  return 0;
+  return nullptr;
 }
 
 void ConfigModule::deleteClient()
@@ -93,19 +93,19 @@ void ConfigModule::deleteClient()
     XKillClient(tqt_xdisplay(), _embedWidget->embeddedWinId());
 
   delete _rootProcess;
-  _rootProcess = 0;
+  _rootProcess = nullptr;
 
   delete _embedWidget;
-  _embedWidget = 0;
+  _embedWidget = nullptr;
   delete _embedStack;
-  _embedStack = 0;
+  _embedStack = nullptr;
   delete _embedFrame;
-  _embedFrame = 0;
+  _embedFrame = nullptr;
   tdeApp->syncX();
 
   if(_module)
     _module->close(true);
-  _module = 0;
+  _module = nullptr;
 
   TDECModuleLoader::unloadModule(*this);
   _changed = false;
@@ -203,7 +203,7 @@ void ConfigModule::runAsRoot()
       if ( !_rootProcess->start(TDEProcess::NotifyOnExit) )
       {
           delete _rootProcess;
-          _rootProcess = 0L;
+          _rootProcess = nullptr;
       }
 
       return;
@@ -211,9 +211,9 @@ void ConfigModule::runAsRoot()
 
   // clean up in case of failure
   delete _embedStack;
-  _embedStack = 0;
+  _embedStack = nullptr;
   delete _embedFrame;
-  _embedWidget = 0;
+  _embedWidget = nullptr;
   _module->show();
 }
 
@@ -224,13 +224,13 @@ void ConfigModule::rootExited(TDEProcess *)
     XDestroyWindow(tqt_xdisplay(), _embedWidget->embeddedWinId());
 
   delete _embedWidget;
-  _embedWidget = 0;
+  _embedWidget = nullptr;
 
   delete _rootProcess;
-  _rootProcess = 0;
+  _rootProcess = nullptr;
 
   delete _module;
-  _module=0;
+  _module=nullptr;
 
   _changed = false;
   emit changed(this);
@@ -244,7 +244,7 @@ void ConfigModule::embedded()
 
 const TDEAboutData *ConfigModule::aboutData() const
 {
-  if (!_module) return 0;
+  if (!_module) return nullptr;
   return _module->aboutData();
 }
 

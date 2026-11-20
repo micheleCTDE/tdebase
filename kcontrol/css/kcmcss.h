@@ -35,7 +35,7 @@ class CSSConfig : public TDECModule
 
 public:
 	  
-  CSSConfig(TQWidget *parent = 0L, const char *name = 0L, const TQStringList &list =TQStringList() );
+  CSSConfig(TQWidget *parent = nullptr, const char *name = nullptr, const TQStringList &list =TQStringList() );
 
   void load();
   void load( bool useDefaults );

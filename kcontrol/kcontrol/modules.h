@@ -48,7 +48,7 @@ public:
   bool isChanged() { return _changed; };
   void setChanged(bool changed) { _changed = changed; };
 
-  bool isActive() { return _module != 0; };
+  bool isActive() { return _module != nullptr; };
   ProxyWidget *module();
   const TDEAboutData *aboutData() const;
 

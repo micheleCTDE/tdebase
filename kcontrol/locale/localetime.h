@@ -41,7 +41,7 @@ class TDELocaleConfigTime : public TQWidget
   TQ_OBJECT
 
 public:
-  TDELocaleConfigTime( TDELocale *_locale, TQWidget *parent=0, const char *name=0);
+  TDELocaleConfigTime( TDELocale *_locale, TQWidget *parent=nullptr, const char *name=nullptr);
   virtual ~TDELocaleConfigTime( );
 
   void save();

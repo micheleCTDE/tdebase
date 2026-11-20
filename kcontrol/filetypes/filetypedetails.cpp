@@ -17,7 +17,7 @@
 #include "typeslistitem.h"
 
 FileTypeDetails::FileTypeDetails( TQWidget * parent, const char * name )
-  : TQTabWidget( parent, name ), m_item( 0L )
+  : TQTabWidget( parent, name ), m_item( nullptr )
 {
   TQString wtstr;
   // First tab - General
@@ -25,7 +25,7 @@ FileTypeDetails::FileTypeDetails( TQWidget * parent, const char * name )
   TQVBoxLayout *firstLayout = new TQVBoxLayout(firstWidget,KDialog::marginHint(),
                                        KDialog::spacingHint());
 
-  TQHBoxLayout *hBox = new TQHBoxLayout(0L, 0, KDialog::spacingHint());
+  TQHBoxLayout *hBox = new TQHBoxLayout(nullptr, 0, KDialog::spacingHint());
   firstLayout->addLayout(hBox, 1);
 
   iconButton = new TDEIconButton(firstWidget);

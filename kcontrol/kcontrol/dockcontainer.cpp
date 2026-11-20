@@ -42,7 +42,7 @@
 class ModuleTitle : public TQHBox
 {
   public:
-    ModuleTitle( TQWidget *parent, const char *name=0 );
+    ModuleTitle( TQWidget *parent, const char *name=nullptr );
     ~ModuleTitle() {}
 
     void showTitleFor( ConfigModule *module );
@@ -127,8 +127,8 @@ ProxyWidget *ModuleWidget::load( ConfigModule *module )
 
 DockContainer::DockContainer(TQWidget *parent)
   : TQWidgetStack(parent, "DockContainer")
-  , _basew(0L)
-  , _module(0L)
+  , _basew(nullptr)
+  , _module(nullptr)
 {
   _busyw = new TQLabel(i18n("<big><b>Loading...</b></big>"), this);
   _busyw->setAlignment(AlignCenter);
@@ -150,7 +150,7 @@ void DockContainer::setBaseWidget(TQWidget *widget)
 {
   removeWidget( _basew );
   delete _basew;
-  _basew = 0;
+  _basew = nullptr;
   if (!widget) return;
 
   _basew = widget;
@@ -222,7 +222,7 @@ i18n("There are unsaved changes in the active module.\n"
   ProxyWidget *widget = loadModule( module );
 
   KCGlobal::repairAccels( topLevelWidget() );
-  return ( widget!=0 );
+  return widget != nullptr;
 }
 
 void DockContainer::removeModule()
@@ -240,7 +240,7 @@ void DockContainer::deleteModule()
 {
   if(_module) {
 	_module->deleteClient();
-	_module = 0;
+	_module = nullptr;
   }
 }
 

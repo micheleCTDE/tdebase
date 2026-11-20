@@ -39,7 +39,7 @@ KSpellCheckingConfig::KSpellCheckingConfig(TQWidget *parent, const char *name, c
   box->layout()->setSpacing( KDialog::spacingHint() );
   layout->addWidget(box);
 
-  spellConfig = new KSpellConfig(box, 0L ,0L, false );
+  spellConfig = new KSpellConfig(box, nullptr ,nullptr, false );
   layout->addStretch(1);
   connect(spellConfig,TQ_SIGNAL(configChanged()), TQ_SLOT( changed() ));
 

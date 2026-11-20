@@ -25,7 +25,7 @@ class FileTypesView : public TDECModule
 {
   TQ_OBJECT
 public:
-  FileTypesView(TQWidget *p = 0, const char *name = 0);
+  FileTypesView(TQWidget *p = nullptr, const char *name = nullptr);
   ~FileTypesView();
 
   void load();

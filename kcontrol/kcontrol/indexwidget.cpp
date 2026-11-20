@@ -28,8 +28,8 @@
 
 IndexWidget::IndexWidget(ConfigModuleList *modules, TQWidget *parent ,const char *name)
   : TQWidgetStack(parent, name)
-  , _tree(0L)
-  , _icon(0L)
+  , _tree(nullptr)
+  , _icon(nullptr)
   , _modules(modules)
   , viewMode(Icon)
 {
@@ -51,7 +51,7 @@ TQListViewItem *IndexWidget::firstTreeViewItem()
   if (_tree)
     return _tree->firstChild();
   else
-	return 0L;
+	return nullptr;
 }
 
 

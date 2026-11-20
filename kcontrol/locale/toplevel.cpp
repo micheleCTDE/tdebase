@@ -56,7 +56,7 @@ TDELocaleApplication::TDELocaleApplication(TQWidget *parent, const char* /*name*
         TDEAboutData::License_GPL,
         "(C) 1998 Matthias Hoelzer, "
         "(C) 1999-2003 Hans Petter Bieker",
-        0, 0, "bieker@kde.org");
+        nullptr, nullptr, "bieker@kde.org");
   setAboutData( aboutData );
 
   m_nullConfig = new TDEConfig(TQString::null, false, false);
@@ -246,14 +246,14 @@ void TDELocaleApplication::slotTranslate()
   TQObject *wc;
   TQObjectList *list = queryList("TQWidget");
   TQObjectListIt it(*list);
-  while ( (wc = it.current()) != 0 )
+  while ( (wc = it.current()) != nullptr )
   {
     ++it;
 
     // unnamed labels will cause errors and should not be
     // retranslated. E.g. the example box should not be
     // retranslated from here.
-    if (wc->name() == 0)
+    if (!wc->name())
       continue;
     if (::qstrcmp(wc->name(), "") == 0)
       continue;

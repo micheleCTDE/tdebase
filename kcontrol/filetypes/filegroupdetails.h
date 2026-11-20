@@ -30,7 +30,7 @@ class FileGroupDetails : public TQWidget
 {
   TQ_OBJECT
 public:
-  FileGroupDetails(TQWidget *parent = 0, const char *name = 0);
+  FileGroupDetails(TQWidget *parent = nullptr, const char *name = nullptr);
 
   void setTypeItem( TypesListItem * item );
 

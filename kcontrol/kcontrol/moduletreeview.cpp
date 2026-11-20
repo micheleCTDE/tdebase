@@ -114,7 +114,7 @@ void ModuleTreeView::fill()
 
   ConfigModule *module;
   TQPtrList<ConfigModule> moduleList = _modules->modules(KCGlobal::baseGroup());
-  for (module=moduleList.first(); module != 0; module=moduleList.next())
+  for (module=moduleList.first(); module; module=moduleList.next())
   {
     new ModuleTreeItem(this, module);
   }
@@ -141,7 +141,7 @@ void ModuleTreeView::fill(ModuleTreeItem *parent, const TQString &parentPath)
 
   ConfigModule *module;
   TQPtrList<ConfigModule> moduleList = _modules->modules(parentPath);
-  for (module=moduleList.first(); module != 0; module=moduleList.next())
+  for (module=moduleList.first(); module; module=moduleList.next())
   {
      new ModuleTreeItem(parent, module);
   }
@@ -196,7 +196,7 @@ void ModuleTreeView::makeVisible(ConfigModule *module)
 
   TQStringList groups = TQStringList::split('/', path);
 
-  ModuleTreeItem *item = 0;
+  ModuleTreeItem *item = nullptr;
   TQStringList::ConstIterator it;
   for (it=groups.begin(); it != groups.end(); ++it)
   {
@@ -300,14 +300,14 @@ ModuleTreeItem::ModuleTreeItem(TQListView *parent, ConfigModule *module)
 
 ModuleTreeItem::ModuleTreeItem(TQListViewItem *parent, const TQString& text)
   : TQListViewItem(parent, " " + text)
-  , _module(0)
+  , _module(nullptr)
   , _tag(TQString::null)
   , _maxChildIconWidth(0)
   {}
 
 ModuleTreeItem::ModuleTreeItem(TQListView *parent, const TQString& text)
   : TQListViewItem(parent, " " + text)
-  , _module(0)
+  , _module(nullptr)
   , _tag(TQString::null)
   , _maxChildIconWidth(0)
   {}

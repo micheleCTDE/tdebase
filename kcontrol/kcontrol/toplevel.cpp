@@ -49,12 +49,12 @@
 #include "toplevel.moc"
 
 TopLevel::TopLevel(const char* name)
-  : TDEMainWindow( 0, name, (WFlags)WStyle_ContextHelp  )
-  , _active(0), dummyAbout(0)
+  : TDEMainWindow( nullptr, name, (WFlags)WStyle_ContextHelp  )
+  , _active(nullptr), dummyAbout(nullptr)
 {
   setCaption(TQString::null);
 
-  report_bug = 0;
+  report_bug = nullptr;
 
   // read settings
   TDEConfig *config = TDEGlobal::config();
@@ -177,7 +177,7 @@ TopLevel::TopLevel(const char* name)
   // insert the about widget
   if (KCGlobal::isInfoCenter())
   {
-      AboutWidget *aw = new AboutWidget( this, 0, _index->firstTreeViewItem());
+      AboutWidget *aw = new AboutWidget( this, nullptr, _index->firstTreeViewItem());
       connect( aw, TQ_SIGNAL( moduleSelected( ConfigModule * ) ),
                TQ_SLOT( activateModule( ConfigModule * ) ) );
       _dock->setBaseWidget( aw );
@@ -229,7 +229,7 @@ TopLevel::~TopLevel()
 
 bool TopLevel::queryClose()
 {
-  return _dock->dockModule(0);
+  return _dock->dockModule(nullptr);
 }
 
 void TopLevel::setupActions()
@@ -408,7 +408,7 @@ void TopLevel::categorySelected(TQListViewItem *category)
   }
   else
   {
-    AboutWidget *aw = new AboutWidget( this, 0, firstItem, caption );
+    AboutWidget *aw = new AboutWidget( this, nullptr, firstItem, caption );
     connect( aw, TQ_SIGNAL( moduleSelected( ConfigModule * ) ),
              TQ_SLOT( activateModule( ConfigModule * ) ) );
     _dock->setBaseWidget( aw );
@@ -458,7 +458,7 @@ void TopLevel::activateModule(ConfigModule *mod)
 void TopLevel::deleteDummyAbout()
 {
   delete dummyAbout;
-  dummyAbout = 0;
+  dummyAbout = nullptr;
 }
 
 void TopLevel::slotSearchChanged(const TQString& search)
@@ -487,7 +487,7 @@ void TopLevel::reportBug()
     // this assumes the user only opens one bug report at a time
     static char buffer[128];
 
-    dummyAbout = 0;
+    dummyAbout = nullptr;
     bool deleteit = false;
 
     if (!_active) // report against kcontrol
@@ -507,7 +507,7 @@ void TopLevel::reportBug()
     if (deleteit)
         connect(br, TQ_SIGNAL(finished()), TQ_SLOT(deleteDummyAbout()));
     else
-        dummyAbout = 0;
+        dummyAbout = nullptr;
     br->show();
 }
 

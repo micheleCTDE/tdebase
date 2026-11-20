@@ -48,7 +48,7 @@ class KServiceListWidget : public TQGroupBox
   TQ_OBJECT
 public:
   enum { SERVICELIST_APPLICATIONS, SERVICELIST_SERVICES };
-  KServiceListWidget(int kind, TQWidget *parent = 0, const char *name = 0);
+  KServiceListWidget(int kind, TQWidget *parent = nullptr, const char *name = nullptr);
 
   void setTypeItem( TypesListItem * item );
 

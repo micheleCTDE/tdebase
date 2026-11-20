@@ -264,7 +264,7 @@ void TDELocaleConfigMoney::slotTranslate()
   list.append(m_cmbMonNegMonSignPos);
 
   TQComboBox *wc;
-  for (TQObjectListIt li(list) ; (wc = (TQComboBox *)li.current()) != 0; ++li)
+  for (TQObjectListIt li(list) ; (wc = (TQComboBox *)li.current()) != nullptr; ++li)
   {
     wc->changeItem(m_locale->translate("Parentheses Around"), 0);
     wc->changeItem(m_locale->translate("Before Quantity Money"), 1);

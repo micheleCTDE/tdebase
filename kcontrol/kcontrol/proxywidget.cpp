@@ -79,7 +79,7 @@ public:
     void setRootMsg(const TQString& s) { setText(s); }
 };
 
-RootInfoWidget::RootInfoWidget(TQWidget *parent, const char *name = 0)
+RootInfoWidget::RootInfoWidget(TQWidget *parent, const char *name = nullptr)
     : TQLabel(parent, name)
 {
     setFrameShape(TQFrame::Box);
@@ -159,7 +159,7 @@ void ProxyView::resizeEvent(TQResizeEvent *e)
 
 ProxyWidget::ProxyWidget(TDECModule *client, TQString title, const char *name,
              bool run_as_root)
-  : TQWidget(0, name)
+  : TQWidget(nullptr, name)
   , _client(client)
 {
  setCaption(title);
@@ -257,7 +257,7 @@ ProxyWidget::ProxyWidget(TDECModule *client, TQString title, const char *name,
 ProxyWidget::~ProxyWidget()
 {
   if (_client) delete _client;
-  _client = 0;
+  _client = nullptr;
 }
 
 TQString ProxyWidget::quickHelp() const

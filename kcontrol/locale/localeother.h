@@ -36,7 +36,7 @@ class TDELocaleConfigOther : public TQWidget
   TQ_OBJECT
 
 public:
-  TDELocaleConfigOther(TDELocale *locale, TQWidget *parent = 0, const char *name = 0);
+  TDELocaleConfigOther(TDELocale *locale, TQWidget *parent = nullptr, const char *name = nullptr);
   virtual ~TDELocaleConfigOther();
 
   void save();

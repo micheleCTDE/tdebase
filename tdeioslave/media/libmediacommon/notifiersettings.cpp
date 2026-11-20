@@ -193,7 +193,7 @@ NotifierAction *NotifierSettings::autoActionForMimetype( const TQString &mimetyp
 	}
 	else
 	{
-		return 0L;
+		return nullptr;
 	}
 }
 

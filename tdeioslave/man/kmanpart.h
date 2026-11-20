@@ -41,7 +41,7 @@ class KManPartFactory: public KParts::Factory
 {
    TQ_OBJECT
    public:
-      KManPartFactory( TQObject * parent = 0, const char * name = 0 );
+      KManPartFactory( TQObject * parent = nullptr, const char * name = nullptr );
       virtual ~KManPartFactory();
 
       virtual KParts::Part* createPartObject( TQWidget * parentWidget, const char * widgetName ,
@@ -60,7 +60,7 @@ class KManPart : public TDEHTMLPart
 {
    TQ_OBJECT
    public:
-      KManPart( TQWidget * parent, const char * name = 0L );
+      KManPart( TQWidget * parent, const char * name = nullptr );
       KParts::BrowserExtension * extension() {return m_extension;}
 
    public slots:

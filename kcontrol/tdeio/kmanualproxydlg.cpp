@@ -183,7 +183,7 @@ const KProxyData KManualProxyDlg::data() const
     if ( mDlg->lbExceptions->count() )
     {
         TQListBoxItem* item = mDlg->lbExceptions->firstItem();
-        for( ; item != 0L; item = item->next() )
+        for( ; item; item = item->next() )
             data.noProxyFor << item->text();
     }
 
@@ -335,7 +335,7 @@ void KManualProxyDlg::slotOk()
 bool KManualProxyDlg::handleDuplicate( const TQString& site )
 {
     TQListBoxItem* item = mDlg->lbExceptions->firstItem();
-    while ( item != 0 )
+    while (item)
     {
         if ( item->text().findRev( site ) != -1 &&
              item != mDlg->lbExceptions->selectedItem() )
@@ -385,7 +385,7 @@ void KManualProxyDlg::deleteAllPressed()
 void KManualProxyDlg::updateButtons()
 {
     bool hasItems = mDlg->lbExceptions->count() > 0;
-    bool itemSelected = (hasItems && mDlg->lbExceptions->selectedItem()!=0);
+    bool itemSelected = (hasItems && mDlg->lbExceptions->selectedItem());
     
     mDlg->pbDeleteAll->setEnabled( hasItems );
     mDlg->pbDelete->setEnabled( itemSelected );
@@ -478,7 +478,7 @@ bool KManualProxyDlg::getException ( TQString& result,
                             "then simply enter <code>.kde.org</code></qt>");
                             
     bool ok;
-    result = KInputDialog::text( caption, label, value, &ok, 0, 0, 0, 
+    result = KInputDialog::text( caption, label, value, &ok, nullptr, nullptr, nullptr,
                                 TQString::null, whatsThis );
     
     // If the user pressed cancel, do nothing...

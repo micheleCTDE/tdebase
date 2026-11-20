@@ -149,7 +149,7 @@ KProxyDialog::KProxyDialog( TQWidget* parent)
 KProxyDialog::~KProxyDialog()
 {
   delete mData;
-  mData = 0;
+  mData = nullptr;
 }
 
 void KProxyDialog::load()

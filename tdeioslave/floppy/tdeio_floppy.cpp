@@ -83,9 +83,9 @@ void getDriveAndPath(const TQString& path, TQString& drive, TQString& rest)
 
 FloppyProtocol::FloppyProtocol (const TQCString &pool, const TQCString &app )
 :SlaveBase( "floppy", pool, app )
-,m_mtool(0)
-,m_stdoutBuffer(0)
-,m_stderrBuffer(0)
+,m_mtool(nullptr)
+,m_stdoutBuffer(nullptr)
+,m_stderrBuffer(nullptr)
 ,m_stdoutSize(0)
 ,m_stderrSize(0)
 {
@@ -97,15 +97,15 @@ FloppyProtocol::~FloppyProtocol()
    delete [] m_stdoutBuffer;
    delete [] m_stderrBuffer;
    delete m_mtool;
-   m_mtool=0;
-   m_stdoutBuffer=0;
-   m_stderrBuffer=0;
+   m_mtool=nullptr;
+   m_stdoutBuffer=nullptr;
+   m_stderrBuffer=nullptr;
 }
 
 int FloppyProtocol::readStdout()
 {
    //kdDebug(7101)<<"Floppy::readStdout"<<endl;
-   if (m_mtool==0) return 0;
+   if (!m_mtool) return 0;
 
    char buffer[16*1024];
    int length=::read(m_mtool->stdoutFD(),buffer,16*1024);
@@ -114,7 +114,7 @@ int FloppyProtocol::readStdout()
    //+1 gives us room for a terminating 0
    char *newBuffer=new char[length+m_stdoutSize+1];
    kdDebug(7101)<<"Floppy::readStdout(): length: "<<length<<" m_tsdoutSize: "<<m_stdoutSize<<" +1="<<length+m_stdoutSize+1<<endl;
-   if (m_stdoutBuffer!=0)
+   if (m_stdoutBuffer)
    {
       memcpy(newBuffer, m_stdoutBuffer, m_stdoutSize);
    }
@@ -133,7 +133,7 @@ int FloppyProtocol::readStdout()
 int FloppyProtocol::readStderr()
 {
    //kdDebug(7101)<<"Floppy::readStderr"<<endl;
-   if (m_mtool==0) return 0;
+   if (!m_mtool) return 0;
 
    /*struct timeval tv;
    tv.tv_sec=0;
@@ -164,9 +164,9 @@ void FloppyProtocol::clearBuffers()
    m_stdoutSize=0;
    m_stderrSize=0;
    delete [] m_stdoutBuffer;
-   m_stdoutBuffer=0;
+   m_stdoutBuffer=nullptr;
    delete [] m_stderrBuffer;
-   m_stderrBuffer=0;
+   m_stderrBuffer=nullptr;
    //kdDebug(7101)<<"Floppy::clearBuffers() ends"<<endl;
 }
 
@@ -174,11 +174,11 @@ void FloppyProtocol::terminateBuffers()
 {
    //kdDebug(7101)<<"Floppy::terminateBuffers()"<<endl;
    //append a terminating 0 to be sure
-   if (m_stdoutBuffer!=0)
+   if (m_stdoutBuffer)
    {
       m_stdoutBuffer[m_stdoutSize]='\0';
    }
-   if (m_stderrBuffer!=0)
+   if (m_stderrBuffer)
    {
       m_stderrBuffer[m_stderrSize]='\0';
    }
@@ -271,7 +271,7 @@ void FloppyProtocol::listDir( const KURL& _url)
    TQStringList args;
 
    args<<"mdir"<<"-a"<<(drive+floppyPath);
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
    m_mtool=new Program(args);
 
@@ -280,7 +280,7 @@ void FloppyProtocol::listDir( const KURL& _url)
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram("mdir");
       return;
    }
@@ -310,7 +310,7 @@ void FloppyProtocol::listDir( const KURL& _url)
    } while (!loopFinished);
 
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
    //now mdir has finished
    //let's parse the output
    terminateBuffers();
@@ -508,7 +508,7 @@ StatInfo FloppyProtocol::_stat(const KURL& url)
    }
 
    //kdDebug(7101)<<"Floppy::_stat(): delete m_mtool"<<endl;
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
 
    TQStringList args;
@@ -520,7 +520,7 @@ StatInfo FloppyProtocol::_stat(const KURL& url)
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram("mdir");
       return info;
    }
@@ -554,7 +554,7 @@ StatInfo FloppyProtocol::_stat(const KURL& url)
 
    //kdDebug(7101)<<"Floppy::_stat(): delete m_mtool"<<endl;
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
    //now mdir has finished
    //let's parse the output
    terminateBuffers();
@@ -599,7 +599,7 @@ int FloppyProtocol::freeSpace(const KURL& url)
    getDriveAndPath(path,drive,floppyPath);
 
    //kdDebug(7101)<<"Floppy::freeSpace(): delete m_mtool"<<endl;
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
 
    TQStringList args;
@@ -611,7 +611,7 @@ int FloppyProtocol::freeSpace(const KURL& url)
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram("mdir");
       return -1;
    }
@@ -645,7 +645,7 @@ int FloppyProtocol::freeSpace(const KURL& url)
 
    //kdDebug(7101)<<"Floppy::freeSpace(): delete m_mtool"<<endl;
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
    //now mdir has finished
    //let's parse the output
    terminateBuffers();
@@ -732,7 +732,7 @@ void FloppyProtocol::mkdir( const KURL& url, int)
       finished();
       return;
    }
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
    //kdDebug(7101)<<"Floppy::stat(): create args"<<endl;
    TQStringList args;
@@ -744,7 +744,7 @@ void FloppyProtocol::mkdir( const KURL& url, int)
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram("mmd");
       return;
    }
@@ -776,7 +776,7 @@ void FloppyProtocol::mkdir( const KURL& url, int)
    } while (!loopFinished);
 
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
    terminateBuffers();
    if (errorOccured)
       return;
@@ -805,7 +805,7 @@ void FloppyProtocol::del( const KURL& url, bool isfile)
       return;
    }
 
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
    //kdDebug(7101)<<"Floppy::stat(): create args"<<endl;
    TQStringList args;
@@ -829,7 +829,7 @@ void FloppyProtocol::del( const KURL& url, bool isfile)
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram(usingmdel ? TQString("mdel") : TQString("mrd"));
       return;
    }
@@ -861,7 +861,7 @@ void FloppyProtocol::del( const KURL& url, bool isfile)
    } while (!loopFinished);
 
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
    terminateBuffers();
    if (errorOccured)
       return;
@@ -899,7 +899,7 @@ void FloppyProtocol::rename( const KURL &src, const KURL &dest, bool _overwrite 
       return;
    }
 
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
    //kdDebug(7101)<<"Floppy::stat(): create args"<<endl;
    TQStringList args;
@@ -915,7 +915,7 @@ void FloppyProtocol::rename( const KURL &src, const KURL &dest, bool _overwrite 
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram("mren");
       return;
    }
@@ -947,7 +947,7 @@ void FloppyProtocol::rename( const KURL &src, const KURL &dest, bool _overwrite 
    } while (!loopFinished);
 
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
    terminateBuffers();
    if (errorOccured)
       return;
@@ -983,7 +983,7 @@ void FloppyProtocol::get( const KURL& url )
       return;
    }
 
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
    //kdDebug(7101)<<"Floppy::stat(): create args"<<endl;
    TQStringList args;
@@ -995,7 +995,7 @@ void FloppyProtocol::get( const KURL& url )
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram("mcopy");
       return;
    }
@@ -1014,7 +1014,7 @@ void FloppyProtocol::get( const KURL& url )
       if (stdoutEvent)
       {
          delete [] m_stdoutBuffer;
-         m_stdoutBuffer=0;
+         m_stdoutBuffer=nullptr;
          m_stdoutSize=0;
          if (readStdout()>0)
          {
@@ -1045,7 +1045,7 @@ void FloppyProtocol::get( const KURL& url )
 
    //kdDebug(7101)<<"Floppy::get(): deleting m_mtool"<<endl;
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
    if (errorOccured)
       return;
 
@@ -1079,7 +1079,7 @@ void FloppyProtocol::put( const KURL& url, int , bool overwrite, bool )
    if (freeSpaceLeft==-1)
       return;
 
-   if (m_mtool!=0)
+   if (m_mtool)
       delete m_mtool;
    //kdDebug(7101)<<"Floppy::stat(): create args"<<endl;
    TQStringList args;
@@ -1094,7 +1094,7 @@ void FloppyProtocol::put( const KURL& url, int , bool overwrite, bool )
    if (!m_mtool->start())
    {
       delete m_mtool;
-      m_mtool=0;
+      m_mtool=nullptr;
       errorMissingMToolsProgram("mcopy");
       return;
    }
@@ -1162,7 +1162,7 @@ void FloppyProtocol::put( const KURL& url, int , bool overwrite, bool )
    }
 
    delete m_mtool;
-   m_mtool=0;
+   m_mtool=nullptr;
 
    finished();
 }

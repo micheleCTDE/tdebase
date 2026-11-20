@@ -32,7 +32,7 @@ class UALineEdit : public KLineEdit
   TQ_OBJECT
 
 public:
-  UALineEdit( TQWidget *parent, const char *name=0 );
+  UALineEdit( TQWidget *parent, const char *name=nullptr );
 
 protected:
   virtual void keyPressEvent( TQKeyEvent * );
@@ -43,8 +43,8 @@ class UAProviderDlg : public KDialog
   TQ_OBJECT
 
 public:
-  UAProviderDlg( const TQString& caption, TQWidget *parent = 0,
-                 FakeUASProvider* provider = 0, const char *name = 0 );
+  UAProviderDlg( const TQString& caption, TQWidget *parent = nullptr,
+                 FakeUASProvider* provider = nullptr, const char *name = nullptr );
   ~UAProviderDlg();
 
   void setSiteName( const TQString& );

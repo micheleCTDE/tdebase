@@ -36,7 +36,7 @@ class KProxyOptions : public TDECModule
   TQ_OBJECT
 
 public:
-  KProxyOptions( TQWidget* parent = 0 );
+  KProxyOptions( TQWidget* parent = nullptr );
   ~KProxyOptions();
 
   virtual void load();
@@ -57,7 +57,7 @@ class KProxyDialog : public TDECModule
   TQ_OBJECT
 
 public:
-  KProxyDialog( TQWidget* parent = 0 );
+  KProxyDialog( TQWidget* parent = nullptr );
   ~KProxyDialog();
 
   virtual void load();

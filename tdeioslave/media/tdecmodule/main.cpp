@@ -66,8 +66,8 @@ MediaModule::MediaModule( TQWidget *parent, const char *name, const TQStringList
 	                                    TDEAboutData::License_GPL_V2,
 	                                    I18N_NOOP("(c) 2005 Jean-Remy Falleri"));
 	about->addAuthor("Jean-Remy Falleri", I18N_NOOP("Maintainer"), "jr.falleri@laposte.net");
-	about->addAuthor("Kevin Ottens", 0, "ervin ipsquad net");
-	about->addAuthor("Valentine Sinitsyn", 0, "e_val@inbox.ru");
+	about->addAuthor("Kevin Ottens", nullptr, "ervin ipsquad net");
+	about->addAuthor("Valentine Sinitsyn", nullptr, "e_val@inbox.ru");
 	about->addCredit("Achim Bohnet", I18N_NOOP("Help for the application design"));
 
 	setAboutData( about );

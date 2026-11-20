@@ -29,7 +29,7 @@ class KCMCgi : public TDECModule
 {
     TQ_OBJECT
   public:
-    KCMCgi( TQWidget *parent = 0, const char *name = 0 );
+    KCMCgi( TQWidget *parent = nullptr, const char *name = nullptr );
     ~KCMCgi();
 
     void load();

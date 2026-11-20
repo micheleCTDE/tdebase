@@ -35,7 +35,7 @@ class NotificationDialog : public KDialogBase
 
 public:
 	NotificationDialog( KFileItem medium, NotifierSettings *settings,
-	                    TQWidget* parent = 0, const char* name = 0 );
+	                    TQWidget* parent = nullptr, const char* name = nullptr );
 	~NotificationDialog();
 
 	KFileItem medium();

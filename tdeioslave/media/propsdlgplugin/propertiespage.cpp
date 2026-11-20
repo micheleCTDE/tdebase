@@ -34,8 +34,8 @@
 #include <dcopref.h>
 
 // keep in sync with .ui and kded module
-const char *short_names[] = {"lower", "win95", "winnt", "mixed", 0 };
-const char *journales[] = {"data", "ordered", "writeback", 0 };
+const char *short_names[] = {"lower", "win95", "winnt", "mixed", nullptr };
+const char *journales[] = {"data", "ordered", "writeback", nullptr };
 
 PropertiesPage::PropertiesPage(TQWidget* parent, const TQString &_id)
   : PropertiesPageGUI(parent), id(_id)

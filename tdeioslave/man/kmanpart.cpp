@@ -36,8 +36,8 @@ extern "C"
    }
 }
 
-TDEInstance* KManPartFactory::s_instance = 0L;
-TDEAboutData* KManPartFactory::s_about = 0L;
+TDEInstance* KManPartFactory::s_instance = nullptr;
+TDEAboutData* KManPartFactory::s_about = nullptr;
 
 KManPartFactory::KManPartFactory( TQObject* parent, const char* name )
    : KParts::Factory( parent, name )
@@ -46,7 +46,7 @@ KManPartFactory::KManPartFactory( TQObject* parent, const char* name )
 KManPartFactory::~KManPartFactory()
 {
    delete s_instance;
-   s_instance = 0L;
+   s_instance = nullptr;
    delete s_about;
 }
 
@@ -71,7 +71,7 @@ TDEInstance* KManPartFactory::instance()
 
 KManPart::KManPart( TQWidget * parent, const char * name )
 : TDEHTMLPart( parent, name )
-,m_job(0)
+,m_job(nullptr)
 {
    TDEInstance * instance = new TDEInstance( "kmanpart" );
    setInstance( instance );
@@ -85,7 +85,7 @@ bool KManPart::openURL( const KURL &url )
 
 bool KManPart::openFile()
 {
-   if (m_job!=0)
+   if (m_job)
       m_job->kill();
 
    begin();
@@ -107,7 +107,7 @@ void KManPart::readData(TDEIO::Job * , const TQByteArray & data)
 
 void KManPart::jobDone( TDEIO::Job *)
 {
-   m_job=0;
+   m_job=nullptr;
    end();
 }
 

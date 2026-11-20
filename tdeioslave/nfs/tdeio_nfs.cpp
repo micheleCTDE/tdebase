@@ -80,17 +80,17 @@ int x_getdomainname(char *name, size_t len)
    struct hostent *hent;
    int rv = -1;
 
-   if (name == 0L)
+   if (!name)
       errno = EINVAL;
    else
    {
       name[0] = '\0';
       if (uname(&uts) >= 0)
       {
-         if ((hent = gethostbyname(uts.nodename)) != 0L)
+         if ((hent = gethostbyname(uts.nodename)) != nullptr)
          {
             char *p = strchr(hent->h_name, '.');
-            if (p != 0L)
+            if (p)
             {
                ++p;
                if (strlen(p) > len-1)
@@ -218,7 +218,7 @@ NFSFileHandle& NFSFileHandle::operator= (const NFSFileHandle& src)
 
 NFSFileHandle& NFSFileHandle::operator= (const char* src)
 {
-   if (src==0)
+   if (!src)
    {
       m_isInvalid=true;
       return *this;
@@ -237,9 +237,9 @@ NFSFileHandle& NFSFileHandle::operator= (const char* src)
 
 NFSProtocol::NFSProtocol (const TQCString &pool, const TQCString &app )
 :SlaveBase( "nfs", pool, app )
-,m_client(0)
+,m_client(nullptr)
 ,m_sock(-1)
-,m_lastCheck(time(0))
+,m_lastCheck(time(nullptr))
 {
    kdDebug(7121)<<"NFS::NFS: -"<<pool<<"-"<<endl;
 }
@@ -285,10 +285,10 @@ void NFSProtocol::closeConnection()
 {
    close(m_sock);
    m_sock=-1;
-   if (m_client==0) return;
+   if (!m_client) return;
    CLNT_DESTROY(m_client);
 
-   m_client=0;
+   m_client=nullptr;
 }
 
 bool NFSProtocol::isExportedDir(const TQString& path)
@@ -303,7 +303,7 @@ bool NFSProtocol::isExportedDir(const TQString& path)
  */
 NFSFileHandle NFSProtocol::getFileHandle(TQString path)
 {
-   if (m_client==0) openConnection();
+   if (!m_client) openConnection();
 
    //I'm not sure if this is useful
    //if ((time(0)-m_lastCheck)>MAXFHAGE) checkForOldFHs();
@@ -388,7 +388,7 @@ void NFSProtocol::openConnection()
    else
    {
       struct hostent *hp=gethostbyname(m_currentHost.latin1());
-      if (hp==0)
+      if (!hp)
       {
          error( ERR_UNKNOWN_HOST, m_currentHost.latin1() );
          return;
@@ -402,14 +402,14 @@ void NFSProtocol::openConnection()
    server_addr.sin_port = 0;
    m_sock = RPC_ANYSOCK;
    m_client=clnttcp_create(&server_addr,MOUNTPROG, MOUNTVERS, &m_sock, 0, 0);
-   if (m_client==0)
+   if (!m_client)
    {
       server_addr.sin_port = 0;
       m_sock = RPC_ANYSOCK;
       pertry_timeout.tv_sec = 3;
       pertry_timeout.tv_usec = 0;
       m_client = clntudp_create(&server_addr,MOUNTPROG, MOUNTVERS, pertry_timeout, &m_sock);
-      if (m_client==0)
+      if (!m_client)
       {
          clnt_pcreateerror(const_cast<char *>("mount clntudp_create"));
          error(ERR_COULD_NOT_CONNECT, m_currentHost.latin1());
@@ -442,7 +442,7 @@ void NFSProtocol::openConnection()
       }
    }
    kdDebug(7121) << "hostname is -" << hostName << "-" << endl;
-   m_client->cl_auth = authunix_create(hostName.data(), geteuid(), getegid(), 0, 0);
+   m_client->cl_auth = authunix_create(hostName.data(), geteuid(), getegid(), 0, nullptr);
    total_timeout.tv_sec = 20;
    total_timeout.tv_usec = 0;
 
@@ -450,13 +450,13 @@ void NFSProtocol::openConnection()
    //now do the stuff
    memset(&exportlist, '\0', sizeof(exportlist));
 
-   int clnt_stat = clnt_call(m_client, MOUNTPROC_EXPORT,(xdrproc_t) xdr_void, NULL,
+   int clnt_stat = clnt_call(m_client, MOUNTPROC_EXPORT,(xdrproc_t) xdr_void, nullptr,
                          (xdrproc_t) xdr_exports, (char*)&exportlist,total_timeout);
    if (!checkForError(clnt_stat, 0, m_currentHost.latin1())) return;
 
    fhstatus fhStatus;
    bool atLeastOnceSucceeded(false);
-   for(; exportlist!=0;exportlist = exportlist->ex_next) {
+   for(; exportlist;exportlist = exportlist->ex_next) {
       kdDebug(7121) << "found export: " << exportlist->ex_dir << endl;
 
       memset(&fhStatus, 0, sizeof(fhStatus));
@@ -489,21 +489,21 @@ void NFSProtocol::openConnection()
    closeConnection();
    m_sock = RPC_ANYSOCK;
    m_client = clnttcp_create(&server_addr,NFSPROG,NFSVERS,&m_sock,0,0);
-   if (m_client == 0)
+   if (!m_client)
    {
       server_addr.sin_port = 0;
       m_sock = RPC_ANYSOCK;
       pertry_timeout.tv_sec = 3;
       pertry_timeout.tv_usec = 0;
       m_client = clntudp_create(&server_addr,NFSPROG, NFSVERS, pertry_timeout, &m_sock);
-      if (m_client==0)
+      if (!m_client)
       {
          clnt_pcreateerror(const_cast<char *>("NFS clntudp_create"));
          error(ERR_COULD_NOT_CONNECT, m_currentHost.latin1());
          return;
       }
    }
-   m_client->cl_auth = authunix_create(hostName.data(),geteuid(),getegid(),0,0);
+   m_client->cl_auth = authunix_create(hostName.data(),geteuid(),getegid(),0,nullptr);
    connected();
    kdDebug(7121)<<"openConnection succeeded"<<endl;
 }
@@ -521,9 +521,9 @@ void NFSProtocol::listDir( const KURL& _url)
       return;
    }
    //open the connection
-   if (m_client==0) openConnection();
+   if (!m_client) openConnection();
    //it failed
-   if (m_client==0) return;
+   if (!m_client) return;
    if (isRoot(path))
    {
       kdDebug(7121)<<"listing root"<<endl;
@@ -567,7 +567,7 @@ void NFSProtocol::listDir( const KURL& _url)
       int clnt_stat = clnt_call(m_client, NFSPROC_READDIR, (xdrproc_t) xdr_readdirargs, (char*)&listargs,
                                 (xdrproc_t) xdr_readdirres, (char*)&listres,total_timeout);
       if (!checkForError(clnt_stat,listres.status,path)) return;
-      for (entry *dirEntry=listres.readdirres_u.reply.entries;dirEntry!=0;dirEntry=dirEntry->nextentry)
+      for (entry *dirEntry=listres.readdirres_u.reply.entries;dirEntry;dirEntry=dirEntry->nextentry)
       {
          if ((TQString(".")!=dirEntry->name) && (TQString("..")!=dirEntry->name))
             filesToList.append(dirEntry->name);

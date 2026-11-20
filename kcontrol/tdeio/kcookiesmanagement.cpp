@@ -62,7 +62,7 @@ struct CookieProp
 CookieListViewItem::CookieListViewItem(TQListView *parent, TQString dom)
                    :TQListViewItem(parent)
 {
-    init( 0, dom );
+    init( nullptr, dom );
 }
 
 CookieListViewItem::CookieListViewItem(TQListViewItem *parent, CookieProp *cookie)
@@ -87,7 +87,7 @@ void CookieListViewItem::init( CookieProp* cookie, TQString domain,
 CookieProp* CookieListViewItem::leaveCookie()
 {
     CookieProp *ret = mCookie;
-    mCookie = 0;
+    mCookie = nullptr;
     return ret;
 }
 
@@ -259,7 +259,7 @@ void KCookiesManagement::getDomains()
   if ( dlg->lvCookies->childCount() )
   {
     reset();
-    dlg->lvCookies->setCurrentItem( 0L );
+    dlg->lvCookies->setCurrentItem( nullptr );
   }
 
   CookieListViewItem *dom;

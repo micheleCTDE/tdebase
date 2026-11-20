@@ -157,7 +157,7 @@ bool SMBSlave::checkPassword(SMBUrl &url)
 // Returns: 0 on success -1 with errno set on error
 bool SMBSlave::auth_initialize_smbc()
 {
-    SMBCCTX *smb_context = NULL;
+    SMBCCTX *smb_context = nullptr;
 
     kdDebug(TDEIO_SMB) << "auth_initialize_smbc " << endl;
     if(m_initialized_smbc == false)
@@ -178,7 +178,7 @@ bool SMBSlave::auth_initialize_smbc()
         }
 #endif
 	smb_context = smbc_new_context();
-	if (smb_context == NULL) {
+	if (!smb_context) {
             SlaveBase::error(ERR_INTERNAL, i18n("libsmbclient failed to create context"));
 	    return false;
 	}
@@ -188,7 +188,7 @@ bool SMBSlave::auth_initialize_smbc()
 
 	if (!smbc_init_context(smb_context)) {
 		smbc_free_context(smb_context, false);
-		smb_context = NULL;
+		smb_context = nullptr;
             	SlaveBase::error(ERR_INTERNAL, i18n("libsmbclient failed to initialize context"));
 	    	return false;
 	}

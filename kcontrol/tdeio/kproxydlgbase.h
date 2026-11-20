@@ -52,7 +52,7 @@ private:
 class KProxyDialogBase : public KDialogBase
 {
 public:
-  KProxyDialogBase( TQWidget* parent = 0, const char* name = 0,
+  KProxyDialogBase( TQWidget* parent = nullptr, const char* name = nullptr,
                     bool modal = false, const TQString &caption = TQString::null);
 
   virtual ~KProxyDialogBase() {};
@@ -62,7 +62,7 @@ public:
   virtual void setProxyData (const KProxyData&)=0;
 
 protected:
-  void setHighLight (TQWidget* widget = 0, bool highlight = false);
+  void setHighLight (TQWidget* widget = nullptr, bool highlight = false);
   bool m_bHasValidData;
 };
 #endif

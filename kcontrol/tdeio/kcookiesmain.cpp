@@ -23,7 +23,7 @@ KCookiesMain::KCookiesMain(TQWidget *parent)
     policiesTabNumber = -1;
     managementTabNumber = -1;
 
-    management = 0;
+    management = nullptr;
     bool managerOK = true;
 
     DCOPReply reply = DCOPRef( "kded", "kded" ).call( "loadModule", 
@@ -33,7 +33,7 @@ KCookiesMain::KCookiesMain(TQWidget *parent)
     {
        managerOK = false;
        kdDebug(7103) << "kcm_tdeio: KDED could not load KCookiejar!" << endl;
-       KMessageBox::sorry(0, i18n("Unable to start the cookie handler service.\n"
+       KMessageBox::sorry(nullptr, i18n("Unable to start the cookie handler service.\n"
                              "You will not be able to manage the cookies that "
                              "are stored on your computer."));
     }

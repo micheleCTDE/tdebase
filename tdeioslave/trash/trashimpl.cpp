@@ -79,7 +79,7 @@ TrashImpl::TrashImpl() :
 int TrashImpl::testDir( const TQString &_name ) const
 {
   DIR *dp = opendir( TQFile::encodeName(_name) );
-  if ( dp == NULL )
+  if ( !dp )
   {
     TQString name = _name;
     if ( name.endsWith( "/" ) )
@@ -600,10 +600,10 @@ TQStrList TrashImpl::listDir( const TQString& physicalPath )
     kdDebug() << k_funcinfo << "listing " << physicalPath << endl;
     TQStrList entryNames;
     DIR *dp = opendir( physicalPathEnc );
-    if ( dp == 0 )
+    if ( !dp )
         return entryNames;
     KDE_struct_dirent *ep;
-    while ( ( ep = KDE_readdir( dp ) ) != 0L )
+    while ( ( ep = KDE_readdir( dp ) ) != nullptr )
         entryNames.append( ep->d_name );
     closedir( dp );
     return entryNames;
@@ -678,7 +678,7 @@ bool TrashImpl::isEmpty() const
             ep = readdir( dp ); // ignore '.' and '..' dirent
             ep = readdir( dp ); // look for third file
             closedir( dp );
-            if ( ep != 0 ) {
+            if ( ep ) {
                 //kdDebug() << ep->d_name << " in " << infoPath << " -> not empty" << endl;
                 return false; // not empty
             }
@@ -1029,7 +1029,7 @@ bool TrashImpl::adaptTrashSize( const TQString& origPath, int trashId )
                 return false;
             } else {
                 TQDir dir( trashPath + "/files" );
-                const TQFileInfoList *infos = 0;
+                const TQFileInfoList *infos = nullptr;
                 if ( actionType == TrashConstant::ACTION_DELETE_OLDEST )  // delete oldest files first
                     infos = dir.entryInfoList( TQDir::Files | TQDir::Dirs, TQDir::Time | TQDir::Reversed );
                 else if ( actionType == TrashConstant::ACTION_DELETE_BIGGEST ) // delete biggest files first
@@ -1042,7 +1042,7 @@ bool TrashImpl::adaptTrashSize( const TQString& origPath, int trashId )
                 TQFileInfoListIterator it( *infos );
                 TQFileInfo *info;
                 bool deleteFurther = true;
-                while ( ((info = it.current()) != 0) && deleteFurther ) {
+                while ( (info = it.current()) != nullptr && deleteFurther ) {
                     if ( info->fileName() != "." && info->fileName() != ".." ) {
                         del( trashId, info->fileName() ); // delete trashed file
                         if ( (util.sizeOfPath(trashPathName) + additionalSize) < trashLimit ) // check whether we have enough space now
@@ -1117,14 +1117,14 @@ void TrashImpl::resizeTrash(int trashId)
 			if (actionType == TrashConstant::ACTION_WARNING)
 			{
 				// warn the user only
-        KMessageBox::error(0, i18n("The current size of trash folder '%1' is bigger than the allowed size.\n"
+        KMessageBox::error(nullptr, i18n("The current size of trash folder '%1' is bigger than the allowed size.\n"
 																	 "Clean the trash manually.").arg(util.mountPoint()));
 				return;
 			}
 			else
 			{
 				TQDir dir(trashPath + "/files");
-				const TQFileInfoList *infos = 0;
+				const TQFileInfoList *infos = nullptr;
 				if (actionType == TrashConstant::ACTION_DELETE_OLDEST)
 				{
 					// delete oldest files first
@@ -1144,7 +1144,7 @@ void TrashImpl::resizeTrash(int trashId)
 				TQFileInfoListIterator it(*infos);
 				TQFileInfo *info;
 				bool deleteFurther = true;
-				while (((info = it.current()) != 0) && deleteFurther)
+				while ((info = it.current()) != nullptr && deleteFurther)
 				{
 					if (info->fileName() != "." && info->fileName() != "..")
 					{

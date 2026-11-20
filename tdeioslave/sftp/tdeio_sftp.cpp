@@ -67,7 +67,7 @@
 #include <libssh/callbacks.h>
 
 #define TDEIO_SFTP_SPECIAL_TIMEOUT 30
-#define ZERO_STRUCTP(x) do { if ((x) != NULL) memset((char *)(x), 0, sizeof(*(x))); } while(0)
+#define ZERO_STRUCTP(x) do { if ((x)) memset((char *)(x), 0, sizeof(*(x))); } while(0)
 
 using namespace TDEIO;
 extern "C"
@@ -148,7 +148,7 @@ public:
 int auth_callback(const char *prompt, char *buf, size_t len,
                   int echo, int verify, void *userdata)
 {
-  if (userdata == NULL) {
+  if (!userdata) {
     return -1;
   }
 
@@ -163,7 +163,7 @@ int auth_callback(const char *prompt, char *buf, size_t len,
 
 void log_callback(ssh_session session, int priority, const char *message,
     void *userdata) {
-  if (userdata == NULL) {
+  if (!userdata) {
     return;
   }
 
@@ -263,7 +263,7 @@ int sftpProtocol::auth_callback(const char *prompt, char *buf, size_t len,
 #if LIBSSH_VERSION_INT < SSH_VERSION_INT(0, 10, 0)
   // no way to determine keyfile name on older libssh
 #else
-  char *ssh_key_file = 0;
+  char *ssh_key_file = nullptr;
   rc = ssh_userauth_publickey_auto_get_current_identity(mSession, &ssh_key_file);
 
   if (rc == 0 && ssh_key_file && ssh_key_file[0]) {
@@ -385,7 +385,7 @@ int sftpProtocol::authenticateKeyboardInteractive(bool noPaswordQuery) {
     int n = 0;
     int i = 0;
 
-    rc = ssh_userauth_kbdint(mSession, NULL, NULL);
+    rc = ssh_userauth_kbdint(mSession, nullptr, nullptr);
 
     if (rc == SSH_AUTH_DENIED) { // do nothing
       kdDebug(TDEIO_SFTP_DB) << "kb-interactive auth was denied; retrying again" << endl;
@@ -583,7 +583,7 @@ int sftpProtocol::authenticatePassword(bool noPaswordQuery) {
       }
     }
 
-    rc = ssh_userauth_password(mSession, NULL, info.password.utf8().data());
+    rc = ssh_userauth_password(mSession, nullptr, info.password.utf8().data());
 
   } while (rc == SSH_AUTH_DENIED && !noPaswordQuery);
 
@@ -600,7 +600,7 @@ TQString sftpProtocol::sshUsername() {
   int rc;
   TQString rv;
 
-  char *ssh_username = NULL;
+  char *ssh_username = nullptr;
   rc = ssh_options_get(mSession, SSH_OPTIONS_USER, &ssh_username);
   if (rc == 0 && ssh_username && ssh_username[0]) {
     rv = TQString::fromUtf8(ssh_username);
@@ -687,7 +687,7 @@ bool sftpProtocol::createUDSEntry(const TQString &filename, const TQByteArray &p
   Q_ASSERT(entry.count() == 0);
 
   sftp_attributes sb = sftp_lstat(mSftp, path.data());
-  if (sb == NULL) {
+  if (!sb) {
     return false;
   }
 
@@ -701,7 +701,7 @@ bool sftpProtocol::createUDSEntry(const TQString &filename, const TQByteArray &p
     atom.m_long = S_IFREG;
     entry.append(atom);
     link = sftp_readlink(mSftp, path.data());
-    if (link == NULL) {
+    if (!link) {
       sftp_attributes_free(sb);
       return false;
     }
@@ -712,7 +712,7 @@ bool sftpProtocol::createUDSEntry(const TQString &filename, const TQByteArray &p
     // A symlink -> follow it only if details > 1
     if (details > 1) {
       sftp_attributes sb2 = sftp_stat(mSftp, path.data());
-      if (sb2 == NULL) {
+      if (!sb2) {
         // It is a link pointing to nowhere
         type = S_IFMT - 1;
         access = S_IRWXU | S_IRWXG | S_IRWXO;
@@ -810,14 +810,14 @@ notype:
 TQString sftpProtocol::canonicalizePath(const TQString &path) {
   kdDebug(TDEIO_SFTP_DB) << "Path to canonicalize: " << path << endl;
   TQString cPath;
-  char *sPath = NULL;
+  char *sPath = nullptr;
 
   if (path.isEmpty()) {
     return cPath;
   }
 
   sPath = sftp_canonicalize_path(mSftp, path.utf8().data());
-  if (sPath == NULL) {
+  if (!sPath) {
     kdDebug(TDEIO_SFTP_DB) << "Could not canonicalize path: " << path << endl;
     return cPath;
   }
@@ -832,7 +832,7 @@ TQString sftpProtocol::canonicalizePath(const TQString &path) {
 
 sftpProtocol::sftpProtocol(const TQCString &pool_socket, const TQCString &app_socket)
              : SlaveBase("tdeio_sftp", pool_socket, app_socket),
-                  mConnected(false), mPort(-1), mSession(NULL), mSftp(NULL) {
+                  mConnected(false), mPort(-1), mSession(nullptr), mSftp(nullptr) {
 #ifndef TQ_WS_WIN
   kdDebug(TDEIO_SFTP_DB) << "pid = " << getpid() << endl;
 
@@ -840,7 +840,7 @@ sftpProtocol::sftpProtocol(const TQCString &pool_socket, const TQCString &app_so
 #endif
 
   mCallbacks = (ssh_callbacks) malloc(sizeof(struct ssh_callbacks_struct));
-  if (mCallbacks == NULL) {
+  if (!mCallbacks) {
     error(TDEIO::ERR_OUT_OF_MEMORY, i18n("Could not allocate callbacks"));
     return;
   }
@@ -882,7 +882,7 @@ void sftpProtocol::setHost(const TQString& h, int port, const TQString& user, co
     mPort = port;
   } else {
     struct servent *pse;
-    if ((pse = getservbyname("ssh", "tcp") ) == NULL) {
+    if (!(pse = getservbyname("ssh", "tcp") )) {
       mPort = 22;
     } else {
       mPort = ntohs(pse->s_port);
@@ -898,14 +898,14 @@ void sftpProtocol::setHost(const TQString& h, int port, const TQString& user, co
 
 
 int sftpProtocol::initializeConnection() {
-  unsigned char *hash = NULL; // the server hash
+  unsigned char *hash = nullptr; // the server hash
   char *hexa;
   char *verbosity;
   int rc, state;
   int timeout_sec = 30, timeout_usec = 0;
 
   mSession = ssh_new();
-  if (mSession == NULL) {
+  if (!mSession) {
     error(TDEIO::ERR_INTERNAL, i18n("Could not create a new SSH session."));
     return SSH_ERROR;
   }
@@ -968,7 +968,7 @@ int sftpProtocol::initializeConnection() {
   }
 
   // Read ~/.ssh/config
-  rc = ssh_options_parse_config(mSession, NULL);
+  rc = ssh_options_parse_config(mSession, nullptr);
   if (rc < 0) {
     error(TDEIO::ERR_INTERNAL, i18n("Could not parse the config file."));
     return rc;
@@ -1127,7 +1127,7 @@ void sftpProtocol::openConnection() {
     }
 
     // Try to authenticate (this required before calling ssh_auth_list())
-    rc = ssh_userauth_none(mSession, NULL);
+    rc = ssh_userauth_none(mSession, nullptr);
     if (rc == SSH_AUTH_ERROR) {
       error(TDEIO::ERR_COULD_NOT_LOGIN, sshError(i18n("Authentication failed (method: %1).")
                                         .arg(i18n("none"))));
@@ -1258,7 +1258,7 @@ void sftpProtocol::openConnection() {
   // start sftp session
   kdDebug(TDEIO_SFTP_DB) << "Trying to request the sftp session" << endl;
   mSftp = sftp_new(mSession);
-  if (mSftp == NULL) {
+  if (!mSftp) {
     error(TDEIO::ERR_COULD_NOT_LOGIN, i18n("Unable to request the SFTP subsystem. "
           "Make sure SFTP is enabled on the server."));
     return;
@@ -1287,10 +1287,10 @@ void sftpProtocol::closeConnection() {
   kdDebug(TDEIO_SFTP_DB) << "closeConnection()" << endl;
 
   sftp_free(mSftp);
-  mSftp = NULL;
+  mSftp = nullptr;
 
   ssh_disconnect(mSession);
-  mSession = NULL;
+  mSession = nullptr;
 
   mConnected = false;
 }
@@ -1339,7 +1339,7 @@ void sftpProtocol::statMime(const KURL &url) {
   const TQByteArray path_c = path.utf8();
 
   sftp_attributes sb = sftp_lstat(mSftp, path_c.data());
-  if (sb == NULL) {
+  if (!sb) {
     reportError(url, sftp_get_error(mSftp));
     return;
   }
@@ -1368,7 +1368,7 @@ void sftpProtocol::statMime(const KURL &url) {
 
   mOpenFile = sftp_open(mSftp, path_c.data(), flags, 0);
 
-  if (mOpenFile == NULL) {
+  if (!mOpenFile) {
     error(TDEIO::ERR_CANNOT_OPEN_FOR_READING, path);
     return;
   }
@@ -1395,14 +1395,14 @@ void sftpProtocol::statMime(const KURL &url) {
 
   sftp_close(mOpenFile);
 
-  mOpenFile = NULL;
+  mOpenFile = nullptr;
 }
 
 #if 0
 void sftpProtocol::read(TDEIO::filesize_t bytes) {
   kdDebug(TDEIO_SFTP_DB) << "read, offset = " << openOffset << ", bytes = " << bytes;
 
-  Q_ASSERT(mOpenFile != NULL);
+  Q_ASSERT(mOpenFile);
 
   TQVarLengthArray<char> buffer(bytes);
 
@@ -1423,7 +1423,7 @@ void sftpProtocol::read(TDEIO::filesize_t bytes) {
 void sftpProtocol::write(const TQByteArray &data) {
   kdDebug(TDEIO_SFTP_DB) << "write, offset = " << openOffset << ", bytes = " << data.size();
 
-  Q_ASSERT(mOpenFile != NULL);
+  Q_ASSERT(mOpenFile);
 
   ssize_t bytesWritten = sftp_write(mOpenFile, data.data(), data.size());
   if (bytesWritten < 0) {
@@ -1439,7 +1439,7 @@ void sftpProtocol::write(const TQByteArray &data) {
 void sftpProtocol::seek(TDEIO::filesize_t offset) {
   kdDebug(TDEIO_SFTP_DB) << "seek, offset = " << offset;
 
-  Q_ASSERT(mOpenFile != NULL);
+  Q_ASSERT(mOpenFile);
 
   if (sftp_seek64(mOpenFile, static_cast<uint64_t>(offset)) < 0) {
     error(TDEIO::ERR_COULD_NOT_SEEK, mOpenUrl.path());
@@ -1454,7 +1454,7 @@ void sftpProtocol::closeFile() {
   if (mOpenFile) {
     sftp_close(mOpenFile);
 
-    mOpenFile = NULL;
+    mOpenFile = nullptr;
     finished();
   }
 }
@@ -1470,7 +1470,7 @@ void sftpProtocol::get(const KURL& url) {
   TQByteArray path = url.path().utf8();
 
   char buf[MAX_XFER_BUF_SIZE] = {0};
-  sftp_file file = NULL;
+  sftp_file file = nullptr;
   ssize_t bytesread = 0;
   // time_t curtime = 0;
   time_t lasttime = 0;
@@ -1478,7 +1478,7 @@ void sftpProtocol::get(const KURL& url) {
   ssize_t totalbytesread  = 0;
 
   sftp_attributes sb = sftp_lstat(mSftp, path.data());
-  if (sb == NULL) {
+  if (!sb) {
     reportError(url, sftp_get_error(mSftp));
     return;
   }
@@ -1500,7 +1500,7 @@ void sftpProtocol::get(const KURL& url) {
 
   // Open file
   file = sftp_open(mSftp, path.data(), O_RDONLY, 0);
-  if (file == NULL) {
+  if (!file) {
     error( TDEIO::ERR_CANNOT_OPEN_FOR_READING, url.prettyURL());
     sftp_attributes_free(sb);
     return;
@@ -1532,9 +1532,9 @@ void sftpProtocol::get(const KURL& url) {
     }
   }
 
-  if (file != NULL) {
+  if (file) {
     bool isFirstPacket = true;
-    lasttime = starttime = time(NULL);
+    lasttime = starttime = time(nullptr);
 
     for (;;) {
       bytesread = sftp_read(file, buf, MAX_XFER_BUF_SIZE);
@@ -1595,7 +1595,7 @@ void sftpProtocol::put(const KURL& url, int permissions, bool overwrite, bool re
   gid_t group = 0;
 
   sftp_attributes sb = sftp_lstat(mSftp, dest_orig_c.data());
-  const bool bOrigExists = (sb != NULL);
+  const bool bOrigExists = (sb != nullptr);
   bool bPartExists = false;
   const bool bMarkPartial = config()->readEntry("MarkPartial", "true") == "true";
 
@@ -1608,7 +1608,7 @@ void sftpProtocol::put(const KURL& url, int permissions, bool overwrite, bool re
 
   if (bMarkPartial) {
     sftp_attributes sbPart = sftp_lstat(mSftp, dest_part_c.data());
-    bPartExists = (sbPart != NULL);
+    bPartExists = (sbPart != nullptr);
 
     if (bPartExists && !resume && !overwrite &&
         sbPart->size > 0 && sbPart->type == SSH_FILEXFER_TYPE_REGULAR) {
@@ -1640,7 +1640,7 @@ void sftpProtocol::put(const KURL& url, int permissions, bool overwrite, bool re
 
   int result;
   TQByteArray dest;
-  sftp_file file = NULL;
+  sftp_file file = nullptr;
 
   // Loop until we got 0 (end of data)
   do {
@@ -1693,7 +1693,7 @@ void sftpProtocol::put(const KURL& url, int permissions, bool overwrite, bool re
           file = sftp_open(mSftp, dest.data(), O_CREAT | O_TRUNC | O_WRONLY, initialMode);
         } // resume
 
-        if (file == NULL) {
+        if (!file) {
           kdDebug(TDEIO_SFTP_DB) << "COULD NOT WRITE " << dest.data()
                               << " permissions=" << permissions
                               << " error=" << ssh_get_error(mSession) << endl;
@@ -1722,11 +1722,11 @@ void sftpProtocol::put(const KURL& url, int permissions, bool overwrite, bool re
   if (result < 0) {
     kdDebug(TDEIO_SFTP_DB) << "Error during 'put'. Aborting." << endl;
 
-    if (file != NULL) {
+    if (file) {
       sftp_close(file);
 
       sftp_attributes attr = sftp_stat(mSftp, dest.data());
-      if (bMarkPartial && attr != NULL) {
+      if (bMarkPartial && attr) {
         size_t size = config()->readLongNumEntry("MinimumKeepSize", DEFAULT_MINIMUM_KEEP_SIZE);
         if (attr->size < size) {
           sftp_unlink(mSftp, dest.data());
@@ -1741,7 +1741,7 @@ void sftpProtocol::put(const KURL& url, int permissions, bool overwrite, bool re
     return;
   }
 
-  if (file == NULL) { // we got nothing to write out, so we never opened the file
+  if (!file) { // we got nothing to write out, so we never opened the file
     finished();
     return;
   }
@@ -1793,7 +1793,7 @@ void sftpProtocol::put(const KURL& url, int permissions, bool overwrite, bool re
       struct timeval times[2];
 
       sftp_attributes attr = sftp_lstat(mSftp, dest_orig_c.data());
-      if (attr != NULL) {
+      if (attr) {
         times[0].tv_sec = attr->atime; //// access time, unchanged
         times[1].tv_sec =  dt.toTime_t(); // modification time
         times[0].tv_usec = times[1].tv_usec = 0;
@@ -1915,12 +1915,12 @@ void sftpProtocol::listDir(const KURL& url) {
   TQByteArray path = url.path().utf8();
 
   sftp_dir dp = sftp_opendir(mSftp, path.data());
-  if (dp == NULL) {
+  if (!dp) {
     reportError(url, sftp_get_error(mSftp));
     return;
   }
 
-  sftp_attributes dirent = NULL;
+  sftp_attributes dirent = nullptr;
   const TQString sDetails = metaData(TQString("details"));
   const int details = sDetails.isEmpty() ? 2 : sDetails.toInt();
   TQValueList<TQByteArray> entryNames;
@@ -1936,7 +1936,7 @@ void sftpProtocol::listDir(const KURL& url) {
     char *link;
 
     dirent = sftp_readdir(mSftp, dp);
-    if (dirent == NULL) {
+    if (!dirent) {
       break;
     }
 
@@ -1953,7 +1953,7 @@ void sftpProtocol::listDir(const KURL& url) {
       entry.append(atom);
 
       link = sftp_readlink(mSftp, file.data());
-      if (link == NULL) {
+      if (!link) {
         sftp_attributes_free(dirent);
         error(TDEIO::ERR_INTERNAL, i18n("Could not read link: %1").arg(TQString::fromUtf8(file)));
         return;
@@ -1965,7 +1965,7 @@ void sftpProtocol::listDir(const KURL& url) {
       // A symlink -> follow it only if details > 1
       if (details > 1) {
         sftp_attributes sb = sftp_stat(mSftp, file.data());
-        if (sb == NULL) {
+        if (!sb) {
           // It is a link pointing to nowhere
           type = S_IFMT - 1;
           access = S_IRWXU | S_IRWXG | S_IRWXO;
@@ -2079,7 +2079,7 @@ void sftpProtocol::mkdir(const KURL &url, int permissions) {
 
   kdDebug(TDEIO_SFTP_DB) << "Trying to create directory: " << path << endl;
   sftp_attributes sb = sftp_lstat(mSftp, path_c.data());
-  if (sb == NULL) {
+  if (!sb) {
     if (sftp_mkdir(mSftp, path_c.data(), 0777) < 0) {
       reportError(url, sftp_get_error(mSftp));
       sftp_attributes_free(sb);
@@ -2118,7 +2118,7 @@ void sftpProtocol::rename(const KURL& src, const KURL& dest, bool overwrite) {
   TQByteArray qdest = dest.path().utf8();
 
   sftp_attributes sb = sftp_lstat(mSftp, qdest.data());
-  if (sb != NULL) {
+  if (sb) {
     if (!overwrite) {
       if (sb->type == SSH_FILEXFER_TYPE_DIRECTORY) {
         error(TDEIO::ERR_DIR_ALREADY_EXIST, dest.url());
@@ -2157,7 +2157,7 @@ void sftpProtocol::symlink(const TQString& target, const KURL& dest, bool overwr
   if (sftp_symlink(mSftp, t.data(), d.data()) < 0) {
     if (overwrite) {
       sftp_attributes sb = sftp_lstat(mSftp, d.data());
-      if (sb == NULL) {
+      if (!sb) {
         failed = true;
       } else {
         if (sftp_unlink(mSftp, d.data()) < 0) {

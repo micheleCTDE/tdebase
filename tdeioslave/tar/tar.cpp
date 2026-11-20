@@ -52,7 +52,7 @@ int kdemain( int argc, char **argv )
 ArchiveProtocol::ArchiveProtocol( const TQCString &pool, const TQCString &app ) : SlaveBase( "tar", pool, app )
 {
   kdDebug( 7109 ) << "ArchiveProtocol::ArchiveProtocol" << endl;
-  m_archiveFile = 0L;
+  m_archiveFile = nullptr;
 }
 
 ArchiveProtocol::~ArchiveProtocol()
@@ -88,7 +88,7 @@ bool ArchiveProtocol::checkNewFile( const KURL & url, TQString & path, TDEIO::Er
     {
         m_archiveFile->close();
         delete m_archiveFile;
-        m_archiveFile = 0L;
+        m_archiveFile = nullptr;
     }
 
     // Find where the tar file is in the full path
@@ -164,7 +164,7 @@ bool ArchiveProtocol::checkNewFile( const KURL & url, TQString & path, TDEIO::Er
     {
         kdDebug(7109) << "Opening " << archiveFile << "failed." << endl;
         delete m_archiveFile;
-        m_archiveFile = 0L;
+        m_archiveFile = nullptr;
         errorNum = TDEIO::ERR_CANNOT_OPEN_FOR_READING;
         return false;
     }
@@ -242,7 +242,7 @@ void ArchiveProtocol::listDir( const KURL & url )
         finished();
         // And let go of the tar file - for people who want to unmount a cdrom after that
         delete m_archiveFile;
-        m_archiveFile = 0L;
+        m_archiveFile = nullptr;
         return;
     }
 
@@ -352,7 +352,7 @@ void ArchiveProtocol::stat( const KURL & url )
 
         // And let go of the tar file - for people who want to unmount a cdrom after that
         delete m_archiveFile;
-        m_archiveFile = 0L;
+        m_archiveFile = nullptr;
         return;
     }
 
@@ -443,7 +443,7 @@ void ArchiveProtocol::get( const KURL & url )
      * - errors are skipped, resulting in an empty file
      */
 
-    TQIODevice* io = 0;
+    TQIODevice* io = nullptr;
     // Getting the device is hard, as archiveFileEntry->device() is not virtual!
     if ( url.protocol() == "tar" )
     {

@@ -393,7 +393,7 @@ void ThumbnailProtocol::get(const KURL &url)
         TQByteArray imgData;
         TQDataStream stream( imgData, IO_WriteOnly );
         //kdDebug(7115) << "IMAGE TO SHMID" << endl;
-        void *shmaddr = shmat(shmid.toInt(), 0, 0);
+        void *shmaddr = shmat(shmid.toInt(), nullptr, 0);
         if (shmaddr == (void *)-1)
         {
             error(TDEIO::ERR_INTERNAL, i18n("Failed to attach to shared memory segment %1").arg(shmid));

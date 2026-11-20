@@ -28,11 +28,11 @@
 
 static TDECmdLineOptions options[] =
 {
-    { "empty", I18N_NOOP( "Empty the contents of the trash" ), 0 },
+    { "empty", I18N_NOOP( "Empty the contents of the trash" ), nullptr },
     //{ "migrate", I18N_NOOP( "Migrate contents of old trash" ), 0 },
-    { "restore <file>", I18N_NOOP( "Restore a trashed file to its original location" ), 0 },
+    { "restore <file>", I18N_NOOP( "Restore a trashed file to its original location" ), nullptr },
     // This hack is for the servicemenu on trash.desktop which uses Exec=ktrash -empty. %f is implied...
-    { "+[ignored]", I18N_NOOP( "Ignored" ), 0 },
+    { "+[ignored]", I18N_NOOP( "Ignored" ), nullptr },
     TDECmdLineLastOption
 };
 
@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
         TQDataStream stream( packedArgs, IO_WriteOnly );
         stream << (int)1;
         TDEIO::Job* job = TDEIO::special( "trash:/", packedArgs );
-        (void)TDEIO::NetAccess::synchronousRun( job, 0 );
+        (void)TDEIO::NetAccess::synchronousRun( job, nullptr );
 
         // Update konq windows opened on trash:/
         KDirNotify_stub allDirNotify("*", "KDirNotify*");
@@ -93,7 +93,7 @@ int main(int argc, char *argv[])
         TQDataStream stream( packedArgs, IO_WriteOnly );
         stream << (int)3 << trashURL;
         TDEIO::Job* job = TDEIO::special( trashURL, packedArgs );
-        bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+        bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
         if ( !ok )
             kdError() << TDEIO::NetAccess::lastErrorString() << endl;
         return 0;

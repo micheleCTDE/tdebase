@@ -49,14 +49,14 @@ namespace KioSMTP {
 
 #ifdef HAVE_LIBSASL2
 static sasl_callback_t callbacks[] = {
-    { SASL_CB_ECHOPROMPT, NULL, NULL },
-    { SASL_CB_NOECHOPROMPT, NULL, NULL },
-    { SASL_CB_GETREALM, NULL, NULL },
-    { SASL_CB_USER, NULL, NULL },
-    { SASL_CB_AUTHNAME, NULL, NULL },
-    { SASL_CB_PASS, NULL, NULL },
-    { SASL_CB_CANON_USER, NULL, NULL },
-    { SASL_CB_LIST_END, NULL, NULL }
+    { SASL_CB_ECHOPROMPT, nullptr, nullptr },
+    { SASL_CB_NOECHOPROMPT, nullptr, nullptr },
+    { SASL_CB_GETREALM, nullptr, nullptr },
+    { SASL_CB_USER, nullptr, nullptr },
+    { SASL_CB_AUTHNAME, nullptr, nullptr },
+    { SASL_CB_PASS, nullptr, nullptr },
+    { SASL_CB_CANON_USER, nullptr, nullptr },
+    { SASL_CB_LIST_END, nullptr, nullptr }
 };
 #endif
 
@@ -90,7 +90,7 @@ static sasl_callback_t callbacks[] = {
     case NOOP:     return new NoopCommand( smtp );
     case RSET:     return new RsetCommand( smtp );
     case QUIT:     return new QuitCommand( smtp );
-    default:       return 0;
+    default:       return nullptr;
     }
   }
 
@@ -210,14 +210,14 @@ static sasl_callback_t callbacks[] = {
   {
 #ifdef HAVE_LIBSASL2
     int result;
-    mMechusing = 0;
-    conn = 0;
-    client_interact = 0;
-    mOut = 0; mOutlen = 0;
+    mMechusing = nullptr;
+    conn = nullptr;
+    client_interact = nullptr;
+    mOut = nullptr; mOutlen = 0;
     mOneStep = false;
 
     result = sasl_client_new( "smtp", aFQDN.latin1(),
-      0, 0, callbacks, 0, &conn );
+      nullptr, nullptr, callbacks, 0, &conn );
     if ( result != SASL_OK ) {
       SASLERROR
       return;
@@ -249,7 +249,7 @@ static sasl_callback_t callbacks[] = {
     if ( conn ) {
       kdDebug(7112) << "dispose sasl connection" << endl;
       sasl_dispose( &conn );
-      conn = 0;
+      conn = nullptr;
     }
 #endif
   }
@@ -291,7 +291,7 @@ static sasl_callback_t callbacks[] = {
           interact->len = strlen( (const char *) interact->result );
           break;
         default:
-          interact->result = NULL; interact->len = 0;
+          interact->result = nullptr; interact->len = 0;
           break;
       }
       interact++;
@@ -319,7 +319,7 @@ static sasl_callback_t callbacks[] = {
     if ( !mUngetSASLResponse.isNull() ) {
       // implement un-ungetCommandLine
       cmd = mUngetSASLResponse;
-      mUngetSASLResponse = 0;
+      mUngetSASLResponse = nullptr;
     } else if ( mFirstTime ) {
       TQString firstCommand = "AUTH " + TQString::fromLatin1( mMechusing );
 
@@ -340,7 +340,7 @@ static sasl_callback_t callbacks[] = {
       tmp.resetRawData( mLastChallenge.data(), mLastChallenge.length() );
       int result;
       do {
-        result = sasl_client_step(conn, challenge.isEmpty() ? 0 : challenge.data(),
+        result = sasl_client_step(conn, challenge.isEmpty() ? nullptr : challenge.data(),
                                   challenge.size(),
                                   &client_interact,
                                   &mOut, &mOutlen);
@@ -498,7 +498,7 @@ static sasl_callback_t callbacks[] = {
 
     if ( !mUngetBuffer.isEmpty() ) {
       const TQCString ret = mUngetBuffer;
-      mUngetBuffer = 0;
+      mUngetBuffer = nullptr;
       if ( mWasComplete ) {
 	mComplete = true;
 	mNeedResponse = true;

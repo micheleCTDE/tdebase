@@ -31,9 +31,9 @@
 
 static const TDECmdLineOptions options[] =
 {
-	{ "+protocol", I18N_NOOP( "Protocol name" ), 0 },
-	{ "+pool", I18N_NOOP( "Socket name" ), 0 },
-	{ "+app", I18N_NOOP( "Socket name" ), 0 },
+	{ "+protocol", I18N_NOOP( "Protocol name" ), nullptr },
+	{ "+pool", I18N_NOOP( "Socket name" ), nullptr },
+	{ "+app", I18N_NOOP( "Socket name" ), nullptr },
 	TDECmdLineLastOption
 };
 
@@ -42,7 +42,7 @@ extern "C" {
 	{
 		// TDEApplication is necessary to use other ioslaves
 		putenv(strdup("SESSION_MANAGER="));
-		TDECmdLineArgs::init(argc, argv, "tdeio_home", 0, 0, 0, 0);
+		TDECmdLineArgs::init(argc, argv, "tdeio_home", nullptr, nullptr, nullptr, 0);
 		TDECmdLineArgs::addCmdLineOptions( options );
 		TDEApplication app( false, false, false );
 		// We want to be anonymous even if we use DCOP

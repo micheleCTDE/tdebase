@@ -38,7 +38,7 @@ const Medium *MediaList::findById(const TQString &id) const
 {
 	kdDebug(1219) << "MediaList::findById(" << id << ")" << endl;
 
-	if ( !m_idMap.contains(id) ) return 0L;
+	if ( !m_idMap.contains(id) ) return nullptr;
 
 	return m_idMap[id];
 }
@@ -47,7 +47,7 @@ const Medium *MediaList::findByName(const TQString &name) const
 {
 	kdDebug(1219) << "MediaList::findByName(" << name << ")" << endl;
 
-	if ( !m_nameMap.contains(name) ) return 0L;
+	if ( !m_nameMap.contains(name) ) return nullptr;
 
 	return m_nameMap[name];
 }
@@ -56,7 +56,7 @@ const Medium *MediaList::findByNode(const TQString &node) const
 {
 	kdDebug(1219) << "MediaList::findByNode(" << node << ")" << endl;
 
-	if ( !m_nodeMap.contains(node) ) return 0L;
+	if ( !m_nodeMap.contains(node) ) return nullptr;
 
 	return m_nodeMap[node];
 }
@@ -70,7 +70,7 @@ const Medium *MediaList::findByClearUdi(const TQString &name)
 		if (medium->clearDeviceUdi() == name) return medium;
 	}
 
-	return 0L;
+	return nullptr;
 }
 
 TQString MediaList::addMedium(Medium *medium, bool allowNotification)

@@ -35,7 +35,7 @@ class KTrashPropsWidget : public TQWidget
   TQ_OBJECT
 
   public:
-    KTrashPropsWidget(TQWidget *parent=0, const char *name=0);
+    KTrashPropsWidget(TQWidget *parent=nullptr, const char *name=nullptr);
    ~KTrashPropsWidget();
 
 	  void load();

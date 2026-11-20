@@ -57,10 +57,10 @@ KSmartcardConfig::KSmartcardConfig(TQWidget *parent, const char *name)
 
   TDEAboutData *about =
   new TDEAboutData(I18N_NOOP("kcmsmartcard"), I18N_NOOP("TDE Smartcard Control Module"),
-                0, 0, TDEAboutData::License_GPL,
+                nullptr, nullptr, TDEAboutData::License_GPL,
                 I18N_NOOP("(c) 2001 George Staikos"));
 
-  about->addAuthor("George Staikos", 0, "staikos@kde.org");
+  about->addAuthor("George Staikos", nullptr, "staikos@kde.org");
   setAboutData( about );
 
   if (_ok) {
@@ -146,10 +146,10 @@ void KSmartcardConfig::updateReadersState (TQString readerName,
                                            TQString atr) {
 
     TDEListViewItem * tID=(TDEListViewItem *) base->_readerHostsListView->findItem(readerName, 0);
-    if (tID==0) return;
+    if (!tID) return;
 
     TDEListViewItem * tIDChild=(TDEListViewItem*) tID->firstChild();
-    if (tIDChild==NULL) return;
+    if (!tIDChild) return;
 
     delete tIDChild;
 

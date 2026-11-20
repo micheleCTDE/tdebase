@@ -33,7 +33,7 @@ class KCertExport : public KDialog
 {
   TQ_OBJECT
 public:
-  KCertExport(TQWidget *parent = 0L, const char *name = 0L);
+  KCertExport(TQWidget *parent = nullptr, const char *name = nullptr);
   virtual ~KCertExport();
 
   void setCertificate(KSSLCertificate *c);

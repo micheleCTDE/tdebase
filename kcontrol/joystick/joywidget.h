@@ -40,7 +40,7 @@ class JoyWidget : public TQWidget
   TQ_OBJECT
   
   public:
-    JoyWidget(TQWidget *parent = 0, const char *name = 0);
+    JoyWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 
     ~JoyWidget();
 

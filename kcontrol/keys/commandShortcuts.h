@@ -39,7 +39,7 @@ class CommandShortcutsModule : public TQWidget
 {
     TQ_OBJECT
     public:
-        CommandShortcutsModule( TQWidget *parent = 0, const char *name = 0 );
+        CommandShortcutsModule( TQWidget *parent = nullptr, const char *name = nullptr );
         ~CommandShortcutsModule();
 
         void load();

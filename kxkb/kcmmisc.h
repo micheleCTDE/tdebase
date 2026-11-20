@@ -34,7 +34,7 @@ class KeyboardConfig : public TDECModule
 {
   TQ_OBJECT
 public:
-  KeyboardConfig( TQWidget *parent=0, const char* name=0);
+  KeyboardConfig( TQWidget *parent=nullptr, const char* name=nullptr);
 
   void save();
   void load();

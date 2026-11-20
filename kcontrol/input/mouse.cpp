@@ -179,7 +179,7 @@ MouseConfig::MouseConfig (TQWidget * parent, const char *name)
     tabwidget->addTab(themetab, i18n("&Cursor Theme"));
 
     // Advanced tab
-    tab2 = new TQWidget(0, "Advanced Tab");
+    tab2 = new TQWidget(nullptr, "Advanced Tab");
     tabwidget->addTab(tab2, i18n("Advanced"));
 
     TQBoxLayout *lay = new TQVBoxLayout(tab2, KDialog::marginHint(),
@@ -433,16 +433,16 @@ MouseConfig::MouseConfig (TQWidget * parent, const char *name)
 
   load();
 
-  TDEAboutData* about = new TDEAboutData("kcmmouse", I18N_NOOP("Mouse"), 0, 0,
+  TDEAboutData* about = new TDEAboutData("kcmmouse", I18N_NOOP("Mouse"), nullptr, nullptr,
         TDEAboutData::License_GPL, I18N_NOOP("(c) 1997 - 2005 Mouse developers"));
-  about->addAuthor("Patrick Dowler", 0, 0);
-  about->addAuthor("Dirk A. Mueller", 0, 0);
-  about->addAuthor("David Faure", 0, 0);
-  about->addAuthor("Bernd Gehrmann", 0, 0);
-  about->addAuthor("Rik Hemsley", 0, 0);
-  about->addAuthor("Brad Hughes", 0, 0);
-  about->addAuthor("Ralf Nolden", 0, 0);
-  about->addAuthor("Brad Hards", 0, 0);
+  about->addAuthor("Patrick Dowler", nullptr, nullptr);
+  about->addAuthor("Dirk A. Mueller", nullptr, nullptr);
+  about->addAuthor("David Faure", nullptr, nullptr);
+  about->addAuthor("Bernd Gehrmann", nullptr, nullptr);
+  about->addAuthor("Rik Hemsley", nullptr, nullptr);
+  about->addAuthor("Brad Hughes", nullptr, nullptr);
+  about->addAuthor("Ralf Nolden", nullptr, nullptr);
+  about->addAuthor("Brad Hards", nullptr, nullptr);
   setAboutData( about );
 }
 
@@ -745,7 +745,7 @@ void MouseSettings::load(TDEConfig *config)
     handed = RIGHT_HANDED;
   else if (key == "LeftHanded")
     handed = LEFT_HANDED;
-  else if (key == NULL)
+  else if (!key)
     handed = h;
   reverseScrollPolarity = config->readBoolEntry( "ReverseScrollPolarity", false );
   reverseHistoryButtons = config->readBoolEntry( "ReverseHistoryButtons", false );

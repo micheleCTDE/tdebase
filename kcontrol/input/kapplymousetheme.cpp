@@ -40,7 +40,7 @@ static Window trinity_qt_xrootwin() { return DefaultRootWindow( dpy ); }
 
 bool isEmpty( const char* str )
     {
-    if( str == NULL )
+    if( !str )
         return true;
     while( isspace( *str ))
         ++str;
@@ -51,8 +51,8 @@ int main( int argc, char* argv[] )
     {
     if( argc != 3 )
         return 1;
-    dpy = XOpenDisplay( NULL );
-    if( dpy == NULL )
+    dpy = XOpenDisplay( nullptr );
+    if( !dpy )
         return 2;
     int ret = 0;
 #ifdef HAVE_XCURSOR

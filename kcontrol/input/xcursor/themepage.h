@@ -37,7 +37,7 @@ class ThemePage : public TQWidget
 	TQ_OBJECT
 
 	public:
-		ThemePage( TQWidget* parent = 0, const char* name = 0 );
+		ThemePage( TQWidget* parent = nullptr, const char* name = nullptr );
 		~ThemePage();
 
 		// Called by the KCM

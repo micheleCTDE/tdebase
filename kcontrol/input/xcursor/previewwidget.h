@@ -27,7 +27,7 @@ class PreviewCursor;
 class PreviewWidget : public TQWidget
 {
 	public:
-		PreviewWidget( TQWidget *parent = NULL, const char *name = NULL );
+		PreviewWidget( TQWidget *parent = nullptr, const char *name = nullptr );
 		~PreviewWidget();
 
 		void setTheme( const TQString & );

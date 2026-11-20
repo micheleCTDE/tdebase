@@ -44,7 +44,7 @@ static TQString PRESSED = I18N_NOOP("PRESSED");
 //--------------------------------------------------------------
 
 JoyWidget::JoyWidget(TQWidget *parent, const char *name)
- : TQWidget(parent, name), idle(0), joydev(0)
+ : TQWidget(parent, name), idle(nullptr), joydev(nullptr)
 {
   TQVBox *mainVbox = new TQVBox(parent);
   mainVbox->setSpacing(KDialog::spacingHint());
@@ -55,7 +55,7 @@ JoyWidget::JoyWidget(TQWidget *parent, const char *name)
     messageBox->setSpacing(KDialog::spacingHint());
     TQLabel *icon = new TQLabel(messageBox);
     icon->setPixmap(TDEGlobal::iconLoader()->loadIcon("messagebox_warning", TDEIcon::NoGroup,
-                                                    TDEIcon::SizeMedium, TDEIcon::DefaultState, 0, true));
+                                                    TDEIcon::SizeMedium, TDEIcon::DefaultState, nullptr, true));
     icon->setFixedSize(icon->sizeHint());
     message = new TQLabel(messageBox);
     messageBox->hide();

@@ -171,13 +171,13 @@ class TDEAccelActions
 
 	TDEAccelAction* insert( const TQString& sAction, const TQString& sLabel, const TQString& sWhatsThis,
 			const TDEShortcut& rgCutDefaults3, const TDEShortcut& rgCutDefaults4,
-			const TQObject* pObjSlot = 0, const char* psMethodSlot = 0,
+			const TQObject* pObjSlot = nullptr, const char* psMethodSlot = nullptr,
 			bool bConfigurable = true, bool bEnabled = true );
 	TDEAccelAction* insert( const TQString& sName, const TQString& sLabel );
 	bool remove( const TQString& sAction );
 
-	bool readActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = 0 );
-	bool writeActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = 0,
+	bool readActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = nullptr );
+	bool writeActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = nullptr,
 			bool bWriteAll = false, bool bGlobal = false ) const;
 
 	void emitKeycodeChanged();

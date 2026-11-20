@@ -110,7 +110,7 @@ void KeyboardConfig::setClick(int v)
 int KeyboardConfig::getNumLockState()
 {
     TQButton* selected = ui->numlockGroup->selected();
-    if( selected == NULL )
+    if( !selected )
         return 2;
     int ret = ui->numlockGroup->id( selected );
     if( ret == -1 )
@@ -285,7 +285,7 @@ unsigned int xkb_mask_modifier( XkbDescPtr xkb, const char *name )
 	return 0;
     for( i = 0; i < XkbNumVirtualMods; i++ ) {
 	char* modStr = XGetAtomName( xkb->dpy, xkb->names->vmods[i] );
-	if( modStr == NULL ) {
+	if( !modStr ) {
 	    continue;
 	}
 	if( strcmp(name, modStr) == 0 ) {
@@ -302,7 +302,7 @@ unsigned int xkb_mask_modifier( XkbDescPtr xkb, const char *name )
 unsigned int xkb_numlock_mask()
     {
     XkbDescPtr xkb;
-    if(( xkb = XkbGetKeyboard( dpy, XkbAllComponentsMask, XkbUseCoreKbd )) != NULL )
+    if(( xkb = XkbGetKeyboard( dpy, XkbAllComponentsMask, XkbUseCoreKbd )) != nullptr )
 	{
         unsigned int mask = xkb_mask_modifier( xkb, "NumLock" );
         XkbFreeKeyboard( xkb, 0, True );

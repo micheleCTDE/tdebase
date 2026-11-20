@@ -31,7 +31,7 @@ class PosWidget : public TQWidget
   TQ_OBJECT
   
   public:
-    PosWidget(TQWidget *parent = 0, const char *name = 0);
+    PosWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 
     void changeX(int x);
     void changeY(int y);

@@ -132,9 +132,9 @@ void CommandShortcutsModule::launchMenuEditor()
 {
     if ( TDEApplication::startServiceByDesktopName( "kmenuedit",
                                                   TQString() /*url*/,
-                                                  0 /*error*/,
-                                                  0 /*dcopservice*/,
-                                                  0 /*pid*/,
+                                                  nullptr /*error*/,
+                                                  nullptr /*dcopservice*/,
+                                                  nullptr /*pid*/,
                                                   "" /*startup_id*/,
                                                   true /*nowait*/ ) != 0 )
     {

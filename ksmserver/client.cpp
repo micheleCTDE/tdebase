@@ -50,7 +50,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 KSMClient::KSMClient( SmsConn conn)
 {
     smsConn = conn;
-    id = 0;
+    id = nullptr;
     resetState();
 }
 
@@ -67,7 +67,7 @@ SmProp* KSMClient::property( const char* name ) const
         if ( !qstrcmp( it.current()->name, name ) )
             return it.current();
     }
-    return 0;
+    return nullptr;
 }
 
 void KSMClient::resetState()
@@ -88,9 +88,9 @@ static char * safeSmsGenerateClientID( SmsConn /*c*/ )
 {
 //  Causes delays with misconfigured network :-/.
 //    char *ret = SmsGenerateClientID(c);
-    char* ret = NULL;
+    char* ret = nullptr;
     if (!ret) {
-        static TQString *my_addr = 0;
+        static TQString *my_addr = nullptr;
        if (!my_addr) {
 //           tqWarning("Can't get own host name. Your system is severely misconfigured\n");
            smy_addr.setObject(my_addr,new TQString);
@@ -119,10 +119,10 @@ static char * safeSmsGenerateClientID( SmsConn /*c*/ )
        ret = (char *)malloc(1+my_addr->length()+13+10+4+1 + /*safeness*/ 10);
        static int sequence = 0;
 
-       if (ret == NULL)
-           return NULL;
+       if (!ret)
+           return nullptr;
 
-       sprintf(ret, "1%s%.13ld%.10d%.4d", my_addr->latin1(), (long)time(NULL),
+       sprintf(ret, "1%s%.13ld%.10d%.4d", my_addr->latin1(), (long)time(nullptr),
            getpid(), sequence);
        sequence = (sequence + 1) % 10000;
     }

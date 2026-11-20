@@ -87,7 +87,7 @@ void* Module::getOpenFileNames( const TQString& filter, TQString workingDirector
     const TQCString& name, const TQString& caption, TQString /*selectedFilter*/, bool multiple,
     const TQCString& wmclass1, const TQCString& wmclass2 )
     {
-    KFileDialog* dlg = new KFileDialog( workingDirectory, filter, 0, name.isEmpty() ? "filedialog" : name, false);
+    KFileDialog* dlg = new KFileDialog( workingDirectory, filter, nullptr, name.isEmpty() ? "filedialog" : name, false);
     prepareDialog( dlg, parent, wmclass1, wmclass2 );
     dlg->setOperationMode( KFileDialog::Opening );
     dlg->setMode(( multiple ? KFile::Files : KFile::File ) | KFile::LocalOnly );
@@ -110,7 +110,7 @@ void* Module::getSaveFileName( const TQString& initialSelection, const TQString&
         initial += initialSelection;
         }
     bool specialDir = initial.at(0) == ':';
-    KFileDialog* dlg = new KFileDialog( specialDir ? initial : TQString(), filter, 0,
+    KFileDialog* dlg = new KFileDialog( specialDir ? initial : TQString(), filter, nullptr,
         name.isEmpty() ? "filedialog" : name, false);
     if ( !specialDir )
         dlg->setSelection( initial ); // may also be a filename
@@ -126,7 +126,7 @@ void* Module::getSaveFileName( const TQString& initialSelection, const TQString&
 void* Module::getExistingDirectory( const TQString& initialDirectory, long parent,
     const TQCString& name, const TQString& caption, const TQCString& wmclass1, const TQCString& wmclass2 )
     {
-    KDirSelectDialog* dlg = new KDirSelectDialog( initialDirectory, true, 0,
+    KDirSelectDialog* dlg = new KDirSelectDialog( initialDirectory, true, nullptr,
         name.isEmpty() ? name : "kdirselect dialog", false );
     prepareDialog( dlg, parent, wmclass1, wmclass2 );
     dlg->setPlainCaption( caption.isNull() ? i18n( "Select Folder" ) : caption );
@@ -138,7 +138,7 @@ void* Module::getExistingDirectory( const TQString& initialDirectory, long paren
 void* Module::getColor( const TQColor& color, long parent, const TQCString& name,
     const TQCString& wmclass1, const TQCString& wmclass2 )
     {
-    KColorDialog* dlg = new KColorDialog( NULL, name.isEmpty() ? name : "colordialog", true );
+    KColorDialog* dlg = new KColorDialog( nullptr, name.isEmpty() ? name : "colordialog", true );
     dlg->setModal( false ); // KColorDialog creates its buttons depending on modality :(
     if( color.isValid())
         dlg->setColor( color );
@@ -152,7 +152,7 @@ void* Module::getColor( const TQColor& color, long parent, const TQCString& name
 void* Module::getFont( bool /*ok*/, const TQFont& def, long parent, const TQCString& name,
     const TQCString& wmclass1, const TQCString& wmclass2 )
     {
-    TDEFontDialog* dlg = new TDEFontDialog( NULL, name.isEmpty() ? name : "Font Selector", false, false );
+    TDEFontDialog* dlg = new TDEFontDialog( nullptr, name.isEmpty() ? name : "Font Selector", false, false );
     dlg->setFont( def, false );
     prepareDialog( dlg, parent, wmclass1, wmclass2 );
     dlg->setPlainCaption( i18n( "Select Font" ));
@@ -237,7 +237,7 @@ void* Module::messageBox1( int type, long parent, const TQString& caption, const
                        | ( buttons[ 1 ] == TQMessageBox::NoButton ? 0 : int( KDialogBase::No ))
                        | ( buttons[ 2 ] == TQMessageBox::NoButton ? 0 : int( KDialogBase::Cancel )),
                        defaultButton, escapeButton,
-                       NULL, "messageBox2", true, true,
+                       nullptr, "messageBox2", true, true,
                        buttonItems[ 0 ], buttonItems[ 1 ],buttonItems[ 2 ] );
     bool checkboxResult = false;
     KMessageBox::createKMessageBox(dialog, static_cast< TQMessageBox::Icon >( type ), text, TQStringList(),
@@ -269,7 +269,7 @@ void* Module::messageBox2( int type, long parent, const TQString& caption, const
                        | ( button1Text.isEmpty() ? 0 : int( KDialogBase::No ))
                        | ( button2Text.isEmpty() ? 0 : int( KDialogBase::Cancel )),
                        map[ defaultButton + 1 ], map[ escapeButton + 1 ],
-                       NULL, "messageBox2", true, true,
+                       nullptr, "messageBox2", true, true,
                        button0Text.isEmpty() ? KStdGuiItem::ok() : KGuiItem( button0Text ), button1Text,button2Text);
     bool checkboxResult = false;
     KMessageBox::createKMessageBox(dialog, static_cast< TQMessageBox::Icon >( type ), text, TQStringList(),

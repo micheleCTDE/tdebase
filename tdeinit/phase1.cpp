@@ -48,8 +48,8 @@ int main(int argc, char **argv)
 	int return_code = -1;
 
 	TDEAboutData about("tdeinit_phase1", I18N_NOOP("tdeinit_phase1"), version, description,
-			TDEAboutData::License_GPL, "(C) 2012 Timothy Pearson", 0, 0, "kb9vqf@pearsoncomputing.net");
-	about.addAuthor( "Timothy Pearson", 0, "kb9vqf@pearsoncomputing.net" );
+			TDEAboutData::License_GPL, "(C) 2012 Timothy Pearson", nullptr, nullptr, "kb9vqf@pearsoncomputing.net");
+	about.addAuthor( "Timothy Pearson", nullptr, "kb9vqf@pearsoncomputing.net" );
 	TDECmdLineArgs::init(argc, argv, &about);
 	TDECmdLineArgs::addCmdLineOptions( options );
 

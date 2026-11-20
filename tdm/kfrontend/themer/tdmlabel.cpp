@@ -42,7 +42,7 @@
 #endif
 
 KdmLabel::KdmLabel( KdmItem *parent, const TQDomNode &node, const char *name )
-       : KdmItem( parent, node, name ), myAccel(0)
+       : KdmItem( parent, node, name ), myAccel(nullptr)
 {
 	itemType = "label";
 
@@ -112,7 +112,7 @@ KdmLabel::setTextInt( const TQString &txt)
         cText = txt;
 	cAccel = txt.find('&');
 	delete myAccel;
-	myAccel = 0;
+	myAccel = nullptr;
 	if (cAccel != -1) {
 	  cText.remove('&');
 	  myAccel = new TQAccel(parentWidget());

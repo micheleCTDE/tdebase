@@ -119,7 +119,7 @@ void GreeterApp::init()
 		sigemptyset( &sa.sa_mask );
 		sa.sa_flags = 0;
 		sa.sa_handler = sigAlarm;
-		sigaction( SIGALRM, &sa, 0 );
+		sigaction( SIGALRM, &sa, nullptr );
 		alarm( pingInterval * 70 ); // sic! give the "proper" pinger enough time
 		startTimer( pingInterval * 60000 );
 	}
@@ -199,7 +199,7 @@ void
 checkSAK(GreeterApp* app)
 {
 	app->restoreOverrideCursor();
-	SAKDlg sak(0);
+	SAKDlg sak(nullptr);
 	sak.exec();
 	app->setOverrideCursor( TQt::WaitCursor );
 }
@@ -207,20 +207,20 @@ checkSAK(GreeterApp* app)
 void
 kg_main( const char *argv0 )
 {
-	static char *argv[] = { (char *)"tdmgreet", 0 };
-	TDECmdLineArgs::init( 1, argv, *argv, 0, 0, 0, true );
+	static char *argv[] = { (char *)"tdmgreet", nullptr };
+	TDECmdLineArgs::init( 1, argv, *argv, nullptr, nullptr, nullptr, true );
 
 	kdDebug() << "[tdm-kfrontend] " << timestamp() << "start" << endl;
 	kde_have_kipc = false;
 	TDEApplication::disableAutoDcopRegistration();
 	TDECrash::setSafer( true );
 
-	TDEProcess *kbdl = 0;
-	TDEProcess *ccsm = 0;
-	TDEProcess *proc = 0;
-	TDEProcess *comp = 0;
-	TDEProcess *dcop = 0;
-	TDEProcess *twin = 0;
+	TDEProcess *kbdl = nullptr;
+	TDEProcess *ccsm = nullptr;
+	TDEProcess *proc = nullptr;
+	TDEProcess *comp = nullptr;
+	TDEProcess *dcop = nullptr;
+	TDEProcess *twin = nullptr;
 
 #ifdef BUILD_TSAK
 	trinity_desktop_lock_use_sak = _useSAK;
@@ -244,7 +244,7 @@ kg_main( const char *argv0 )
 
 	XSetErrorHandler( ignoreXError );
 	argb_visual_available = false;
-	char *display = 0;
+	char *display = nullptr;
 
 	Display *dpyi = XOpenDisplay( display );
 	if ( !dpyi ) {
@@ -256,7 +256,7 @@ kg_main( const char *argv0 )
 	// Begin ARGB initialization
 	int screen = DefaultScreen( dpyi );
 	Colormap colormap = 0;
-	Visual *visual = 0;
+	Visual *visual = nullptr;
 	int event_base, error_base;
 
 	if ( XRenderQueryExtension( dpyi, &event_base, &error_base ) ) {
@@ -280,7 +280,7 @@ kg_main( const char *argv0 )
 		}
 	}
 	XSync( dpyi, False );
-	XSetErrorHandler( (XErrorHandler)0 );
+	XSetErrorHandler( (XErrorHandler)nullptr );
 
 	GreeterApp *app;
 	if ((!_compositor.isEmpty()) && ( argb_visual_available == true )) {
@@ -417,9 +417,9 @@ kg_main( const char *argv0 )
 			cmd = G_Greet;
 		}
 
-		TDEProcess *proc2 = 0;
+		TDEProcess *proc2 = nullptr;
 		app->setOverrideCursor( TQt::WaitCursor );
-		FDialog *dialog = NULL;
+		FDialog *dialog = nullptr;
 #ifdef XDMCP
 		if (cmd == G_Choose) {
 			dialog = new ChooserDlg;
@@ -462,7 +462,7 @@ kg_main( const char *argv0 )
 #endif
 				}
 				XSync( tqt_xdisplay(), False );
-				XSetErrorHandler( (XErrorHandler)0 );
+				XSetErrorHandler( (XErrorHandler)nullptr );
 			} else {
 				if (trinity_desktop_lock_use_sak) {
 					checkSAK(app);
@@ -489,7 +489,7 @@ kg_main( const char *argv0 )
 		XSetErrorHandler( ignoreXError );
 		rslt = dialog->exec();
 		XSync( tqt_xdisplay(), False );
-		XSetErrorHandler( (XErrorHandler)0 );
+		XSetErrorHandler( (XErrorHandler)nullptr );
 		Debug( "left event loop\n" );
 
 		login_user = static_cast<KGreeter*>(dialog)->curUser;
@@ -592,7 +592,7 @@ kg_main( const char *argv0 )
 	XSetErrorHandler( ignoreXError );
 	XSetInputFocus( tqt_xdisplay(), PointerRoot, PointerRoot, CurrentTime );
 	XSync( tqt_xdisplay(), False );
-	XSetErrorHandler( (XErrorHandler)0 );
+	XSetErrorHandler( (XErrorHandler)nullptr );
 
 	delete app;
 }

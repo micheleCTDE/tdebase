@@ -38,7 +38,7 @@ class KdmPixmap : public KdmItem {
 	TQ_OBJECT
 
 public:
-	KdmPixmap( KdmItem *parent, const TQDomNode &node, const char *name = 0 );
+	KdmPixmap( KdmItem *parent, const TQDomNode &node, const char *name = nullptr );
 
 protected:
 	// reimplemented; returns the size of loaded pixmap

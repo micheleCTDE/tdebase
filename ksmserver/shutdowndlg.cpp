@@ -71,10 +71,10 @@ Copyright (C) 2000 Matthias Ettrich <ettrich@kde.org>
 
 #include "shutdowndlg.moc"
 
-KSMShutdownFeedback * KSMShutdownFeedback::s_pSelf = 0L;
+KSMShutdownFeedback * KSMShutdownFeedback::s_pSelf = nullptr;
 
 KSMShutdownFeedback::KSMShutdownFeedback()
- : TQWidget( 0L, "feedbackwidget", WType_Popup ),
+ : TQWidget( nullptr, "feedbackwidget", WType_Popup ),
    m_currentY( 0 ),
    m_grayOpacity( 0.0f ),
    m_compensation( 0.0f ),
@@ -527,10 +527,10 @@ void KSMShutdownFeedback::slotPaintEffect()
 
 //////
 
-KSMShutdownIPFeedback * KSMShutdownIPFeedback::s_pSelf = 0L;
+KSMShutdownIPFeedback * KSMShutdownIPFeedback::s_pSelf = nullptr;
 
 KSMShutdownIPFeedback::KSMShutdownIPFeedback()
-: TQWidget( 0L, "systemmodaldialogclass", TQt::WStyle_Customize | TQt::WStyle_NoBorder | TQt::WStyle_StaysOnTop ), m_timeout(0), m_isPainted(false), m_paintedFromSharedRootPixmap(false), m_sharedRootPixmap(NULL), mPixmapTimeout(0)
+: TQWidget( nullptr, "systemmodaldialogclass", TQt::WStyle_Customize | TQt::WStyle_NoBorder | TQt::WStyle_StaysOnTop ), m_timeout(0), m_isPainted(false), m_paintedFromSharedRootPixmap(false), m_sharedRootPixmap(nullptr), mPixmapTimeout(0)
 
 {
 	setShown(false);
@@ -602,7 +602,7 @@ KSMShutdownIPFeedback::~KSMShutdownIPFeedback()
 	if (m_sharedRootPixmap) {
 		m_sharedRootPixmap->stop();
 		delete m_sharedRootPixmap;
-		m_sharedRootPixmap = NULL;
+		m_sharedRootPixmap = nullptr;
 	}
 }
 
@@ -663,7 +663,7 @@ void KSMShutdownIPFeedback::slotPaintEffect()
 		if (m_sharedRootPixmap) {
 			m_sharedRootPixmap->stop();
 			delete m_sharedRootPixmap;
-			m_sharedRootPixmap = NULL;
+			m_sharedRootPixmap = nullptr;
 		}
 	}
 
@@ -704,7 +704,7 @@ void KSMShutdownIPFeedback::slotPaintEffect()
 
 KSMShutdownDlg::KSMShutdownDlg( TQWidget* parent,
 								bool maysd, bool mayrb, TDEApplication::ShutdownType sdtype, int* selection )
-  : TQDialog( parent, 0, true, (WFlags)WType_Popup ), targets(0), m_selection(selection)
+  : TQDialog( parent, nullptr, true, (WFlags)WType_Popup ), targets(nullptr), m_selection(selection)
 	// this is a WType_Popup on purpose. Do not change that! Not
 	// having a popup here has severe side effects.
 
@@ -1169,7 +1169,7 @@ void KSMShutdownDlg::slotHybridSuspend()
 bool KSMShutdownDlg::confirmShutdown( bool maysd, bool mayrb, TDEApplication::ShutdownType& sdtype, TQString& bootOption, int* selection )
 {
 	kapp->enableStyles();
-	KSMShutdownDlg* l = new KSMShutdownDlg( 0 /*KSMShutdownFeedback::self()*/, maysd, mayrb, sdtype, selection );
+	KSMShutdownDlg* l = new KSMShutdownDlg( nullptr /*KSMShutdownFeedback::self()*/, maysd, mayrb, sdtype, selection );
 
 	// Show dialog (will save the background in showEvent)
 	TQSize sh = l->sizeHint();
@@ -1189,7 +1189,7 @@ bool KSMShutdownDlg::confirmShutdown( bool maysd, bool mayrb, TDEApplication::Sh
 TQWidget* KSMShutdownIPDlg::showShutdownIP()
 {
 	kapp->enableStyles();
-	KSMShutdownIPDlg* l = new KSMShutdownIPDlg( 0 );
+	KSMShutdownIPDlg* l = new KSMShutdownIPDlg( nullptr );
 
 	kapp->disableStyles();
 
@@ -1262,7 +1262,7 @@ KSMShutdownIPDlg::~KSMShutdownIPDlg()
 KSMDelayedPushButton::KSMDelayedPushButton( const KGuiItem &item,
 						TQWidget *parent,
 						const char *name)
-  : KPushButton( item, parent, name), pop(0), popt(0)
+  : KPushButton( item, parent, name), pop(nullptr), popt(nullptr)
 {
   connect(this, TQ_SIGNAL(pressed()), TQ_SLOT(slotPressed()));
   connect(this, TQ_SIGNAL(released()), TQ_SLOT(slotReleased()));
@@ -1273,7 +1273,7 @@ KSMDelayedPushButton::KSMDelayedPushButton( const KGuiItem &item,
 void KSMDelayedPushButton::setPopup(TQPopupMenu *p)
 {
   pop = p;
-  setIsMenuButton(p != 0);
+  setIsMenuButton(p);
 }
 
 void KSMDelayedPushButton::slotPressed()
@@ -1296,7 +1296,7 @@ void KSMDelayedPushButton::slotTimeout()
 }
 
 KSMDelayedMessageBox::KSMDelayedMessageBox( TDEApplication::ShutdownType sdtype, const TQString &bootOption, int confirmDelay )
-	: TimedLogoutDlg( 0, 0, true, (WFlags)WType_Popup ), m_remaining(confirmDelay)
+	: TimedLogoutDlg( nullptr, nullptr, true, (WFlags)WType_Popup ), m_remaining(confirmDelay)
 {
 	if ( sdtype == TDEApplication::ShutdownTypeHalt )
 	{

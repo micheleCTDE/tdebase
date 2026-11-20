@@ -40,7 +40,7 @@ static const char description[] =
 static const char version[] = "v2.0";
 
 static TDECmdLineOptions options[] = {
-	{ "+config", I18N_NOOP( "Name of the configuration file" ), 0 },
+	{ "+config", I18N_NOOP( "Name of the configuration file" ), nullptr },
 	TDECmdLineLastOption
 };
 

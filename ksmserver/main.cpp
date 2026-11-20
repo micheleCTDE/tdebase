@@ -31,12 +31,12 @@ static const char description[] = I18N_NOOP( "The reliable TDE session manager t
 
 static const TDECmdLineOptions options[] =
 {
-   { "r", 0, 0 },
-   { "restore", I18N_NOOP("Restores the saved user session if available"), 0},
-   { "w", 0, 0 },
-   { "windowmanager <wm>", I18N_NOOP("Starts 'wm' in case no other window manager is \nparticipating in the session. Default is 'twin'"), 0},
-   { "windowmanageraddargs <wm>", I18N_NOOP("Pass additional arguments to the window manager. Default is ''"), 0},
-   { "nolocal", I18N_NOOP("Also allow remote connections"), 0},
+   { "r", nullptr, nullptr },
+   { "restore", I18N_NOOP("Restores the saved user session if available"), nullptr},
+   { "w", nullptr, nullptr },
+   { "windowmanager <wm>", I18N_NOOP("Starts 'wm' in case no other window manager is \nparticipating in the session. Default is 'twin'"), nullptr},
+   { "windowmanageraddargs <wm>", I18N_NOOP("Pass additional arguments to the window manager. Default is ''"), nullptr},
+   { "nolocal", I18N_NOOP("Also allow remote connections"), nullptr},
    TDECmdLineLastOption
 };
 
@@ -166,7 +166,7 @@ void sanity_check( int argc, char* argv[] )
     TQCString qmsg(256+path.length());
     qmsg.sprintf(msg.data(), path.data());
     qmsg = msg_pre+qmsg+msg_post;
-    TQMessageBox::critical(0, "TDE Installation Problem!",
+    TQMessageBox::critical(nullptr, "TDE Installation Problem!",
         TQString::fromLatin1(qmsg.data()));
     exit(255);
   }
@@ -179,7 +179,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char* argv[] )
     TDEAboutData aboutData( "ksmserver", I18N_NOOP("The TDE Session Manager"),
        version, description, TDEAboutData::License_BSD,
        "(C) 2000, The KDE Developers");
-    aboutData.addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
+    aboutData.addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
     aboutData.addAuthor("Luboš Luňák", I18N_NOOP( "Maintainer" ), "l.lunak@kde.org" );
 
     TDECmdLineArgs::init(argc, argv, &aboutData);

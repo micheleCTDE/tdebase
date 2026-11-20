@@ -156,7 +156,7 @@ void tsak_friendly_termination() {
 /*  returns 1 iff str ends with suffix  */
 int str_ends_with(const char * str, const char * suffix) {
 
-  if( str == NULL || suffix == NULL )
+  if( !str || !suffix )
     return 0;
 
   size_t str_len = strlen(str);
@@ -401,11 +401,11 @@ void restart_tsak()
 	// Wait for child process termination
 	for (i=0; i<MAX_KEYBOARDS; i++) {
 		if (child_pids[i] != 0) {
-			waitpid(child_pids[i], NULL, 0);
+			waitpid(child_pids[i], nullptr, 0);
 			child_pids[i] = 0;
 		}
 		if (child_led_pids[i] != 0) {
-			waitpid(child_led_pids[i], NULL, 0);
+			waitpid(child_led_pids[i], nullptr, 0);
 			child_led_pids[i] = 0;
 		}
 	}
@@ -426,7 +426,7 @@ void restart_tsak()
 	int chars = readlink("/proc/self/exe", me, sizeof(me));
 	me[chars] = 0;
 	me[2047] = 0;
-	execl(me, basename(me), (char*)NULL);
+	execl(me, basename(me), (char*)nullptr);
 #else
 	_exit(0);
 #endif
@@ -758,7 +758,7 @@ int main (int argc, char *argv[])
 
 					// Set up a udev monitor to monitor input devices
 					mon = udev_monitor_new_from_netlink(udev, "udev");
-					udev_monitor_filter_add_match_subsystem_devtype(mon, "input", NULL);
+					udev_monitor_filter_add_match_subsystem_devtype(mon, "input", nullptr);
 					udev_monitor_enable_receiving(mon);
 
 					while (1) {
@@ -766,7 +766,7 @@ int main (int argc, char *argv[])
 						fd_set readfds;
 						FD_ZERO(&readfds);
 						FD_SET(udev_monitor_get_fd(mon), &readfds);
-						int fdcount = select(udev_monitor_get_fd(mon)+1, &readfds, NULL, NULL, NULL);
+						int fdcount = select(udev_monitor_get_fd(mon)+1, &readfds, nullptr, nullptr, nullptr);
 						if (fdcount < 0) {
 							if (errno == EINTR) {
 								fprintf(stderr, "[tsak] Signal caught in hotplug monitoring process; ignoring\n");

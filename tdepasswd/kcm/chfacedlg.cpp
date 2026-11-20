@@ -75,7 +75,7 @@ ChFaceDlg::ChFaceDlg(const TQString& picsdir, TQWidget *parent, const char *name
   top->addWidget( m_FacesWidget );
 
   // Buttons to get more pics
-  TQHBoxLayout * morePics = new TQHBoxLayout( 0, 0, spacingHint() );
+  TQHBoxLayout * morePics = new TQHBoxLayout( nullptr, 0, spacingHint() );
   TQPushButton *browseBtn = new TQPushButton( i18n("Custom &Image..."), page );
   connect( browseBtn, TQ_SIGNAL( clicked() ), TQ_SLOT( slotGetCustomImage() ) );
   morePics->addWidget( browseBtn );
@@ -153,10 +153,10 @@ void ChFaceDlg::addCustomPixmap( TQString imPath, bool saveCopy )
 
 void ChFaceDlg::slotGetCustomImage(  )
 {
-  TQCheckBox* checkWidget = new TQCheckBox( i18n("&Save copy in custom faces folder for future use"), 0 );
+  TQCheckBox* checkWidget = new TQCheckBox( i18n("&Save copy in custom faces folder for future use"), nullptr );
 
   KFileDialog *dlg = new KFileDialog( TQDir::homeDirPath(), KImageIO::pattern( KImageIO::Reading ),
-                  this, 0, true, checkWidget);
+                  this, nullptr, true, checkWidget);
 
   dlg->setOperationMode( KFileDialog::Opening );
   dlg->setCaption( i18n("Choose Image") );

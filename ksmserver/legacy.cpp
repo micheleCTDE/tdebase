@@ -62,7 +62,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 const int WM_SAVE_YOURSELF_TIMEOUT = 4000;
 
-static WindowMap* windowMapPtr = 0;
+static WindowMap* windowMapPtr = nullptr;
 
 static Atom wm_save_yourself = None;
 static Atom wm_protocols = None;
@@ -104,7 +104,7 @@ void KSMServer::performLegacySessionSave()
         if (!legacyWindows.contains(leader) && windowSessionId( *it, leader ).isEmpty()) {
             SMType wtype = SM_WMCOMMAND;
             int nprotocols = 0;
-            Atom *protocols = 0;
+            Atom *protocols = nullptr;
             if( XGetWMProtocols(tqt_xdisplay(), leader, &protocols, &nprotocols)) {
                 for (int i=0; i<nprotocols; i++)
                     if (protocols[i] == wm_save_yourself) {
@@ -129,7 +129,7 @@ void KSMServer::performLegacySessionSave()
     XSync(tqt_xdisplay(), False);
     Display *newdisplay = XOpenDisplay(DisplayString(tqt_xdisplay()));
     if (!newdisplay) {
-	windowMapPtr = NULL;
+	windowMapPtr = nullptr;
 	XSetErrorHandler(oldHandler);
 	return;
     }
@@ -185,7 +185,7 @@ void KSMServer::performLegacySessionSave()
             struct timeval tmwait;
             tmwait.tv_sec = (WM_SAVE_YOURSELF_TIMEOUT - msecs) / 1000;
             tmwait.tv_usec = ((WM_SAVE_YOURSELF_TIMEOUT - msecs) % 1000) * 1000;
-            ::select(fd+1, &fds, NULL, &fds, &tmwait);
+            ::select(fd+1, &fds, nullptr, &fds, &tmwait);
         }
     }
     // Terminate work in new display
@@ -286,7 +286,7 @@ static TQCString getQCStringProperty(WId w, Atom prop)
     int format, status;
     unsigned long nitems = 0;
     unsigned long extra = 0;
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     TQCString result = "";
     status = XGetWindowProperty( tqt_xdisplay(), w, prop, 0, 10000,
                                  False, XA_STRING, &type, &format,
@@ -305,7 +305,7 @@ static TQStringList getQStringListProperty(WId w, Atom prop)
     int format, status;
     unsigned long nitems = 0;
     unsigned long extra = 0;
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     TQStringList result;
 
     status = XGetWindowProperty( tqt_xdisplay(), w, prop, 0, 10000,
@@ -372,7 +372,7 @@ WId KSMServer::windowWmClientLeader(WId w)
     int format, status;
     unsigned long nitems = 0;
     unsigned long extra = 0;
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     Window result = w;
     status = XGetWindowProperty( tqt_xdisplay(), w, wm_client_leader, 0, 10000,
                                  False, XA_WINDOW, &type, &format,

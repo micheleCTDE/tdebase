@@ -53,20 +53,20 @@ const char *Version = "1.0";
 // NOTE: if you change the position of the -u switch, be sure to adjust it
 // at the beginning of main()
 static TDECmdLineOptions options[] = {
-    { "+command", I18N_NOOP("Specifies the command to run"), 0 },
+    { "+command", I18N_NOOP("Specifies the command to run"), nullptr },
     { "c <command>", I18N_NOOP("Specifies the command to run"), "" },
     { "f <file>", I18N_NOOP("Run command under target uid if <file> is not writable"), "" },
     { "u <user>", I18N_NOOP("Specifies the target uid"), "root" },
-    { "n", I18N_NOOP("Do not keep password"), 0 },
-    { "s", I18N_NOOP("Stop the daemon (forgets all passwords)"), 0 },
-    { "t", I18N_NOOP("Enable terminal output (no password keeping)"), 0 },
+    { "n", I18N_NOOP("Do not keep password"), nullptr },
+    { "s", I18N_NOOP("Stop the daemon (forgets all passwords)"), nullptr },
+    { "t", I18N_NOOP("Enable terminal output (no password keeping)"), nullptr },
     { "p <prio>", I18N_NOOP("Set priority value: 0 <= prio <= 100, 0 is lowest"), "50" },
-    { "r", I18N_NOOP("Use realtime scheduling"), 0 },
-    { "nonewdcop", I18N_NOOP("Let command use existing dcopserver"), 0 },
+    { "r", I18N_NOOP("Use realtime scheduling"), nullptr },
+    { "nonewdcop", I18N_NOOP("Let command use existing dcopserver"), nullptr },
     { "comment <comment>", I18N_NOOP("Ignored"), "" },
-    { "ignorebutton", I18N_NOOP("Display the ignore button"), 0 },
-    { "i <icon name>", I18N_NOOP("Specify icon to use in the password dialog"), 0},
-    { "d", I18N_NOOP("Do not show the command to be run in the dialog"), 0},
+    { "ignorebutton", I18N_NOOP("Display the ignore button"), nullptr },
+    { "i <icon name>", I18N_NOOP("Specify icon to use in the password dialog"), nullptr},
+    { "d", I18N_NOOP("Do not show the command to be run in the dialog"), nullptr},
     TDECmdLineLastOption
 };
 
@@ -129,7 +129,7 @@ int main(int argc, char *argv[])
 
     if (result == 127)
     {
-        KMessageBox::sorry(0, i18n("Command '%1' not found.").arg(static_cast<const char *>(command)));
+        KMessageBox::sorry(nullptr, i18n("Command '%1' not found.").arg(static_cast<const char *>(command)));
     }
 
     return result;
@@ -168,7 +168,7 @@ static int startApp()
     TQCString user = args->getOption("u");
     TQCString auth_user = user;
     struct passwd *pw = getpwnam(user);
-    if (pw == 0L)
+    if (!pw)
     {
         kdError(1206) << "User " << user << " does not exist\n";
         exit(1);
@@ -334,7 +334,7 @@ static int startApp()
     if (needpw < 0)
     {
         TQString err = i18n("Su returned with an error.\n");
-        KMessageBox::error(0L, err);
+        KMessageBox::error(nullptr, err);
         exit(1);
     }
     if (needpw == 0)

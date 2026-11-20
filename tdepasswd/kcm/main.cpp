@@ -79,13 +79,13 @@ KCMUserAccount::KCMUserAccount( TQWidget *parent, const char *name,
 	_mw->lblUID->setText( TQString().number(_ku->uid()) );
 
 	TDEAboutData *about = new TDEAboutData(I18N_NOOP("kcm_useraccount"), 
-		I18N_NOOP("Password & User Information"), 0, 0,
+		I18N_NOOP("Password & User Information"), nullptr, nullptr,
 		TDEAboutData::License_GPL,
 		I18N_NOOP("(C) 2002, Braden MacDonald, "
 			"(C) 2004 Ravikiran Rajagopal"));
 
 	about->addAuthor("Frans Englich", I18N_NOOP("Maintainer"), "frans.englich@telia.com");
-	about->addAuthor("Ravikiran Rajagopal", 0, "ravi@kde.org");
+	about->addAuthor("Ravikiran Rajagopal", nullptr, "ravi@kde.org");
 	about->addAuthor("Michael H\303\244ckel", "haeckel@kde.org" );
 
 	about->addAuthor("Braden MacDonald", I18N_NOOP("Face editor"), "bradenm_k@shaw.ca");
@@ -336,7 +336,7 @@ inline KURL *KCMUserAccount::decodeImgDrop(TQDropEvent *e, TQWidget *wdg)
     KMessageBox::sorry( wdg, msg);
     delete url;
   }
-  return 0;
+  return nullptr;
 }
 
 #include "main.moc"

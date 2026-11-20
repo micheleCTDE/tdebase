@@ -47,7 +47,7 @@ class TDMAppearanceWidget : public TQWidget
 	TQ_OBJECT
 
 public:
-	TDMAppearanceWidget(TQWidget *parent, const char *name=0);
+	TDMAppearanceWidget(TQWidget *parent, const char *name=nullptr);
 
 	void load();
 	void save();

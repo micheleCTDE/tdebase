@@ -192,7 +192,7 @@ class KThemedGreeter : public KGreeter {
 
   public:
 	KThemedGreeter();
-	bool isOK() { return themer != 0; }
+	bool isOK() { return themer != nullptr; }
 	static TQString timedUser;
 	static int timedDelay;
 

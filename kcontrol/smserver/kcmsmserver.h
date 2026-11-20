@@ -31,7 +31,7 @@ class SMServerConfig : public TDECModule
   TQ_OBJECT
 
 public:
-  SMServerConfig( TQWidget *parent=0, const char* name=0, const TQStringList &list=TQStringList() );
+  SMServerConfig( TQWidget *parent=nullptr, const char* name=nullptr, const TQStringList &list=TQStringList() );
 
   void load();
   void load(bool useDefaults);

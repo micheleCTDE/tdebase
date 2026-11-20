@@ -73,7 +73,7 @@ KURL *decodeImgDrop(TQDropEvent *e, TQWidget *wdg)
 	KMessageBox::sorry( wdg, msg);
 	delete url;
     }
-    return 0;
+    return nullptr;
 }
 
 KSimpleConfig *config;
@@ -86,11 +86,11 @@ TDModule::TDModule(TQWidget *parent, const char *name, const TQStringList &)
 {
   TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcmtdm"), I18N_NOOP("TDE Login Manager Config Module"),
-                0, 0, TDEAboutData::License_GPL,
+                nullptr, nullptr, TDEAboutData::License_GPL,
                 I18N_NOOP("(c) 1996 - 2005 The TDM Authors"));
 
   about->addAuthor("Thomas Tanghus", I18N_NOOP("Original author"), "tanghus@earthling.net");
-	about->addAuthor("Steffen Hansen", 0, "hansen@kde.org");
+	about->addAuthor("Steffen Hansen", nullptr, "hansen@kde.org");
 	about->addAuthor("Oswald Buddenhagen", I18N_NOOP("Current maintainer"), "ossi@kde.org");
 
   setQuickHelp( i18n(    "<h1>Login Manager</h1> In this module you can configure the "
@@ -204,7 +204,7 @@ TDModule::TDModule(TQWidget *parent, const char *name, const TQStringList &)
   tab->addTab(sessions, i18n("&Shutdown"));
   connect(sessions, TQ_SIGNAL(changed(bool)), TQ_SIGNAL(changed(bool)));
 
-  users = new TDMUsersWidget(this, 0);
+  users = new TDMUsersWidget(this, nullptr);
   tab->addTab(users, i18n("&Users"));
   connect(users, TQ_SIGNAL(changed(bool)), TQ_SIGNAL(changed(bool)));
   connect(users, TQ_SIGNAL(setMinMaxUID(int,int)), TQ_SLOT(slotMinMaxUID(int,int)));
@@ -212,7 +212,7 @@ TDModule::TDModule(TQWidget *parent, const char *name, const TQStringList &)
   connect(this, TQ_SIGNAL(delUsers(const TQMap<TQString,int> &)), users, TQ_SLOT(slotDelUsers(const TQMap<TQString,int> &)));
   connect(this, TQ_SIGNAL(clearUsers()), users, TQ_SLOT(slotClearUsers()));
 
-  convenience = new TDMConvenienceWidget(this, 0);
+  convenience = new TDMConvenienceWidget(this, nullptr);
   tab->addTab(convenience, i18n("Con&venience"));
   connect(convenience, TQ_SIGNAL(changed(bool)), TQ_SIGNAL(changed(bool)));
   connect(this, TQ_SIGNAL(addUsers(const TQMap<TQString,int> &)), convenience, TQ_SLOT(slotAddUsers(const TQMap<TQString,int> &)));

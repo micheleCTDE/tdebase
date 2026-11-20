@@ -89,8 +89,8 @@ public:
 	/**
 	 * Item constructor and destructor
 	 */
-	KdmItem( KdmItem *parent, const TQDomNode &node = TQDomNode(), const char *name = 0 );
-	KdmItem( TQWidget *parent, const TQDomNode &node = TQDomNode(), const char *name = 0 ); // for the root
+	KdmItem( KdmItem *parent, const TQDomNode &node = TQDomNode(), const char *name = nullptr );
+	KdmItem( TQWidget *parent, const TQDomNode &node = TQDomNode(), const char *name = nullptr ); // for the root
 
 	virtual ~KdmItem();
 
@@ -244,7 +244,7 @@ protected:
 	void parseColor( const TQString &, TQColor & );
 
 	void inheritFromButton( KdmItem *button );
-	void init( const TQDomNode &node = TQDomNode(), const char *name = 0 );
+	void init( const TQDomNode &node = TQDomNode(), const char *name = nullptr );
 
 	TQString itemType, id;
 	TQValueList<KdmItem *> m_children;

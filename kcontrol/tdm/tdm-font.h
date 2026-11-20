@@ -30,7 +30,7 @@ class TDMFontWidget : public TQWidget
 	TQ_OBJECT
 
 public:
-	TDMFontWidget(TQWidget *parent=0, const char *name=0);
+	TDMFontWidget(TQWidget *parent=nullptr, const char *name=nullptr);
 
         void load();
         void save();

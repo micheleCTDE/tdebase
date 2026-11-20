@@ -35,8 +35,8 @@ class KdmRect : public KdmItem {
 	TQ_OBJECT
 
 public:
-	KdmRect( KdmItem *parent, const TQDomNode &node, const char *name = 0 );
-	KdmRect( TQWidget *parent, const TQDomNode &node, const char *name = 0 );
+	KdmRect( KdmItem *parent, const TQDomNode &node, const char *name = nullptr );
+	KdmRect( TQWidget *parent, const TQDomNode &node, const char *name = nullptr );
 
 protected:
 	// draw the rect

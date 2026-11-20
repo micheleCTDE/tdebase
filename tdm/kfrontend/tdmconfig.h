@@ -51,9 +51,9 @@ extern struct timeval st;
 
 inline TQString timestamp() {
 	struct timeval nst;
-	gettimeofday(&nst, 0);
+	gettimeofday(&nst, nullptr);
 	if (!st.tv_sec)
-		gettimeofday(&st, 0);
+		gettimeofday(&st, nullptr);
 
 	TQString ret;
 	ret.sprintf("[%07ld]", (nst.tv_sec - st.tv_sec) * 1000 + (nst.tv_usec - st.tv_usec) / 1000);

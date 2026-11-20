@@ -31,7 +31,7 @@ public:
     TQCString error() { return m_Error; }
 
 private:
-    bool isPrompt(TQCString line, const char *word=0L);
+    bool isPrompt(TQCString line, const char *word=nullptr);
     int ConversePasswd(const char *oldpass, const char *newpass,
 	    int check);
 

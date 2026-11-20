@@ -59,7 +59,7 @@ public:
 	KdmThemer( const TQString &path, const TQString &mode, TQWidget *parent );
 	~KdmThemer();
 
-	bool isOK() { return rootItem != 0; }
+	bool isOK() { return rootItem != nullptr; }
 	/*
 	 * Gives a sizeHint to the widget (parent size)
 	 */
@@ -118,7 +118,7 @@ private:
 	 * Parses the XML file looking for the
 	 * item list and adds those to the themer
 	 */
-	void generateItems( KdmItem *parent = 0, const TQDomNode &node = TQDomNode() );
+	void generateItems( KdmItem *parent = nullptr, const TQDomNode &node = TQDomNode() );
 
 	void showStructure( TQObject *obj );
 

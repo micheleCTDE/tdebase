@@ -88,7 +88,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <dmctl.h>
 
-KSMServer* the_server = 0;
+KSMServer* the_server = nullptr;
 
 KSMServer* KSMServer::self()
 {
@@ -105,7 +105,7 @@ void KSMServer::startApplication( TQStringList command, const TQString& clientMa
         return;
     if ( !userId.isEmpty()) {
         struct passwd* pw = getpwuid( getuid());
-        if( pw != NULL && userId != TQString::fromLocal8Bit( pw->pw_name )) {
+        if( pw && userId != TQString::fromLocal8Bit( pw->pw_name )) {
             command.prepend( "--" );
             command.prepend( userId );
             command.prepend( "-u" );
@@ -138,10 +138,10 @@ void KSMServer::executeCommand( const TQStringList& command )
     proc.start( TDEProcess::Block );
 }
 
-IceAuthDataEntry *authDataEntries = 0;
-static KTempFile *remAuthFile = 0;
+IceAuthDataEntry *authDataEntries = nullptr;
+static KTempFile *remAuthFile = nullptr;
+static IceListenObj *listenObjs = nullptr;
 
-static IceListenObj *listenObjs = 0;
 int numTransports = 0;
 static bool only_local = 0;
 
@@ -302,7 +302,7 @@ class KSMListener : public TQSocketNotifier
 public:
     KSMListener( IceListenObj obj )
         : TQSocketNotifier( IceGetListenConnectionNumber( obj ),
-                           TQSocketNotifier::Read, 0, 0)
+                           TQSocketNotifier::Read, nullptr, nullptr)
 {
     listenObj = obj;
 }
@@ -315,7 +315,7 @@ class KSMConnection : public TQSocketNotifier
  public:
   KSMConnection( IceConn conn )
     : TQSocketNotifier( IceConnectionNumber( conn ),
-                       TQSocketNotifier::Read, 0, 0 )
+                       TQSocketNotifier::Read, nullptr, nullptr )
     {
         iceConn = conn;
     }
@@ -367,7 +367,7 @@ Status SetAuthentication_local (int count, IceListenObj *listenObjs)
         char *prot = IceGetListenConnectionString(listenObjs[i]);
         if (!prot) continue;
         char *host = strchr(prot, '/');
-        char *sock = 0;
+        char *sock = nullptr;
         if (host) {
             *host=0;
             host++;
@@ -399,8 +399,8 @@ Status SetAuthentication (int count, IceListenObj *listenObjs,
     if ((addAuthFile.status() != 0) || (remAuthFile->status() != 0))
         return 0;
 
-    if ((*authDataEntries = (IceAuthDataEntry *) malloc (
-                         count * 2 * sizeof (IceAuthDataEntry))) == NULL)
+    if (!(*authDataEntries = (IceAuthDataEntry *) malloc (
+                         count * 2 * sizeof (IceAuthDataEntry))))
         return 0;
 
     for (int i = 0; i < numTransports * 2; i += 2) {
@@ -474,7 +474,7 @@ void FreeAuthenticationData(int count, IceAuthDataEntry *authDataEntries)
     p.start(TDEProcess::Block);
 
     delete remAuthFile;
-    remAuthFile = 0;
+    remAuthFile = nullptr;
 }
 
 static int Xio_ErrorHandler( Display * )
@@ -485,7 +485,7 @@ static int Xio_ErrorHandler( Display * )
     if (the_server)
     {
        KSMServer *server = the_server;
-       the_server = 0;
+       the_server = nullptr;
        server->cleanUp();
        // Don't delete server!!
     }
@@ -509,7 +509,7 @@ static void sighandler(int sig)
     if (the_server)
     {
        KSMServer *server = the_server;
-       the_server = 0;
+       the_server = nullptr;
        server->cleanUp();
        delete server;
     }
@@ -536,7 +536,7 @@ void KSMWatchProc ( IceConn iceConn, IcePointer client_data, Bool opening, IcePo
 static Status KSMNewClientProc ( SmsConn conn, SmPointer manager_data,
                                  unsigned long* mask_ret, SmsCallbacks* cb, char** failure_reason_ret)
 {
-    *failure_reason_ret = 0;
+    *failure_reason_ret = nullptr;
 
     void* client =  ((KSMServer*) manager_data )->newClient( conn );
 
@@ -580,7 +580,7 @@ extern "C" int _IceTransNoListen(const char * protocol);
 #endif
 
 KSMServer::KSMServer( const TQString& windowManager, const TQString& windowManagerAddArgs, bool _only_local )
-  : DCOPObject("ksmserver"), startupNotifierIPDlg(0), shutdownNotifierIPDlg(0), sessionGroup( "" ), protectionTimerCounter(0)
+  : DCOPObject("ksmserver"), startupNotifierIPDlg(nullptr), shutdownNotifierIPDlg(nullptr), sessionGroup( "" ), protectionTimerCounter(0)
 {
     the_server = this;
     clean = false;
@@ -596,7 +596,7 @@ KSMServer::KSMServer( const TQString& windowManager, const TQString& windowManag
     wmPhase1WaitingCount = 0;
     TDEConfig* config = TDEGlobal::config();
     config->setGroup("General" );
-    clientInteracting = 0;
+    clientInteracting = nullptr;
     xonCommand = config->readEntry( "xonCommand", "xon" );
 
 #ifdef WITH_TDEHWLIB
@@ -695,7 +695,7 @@ KSMServer::KSMServer( const TQString& windowManager, const TQString& windowManag
 
 KSMServer::~KSMServer()
 {
-    the_server = 0;
+    the_server = nullptr;
     cleanUp();
 }
 
@@ -774,7 +774,7 @@ void KSMServer::ioError( IceConn /*iceConn*/  )
 void KSMServer::processData( int /*socket*/ )
 {
     IceConn iceConn = ((KSMConnection*)sender())->iceConn;
-    IceProcessMessagesStatus status = IceProcessMessages( iceConn, 0, 0 );
+    IceProcessMessagesStatus status = IceProcessMessages( iceConn, nullptr, nullptr );
     if ( status == IceProcessMessagesIOError ) {
         IceSetShutdownNegotiation( iceConn, False );
         TQPtrListIterator<KSMClient> it ( clients );
@@ -802,7 +802,7 @@ void KSMServer::deleteClient( KSMClient* client )
         return;
     clients.removeRef( client );
     if ( client == clientInteracting ) {
-        clientInteracting = 0;
+        clientInteracting = nullptr;
         handlePendingInteractions();
     }
     delete client;
@@ -818,13 +818,13 @@ void KSMServer::newConnection( int /*socket*/ )
 {
     IceAcceptStatus status;
     IceConn iceConn = IceAcceptConnection( ((KSMListener*)sender())->listenObj, &status);
-    if (iceConn == NULL) {
+    if (!iceConn) {
         return;
     }
     IceSetShutdownNegotiation( iceConn, False );
     IceConnectStatus cstatus;
     while ((cstatus = IceConnectionStatus (iceConn))==IceConnectPending) {
-        (void) IceProcessMessages( iceConn, 0, 0 );
+        (void) IceProcessMessages( iceConn, nullptr, nullptr );
     }
 
     if (cstatus != IceConnectAccepted) {

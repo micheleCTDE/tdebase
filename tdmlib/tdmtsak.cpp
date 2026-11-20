@@ -32,7 +32,7 @@ TQString exec(const char * cmd) {
 	char buffer[128];
 	TQString result = "";
 	while(!feof(pipe)) {
-	if(fgets(buffer, 128, pipe) != NULL)
+	if(fgets(buffer, 128, pipe))
 		result += buffer;
 	}
 	pclose(pipe);
@@ -42,7 +42,7 @@ TQString exec(const char * cmd) {
 bool is_vt_local() {
 	const char * currentDisplay;
 	currentDisplay = getenv ("DISPLAY");
-	if (currentDisplay == NULL) {
+	if (!currentDisplay) {
 		return false;
 	}
 	else {
@@ -68,7 +68,7 @@ bool is_vt_local() {
 bool is_vt_active() {
 	const char * currentDisplay;
 	currentDisplay = getenv ("DISPLAY");
-	if (currentDisplay == NULL) {
+	if (!currentDisplay) {
 		return true;
 	}
 	else {

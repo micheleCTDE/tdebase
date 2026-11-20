@@ -72,8 +72,8 @@ TDMShutdownBase::TDMShutdownBase( int _uid, TQWidget *_parent )
 	, doesNuke( false )
 	, mayOk( true )
 	, maySched( false )
-	, rootlab( 0 )
-	, verify( 0 )
+	, rootlab( nullptr )
+	, verify( nullptr )
 	, needRoot( -1 )
 	, uid( _uid )
 {
@@ -266,7 +266,7 @@ TDMShutdown::TDMShutdown( int _uid, TQWidget *_parent )
 	GSet( 1 );
 	GSendInt( G_ListBootOpts );
 	if (GRecvInt() == BO_OK) { /* XXX show dialog on failure */
-		char **tlist = GRecvStrArr( 0 );
+		char **tlist = GRecvStrArr( nullptr );
 		int defaultTarget = GRecvInt();
 		oldTarget = GRecvInt();
 		TQWidget *hlp = new TQWidget( howGroup );
@@ -331,7 +331,7 @@ get_date( const char *str )
 	prc << "/bin/date" << "+%s" << "-d" << str;
 	prc.start( TDEProcess::Block, false );
 	TQString dstr;
-	if (prc.readln( dstr, false, 0 ) < 0)
+	if (prc.readln( dstr, false, nullptr ) < 0)
 		return -1;
 	return dstr.toInt();
 }
@@ -340,9 +340,9 @@ void
 TDMShutdown::accept()
 {
 	if (le_start->text() == "0" || le_start->text() == "now")
-		sch_st = time( 0 );
+		sch_st = time( nullptr );
 	else if (le_start->text()[0] == '+')
-		sch_st = time( 0 ) + le_start->text().toInt();
+		sch_st = time( nullptr ) + le_start->text().toInt();
 	else if ((sch_st = get_date( le_start->text().latin1() )) < 0) {
 		MsgBox( errorbox, i18n("Entered start date is invalid.") );
 		le_start->setFocus();
@@ -386,7 +386,7 @@ TDMShutdown::accepted()
 	GSendInt( _allowShutdown == SHUT_ROOT ? 0 : -2 );
 	GSendStr( (restart_rb->isChecked() &&
 	           targets && targets->currentItem() != oldTarget) ?
-	          targets->currentText().local8Bit().data() : 0 );
+	          targets->currentText().local8Bit().data() : nullptr );
 	GSet( 0 );
 	inherited::accepted();
 }
@@ -409,7 +409,7 @@ TDMShutdown::scheduleShutdown( TQWidget *_parent )
 			                   _parent ).exec();
 		if (!ret)
 			return;
-		doShutdown( 0, 0 );
+		doShutdown( 0, nullptr );
 		uid = ret == Authed ? 0 : -1;
 	} else
 		uid = -1;
@@ -435,7 +435,7 @@ TDMDelayedPushButton::TDMDelayedPushButton( const KGuiItem &item,
                                             TQWidget *parent, 
                                             const char *name )
 	: inherited( item, parent, name )
-	, pop( 0 )
+	, pop( nullptr )
 {
 	connect( this, TQ_SIGNAL(pressed()), TQ_SLOT(slotPressed()) );
 	connect( this, TQ_SIGNAL(released()), TQ_SLOT(slotReleased()) );
@@ -445,7 +445,7 @@ TDMDelayedPushButton::TDMDelayedPushButton( const KGuiItem &item,
 void TDMDelayedPushButton::setPopup( TQPopupMenu *p )
 {
 	pop = p;
-	setIsMenuButton( p != 0 );
+	setIsMenuButton( p );
 }
 
 void TDMDelayedPushButton::slotPressed()
@@ -468,7 +468,7 @@ void TDMDelayedPushButton::slotTimeout()
 
 TDMSlimShutdown::TDMSlimShutdown( TQWidget *_parent )
 	: inherited( _parent )
-	, targetList( 0 )
+	, targetList( nullptr )
 {
 	setCaption(i18n("Shutdown TDE"));
 
@@ -509,7 +509,7 @@ TDMSlimShutdown::TDMSlimShutdown( TQWidget *_parent )
 		GSet( 1 );
 		GSendInt( G_ListBootOpts );
 		if (GRecvInt() == BO_OK) {
-			targetList = GRecvStrArr( 0 );
+			targetList = GRecvStrArr( nullptr );
 			/*int def =*/ GRecvInt();
 			int cur = GRecvInt();
 			TQPopupMenu *targets = new TQPopupMenu( this );
@@ -579,7 +579,7 @@ TDMSlimShutdown::TDMSlimShutdown( TQWidget *_parent )
 		GSet( 1 );
 		GSendInt( G_ListBootOpts );
 		if (GRecvInt() == BO_OK) {
-			targetList = GRecvStrArr( 0 );
+			targetList = GRecvStrArr( nullptr );
 			/*int def =*/ GRecvInt();
 			int cur = GRecvInt();
 			TQPopupMenu *targets = new TQPopupMenu( this );
@@ -634,15 +634,15 @@ TDMSlimShutdown::slotSched()
 void
 TDMSlimShutdown::slotHalt()
 {
-	if (checkShutdown( SHUT_HALT, 0 ))
-		doShutdown( SHUT_HALT, 0 );
+	if (checkShutdown( SHUT_HALT, nullptr ))
+		doShutdown( SHUT_HALT, nullptr );
 }
 
 void
 TDMSlimShutdown::slotReboot()
 {
-	if (checkShutdown( SHUT_REBOOT, 0 ))
-		doShutdown( SHUT_REBOOT, 0 );
+	if (checkShutdown( SHUT_REBOOT, nullptr ))
+		doShutdown( SHUT_REBOOT, nullptr );
 }
 
 void
@@ -859,7 +859,7 @@ TDMConfShutdown::TDMConfShutdown( int _uid, dpySpec *sess, int type, const char 
 		box->addWidget( lv );
 		complete( lv );
 	} else
-		complete( 0 );
+		complete( nullptr );
 }
 
 
@@ -881,7 +881,7 @@ TDMCancelShutdown::TDMCancelShutdown( int how, int start, int timeout,
 	box->addWidget( lab );
 	TQDateTime qdt;
 	TQString strt, end;
-	if (start < time( 0 ))
+	if (start < time( nullptr ))
 		strt = i18n("now");
 	else {
 		qdt.setTime_t( start );
@@ -919,7 +919,7 @@ TDMCancelShutdown::TDMCancelShutdown( int how, int start, int timeout,
 		             i18n("cancel shutdown") );
 	lab = new TQLabel( trg, this );
 	box->addWidget( lab );
-	complete( 0 );
+	complete( nullptr );
 }
 
 #include "tdmshutdown.moc"

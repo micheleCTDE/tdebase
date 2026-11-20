@@ -39,7 +39,7 @@ void CardWatcher::cryptographicCardInserted(TDECryptographicCardDevice* cdevice)
 	TQString login_name = TQString::null;
 	X509CertificatePtrList certList = cdevice->cardX509Certificates();
 	if (certList.count() > 0) {
-		KSSLCertificate* card_cert = NULL;
+		KSSLCertificate* card_cert = nullptr;
 		card_cert = KSSLCertificate::fromX509(certList[0]);
 		TQStringList cert_subject_parts = TQStringList::split("/", card_cert->getSubject(), false);
 		for (TQStringList::Iterator it = cert_subject_parts.begin(); it != cert_subject_parts.end(); ++it ) {

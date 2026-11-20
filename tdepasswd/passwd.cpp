@@ -39,7 +39,7 @@ PasswdProcess::PasswdProcess(TQCString user)
     if (user.isEmpty()) 
     {
 	pw = getpwuid(getuid());
-	if (pw == 0L) 
+	if (!pw)
 	{
 	    kdDebug(1512) << "You don't exist!\n";
             return;
@@ -48,7 +48,7 @@ PasswdProcess::PasswdProcess(TQCString user)
     } else 
     {
 	pw = getpwnam(user);
-	if (pw == 0L) 
+	if (!pw)
 	{
 	    kdDebug(1512) << k_lineinfo << "User " << user << "does not exist.\n";
 	    return;
@@ -66,7 +66,7 @@ PasswdProcess::~PasswdProcess()
 
 int PasswdProcess::checkCurrent(const TQString &oldpass)
 {
-    return exec(oldpass.local8Bit(), 0L, 1);
+    return exec(oldpass.local8Bit(), nullptr, 1);
 }
     
 
@@ -276,7 +276,7 @@ bool PasswdProcess::isPrompt(TQCString line, const char *word)
 
     if ((colon != 1) || (line[j] != ':'))
 	return false;
-    if (word == 0L)
+    if (!word)
 	return true;
     return line.contains(word, false);
 }

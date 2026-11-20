@@ -37,8 +37,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 class TDMPasswordEdit : public KPasswordEdit {
 public:
-	TDMPasswordEdit( TQWidget *parent ) : KPasswordEdit( parent, 0 ) {}
-	TDMPasswordEdit( KPasswordEdit::EchoModes echoMode, TQWidget *parent ) : KPasswordEdit( echoMode, parent, 0 ) {}
+	TDMPasswordEdit( TQWidget *parent ) : KPasswordEdit( parent, nullptr ) {}
+	TDMPasswordEdit( KPasswordEdit::EchoModes echoMode, TQWidget *parent ) : KPasswordEdit( echoMode, parent, nullptr ) {}
 protected:
 	virtual void contextMenuEvent( TQContextMenuEvent * ) {}
 };
@@ -70,24 +70,24 @@ KClassicGreeter::KClassicGreeter( KGreeterPluginHandler *_handler,
 	userEntryLocked(false),
 	suppressInfoMsg(false)
 {
-	KdmItem *user_entry = 0, *pw_entry = 0;
-	grid = 0;
+	KdmItem *user_entry = nullptr, *pw_entry = nullptr;
+	grid = nullptr;
 	int line = 0;
 
-	layoutItem = 0;
+	layoutItem = nullptr;
 
 	if (themer &&
 	    (!(user_entry = themer->findNode( "user-entry" )) ||
 	     !(pw_entry = themer->findNode( "pw-entry" ))))
-		themer = 0;
+		themer = nullptr;
 
 	if (!themer)
 		grid = new TQGridLayout( 0, 0, 10 );
 		layoutItem = grid;
 
-	loginLabel = passwdLabel = passwd1Label = passwd2Label = 0;
-	loginEdit = 0;
-	passwdEdit = passwd1Edit = passwd2Edit = 0;
+	loginLabel = passwdLabel = passwd1Label = passwd2Label = nullptr;
+	loginEdit = nullptr;
+	passwdEdit = passwd1Edit = passwd2Edit = nullptr;
 	if (ctx == ExUnlock || ctx == ExChangeTok)
 		fixedUser = KUser().loginName();
 	if (func != ChAuthTok) {
@@ -360,7 +360,7 @@ KClassicGreeter::textPrompt( const char *prompt, bool echo, bool nonBlocking )
 			handler->gplugMsgBox( TQMessageBox::Critical,
 			                      i18n("Unrecognized prompt \"%1\"")
 			                      .arg( prompt ) );
-			handler->gplugReturnText( 0, 0 );
+			handler->gplugReturnText( nullptr, 0 );
 			exp = -1;
 			return;
 		}
@@ -432,7 +432,7 @@ KClassicGreeter::abort()
 	running = false;
 	if (exp >= 0) {
 		exp = -1;
-		handler->gplugReturnText( 0, 0 );
+		handler->gplugReturnText( nullptr, 0 );
 	}
 }
 
@@ -572,7 +572,7 @@ KClassicGreeter::slotLoginLostFocus()
 		if (curUser == loginEdit->text())
 			return;
 		exp = -1;
-		handler->gplugReturnText( 0, 0 );
+		handler->gplugReturnText( nullptr, 0 );
 	}
 	curUser = loginEdit->text();
 	handler->gplugSetUser( curUser );

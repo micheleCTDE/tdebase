@@ -37,7 +37,7 @@ class KdmLabel : public KdmItem {
 	TQ_OBJECT
 
 public:
-	KdmLabel( KdmItem *parent, const TQDomNode &node, const char *name = 0 );
+	KdmLabel( KdmItem *parent, const TQDomNode &node, const char *name = nullptr );
 	void setText( const TQString &txt );
 
 	/* Method to lookup the caption associated with an item */

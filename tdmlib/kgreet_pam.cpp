@@ -49,8 +49,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 class TDMPasswordEdit : public KPasswordEdit {
 public:
-	TDMPasswordEdit( TQWidget *parent ) : KPasswordEdit( parent, 0 ) {}
-	TDMPasswordEdit( KPasswordEdit::EchoModes echoMode, TQWidget *parent ) : KPasswordEdit( echoMode, parent, 0 ) {}
+	TDMPasswordEdit( TQWidget *parent ) : KPasswordEdit( parent, nullptr ) {}
+	TDMPasswordEdit( KPasswordEdit::EchoModes echoMode, TQWidget *parent ) : KPasswordEdit( echoMode, parent, nullptr ) {}
 protected:
 	virtual void contextMenuEvent( TQContextMenuEvent * ) {}
 };
@@ -98,26 +98,26 @@ KPamGreeter::KPamGreeter( KGreeterPluginHandler *_handler,
 
 	m_parentWidget = parent;
 
-	KdmItem *user_entry = 0, *pw_entry = 0;
+	KdmItem *user_entry = nullptr, *pw_entry = nullptr;
 	int line = 0;
 
-	layoutItem = 0;
+	layoutItem = nullptr;
 
 	if (themer &&
 	    (!(user_entry = themer->findNode( "user-entry" )) ||
 	     !(pw_entry = themer->findNode( "pw-entry" ))))
-		themer = 0;
+		themer = nullptr;
 
         m_themer = themer;
 
 	if (!themer)
 		layoutItem = new TQGridLayout( 0, 0, 10 );
 
-        loginLabel = 0;
+        loginLabel = nullptr;
         authLabel.clear();
         authEdit.clear();
-	loginLabel = 0;
-	loginEdit = 0;
+	loginLabel = nullptr;
+	loginEdit = nullptr;
 	if (ctx == ExUnlock || ctx == ExChangeTok)
 		fixedUser = KUser().loginName();
 	if (func != ChAuthTok) {
@@ -425,7 +425,7 @@ KPamGreeter::textPrompt( const char *prompt, bool echo, bool nonBlocking )
 
        if (m_themer) {
            kg_debug("themer found!");
-	   KdmItem *pw_entry = 0;
+	   KdmItem *pw_entry = nullptr;
 
 	   pw_entry = m_themer->findNode("pw-entry");
 
@@ -554,7 +554,7 @@ KPamGreeter::abort()
 	running = false;
 	if (exp >= 0) {
 		exp = -1;
-		handler->gplugReturnText( 0, 0 );
+		handler->gplugReturnText( nullptr, 0 );
 	}
 }
 
@@ -661,7 +661,7 @@ KPamGreeter::slotLoginLostFocus()
 		if (curUser == loginEdit->text())
 			return;
 		exp = -1;
-		handler->gplugReturnText( 0, 0 );
+		handler->gplugReturnText( nullptr, 0 );
 	}
 	curUser = loginEdit->text();
         kg_debug("curUser is %s", curUser.latin1());
@@ -695,7 +695,7 @@ static void done( void )
 	{
 	    fclose(logFile);
 	}
-	logFile = 0;
+	logFile = nullptr;
 }
 
 static KGreeterPlugin *

@@ -39,8 +39,8 @@
 
 static TDECmdLineOptions options[] =
 {
-    { "list", I18N_NOOP("List modules that are run at startup"), 0 },
-    { "+module", I18N_NOOP("Configuration module to run"), 0 },
+    { "list", I18N_NOOP("List modules that are run at startup"), nullptr },
+    { "+module", I18N_NOOP("Configuration module to run"), nullptr },
     TDECmdLineLastOption
 };
 
@@ -252,7 +252,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char *argv[])
 
   TDEApplication app;
   app.dcopClient()->registerAs( "kcminit", false );
-  TDELocale::setMainCatalogue(0);
+  TDELocale::setMainCatalogue(nullptr);
   KCMInit kcminit( TDECmdLineArgs::parsedArgs());
   return 0;
 }

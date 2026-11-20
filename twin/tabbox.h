@@ -29,7 +29,7 @@ class TabBox : public TQFrame
     {
     TQ_OBJECT
     public:
-        TabBox( Workspace *ws, const char *name=0 );
+        TabBox( Workspace *ws, const char *name=nullptr );
         ~TabBox();
 
         Client* currentClient();

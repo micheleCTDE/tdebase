@@ -294,7 +294,7 @@ void LaptopButton::reset(unsigned long changed)
                 setBitmap( isOn() ? below_on_bits : below_off_bits );
                 break;
             default:
-                setBitmap(0);
+                setBitmap(nullptr);
                 break;
         }
 
@@ -472,7 +472,7 @@ KCommonDecorationButton *LaptopClient::createButton(ButtonType type)
             return new LaptopButton(BelowButton, this, "below");
 
         default:
-            return 0;
+            return nullptr;
     }
 }
 

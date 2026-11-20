@@ -166,7 +166,7 @@ namespace Keramik
 	   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	   0x00, 0x00, 0x00 };
 
-	KeramikHandler *clientHandler = NULL;
+	KeramikHandler *clientHandler = nullptr;
 	bool keramik_initialized = false;
 
 
@@ -178,11 +178,11 @@ namespace Keramik
 KeramikHandler::KeramikHandler()
 {
 	for ( int i = 0; i < NumTiles; i++ ) {
-		activeTiles[i]   = NULL;
-		inactiveTiles[i] = NULL;
+		activeTiles[i]   = nullptr;
+		inactiveTiles[i] = nullptr;
 	}
 
-	settings_cache = NULL;
+	settings_cache = nullptr;
 
 	imageDb = KeramikImageDb::instance();
 
@@ -233,8 +233,8 @@ KeramikHandler::~KeramikHandler()
 	delete settings_cache;
 
 	KeramikImageDb::release();
-	imageDb = NULL;
-        clientHandler = NULL;
+	imageDb = nullptr;
+        clientHandler = nullptr;
 }
 
 
@@ -276,8 +276,8 @@ void KeramikHandler::createPixmaps()
 	TQString size = (heightOffset < 8) ? "" : (heightOffset < 20) ? "-large" : "-huge";
 
 	TQColor titleColor, captionColor, buttonColor;
-	TQImage *titleCenter = NULL, *captionLeft = NULL,
-		*captionRight = NULL, *captionCenter = NULL;
+	TQImage *titleCenter = nullptr, *captionLeft = nullptr,
+		*captionRight = nullptr, *captionCenter = nullptr;
 
 
 	// Active tiles
@@ -468,8 +468,8 @@ void KeramikHandler::destroyPixmaps()
 	for ( int i = 0; i < NumTiles; i++ ) {
 		delete activeTiles[i];
 		delete inactiveTiles[i];
-		activeTiles[i] = NULL;
-		inactiveTiles[i] = NULL;
+		activeTiles[i] = nullptr;
+		inactiveTiles[i] = nullptr;
 	}
 
 	delete titleButtonRound;
@@ -886,7 +886,7 @@ void KeramikButton::drawButton( TQPainter *p )
 			break;
 
 		default:
-			deco = NULL;
+			deco = nullptr;
 	}
 
 	p->setPen( TQt::black ); // ### hardcoded color
@@ -901,7 +901,7 @@ void KeramikButton::drawButton( TQPainter *p )
 
 KeramikClient::KeramikClient( KDecorationBridge* bridge, KDecorationFactory* factory )
 		: KDecoration( bridge, factory ),
-		activeIcon( NULL ), inactiveIcon( NULL ), captionBufferDirty( true ), maskDirty( true )
+		activeIcon( nullptr ), inactiveIcon( nullptr ), captionBufferDirty( true ), maskDirty( true )
 {
 }
 
@@ -917,7 +917,7 @@ void KeramikClient::init()
 	widget()->setBackgroundMode( NoBackground );
 
 	for ( int i=0; i < NumButtons; i++ )
-		button[i] = NULL;
+		button[i] = nullptr;
 
 	createLayout();
 }
@@ -926,7 +926,7 @@ void KeramikClient::createLayout()
 {
 
 	TQVBoxLayout *mainLayout   = new TQVBoxLayout( widget() );
-	TQBoxLayout *titleLayout   = new TQBoxLayout( 0, TQBoxLayout::LeftToRight, 0, 0, 0 );
+	TQBoxLayout *titleLayout   = new TQBoxLayout( nullptr, TQBoxLayout::LeftToRight, 0, 0, nullptr );
 	TQHBoxLayout *windowLayout = new TQHBoxLayout();
 
 	largeTitlebar = ( !maximizedVertical() && clientHandler->largeCaptionBubbles() );
@@ -974,7 +974,7 @@ KeramikClient::~KeramikClient()
 	delete activeIcon;
 	delete inactiveIcon;
 
-	activeIcon = inactiveIcon = NULL;
+	activeIcon = inactiveIcon = nullptr;
 }
 
 
@@ -1026,7 +1026,7 @@ void KeramikClient::reset( unsigned long )
 
 bool KeramikClient::isModalSystemNotification()
 {
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     Atom actual;
     int format, result;
     unsigned long n, left;
@@ -1230,7 +1230,7 @@ void KeramikClient::updateCaptionBuffer()
 		return;
 
 	bool active = isActive();
-	TQPixmap *icon = NULL;
+	TQPixmap *icon = nullptr;
 
 	if ( captionBuffer.size() != captionRect.size() )
 		captionBuffer.resize( captionRect.size() );
@@ -1372,7 +1372,7 @@ void KeramikClient::iconChange()
 
             delete inactiveIcon;
 
-		activeIcon = inactiveIcon = NULL;
+		activeIcon = inactiveIcon = nullptr;
 
 		captionBufferDirty = true;
 		widget()->repaint( captionRect, false );

@@ -40,8 +40,8 @@ class Desktop : public TQWidget
     TQ_OBJECT
 
 public:
-  Desktop( int desk, TQString desktopName, TQWidget *parent=0,
-		const char *name=0);
+  Desktop( int desk, TQString desktopName, TQWidget *parent=nullptr,
+		const char *name=nullptr);
   ~Desktop();
 
   int id() const { return m_desk; };

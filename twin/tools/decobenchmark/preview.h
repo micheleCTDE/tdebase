@@ -33,7 +33,7 @@ class KDecorationPreview
     : public TQWidget
     {
     public:
-        KDecorationPreview( KDecorationPlugins* plugin, TQWidget* parent = NULL, const char* name = NULL );
+  KDecorationPreview( KDecorationPlugins* plugin, TQWidget* parent = nullptr, const char* name = nullptr );
         virtual ~KDecorationPreview();
 
         void performRepaintTest(int n);

@@ -147,7 +147,7 @@ KCommonDecorationButton *WebClient::createButton(ButtonType type)
             return new WebButton(ShadeButton, this, "shade", shape_);
 
         default:
-            return 0;
+            return nullptr;
     }
 }
 

@@ -185,7 +185,7 @@ void Workspace::clientPopupAboutToShow()
     if ( numberOfDesktops() == 1 )
         {
         delete desk_popup;
-        desk_popup = 0;
+        desk_popup = nullptr;
         }
     else
         {
@@ -277,8 +277,8 @@ void Workspace::closeActivePopup()
     if( active_popup )
         {
         active_popup->close();
-        active_popup = NULL;
-        active_popup_client = NULL;
+        active_popup = nullptr;
+        active_popup_client = nullptr;
         }
     }
 
@@ -315,14 +315,14 @@ void Workspace::readShortcuts()
     disable_shortcuts_keys->updateConnections();
     
     delete popup;
-    popup = NULL; // so that it's recreated next time
-    desk_popup = NULL;
+    popup = nullptr; // so that it's recreated next time
+    desk_popup = nullptr;
     }
 
 
 void Workspace::setupWindowShortcut( Client* c )
     {
-    assert( client_keys_dialog == NULL );
+    assert( !client_keys_dialog );
     keys->suspend( true );
     disable_shortcuts_keys->suspend( true );
     client_keys->suspend( true );
@@ -353,8 +353,8 @@ void Workspace::setupWindowShortcutDone( bool ok )
         }
     closeActivePopup();
     delete client_keys_dialog;
-    client_keys_dialog = NULL;
-    client_keys_client = NULL;
+    client_keys_dialog = nullptr;
+    client_keys_client = nullptr;
     }
 
 void Workspace::clientShortcutUpdated( Client* c )
@@ -1005,7 +1005,7 @@ void Workspace::windowToNextDesktop( Client* c )
         {
         setClientIsMoving( c );
         setCurrentDesktop( d );
-        setClientIsMoving( NULL );
+        setClientIsMoving( nullptr );
         }
     }
 
@@ -1027,7 +1027,7 @@ void Workspace::windowToPreviousDesktop( Client* c )
         {
         setClientIsMoving( c );
         setCurrentDesktop( d );
-        setClientIsMoving( NULL );
+        setClientIsMoving( nullptr );
         }
     }
 
@@ -1042,7 +1042,7 @@ void Workspace::slotWindowToDesktopRight()
         {
         setClientIsMoving( c );
         setCurrentDesktop( d );
-        setClientIsMoving( NULL );
+        setClientIsMoving( nullptr );
         }
     }
 
@@ -1057,7 +1057,7 @@ void Workspace::slotWindowToDesktopLeft()
         {
         setClientIsMoving( c );
         setCurrentDesktop( d );
-        setClientIsMoving( NULL );
+        setClientIsMoving( nullptr );
         }
     }
 
@@ -1072,7 +1072,7 @@ void Workspace::slotWindowToDesktopUp()
         {
         setClientIsMoving( c );
         setCurrentDesktop( d );
-        setClientIsMoving( NULL );
+        setClientIsMoving( nullptr );
         }
     }
 
@@ -1087,7 +1087,7 @@ void Workspace::slotWindowToDesktopDown()
         {
         setClientIsMoving( c );
         setCurrentDesktop( d );
-        setClientIsMoving( NULL );
+        setClientIsMoving( nullptr );
         }
     }
 
@@ -1153,7 +1153,7 @@ void Workspace::showWindowMenu( const TQRect &pos, Client* cl )
         return;
     if( !cl )
         return;
-    if( active_popup_client != NULL ) // recursion
+    if( active_popup_client ) // recursion
         return;
     if ( cl->isDesktop()
         || cl->isDock()

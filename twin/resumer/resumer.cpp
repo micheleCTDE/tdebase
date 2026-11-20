@@ -34,11 +34,11 @@ DEALINGS IN THE SOFTWARE.
 static const TDECmdLineOptions options[] =
     {
     // no need for I18N_NOOP(), this is not supposed to be used directly
-        { "pid <pid>", "PID of the application to resume.", 0 },
-        { "hostname <hostname>", "Hostname on which the application is running.", 0 },
-        { "windowname <caption>", "Caption of the window to be resumed.", 0 },
-        { "applicationname <name>", "Name of the application to be resumed.", 0 },
-        { "wid <id>", "ID of resource belonging to the application.", 0 },
+        { "pid <pid>", "PID of the application to resume.", nullptr },
+        { "hostname <hostname>", "Hostname on which the application is running.", nullptr },
+        { "windowname <caption>", "Caption of the window to be resumed.", nullptr },
+        { "applicationname <name>", "Name of the application to be resumed.", nullptr },
+        { "wid <id>", "ID of resource belonging to the application.", nullptr },
         TDECmdLineLastOption
     };
 
@@ -68,7 +68,7 @@ int main( int argc, char* argv[] )
 	"<qt>The application \"<b>%1</b>\" has been suspended.<p>"
 	"Do you wish to resume this application?</qt>" )
 	.arg( caption );
-    if( KMessageBox::questionYesNo( 0, question, i18n("Resume suspended application?"), i18n("Resume"), i18n("Keep Suspended") ) == KMessageBox::Yes )
+    if( KMessageBox::questionYesNo( nullptr, question, i18n("Resume suspended application?"), i18n("Resume"), i18n("Keep Suspended") ) == KMessageBox::Yes )
         {
         return 0;
         }

@@ -220,7 +220,7 @@ void Workspace::setActiveClient( Client* c, allowed_t )
     StackingUpdatesBlocker blocker( this );
     ++set_active_client_recursion;
     updateFocusMousePosition( TQCursor::pos());
-    if( active_client != NULL )
+    if( active_client )
         { // note that this may call setActiveClient( NULL ), therefore the recursion counter
         active_client->setActive( false, !c || !c->isModal() || c != active_client->transientFor() );
         }
@@ -230,17 +230,17 @@ void Workspace::setActiveClient( Client* c, allowed_t )
         // Only unset next_active_client if activateClient() wasn't called by
         // Client::setActive() to set the active window to null before
         // activating another window.
-        next_active_client = NULL;
+        next_active_client = nullptr;
         }
-    Q_ASSERT( c == NULL || c->isActive());
-    if( active_client != NULL )
+    Q_ASSERT( !c || c->isActive());
+    if( active_client )
         last_active_client = active_client;
     if ( active_client ) 
         {
         updateFocusChains( active_client, FocusChainMakeFirst );
         active_client->demandAttention( false );
         }
-    pending_take_activity = NULL;
+    pending_take_activity = nullptr;
 
     updateCurrentTopMenu();
     updateToolWindows( false );
@@ -269,10 +269,10 @@ void Workspace::setActiveClient( Client* c, allowed_t )
  */
 void Workspace::activateClient( Client* c, bool force )
     {
-    if( c == NULL )
+    if( !c )
         {
         focusToNull();
-        setActiveClient( NULL, Allowed );
+        setActiveClient( nullptr, Allowed );
         return;
         }
     raiseClient( c );
@@ -327,7 +327,7 @@ void Workspace::takeActivity( Client* c, int flags, bool handled )
     if( flags & ActivityFocus )
         {
         Client* modal = c->findModal();
-        if( modal != NULL && modal != c )	
+        if( modal && modal != c )
             {
             next_active_client = modal;
             if( !modal->isOnDesktop( c->desktop()))
@@ -381,7 +381,7 @@ void Workspace::handleTakeActivity( Client* c, Time /*timestamp*/, int flags )
         raiseClient( c );
     if(( flags & ActivityFocus ) != 0 && c->isShown( false ))
         c->takeFocus( Allowed );
-    pending_take_activity = NULL;
+    pending_take_activity = nullptr;
     }
 
 /*!
@@ -405,11 +405,11 @@ bool Workspace::activateNextClient( Client* c )
             || ( should_get_focus.count() > 0 && c == should_get_focus.last())))
         return false;
     closeActivePopup();
-    if( c != NULL )
+    if( c )
         {
         if( c == active_client )
             {
-            setActiveClient( NULL, Allowed );
+            setActiveClient( nullptr, Allowed );
             }
         should_get_focus.remove( c );
         }
@@ -418,8 +418,8 @@ bool Workspace::activateNextClient( Client* c )
         if ( options->focusPolicyIsReasonable())
             { // search the focus_chain for a client to transfer focus to
               // if 'c' is transient, transfer focus to the first suitable mainwindow
-            Client* get_focus = NULL;
-            const ClientList mainwindows = ( c != NULL ? c->mainClients() : ClientList());
+            Client* get_focus = nullptr;
+            const ClientList mainwindows = ( c ? c->mainClients() : ClientList());
             for( ClientList::ConstIterator it = focus_chain[currentDesktop()].fromLast();
                  it != focus_chain[currentDesktop()].end();
                  --it )
@@ -428,9 +428,9 @@ bool Workspace::activateNextClient( Client* c )
                     continue;
                 if( options->separateScreenFocus )
                     {
-                    if( c != NULL && !(*it)->isOnScreen( c->screen()))
+                    if( c && !(*it)->isOnScreen( c->screen()))
                         continue;
-                    if( c == NULL && !(*it)->isOnScreen( activeScreen()))
+                    if( !c && !(*it)->isOnScreen( activeScreen()))
                         continue;
                     }
                 if( mainwindows.contains( *it ))
@@ -438,12 +438,12 @@ bool Workspace::activateNextClient( Client* c )
                     get_focus = *it;
                     break;
                     }
-                if( get_focus == NULL )
+                if( !get_focus )
                     get_focus = *it;
                 }
-            if( get_focus == NULL )
+            if( !get_focus )
                 get_focus = findDesktop( true, currentDesktop());
-            if( get_focus != NULL )
+            if( get_focus )
                 {
                 requestFocus( get_focus );
                 }
@@ -467,7 +467,7 @@ void Workspace::setCurrentScreen( int new_screen )
     if ( !options->focusPolicyIsReasonable())
         return;
     closeActivePopup();
-    Client* get_focus = NULL;
+    Client* get_focus = nullptr;
     for( ClientList::ConstIterator it = focus_chain[currentDesktop()].fromLast();
          it != focus_chain[currentDesktop()].end();
          --it )
@@ -479,9 +479,9 @@ void Workspace::setCurrentScreen( int new_screen )
         get_focus = *it;
         break;
         }
-    if( get_focus == NULL )
+    if( !get_focus )
         get_focus = findDesktop( true, currentDesktop());
-    if( get_focus != NULL && get_focus != mostRecentlyActivatedClient())
+    if( get_focus && get_focus != mostRecentlyActivatedClient())
         requestFocus( get_focus );
     active_screen = new_screen;
     }
@@ -541,7 +541,7 @@ bool Workspace::allowClientActivation( const Client* c, Time time, bool focus_in
         return false; // allow only with level == 0
     if( c->ignoreFocusStealing())
         return true;
-    if( ac == NULL || ac->isDesktop())
+    if( !ac || ac->isDesktop())
         {
 //        kdDebug( 1212 ) << "Activation: No client active, allowing" << endl;
         return true; // no active client -> always allow
@@ -587,7 +587,7 @@ bool Workspace::allowFullClientRaising( const Client* c, Time time )
         return true;
     if( level == 4 ) // extreme
         return false;
-    if( ac == NULL || ac->isDesktop())
+    if( !ac || ac->isDesktop())
         {
 //        kdDebug( 1212 ) << "Raising: No client active, allowing" << endl;
         return true; // no active client -> always allow
@@ -653,7 +653,7 @@ void Workspace::unfakeActivity( Client* c )
     {
     if( should_get_focus.count() > 0 && should_get_focus.last() == c )
         { // TODO this will cause flicker, and probably is not needed
-        if( last_active_client != NULL )
+        if( last_active_client )
             last_active_client->setActive( true );
         else
             c->setActive( false );
@@ -689,7 +689,7 @@ Time Client::readUserCreationTime() const
     int format, status;
     unsigned long nitems = 0;
     unsigned long extra = 0;
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     KXErrorHandler handler; // ignore errors?
     status = XGetWindowProperty( tqt_xdisplay(), window(),
         atoms->kde_net_wm_user_creation_time, 0, 10000, False, XA_CARDINAL,
@@ -724,7 +724,7 @@ void Client::demandAttention( bool set )
         if( Notify::makeDemandAttention( e ))
             info->setState( set ? NET::DemandsAttention : 0, NET::DemandsAttention );
 
-        if( demandAttentionKNotifyTimer == NULL )
+        if( !demandAttentionKNotifyTimer )
             {
             demandAttentionKNotifyTimer = new TQTimer( this );
             connect( demandAttentionKNotifyTimer, TQ_SIGNAL( timeout()), TQ_SLOT( demandAttentionKNotify()));
@@ -742,7 +742,7 @@ void Client::demandAttentionKNotify()
     Notify::raise( e, i18n( "Window '%1' demands attention." ).arg( KStringHandler::csqueeze(caption())), this );
     demandAttentionKNotifyTimer->stop();
     demandAttentionKNotifyTimer->deleteLater();
-    demandAttentionKNotifyTimer = NULL;
+    demandAttentionKNotifyTimer = nullptr;
     }
 
 // TODO I probably shouldn't be lazy here and do it without the macro, so that people can read it
@@ -759,7 +759,7 @@ Time Client::readUserTimeMapTimestamp( const TDEStartupInfoId* asn_id, const TDE
 //    kdDebug( 1212 ) << "User timestamp, initial:" << time << endl;
     // newer ASN timestamp always replaces user timestamp, unless user timestamp is 0
     // helps e.g. with konqy reusing
-    if( asn_data != NULL && time != 0 )
+    if( asn_data && time != 0 )
         {
         // prefer timestamp from ASN id (timestamp from data is obsolete way)
         if( asn_id->timestamp() != 0
@@ -783,7 +783,7 @@ Time Client::readUserTimeMapTimestamp( const TDEStartupInfoId* asn_id, const TDE
       // from already running application if this application
       // is not the active one (unless focus stealing prevention is turned off).
         Client* act = workspace()->mostRecentlyActivatedClient();
-        if( act != NULL && !belongToSameApplication( act, this, true ))
+        if( act && !belongToSameApplication( act, this, true ))
             {
             bool first_window = true;
             if( isTransient())
@@ -792,7 +792,7 @@ Time Client::readUserTimeMapTimestamp( const TDEStartupInfoId* asn_id, const TDE
                     ; // is transient for currently active window, even though it's not
                       // the same app (e.g. kcookiejar dialog) -> allow activation
                 else if( groupTransient() &&
-                    findClientInList( mainClients(), SameApplicationActiveHackPredicate( this )) == NULL )
+                    !findClientInList( mainClients(), SameApplicationActiveHackPredicate( this )) )
                     ; // standalone transient
                 else
                     first_window = false;
@@ -820,7 +820,7 @@ Time Client::readUserTimeMapTimestamp( const TDEStartupInfoId* asn_id, const TDE
         // this check will be done in manage().
         if( session )
             return -1U;
-        if( ignoreFocusStealing() && act != NULL )
+        if( ignoreFocusStealing() && act )
             time = act->userTime();
         else
             time = readUserCreationTime();
@@ -834,7 +834,7 @@ Time Client::userTime() const
     Time time = user_time;
     if( time == 0 ) // doesn't want focus after showing
         return 0;
-    assert( group() != NULL );
+    assert( group() );
     if( time == -1U
          || ( group()->userTime() != -1U
                  && timestampCompare( group()->userTime(), time ) > 0 ))
@@ -858,7 +858,7 @@ void Client::setActive( bool act, bool updateOpacity_)
     if ( active == act )
         return;
     active = act;
-    workspace()->setActiveClient( act ? this : NULL, Allowed );
+    workspace()->setActiveClient( act ? this : nullptr, Allowed );
 
     if (updateOpacity_) updateOpacity();
     if (isModal() && transientFor())
@@ -930,7 +930,7 @@ void Client::setActive( bool act, bool updateOpacity_)
          ++it )
         if( (*it)->isFullScreen()) // fullscreens go high even if their transient is active
             workspace()->updateClientLayer( *it );
-    if( decoration != NULL )
+    if( decoration )
         decoration->activeChange();
     updateMouseGrab();
     updateUrgency(); // demand attention again if it's still urgent

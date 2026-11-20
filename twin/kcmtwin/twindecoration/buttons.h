@@ -60,7 +60,7 @@ class Button
 class ButtonDrag : public TQStoredDrag
 {
 	public:
-		ButtonDrag( Button btn, TQWidget* parent, const char* name=0 );
+		ButtonDrag( Button btn, TQWidget* parent, const char* name=nullptr );
 		~ButtonDrag() {};
 
 		static bool canDecode( TQDropEvent* e );
@@ -114,7 +114,7 @@ class ButtonSource : public TDEListView
 	TQ_OBJECT
 
 	public:
-		ButtonSource(TQWidget *parent = 0, const char* name = 0);
+		ButtonSource(TQWidget *parent = nullptr, const char* name = nullptr);
 		virtual ~ButtonSource();
 
 		TQSize sizeHint() const;
@@ -141,7 +141,7 @@ class ButtonDropSite: public TQFrame
 	TQ_OBJECT
 
 	public:
-		ButtonDropSite( TQWidget* parent=0, const char* name=0 );
+		ButtonDropSite( TQWidget* parent=nullptr, const char* name=nullptr );
 		~ButtonDropSite();
 
 		// Allow external classes access our buttons - ensure buttons are
@@ -194,7 +194,7 @@ class ButtonPositionWidget : public TQWidget
 	TQ_OBJECT
 
 	public:
-		ButtonPositionWidget(TQWidget *parent = 0, const char* name = 0);
+		ButtonPositionWidget(TQWidget *parent = nullptr, const char* name = nullptr);
 		~ButtonPositionWidget();
 
 		/**

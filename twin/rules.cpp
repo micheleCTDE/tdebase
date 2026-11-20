@@ -69,7 +69,7 @@ Rules::Rules( const TQString& str, bool temporary )
     {
     KTempFile file;
     TQFile* f = file.file();
-    if( f != NULL )
+    if( f )
         {
         TQCString s = str.utf8();
         f->writeBlock( s.data(), s.length());

@@ -41,7 +41,7 @@ DetectWidget::DetectWidget( TQWidget* parent, const char* name )
 
 DetectDialog::DetectDialog( TQWidget* parent, const char* name )
 : KDialogBase( parent, name, true, "", Ok | Cancel )
-, grabber( NULL )
+, grabber( nullptr )
     {
     widget = new DetectWidget( this );
     setMainWidget( widget );
@@ -161,7 +161,7 @@ void DetectDialog::selectWindow()
     // use a dialog, so that all user input is blocked
     // use WX11BypassWM and moving away so that it's not actually visible
     // grab only mouse, so that keyboard can be used e.g. for switching windows
-    grabber = new TQDialog( NULL, NULL, true, (WFlags)WX11BypassWM );
+    grabber = new TQDialog( nullptr, nullptr, true, (WFlags)WX11BypassWM );
     grabber->move( -1000, -1000 );
     grabber->show();
     grabber->grabMouse( TQt::crossCursor );
@@ -175,7 +175,7 @@ bool DetectDialog::eventFilter( TQObject* o, TQEvent* e )
     if( e->type() != TQEvent::MouseButtonRelease )
         return false;
     delete grabber;
-    grabber = NULL;
+    grabber = nullptr;
     if( static_cast<TQMouseEvent*>( e )->button() != TQt::LeftButton )
         {
         emit detectionDone( false );
@@ -208,7 +208,7 @@ WId DetectDialog::findWindow()
         if( XGetWindowProperty( tqt_xdisplay(), child, wm_state, 0, 0, False, AnyPropertyType,
 	    &type, &format, &nitems, &after, &prop ) == Success )
             {
-	    if( prop != NULL )
+	    if( prop )
 	        XFree( prop );
 	    if( type != None )
 	        return child;

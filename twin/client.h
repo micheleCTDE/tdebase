@@ -67,7 +67,7 @@ class Client : public TQObject, public KDecorationDefines
         Client* findModal();
         const Group* group() const;
         Group* group();
-        void checkGroup( Group* gr = NULL, bool force = false );
+        void checkGroup( Group* gr = nullptr, bool force = false );
         void changeClientLeaderGroup( Group* gr );
     // prefer isXXX() instead
         NET::WindowType windowType( bool direct = false, int supported_types = SUPPORTED_WINDOW_TYPES_MASK ) const;
@@ -679,7 +679,7 @@ inline Window Client::wrapperId() const
 
 inline Window Client::decorationId() const
     {
-    return decoration != NULL ? decoration->widget()->winId() : None;
+    return decoration ? decoration->widget()->winId() : None;
     }
 
 inline Workspace* Client::workspace() const
@@ -965,7 +965,7 @@ inline bool Client::isShadowed() const
 
 inline Window Client::shadowId() const
     {
-    return shadowWidget != NULL ? shadowWidget->winId() : None;
+    return shadowWidget ? shadowWidget->winId() : None;
     }
 
 inline void Client::resizeWithChecks( const TQSize& s, ForceGeometry_t force )

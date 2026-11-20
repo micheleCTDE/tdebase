@@ -136,18 +136,18 @@ KWinOptions::KWinOptions(TQWidget *parent, const char *name)
 
   TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcmtwinoptions"), I18N_NOOP("Window Behavior Configuration Module"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   I18N_NOOP("(c) 1997 - 2002 KWin and KControl Authors"));
 
-  about->addAuthor("Matthias Ettrich",0,"ettrich@kde.org");
-  about->addAuthor("Waldo Bastian",0,"bastian@kde.org");
-  about->addAuthor("Cristian Tibirna",0,"tibirna@kde.org");
-  about->addAuthor("Matthias Kalle Dalheimer",0,"kalle@kde.org");
-  about->addAuthor("Daniel Molkentin",0,"molkentin@kde.org");
-  about->addAuthor("Wynn Wilkes",0,"wynnw@caldera.com");
-  about->addAuthor("Pat Dowler",0,"dowler@pt1B1106.FSH.UVic.CA");
-  about->addAuthor("Bernd Wuebben",0,"wuebben@kde.org");
-  about->addAuthor("Matthias Hoelzer-Kluepfel",0,"hoelzer@kde.org");
+  about->addAuthor("Matthias Ettrich",nullptr,"ettrich@kde.org");
+  about->addAuthor("Waldo Bastian",nullptr,"bastian@kde.org");
+  about->addAuthor("Cristian Tibirna",nullptr,"tibirna@kde.org");
+  about->addAuthor("Matthias Kalle Dalheimer",nullptr,"kalle@kde.org");
+  about->addAuthor("Daniel Molkentin",nullptr,"molkentin@kde.org");
+  about->addAuthor("Wynn Wilkes",nullptr,"wynnw@caldera.com");
+  about->addAuthor("Pat Dowler",nullptr,"dowler@pt1B1106.FSH.UVic.CA");
+  about->addAuthor("Bernd Wuebben",nullptr,"wuebben@kde.org");
+  about->addAuthor("Matthias Hoelzer-Kluepfel",nullptr,"hoelzer@kde.org");
   setAboutData(about);
 }
 

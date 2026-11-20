@@ -64,7 +64,7 @@ KPagerMainWindow::KPagerMainWindow(TQWidget *parent, const char *name)
 {
     m_reallyClose=false;
 
-    m_pPager = new KPager(this, 0);
+    m_pPager = new KPager(this, nullptr);
     setCentralWidget(m_pPager);
 
     TDEConfig *cfg = kapp->config();
@@ -103,7 +103,7 @@ KPagerMainWindow::KPagerMainWindow(TQWidget *parent, const char *name)
     }
 
     XWMHints *hints = XGetWMHints(x11Display(), winId());
-    if( hints == NULL )
+    if( !hints )
         hints = XAllocWMHints();
     hints->input = false;
     hints->flags |= InputHint;
@@ -179,10 +179,10 @@ void KPagerMainWindow::toggleShow(int x, int y)
 
 KPager::KPager(KPagerMainWindow *parent, const char *name)
 	: TQFrame (parent, name, (WFlags)(WStyle_Customize | WStyle_NoBorder | WStyle_Tool))
-    , m_layout(0)
-    , m_mnu(0)
-    , m_smnu(0)
-    , m_dmnu(0)
+    , m_layout(nullptr)
+    , m_mnu(nullptr)
+    , m_smnu(nullptr)
+    , m_dmnu(nullptr)
 {
     m_windows.setAutoDelete(true); // delete windows info after removal
 
@@ -387,7 +387,7 @@ KWin::WindowInfo* KPager::info( WId win )
         if( !info->valid() || info->desktop() == 0 )
         {
             delete info;
-            return NULL; // window no longer valid
+            return nullptr; // window no longer valid
         }
         m_windows.insert( (long) win, info );
     }

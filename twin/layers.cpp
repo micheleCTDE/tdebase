@@ -82,7 +82,7 @@ namespace KWinInternal
 
 void Workspace::updateClientLayer( Client* c )
     {
-    if( c == NULL )
+    if( !c )
         return;
     if( c->layer() == c->belongsToLayer())
         return;
@@ -199,7 +199,7 @@ void Workspace::propagateClients( bool propagate_new_clients )
 			window_stack[pos++] = shadow;
 		}
     	}
-    if( topmenu_space != NULL )
+    if( topmenu_space )
         { // make sure the topmenu space is below all topmenus, fullscreens, etc.
         for( int i = pos;
              i > topmenu_space_pos;
@@ -278,7 +278,7 @@ Client* Workspace::topClientOnDesktop( int desktop, bool unconstrained, bool onl
                 return *it;
             }
         }
-    return 0;
+    return nullptr;
     }
 
 Client* Workspace::findDesktop( bool topmost, int desktop ) const
@@ -302,13 +302,13 @@ Client* Workspace::findDesktop( bool topmost, int desktop ) const
                 return *it;
             }
         }
-    return NULL;
+    return nullptr;
     }
 
 void Workspace::raiseOrLowerClient( Client *c)
     {
     if (!c) return;
-    Client* topmost = NULL;
+    Client* topmost = nullptr;
 // TODO    Q_ASSERT( block_stacking_updates == 0 );
     if ( most_recently_raised && stacking_order.contains( most_recently_raised ) &&
          most_recently_raised->isShown( true ) && c->isOnCurrentDesktop())
@@ -347,7 +347,7 @@ void Workspace::lowerClient( Client* c )
         }
 
     if ( c == most_recently_raised )
-        most_recently_raised = 0;
+        most_recently_raised = nullptr;
     }
 
 void Workspace::lowerClientWithinApplication( Client* c )
@@ -409,7 +409,7 @@ void Workspace::raiseClient( Client* c )
     if( !c->isSpecialWindow())
         {
         most_recently_raised = c;
-        pending_take_activity = NULL;
+        pending_take_activity = nullptr;
         }
     }
 
@@ -562,7 +562,7 @@ void Workspace::circulateDesktopApplications()
             activateClient( findDesktop( true, currentDesktop()));
         }
     // if there's no active client, make desktop the active one
-    if( desktops.count() > 0 && activeClient() == NULL && should_get_focus.count() == 0 )
+    if( desktops.count() > 0 && !activeClient() && should_get_focus.count() == 0 )
         activateClient( findDesktop( true, currentDesktop()));
     }
 
@@ -771,7 +771,7 @@ void Client::setKeepAbove( bool b )
         }
     keep_above = b;
     info->setState( keepAbove() ? NET::KeepAbove : 0, NET::KeepAbove );
-    if( decoration != NULL )
+    if( decoration )
         decoration->emitKeepAboveChanged( keepAbove());
     workspace()->updateClientLayer( this );
     updateWindowRules();
@@ -790,7 +790,7 @@ void Client::setKeepBelow( bool b )
         }
     keep_below = b;
     info->setState( keepBelow() ? NET::KeepBelow : 0, NET::KeepBelow );
-    if( decoration != NULL )
+    if( decoration )
         decoration->emitKeepBelowChanged( keepBelow());
     workspace()->updateClientLayer( this );
     updateWindowRules();
@@ -824,7 +824,7 @@ Layer Client::belongsToLayer() const
     // i.e. the window set to be topmost by the user (also includes transients of the fullscreen window)
     const Client* ac = workspace()->mostRecentlyActivatedClient(); // instead of activeClient() - avoids flicker
     const Client* top = workspace()->topClientOnDesktop( desktop(), true, false );
-    if( isFullScreen() && ac != NULL && top != NULL
+    if( isFullScreen() && ac && top
         && ( ac == this || this->group() == ac->group())
         && ( top == this || this->group() == top->group()))
         return ActiveLayer;

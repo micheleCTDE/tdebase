@@ -48,8 +48,8 @@ KCMRules::KCMRules( TQWidget *parent, const char *name )
     connect( widget, TQ_SIGNAL( changed( bool )), TQ_SLOT( moduleChanged( bool )));
     TDEAboutData *about = new TDEAboutData(I18N_NOOP( "kcmtwinrules" ),
         I18N_NOOP( "Window-Specific Settings Configuration Module" ),
-        0, 0, TDEAboutData::License_GPL, I18N_NOOP( "(c) 2004 KWin and KControl Authors" ));
-    about->addAuthor("Lubos Lunak",0,"l.lunak@kde.org");
+        nullptr, nullptr, TDEAboutData::License_GPL, I18N_NOOP( "(c) 2004 KWin and KControl Authors" ));
+    about->addAuthor("Lubos Lunak",nullptr,"l.lunak@kde.org");
     setAboutData(about);
     }
 

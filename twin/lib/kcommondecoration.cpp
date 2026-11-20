@@ -43,7 +43,7 @@
 
 KCommonDecoration::KCommonDecoration(KDecorationBridge* bridge, KDecorationFactory* factory)
     : KDecoration (bridge, factory),
-        m_previewWidget(0),
+        m_previewWidget(nullptr),
         btnHideMinWidth(200),
         btnHideLastWidth(0),
         closing(false)
@@ -256,14 +256,14 @@ void KCommonDecoration::resetLayout()
     for (int n=0; n<NumButtons; n++) {
         if (m_button[n]) {
             delete m_button[n];
-            m_button[n] = 0;
+            m_button[n] = nullptr;
         }
     }
     m_buttonsLeft.clear();
     m_buttonsRight.clear();
 
     delete m_previewWidget;
-    m_previewWidget = 0;
+    m_previewWidget = nullptr;
 
     // shown instead of the window contents in decoration previews
     if(isPreview() ) {
@@ -323,7 +323,7 @@ int KCommonDecoration::buttonContainerWidth(const ButtonContainer &btnContainer,
 
 bool KCommonDecoration::isModalSystemNotification()
 {
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     Atom actual;
     int format, result;
     unsigned long n, left;
@@ -341,7 +341,7 @@ void KCommonDecoration::addButtons(ButtonContainer &btnContainer, const TQString
 {
     if (s.length() > 0) {
         for (unsigned n=0; n < s.length(); n++) {
-            KCommonDecorationButton *btn = 0;
+            KCommonDecorationButton *btn = nullptr;
             switch (s[n]) {
               case 'M': // Menu button
                   if (!isModalSystemNotification()) {
@@ -648,9 +648,9 @@ void KCommonDecoration::slotKeepBelow()
 
 void KCommonDecoration::menuButtonPressed()
 {
-    static TQTime* t = NULL;
-    static KCommonDecoration* lastClient = NULL;
-    if (t == NULL)
+    static TQTime* t = nullptr;
+    static KCommonDecoration* lastClient = nullptr;
+    if (!t)
         t = new TQTime;
     bool dbl = (lastClient==this && t->elapsed() <= TQApplication::doubleClickInterval());
     lastClient = this;

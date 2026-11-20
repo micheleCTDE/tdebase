@@ -46,7 +46,7 @@ KPagerConfigDialog::KPagerConfigDialog (TQWidget *parent)
  : KDialogBase ( parent, "configdialog", true, i18n("Configuration"), Ok|Cancel, Ok, true )
 {
     TQVBox *box = new TQVBox( this );
-    m_chkWindowDragging=new TQCheckBox(i18n("Enable window dragging"),box,0);
+    m_chkWindowDragging=new TQCheckBox(i18n("Enable window dragging"),box,nullptr);
     (void ) new KSeparator( box );
     connect(m_chkWindowDragging, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(enableWindowDragging(bool)));
 
@@ -54,13 +54,13 @@ KPagerConfigDialog::KPagerConfigDialog (TQWidget *parent)
     TQVBox *lpage = new TQVBox( page );
     setMainWidget(box);
 
-    m_chkShowName=new TQCheckBox(i18n("Show name"),lpage,0);
+    m_chkShowName=new TQCheckBox(i18n("Show name"),lpage,nullptr);
     connect(m_chkShowName, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(setShowName(bool)));
-    m_chkShowNumber=new TQCheckBox(i18n("Show number"),lpage,0);
+    m_chkShowNumber=new TQCheckBox(i18n("Show number"),lpage,nullptr);
     connect(m_chkShowNumber, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(setShowNumber(bool)));
-    m_chkShowBackground=new TQCheckBox(i18n("Show background"),lpage,0);
+    m_chkShowBackground=new TQCheckBox(i18n("Show background"),lpage,nullptr);
     connect(m_chkShowBackground, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(setShowBackground(bool)));
-    m_chkShowWindows=new TQCheckBox(i18n("Show windows"),lpage,0);
+    m_chkShowWindows=new TQCheckBox(i18n("Show windows"),lpage,nullptr);
     connect(m_chkShowWindows, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(setShowWindows(bool)));
 
     m_grpWindowDrawMode=new TQButtonGroup(i18n("Type of Window"),page);

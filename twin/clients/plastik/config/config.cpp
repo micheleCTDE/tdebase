@@ -35,7 +35,7 @@
 #include "configdialog.h"
 
 PlastikConfig::PlastikConfig(TDEConfig* config, TQWidget* parent)
-    : TQObject(parent), m_config(0), m_dialog(0)
+    : TQObject(parent), m_config(nullptr), m_dialog(nullptr)
 {
     // create the configuration object
     m_config = new TDEConfig("twinplastikrc");

@@ -71,7 +71,7 @@ KWinDecorationModule::KWinDecorationModule(TQWidget* parent, const char* name, c
 	: DCOPObject("KWinClientDecoration"),
 	  TDECModule(KWinDecoFactory::instance(), parent, name),
           twinConfig("twinrc"),
-          pluginObject(0)
+          pluginObject(nullptr)
 {
 	twinConfig.setGroup("Style");
         plugins = new KDecorationPreviewPlugins( &twinConfig );
@@ -381,9 +381,9 @@ KWinDecorationModule::KWinDecorationModule(TQWidget* parent, const char* name, c
 	TDEAboutData *about =
 		new TDEAboutData(I18N_NOOP("kcmtwindecoration"),
 				I18N_NOOP("Window Decoration Control Module"),
-				0, 0, TDEAboutData::License_GPL,
+				nullptr, nullptr, TDEAboutData::License_GPL,
 				I18N_NOOP("(c) 2001 Karol Szwed"));
-	about->addAuthor("Karol Szwed", 0, "gallium@kde.org");
+	about->addAuthor("Karol Szwed", nullptr, "gallium@kde.org");
 	setAboutData(about);
 }
 
@@ -557,7 +557,7 @@ void KWinDecorationModule::slotBorderChanged( int size )
             return;
         emit TDECModule::changed( true );
         TQValueList< BorderSize > sizes;
-        if( plugins->factory() != NULL )
+        if( plugins->factory() )
             sizes = plugins->factory()->borderSizes();
         assert( sizes.count() >= 2 );
         border_size = indexToBorderSize( size, sizes );
@@ -640,7 +640,7 @@ void KWinDecorationModule::resetPlugin( TDEConfig* conf, const TQString& current
 
 	// Delete old plugin widget if it exists
 	delete pluginObject;
-	pluginObject = 0;
+	pluginObject = nullptr;
 
 	// Use klibloader for library manipulation
 	KLibLoader* loader = KLibLoader::self();
@@ -650,11 +650,11 @@ void KWinDecorationModule::resetPlugin( TDEConfig* conf, const TQString& current
 		loader->unloadLibrary( TQFile::encodeName(oldName) );
 
 	KLibrary* library = loader->library( TQFile::encodeName(currentName) );
-	if (library != NULL)
+	if (library)
 	{
 		void* alloc_ptr = library->symbol("allocate_config");
 
-		if (alloc_ptr != NULL)
+		if (alloc_ptr)
 		{
 			allocatePlugin = (TQObject* (*)(TDEConfig* conf, TQWidget* parent))alloc_ptr;
 			pluginObject = (TQObject*)(allocatePlugin( conf, pluginConfigWidget ));
@@ -917,7 +917,7 @@ void KWinDecorationModule::defaults()
 void KWinDecorationModule::checkSupportedBorderSizes()
 {
         TQValueList< BorderSize > sizes;
-        if( plugins->factory() != NULL )
+        if( plugins->factory() )
             sizes = plugins->factory()->borderSizes();
 	if( sizes.count() < 2 ) {
 		lBorder->hide();

@@ -53,9 +53,9 @@ Desktop::Desktop( int desk, TQString desktopName, TQWidget *parent, const char *
 {
   m_desk = desk;
   m_name = desktopName;
-  m_bgSmallPixmap=0L;
-  m_bgCommonSmallPixmap=0L;
-  m_bgPixmap = 0L;
+  m_bgSmallPixmap=nullptr;
+  m_bgCommonSmallPixmap=nullptr;
+  m_bgPixmap = nullptr;
   m_bgDirty=true;
   m_grabWindows=false;
   setAcceptDrops(true);
@@ -131,7 +131,7 @@ KWin::WindowInfo *Desktop::windowAtPosition(const TQPoint &p, TQPoint *internalp
 	TQRect r;
 	const TQValueList<WId> &list(pager()->twin()->stackingOrder());
 	if (list.count() <= 0)
-		return 0L;
+		return nullptr;
 
 	for (TQValueList<WId>::ConstIterator it = list.fromLast(); ; --it)
 	{
@@ -154,7 +154,7 @@ KWin::WindowInfo *Desktop::windowAtPosition(const TQPoint &p, TQPoint *internalp
 		if (it == list.begin())
 			break;
 	}
-	return 0L;
+	return nullptr;
 }
 
 void Desktop::convertRectS2P(TQRect &r)
@@ -647,7 +647,7 @@ void Desktop::backgroundLoaded(bool b)
   {
     if (m_isCommon)
     {
-      if (m_bgSmallPixmap) { delete m_bgSmallPixmap; m_bgSmallPixmap=0L ; };
+      if (m_bgSmallPixmap) { delete m_bgSmallPixmap; m_bgSmallPixmap=nullptr ; };
 
       if (!m_bgCommonSmallPixmap) m_bgCommonSmallPixmap=new TQPixmap;
       *m_bgCommonSmallPixmap=scalePixmap(*m_bgPixmap,200,150);
@@ -655,13 +655,13 @@ void Desktop::backgroundLoaded(bool b)
     else
     {
       if (m_bgCommonSmallPixmap) { delete m_bgCommonSmallPixmap;
-		m_bgCommonSmallPixmap=0L ; };
+		m_bgCommonSmallPixmap=nullptr ; };
 
       if (!m_bgSmallPixmap) m_bgSmallPixmap=new TQPixmap;
       *m_bgSmallPixmap=fastScalePixmap(*m_bgPixmap,200,150);
     }
     delete m_bgPixmap;
-    m_bgPixmap=0L;
+    m_bgPixmap=nullptr;
 
 
     if (m_isCommon) pager()->redrawDesktops();
@@ -674,7 +674,7 @@ TQSize Desktop::sizeHint() const
   return TQSize(67,50);
 }
 
-TQPixmap *Desktop::m_bgCommonSmallPixmap=0L;
+TQPixmap *Desktop::m_bgCommonSmallPixmap=nullptr;
 bool Desktop::m_isCommon=false;
 TQIntDict<TQPixmap> Desktop::m_windowPixmaps;
 TQMap<int,bool> Desktop::m_windowPixmapsDirty;

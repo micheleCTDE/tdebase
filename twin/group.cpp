@@ -57,7 +57,7 @@ bool performTransiencyCheck()
         {
         if( (*it1)->deleting )
             continue;
-        if( (*it1)->in_group == NULL )
+        if( !(*it1)->in_group )
             {
             kdDebug() << "TC: " << *it1 << " in not in a group" << endl;
             ret = false;
@@ -175,7 +175,7 @@ class TransiencyChecker
 
 void checkNonExistentClients()
     {
-    startTransiencyCheck( kdBacktrace(), NULL, true );
+    startTransiencyCheck( kdBacktrace(), nullptr, true );
     checkTransiency();
     }
 
@@ -196,10 +196,10 @@ void checkNonExistentClients()
 //********************************************
 
 Group::Group( Window leader_P, Workspace* workspace_P )
-    :   leader_client( NULL ),
+    :   leader_client( nullptr ),
         leader_wid( leader_P ),
         _workspace( workspace_P ),
-        leader_info( NULL ),
+        leader_info( nullptr ),
         user_time( -1U ),
         refcount( 0 )
     {
@@ -220,12 +220,12 @@ Group::~Group()
 
 TQPixmap Group::icon() const
     {
-    if( leader_client != NULL )
+    if( leader_client )
         return leader_client->icon();
     else if( leader_wid != None )
         {
         TQPixmap ic;
-        Client::readIcons( leader_wid, &ic, NULL );
+        Client::readIcons( leader_wid, &ic, nullptr );
         return ic;
         }
     return TQPixmap();
@@ -233,12 +233,12 @@ TQPixmap Group::icon() const
 
 TQPixmap Group::miniIcon() const
     {
-    if( leader_client != NULL )
+    if( leader_client )
         return leader_client->miniIcon();
     else if( leader_wid != None )
         {
         TQPixmap ic;
-        Client::readIcons( leader_wid, NULL, &ic );
+        Client::readIcons( leader_wid, nullptr, &ic );
         return ic;
         }
     return TQPixmap();
@@ -293,7 +293,7 @@ void Group::gotLeader( Client* leader_P )
 void Group::lostLeader()
     {
     assert( !_members.contains( leader_client ));
-    leader_client = NULL;
+    leader_client = nullptr;
     if( _members.isEmpty())
         {
         workspace()->removeGroup( this, Allowed );
@@ -318,7 +318,7 @@ Group* Workspace::findGroup( Window leader ) const
          ++it )
         if( (*it)->leader() == leader )
             return *it;
-    return NULL;
+    return nullptr;
     }
 
 // Client is group transient, but has no group set. Try to find
@@ -326,7 +326,7 @@ Group* Workspace::findGroup( Window leader ) const
 Group* Workspace::findClientLeaderGroup( const Client* c ) const
     {
     TRANSIENCY_CHECK( c );
-    Group* ret = NULL;
+    Group* ret = nullptr;
     for( ClientList::ConstIterator it = clients.begin();
          it != clients.end();
          ++it )
@@ -335,7 +335,7 @@ Group* Workspace::findClientLeaderGroup( const Client* c ) const
             continue;
         if( (*it)->wmClientLeader() == c->wmClientLeader())
             {
-            if( ret == NULL || ret == (*it)->group())
+            if( !ret || ret == (*it)->group())
                 ret = (*it)->group();
             else
                 {
@@ -410,7 +410,7 @@ void Workspace::updateOnAllDesktopsOfTransients( Client* c )
 // A new window has been mapped. Check if it's not a mainwindow for some already existing transient window.
 void Workspace::checkTransients( Window w )
     {
-    TRANSIENCY_CHECK( NULL );
+    TRANSIENCY_CHECK( nullptr );
     for( ClientList::ConstIterator it = clients.begin();
          it != clients.end();
          ++it )
@@ -489,7 +489,7 @@ bool Client::sameAppWindowRoleMatch( const Client* c1, const Client* c2, bool ac
     {
     if( c1->isTransient())
         {
-        while( c1->transientFor() != NULL )
+        while( c1->transientFor() )
             c1 = c1->transientFor();
         if( c1->groupTransient())
             return c1->group() == c2->group();
@@ -502,7 +502,7 @@ bool Client::sameAppWindowRoleMatch( const Client* c1, const Client* c2, bool ac
         }
     if( c2->isTransient())
         {
-        while( c2->transientFor() != NULL )
+        while( c2->transientFor() )
             c2 = c2->transientFor();
         if( c2->groupTransient())
             return c1->group() == c2->group();
@@ -597,15 +597,15 @@ void Client::setTransient( Window new_transient_for_id )
     if( new_transient_for_id != transient_for_id )
         {
         removeFromMainClients();
-        transient_for = NULL;
+        transient_for = nullptr;
         transient_for_id = new_transient_for_id;
         if( transient_for_id != None && !groupTransient())
             {
             transient_for = workspace()->findClient( WindowMatchPredicate( transient_for_id ));
-            assert( transient_for != NULL ); // verifyTransient() had to check this
+            assert( transient_for ); // verifyTransient() had to check this
             transient_for->addTransient( this );
             } // checkGroup() will check 'check_active_modal'
-        checkGroup( NULL, true ); // force, because transiency has changed
+        checkGroup( nullptr, true ); // force, because transiency has changed
         if( isTopMenu())
             workspace()->updateCurrentTopMenu();
         workspace()->updateClientLayer( this );
@@ -615,7 +615,7 @@ void Client::setTransient( Window new_transient_for_id )
 void Client::removeFromMainClients()
     {
     TRANSIENCY_CHECK( this );
-    if( transientFor() != NULL )
+    if( transientFor() )
         transientFor()->removeTransient( this );
     if( groupTransient())
         {
@@ -684,7 +684,7 @@ void Client::cleanGrouping()
     // added 'this' to those transient lists :(
     ClientList group_members = group()->members();
     group()->removeMember( this );
-    in_group = NULL;
+    in_group = nullptr;
     for( ClientList::ConstIterator it = group_members.begin();
          it != group_members.end();
          ++it )
@@ -716,7 +716,7 @@ void Client::checkGroupTransients()
             if( *it1 == *it2 )
                 continue;
             for( Client* cl = (*it2)->transientFor();
-                 cl != NULL;
+                 cl;
                  cl = cl->transientFor())
                 {
                 if( cl == *it1 )
@@ -783,7 +783,7 @@ Window Client::verifyTransientFor( Window new_transient_for, bool defined )
            && !workspace()->findClient( WindowMatchPredicate( new_transient_for )))
         {
         Window root_return, parent_return;
-        Window* wins = NULL;
+        Window* wins = nullptr;
         unsigned int nwins;
         int r = XQueryTree(tqt_xdisplay(), new_transient_for, &root_return, &parent_return,  &wins, &nwins);
         if ( wins )
@@ -811,7 +811,7 @@ Window Client::verifyTransientFor( Window new_transient_for, bool defined )
     while( loop_pos != None && loop_pos != workspace()->rootWin())
         {
         Client* pos = workspace()->findClient( WindowMatchPredicate( loop_pos ));
-        if( pos == NULL )
+        if( !pos )
             break;
         loop_pos = pos->transient_for_id;
         if( --count == 0 || pos == this )
@@ -821,7 +821,7 @@ Window Client::verifyTransientFor( Window new_transient_for, bool defined )
             }
         }
     if( new_transient_for != workspace()->rootWin()
-        && workspace()->findClient( WindowMatchPredicate( new_transient_for )) == NULL )
+        && !workspace()->findClient( WindowMatchPredicate( new_transient_for )) )
         { // it's transient for a specific window, but that window is not mapped
         new_transient_for = workspace()->rootWin();
         }
@@ -858,7 +858,7 @@ void Client::removeTransient( Client* cl )
     if( cl->transientFor() == this )
         {
         cl->transient_for_id = None;
-        cl->transient_for = NULL; // SELI
+        cl->transient_for = nullptr; // SELI
 // SELI       cl->setTransient( workspace()->rootWin());
         cl->setTransient( None );
         }
@@ -885,7 +885,7 @@ bool Client::hasTransient( const Client* cl, bool indirect ) const
 
 bool Client::hasTransientInternal( const Client* cl, bool indirect, ConstClientList& set ) const
     {
-    if( cl->transientFor() != NULL )
+    if( cl->transientFor() )
         {
         if( cl->transientFor() == this )
             return true;
@@ -920,7 +920,7 @@ ClientList Client::mainClients() const
     {
     if( !isTransient())
         return ClientList();
-    if( transientFor() != NULL )
+    if( transientFor() )
         return ClientList() << const_cast< Client* >( transientFor());
     ClientList result;
     for( ClientList::ConstIterator it = group()->members().begin();
@@ -940,7 +940,7 @@ Client* Client::findModal()
             return ret;
     if( isModal())
         return this;
-    return NULL;
+    return nullptr;
     }
 
 // Client::window_group only holds the contents of the hint,
@@ -950,13 +950,13 @@ void Client::checkGroup( Group* set_group, bool force )
     {
     TRANSIENCY_CHECK( this );
     Group* old_group = in_group;
-    if( old_group != NULL )
+    if( old_group )
         old_group->ref(); // turn off automatic deleting
-    if( set_group != NULL )
+    if( set_group )
         {
         if( set_group != in_group )
             {
-            if( in_group != NULL )
+            if( in_group )
                 in_group->removeMember( this );
             in_group = set_group;
             in_group->addMember( this );
@@ -965,16 +965,16 @@ void Client::checkGroup( Group* set_group, bool force )
     else if( window_group != None )
         {
         Group* new_group = workspace()->findGroup( window_group );
-        if( transientFor() != NULL && transientFor()->group() != new_group )
+        if( transientFor() && transientFor()->group() != new_group )
             { // move the window to the right group (e.g. a dialog provided
               // by different app, but transient for this one, so make it part of that group)
             new_group = transientFor()->group();
             }
-        if( new_group == NULL ) // doesn't exist yet
+        if( !new_group ) // doesn't exist yet
             new_group = new Group( window_group, workspace());
         if( new_group != in_group )
             {
-            if( in_group != NULL )
+            if( in_group )
                 in_group->removeMember( this );
             in_group = new_group;
             in_group->addMember( this );
@@ -982,13 +982,13 @@ void Client::checkGroup( Group* set_group, bool force )
         }
     else
         {
-        if( transientFor() != NULL )
+        if( transientFor() )
             { // doesn't have window group set, but is transient for something
           // so make it part of that group
             Group* new_group = transientFor()->group();
             if( new_group != in_group )
                 {
-                if( in_group != NULL )
+                if( in_group )
                     in_group->removeMember( this );
                 in_group = transientFor()->group();
                 in_group->addMember( this );
@@ -998,11 +998,11 @@ void Client::checkGroup( Group* set_group, bool force )
             { // group transient which actually doesn't have a group :(
               // try creating group with other windows with the same client leader
             Group* new_group = workspace()->findClientLeaderGroup( this );
-            if( new_group == NULL )
+            if( !new_group )
                 new_group = new Group( None, workspace());
             if( new_group != in_group )
                 {
-                if( in_group != NULL )
+                if( in_group )
                     in_group->removeMember( this );
                 in_group = new_group;
                 in_group->addMember( this );
@@ -1013,12 +1013,12 @@ void Client::checkGroup( Group* set_group, bool force )
               // or minimizing together the whole group, but as long as its used
               // only for dialogs it's better to keep windows from one app in one group.
             Group* new_group = workspace()->findClientLeaderGroup( this );
-            if( in_group != NULL && in_group != new_group )
+            if( in_group && in_group != new_group )
                 {
                 in_group->removeMember( this );            
-                in_group = NULL;
+                in_group = nullptr;
                 }
-            if( new_group == NULL )
+            if( !new_group )
                 new_group = new Group( None, workspace() );
             if( in_group != new_group )
                 {
@@ -1041,7 +1041,7 @@ void Client::checkGroup( Group* set_group, bool force )
         if( groupTransient())
             {
             // no longer transient for ones in the old group
-            if( old_group != NULL )
+            if( old_group )
                 {
                 for( ClientList::ConstIterator it = old_group->members().begin();
                      it != old_group->members().end();
@@ -1073,7 +1073,7 @@ void Client::checkGroup( Group* set_group, bool force )
             addTransient( *it );
 	    }
         }
-    if( old_group != NULL )
+    if( old_group )
         old_group->deref(); // can be now deleted if empty
     checkGroupTransients();
     checkActiveModal();
@@ -1084,7 +1084,7 @@ void Client::checkGroup( Group* set_group, bool force )
 void Client::changeClientLeaderGroup( Group* gr )
     {
     // transientFor() != NULL are in the group of their mainwindow, so keep them there
-    if( transientFor() != NULL )
+    if( transientFor() )
         return;
     // also don't change the group for window which have group set
     if( window_group )
@@ -1100,10 +1100,10 @@ void Client::checkActiveModal()
     // cannot be done in AddTransient(), because there may temporarily
     // exist loops, breaking findModal
     Client* check_modal = workspace()->mostRecentlyActivatedClient();
-    if( check_modal != NULL && check_modal->check_active_modal )
+    if( check_modal && check_modal->check_active_modal )
         {
         Client* new_modal = check_modal->findModal();
-        if( new_modal != NULL && new_modal != check_modal )
+        if( new_modal && new_modal != check_modal )
             {
             if( !new_modal->isManaged())
                 return; // postpone check until end of manage()

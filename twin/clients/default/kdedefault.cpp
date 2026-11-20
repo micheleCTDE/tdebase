@@ -162,7 +162,7 @@ KDEDefaultHandler::~KDEDefaultHandler()
 {
 	KDEDefault_initialized = false;
 	freePixmaps();
-        clientHandler = NULL;
+        clientHandler = nullptr;
 }
 
 KDecoration* KDEDefaultHandler::createDecoration( KDecorationBridge* b )
@@ -286,7 +286,7 @@ void KDEDefaultHandler::createPixmaps()
 		p.end();
 		titlePix->setMask(mask);
 	} else
-		titlePix = NULL;
+		titlePix = nullptr;
 
 	TQColor activeTitleColor1(options()->color(ColorTitleBar,      true));
 	TQColor activeTitleColor2(options()->color(ColorTitleBlend,    true));
@@ -295,8 +295,8 @@ void KDEDefaultHandler::createPixmaps()
 	TQColor inactiveTitleColor2(options()->color(ColorTitleBlend,  false));
 
 	// Create titlebar gradient images if required
-	aUpperGradient = NULL;
-	iUpperGradient = NULL;
+	aUpperGradient = nullptr;
+	iUpperGradient = nullptr;
 
 	if(highcolor)
 	{
@@ -333,7 +333,7 @@ void KDEDefaultHandler::createPixmaps()
 	pinUpPix->resize(16, 16);
 	p.begin( pinUpPix );
 	kColorBitmaps( &p, g, 0, 0, 16, 16, true, pinup_white_bits,
-		pinup_gray_bits, NULL, NULL, pinup_dgray_bits, NULL );
+		pinup_gray_bits, nullptr, nullptr, pinup_dgray_bits, nullptr );
 	p.end();
 	pinUpPix->setMask( TQBitmap(16, 16, pinup_mask_bits, true) );
 
@@ -341,7 +341,7 @@ void KDEDefaultHandler::createPixmaps()
 	pinDownPix->resize(16, 16);
 	p.begin( pinDownPix );
 	kColorBitmaps( &p, g, 0, 0, 16, 16, true, pindown_white_bits,
-		pindown_gray_bits, NULL, NULL, pindown_dgray_bits, NULL );
+		pindown_gray_bits, nullptr, nullptr, pindown_dgray_bits, nullptr );
 	p.end();
 	pinDownPix->setMask( TQBitmap(16, 16, pindown_mask_bits, true) );
 
@@ -351,7 +351,7 @@ void KDEDefaultHandler::createPixmaps()
 	ipinUpPix->resize(16, 16);
 	p.begin( ipinUpPix );
 	kColorBitmaps( &p, g, 0, 0, 16, 16, true, pinup_white_bits,
-		pinup_gray_bits, NULL, NULL, pinup_dgray_bits, NULL );
+		pinup_gray_bits, nullptr, nullptr, pinup_dgray_bits, nullptr );
 	p.end();
 	ipinUpPix->setMask( TQBitmap(16, 16, pinup_mask_bits, true) );
 
@@ -359,7 +359,7 @@ void KDEDefaultHandler::createPixmaps()
 	ipinDownPix->resize(16, 16);
 	p.begin( ipinDownPix );
 	kColorBitmaps( &p, g, 0, 0, 16, 16, true, pindown_white_bits,
-		pindown_gray_bits, NULL, NULL, pindown_dgray_bits, NULL );
+		pindown_gray_bits, nullptr, nullptr, pindown_dgray_bits, nullptr );
 	p.end();
 	ipinDownPix->setMask( TQBitmap(16, 16, pindown_mask_bits, true) );
 
@@ -563,7 +563,7 @@ KDEDefaultButton::KDEDefaultButton(ButtonType type, KDEDefaultClient *parent, co
     setBackgroundMode( TQWidget::NoBackground );
 
 	isMouseOver = false;
-	deco 		= NULL;
+	deco 		= nullptr;
 	large 		= !decoration()->isToolWindow();
 }
 
@@ -592,7 +592,7 @@ void KDEDefaultButton::reset(unsigned long changed)
 				setBitmap( isOn() ? minmax_bits : maximize_bits );
 				break;
 			case OnAllDesktopsButton:
-				setBitmap(0);
+				setBitmap(nullptr);
 				break;
 			case ShadeButton:
 				setBitmap( isOn() ? shade_on_bits : shade_off_bits );
@@ -604,7 +604,7 @@ void KDEDefaultButton::reset(unsigned long changed)
 				setBitmap( isOn() ? below_on_bits : below_off_bits );
 				break;
 			default:
-				setBitmap(0);
+				setBitmap(nullptr);
 				break;
 		}
 
@@ -616,7 +616,7 @@ void KDEDefaultButton::reset(unsigned long changed)
 void KDEDefaultButton::setBitmap(const unsigned char *bitmap)
 {
 	delete deco;
-	deco = 0;
+	deco = nullptr;
 
 	if (bitmap) {
 		deco = new TQBitmap(10, 10, bitmap, true);
@@ -837,7 +837,7 @@ KCommonDecorationButton *KDEDefaultClient::createButton(ButtonType type)
 			return new KDEDefaultButton(ShadeButton, this, "shade");
 
 		default:
-			return 0;
+			return nullptr;
 	}
 }
 

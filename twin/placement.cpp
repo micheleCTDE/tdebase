@@ -471,8 +471,8 @@ void Placement::placeOnMainWindow(Client* c, TQRect& area, Policy nextPlacement 
         placeMaximizing( c, area, NoPlacement );
     area = checkArea( c, area );
     ClientList mainwindows = c->mainClients();
-    Client* place_on = NULL;
-    Client* place_on2 = NULL;
+    Client* place_on = nullptr;
+    Client* place_on2 = nullptr;
     int mains_count = 0;
     for( ClientList::ConstIterator it = mainwindows.begin();
          it != mainwindows.end();
@@ -484,7 +484,7 @@ void Placement::placeOnMainWindow(Client* c, TQRect& area, Policy nextPlacement 
         place_on2 = *it;
         if( (*it)->isOnCurrentDesktop())
             {
-            if( place_on == NULL )
+            if( !place_on )
                 place_on = *it;
             else
                 { // two or more on current desktop -> center
@@ -498,7 +498,7 @@ void Placement::placeOnMainWindow(Client* c, TQRect& area, Policy nextPlacement 
                 }
             }
         }
-    if( place_on == NULL )
+    if( !place_on )
         { // 'mains_count' is used because it doesn't include ignored mainwindows
         if( mains_count != 1 )
             {

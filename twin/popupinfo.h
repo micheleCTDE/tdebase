@@ -24,7 +24,7 @@ class PopupInfo : public TQWidget
     {
     TQ_OBJECT
     public:
-        PopupInfo( Workspace* ws, const char *name=0 );
+        PopupInfo( Workspace* ws, const char *name=nullptr );
         ~PopupInfo();
 
         void reset();

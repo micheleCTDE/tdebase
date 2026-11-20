@@ -57,7 +57,7 @@ TDESynDaemon::TDESynDaemon() : DCOPObject("tdesyndaemon"), TQObject()
     m_keyboard_mask = new unsigned char[ KEYMAP_SIZE ];
 
     // open a connection to the X server
-    m_display = XOpenDisplay(NULL);
+    m_display = XOpenDisplay(nullptr);
 
     if (!m_display) kdError() << "Can't open display!" << endl;
 

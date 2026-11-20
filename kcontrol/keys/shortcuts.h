@@ -37,7 +37,7 @@ class ShortcutsModule : public TQWidget
 {
 	TQ_OBJECT
  public:
-	ShortcutsModule( TQWidget *parent = 0, const char *name = 0 );
+	ShortcutsModule( TQWidget *parent = nullptr, const char *name = nullptr );
 	~ShortcutsModule();
 
 	void load();

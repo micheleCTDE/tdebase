@@ -285,7 +285,7 @@ void KXKBApp::menuActivated(int id)
     }
     else if (id == KxkbSystemTray::HELP_MENU_ID)
     {
-        invokeHelp(0, "kxkb");
+        invokeHelp(nullptr, "kxkb");
     }
     else
     {

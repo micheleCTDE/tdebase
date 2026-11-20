@@ -72,7 +72,7 @@ joystick::joystick(TQWidget *parent, const char *name, const TQStringList &)
   setAboutData( new TDEAboutData("kcmjoystick", I18N_NOOP("TDE Joystick Control Module"), "1.0",
                                I18N_NOOP("Trinity Control Center Module to test Joysticks"),
                                TDEAboutData::License_GPL, "(c) 2004, Martin Koller",
-                               0, "m.koller@surfeu.at"));
+                               nullptr, "m.koller@surfeu.at"));
 
   setQuickHelp( i18n("<h1>Joystick</h1>"
               "This module helps to check if your joystick is working correctly.<br>"

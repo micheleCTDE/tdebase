@@ -49,7 +49,7 @@ class LogitechMouse : public LogitechMouseBase
     TQ_OBJECT
 
 public:
-    LogitechMouse( struct usb_device *usbDev, int mouseCapabilityFlags, TQWidget* parent = 0, const char* name = 0 );
+    LogitechMouse( struct usb_device *usbDev, int mouseCapabilityFlags, TQWidget* parent = nullptr, const char* name = nullptr );
     ~LogitechMouse();
     void applyChanges();
     void save(TDEConfig *config);

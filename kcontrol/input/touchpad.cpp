@@ -92,11 +92,11 @@ TouchpadConfig::TouchpadConfig(TQWidget *parent, const char *name)
     TDEAboutData* about = new TDEAboutData(
         "tdecm_touchpad",
         I18N_NOOP("Touchpad"),
-        0, 0,
+        nullptr, nullptr,
         TDEAboutData::License_GPL,
         I18N_NOOP("(c) 2024 Mavridis Philippe")
     );
-    about->addAuthor("Mavridis Philippe", 0, 0);
+    about->addAuthor("Mavridis Philippe", nullptr, nullptr);
     setAboutData(about);
 }
 

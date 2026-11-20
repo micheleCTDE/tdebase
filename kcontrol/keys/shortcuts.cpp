@@ -79,8 +79,8 @@ void ShortcutsModule::save()
 	m_pkcSequence->commitChanges();
 	m_pkcApplication->save();
 
-	m_actionsGeneral.writeActions( "Global Shortcuts", 0, true, true );
-	m_actionsSequence.writeActions( "Global Shortcuts", 0, true, true );
+	m_actionsGeneral.writeActions( "Global Shortcuts", nullptr, true, true );
+	m_actionsSequence.writeActions( "Global Shortcuts", nullptr, true, true );
 
 	KIPC::sendMessageAll( KIPC::SettingsChanged, TDEApplication::SETTINGS_SHORTCUTS );
 }
@@ -320,9 +320,9 @@ void ShortcutsModule::slotSelectScheme( int )
 
 	if( sFilename == "cur" ) {
 		// TODO: remove nulls params
-		m_pkcGeneral->syncToConfig( "Global Shortcuts", 0, true );
-		m_pkcSequence->syncToConfig( "Global Shortcuts", 0, true );
-		m_pkcApplication->syncToConfig( "Shortcuts", 0, false );
+		m_pkcGeneral->syncToConfig( "Global Shortcuts", nullptr, true );
+		m_pkcSequence->syncToConfig( "Global Shortcuts", nullptr, true );
+		m_pkcApplication->syncToConfig( "Shortcuts", nullptr, false );
 	} else {
 		TDESimpleConfig config( sFilename );
 		config.setGroup( "Settings" );
@@ -393,7 +393,7 @@ void ShortcutsModule::slotSaveSchemeAs()
 				if( sName.lower() == (m_pcbSchemes->text(i)).lower() ) {
 					iScheme = i;
 
-					int result = KMessageBox::warningContinueCancel( 0,
+					int result = KMessageBox::warningContinueCancel( nullptr,
 					i18n("A key scheme with the name '%1' already exists;\n"
 						"do you want to overwrite it?\n").arg(sName),
 					i18n("Save Key Scheme"),

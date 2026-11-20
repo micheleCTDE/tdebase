@@ -81,7 +81,7 @@ static TQString defaultThemeDescription( const TQString& theme )
 }
 
 ThemePage::ThemePage( TQWidget* parent, const char* name )
-	: TQWidget( parent, name ), selectedTheme( NULL ), currentTheme( NULL )
+	: TQWidget( parent, name ), selectedTheme( nullptr ), currentTheme( nullptr )
 {
 	TQBoxLayout *layout = new TQVBoxLayout( this );
 	layout->setAutoAdd( true );

@@ -209,7 +209,7 @@ extern "C"
             TDEGlobal::config()->deleteGroup( "Global Shortcuts", true, true );
 
 	    kdDebug(125) << "KeyModule::init() - Write Config Bindings\n";
-	    keys->writeActions( "Global Shortcuts", 0, true, true );
+	    keys->writeActions( "Global Shortcuts", nullptr, true, true );
             group.writeEntry( "Defaults timestamp", __DATE__ __TIME__, true, true );
         }
 	delete keys;

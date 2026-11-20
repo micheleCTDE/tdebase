@@ -39,7 +39,7 @@ bool KHotKeys::init()
 {
     khotkeys_inited = true;
     KLibrary* lib = KLibLoader::self()->library( "kcm_khotkeys.la" );
-    if( lib == NULL ) return false;
+    if( !lib ) return false;
 
     khotkeys_init_2 = ( void (*)(void)) ( lib->symbol( "khotkeys_init" ));
     khotkeys_cleanup_2 = ( void (*)(void)) ( lib->symbol( "khotkeys_cleanup" ));

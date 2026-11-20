@@ -20,7 +20,7 @@ XkbRules::XkbRules(bool layoutsOnly):
 {
 	X11_DIR = X11Helper::findX11Dir();
 
-   	if( X11_DIR == NULL ) {
+	if( !X11_DIR ) {
         kdError() << "Cannot find X11 directory!" << endl;
 //        throw Exception();
 		return;
@@ -42,7 +42,7 @@ void XkbRules::loadRules(TQString file, bool layoutsOnly)
 {
 	RulesInfo* rules = X11Helper::loadRules(file, layoutsOnly);
 
-	if (rules == NULL) {
+	if (!rules) {
 		kdDebug() << "Unable to load rules" << endl;
 		return;
 	}

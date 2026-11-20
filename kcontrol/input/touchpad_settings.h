@@ -37,7 +37,7 @@
 #define SET_PROP(property, type) \
   DEL(prop) \
   prop = new XIProperty(m_touchpad.id, property); \
-  if (prop->type == nullptr) \
+  if (!prop->type) \
   { \
      kdWarning() << "Failed to set property " << property << endl; \
      ++fail; \

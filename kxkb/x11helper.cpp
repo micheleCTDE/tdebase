@@ -84,7 +84,7 @@ X11Helper::findX11Dir()
 {
 	for(int ii=0; ii<X11_DIR_COUNT; ii++) {
 		const char* xDir = X11DirList[ii];
-		if( xDir != NULL && TQDir(TQString(xDir) + "xkb").exists() ) {
+		if( xDir && TQDir(TQString(xDir) + "xkb").exists() ) {
 //			for(int jj=0; jj<X11_RULES_COUNT; jj++) {
 //				
 //			}
@@ -95,7 +95,7 @@ X11Helper::findX11Dir()
 //	    return;
 //	  }
 	}
-	return NULL;	
+	return nullptr;
 }
 
 const TQString
@@ -103,9 +103,9 @@ X11Helper::findXkbRulesFile(TQString x11Dir, Display *dpy)
 {
 	TQString rulesFile;
 	XkbRF_VarDefsRec vd;
-	char *tmp = NULL;
+	char *tmp = nullptr;
 
-	if (XkbRF_GetNamesProp(dpy, &tmp, &vd) && tmp != NULL ) {
+	if (XkbRF_GetNamesProp(dpy, &tmp, &vd) && tmp ) {
 // 			kdDebug() << "namesprop " << tmp  << endl;
 	  	rulesFile = x11Dir + TQString("xkb/rules/%1").arg(tmp);
 // 			kdDebug() << "rulesF " << rulesFile  << endl;
@@ -130,9 +130,9 @@ RulesInfo*
 X11Helper::loadRules(const TQString& file, bool layoutsOnly) {
 	XkbRF_RulesPtr xkbRules = XkbRF_Load(TQFile::encodeName(file).data(), "", true, true);
 
-	if (xkbRules == NULL) {
+	if (!xkbRules) {
 // throw Exception
-		return NULL;
+		return nullptr;
 	}
 
 	RulesInfo* rulesInfo = new RulesInfo();
@@ -164,11 +164,11 @@ X11Helper::loadRules(const TQString& file, bool layoutsOnly) {
       TQDomDocument xmlrules("xkbrules");
       TQFile xmlfile(file + ".xml");
       if (!xmlfile.open(IO_ReadOnly)) {
-          return NULL;
+          return nullptr;
       }
       if (!xmlrules.setContent(&xmlfile)) {
           xmlfile.close();
-          return NULL;
+          return nullptr;
       }
       xmlfile.close();
 

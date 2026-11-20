@@ -64,11 +64,11 @@ const TQPixmap& LayoutIconManager::find(const TQString& code_, int pixmapStyle, 
 	if (m_showLabel && !m_showFlag)
 		m_fitToBox = true;
 
-	TQPixmap* pm = NULL;
+	TQPixmap* pm = nullptr;
 
 	if( code_ == ERROR_CODE ) {
 		pm = m_pixmapCache[ERROR_CODE];
-		if( pm == NULL ) {
+		if( !pm ) {
 			pm = createErrorPixmap();
 			m_pixmapCache.insert(ERROR_CODE, pm);
 		}

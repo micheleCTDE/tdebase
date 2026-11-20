@@ -63,7 +63,7 @@ class AppTreeView : public TDEListView
     friend class AppTreeItem;
     TQ_OBJECT
 public:
-    AppTreeView(TQWidget *parent=0, const char *name=0);
+    AppTreeView(TQWidget *parent=nullptr, const char *name=nullptr);
     ~AppTreeView();
     void fill();
 

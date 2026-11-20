@@ -93,7 +93,7 @@ class VisualBell : public TQWidget
 public:
 
   VisualBell(int pause) 
-    : TQWidget(0, 0, WX11BypassWM), _pause(pause)
+    : TQWidget(nullptr, nullptr, WX11BypassWM), _pause(pause)
     {};
 
   

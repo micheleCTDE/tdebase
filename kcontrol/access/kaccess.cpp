@@ -93,7 +93,7 @@ static ModifierKey modifierKeys[] = {
 
 KAccessApp::KAccessApp(bool allowStyles, bool GUIenabled)
   : TDEUniqueApplication(allowStyles, GUIenabled), _artsBellBlocked(false),
-                                                 overlay(0), wm(0, TWinModule::INFO_DESKTOP)
+                                                 overlay(nullptr), wm(nullptr, TWinModule::INFO_DESKTOP)
 {
   _activeWindow = wm.activeWindow();
   connect(&wm, TQ_SIGNAL(activeWindowChanged(WId)), this, TQ_SLOT(activeWindowChanged(WId)));
@@ -103,7 +103,7 @@ KAccessApp::KAccessApp(bool allowStyles, bool GUIenabled)
 
   features = 0;
   requestedFeatures = 0;
-  dialog = 0;
+  dialog = nullptr;
 
   initMasks();
   XkbStateRec state_return;
@@ -276,7 +276,7 @@ void KAccessApp::readSettings()
     xkb->ctrls->enabled_ctrls &= ~XkbMouseKeysMask;
 
    features = xkb->ctrls->enabled_ctrls & (XkbSlowKeysMask | XkbBounceKeysMask | XkbStickyKeysMask | XkbMouseKeysMask);
-   if (dialog == 0)
+   if (!dialog)
       requestedFeatures = features;
   // set state
   XkbSetControls(tqt_xdisplay(), XkbControlsEnabledMask | XkbMouseKeysAccelMask | XkbStickyKeysMask | XkbSlowKeysMask | XkbBounceKeysMask | XkbAccessXKeysMask | XkbAccessXTimeoutMask, xkb);
@@ -300,7 +300,7 @@ void KAccessApp::readSettings()
   }
 
   delete overlay;
-  overlay = 0;
+  overlay = nullptr;
 }
 
 static int maskToBit (int mask) {
@@ -557,12 +557,12 @@ TQString mouseKeysShortcut (Display *display) {
 }
 
 void KAccessApp::createDialogContents() {
-   if (dialog == 0) {
+   if (!dialog) {
       dialog = new KDialogBase(
             i18n("Warning"),
             KDialogBase::Yes | KDialogBase::No,
             KDialogBase::Yes, KDialogBase::Close,
-            0, "AccessXWarning", true, true,
+            nullptr, "AccessXWarning", true, true,
             KStdGuiItem::cont(), KStdGuiItem::cancel());
 
       TQVBox *topcontents = new TQVBox (dialog);
@@ -574,7 +574,7 @@ void KAccessApp::createDialogContents() {
       lay->setSpacing(KDialog::spacingHint());
 
       TQLabel *label1 = new TQLabel( contents);
-      TQPixmap pixmap = tdeApp->iconLoader()->loadIcon("messagebox_warning", TDEIcon::NoGroup, TDEIcon::SizeMedium, TDEIcon::DefaultState, 0, true);
+      TQPixmap pixmap = tdeApp->iconLoader()->loadIcon("messagebox_warning", TDEIcon::NoGroup, TDEIcon::SizeMedium, TDEIcon::DefaultState, nullptr, true);
       if (pixmap.isNull())
          pixmap = TQMessageBox::standardIcon(TQMessageBox::Warning);
       label1->setPixmap(pixmap);
@@ -819,9 +819,9 @@ void KAccessApp::applyChanges() {
 }
 
 void KAccessApp::yesClicked() {
-   if (dialog != 0)
+   if (dialog)
       dialog->deleteLater();
-   dialog = 0;
+   dialog = nullptr;
 
    TDEConfig *config = TDEGlobal::config();
    config->setGroup("Keyboard");
@@ -849,9 +849,9 @@ void KAccessApp::yesClicked() {
 }
 
 void KAccessApp::noClicked() {
-   if (dialog != 0)
+   if (dialog)
       dialog->deleteLater();
-   dialog = 0;
+   dialog = nullptr;
    requestedFeatures = features;
 
    TDEConfig *config = TDEGlobal::config();
@@ -878,9 +878,9 @@ void KAccessApp::noClicked() {
 }
 
 void KAccessApp::dialogClosed() {
-   if (dialog != 0)
+   if (dialog)
       dialog->deleteLater();
-   dialog = 0;
+   dialog = nullptr;
 
    requestedFeatures = features;
 }

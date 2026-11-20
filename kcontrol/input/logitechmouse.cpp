@@ -53,7 +53,7 @@ LogitechMouse::LogitechMouse( struct usb_device *usbDev, int mouseCapabilityFlag
 
     m_usbDeviceHandle = usb_open( usbDev );
 
-    if ( 0 == m_usbDeviceHandle ) {
+    if ( !m_usbDeviceHandle ) {
         kdWarning() << "Error opening usbfs file: " << usb_strerror() << endl;
         return;
     }
@@ -115,7 +115,7 @@ LogitechMouse::LogitechMouse( struct usb_device *usbDev, int mouseCapabilityFlag
 
 LogitechMouse::~LogitechMouse()
 {
-    if (m_usbDeviceHandle != 0) {
+    if (m_usbDeviceHandle) {
         usb_close( m_usbDeviceHandle );
     }
 }
@@ -132,7 +132,7 @@ void LogitechMouse::updateCordlessStatus()
 {
     TQByteArray status(8);
 
-    int result = (m_usbDeviceHandle != 0
+    int result = (m_usbDeviceHandle
                   ? usb_control_msg(  m_usbDeviceHandle,
                                     USB_TYPE_VENDOR | USB_ENDPOINT_IN,0x09,
                                     (0x0003 | m_useSecondChannel),
@@ -255,7 +255,7 @@ void LogitechMouse::updateResolution()
 {
     char resolution;
 
-    int result = (m_usbDeviceHandle != 0
+    int result = (m_usbDeviceHandle
                   ? usb_control_msg( m_usbDeviceHandle,
                                    USB_TYPE_VENDOR | USB_ENDPOINT_IN,
                                    0x01,
@@ -277,13 +277,13 @@ void LogitechMouse::updateResolution()
 
 void LogitechMouse::setLogitechTo800()
 {
-    int result = (m_usbDeviceHandle != 0
+    int result = (m_usbDeviceHandle
                   ? usb_control_msg( m_usbDeviceHandle,
                                   USB_TYPE_VENDOR,
                                   0x02,
                                   0x000E,
                                   4,
-                                  NULL,
+                                  nullptr,
                                   0x0000,
                                   100)
                   : -1);
@@ -294,13 +294,13 @@ void LogitechMouse::setLogitechTo800()
 
 void LogitechMouse::setLogitechTo400()
 {
-    int result = (m_usbDeviceHandle != 0
+    int result = (m_usbDeviceHandle
                   ? usb_control_msg( m_usbDeviceHandle,
                                   USB_TYPE_VENDOR,
                                   0x02,
                                   0x000E,
                                   3,
-                                  NULL,
+                                  nullptr,
                                   0x0000,
                                   100)
                   : -1);
@@ -327,13 +327,13 @@ bool LogitechMouse::isDualChannelCapable()
 
 void LogitechMouse::setChannel1()
 {
-    int result = (m_usbDeviceHandle != 0
+    int result = (m_usbDeviceHandle
                   ? usb_control_msg( m_usbDeviceHandle,
                                    USB_TYPE_VENDOR,
                                    0x02,
                                    (0x0008 | m_useSecondChannel),
                                    (0x0000 | m_useSecondChannel),
-                                   NULL,
+                                   nullptr,
                                    0x0000,
                                    1000)
                   : -1);
@@ -346,13 +346,13 @@ void LogitechMouse::setChannel1()
 
 void LogitechMouse::setChannel2()
 {
-    int result = (m_usbDeviceHandle != 0
+    int result = (m_usbDeviceHandle
                   ? usb_control_msg( m_usbDeviceHandle,
                                    USB_TYPE_VENDOR,
                                    0x02,
                                    (0x0008 | m_useSecondChannel),
                                    (0x0001 | m_useSecondChannel),
-                                   NULL,
+                                   nullptr,
                                    0x0000,
                                    1000)
                   : -1);

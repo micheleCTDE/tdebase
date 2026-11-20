@@ -124,7 +124,7 @@ void AppTreeView::fill()
 {
     TQApplication::setOverrideCursor(TQt::WaitCursor);
     clear();
-    fillBranch(TQString::null, 0);
+    fillBranch(TQString::null, nullptr);
     TQApplication::restoreOverrideCursor();
 }
 
@@ -143,7 +143,7 @@ void AppTreeView::fillBranch(const TQString& rPath, AppTreeItem *parent)
 
     KServiceGroup::List list = root->entries(true);
 
-    TQListViewItem *after = 0;
+    TQListViewItem *after = nullptr;
 
     for(KServiceGroup::List::ConstIterator it = list.begin();
         it != list.end(); ++it) 
@@ -160,7 +160,7 @@ void AppTreeView::fillBranch(const TQString& rPath, AppTreeItem *parent)
             groupCaption.replace("&", "&&");
 
             AppTreeItem *item;
-            if (parent == 0)
+            if (!parent)
                 item = new AppTreeItem(this,  after, TQString::null);
             else
                 item = new AppTreeItem(parent, after, TQString::null);
@@ -181,7 +181,7 @@ void AppTreeView::fillBranch(const TQString& rPath, AppTreeItem *parent)
             serviceCaption.replace("&", "&&");
 
             AppTreeItem* item;
-            if (parent == 0)
+            if (!parent)
                 item = new AppTreeItem(this, after, s->storageId());
             else
                 item = new AppTreeItem(parent, after, s->storageId());

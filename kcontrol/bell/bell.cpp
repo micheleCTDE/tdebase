@@ -134,13 +134,13 @@ KBellConfig::KBellConfig(TQWidget *parent, const char *name):
   
   TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcmbell"), I18N_NOOP("TDE Bell Control Module"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   I18N_NOOP("(c) 1997 - 2001 Christian Czezatke, Matthias Elter"));
 
   about->addAuthor("Christian Czezatke", I18N_NOOP("Original author"), "e9025461@student.tuwien.ac.at");
-  about->addAuthor("Bernd Wuebben", 0, "wuebben@kde.org");
+  about->addAuthor("Bernd Wuebben", nullptr, "wuebben@kde.org");
   about->addAuthor("Matthias Elter", I18N_NOOP("Current maintainer"), "elter@kde.org");
-  about->addAuthor("Carsten Pfeiffer", 0, "pfeiffer@kde.org");
+  about->addAuthor("Carsten Pfeiffer", nullptr, "pfeiffer@kde.org");
   setAboutData(about);
 
   load();

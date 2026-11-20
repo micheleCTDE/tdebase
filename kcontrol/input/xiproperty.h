@@ -37,7 +37,7 @@ class XIProperty
           type(0),
           format(0),
           num_items(0),
-          data(0),
+          data(nullptr),
           b(nullptr),
           i(nullptr),
           f(nullptr)
@@ -48,7 +48,7 @@ class XIProperty
           type(0),
           format(0),
           num_items(0),
-          data(0),
+          data(nullptr),
           b(nullptr),
           i(nullptr),
           f(nullptr)

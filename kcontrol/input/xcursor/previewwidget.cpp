@@ -201,17 +201,17 @@ Picture PreviewCursor::createPicture( const XcursorImage* image ) const
 	ximage.red_mask         = 0x00ff0000;
 	ximage.green_mask       = 0x0000ff00;
 	ximage.blue_mask        = 0x000000ff;
-	ximage.obdata           = 0;
+	ximage.obdata           = nullptr;
 
 	XInitImage( &ximage );
 
 	Pixmap pix = XCreatePixmap( dpy, DefaultRootWindow(dpy), ximage.width, ximage.height, 32 );
-	GC gc = XCreateGC( dpy, pix, 0, NULL );
+	GC gc = XCreateGC( dpy, pix, 0, nullptr );
 	XPutImage( dpy, pix, gc, &ximage, 0, 0, 0, 0, ximage.width, ximage.height );
 	XFreeGC( dpy, gc );
 
 	XRenderPictFormat *fmt = XRenderFindStandardFormat( dpy, PictStandardARGB32 );
-	Picture pict = XRenderCreatePicture( dpy, pix, fmt, 0, NULL );
+	Picture pict = XRenderCreatePicture( dpy, pix, fmt, 0, nullptr );
 	XFreePixmap( dpy, pix );
 
 	return pict;
@@ -316,7 +316,7 @@ void PreviewWidget::paintEvent( TQPaintEvent * )
 
 	if ( !tqt_has_xft || !tqt_use_xrender ) {
 		XRenderPictFormat *fmt = XRenderFindVisualFormat( x11Display(), (Visual*)buffer.x11Visual() );
-		dest = XRenderCreatePicture( x11Display(), buffer.handle(), fmt, 0, NULL );
+		dest = XRenderCreatePicture( x11Display(), buffer.handle(), fmt, 0, nullptr );
 	} else
 		dest = buffer.x11RenderHandle();
 

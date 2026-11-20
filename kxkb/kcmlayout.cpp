@@ -104,7 +104,7 @@ static TQListViewItem* copyLVI(const TQListViewItem* src, TQListView* parent)
 
 LayoutConfig::LayoutConfig(TQWidget *parent, const char *name)
   : TDECModule(parent, name),
-    m_rules(NULL),
+    m_rules(nullptr),
     m_forceGrpOverwrite(false)
 {
   X11Helper::initializeTranslations();
@@ -224,7 +224,7 @@ void LayoutConfig::load()
 
 void LayoutConfig::initUI(bool modified) {
 	const char* modelName = m_rules->models()[m_kxkbConfig.m_model];
-	if( modelName == NULL )
+	if( !modelName )
 		modelName = DEFAULT_MODEL;
 
 	widget->comboModel->setCurrentText(i18n(modelName));
@@ -264,7 +264,7 @@ void LayoutConfig::initUI(bool modified) {
 	for (TQStringList::ConstIterator hk = commonHotkeys.begin(); hk != commonHotkeys.end(); ++hk ) {
 		const char *hkOpt  = tqstrdup(TQString("grp:" + (*hk)).ascii());
 		const char *hkDesc = allOptions[hkOpt];
-		if (hkDesc != 0) { // the option exists
+		if (hkDesc) { // the option exists
 			widget->comboHotkey->insertItem(XkbRules::trOpt(hkDesc));
 		}
 	}
@@ -465,7 +465,7 @@ void LayoutConfig::save()
 
 	// Save and apply global shortcuts
 	m_keyChooser->commitChanges();
-	keys->writeSettings(0, true);
+	keys->writeSettings(nullptr, true);
 
 	// Get current layout from Kxkb
 	if (!tdeApp->dcopClient()->isAttached())
@@ -536,7 +536,7 @@ void LayoutConfig::updateStickyLimit()
 void LayoutConfig::add()
 {
     TQListViewItem* sel = widget->listLayoutsSrc->selectedItem();
-    if( sel == 0 )
+    if( !sel )
 		return;
 
     // Create a copy of the sel widget, as one might add the same layout more
@@ -557,9 +557,9 @@ void LayoutConfig::add()
 void LayoutConfig::remove()
 {
     TQListViewItem* sel = widget->listLayoutsDst->selectedItem();
-    TQListViewItem* newSel = 0;
+    TQListViewItem* newSel = nullptr;
 
-    if( sel == 0 )
+    if( !sel )
         return;
 
     if( sel->itemBelow() )
@@ -580,10 +580,10 @@ void LayoutConfig::remove()
 void LayoutConfig::moveUp()
 {
     TQListViewItem* sel = widget->listLayoutsDst->selectedItem();
-    if( sel == 0 || sel->itemAbove() == 0 )
+    if( !sel || !sel->itemAbove() )
 		return;
 
-    if( sel->itemAbove()->itemAbove() == 0 ) {
+    if( !sel->itemAbove()->itemAbove() ) {
 		widget->listLayoutsDst->takeItem(sel);
 		widget->listLayoutsDst->insertItem(sel);
 		widget->listLayoutsDst->setSelected(sel, true);
@@ -595,7 +595,7 @@ void LayoutConfig::moveUp()
 void LayoutConfig::moveDown()
 {
     TQListViewItem* sel = widget->listLayoutsDst->selectedItem();
-    if( sel == 0 || sel->itemBelow() == 0 )
+    if( !sel || !sel->itemBelow() )
 	return;
 
     sel->moveItem(sel->itemBelow());
@@ -604,7 +604,7 @@ void LayoutConfig::moveDown()
 void LayoutConfig::variantChanged()
 {
 	TQListViewItem* selLayout = widget->listLayoutsDst->selectedItem();
-	if( selLayout == NULL ) {
+	if( !selLayout ) {
 		widget->comboVariant->clear();
 		widget->comboVariant->setEnabled(false);
 		return;
@@ -628,7 +628,7 @@ LayoutUnit LayoutConfig::getLayoutUnitKey(TQListViewItem *sel)
 void LayoutConfig::displayNameChanged(const TQString& newDisplayName)
 {
 	TQListViewItem* selLayout = widget->listLayoutsDst->selectedItem();
-	if( selLayout == NULL )
+	if( !selLayout )
 		return;
 
 	const LayoutUnit layoutUnitKey = getLayoutUnitKey( selLayout );
@@ -656,9 +656,9 @@ void LayoutConfig::updateIndicator(TQListViewItem* selLayout)
 void LayoutConfig::layoutSelChanged(TQListViewItem *sel)
 {
     widget->comboVariant->clear();
-    widget->comboVariant->setEnabled( sel != NULL );
+    widget->comboVariant->setEnabled( sel != nullptr );
 
-    if( sel == NULL ) {
+    if( !sel ) {
         updateLayoutCommand();
         return;
     }
@@ -675,7 +675,7 @@ void LayoutConfig::layoutSelChanged(TQListViewItem *sel)
 		widget->comboVariant->insertStringList(vars);
 
 		TQString variant = sel->text(LAYOUT_COLUMN_VARIANT);
-		if( variant != NULL && variant.isEmpty() == false ) {
+		if( !variant.isEmpty() ) {
 			widget->comboVariant->setCurrentText(variant);
 		}
 		else {
@@ -741,9 +741,9 @@ TQWidget* LayoutConfig::makeOptionsTab()
     if (pos >= 0)
     {
       OptionListItem *parent = m_optionGroups[key.left(pos)];
-      if (parent == NULL ) { // All unparanted options go into "custom" group
+      if (!parent ) { // All unparanted options go into "custom" group
         parent = m_optionGroups["custom"];
-        if (parent == NULL ) {
+        if (!parent ) {
           parent = new OptionListItem(listView, XkbRules::trOpt( I18N_NOOP("Miscellaneous options") ),
               TQCheckListItem::CheckBoxController, "custom");
         }
@@ -842,7 +842,7 @@ void LayoutConfig::updateLayoutCommand()
     selDisplayName = m_kxkbConfig.getDefaultDisplayName(LayoutUnit(selLayoutCode, selLayoutVariant), single);
   }
 
-  widget->editDisplayName->setEnabled( sel != NULL );
+  widget->editDisplayName->setEnabled( sel != nullptr );
   widget->editDisplayName->setText(selDisplayName);
 }
 
@@ -876,7 +876,7 @@ void LayoutConfig::resolveConflicts(TQListViewItem *lvi) {
 
     if (current->optionName().startsWith("grp:")) {
         OptionListItem *grpItem = m_optionGroups["grp"];
-        if (grpItem == NULL) {
+        if (!grpItem) {
             kdWarning() << "LayoutConfig: cannot find grp item group" << endl;
             return;
         }
@@ -1006,7 +1006,7 @@ void LayoutConfig::updateHotkeyCombo() {
 
 void LayoutConfig::updateHotkeyCombo(bool initial) {
     OptionListItem *grpItem = m_optionGroups["grp"];
-    if (grpItem == NULL) {
+    if (!grpItem) {
         kdWarning() << "LayoutConfig: cannot find grp item group" << endl;
         return;
     }
@@ -1111,7 +1111,7 @@ void LayoutConfig::hotkeyComboChanged() {
     }
 
     OptionListItem *grpItem = m_optionGroups["grp"];
-    if (grpItem == NULL) {
+    if (!grpItem) {
         kdWarning() << "LayoutConfig: cannot find grp item group" << endl;
         return;
     }

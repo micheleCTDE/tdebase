@@ -20,7 +20,7 @@ class LayoutConfig : public TDECModule
   TQ_OBJECT
 
 public:
-  LayoutConfig(TQWidget *parent = 0L, const char *name = 0L);
+  LayoutConfig(TQWidget *parent = nullptr, const char *name = nullptr);
   virtual ~LayoutConfig();
 
   void initUI(bool modified = false);

@@ -94,7 +94,7 @@ class MouseConfig : public TDECModule
 {
   TQ_OBJECT
 public:
-  MouseConfig(TQWidget *parent=0, const char* name=0);
+  MouseConfig(TQWidget *parent=nullptr, const char* name=nullptr);
   ~MouseConfig();
 
   void save();

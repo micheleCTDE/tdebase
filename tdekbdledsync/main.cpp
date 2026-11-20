@@ -70,7 +70,7 @@ char key_bitmask[(KEY_MAX + 7) / 8];
 int keyboard_fd_num;
 int keyboard_fds[MAX_KEYBOARDS];
 
-Display* display = NULL;
+Display* display = nullptr;
 
 int lockfd = -1;
 char lockFileName[256];
@@ -82,7 +82,7 @@ char lockFileName[256];
 /*  returns 1 iff str ends with suffix  */
 int str_ends_with(const char * str, const char * suffix) {
 
-  if( str == NULL || suffix == NULL )
+  if( !str || !suffix )
     return 0;
 
   size_t str_len = strlen(str);
@@ -193,7 +193,7 @@ unsigned int xkb_mask_modifier(XkbDescPtr xkb, const char *name) {
 	}
 	for( i = 0; i < XkbNumVirtualMods; i++ ) {
 		char* modStr = XGetAtomName( xkb->dpy, xkb->names->vmods[i] );
-		if( modStr == NULL ) {
+		if( !modStr ) {
 			continue;
 		}
 		if( strcmp(name, modStr) == 0 ) {
@@ -222,7 +222,7 @@ unsigned int xkb_capslock_mask() {
 // --------------------------------------------------------------------------------------
 unsigned int xkb_numlock_mask() {
 	XkbDescPtr xkb;
-	if(( xkb = XkbGetKeyboard(display, XkbAllComponentsMask, XkbUseCoreKbd )) != NULL ) {
+	if(( xkb = XkbGetKeyboard(display, XkbAllComponentsMask, XkbUseCoreKbd )) != nullptr ) {
 		unsigned int mask = xkb_mask_modifier( xkb, "NumLock" );
 		XkbFreeKeyboard( xkb, 0, True );
 		return mask;
@@ -237,7 +237,7 @@ unsigned int xkb_numlock_mask() {
 // --------------------------------------------------------------------------------------
 unsigned int xkb_scrolllock_mask() {
 	XkbDescPtr xkb;
-	if(( xkb = XkbGetKeyboard(display, XkbAllComponentsMask, XkbUseCoreKbd )) != NULL ) {
+	if(( xkb = XkbGetKeyboard(display, XkbAllComponentsMask, XkbUseCoreKbd )) != nullptr ) {
 		unsigned int mask = xkb_mask_modifier( xkb, "ScrollLock" );
 		XkbFreeKeyboard( xkb, 0, True );
 		return mask;
@@ -324,10 +324,10 @@ int main() {
 	struct sigaction action;
 	memset(&action, 0, sizeof(struct sigaction));
 	action.sa_handler = handle_sigterm;
-	sigaction(SIGTERM, &action, NULL);
+	sigaction(SIGTERM, &action, nullptr);
 
 	// Open X11 display
-	display = XOpenDisplay(NULL);
+	display = XOpenDisplay(nullptr);
 	if (!display) {
 		printf ("[tdekbdledsync] Unable to open X11 display!\n");
 		return -1;
@@ -356,7 +356,7 @@ int main() {
 	x11_vt_num = get_x_vtnum(display);
 
 	// Open console socket
-	vt_fd = getfd(NULL);
+	vt_fd = getfd(nullptr);
 
 	// Monitor for hotplugged keyboards
 	struct udev *udev;
@@ -374,7 +374,7 @@ int main() {
 
 	// Set up a udev monitor to monitor input devices
 	mon = udev_monitor_new_from_netlink(udev, "udev");
-	udev_monitor_filter_add_match_subsystem_devtype(mon, "input", NULL);
+	udev_monitor_filter_add_match_subsystem_devtype(mon, "input", nullptr);
 	udev_monitor_enable_receiving(mon);
 
 	while (1) {
@@ -455,7 +455,7 @@ int main() {
 				FD_SET(udev_monitor_get_fd(mon), &readfds);
 				tv.tv_sec = 0;
 				tv.tv_usec = 0;
-				int fdcount = select(udev_monitor_get_fd(mon)+1, &readfds, NULL, NULL, &tv);
+				int fdcount = select(udev_monitor_get_fd(mon)+1, &readfds, nullptr, nullptr, &tv);
 				if (fdcount < 0) {
 					if (errno == EINTR) {
 						fprintf(stderr, "[tdekbdledsync] Signal caught in hotplug monitoring process; ignoring\n");

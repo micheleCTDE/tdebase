@@ -12,7 +12,7 @@ class ModifiersModule : public TQWidget
 {
 	TQ_OBJECT
  public:
-	ModifiersModule( TQWidget *parent = 0, const char *name = 0 );
+	ModifiersModule( TQWidget *parent = nullptr, const char *name = nullptr );
 
 	void load( bool useDefaults );
 	void save();

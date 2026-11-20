@@ -64,22 +64,22 @@ NavigatorItem *ScrollKeeperTreeBuilder::build( NavigatorItem *parent,
   connect(&proc,TQ_SIGNAL(readReady(TDEProcIO *)),TQ_SLOT(getContentsList(TDEProcIO *)));
   if (!proc.start(TDEProcess::Block)) {
     kdDebug(1400) << "Could not execute scrollkeeper-get-content-list" << endl;
-    return 0;
+    return nullptr;
   }
 
   if (!TQFile::exists(mContentsList)) {
     kdDebug(1400) << "Scrollkeeper contents file '" << mContentsList
       << "' does not exist." << endl;
-    return 0;
+    return nullptr;
   }
 
   TQDomDocument doc("ScrollKeeperContentsList");
   TQFile f(mContentsList);
   if ( !f.open( IO_ReadOnly ) )
-    return 0;
+    return nullptr;
   if ( !doc.setContent( &f ) ) {
     f.close();
-    return 0;
+    return nullptr;
   }
   f.close();
 
@@ -88,7 +88,7 @@ NavigatorItem *ScrollKeeperTreeBuilder::build( NavigatorItem *parent,
 
   TQDomElement docElem = doc.documentElement();
 
-  NavigatorItem *result = 0;
+  NavigatorItem *result = nullptr;
 
   TQDomNode n = docElem.firstChild();
   while( !n.isNull() ) {
@@ -135,7 +135,7 @@ int ScrollKeeperTreeBuilder::insertSection( NavigatorItem *parent,
         sectItem->updateItem();
       } else if (e.tagName() == "sect") {
         NavigatorItem *created;
-        numDocs += insertSection( sectItem, 0, e, created );
+        numDocs += insertSection( sectItem, nullptr, e, created );
       } else if (e.tagName() == "doc") {
         insertDoc(sectItem,e);
         ++numDocs;
@@ -147,7 +147,7 @@ int ScrollKeeperTreeBuilder::insertSection( NavigatorItem *parent,
   // Remove empty sections
   if (!mShowEmptyDirs && numDocs == 0) {
     delete sectItem;
-    sectItem = 0;
+    sectItem = nullptr;
   }
 
   return numDocs;

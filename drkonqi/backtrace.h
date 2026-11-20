@@ -40,7 +40,7 @@ class BackTrace : public TQObject
 
 public:
   BackTrace(const KrashConfig *krashconf, TQObject *parent,
-            const char *name = 0);
+            const char *name = nullptr);
   ~BackTrace();
 
   void start();

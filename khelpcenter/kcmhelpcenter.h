@@ -107,8 +107,8 @@ class KCMHelpCenter : public KDialogBase, virtual public KCMHelpCenterIface
 {
     TQ_OBJECT
   public:
-    KCMHelpCenter( KHC::SearchEngine *, TQWidget *parent = 0,
-      const char *name = 0 );
+    KCMHelpCenter( KHC::SearchEngine *, TQWidget *parent = nullptr,
+      const char *name = nullptr );
     ~KCMHelpCenter();
     
     void load();

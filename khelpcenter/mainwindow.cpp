@@ -54,8 +54,8 @@ using namespace KHC;
 class LogDialog : public KDialogBase
 {
   public:
-    LogDialog( TQWidget *parent = 0 )
-      : KDialogBase( Plain, i18n("Search Error Log"), Ok, Ok, parent, 0,
+    LogDialog( TQWidget *parent = nullptr )
+      : KDialogBase( Plain, i18n("Search Error Log"), Ok, Ok, parent, nullptr,
                      false )
     {
       TQFrame *topFrame = plainPage();
@@ -85,12 +85,12 @@ class LogDialog : public KDialogBase
 
 
 MainWindow::MainWindow()
-    : TDEMainWindow(0, "MainWindow"), DCOPObject( "KHelpCenterIface" ),
-      mLogDialog( 0 )
+    : TDEMainWindow(nullptr, "MainWindow"), DCOPObject( "KHelpCenterIface" ),
+      mLogDialog( nullptr )
 {
     mSplitter = new TQSplitter( this );
 
-    mDoc = new View( mSplitter, 0, this, 0, TDEHTMLPart::DefaultGUI, actionCollection() );
+    mDoc = new View( mSplitter, nullptr, this, nullptr, TDEHTMLPart::DefaultGUI, actionCollection() );
     connect( mDoc, TQ_SIGNAL( setWindowCaption( const TQString & ) ),
              TQ_SLOT( setCaption( const TQString & ) ) );
     connect( mDoc, TQ_SIGNAL( setStatusBarText( const TQString & ) ),

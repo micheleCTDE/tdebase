@@ -202,8 +202,8 @@ void SearchTraverser::finishTraversal()
 
 SearchEngine::SearchEngine( View *destination )
   : TQObject(),
-    mProc( 0 ), mSearchRunning( false ), mView( destination ),
-    mRootTraverser( 0 )
+    mProc( nullptr ), mSearchRunning( false ), mView( destination ),
+    mRootTraverser( nullptr )
 {
   mLang = TDEGlobal::locale()->language().left( 2 );
 }
@@ -435,7 +435,7 @@ View *SearchEngine::view() const
 void SearchEngine::finishSearch()
 {
   delete mRootTraverser;
-  mRootTraverser = 0;
+  mRootTraverser = nullptr;
 
   emit searchFinished();
 }
@@ -460,7 +460,7 @@ SearchHandler *SearchEngine::handler( const TQString &documentType ) const
   TQMap<TQString,SearchHandler *>::ConstIterator it;
   it = mHandlers.find( documentType );
 
-  if ( it == mHandlers.end() ) return 0;
+  if ( it == mHandlers.end() ) return nullptr;
   else return *it;
 }
 

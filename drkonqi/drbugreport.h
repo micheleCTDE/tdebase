@@ -40,8 +40,8 @@ public:
   /**
    * Constructor.
    */
-  DrKBugReport(TQWidget *parent = 0, bool modal = true,
-               const TDEAboutData *aboutData = 0);
+  DrKBugReport(TQWidget *parent = nullptr, bool modal = true,
+               const TDEAboutData *aboutData = nullptr);
 
 public:
   /**

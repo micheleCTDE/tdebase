@@ -58,7 +58,7 @@
 using namespace KHC;
 
 IndexDirDialog::IndexDirDialog( TQWidget *parent )
-  : KDialogBase( parent, 0, true, i18n("Change Index Folder"), Ok | Cancel )
+  : KDialogBase( parent, nullptr, true, i18n("Change Index Folder"), Ok | Cancel )
 {
   TQFrame *topFrame = makeMainWidget();
 
@@ -225,8 +225,8 @@ KCMHelpCenter::KCMHelpCenter( KHC::SearchEngine *engine, TQWidget *parent,
   : DCOPObject( "kcmhelpcenter" ),
     KDialogBase( parent, name, false, i18n("Build Search Index"),
       Ok | Cancel, Ok, true ),
-    mEngine( engine ), mProgressDialog( 0 ), mCurrentEntry( 0 ), mCmdFile( 0 ),
-    mProcess( 0 ), mIsClosing( false ), mRunAsRoot( false )
+    mEngine( engine ), mProgressDialog( nullptr ), mCurrentEntry( nullptr ), mCmdFile( nullptr ),
+    mProcess( nullptr ), mIsClosing( false ), mRunAsRoot( false )
 {
   TQWidget *widget = makeMainWidget();
 
@@ -343,7 +343,7 @@ void KCMHelpCenter::load()
 void KCMHelpCenter::updateStatus()
 {
   TQListViewItemIterator it( mListView );
-  while ( it.current() != 0 ) {
+  while ( it.current() ) {
     ScopeItem *item = static_cast<ScopeItem *>( it.current() );
     TQString status;
     if ( item->entry()->indexExists( Prefs::indexDirectory() ) ) {
@@ -390,7 +390,7 @@ bool KCMHelpCenter::buildIndex()
   bool hasError = false;
 
   TQListViewItemIterator it( mListView );
-  while ( it.current() != 0 ) {
+  while ( it.current() ) {
     ScopeItem *item = static_cast<ScopeItem *>( it.current() );
     if ( item->isOn() ) {
       DocEntry *entry = item->entry();
@@ -506,7 +506,7 @@ void KCMHelpCenter::slotIndexFinished( TDEProcess *proc )
 {
   kdDebug() << "KCMHelpCenter::slotIndexFinished()" << endl;
 
-  if ( proc == 0 ) {
+  if ( !proc ) {
     kdWarning() << "Process null." << endl;
     return;
   }
@@ -538,7 +538,7 @@ void KCMHelpCenter::slotIndexFinished( TDEProcess *proc )
   deleteProcess();
   deleteCmdFile();
 
-  mCurrentEntry = 0;
+  mCurrentEntry = nullptr;
 
   if ( mProgressDialog ) {
     mProgressDialog->setFinished( true );
@@ -558,13 +558,13 @@ void KCMHelpCenter::slotIndexFinished( TDEProcess *proc )
 void KCMHelpCenter::deleteProcess()
 {
   delete mProcess;
-  mProcess = 0;
+  mProcess = nullptr;
 }
 
 void KCMHelpCenter::deleteCmdFile()
 {
   delete mCmdFile;
-  mCmdFile = 0;
+  mCmdFile = nullptr;
 }
 
 void KCMHelpCenter::slotIndexProgress()
@@ -665,7 +665,7 @@ void KCMHelpCenter::checkSelection()
   int count = 0;
 
   TQListViewItemIterator it( mListView );
-  while ( it.current() != 0 ) {
+  while ( it.current() ) {
     ScopeItem *item = static_cast<ScopeItem *>( it.current() );
     if ( item->isOn() ) {
       ++count;

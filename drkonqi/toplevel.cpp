@@ -64,7 +64,7 @@ Toplevel :: Toplevel(KrashConfig *krashconf, TQWidget *parent, const char *name)
                  i18n("&Debugger"),
                  i18n("&Report Crash")
                  ),
-    m_krashconf(krashconf), m_bugreport(0), m_bugdescription(0)
+    m_krashconf(krashconf), m_bugreport(nullptr), m_bugdescription(nullptr)
 {
   TQHBox *page = addHBoxPage(i18n("&General"));
   page->setSpacing(20);
@@ -136,7 +136,7 @@ void Toplevel :: slotUser1()
   int i = KMessageBox::No;
   if ( m_krashconf->pid() != 0 )
     i = KMessageBox::warningYesNoCancel
-      (0,
+      (nullptr,
        i18n("<p>Do you want to generate a "
             "backtrace? This will help the "
             "developers to figure out what went "
@@ -153,7 +153,7 @@ void Toplevel :: slotUser1()
 
     if (i == KMessageBox::Cancel) return;
 
-  m_bugreport = new DrKBugReport(0, true, m_krashconf->aboutData());
+  m_bugreport = new DrKBugReport(nullptr, true, m_krashconf->aboutData());
 
   if (i == KMessageBox::Yes) {
     TQApplication::setOverrideCursor ( TQt::waitCursor );
@@ -170,7 +170,7 @@ void Toplevel :: slotUser1()
 
   int result = m_bugreport->exec();
   delete m_bugreport;
-  m_bugreport = 0;
+  m_bugreport = nullptr;
   if (result == KDialogBase::Accepted)
      close();
 }
@@ -219,29 +219,29 @@ void Toplevel :: slotBacktraceDone(const TQString &str)
 
   m_bugreport->exec();
   delete m_bugreport;
-  m_bugreport = 0;
+  m_bugreport = nullptr;
 }
 
 void Toplevel :: slotBacktraceSomeError()
 {
   TQApplication::restoreOverrideCursor();
 
-  KMessageBox::sorry(0, i18n("It was not possible to generate a backtrace."),
+  KMessageBox::sorry(nullptr, i18n("It was not possible to generate a backtrace."),
                      i18n("Backtrace Not Possible"));
 
   m_bugreport->exec();
   delete m_bugreport;
-  m_bugreport = 0;
+  m_bugreport = nullptr;
 }
 
 void Toplevel::slotSendReportBacktraceSomeError()
 {
 	TQApplication::restoreOverrideCursor();
 
-	KMessageBox::sorry(0, i18n("It was not possible to generate a backtrace."), i18n("Backtrace Not Possible"));
+	KMessageBox::sorry(nullptr, i18n("It was not possible to generate a backtrace."), i18n("Backtrace Not Possible"));
 
 	delete m_bugdescription;
-	m_bugdescription = 0;
+	m_bugdescription = nullptr;
 
 	enableButton(User3, true);
 }
@@ -251,7 +251,7 @@ void Toplevel::slotSendReportBacktraceDone(const TQString &str)
 	int i = KMessageBox::No;
 	if ( m_krashconf->pid() != 0 ) {
 		i = KMessageBox::warningYesNoCancel
-		(0,
+		(nullptr,
 		i18n("<p>Do you want to include a "
 			"description of what you were doing "
 			"when this application crashed? This "
@@ -268,7 +268,7 @@ void Toplevel::slotSendReportBacktraceDone(const TQString &str)
 		return;
 	}
 
-	m_bugdescription = new BugDescription(0, true, m_krashconf->aboutData());
+	m_bugdescription = new BugDescription(nullptr, true, m_krashconf->aboutData());
 
 	if (i == KMessageBox::Yes) {
 		// Get description
@@ -277,7 +277,7 @@ void Toplevel::slotSendReportBacktraceDone(const TQString &str)
 		// BugDescription
 		if (m_bugdescription->exec() == TQDialog::Rejected) {
 			delete m_bugdescription;
-			m_bugdescription = 0;
+			m_bugdescription = nullptr;
 
 			return;
 		}
@@ -285,7 +285,7 @@ void Toplevel::slotSendReportBacktraceDone(const TQString &str)
 
 	// Get automatic system information
 	TQString autoSystemInformation;
-	KBugReport* kbugreport = new KBugReport(0, true, m_krashconf->aboutData());
+	KBugReport* kbugreport = new KBugReport(nullptr, true, m_krashconf->aboutData());
 	autoSystemInformation += "Application: ";
 	autoSystemInformation += m_krashconf->appName();
 	autoSystemInformation += "\n";
@@ -305,7 +305,7 @@ void Toplevel::slotSendReportBacktraceDone(const TQString &str)
 	autoSystemInformation += TQString("%1").arg(TQDateTime::currentDateTime().toTime_t());
 	autoSystemInformation += "\n";
 	delete kbugreport;
-	kbugreport = 0;
+	kbugreport = nullptr;
 
 	// Generate automatic crash description
 	TQString autoCrashDescription = m_krashconf->errorDescriptionText();
@@ -349,20 +349,20 @@ void Toplevel::slotSendReportBacktraceDone(const TQString &str)
 	i = KMessageBox::Yes;
 	while (i == KMessageBox::Yes) {
 		i = KMessageBox::warningYesNoCancel
-			(0,
+			(nullptr,
 			i18n("<p>The crash report is ready.  Do you want to send it now?</p>\n"),
 			i18n("Ready to Send"),i18n("View Report"),i18n("Send Report"));
 
 		if (i == KMessageBox::Cancel) {
 			delete m_bugdescription;
-			m_bugdescription = 0;
+			m_bugdescription = nullptr;
 			enableButton(User3, true);
 
 			return;
 		}
 
 		if (i == KMessageBox::Yes) {
-			BugDescription fullReport(0, true, NULL);
+			BugDescription fullReport(nullptr, true, nullptr);
 			fullReport.fullReportViewMode(true);
 			fullReport.setText(TQString(m_backtraceSubmissionData.data()));
 			fullReport.showMaximized();
@@ -373,7 +373,7 @@ void Toplevel::slotSendReportBacktraceDone(const TQString &str)
 	postCrashDataToServer(m_backtraceSubmissionData);
 
 	delete m_bugdescription;
-	m_bugdescription = 0;
+	m_bugdescription = nullptr;
 }
 
 int Toplevel::postCrashDataToServer(TQCString data) {
@@ -431,7 +431,7 @@ void Toplevel::postCrashDataToServerResult(TDEIO::Job *job)
 		if (responseString.startsWith("ACK\n")) {
 			responseString = responseString.mid(4);
 			KMessageBox::information
-			(0,
+			(nullptr,
 			i18n("<p>Your crash report has been uploaded!</p><p>You may reference it if desired by its unique ID:<br>%1</p>").arg(responseString),
 			i18n("Report uploaded"));
 			close();
@@ -444,7 +444,7 @@ void Toplevel::postCrashDataToServerResult(TDEIO::Job *job)
 // 			i18n("Upload failure"));
 
 			int i = KMessageBox::warningYesNoCancel
-				(0,
+				(nullptr,
 				i18n("<p>Your crash report failed to upload!</p><p>Please check your network settings and try again.</p><p>The server responded:<br>%1</p>").arg(responseString),
 				i18n("Upload failure"),i18n("Save Report"),i18n("Retry Upload"));
 
@@ -461,7 +461,7 @@ void Toplevel::postCrashDataToServerResult(TDEIO::Job *job)
 	}
 	else {
 		int i = KMessageBox::warningYesNoCancel
-			(0,
+			(nullptr,
 			i18n("<p>Your crash report failed to upload!</p><p>Please check your network settings and try again.</p>"),
 			i18n("Upload failure"),i18n("Save Report"),i18n("Retry Upload"));
 
@@ -492,7 +492,7 @@ int Toplevel::saveOfflineCrashReport(TQCString data)
 
 		if (f.exists()) {
 			if (KMessageBox::Cancel ==
-				KMessageBox::warningContinueCancel( 0,
+				KMessageBox::warningContinueCancel( nullptr,
 				i18n( "A file named \"%1\" already exists. "
 					"Are you sure you want to overwrite it?" ).arg( filename ),
 				i18n( "Overwrite File?" ),

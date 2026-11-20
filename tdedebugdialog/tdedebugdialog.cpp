@@ -46,7 +46,7 @@ TDEDebugDialog::TDEDebugDialog( TQStringList areaList, TQWidget *parent, const c
   setCaption(i18n("Debug Settings"));
 
   TQVBoxLayout *topLayout = new TQVBoxLayout( this, KDialog::marginHint(), KDialog::spacingHint() );
-  if( topLayout == 0 ) { return; } // can this happen ?
+  if( !topLayout ) { return; } // can this happen ?
 
   TQLabel * tmpLabel = new TQLabel( i18n("Debug area:"), this );
   tmpLabel->setFixedHeight( fontMetrics().lineSpacing() );
@@ -59,7 +59,7 @@ TDEDebugDialog::TDEDebugDialog( TQStringList areaList, TQWidget *parent, const c
   topLayout->addWidget( pDebugAreas );
 
   TQGridLayout *gbox = new TQGridLayout( 2, 2, KDialog::marginHint() );
-  if( gbox == 0 ) { return; }
+  if( !gbox ) { return; }
   topLayout->addLayout( gbox );
 
   TQStringList destList;

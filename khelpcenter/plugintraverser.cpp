@@ -35,17 +35,17 @@ using namespace KHC;
 PluginTraverser::PluginTraverser( Navigator *navigator, TQListView *parent )
   : DocEntryTraverser(),
   mListView( parent ),
-  mParentItem( 0 ),
-  mCurrentItem( 0 ),
+  mParentItem( nullptr ),
+  mCurrentItem( nullptr ),
   mNavigator( navigator )
 {
 }
 
 PluginTraverser::PluginTraverser( Navigator *navigator, NavigatorItem *parent )
   : DocEntryTraverser(),
-  mListView( 0 ),
+  mListView( nullptr ),
   mParentItem( parent ),
-  mCurrentItem( 0 ),
+  mCurrentItem( nullptr ),
   mNavigator( navigator )
 {
 }
@@ -110,5 +110,5 @@ DocEntryTraverser *PluginTraverser::createChild( DocEntry * /*entry*/ )
     return new PluginTraverser( mNavigator, mCurrentItem );
   }
   kdDebug( 1400 ) << "ERROR! mCurrentItem is not set." << endl;
-  return 0;
+  return nullptr;
 }

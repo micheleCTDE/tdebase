@@ -15,7 +15,7 @@ using namespace KHC;
 
 bool DocMetaInfo::mLoaded = false;
 
-DocMetaInfo *DocMetaInfo::mSelf = 0;
+DocMetaInfo *DocMetaInfo::mSelf = nullptr;
 
 DocMetaInfo *DocMetaInfo::self()
 {
@@ -45,13 +45,13 @@ DocMetaInfo::~DocMetaInfo()
 
   mLoaded = false;
 
-  mSelf = 0;
+  mSelf = nullptr;
 }
 
 DocEntry *DocMetaInfo::addDocEntry( const TQString &fileName )
 {
   TQFileInfo fi( fileName );
-  if ( !fi.exists() ) return 0;
+  if ( !fi.exists() ) return nullptr;
   
   TQString extension = fi.extension();
   TQStringList extensions = TQStringList::split( '.', extension );
@@ -61,7 +61,7 @@ DocEntry *DocMetaInfo::addDocEntry( const TQString &fileName )
   }
 
   if ( !lang.isEmpty() && mLanguages.find( lang ) == mLanguages.end() ) {
-    return 0;
+    return nullptr;
   }
 
   DocEntry *entry = new DocEntry();
@@ -83,7 +83,7 @@ DocEntry *DocMetaInfo::addDocEntry( const TQString &fileName )
     return entry;
   } else {
     delete entry;
-    return 0;
+    return nullptr;
   }
 }
 
@@ -153,13 +153,13 @@ DocEntry *DocMetaInfo::scanMetaInfoDir( const TQString &dirName,
                                         DocEntry *parent )
 {
   TQDir dir( dirName );
-  if ( !dir.exists() ) return 0;
+  if ( !dir.exists() ) return nullptr;
 
   const TQFileInfoList *entryList = dir.entryInfoList();
   TQFileInfoListIterator it( *entryList );
   TQFileInfo *fi;
   for( ; ( fi = it.current() ); ++it ) {
-    DocEntry *entry = 0;
+    DocEntry *entry = nullptr;
     if ( fi->isDir() && fi->fileName() != "." && fi->fileName() != ".." ) {
       DocEntry *dirEntry = addDirEntry( TQDir( fi->absFilePath() ), parent );
       entry = scanMetaInfoDir( fi->absFilePath(), dirEntry );
@@ -169,7 +169,7 @@ DocEntry *DocMetaInfo::scanMetaInfoDir( const TQString &dirName,
     }
   }
 
-  return 0;
+  return nullptr;
 }
 
 DocEntry *DocMetaInfo::addDirEntry( const TQDir &dir, DocEntry *parent )
@@ -255,7 +255,7 @@ void DocMetaInfo::endProcess( DocEntry *entry, DocEntryTraverser *traverser )
     startTraverseEntry( entry->nextSibling(), traverser );
   } else {
     DocEntry *parent = entry->parent();
-    DocEntryTraverser *parentTraverser = 0;
+    DocEntryTraverser *parentTraverser = nullptr;
     while ( parent ) {
       parentTraverser = traverser->parentTraverser();
       traverser->deleteTraverser();

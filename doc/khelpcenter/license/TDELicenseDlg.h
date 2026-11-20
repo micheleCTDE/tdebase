@@ -8,7 +8,7 @@ class TDELicenseDlg : public KDialog
   TQ_OBJECT
 
 public:
-  TDELicenseDlg(TQWidget *parent = 0, const char *name = 0);
+  TDELicenseDlg(TQWidget *parent = nullptr, const char *name = nullptr);
 
 protected:
   static TQString readLicenseFile(const TQString &licenseName);

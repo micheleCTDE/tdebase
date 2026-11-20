@@ -191,7 +191,7 @@ void SearchHandler::searchExited( TDEProcess *proc )
 
   TQString result;
   TQString error;
-  DocEntry *entry = 0;
+  DocEntry *entry = nullptr;
 
   TQMap<TDEProcess *, SearchJob *>::ConstIterator it = mProcessJobs.find( proc );
   if ( it != mProcessJobs.end() ) {
@@ -216,7 +216,7 @@ void SearchHandler::searchExited( TDEProcess *proc )
 void SearchHandler::slotJobResult( TDEIO::Job *job )
 {
   TQString result;
-  DocEntry *entry = 0;
+  DocEntry *entry = nullptr;
 
   TQMap<TDEIO::Job *, SearchJob *>::ConstIterator it = mKioJobs.find( job );
   if ( it != mKioJobs.end() ) {

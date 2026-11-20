@@ -41,7 +41,7 @@ class KrashDebugger : public TQWidget
   TQ_OBJECT
 
 public:
-  KrashDebugger(const KrashConfig *krashconf, TQWidget *parent = 0, const char *name = 0);
+  KrashDebugger(const KrashConfig *krashconf, TQWidget *parent = nullptr, const char *name = nullptr);
   ~KrashDebugger();
 
 public slots:

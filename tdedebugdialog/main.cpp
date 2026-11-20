@@ -69,9 +69,9 @@ TQStringList readAreaList()
 
 static TDECmdLineOptions options[] =
 {
-  { "fullmode", I18N_NOOP("Show the fully-fledged dialog instead of the default list dialog"), 0 },
-  { "on <area>", /*I18N_NOOP TODO*/ "Turn area on", 0 },
-  { "off <area>", /*I18N_NOOP TODO*/ "Turn area off", 0 },
+  { "fullmode", I18N_NOOP("Show the fully-fledged dialog instead of the default list dialog"), nullptr },
+  { "on <area>", /*I18N_NOOP TODO*/ "Turn area on", nullptr },
+  { "off <area>", /*I18N_NOOP TODO*/ "Turn area off", nullptr },
   TDECmdLineLastOption
 };
 
@@ -91,10 +91,10 @@ int main(int argc, char ** argv)
   TQStringList areaList ( readAreaList() );
   KAbstractDebugDialog * dialog;
   if (args->isSet("fullmode"))
-      dialog = new TDEDebugDialog(areaList, 0L);
+      dialog = new TDEDebugDialog(areaList, nullptr);
   else
   {
-      TDEListDebugDialog * listdialog = new TDEListDebugDialog(areaList, 0L);
+      TDEListDebugDialog * listdialog = new TDEListDebugDialog(areaList, nullptr);
       if (args->isSet("on"))
       {
           listdialog->activateArea( args->getOption("on"), true );

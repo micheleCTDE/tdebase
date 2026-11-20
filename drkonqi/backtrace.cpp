@@ -57,7 +57,7 @@
 BackTrace::BackTrace(const KrashConfig *krashconf, TQObject *parent,
                      const char *name)
   : TQObject(parent, name),
-    m_krashconf(krashconf), m_temp(NULL), m_temp_cmd(NULL)
+    m_krashconf(krashconf), m_temp(nullptr), m_temp_cmd(nullptr)
 {
   m_proc = new TDEProcess;
 }
@@ -74,7 +74,7 @@ BackTrace::~BackTrace()
   // Do not touch it if we never ran backtrace.
   if (pid)
   {
-    waitpid(pid, NULL, 0);
+    waitpid(pid, nullptr, 0);
     kill(m_krashconf->pid(), SIGCONT);
   }
 
@@ -91,7 +91,7 @@ void BackTrace::start()
 
     if (o && !o->inherits("TQWidget"))
     {
-      o = NULL;
+      o = nullptr;
     }
 
     KMessageBox::error(
@@ -306,10 +306,10 @@ void BackTrace::processBacktrace()
 	// Extract embedded SCM metadata from the crashed application
 	TQString crashedExec = TDEStandardDirs::findExe(m_krashconf->execName());
 	if (crashedExec.startsWith("/")) {
-		libr_file *handle = NULL;
+		libr_file *handle = nullptr;
 		libr_access_t access = LIBR_READ;
 
-		if((handle = libr_open(const_cast<char*>(crashedExec.ascii()), access)) == NULL) {
+		if(!(handle = libr_open(const_cast<char*>(crashedExec.ascii()), access))) {
 			kdWarning() << "failed to open file" << crashedExec << endl;
 		}
 		else {
@@ -337,10 +337,10 @@ void BackTrace::processBacktrace()
 		if (libraryInfoList.count() > 0) {
 			TQString libraryName = libraryInfoList[libraryInfoList.count()-1];
 			if (libraryName.startsWith("/")) {
-				libr_file *handle = NULL;
+				libr_file *handle = nullptr;
 				libr_access_t access = LIBR_READ;
 
-				if((handle = libr_open(const_cast<char*>(libraryName.ascii()), access)) == NULL) {
+				if(!(handle = libr_open(const_cast<char*>(libraryName.ascii()), access))) {
 					kdWarning() << "failed to open file " << libraryName << endl;
 				}
 				else {

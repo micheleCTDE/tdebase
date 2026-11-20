@@ -209,7 +209,7 @@ void Glossary::buildGlossaryTree()
 			EntryItem *entry = new EntryItem(topicSection, term, entryId );
             m_idDict.insert( entryId, entry );
 
-			SectionItem *alphabSection = 0L;
+			SectionItem *alphabSection = nullptr;
 			for ( TQListViewItemIterator it( m_alphabItem ); it.current(); it++ )
 				if ( it.current()->text( 0 ) == term[ 0 ].upper() ) {
 					alphabSection = static_cast<SectionItem *>( it.current() );
@@ -304,11 +304,11 @@ TQString Glossary::entryToHtml( const GlossaryEntry &entry )
 void Glossary::slotSelectGlossEntry( const TQString &id )
 {
     EntryItem *newItem = m_idDict.find( id );
-    if ( newItem == 0 )
+    if ( !newItem )
         return;
 
     EntryItem *curItem = dynamic_cast<EntryItem *>( currentItem() );
-    if ( curItem != 0 ) {
+    if ( curItem ) {
         if ( curItem->id() == id )
             return;
         curItem->parent()->setOpen( false );

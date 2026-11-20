@@ -12,11 +12,11 @@ class ScopeItem : public TQCheckListItem
   public:
     ScopeItem( TQListView *parent, DocEntry *entry )
       : TQCheckListItem( parent, entry->name(), TQCheckListItem::CheckBox ),
-        mEntry( entry ), mObserver( 0 ) {}
+        mEntry( entry ), mObserver( nullptr ) {}
 
     ScopeItem( TQListViewItem *parent, DocEntry *entry )
       : TQCheckListItem( parent, entry->name(), TQCheckListItem::CheckBox ),
-        mEntry( entry ), mObserver( 0 ) {}
+        mEntry( entry ), mObserver( nullptr ) {}
 
     DocEntry *entry()const { return mEntry; }
 

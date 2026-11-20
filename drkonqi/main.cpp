@@ -44,16 +44,16 @@ static const char description[] = I18N_NOOP( "TDE crash handler gives the user f
 
 static const TDECmdLineOptions options[] =
 {
-  {"signal <number>", I18N_NOOP("The signal number that was caught"), 0},
-  {"appname <name>",  I18N_NOOP("Name of the program"), 0},
-  {"apppath <path>",  I18N_NOOP("Path to the executable"), 0},
-  {"appversion <version>", I18N_NOOP("The version of the program"), 0},
-  {"bugaddress <address>", I18N_NOOP("The bug address to use"), 0},
-  {"programname <name>", I18N_NOOP("Translated name of the program"), 0},
-  {"pid <pid>", I18N_NOOP("The PID of the program"), 0},
-  {"startupid <id>", I18N_NOOP("Startup ID of the program"), 0},
-  {"tdeinit", I18N_NOOP("The program was started by tdeinit"), 0},
-  {"safer", I18N_NOOP("Disable arbitrary disk access"), 0},
+  {"signal <number>", I18N_NOOP("The signal number that was caught"), nullptr},
+  {"appname <name>",  I18N_NOOP("Name of the program"), nullptr},
+  {"apppath <path>",  I18N_NOOP("Path to the executable"), nullptr},
+  {"appversion <version>", I18N_NOOP("The version of the program"), nullptr},
+  {"bugaddress <address>", I18N_NOOP("The bug address to use"), nullptr},
+  {"programname <name>", I18N_NOOP("Translated name of the program"), nullptr},
+  {"pid <pid>", I18N_NOOP("The PID of the program"), nullptr},
+  {"startupid <id>", I18N_NOOP("Startup ID of the program"), nullptr},
+  {"tdeinit", I18N_NOOP("The program was started by tdeinit"), nullptr},
+  {"safer", I18N_NOOP("Disable arbitrary disk access"), nullptr},
   TDECmdLineLastOption
 };
 
@@ -74,8 +74,8 @@ int main( int argc, char* argv[] )
                         description,
                         TDEAboutData::License_BSD,
                         "(C) 2012, The Trinity Desktop Project");
-  aboutData.addAuthor("Timothy Pearson", 0, "kb9vqf@pearsoncomputing.net");
-  aboutData.addAuthor("Hans Petter Bieker", 0, "bieker@kde.org");
+  aboutData.addAuthor("Timothy Pearson", nullptr, "kb9vqf@pearsoncomputing.net");
+  aboutData.addAuthor("Hans Petter Bieker", nullptr, "bieker@kde.org");
 
   TDECmdLineArgs::init(argc, argv, &aboutData);
   TDECmdLineArgs::addCmdLineOptions( options );

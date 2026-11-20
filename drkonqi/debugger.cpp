@@ -48,7 +48,7 @@
 KrashDebugger :: KrashDebugger (const KrashConfig *krashconf, TQWidget *parent, const char *name)
   : TQWidget( parent, name ),
     m_krashconf(krashconf),
-    m_proctrace(0)
+    m_proctrace(nullptr)
 {
   TQVBoxLayout *vbox = new TQVBoxLayout( this, 0, KDialog::marginHint() );
   vbox->setAutoAdd(true);
@@ -119,7 +119,7 @@ void KrashDebugger :: slotSave()
       
       if (f.exists()) {
         if (KMessageBox::Cancel == 
-            KMessageBox::warningContinueCancel( 0,
+            KMessageBox::warningContinueCancel( nullptr,
               i18n( "A file named \"%1\" already exists. "
                     "Are you sure you want to overwrite it?" ).arg( filename ),
               i18n( "Overwrite File?" ),

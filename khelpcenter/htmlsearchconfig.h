@@ -32,7 +32,7 @@ class HtmlSearchConfig : public TQWidget
 {
     TQ_OBJECT
   public:
-    HtmlSearchConfig(TQWidget *parent = 0L, const char *name = 0L);
+    HtmlSearchConfig(TQWidget *parent = nullptr, const char *name = nullptr);
     virtual ~HtmlSearchConfig();
 
     void load( TDEConfig * );

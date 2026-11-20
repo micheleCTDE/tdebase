@@ -9,7 +9,7 @@ class DocMetaInfo;
 class DocEntryTraverser
 {
   public:
-    DocEntryTraverser() : mNotifyee( 0 ), mParent( 0 ), mParentEntry( 0 ) {}
+    DocEntryTraverser() : mNotifyee( nullptr ), mParent( nullptr ), mParentEntry( nullptr ) {}
     virtual ~DocEntryTraverser() {}
     
     void setNotifyee( DocMetaInfo * );

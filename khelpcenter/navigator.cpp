@@ -77,7 +77,7 @@
 using namespace KHC;
 
 Navigator::Navigator( View *view, TQWidget *parent, const char *name )
-   : TQWidget( parent, name ), mIndexDialog( 0 ),
+   : TQWidget( parent, name ), mIndexDialog( nullptr ),
      mView( view ), mSelected( false )
 {
     TDEConfig *config = tdeApp->config();
@@ -240,7 +240,7 @@ void Navigator::insertIOSlaveDocs( const TQString &name, NavigatorItem *topItem 
   TQStringList list = KProtocolInfo::protocols();
   list.sort();
 
-  NavigatorItem *prevItem = 0;
+  NavigatorItem *prevItem = nullptr;
   for ( TQStringList::ConstIterator it = list.begin(); it != list.end(); ++it )
   {
     TQString docPath = KProtocolInfo::docPath(*it);
@@ -427,7 +427,7 @@ void Navigator::openInternalUrl( const KURL &url )
 {
   if ( url.url() == "khelpcenter:home" ) {
     clearSelection();
-    showOverview( 0, url );
+    showOverview( nullptr, url );
     return;
   }
 

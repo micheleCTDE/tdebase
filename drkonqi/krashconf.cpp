@@ -77,7 +77,7 @@ void KrashConfig :: readConfig()
   m_aboutData = new TDEAboutData(args->getOption("appname"),
                                progname,
                                args->getOption("appversion"),
-                               0, 0, 0, 0, 0,
+                               nullptr, 0, nullptr, nullptr, nullptr,
                                args->getOption("bugaddress"));
 
   TQCString startup_id( args->getOption( "startupid" ));

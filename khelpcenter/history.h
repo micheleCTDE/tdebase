@@ -41,7 +41,7 @@ class History : public TQObject
     friend class foo; // to make gcc shut up
     struct Entry
     {
-      Entry() : view( 0 ), search( false ) {}
+      Entry() : view( nullptr ), search( false ) {}
 
       View *view;
       KURL url;

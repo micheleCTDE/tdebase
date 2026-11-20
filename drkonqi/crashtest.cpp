@@ -25,7 +25,7 @@ void WorkerObject::run()
 
 static TDECmdLineOptions options[] =
 {
-  { "+crash|malloc|div0|assert", "Type of crash.", 0 },
+  { "+crash|malloc|div0|assert", "Type of crash.", nullptr },
   TDECmdLineLastOption
 };
 
@@ -33,7 +33,7 @@ enum CrashType { Crash, Malloc, Div0, Assert };
 
 void do_crash()
 {
-  TDECmdLineArgs *args = 0;
+  TDECmdLineArgs *args = nullptr;
   TQCString type = args->arg(0);
   printf("result = %s\n", type.data());
 }

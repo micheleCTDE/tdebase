@@ -56,7 +56,7 @@ class Navigator : public TQWidget
 {
     TQ_OBJECT
   public:
-    Navigator(View *, TQWidget *parent=0, const char *name=0);
+    Navigator(View *, TQWidget *parent=nullptr, const char *name=nullptr);
     virtual ~Navigator();
 
     KURL homeURL();

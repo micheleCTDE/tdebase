@@ -184,7 +184,7 @@ void TOC::fillTree()
 	if ( !doc.setContent( &f ) )
 		return;
 	
-	TOCChapterItem *chapItem = 0;
+	TOCChapterItem *chapItem = nullptr;
 	TQDomNodeList chapters = doc.documentElement().elementsByTagName( "chapter" );
 	for ( unsigned int chapterCount = 0; chapterCount < chapters.count(); chapterCount++ ) {
 		TQDomElement chapElem = chapters.item( chapterCount ).toElement();
@@ -195,7 +195,7 @@ void TOC::fillTree()
 
 		chapItem = new TOCChapterItem( this, m_parentItem, chapItem, chapTitle, chapRef );
 
-		TOCSectionItem *sectItem = 0;
+		TOCSectionItem *sectItem = nullptr;
 		TQDomNodeList sections = chapElem.elementsByTagName( "section" );
 		for ( unsigned int sectCount = 0; sectCount < sections.count(); sectCount++ ) {
 			TQDomElement sectElem = sections.item( sectCount ).toElement();

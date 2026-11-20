@@ -30,7 +30,7 @@ class KAbstractDebugDialog : public KDialog
 {
   TQ_OBJECT
 public:
-  KAbstractDebugDialog( TQWidget *parent=0, const char *name=0, bool modal=true );
+  KAbstractDebugDialog( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
 
   virtual ~KAbstractDebugDialog();
 

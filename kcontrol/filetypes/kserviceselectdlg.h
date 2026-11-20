@@ -32,7 +32,7 @@ public:
      * @param value is the initial service to select (not implemented currently)
      * @param parent parent widget
      */
-    KServiceSelectDlg( const TQString& serviceType, const TQString& value = TQString::null, TQWidget *parent = 0L );
+    KServiceSelectDlg( const TQString& serviceType, const TQString& value = TQString::null, TQWidget *parent = nullptr );
 
     ~KServiceSelectDlg();
 

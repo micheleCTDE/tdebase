@@ -32,10 +32,10 @@ KCMComponentChooser::KCMComponentChooser( TQWidget *parent, const char *name ):
 
 	TDEAboutData *about =
 	new TDEAboutData(I18N_NOOP("kcmcomponentchooser"), I18N_NOOP("Component Chooser"),
-			0, 0, TDEAboutData::License_GPL,
+			nullptr, nullptr, TDEAboutData::License_GPL,
 			I18N_NOOP("(c), 2002 Joseph Wenninger"));
 
-	about->addAuthor("Joseph Wenninger", 0 , "jowenn@kde.org");
+	about->addAuthor("Joseph Wenninger", nullptr , "jowenn@kde.org");
 	setAboutData( about );
 
 }

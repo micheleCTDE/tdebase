@@ -39,8 +39,8 @@ public:
   /**
    * Default constructor.
    */
-  KRichTextLabel( TQWidget *parent, const char *name = 0 );
-  KRichTextLabel( const TQString &text, TQWidget *parent, const char *name = 0 );
+  KRichTextLabel( TQWidget *parent, const char *name = nullptr );
+  KRichTextLabel( const TQString &text, TQWidget *parent, const char *name = nullptr );
 
   int defaultWidth() const { return m_defaultWidth; }
   void setDefaultWidth(int defaultWidth);

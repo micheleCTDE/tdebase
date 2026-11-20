@@ -137,7 +137,7 @@ CfgEmailClient::~CfgEmailClient() {
 
 void CfgEmailClient::defaults()
 {
-    load(0L);
+    load(nullptr);
 }
 
 void CfgEmailClient::load(TDEConfig *)
@@ -228,7 +228,7 @@ void CfgFileManager::configChanged()
 
 void CfgFileManager::defaults()
 {
-	load(0L);
+	load(nullptr);
 }
 
 
@@ -267,7 +267,7 @@ void CfgTerminalEmulator::configChanged()
 
 void CfgTerminalEmulator::defaults()
 {
-    load(0L);
+    load(nullptr);
 }
 
 void CfgTerminalEmulator::load(TDEConfig *) {
@@ -338,7 +338,7 @@ void CfgBrowser::configChanged()
 
 void CfgBrowser::defaults()
 {
-	load(0L);
+	load(nullptr);
 }
 
 
@@ -350,7 +350,7 @@ void CfgBrowser::load(TDEConfig *) {
 	{
 	   radioKIO->setChecked(true);
 	   m_browserExec = exec;
-	   m_browserService = 0;
+	   m_browserService = nullptr;
 	}
 	else
 	{
@@ -358,7 +358,7 @@ void CfgBrowser::load(TDEConfig *) {
 	   if (exec.startsWith("!"))
 	   {
 	      m_browserExec = exec.mid(1);
-	      m_browserService = 0;
+	      m_browserService = nullptr;
 	   }
 	   else
 	   {
@@ -415,7 +415,7 @@ void CfgBrowser::selectBrowser()
 //END Terminal Emulator Configuration
 
 ComponentChooser::ComponentChooser(TQWidget *parent, const char *name):
-	ComponentChooser_UI(parent,name), configWidget(0) {
+	ComponentChooser_UI(parent,name), configWidget(nullptr) {
 
 	ComponentChooser_UILayout->setRowStretch(1, 1);
 	somethingChanged=false;
@@ -450,7 +450,7 @@ void ComponentChooser::slotServiceSelected(TQListBoxItem* it) {
 
 
 	TQString cfgType=cfg.readEntry("configurationType");
-	TQWidget *newConfigWidget = 0;
+	TQWidget *newConfigWidget = nullptr;
 	if (cfgType.isEmpty() || (cfgType=="component"))
 	{
 		if (!(configWidget && configWidget->tqt_cast("CfgComponent")))

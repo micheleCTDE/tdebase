@@ -51,9 +51,9 @@ KDEDConfig::KDEDConfig(TQWidget* parent, const char* name, const TQStringList &)
 {
 	TDEAboutData *about =
 		new TDEAboutData( I18N_NOOP( "kcmkded" ), I18N_NOOP( "TDE Service Manager" ),
-				0, 0, TDEAboutData::License_GPL,
+				nullptr, nullptr, TDEAboutData::License_GPL,
 				I18N_NOOP( "(c) 2002 Daniel Molkentin" ) );
-	about->addAuthor("Daniel Molkentin",0,"molkentin@kde.org");
+	about->addAuthor("Daniel Molkentin",nullptr,"molkentin@kde.org");
 	setAboutData( about );
 
 	setQuickHelp( i18n("<h1>Service Manager</h1><p>This module allows you to have an overview of all plugins "
@@ -152,7 +152,7 @@ void KDEDConfig::load( bool useDefaults ) {
 			TQString::fromLatin1( "kded/*.desktop" ),
 			true, true, files );
 
-	TQListViewItem* item = 0L;
+	TQListViewItem* item = nullptr;
 	CheckListItem* clitem;
 	for ( TQStringList::ConstIterator it = files.begin(); it != files.end(); ++it ) {
 
@@ -183,7 +183,7 @@ void KDEDConfig::load( bool useDefaults ) {
 }
 
 void KDEDConfig::save() {
-	TQCheckListItem* item = 0L;
+	TQCheckListItem* item = nullptr;
 
 	TQStringList files;
 	TDEGlobal::dirs()->findAllResources( "services",
@@ -245,9 +245,9 @@ void KDEDConfig::getServiceStatus()
 		}
 	}
 
-	for( TQListViewItemIterator it( _lvLoD); it.current() != 0; ++it )
+	for( TQListViewItemIterator it( _lvLoD); it.current(); ++it )
                 it.current()->setText(2, NOT_RUNNING);
-	for( TQListViewItemIterator it( _lvStartup); it.current() != 0; ++it )
+	for( TQListViewItemIterator it( _lvStartup); it.current(); ++it )
                 it.current()->setText(3, NOT_RUNNING);
 	for ( QCStringList::Iterator it = modules.begin(); it != modules.end(); ++it )
 	{

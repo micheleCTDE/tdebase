@@ -51,7 +51,7 @@ class DockContainer : public TQWidgetStack
   TQ_OBJECT
 
 public:
-  DockContainer(TQWidget *parent=0);
+  DockContainer(TQWidget *parent=nullptr);
   virtual ~DockContainer();
 
   void setBaseWidget(TQWidget *widget);

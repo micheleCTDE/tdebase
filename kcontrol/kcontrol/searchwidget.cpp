@@ -36,7 +36,7 @@
 class ModuleItem : public TQListBoxPixmap
 {
 public:
- ModuleItem(ConfigModule *module, TQListBox * listbox = 0) :
+ ModuleItem(ConfigModule *module, TQListBox * listbox = nullptr) :
 	TQListBoxPixmap(listbox,
       TDEGlobal::iconLoader()->loadIcon(module->icon(), TDEIcon::Desktop, TDEIcon::SizeSmall),
       module->moduleName())
@@ -101,7 +101,7 @@ void SearchWidget::populateKeywordList(ConfigModuleList *list)
   ConfigModule *module;
 
   // loop through all control modules
-  for (module=list->first(); module != 0; module=list->next())
+  for (module=list->first(); module; module=list->next())
     {
       if (module->library().isEmpty())
         continue;
@@ -117,7 +117,7 @@ void SearchWidget::populateKeywordList(ConfigModuleList *list)
           bool found = false;
 
           // look if _keywords already has an entry for this keyword
-          for(KeywordListEntry *k = _keywords.first(); k != 0; k = _keywords.next())
+          for(KeywordListEntry *k = _keywords.first(); k; k = _keywords.next())
             {
               // if there is an entry for this keyword, add the module to the entries modul list
               if (k->moduleName() == name)
@@ -145,7 +145,7 @@ void SearchWidget::populateKeyListBox(const TQString& s)
 
   TQStringList matches;
 
-  for(KeywordListEntry *k = _keywords.first(); k != 0; k = _keywords.next())
+  for(KeywordListEntry *k = _keywords.first(); k; k = _keywords.next())
     {
       if ( TQRegExp(s, false, true).search(k->moduleName()) >= 0)
         matches.append(k->moduleName().stripWhiteSpace());
@@ -163,13 +163,13 @@ void SearchWidget::populateResultListBox(const TQString& s)
 
   TQPtrList<ModuleItem> results;
 
-  for(KeywordListEntry *k = _keywords.first(); k != 0; k = _keywords.next())
+  for(KeywordListEntry *k = _keywords.first(); k; k = _keywords.next())
     {
       if (k->moduleName() == s)
         {
           TQPtrList<ConfigModule> modules = k->modules();
 
-          for(ConfigModule *m = modules.first(); m != 0; m = modules.next())
+          for(ConfigModule *m = modules.first(); m; m = modules.next())
               new ModuleItem(m, _resultList);
         }
     }

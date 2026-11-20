@@ -109,7 +109,7 @@ void KCGlobal::repairAccels( TQWidget * tw )
     TQObjectList * l = tw->queryList( "TQAccel" );
     TQObjectListIt it( *l );             // iterate over the buttons
     TQObject * obj;
-    while ( (obj=it.current()) != 0 ) { // for each found object...
+    while ( (obj=it.current()) != nullptr ) { // for each found object...
         ++it;
         ((TQAccel*)obj)->repairEventFilter();
     }

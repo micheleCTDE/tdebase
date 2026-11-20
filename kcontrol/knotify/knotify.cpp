@@ -49,7 +49,7 @@ using namespace KNotify;
 
 KCMKNotify::KCMKNotify(TQWidget *parent, const char *name, const TQStringList & )
     : TDECModule(NotifyFactory::instance(), parent, name),
-      m_playerSettings( 0L )
+      m_playerSettings( nullptr )
 {
     setButtons( Help | Default | Apply );
 
@@ -87,8 +87,8 @@ KCMKNotify::KCMKNotify(TQWidget *parent, const char *name, const TQStringList & 
     TDEAboutData* ab = new TDEAboutData(
         "kcmknotify", I18N_NOOP("KNotify"), "3.0",
         I18N_NOOP("System Notification Control Panel Module"),
-        TDEAboutData::License_GPL, "(c) 2002 Carsten Pfeiffer", 0, 0 );
-    ab->addAuthor( "Carsten Pfeiffer", 0, "pfeiffer@kde.org" );
+        TDEAboutData::License_GPL, "(c) 2002 Carsten Pfeiffer", nullptr, nullptr );
+    ab->addAuthor( "Carsten Pfeiffer", nullptr, "pfeiffer@kde.org" );
     ab->addCredit( "Charles Samuels", I18N_NOOP("Original implementation"),
 	       "charles@altair.dhs.org" );
     setAboutData( ab );
@@ -120,7 +120,7 @@ Application * KCMKNotify::applicationByDescription( const TQString& text )
             return it.current();
     }
 
-    return 0L;
+    return nullptr;
 }
 
 void KCMKNotify::slotAppActivated( const TQString& text )

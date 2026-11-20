@@ -29,7 +29,7 @@ class ModuleIconItem : public TDEListViewItem
 {
 
 public:
-  ModuleIconItem(TQListView *parent, const TQString& text, const TQPixmap& pm, ConfigModule *m = 0);
+  ModuleIconItem(TQListView *parent, const TQString& text, const TQPixmap& pm, ConfigModule *m = nullptr);
 
   void setConfigModule(ConfigModule* m) { _module = m; }
   void setTag(const TQString& t) { _tag = t; }
@@ -53,7 +53,7 @@ class ModuleIconView : public TDEListView
   TQ_OBJECT
 
 public:
-  ModuleIconView(ConfigModuleList *list, TQWidget * parent = 0, const char * name = 0);
+  ModuleIconView(ConfigModuleList *list, TQWidget * parent = nullptr, const char * name = nullptr);
   
   void makeSelected(ConfigModule* module);
   void makeVisible(ConfigModule *module);

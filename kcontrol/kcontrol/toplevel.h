@@ -44,7 +44,7 @@ class TopLevel : public TDEMainWindow
   TQ_OBJECT
 
 public:
-  TopLevel( const char* name=0 );
+  TopLevel( const char* name=nullptr );
   ~TopLevel();
 
 protected:

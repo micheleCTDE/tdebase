@@ -34,7 +34,7 @@ class IndexWidget : public TQWidgetStack
   TQ_OBJECT
   
 public:   
-  IndexWidget(ConfigModuleList *list, TQWidget *parent, const char *name=0);
+  IndexWidget(ConfigModuleList *list, TQWidget *parent, const char *name=nullptr);
   virtual ~IndexWidget();
 
   TQListViewItem *firstTreeViewItem();

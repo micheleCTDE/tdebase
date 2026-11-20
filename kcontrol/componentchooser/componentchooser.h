@@ -149,7 +149,7 @@ class ComponentChooser : public ComponentChooser_UI
 TQ_OBJECT
 
 public:
-	ComponentChooser(TQWidget *parent=0, const char *name=0);
+	ComponentChooser(TQWidget *parent=nullptr, const char *name=nullptr);
 	virtual ~ComponentChooser();
 	void load();
 	void save();

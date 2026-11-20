@@ -44,7 +44,7 @@ class TDELocaleConfig : public TQWidget
 
 public:
   TDELocaleConfig( TDELocale *_locale,
-                 TQWidget *parent = 0, const char *name = 0);
+                 TQWidget *parent = nullptr, const char *name = nullptr);
 
   void save();
 

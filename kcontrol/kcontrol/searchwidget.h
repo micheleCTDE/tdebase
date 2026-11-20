@@ -53,7 +53,7 @@ class SearchWidget : public TQWidget
   TQ_OBJECT    
   
 public:   
-  SearchWidget(TQWidget *parent, const char *name=0);
+  SearchWidget(TQWidget *parent, const char *name=nullptr);
 
   void populateKeywordList(ConfigModuleList *list);
   void searchTextChanged(const TQString &);

@@ -106,7 +106,7 @@ void KArtsModule::initAudioIOList()
 	        this, TQ_SLOT(slotProcessArtsdOutput(TDEProcess*, char*, int)));
 
 	if (!artsd->start(TDEProcess::Block, TDEProcess::Stderr)) {
-		KMessageBox::error(0, i18n("Unable to start the sound server to "
+		KMessageBox::error(nullptr, i18n("Unable to start the sound server to "
 		                           "retrieve possible sound I/O methods.\n"
 		                           "Only automatic detection will be "
 		                           "available."));
@@ -193,7 +193,7 @@ KArtsModule::KArtsModule(TQWidget *parent, const char *name)
 	TQWhatsThis::add(hardware->addOptions, optionsHint);
 
 	hardware->audioIO->insertItem( i18n( "Autodetect" ) );
-	for (AudioIOElement *a = audioIOList.first(); a != 0; a = audioIOList.next())
+	for (AudioIOElement *a = audioIOList.first(); a; a = audioIOList.next())
 		hardware->audioIO->insertItem(i18n(a->fullName.utf8()));
 
 	deviceManager = new DeviceManager();
@@ -244,7 +244,7 @@ KArtsModule::KArtsModule(TQWidget *parent, const char *name)
 
 	TDEAboutData *about =  new TDEAboutData(I18N_NOOP("kcmarts"),
                   I18N_NOOP("The Sound Server Control Module"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   I18N_NOOP("(c) 1999 - 2001, Stefan Westerfeld"));
 	about->addAuthor("Stefan Westerfeld",I18N_NOOP("aRts Author") , "stw@kde.org");
 	setAboutData(about);
@@ -293,7 +293,7 @@ void KArtsModule::load( bool useDefaults )
 
 	TQString audioIO = config->readEntry("AudioIO", TQString::null);
 	hardware->audioIO->setCurrentItem(0);
-	for(AudioIOElement *a = audioIOList.first(); a != 0; a = audioIOList.next())
+	for(AudioIOElement *a = audioIOList.first(); a; a = audioIOList.next())
 	{
 		if(a->name == audioIO)		// first item: "autodetect"
 		  {

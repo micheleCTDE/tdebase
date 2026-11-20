@@ -36,7 +36,7 @@ class AboutWidget : public TQHBox
   TQ_OBJECT    
   
 public:   
-  AboutWidget(TQWidget *parent, const char *name=0, TQListViewItem* category=0, const TQString &caption=TQString::null);
+  AboutWidget(TQWidget *parent, const char *name=nullptr, TQListViewItem* category=nullptr, const TQString &caption=TQString::null);
 
     /**
      * Set a new category without creating a new AboutWidget if there is

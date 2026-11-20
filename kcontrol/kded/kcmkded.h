@@ -32,7 +32,7 @@ class KDEDConfig : public TDECModule
 {
 TQ_OBJECT
 public:
-	KDEDConfig(TQWidget* parent, const char* name= 0L, const TQStringList& foo = TQStringList());
+	KDEDConfig(TQWidget* parent, const char* name= nullptr, const TQStringList& foo = TQStringList());
 	~KDEDConfig() {};
 
 	void       load();

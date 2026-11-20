@@ -35,14 +35,14 @@
 #endif
 
 FileTypeDialog::FileTypeDialog( KMimeType::Ptr mime )
-  : KDialogBase( 0L, 0, false, TQString::null, /* Help | */ Cancel | Apply | Ok,
+  : KDialogBase( nullptr, nullptr, false, TQString::null, /* Help | */ Cancel | Apply | Ok,
                  Ok, false )
 {
   init( mime, false );
 }
 
 FileTypeDialog::FileTypeDialog( KMimeType::Ptr mime, bool newItem )
-  : KDialogBase( 0L, 0, false, TQString::null, /* Help | */ Cancel | Apply | Ok,
+  : KDialogBase( nullptr, nullptr, false, TQString::null, /* Help | */ Cancel | Apply | Ok,
                  Ok, false )
 {
   init( mime, newItem );
@@ -103,8 +103,8 @@ void FileTypeDialog::slotDatabaseChanged()
 
 static TDECmdLineOptions options[] =
 {
-  { "parent <winid>", I18N_NOOP("Makes the dialog transient for the window specified by winid"), 0 },
-  { "+mimetype",   I18N_NOOP("File type to edit (e.g. text/html)"), 0 },
+  { "parent <winid>", I18N_NOOP("Makes the dialog transient for the window specified by winid"), nullptr },
+  { "+mimetype",   I18N_NOOP("File type to edit (e.g. text/html)"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -115,8 +115,8 @@ int main(int argc, char ** argv)
                         I18N_NOOP("TDE file type editor - simplified version for editing a single file type"),
                         TDEAboutData::License_GPL,
                         I18N_NOOP("(c) 2000, KDE developers") );
-  aboutData.addAuthor("Preston Brown",0, "pbrown@kde.org");
-  aboutData.addAuthor("David Faure",0, "faure@kde.org");
+  aboutData.addAuthor("Preston Brown",nullptr, "pbrown@kde.org");
+  aboutData.addAuthor("David Faure",nullptr, "faure@kde.org");
 
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options ); // Add our own options.

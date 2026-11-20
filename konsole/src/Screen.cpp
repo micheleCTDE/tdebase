@@ -478,6 +478,16 @@ void Screen::clearToBeginOfLine()
   clearImage(loc(0, m_cursorY), loc(m_cursorX, m_cursorY), ' ');
 }
 
+// ESC[3J - Clear Scrollback (DEC private sequence)
+// Clears the entire history buffer and resets cursor position.
+void Screen::clearEntireHistory()
+{
+  if (hasScroll())
+    m_hist->clear();
+  // Reset history cursor so no content is scrollable back to
+  m_histCursor = 0;
+}
+
 void Screen::helpAlign()
 {
   clearImage(loc(0, 0), loc(m_columns - 1, m_lines - 1), 'E');

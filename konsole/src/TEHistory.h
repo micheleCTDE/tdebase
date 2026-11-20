@@ -75,6 +75,9 @@ public:
   virtual void getCells(int lineno, int colno, int count, Character res[]) = 0;
   virtual bool isWrappedLine(int lineno) = 0;
 
+  // clear the history buffer (used by ESC[3J - clear scrollback)
+  virtual void clear() = 0;
+
   // backward compatibility (obsolete)
   Character   getCell(int lineno, int colno) { Character res; getCells(lineno,colno,1,&res); return res; }
 
@@ -109,6 +112,8 @@ public:
   virtual void addCells(Character a[], int count);
   virtual void addLine(bool previousWrapped=false);
 
+  virtual void clear();
+
 private:
   int startOfLine(int lineno);
 
@@ -137,6 +142,9 @@ public:
 
   virtual void addCells(Character a[], int count);
   virtual void addLine(bool previousWrapped=false);
+
+  // ESC[3J - clear scrollback buffer
+  virtual void clear();
 
   void setMaxNbLines(unsigned int nbLines);
   unsigned int maxNbLines() { return m_maxNbLines; }
@@ -173,6 +181,8 @@ public:
 
   virtual void addCells(Character a[], int count);
   virtual void addLine(bool previousWrapped=false);
+
+  virtual void clear();
 };
 
 //////////////////////////////////////////////////////////////////////
@@ -191,6 +201,8 @@ public:
 
   virtual void addCells(Character a[], int count);
   virtual void addLine(bool previousWrapped=false);
+
+  virtual void clear();
 
 protected:
   BlockArray m_blockArray;

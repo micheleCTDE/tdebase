@@ -206,6 +206,12 @@ void HistoryScrollFile::addLine(bool previousWrapped)
   lineflags.add((unsigned char*)&flags,sizeof(unsigned char));
 }
 
+void HistoryScrollFile::clear()
+{
+  // File-based log history is not affected by ESC[3J.
+  // The scrollback buffer is managed at the Screen level via m_histCursor reset.
+}
+
 
 // History Scroll Buffer //////////////////////////////////////
 HistoryScrollBuffer::HistoryScrollBuffer(unsigned int maxNbLines)
@@ -246,6 +252,23 @@ void HistoryScrollBuffer::addCells(Character a[], int count)
 void HistoryScrollBuffer::addLine(bool previousWrapped)
 {
   m_wrappedLine.setBit(m_arrayIndex,previousWrapped);
+}
+
+// ESC[3J - clear scrollback buffer
+void HistoryScrollBuffer::clear()
+{
+  if (m_nbLines == 0) return;  // nothing to clear
+
+  // Delete all entries that were actually written.
+  for (uint i = 0; i < m_nbLines; ++i)
+    delete m_histBuffer[adjustLineNb(i)];
+  m_histBuffer.fill(nullptr);
+
+  m_wrappedLine.fill(false);
+  m_arrayIndex = m_maxNbLines - 1;   // matches constructor initial value
+  m_nbLines = 0;
+  // m_histBuffer keeps its pre-allocated size so indexed access in addCells() still works.
+  // m_maxNbLines stays unchanged (it's set by the user's history setting)
 }
 
 int HistoryScrollBuffer::getLines()
@@ -378,6 +401,11 @@ void HistoryScrollNone::addLine(bool)
 {
 }
 
+void HistoryScrollNone::clear()
+{
+  // No history to clear
+}
+
 // History Scroll BlockArray //////////////////////////////////////
 
 HistoryScrollBlockArray::HistoryScrollBlockArray(size_t size)
@@ -455,6 +483,13 @@ void HistoryScrollBlockArray::addCells(Character a[], int count)
 
 void HistoryScrollBlockArray::addLine(bool)
 {
+}
+
+void HistoryScrollBlockArray::clear()
+{
+  // Recreate BlockArray to reset all internal state (no clear() method exists)
+  m_blockArray = BlockArray();
+  m_lineLengths.clear();
 }
 
 //////////////////////////////////////////////////////////////////////

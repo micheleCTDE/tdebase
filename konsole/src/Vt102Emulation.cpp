@@ -668,6 +668,7 @@ void Vt102Emulation::processToken(int token, int p, int q)
     case token_csi_ps('J',   0) : m_currentScreen->clearToEndOfScreen();         break;
     case token_csi_ps('J',   1) : m_currentScreen->clearToBeginOfScreen();       break;
     case token_csi_ps('J',   2) : m_currentScreen->clearEntireScreen();          break;
+    case token_csi_ps('J',   3) : m_currentScreen->clearEntireHistory();         break;
     case token_csi_ps('g',   0) : m_currentScreen->changeTabStop(false);         break;
     case token_csi_ps('g',   3) : m_currentScreen->clearTabStops();              break;
     case token_csi_ps('h',   4) : m_currentScreen->setMode(MODE_Insert);         break;

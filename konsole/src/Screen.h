@@ -282,6 +282,9 @@ class Screen
     /** Clears from the current cursor position to the beginning of the line. */
     void clearToBeginOfLine();
 
+    /** Clears the scrollback buffer (ESC[3J - DEC private sequence). */
+    void clearEntireHistory();
+
     /** Fills the entire screen with the letter 'E' */
     void helpAlign();
 

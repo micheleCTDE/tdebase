@@ -28,14 +28,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "userrectsel.moc"
 
 UserRectSel::UserRectSel(const RectList& rects, const TQPoint& _offset, const TQColor& color)
-  : TQWidget(0, 0, (WFlags)(WStyle_Customize | WX11BypassWM)),
+  : TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WX11BypassWM)),
     rectangles(rects),
     offset(_offset)
 {
     setGeometry(-10, -10, 2, 2);
     _color = color;
     for (int i = 0; i < 8; i++)
-        _frame[i] = 0;
+        _frame[i] = nullptr;
 }
 
 UserRectSel::~UserRectSel()
@@ -88,12 +88,12 @@ void UserRectSel::paintCurrent()
     {
         for (i = 0; i < 4; i++)
         {
-            _frame[i] = new TQWidget(0, 0, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
+            _frame[i] = new TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
             _frame[i]->setPaletteBackgroundColor(TQt::black);
         }
         for (i = 4; i < 8; i++)
         {
-            _frame[i] = new TQWidget(0, 0, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
+            _frame[i] = new TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WStyle_NoBorder | WX11BypassWM));
             _frame[i]->setPaletteBackgroundColor(_color);
         }
     }

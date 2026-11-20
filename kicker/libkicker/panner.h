@@ -36,7 +36,7 @@ class TDE_EXPORT Panner : public TQWidget
     TQ_OBJECT
 
 public:
-    Panner( TQWidget* parent, const char* name = 0 );
+    Panner( TQWidget* parent, const char* name = nullptr );
     ~Panner();
 
     TQSize minimumSizeHint() const { return TQWidget::minimumSizeHint(); }

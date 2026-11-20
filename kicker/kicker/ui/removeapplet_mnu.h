@@ -37,7 +37,7 @@ class PanelRemoveAppletMenu : public TQPopupMenu
     TQ_OBJECT
 
 public:
-    PanelRemoveAppletMenu(ContainerArea* cArea, TQWidget* parent = 0, const char* name = 0);
+    PanelRemoveAppletMenu(ContainerArea* cArea, TQWidget* parent = nullptr, const char* name = nullptr);
 
 protected slots:
     void slotExec( int id );

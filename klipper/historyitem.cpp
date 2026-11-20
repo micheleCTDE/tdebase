@@ -59,19 +59,19 @@ HistoryItem* HistoryItem::create( const TQMimeSource& aSource )
     if ( TQTextDrag::canDecode( &aSource ) ) {
         TQString text;
         if( TQTextDrag::decode( &aSource, text ))
-            return text.isNull() ? 0 : new HistoryStringItem( text );
+            return text.isNull() ? nullptr : new HistoryStringItem( text );
     }
     if ( TQImageDrag::canDecode( &aSource ) ) {
         TQPixmap image;
         if( TQImageDrag::decode( &aSource, image ))
-            return image.isNull() ? 0 : new HistoryImageItem( image );
+            return image.isNull() ? nullptr : new HistoryImageItem( image );
     }
-    return 0; // Failed.
+    return nullptr; // Failed.
 }
 
 HistoryItem* HistoryItem::create( TQDataStream& aSource ) {
     if ( aSource.atEnd() ) {
-        return 0;
+        return nullptr;
     }
     TQString type;
     aSource >> type;
@@ -95,6 +95,6 @@ HistoryItem* HistoryItem::create( TQDataStream& aSource ) {
         return new HistoryImageItem( image );
     }
     kdWarning() << "Failed to restore history item: Unknown type \"" << type << "\"" << endl;
-    return 0;
+    return nullptr;
 }
 

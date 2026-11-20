@@ -32,7 +32,7 @@ class PositionTab : public PositionTabBase
     TQ_OBJECT
 
 public:
-    PositionTab(TQWidget *parent, const char* name = 0);
+    PositionTab(TQWidget *parent, const char* name = nullptr);
     ~PositionTab();
 
     enum positions { PosLeft = 0, PosRight, PosTop, PosBottom };

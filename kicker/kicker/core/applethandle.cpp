@@ -45,10 +45,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 AppletHandle::AppletHandle(AppletContainer* parent)
     : TQWidget(parent),
       m_applet(parent),
-      m_menuButton(0),
+      m_menuButton(nullptr),
       m_drawHandle(false),
       m_popupDirection(KPanelApplet::Up),
-      m_handleHoverTimer(0)
+      m_handleHoverTimer(nullptr)
 {
     setBackgroundOrigin(AncestorOrigin);
     setMinimumSize(widthForHeight(0), heightForWidth(0));
@@ -159,7 +159,7 @@ void AppletHandle::setFadeOutHandle(bool fadeOut)
     else
     {
         delete m_handleHoverTimer;
-        m_handleHoverTimer = 0;
+        m_handleHoverTimer = nullptr;
         m_applet->removeEventFilter(this);
     }
 

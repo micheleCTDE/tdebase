@@ -60,7 +60,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define m_disableHighlighting m_forceStandardCursor
 
 // init static variable
-KShadowEngine* PanelButton::s_textShadowEngine = 0L;
+KShadowEngine* PanelButton::s_textShadowEngine = nullptr;
 
 PanelButton::PanelButton( TQWidget* parent, const char* name, bool forceStandardCursor )
     : TQButton(parent, name),
@@ -895,7 +895,7 @@ void PanelButton::loadIcons()
         }
     }
     else
-        m_icon = ldr->loadIcon(nm, TDEIcon::Panel, m_size, defaultState, 0L, true);
+        m_icon = ldr->loadIcon(nm, TDEIcon::Panel, m_size, defaultState, nullptr, true);
 
     if (m_icon.isNull())
     {
@@ -910,11 +910,11 @@ void PanelButton::loadIcons()
     else
     {
         m_iconh = ldr->loadIcon(nm, TDEIcon::Panel, m_size,
-                                TDEIcon::ActiveState, 0L, true);
+                                TDEIcon::ActiveState, nullptr, true);
     }
 
     m_iconz = ldr->loadIcon(nm, TDEIcon::Panel, TDEIcon::SizeHuge,
-                            defaultState, 0L, true );
+                            defaultState, nullptr, true );
 }
 
 // (re)calculates the icon sizes and report true if they have changed.
@@ -962,7 +962,7 @@ bool PanelButton::centerButtonInContainer()
 
 PanelPopupButton::PanelPopupButton(TQWidget *parent, const char *name, bool forceStandardCursor)
   : PanelButton(parent, name, forceStandardCursor),
-    m_popup(0),
+    m_popup(nullptr),
     m_pressedDuringPopup(false),
     m_initialized(false)
 {
@@ -978,7 +978,7 @@ void PanelPopupButton::setPopup(TQWidget *popup)
     }
 
     m_popup = popup;
-    setDrawArrow(m_popup != 0);
+    setDrawArrow(m_popup != nullptr);
 
     if (m_popup)
     {

@@ -38,12 +38,12 @@ ConfigDialog::ConfigDialog( const ActionList *list, TDEGlobalAccel *accel,
                             bool isApplet )
     : KDialogBase( Tabbed, i18n("Configure"),
                     Ok | Cancel | Help,
-                    Ok, 0L, "config dialog" )
+                    Ok, nullptr, "config dialog" )
 {
     if ( isApplet )
         setHelp( TQString::null, "klipper" );
 
-    TQFrame *w = 0L; // the parent for the widgets
+    TQFrame *w = nullptr; // the parent for the widgets
 
     w = addVBoxPage( i18n("&General") );
     generalWidget = new GeneralWidget( w, "general widget" );
@@ -64,7 +64,7 @@ ConfigDialog::~ConfigDialog()
 void ConfigDialog::show()
 {
     if ( !isVisible() ) {
-	KWinModule module(0, KWinModule::INFO_DESKTOP);
+	KWinModule module(nullptr, KWinModule::INFO_DESKTOP);
 	TQSize s1 = sizeHint();
 	TQSize s2 = module.workArea().size();
 	int w = s1.width();
@@ -219,9 +219,9 @@ void ListView::rename( TQListViewItem* item, int c )
 ActionWidget::ActionWidget( const ActionList *list, ConfigDialog* configWidget, TQWidget *parent,
                             const char *name )
     : TQVBox( parent, name ),
-      advancedWidget( 0L )
+      advancedWidget( nullptr )
 {
-    Q_ASSERT( list != 0L );
+    Q_ASSERT( list );
 
     TQLabel *lblAction = new TQLabel(
 	  i18n("Action &list (right click to add/remove commands):"), this );
@@ -251,11 +251,11 @@ ActionWidget::ActionWidget( const ActionList *list, ConfigDialog* configWidget, 
             TQ_SIGNAL(contextMenu(TDEListView *, TQListViewItem *, const TQPoint&)),
             TQ_SLOT( slotContextMenu(TDEListView*, TQListViewItem*, const TQPoint&)));
 
-    ClipAction *action   = 0L;
-    ClipCommand *command = 0L;
-    TQListViewItem *item  = 0L;
-    TQListViewItem *child = 0L;
-    TQListViewItem *after = 0L; // QListView's default inserting really sucks
+    ClipAction *action   = nullptr;
+    ClipCommand *command = nullptr;
+    TQListViewItem *item  = nullptr;
+    TQListViewItem *child = nullptr;
+    TQListViewItem *after = nullptr; // QListView's default inserting really sucks
     ActionListIterator it( *list );
 
     const TQPixmap& doc = SmallIcon( "misc" );
@@ -307,7 +307,7 @@ ActionWidget::ActionWidget( const ActionList *list, ConfigDialog* configWidget, 
     connect( advanced, TQ_SIGNAL( clicked() ), TQ_SLOT( slotAdvanced() ));
     (void) new TQWidget( box ); // spacer
 
-    delActionButton->setEnabled(listView->currentItem () !=0);
+    delActionButton->setEnabled(listView->currentItem () != nullptr);
 }
 
 ActionWidget::~ActionWidget()
@@ -316,7 +316,7 @@ ActionWidget::~ActionWidget()
 
 void ActionWidget::selectionChanged ( TQListViewItem * item)
 {
-    delActionButton->setEnabled(item!=0);
+    delActionButton->setEnabled(item != nullptr);
 }
 
 void ActionWidget::slotContextMenu( TDEListView *, TQListViewItem *item,
@@ -378,8 +378,8 @@ void ActionWidget::slotDeleteAction()
 ActionList * ActionWidget::actionList()
 {
     TQListViewItem *item = listView->firstChild();
-    TQListViewItem *child = 0L;
-    ClipAction *action = 0L;
+    TQListViewItem *child = nullptr;
+    ClipAction *action = nullptr;
     ActionList *list = new ActionList;
     list->setAutoDelete( true );
     while ( item ) {
@@ -401,7 +401,7 @@ ActionList * ActionWidget::actionList()
 
 void ActionWidget::slotAdvanced()
 {
-    KDialogBase dlg( 0L, "advanced dlg", true,
+    KDialogBase dlg( nullptr, "advanced dlg", true,
                      i18n("Advanced Settings"),
                      KDialogBase::Ok | KDialogBase::Cancel, KDialogBase::Ok );
     TQVBox *box = dlg.makeVBoxMainWidget();

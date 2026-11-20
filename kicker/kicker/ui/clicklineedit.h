@@ -37,7 +37,7 @@ class TDE_EXPORT ClickLineEdit : public KLineEdit
 {
   TQ_OBJECT
   public:
-    ClickLineEdit( TQWidget *parent, const TQString &msg = TQString::null, const char* name = 0 );
+    ClickLineEdit( TQWidget *parent, const TQString &msg = TQString::null, const char* name = nullptr );
     ~ClickLineEdit();
 
     void setClickMessage( const TQString &msg );

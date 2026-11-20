@@ -34,7 +34,7 @@ class PanelAddExtensionMenu : public TQPopupMenu
     TQ_OBJECT
 
 public:
-    PanelAddExtensionMenu(TQWidget *parent=0, const char *name=0);
+    PanelAddExtensionMenu(TQWidget *parent=nullptr, const char *name=nullptr);
 
 protected slots:
     virtual void slotExec(int id);

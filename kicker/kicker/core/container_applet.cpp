@@ -64,8 +64,8 @@ AppletContainer::AppletContainer(const AppletInfo& info,
                   parent,
                   TQString(info.library() + "container").latin1()),
     _info(info),
-    _handle(0),
-    _layout(0),
+    _handle(nullptr),
+    _layout(nullptr),
     _type(KPanelApplet::Normal),
     _widthForHeightHint(0),
     _heightForWidthHint(0),
@@ -262,7 +262,7 @@ void AppletContainer::slotRemoved(TDEConfig* config)
     // we must delete the applet first since it may write out a config file
     // in its dtor which can foil out plans to remove it's config file below
     delete _applet;
-    _applet = 0;
+    _applet = nullptr;
 
     if (_configFile.isEmpty() ||
         _info.isUniqueApplet())
@@ -343,7 +343,7 @@ const TQPopupMenu* AppletContainer::appletsOwnMenu() const
 {
     if (!_applet)
     {
-        return 0;
+        return nullptr;
     }
 
     return _applet->customMenu();

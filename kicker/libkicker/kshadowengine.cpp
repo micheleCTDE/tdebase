@@ -40,7 +40,7 @@ KShadowEngine::~KShadowEngine()
 }
 
 KShadowEngine::KShadowEngine(KShadowSettings *fx) :
-	m_shadowSettings(0L)
+	m_shadowSettings(nullptr)
 {
   setShadowSettings(fx);
 }

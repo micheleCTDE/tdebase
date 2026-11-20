@@ -126,7 +126,7 @@ int PopupProxy::insertFromSpill( int index ) {
 
     // This menu is going to be filled, so we don't need the aboutToShow()
     // signal anymore
-    disconnect( proxy_for_menu, 0, this, 0 );
+    disconnect( proxy_for_menu, nullptr, this, nullptr );
 
     // Insert history items into the current proxy_for_menu,
     // discarding any that doesn't match the current filter.

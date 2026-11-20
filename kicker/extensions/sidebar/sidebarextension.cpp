@@ -49,7 +49,7 @@ SidebarExtension::SidebarExtension( const TQString& configFile,
    : KPanelExtension( configFile, type, actions, parent, name ),m_resizing(false),m_expandedSize(200)
 {
     kdDebug() << "SidebarExtension: Created '" << name << "', '" << configFile << "'" << endl;
-    new KonqHistoryManager(0,"SidebarExtensionHistoryManager");
+    new KonqHistoryManager(nullptr,"SidebarExtensionHistoryManager");
     m_layout=new TQHBoxLayout(this);
     m_layout->activate();
     m_sbWrapper=new TQVBox(this);

@@ -26,7 +26,7 @@
 class LCD : public TQLCDNumber
 {
 public:
-    LCD( TQWidget *parent, const char *name=0 )
+    LCD( TQWidget *parent, const char *name=nullptr )
 	: TQLCDNumber(parent,name) {}
     ~LCD() {}
 

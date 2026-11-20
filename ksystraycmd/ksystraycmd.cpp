@@ -21,9 +21,9 @@
 
 
 KSysTrayCmd::KSysTrayCmd()
-  : TQLabel( 0, "systray_cmd" ),
+  : TQLabel( nullptr, "systray_cmd" ),
     isVisible(true), lazyStart( false ), noquit( false ), quitOnHide( false ), onTop(false), ownIcon(false),
-    win(0), client(0), twinmodule(0), top(0), left(0)
+    win(0), client(nullptr), twinmodule(nullptr), top(0), left(0)
 {
   setAlignment( AlignCenter );
   twinmodule = new KWinModule( this );
@@ -189,7 +189,7 @@ bool KSysTrayCmd::startClient()
 void KSysTrayCmd::clientExited()
 {
   delete client;
-  client = 0;
+  client = nullptr;
   win = 0;
 
   if ( lazyStart && noquit )
@@ -320,7 +320,7 @@ WId KSysTrayCmd::findRealWindow( WId w, int depth )
     unsigned char* prop;
     if( XGetWindowProperty( tqt_xdisplay(), w, wm_state, 0, 0, False, AnyPropertyType,
 	&type, &format, &nitems, &after, &prop ) == Success ) {
-	if( prop != NULL )
+	if( prop )
 	    XFree( prop );
 	if( type != None )
 	    return w;
@@ -334,7 +334,7 @@ WId KSysTrayCmd::findRealWindow( WId w, int depth )
 	     i < nchildren && ret == None;
 	     ++i )
 	    ret = findRealWindow( children[ i ], depth + 1 );
-	if( children != NULL )
+	if( children )
 	    XFree( children );
     }
     return ret;

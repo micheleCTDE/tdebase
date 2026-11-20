@@ -50,11 +50,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #define CICON(a) (*_icons)[a]
 
-TQMap<TQString, TQPixmap> *PanelBrowserMenu::_icons = 0;
+TQMap<TQString, TQPixmap> *PanelBrowserMenu::_icons = nullptr;
 
 PanelBrowserMenu::PanelBrowserMenu(TQString path, TQWidget *parent, const char *name, int startid)
     : KPanelMenu(path, parent, name)
-    , _mimecheckTimer(0)
+    , _mimecheckTimer(nullptr)
     , _startid(startid)
     , _dirty(false)
     , _filesOnly(false)
@@ -198,7 +198,7 @@ void PanelBrowserMenu::initialize()
 
                 icon = TDEGlobal::iconLoader()->loadIcon(iconPath,
                                                        TDEIcon::Small, TDEIcon::SizeSmall,
-                                                       TDEIcon::DefaultState, 0, true);
+                                                       TDEIcon::DefaultState, nullptr, true);
                 if(icon.isNull())
                     icon = CICON("folder");
                 name = c.readEntry("Name", name);
@@ -246,7 +246,7 @@ void PanelBrowserMenu::initialize()
                 TQString s = c.readEntry("Icon");
                 if(!_icons->contains(s)) {
                     icon  = TDEGlobal::iconLoader()->loadIcon(s, TDEIcon::Small, TDEIcon::SizeSmall,
-                                                            TDEIcon::DefaultState, 0, true);
+                                                            TDEIcon::DefaultState, nullptr, true);
 
                     if(icon.isNull()) {
                         TQString type = c.readEntry("Type", "Application");
@@ -299,7 +299,7 @@ void PanelBrowserMenu::initialize()
             ++it;
             if( it.current() ) {
                 insertSeparator();
-                append(CICON("kdisknav"), i18n("More"), new PanelBrowserMenu(path(), this, 0, run_id));
+                append(CICON("kdisknav"), i18n("More"), new PanelBrowserMenu(path(), this, nullptr, run_id));
             }
             break;
         }
@@ -473,7 +473,7 @@ void PanelBrowserMenu::slotMimeCheck()
     if(it == _mimemap.end()) {
         _mimecheckTimer->stop();
         delete _mimecheckTimer;
-        _mimecheckTimer = 0;
+        _mimecheckTimer = nullptr;
         return;
     }
 

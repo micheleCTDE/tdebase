@@ -39,7 +39,7 @@ class AppletProxy : public TQObject, DCOPObject
     TQ_OBJECT
 
 public:
-    AppletProxy(TQObject* parent, const char* name = 0);
+    AppletProxy(TQObject* parent, const char* name = nullptr);
     ~AppletProxy();
 
     void loadApplet(const TQString& desktopFile, const TQString& configFile);

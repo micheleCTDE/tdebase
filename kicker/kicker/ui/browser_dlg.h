@@ -34,7 +34,7 @@ class PanelBrowserDialog : public KDialogBase
     TQ_OBJECT
 
 public:
-    PanelBrowserDialog( const TQString &path = TQString::null, const TQString &icon = TQString::null, TQWidget *parent = 0, const char *name = 0 );
+    PanelBrowserDialog( const TQString &path = TQString::null, const TQString &icon = TQString::null, TQWidget *parent = nullptr, const char *name = nullptr );
     ~PanelBrowserDialog();
 
     const TQString icon();

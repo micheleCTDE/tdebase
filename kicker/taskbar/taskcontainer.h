@@ -45,8 +45,8 @@ public:
     typedef TQValueList<TaskContainer*> List;
     typedef TQValueList<TaskContainer*>::iterator Iterator;
 
-    TaskContainer(Task::Ptr, TaskBar*, TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent = 0, const char *name = 0);
-    TaskContainer(Startup::Ptr, PixmapList&, TaskBar*, TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent = 0, const char *name = 0);
+    TaskContainer(Task::Ptr, TaskBar*, TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent = nullptr, const char *name = nullptr);
+    TaskContainer(Startup::Ptr, PixmapList&, TaskBar*, TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent = nullptr, const char *name = nullptr);
     virtual ~TaskContainer();
 
     void setArrowType( TQt::ArrowType at );
@@ -135,7 +135,7 @@ protected slots:
     void slotTaskMoveEnd();
 
 private:
-    void checkAttention(const Task::Ptr changed_task = NULL);
+    void checkAttention(const Task::Ptr changed_task = nullptr);
     TQPopupMenu* makeTaskMoveMenu();
     TQString                    sid;
     TQTimer                     animationTimer;

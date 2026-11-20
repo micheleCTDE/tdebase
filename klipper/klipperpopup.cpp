@@ -99,8 +99,8 @@ KlipperPopup::KlipperPopup( History* history, TQWidget* parent, const char* name
       QSnomatch( i18n( "<no matches>" ) ),
       m_history( history ),
       helpmenu( new KHelpMenu( this,  KlipperWidget::aboutData(), false ) ),
-      m_popupProxy( 0 ),
-      m_filterWidget( 0 ),
+      m_popupProxy( nullptr ),
+      m_filterWidget( nullptr ),
       m_filterWidgetId( 10 ),
       n_history_items( 0 )
 {

@@ -48,9 +48,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 static TDECmdLineOptions options[] =
 {
-  { "+desktopfile", I18N_NOOP("The extension's desktop file"), 0 },
-  { "configfile <file>", I18N_NOOP("The config file to be used"), 0 },
-  { "callbackid <id>", I18N_NOOP("DCOP callback id of the extension container"), 0 },
+  { "+desktopfile", I18N_NOOP("The extension's desktop file"), nullptr },
+  { "configfile <file>", I18N_NOOP("The config file to be used"), nullptr },
+  { "callbackid <id>", I18N_NOOP("DCOP callback id of the extension container"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -62,8 +62,8 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
                           , TDEAboutData::License_BSD
                           , "(c) 2000, The KDE Developers");
     TDECmdLineArgs::init(argc, argv, &aboutData );
-    aboutData.addAuthor("Matthias Elter",0, "elter@kde.org");
-    aboutData.addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
+    aboutData.addAuthor("Matthias Elter",nullptr, "elter@kde.org");
+    aboutData.addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
     TDEApplication::addCmdLineOptions();
     TDECmdLineArgs::addCmdLineOptions(options); // Add our own options.
 
@@ -74,7 +74,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
 				     "kicker/extensions");
 
     // setup proxy object
-    ExtensionProxy proxy(0, "extensionproxywidget");
+    ExtensionProxy proxy(nullptr, "extensionproxywidget");
 
     // parse cmdline args
     TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();
@@ -104,8 +104,8 @@ extern "C" TDE_EXPORT int kdemain( int argc, char ** argv )
 ExtensionProxy::ExtensionProxy(TQObject* parent, const char* name)
   : TQObject(parent, name)
   , DCOPObject("ExtensionProxy")
-  , _info(0)
-  , _extension(0)
+  , _info(nullptr)
+  , _extension(nullptr)
 {
     // try to attach to DCOP server
     if (!kapp->dcopClient()->attach()) {
@@ -113,7 +113,7 @@ ExtensionProxy::ExtensionProxy(TQObject* parent, const char* name)
 	exit(0);
     }
 
-    if (kapp->dcopClient()->registerAs("extension_proxy", true) == 0) {
+    if (!kapp->dcopClient()->registerAs("extension_proxy", true)) {
 	kdError() << "Failed to register at DCOP server." << endl;
 	exit(0);
     }
@@ -173,7 +173,7 @@ KPanelExtension* ExtensionProxy::loadExtension(const AppletInfo& info)
     {
         kdWarning() << "cannot open extension: " << info.library()
                     << " because of " << loader->lastErrorMessage() << endl;
-        return 0;
+        return nullptr;
     }
 
     KPanelExtension* (*init_ptr)(TQWidget *, const TQString&);
@@ -182,10 +182,10 @@ KPanelExtension* ExtensionProxy::loadExtension(const AppletInfo& info)
     if (!init_ptr)
     {
         kdWarning() << info.library() << " is not a kicker extension!" << endl;
-        return 0;
+        return nullptr;
     }
 
-    return init_ptr(0, info.configFile());
+    return init_ptr(nullptr, info.configFile());
 }
 
 void ExtensionProxy::dock(const TQCString& callbackID)

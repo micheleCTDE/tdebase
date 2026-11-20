@@ -99,7 +99,7 @@ public:
     typedef TQValueVector<Task::Ptr> List;
     typedef TQMap<WId, Task::Ptr> Dict;
 
-    Task(WId win, TQObject *parent, const char *name = 0);
+    Task(WId win, TQObject *parent, const char *name = nullptr);
     virtual ~Task();
 
     WId window() const { return _win; }
@@ -495,8 +495,8 @@ public:
     /**
      * Constructs a task drag object for a task list.
      */
-    TaskDrag(const Task::List& tasks, TQWidget* source = 0,
-             const char* name = 0);
+    TaskDrag(const Task::List& tasks, TQWidget* source = nullptr,
+             const char* name = nullptr);
     ~TaskDrag();
 
     /**
@@ -529,7 +529,7 @@ public:
     typedef TQValueVector<Startup::Ptr> List;
 
     Startup( const TDEStartupInfoId& id, const TDEStartupInfoData& data, TQObject * parent,
-        const char *name = 0);
+        const char *name = nullptr);
     virtual ~Startup();
 
     /**

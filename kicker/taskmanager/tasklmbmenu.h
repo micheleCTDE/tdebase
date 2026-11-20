@@ -56,7 +56,7 @@ class TDE_EXPORT TaskLMBMenu : public TQPopupMenu
     TQ_OBJECT
 
 public:
-    TaskLMBMenu(const Task::List& list, TQWidget *parent = 0, const char *name = 0);
+    TaskLMBMenu(const Task::List& list, TQWidget *parent = nullptr, const char *name = nullptr);
 
 protected slots:
     void dragSwitch();

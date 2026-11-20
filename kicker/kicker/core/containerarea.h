@@ -48,7 +48,7 @@ class ContainerArea : public Panner
     TQ_OBJECT
 
 public:
-    ContainerArea( TDEConfig* config, TQWidget* parent, TQPopupMenu* opMenu, const char* name = 0 );
+    ContainerArea( TDEConfig* config, TQWidget* parent, TQPopupMenu* opMenu, const char* name = nullptr );
     ~ContainerArea();
 
     void initialize(bool useDefaultConfig);
@@ -80,7 +80,7 @@ public:
 
     void configure();
 
-    bool inMoveOperation() const { return (_moveAC != 0); }
+    bool inMoveOperation() const { return _moveAC != nullptr; }
     int widthForHeight(int height) const;
     int heightForWidth(int width) const;
 
@@ -177,7 +177,7 @@ class DragIndicator : public TQWidget
     TQ_OBJECT
 
 public:
-    DragIndicator(TQWidget* parent = 0, const char* name = 0);
+    DragIndicator(TQWidget* parent = nullptr, const char* name = nullptr);
     ~DragIndicator() {}
 
     TQSize preferredSize() const { return _preferredSize; }

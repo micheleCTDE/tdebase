@@ -43,7 +43,7 @@ class AppletContainer : public BaseContainer
     TQ_OBJECT
 
 public:
-    AppletContainer(const AppletInfo& info, TQPopupMenu* opMenu, bool isImmutable = false, TQWidget* parent = 0);
+    AppletContainer(const AppletInfo& info, TQPopupMenu* opMenu, bool isImmutable = false, TQWidget* parent = nullptr);
 
     KPanelApplet::Type type() const { return _type; }
     const AppletInfo& info() const { return _info; }

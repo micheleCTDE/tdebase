@@ -66,13 +66,13 @@ KMiniPagerButton::KMiniPagerButton(int desk, bool useViewPorts, const TQPoint& v
       m_desktop(desk),
       m_useViewports(useViewPorts),
       m_viewport(viewport),
-      m_lineEdit(0),
-      m_sharedPixmap(0),
-      m_bgPixmap(0),
+      m_lineEdit(nullptr),
+      m_sharedPixmap(nullptr),
+      m_bgPixmap(nullptr),
       m_isCommon(false),
-      m_currentWindow(0),
-      m_updateCompressor(0, "KMiniPagerButton::updateCompressor"),
-      m_dragSwitchTimer(0, "KMiniPagerButton::dragSwitchTimer"),
+      m_currentWindow(nullptr),
+      m_updateCompressor(nullptr, "KMiniPagerButton::updateCompressor"),
+      m_dragSwitchTimer(nullptr, "KMiniPagerButton::dragSwitchTimer"),
       m_inside(false)
 {
     setToggleButton(true);
@@ -183,14 +183,14 @@ void KMiniPagerButton::resizeEvent(TQResizeEvent *ev)
     }
 
     delete m_bgPixmap;
-    m_bgPixmap = 0;
+    m_bgPixmap = nullptr;
 
     TQButton::resizeEvent(ev);
 }
 
 void KMiniPagerButton::windowsChanged()
 {
-    m_currentWindow = 0;
+    m_currentWindow = nullptr;
 
     if (!m_updateCompressor.isActive())
     {
@@ -201,9 +201,9 @@ void KMiniPagerButton::windowsChanged()
 void KMiniPagerButton::backgroundChanged()
 {
     delete s_commonSharedPixmap;
-    s_commonSharedPixmap = 0;
+    s_commonSharedPixmap = nullptr;
     delete s_commonBgPixmap;
-    s_commonBgPixmap = 0;
+    s_commonBgPixmap = nullptr;
     loadBgPixmap();
 }
 
@@ -319,7 +319,7 @@ void KMiniPagerButton::backgroundLoaded( bool loaded )
                 s_commonBgPixmap = new KPixmap;
                 *s_commonBgPixmap = scalePixmap(*s_commonSharedPixmap, width(), height());
                 s_commonSharedPixmap->deleteLater(); // let others get the signal too
-                s_commonSharedPixmap = 0;
+                s_commonSharedPixmap = nullptr;
             }
             *m_bgPixmap = *s_commonBgPixmap;
         }
@@ -327,7 +327,7 @@ void KMiniPagerButton::backgroundLoaded( bool loaded )
         {
             *m_bgPixmap = scalePixmap(*m_sharedPixmap, width(), height());
             delete m_sharedPixmap;
-            m_sharedPixmap = 0L;
+            m_sharedPixmap = nullptr;
         }
 
         update();
@@ -437,7 +437,7 @@ void KMiniPagerButton::drawButton(TQPainter *bp)
     if (m_pager->desktopPreview())
     {
         KWinModule* twin = m_pager->twin();
-        KWin::WindowInfo *info = 0;
+        KWin::WindowInfo *info = nullptr;
         int dw = TQApplication::desktop()->width();
         int dh = TQApplication::desktop()->height();
 
@@ -743,7 +743,7 @@ bool KMiniPagerButton::eventFilter( TQObject *o, TQEvent * e)
         m_pager->twin()->setDesktopName( m_desktop, m_lineEdit->text() );
         m_desktopName = m_lineEdit->text();
         TQTimer::singleShot( 0, m_lineEdit, TQ_SLOT( deleteLater() ) );
-        m_lineEdit = 0;
+        m_lineEdit = nullptr;
         return true;
     }
 

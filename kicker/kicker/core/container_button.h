@@ -39,7 +39,7 @@ class ButtonContainer : public BaseContainer
     TQ_OBJECT
 
 public:
-    ButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = 0);
+    ButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = nullptr);
 
     virtual bool isValid() const;
     virtual bool isAMenu() const { return false; }
@@ -82,8 +82,8 @@ protected:
 class KMenuButtonContainer : public ButtonContainer
 {
 public:
-    KMenuButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    KMenuButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = 0);
+    KMenuButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    KMenuButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = nullptr);
     virtual TQString appletType() const { return "KMenuButton"; }
     virtual TQString icon() const { return "kmenu"; }
     virtual TQString visibleName() const { return i18n("TDE Menu"); }
@@ -95,8 +95,8 @@ public:
 class DesktopButtonContainer : public ButtonContainer
 {
 public:
-    DesktopButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    DesktopButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = 0);
+    DesktopButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    DesktopButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = nullptr);
     TQString appletType() const { return "DesktopButton"; }
     virtual TQString icon() const { return "desktop"; }
     virtual TQString visibleName() const { return i18n("Desktop Access"); }
@@ -105,9 +105,9 @@ public:
 class ServiceButtonContainer : public ButtonContainer
 {
 public:
-    ServiceButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    ServiceButtonContainer(const KService::Ptr & service,  TQPopupMenu* opMenu,TQWidget* parent = 0);
-    ServiceButtonContainer(const TQString& desktopFile,  TQPopupMenu* opMenu,TQWidget* parent = 0);
+    ServiceButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    ServiceButtonContainer(const KService::Ptr & service,  TQPopupMenu* opMenu,TQWidget* parent = nullptr);
+    ServiceButtonContainer(const TQString& desktopFile,  TQPopupMenu* opMenu,TQWidget* parent = nullptr);
     TQString appletType() const { return "ServiceButton"; }
     virtual TQString icon() const;
     virtual TQString visibleName() const;
@@ -116,8 +116,8 @@ public:
 class URLButtonContainer : public ButtonContainer
 {
 public:
-    URLButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    URLButtonContainer(const TQString& url, TQPopupMenu* opMenu, TQWidget* parent = 0);
+    URLButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    URLButtonContainer(const TQString& url, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
     TQString appletType() const { return "URLButton"; }
     virtual TQString icon() const;
     virtual TQString visibleName() const;
@@ -126,8 +126,8 @@ public:
 class BrowserButtonContainer : public ButtonContainer
 {
 public:
-    BrowserButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    BrowserButtonContainer(const TQString& startDir, TQPopupMenu* opMenu, const TQString& icon = "kdisknav", TQWidget* parent = 0);
+    BrowserButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    BrowserButtonContainer(const TQString& startDir, TQPopupMenu* opMenu, const TQString& icon = "kdisknav", TQWidget* parent = nullptr);
     TQString appletType() const { return "BrowserButton"; }
     virtual TQString icon() const { return "kdisknav"; }
     virtual TQString visibleName() const { return i18n("Quick Browser"); }
@@ -137,8 +137,8 @@ public:
 class ServiceMenuButtonContainer : public ButtonContainer
 {
 public:
-    ServiceMenuButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    ServiceMenuButtonContainer(const TQString& relPath, TQPopupMenu* opMenu, TQWidget* parent = 0);
+    ServiceMenuButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    ServiceMenuButtonContainer(const TQString& relPath, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
     TQString appletType() const { return "ServiceMenuButton"; }
     virtual TQString icon() const;
     virtual TQString visibleName() const;
@@ -148,8 +148,8 @@ public:
 class WindowListButtonContainer : public ButtonContainer
 {
 public:
-    WindowListButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    WindowListButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = 0);
+    WindowListButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    WindowListButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = nullptr);
     TQString appletType() const { return "WindowListButton"; }
     virtual TQString icon() const { return "window_duplicate"; }
     virtual TQString visibleName() const { return i18n("Windowlist"); }
@@ -159,8 +159,8 @@ public:
 class BookmarksButtonContainer : public ButtonContainer
 {
 public:
-    BookmarksButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = 0);
-    BookmarksButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = 0);
+    BookmarksButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget* parent = nullptr);
+    BookmarksButtonContainer(TQPopupMenu* opMenu, TQWidget* parent = nullptr);
     TQString appletType() const { return "BookmarksButton"; }
     virtual TQString icon() const { return "bookmark"; }
     virtual TQString visibleName() const { return i18n("Bookmarks"); }
@@ -170,11 +170,11 @@ public:
 class NonKDEAppButtonContainer : public ButtonContainer
 {
 public:
-    NonKDEAppButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget *parent=0);
+    NonKDEAppButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget *parent=nullptr);
     NonKDEAppButtonContainer(const TQString &name, const TQString &description,
                              const TQString &filePath, const TQString &icon,
                              const TQString &cmdLine, bool inTerm,
-                             TQPopupMenu* opMenu, TQWidget* parent = 0);
+                             TQPopupMenu* opMenu, TQWidget* parent = nullptr);
     TQString appletType() const { return "ExecButton"; }
     virtual TQString icon() const { return "application-x-executable"; }
     virtual TQString visibleName() const { return i18n("Non-TDE Application"); }
@@ -183,8 +183,8 @@ public:
 class ExtensionButtonContainer : public ButtonContainer
 {
 public:
-    ExtensionButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget *parent=0);
-    ExtensionButtonContainer(const TQString& desktopFile, TQPopupMenu* opMenu, TQWidget *parent= 0);
+    ExtensionButtonContainer(const TDEConfigGroup& config, TQPopupMenu* opMenu, TQWidget *parent=nullptr);
+    ExtensionButtonContainer(const TQString& desktopFile, TQPopupMenu* opMenu, TQWidget *parent= nullptr);
     TQString appletType() const { return "ExtensionButton"; }
     virtual TQString icon() const;
     virtual TQString visibleName() const;

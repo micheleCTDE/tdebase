@@ -31,7 +31,7 @@ class LookAndFeelTab : public LookAndFeelTabBase
     TQ_OBJECT
 
 public:
-    LookAndFeelTab(TQWidget *parent = 0, const char* name = 0);
+    LookAndFeelTab(TQWidget *parent = nullptr, const char* name = nullptr);
 
     void load();
     void load(bool useDefaults);

@@ -46,9 +46,9 @@ K_EXPORT_KICKER_MENUEXT(konsole, KonsoleMenu)
 
 KonsoleMenu::KonsoleMenu(TQWidget *parent, const char *name, const TQStringList& /* args */)
     : KPanelMenu("", parent, name),
-      m_profileMenu(0),
-      m_bookmarksSession(0),
-      m_bookmarkHandlerSession(0)
+      m_profileMenu(nullptr),
+      m_bookmarksSession(nullptr),
+      m_bookmarkHandlerSession(nullptr)
 {
 }
 

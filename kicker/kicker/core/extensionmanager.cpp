@@ -46,7 +46,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "extensionmanager.h"
 
-ExtensionManager* ExtensionManager::m_self = 0;
+ExtensionManager* ExtensionManager::m_self = nullptr;
 
 ExtensionManager* ExtensionManager::the()
 {
@@ -59,9 +59,9 @@ ExtensionManager* ExtensionManager::the()
 }
 
 ExtensionManager::ExtensionManager()
-    : TQObject(0, "ExtensionManager"),
-      m_menubarPanel(0),
-      m_mainPanel(0),
+    : TQObject(nullptr, "ExtensionManager"),
+      m_menubarPanel(nullptr),
+      m_mainPanel(nullptr),
       m_panelCounter(-1),
       m_loadingContainers(false)
 {
@@ -71,7 +71,7 @@ ExtensionManager::~ExtensionManager()
 {
     if (this == m_self)
     {
-        m_self = 0;
+        m_self = nullptr;
     }
 
     ExtensionList::iterator itEnd = _containers.end();
@@ -117,7 +117,7 @@ void ExtensionManager::initialize()
 
     if (!m_mainPanel)
     {
-        KMessageBox::error(0, i18n("The TDE panel (kicker) could not load the main panel "
+        KMessageBox::error(nullptr, i18n("The TDE panel (kicker) could not load the main panel "
                                    "due to a problem with your installation. "),
                            i18n("Fatal Error!"));
         exit(1);
@@ -228,7 +228,7 @@ void ExtensionManager::configureMenubar(bool duringInit)
     {
         int screen = m_menubarPanel->xineramaScreen();
         delete m_menubarPanel;
-        m_menubarPanel = 0;
+        m_menubarPanel = nullptr;
 
         if (!m_loadingContainers) {
             emit desktopIconsAreaChanged(desktopIconsArea(screen), screen);
@@ -314,7 +314,7 @@ void ExtensionManager::migrateMenubar()
                         TQString menubarConfig = locate("config", extension);
                         TDEIO::NetAccess::copy(menubarConfig,
                                              locateLocal("config",
-                                             "kicker_menubarpanelrc"), 0);
+                                             "kicker_menubarpanelrc"), nullptr);
                         elist.remove(it);
                         config->setGroup("General");
                         config->writeEntry("Extensions2", elist);

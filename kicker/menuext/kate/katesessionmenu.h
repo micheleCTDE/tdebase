@@ -26,7 +26,7 @@
 class KateSessionMenu : public KPanelMenu {
   TQ_OBJECT
   public:
-    KateSessionMenu( TQWidget *parent=0, const char *name=0, const TQStringList& /*args*/=TQStringList() );
+    KateSessionMenu( TQWidget *parent=nullptr, const char *name=nullptr, const TQStringList& /*args*/=TQStringList() );
     ~KateSessionMenu();
 
   public slots:

@@ -152,7 +152,7 @@ void PreferencesDialog::setExcludedMedia(TQStringList excludedList)
 
 	KFileItemListIterator it( mMedia );
 	KFileItem *file;
-	while ( (file = it.current()) != 0 )
+	while ( (file = it.current()) != nullptr )
 	{
 		++it;
 

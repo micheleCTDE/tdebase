@@ -122,7 +122,7 @@ void KasBarExtension::setDetached( bool detach )
     if ( detach ) {
 
 	int wflags = TQt::WStyle_Customize | TQt::WX11BypassWM | TQt::WStyle_DialogBorder | TQt::WStyle_StaysOnTop;
-	kasbar->reparent( 0, (WFlags)wflags, kasbar->detachedPosition(), true );
+	kasbar->reparent( nullptr, (WFlags)wflags, kasbar->detachedPosition(), true );
 	updateGeometry();
 	resize( detachedSize() );
     }

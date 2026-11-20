@@ -64,7 +64,7 @@ PanelServiceMenu::PanelServiceMenu(const TQString & label, const TQString & relP
       insertInlineHeader_( insertInlineHeader ),
       clearOnClose_(false),
       addmenumode_(addmenumode),
-      popupMenu_(0)
+      popupMenu_(nullptr)
 {
     excludeNoDisplay_=true;
 
@@ -557,7 +557,7 @@ void PanelServiceMenu::slotExec(int id)
 
     KService::Ptr service = static_cast<KService *>(e);
     TDEApplication::startServiceByDesktopPath(service->desktopEntryPath(),
-      TQStringList(), 0, 0, 0, "", true);
+      TQStringList(), nullptr, nullptr, nullptr, "", true);
 
     updateRecentlyUsedApps(service);
     startPos_ = TQPoint(-1,-1);
@@ -655,7 +655,7 @@ void PanelServiceMenu::mouseReleaseEvent(TQMouseEvent * ev)
     }
 
     delete popupMenu_;
-    popupMenu_ = 0;
+    popupMenu_ = nullptr;
 
     KPanelMenu::mouseReleaseEvent(ev);
 }
@@ -842,7 +842,7 @@ void PanelServiceMenu::dragLeaveEvent(TQDragLeaveEvent *)
     // see PanelServiceMenu::dragEnterEvent why this is nescessary
     if (!frameGeometry().contains(TQCursor::pos()))
     {
-        KURLDrag::setTarget(0);
+        KURLDrag::setTarget(nullptr);
     }
 }
 
@@ -888,7 +888,7 @@ void PanelServiceMenu::slotClose()
     }
 
     delete popupMenu_;
-    popupMenu_ = 0;
+    popupMenu_ = nullptr;
 }
 
 void PanelServiceMenu::slotClear()
@@ -935,7 +935,7 @@ void PanelServiceMenu::setSearchString(const TQString &searchString)
         KService* s = dynamic_cast< KService* >( static_cast< KSycocaEntry* >( entryMap_[ id ]));
         TQString menuText = text(id);
         if (menuText.contains(searchString, false) > 0
-            || ( s != NULL && ( s->name().contains(searchString, false) > 0
+            || ( s && ( s->name().contains(searchString, false) > 0
                                || s->exec().contains(searchString, false) > 0
                                || s->comment().contains(searchString, false) > 0
                                || s->genericName().contains(searchString, false) > 0

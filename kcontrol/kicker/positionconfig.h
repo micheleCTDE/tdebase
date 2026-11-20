@@ -27,7 +27,7 @@ class PositionConfig : public TDECModule
     TQ_OBJECT
 
 public:
-    PositionConfig(TQWidget *parent = 0, const char *name = 0);
+    PositionConfig(TQWidget *parent = nullptr, const char *name = nullptr);
 
     void load();
     void save();

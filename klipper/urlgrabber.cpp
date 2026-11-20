@@ -48,9 +48,9 @@
 URLGrabber::URLGrabber( TDEConfig* config )
  : m_config( config )
 {
-    if( m_config == NULL )
+    if( !m_config )
         m_config = kapp->config();
-    myMenu = 0L;
+    myMenu = nullptr;
     myPopupKillTimeout = 8;
     m_stripWhiteSpace = true;
 
@@ -114,7 +114,7 @@ void URLGrabber::setActionList( ActionList *list )
 const ActionList& URLGrabber::matchingActions( const TQString& clipData )
 {
     myMatches.clear();
-    ClipAction *action = 0L;
+    ClipAction *action = nullptr;
     ActionListIterator it( *myActions );
     for ( action = it.current(); action; action = ++it ) {
         if ( action->matches( clipData ) )
@@ -148,8 +148,8 @@ void URLGrabber::actionMenu( bool wm_class_check )
         return;
 
     ActionListIterator it( matchingActions( myClipData ) );
-    ClipAction *action = 0L;
-    ClipCommand *command = 0L;
+    ClipAction *action = nullptr;
+    ClipCommand *command = nullptr;
 
     if ( it.count() > 0 ) {
 	// don't react on konqi's/netscape's urls...
@@ -252,7 +252,7 @@ void URLGrabber::execute( const struct ClipCommand *command,
 
         TDEProcess proc;
         const char *shell = getenv("KLIPPER_SHELL");
-        if (shell==NULL) shell = getenv("SHELL");
+        if (!shell) shell = getenv("SHELL");
         proc.setUseShell(true,shell);
 
         proc << cmdLine.stripWhiteSpace();
@@ -266,7 +266,7 @@ void URLGrabber::execute( const struct ClipCommand *command,
 void URLGrabber::editData()
 {
     myPopupKillTimer->stop();
-    KDialogBase *dlg = new KDialogBase( 0, 0, true,
+    KDialogBase *dlg = new KDialogBase( nullptr, nullptr, true,
                                         i18n("Edit Contents"),
                                         KDialogBase::Ok | KDialogBase::Cancel);
     KTextEdit *edit = new KTextEdit( dlg );
@@ -285,7 +285,7 @@ void URLGrabber::editData()
     {
         delete dlg;
         myMenu->deleteLater();
-        myMenu = 0L;
+        myMenu = nullptr;
     }
 }
 
@@ -387,7 +387,7 @@ void URLGrabber::slotKillPopupMenu()
     }
 
     delete myMenu;
-    myMenu = 0L;
+    myMenu = nullptr;
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -429,7 +429,7 @@ ClipAction::ClipAction( const ClipAction& action )
     myRegExp      = action.myRegExp;
     myDescription = action.myDescription;
 
-    ClipCommand *command = 0L;
+    ClipCommand *command = nullptr;
     TQPtrListIterator<ClipCommand> it( myCommands );
     for ( ; it.current(); ++it ) {
         command = it.current();

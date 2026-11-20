@@ -158,19 +158,19 @@ class ItemView : public TDEListView
 
     TQ_OBJECT
 public:
-    ItemView(TQWidget* parent, const char* name = 0);
+    ItemView(TQWidget* parent, const char* name = nullptr);
+    KMenuItem* insertItem( const TQString& icon, const TQString& text, const TQString& description, int nId, int nIndex, KMenuItem* parentItem = nullptr );
+    KMenuItem* insertItem( const TQString& icon, const TQString& text, const TQString& description, const TQString& path, int nId, int nIndex, KMenuItem* parentItem = nullptr );
 
-    KMenuItem* insertItem( const TQString& icon, const TQString& text, const TQString& description, int nId, int nIndex, KMenuItem* parentItem = 0 );
-    KMenuItem* insertItem( const TQString& icon, const TQString& text, const TQString& description, const TQString& path, int nId, int nIndex, KMenuItem* parentItem = 0 );
     int insertItem( PopupMenuTitle*, int, int);
     int setItemEnabled(int id, bool enabled);
     KMenuItemSeparator *insertSeparator(int id, const TQString& text, int nIndex);
     KMenuItemHeader *insertHeader(int id, const TQString &relpath);
-    KMenuItem* insertMenuItem(KService::Ptr & s, int nId, int nIndex = -1, KMenuItem* parentItem = 0,
+    KMenuItem* insertMenuItem(KService::Ptr & s, int nId, int nIndex = -1, KMenuItem* parentItem = nullptr,
                         const TQString &aliasname = TQString::null, const TQString &label = TQString::null,
                         const TQString &categoryIcon = TQString::null);
     KMenuItem* insertRecentlyItem(const TQString& s, int nId, int nIndex = -1);
-    KMenuItem* insertDocumentItem(const TQString& s, int nId, int nIndex = -1 , const TQStringList* suppressGenericNames = 0,
+    KMenuItem* insertDocumentItem(const TQString& s, int nId, int nIndex = -1 , const TQStringList* suppressGenericNames = nullptr,
                         const TQString& aliasname = TQString::null);
     KMenuItem* insertSubItem(const TQString& icon, const TQString& caption, const TQString& description, const TQString& path, KMenuItem* parentItem);
     KMenuItem* findItem(int nId);
@@ -224,7 +224,7 @@ private:
 class FavoritesItemView : public ItemView
 {
 public:
-    FavoritesItemView(TQWidget* parent, const char* name = 0);
+    FavoritesItemView(TQWidget* parent, const char* name = nullptr);
 
 protected:
     virtual bool acceptDrag (TQDropEvent* event) const;

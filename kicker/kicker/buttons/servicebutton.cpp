@@ -41,7 +41,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ServiceButton::ServiceButton(const TQString& desktopFile, TQWidget* parent)
   : PanelButton(parent, "ServiceButton"),
-    _service(0)
+    _service(nullptr)
 {
     loadServiceFromId(desktopFile);
     initialize();
@@ -63,7 +63,7 @@ ServiceButton::ServiceButton(const KService::Ptr &service, TQWidget* parent)
 
 ServiceButton::ServiceButton( const TDEConfigGroup& config, TQWidget* parent )
   : PanelButton(parent, "ServiceButton"),
-    _service(0)
+    _service(nullptr)
 {
     TQString id;
     if (config.hasKey("StorageId"))
@@ -85,7 +85,7 @@ void ServiceButton::loadServiceFromId(const TQString &id)
        don't need to delete it
     delete _service;
     */
-    _service = 0;
+    _service = nullptr;
 
     if (_id.startsWith(":"))
     {
@@ -220,7 +220,7 @@ void ServiceButton::properties()
     serviceURL.setPath(path);
 
     // the KPropertiesDialog deletes itself, so this isn't a memory leak
-    KPropertiesDialog* dialog = new KPropertiesDialog(serviceURL, 0, 0,
+    KPropertiesDialog* dialog = new KPropertiesDialog(serviceURL, nullptr, nullptr,
                                                       false, false);
     dialog->setFileNameReadOnly(true);
     connect(dialog, TQ_SIGNAL(saveAs(const KURL &, KURL &)),
@@ -258,5 +258,5 @@ bool ServiceButton::checkForBackingFile()
     // know still know what to be looking for.
     _id = id;
 
-    return _service != 0;
+    return _service != nullptr;
 }

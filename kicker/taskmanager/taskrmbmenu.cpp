@@ -59,7 +59,7 @@ TaskRMBMenu::TaskRMBMenu(const Task::List& theTasks, bool show, TQPopupMenu* mov
 TaskRMBMenu::TaskRMBMenu(Task::Ptr task, bool show, TQWidget *parent, const char *name)
 	: TQPopupMenu( parent, name )
 	, showAll( show )
-	, taskMoveMenu( NULL )
+	, taskMoveMenu( nullptr )
 {
 	fillMenu(task);
 }

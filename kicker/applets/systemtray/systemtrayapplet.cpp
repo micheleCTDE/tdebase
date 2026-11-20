@@ -84,7 +84,7 @@ SystemTrayApplet::SystemTrayApplet(const TQString& configFile, Type type, int ac
     m_rightSpacer(nullptr),
     m_clockApplet(nullptr),
     m_settingsDialog(nullptr),
-    m_iconSelector(0),
+    m_iconSelector(nullptr),
     m_autoRetractTimer(nullptr),
     m_autoRetract(false),
     m_iconSize(24),
@@ -250,7 +250,7 @@ void SystemTrayApplet::preferences()
         return;
     }
 
-    m_settingsDialog = new KDialogBase(0, "systrayconfig",
+    m_settingsDialog = new KDialogBase(nullptr, "systrayconfig",
                                        false, i18n("Configure System Tray"),
                                        KDialogBase::Ok | KDialogBase::Apply | KDialogBase::Cancel,
                                        KDialogBase::Ok, true);
@@ -335,8 +335,8 @@ void SystemTrayApplet::preferences()
 void SystemTrayApplet::settingsDialogFinished()
 {
     m_settingsDialog->delayedDestruct();
-    m_settingsDialog = 0;
-    m_iconSelector = 0;
+    m_settingsDialog = nullptr;
+    m_iconSelector = nullptr;
 }
 
 void SystemTrayApplet::applySettings()
@@ -476,7 +476,7 @@ void SystemTrayApplet::showExpandButton(bool show)
     {
         if (!m_expandButton)
         {
-            m_expandButton = new SimpleArrowButton(this, TQt::UpArrow, 0, KickerSettings::showDeepButtons());
+            m_expandButton = new SimpleArrowButton(this, TQt::UpArrow, nullptr, KickerSettings::showDeepButtons());
             m_expandButton->installEventFilter(this);
             refreshExpandButton();
 
@@ -590,7 +590,7 @@ void SystemTrayApplet::embedWindow( WId w, bool kde_tray )
     if (kde_tray)
     {
         static Atom hack_atom = XInternAtom( tqt_xdisplay(), "_TDE_SYSTEM_TRAY_EMBEDDING", False );
-        XChangeProperty( tqt_xdisplay(), w, hack_atom, hack_atom, 32, PropModeReplace, NULL, 0 );
+        XChangeProperty( tqt_xdisplay(), w, hack_atom, hack_atom, 32, PropModeReplace, nullptr, 0 );
         emb->embed(w);
         XDeleteProperty( tqt_xdisplay(), w, hack_atom );
     }
@@ -808,7 +808,7 @@ int SystemTrayApplet::maxIconWidth() const
     TrayEmbedList::const_iterator lastEmb = m_shownWins.end();
     for (TrayEmbedList::const_iterator emb = m_shownWins.begin(); emb != lastEmb; ++emb)
     {
-        if (*emb == 0)
+        if (!(*emb))
         {
             continue;
         }
@@ -843,7 +843,7 @@ int SystemTrayApplet::maxIconHeight() const
     TrayEmbedList::const_iterator lastEmb = m_shownWins.end();
     for (TrayEmbedList::const_iterator emb = m_shownWins.begin(); emb != lastEmb; ++emb)
     {
-        if (*emb == 0)
+        if (!(*emb))
         {
             continue;
         }
@@ -860,7 +860,7 @@ int SystemTrayApplet::maxIconHeight() const
         lastEmb = m_hiddenWins.end();
         for (TrayEmbedList::const_iterator emb = m_hiddenWins.begin(); emb != m_hiddenWins.end(); ++emb)
         {
-            if (*emb == 0)
+            if (!(*emb))
             {
                 continue;
             }
@@ -1205,7 +1205,7 @@ void TrayEmbed::ensureBackgroundSet()
         // Create the ARGB pixmap
         Pixmap argbpixmap = XCreatePixmap(x11Display(), embeddedWinId(), width(), height(), 32);
         GC gc;
-        gc = XCreateGC(x11Display(), embeddedWinId(), 0, 0);
+        gc = XCreateGC(x11Display(), embeddedWinId(), 0, nullptr);
         int w = bgImage.width();
         int h = bgImage.height();
         for (int y = 0; y < h; ++y) {

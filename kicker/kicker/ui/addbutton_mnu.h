@@ -34,8 +34,8 @@ class PanelAddButtonMenu : public PanelServiceMenu
 
 public:
     PanelAddButtonMenu(ContainerArea* cArea, const TQString & label, const TQString & relPath,
-		       TQWidget * parent  = 0, const char * name = 0,const TQString& _inlineHeader= TQString::null);
-    PanelAddButtonMenu(ContainerArea* cArea, TQWidget * parent = 0, const char * name = 0, const TQString& _inlineHeader= TQString::null);
+		       TQWidget * parent  = nullptr, const char * name = nullptr,const TQString& _inlineHeader= TQString::null);
+    PanelAddButtonMenu(ContainerArea* cArea, TQWidget * parent = nullptr, const char * name = nullptr, const TQString& _inlineHeader= TQString::null);
 
 protected slots:
     virtual void slotExec(int id);

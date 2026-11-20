@@ -75,8 +75,8 @@ void kSubMenuItem::stateChange(bool state)
 
 MenuTab::MenuTab( TQWidget *parent, const char* name )
   : MenuTabBase (parent, name),
-    m_bookmarkMenu(0),
-    m_quickBrowserMenu(0),
+    m_bookmarkMenu(nullptr),
+    m_quickBrowserMenu(nullptr),
     m_kmenu_button_changed(false)
 {
     // connections
@@ -144,7 +144,7 @@ void MenuTab::load( bool useDefaults )
     ext_default << "prefmenu.desktop" << "systemmenu.desktop";
     TQStringList ext = c->readListEntry("Extensions", ext_default);
     TQStringList dirs = TDEGlobal::dirs()->findDirs("data", "kicker/menuext");
-    kSubMenuItem* menuItem(0);
+    kSubMenuItem* menuItem(nullptr);
     for (TQStringList::ConstIterator dit=dirs.begin(); dit!=dirs.end(); ++dit)
     {
         TQDir d(*dit, "*.desktop");
@@ -225,7 +225,7 @@ void MenuTab::save()
     c->setGroup("menus");
 
     TQStringList ext;
-    TQListViewItem *item(0);
+    TQListViewItem *item(nullptr);
     for (item = m_subMenus->firstChild(); item; item = item->nextSibling())
     {
         bool isOn = static_cast<kSubMenuItem*>(item)->isOn();
@@ -326,9 +326,9 @@ void MenuTab::launchMenuEditor()
 {
     if ( TDEApplication::startServiceByDesktopName( "kmenuedit",
                                                   TQString::null /*url*/,
-                                                  0 /*error*/,
-                                                  0 /*dcopservice*/,
-                                                  0 /*pid*/,
+                                                  nullptr /*error*/,
+                                                  nullptr /*dcopservice*/,
+                                                  nullptr /*pid*/,
                                                   "" /*startup_id*/,
                                                   true /*nowait*/ ) != 0 )
     {

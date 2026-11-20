@@ -232,7 +232,7 @@ AddAppletDialog::AddAppletDialog(ContainerArea* cArea,
                                  TQWidget* parent,
                                  const char* name)
     : KDialogBase(parent, name, false, i18n("Add Applet"), 0),
-      m_selectedApplet(0),
+      m_selectedApplet(nullptr),
       m_containerArea(cArea),
       m_insertionPoint(Kicker::the()->insertionPoint()),
       m_closing(false),
@@ -261,7 +261,7 @@ AddAppletDialog::AddAppletDialog(ContainerArea* cArea,
     connect(m_mainWidget->closeButton, TQ_SIGNAL(clicked()), this, TQ_SLOT(close()));
 
     m_selectedType = AppletInfo::Undefined;
-    m_appletBox = 0;
+    m_appletBox = nullptr;
 
     TQTimer::singleShot(0, this, TQ_SLOT(populateApplets()));
 }
@@ -422,7 +422,7 @@ void AddAppletDialog::addApplet(AppletWidget* applet)
     TQPoint prevInsertionPoint = Kicker::the()->insertionPoint();
     Kicker::the()->setInsertionPoint(m_insertionPoint);
 
-    const TQWidget* appletContainer = 0;
+    const TQWidget* appletContainer = nullptr;
 
     if (applet->info().type() == AppletInfo::Applet)
     {

@@ -31,7 +31,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 WindowListButton::WindowListButton( TQWidget* parent )
   : PanelPopupButton( parent, "WindowListButton" )
-  , topMenu( 0 )
+  , topMenu( nullptr )
 {
     topMenu = new KWindowListMenu( this );
     setPopup(topMenu);

@@ -46,16 +46,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 URLButton::URLButton( const TQString& url, TQWidget* parent )
   : PanelButton( parent, "URLButton" )
-  , fileItem( 0 )
-  , pDlg( 0 )
+  , fileItem( nullptr )
+  , pDlg( nullptr )
 {
     initialize( url );
 }
 
 URLButton::URLButton( const TDEConfigGroup& config, TQWidget* parent )
   : PanelButton( parent, "URLButton" )
-  , fileItem( 0 )
-  , pDlg( 0 )
+  , fileItem( nullptr )
+  , pDlg( nullptr )
 {
     initialize( config.readPathEntry("URL") );
 }
@@ -147,7 +147,7 @@ void URLButton::dropEvent(TQDropEvent *ev)
         if(!execList.isEmpty())  {
              if (KDesktopFile::isDesktopFile(url.path())){
                 TDEApplication::startServiceByDesktopPath(url.path(), execList.toStringList(),
-                                                        0, 0, 0, "", true);
+                                                        nullptr, nullptr, nullptr, "", true);
              }
              else // attempt to interpret path as directory
              {
@@ -181,7 +181,7 @@ void URLButton::updateURL()
 	setToolTip();
     }
 
-    pDlg = 0L;
+    pDlg = nullptr;
 }
 
 void URLButton::properties()
@@ -189,12 +189,12 @@ void URLButton::properties()
     if ( (fileItem->isLocalFile() && !TQFile::exists(fileItem->url().path()) )
          || !fileItem->url().isValid())
     {
-        KMessageBox::error( 0L, i18n("The file %1 does not exist")
+        KMessageBox::error( nullptr, i18n("The file %1 does not exist")
 	                            .arg(fileItem->url().prettyURL()) );
         return;
     }
 
-    pDlg = new KPropertiesDialog(fileItem, 0L, 0L, false, false); // will delete itself
+    pDlg = new KPropertiesDialog(fileItem, nullptr, nullptr, false, false); // will delete itself
     pDlg->setFileNameReadOnly(true);
     connect(pDlg, TQ_SIGNAL(applied()), TQ_SLOT(updateURL()));
     pDlg->show();

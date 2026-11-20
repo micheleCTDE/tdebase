@@ -33,7 +33,7 @@ namespace KickoffSearch
         TQ_OBJECT
 
     public:
-        KickoffSearchInterface( TQObject* parent, const char* name = 0);
+        KickoffSearchInterface( TQObject* parent, const char* name = nullptr);
 
     public:
         virtual bool anotherHitMenuItemAllowed(int cat) = 0;

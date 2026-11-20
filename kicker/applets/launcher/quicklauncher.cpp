@@ -94,18 +94,18 @@ QuickLauncher::QuickLauncher(const TQString& configFile, Type type, int actions,
     m_needsRefresh = false;
     m_refreshEnabled = false;
 
-    m_configDialog = 0;
-    m_popup = 0;
-    m_appletPopup = 0;
-    m_removeAppsMenu = 0;
+    m_configDialog = nullptr;
+    m_popup = nullptr;
+    m_appletPopup = nullptr;
+    m_removeAppsMenu = nullptr;
 
     m_dragAccepted = false;
 
     m_buttons = new ButtonGroup;
     m_manager = new FlowGridManager;
-    m_newButtons = 0;
-    m_oldButtons = 0;
-    m_dragButtons = 0;
+    m_newButtons = nullptr;
+    m_oldButtons = nullptr;
+    m_dragButtons = nullptr;
 
     m_configAction = new TDEAction(i18n("Configure Quicklauncher..."), "configure", TDEShortcut(),
         this, TQ_SLOT(slotConfigure()), this);
@@ -144,7 +144,7 @@ QuickLauncher::QuickLauncher(const TQString& configFile, Type type, int actions,
 QuickLauncher::~QuickLauncher()
 {
     TDEGlobal::locale()->removeCatalogue("quicklauncher");
-    setCustomMenu(0);
+    setCustomMenu(nullptr);
     delete m_popup;
     delete m_appletPopup;
     delete m_removeAppsMenu;
@@ -626,7 +626,7 @@ void QuickLauncher::dropEvent(TQDropEvent *e)
         return;
     }
 
-    if (e->source() == 0)
+    if (!e->source())
     {
         for (uint n=0; n<m_dragButtons->size(); ++n)
         {
@@ -672,9 +672,9 @@ void QuickLauncher::clearTempButtons()
     }
     
     //delete temp ButtonGroups
-    delete m_newButtons; m_newButtons=0;
-    delete m_oldButtons; m_oldButtons=0;
-    delete m_dragButtons; m_dragButtons=0;
+    delete m_newButtons; m_newButtons=nullptr;
+    delete m_oldButtons; m_oldButtons=nullptr;
+    delete m_dragButtons; m_dragButtons=nullptr;
     
     //if an element allButtons is NOT in m_buttons (the ones we keep), delete it
     std::set<QuickButton *>::iterator iter = allButtons.begin();
@@ -951,7 +951,7 @@ void QuickLauncher::serviceStartedByStorageId(TQString /*starter*/, TQString sto
     kdDebug() << "storageId=" << storageId << " desktopURL=" << desktopMenuId << endl;
     // A service was started somwhere else. If the quicklauncher contains
     // this service too, we flash the icon
-    QuickButton *startedButton = 0;
+    QuickButton *startedButton = nullptr;
     std::set<TQString> buttonIdSet;
     for (uint n = 0; n < m_buttons->size(); ++n)
     {

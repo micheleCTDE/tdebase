@@ -92,8 +92,8 @@ static const int CHECK_ATTENTION_DELAY = 2000;
 KasTaskItem::KasTaskItem( KasTasker *parent, Task::Ptr task )
     : KasItem( parent ),
       task_(task),
-      thumbTimer(0),
-      attentionTimer(0)
+      thumbTimer(nullptr),
+      attentionTimer(nullptr)
 {
     setIcon( icon() );
     setAttention( task->demandsAttention() );
@@ -309,7 +309,7 @@ void KasTaskItem::stopAutoThumbnail()
 	return;
 
     delete thumbTimer;
-    thumbTimer = 0;
+    thumbTimer = nullptr;
 }
 
 void KasTaskItem::refreshThumbnail()
@@ -372,7 +372,7 @@ void KasTaskItem::showPropertiesDialog()
     //
     // Create Dialog
     //
-    TQDialog *dlg = new TQDialog( /*kasbar()*/0L, "task_props", false );
+    TQDialog *dlg = new TQDialog( /*kasbar()*/nullptr, "task_props", false );
 
     //
     // Title

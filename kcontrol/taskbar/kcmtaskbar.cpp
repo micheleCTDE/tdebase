@@ -63,7 +63,7 @@ TaskbarAppearance::TaskbarAppearance(TQString name,
       m_drawButtons(drawButtons),
       m_haloText(haloText),
       m_showButtonOnHover(showButtonOnHover),
-      m_settingsObject(NULL)
+      m_settingsObject(nullptr)
 {
     m_settingsObject = settingsObject;
     if (m_settingsObject)
@@ -76,7 +76,7 @@ TaskbarAppearance::TaskbarAppearance()
     : m_drawButtons(false),
       m_haloText(false),
       m_showButtonOnHover(true),
-      m_settingsObject(NULL)
+      m_settingsObject(nullptr)
 {
 }
 
@@ -200,7 +200,7 @@ TQStringList TaskbarConfig::i18ndisplayIconsNText()
 
 TaskbarConfig::TaskbarConfig(TQWidget *parent, const char* name, const TQStringList& args)
   : TDECModule(TaskBarFactory::instance(), parent, name),
-    m_settingsObject(NULL)
+    m_settingsObject(nullptr)
 {
     TQVBoxLayout *layout = new TQVBoxLayout(this, 0, KDialog::spacingHint());
     m_widget = new TaskbarConfigUI(this);
@@ -297,10 +297,10 @@ TaskbarConfig::TaskbarConfig(TQWidget *parent, const char* name, const TQStringL
 
     TDEAboutData *about = new TDEAboutData(I18N_NOOP("kcmtaskbar"),
                                        I18N_NOOP("TDE Taskbar Control Module"),
-                                       0, 0, TDEAboutData::License_GPL,
+                                       nullptr, nullptr, TDEAboutData::License_GPL,
                                        I18N_NOOP("(c) 2000 - 2001 Matthias Elter"));
 
-    about->addAuthor("Matthias Elter", 0, "elter@kde.org");
+    about->addAuthor("Matthias Elter", nullptr, "elter@kde.org");
     about->addCredit("Stefan Nikolaus", I18N_NOOP("TDEConfigXT conversion"),
                      "stefan.nikolaus@kdemail.net");
     setAboutData(about);

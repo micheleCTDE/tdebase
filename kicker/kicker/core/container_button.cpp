@@ -59,8 +59,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ButtonContainer::ButtonContainer(TQPopupMenu* opMenu, TQWidget* parent)
   : BaseContainer(opMenu, parent)
-  , _button(0)
-  , _layout(0)
+  , _button(nullptr)
+  , _layout(nullptr)
   , _oldpos(0,0)
 {
      setBackgroundOrigin(AncestorOrigin);
@@ -172,7 +172,7 @@ void ButtonContainer::embedButton(PanelButton* b)
 
 TQPopupMenu* ButtonContainer::createOpMenu()
 {
-    return new PanelAppletOpMenu(_actions, appletOpMenu(), 0, _button->title(),
+    return new PanelAppletOpMenu(_actions, appletOpMenu(), nullptr, _button->title(),
                                  _button->icon(), this);
 }
 
@@ -206,8 +206,8 @@ void ButtonContainer::dragButton(const KURL::List urls, const TQPixmap icon)
     }
 
     KMultipleDrag* dd = new KMultipleDrag(this);
-    dd->addDragObject(new KURLDrag(urls, 0));
-    dd->addDragObject(new PanelDrag(this, 0));
+    dd->addDragObject(new KURLDrag(urls, nullptr));
+    dd->addDragObject(new PanelDrag(this, nullptr));
     dd->setPixmap(icon);
     grabKeyboard();
     dd->dragMove();

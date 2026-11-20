@@ -53,10 +53,10 @@ TaskBarContainer::TaskBarContainer( bool enableFrame, TQString configFileOverrid
       configFile(configFileOverride),
       direction( KPanelApplet::Up ),
       showWindowListButton( true ),
-      windowListButton(0),
-      windowListMenu(0),
-      settingsObject(NULL),
-      globalSettingsObject(NULL)
+      windowListButton(nullptr),
+      windowListMenu(nullptr),
+      settingsObject(nullptr),
+      globalSettingsObject(nullptr)
 {
     if (configFile == "")
     {
@@ -125,11 +125,11 @@ void TaskBarContainer::configure()
     if (!showWindowListButton)
     {
         delete windowListButton;
-        windowListButton = 0;
+        windowListButton = nullptr;
         delete windowListMenu;
-        windowListMenu = 0;
+        windowListMenu = nullptr;
     }
-    else if (windowListButton == 0)
+    else if (!windowListButton)
     {
         // window list button
         windowListButton = new SimpleButton(this);

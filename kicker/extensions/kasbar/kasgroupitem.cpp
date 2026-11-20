@@ -290,7 +290,7 @@ void KasGroupItem::showGroupMenuAt( TQMouseEvent *ev )
 
 void KasGroupItem::showGroupMenuAt( const TQPoint &p )
 {
-    TaskRMBMenu *tm = new TaskRMBMenu(items, true, NULL, kasbar());
+    TaskRMBMenu *tm = new TaskRMBMenu(items, true, nullptr, kasbar());
     tm->insertItem( i18n("&Ungroup" ), this, TQ_SLOT( ungroup() ) );
     tm->insertSeparator();
     tm->insertItem( i18n("&Kasbar"), kasbar()->contextMenu() );

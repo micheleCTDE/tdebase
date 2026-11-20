@@ -34,14 +34,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ServiceMenuButton::ServiceMenuButton( const TQString& relPath, TQWidget* parent )
   : PanelPopupButton( parent, "ServiceMenuButton" )
-  , topMenu( 0 )
+  , topMenu( nullptr )
 {
     initialize( relPath );
 }
 
 ServiceMenuButton::ServiceMenuButton( const TDEConfigGroup& config, TQWidget* parent )
   : PanelPopupButton( parent, "ServiceMenuButton" )
-  , topMenu( 0 )
+  , topMenu( nullptr )
 {
     initialize( config.readPathEntry("RelPath") );
 }

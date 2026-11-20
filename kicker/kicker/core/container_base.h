@@ -43,7 +43,7 @@ public:
     typedef TQValueListIterator<BaseContainer*> Iterator;
     typedef TQValueListConstIterator<BaseContainer*> ConstIterator;
 
-    BaseContainer( TQPopupMenu* appletOpMenu, TQWidget* parent = 0, const char * name = 0 );
+    BaseContainer( TQPopupMenu* appletOpMenu, TQWidget* parent = nullptr, const char * name = nullptr );
     ~BaseContainer();
 
     virtual void reparent(TQWidget * parent, WFlags f, const TQPoint & p, bool showIt = false);

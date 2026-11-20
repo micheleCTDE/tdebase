@@ -49,7 +49,7 @@ class PrefMenu : public KPanelMenu
         void insertMenuItem(KService::Ptr & s,
                             int nId,
                             int nIndex= -1,
-                            const TQStringList *suppressGenericNames = 0);
+                            const TQStringList *suppressGenericNames = nullptr);
         virtual void mousePressEvent(TQMouseEvent *);
         virtual void mouseMoveEvent(TQMouseEvent *);
         virtual void dragEnterEvent(TQDragEnterEvent *);

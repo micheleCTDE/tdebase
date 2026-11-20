@@ -53,9 +53,9 @@ extern "C"
 TaskBarExtension::TaskBarExtension(const TQString& configFile, Type type,
                                    int actions, TQWidget *parent, const char *name)
     : KPanelExtension(configFile, type, actions, parent, name),
-      m_bgImage(0),
-      m_bgFilename(0),
-      m_rootPixmap(0)
+      m_bgImage(nullptr),
+      m_bgFilename(nullptr),
+      m_rootPixmap(nullptr)
 {
     TQHBoxLayout *layout = new TQHBoxLayout(this);
     m_container = new TaskBarContainer(false, TQString::null, this);
@@ -166,7 +166,7 @@ void TaskBarExtension::setBackgroundTheme()
     else if (m_rootPixmap)
     {
         delete m_rootPixmap;
-        m_rootPixmap = 0;
+        m_rootPixmap = nullptr;
     }
 
     unsetPalette();

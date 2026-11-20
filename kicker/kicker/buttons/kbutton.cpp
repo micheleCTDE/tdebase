@@ -92,7 +92,7 @@ int KButton::heightForWidth(int width) const
 void KButton::properties()
 {
     TDEApplication::startServiceByDesktopName("kmenuedit", TQStringList(),
-                                            0, 0, 0, "", true);
+                                            nullptr, nullptr, nullptr, "", true);
 }
 
 void KButton::initPopup()

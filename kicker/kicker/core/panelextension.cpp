@@ -56,11 +56,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 PanelExtension::PanelExtension(const TQString& configFile, TQWidget *parent, const char *name)
     : DCOPObject(TQCString("ChildPanel_") + TQString::number((ulong)this).latin1()),
       KPanelExtension(configFile, KPanelExtension::Stretch, 0, parent, name),
-      _opMnu(0),
-      m_panelAddMenu(0),
-      m_removeMnu(0),
-      m_addExtensionMenu(0),
-      m_removeExtensionMenu(0),
+      _opMnu(nullptr),
+      m_panelAddMenu(nullptr),
+      m_removeMnu(nullptr),
+      m_addExtensionMenu(nullptr),
+      m_removeExtensionMenu(nullptr),
       _configFile(configFile),
       m_opMenuBuilt( false )
 {
@@ -264,12 +264,12 @@ void PanelExtension::addAppletContainer(const TQString &desktopFile)
 
 bool PanelExtension::insertApplet(const TQString& desktopFile, int index)
 {
-    return _containerArea->addApplet(desktopFile, false, index) != 0;
+    return _containerArea->addApplet(desktopFile, false, index) != nullptr;
 }
 
 bool PanelExtension::insertImmutableApplet(const TQString& desktopFile, int index)
 {
-    return _containerArea->addApplet(desktopFile, true, index) != 0;
+    return _containerArea->addApplet(desktopFile, true, index) != nullptr;
 }
 
 TQStringList PanelExtension::listApplets()
@@ -320,13 +320,13 @@ void PanelExtension::slotBuildOpMenu()
     _opMnu->clear();
 
     delete m_panelAddMenu;
-    m_panelAddMenu = 0;
+    m_panelAddMenu = nullptr;
     delete m_removeMnu;
-    m_removeMnu = 0;
+    m_removeMnu = nullptr;
     delete m_addExtensionMenu;
-    m_addExtensionMenu = 0;
+    m_addExtensionMenu = nullptr;
     delete m_removeExtensionMenu;
-    m_removeExtensionMenu = 0;
+    m_removeExtensionMenu = nullptr;
 
     m_opMenuBuilt = true;
     bool kickerImmutable = Kicker::the()->isImmutable();
@@ -406,7 +406,7 @@ void PanelExtension::showProcessManager()
 
 MenubarExtension::MenubarExtension(const AppletInfo& info)
     : PanelExtension(info.configFile()),
-      m_menubar(0)
+      m_menubar(nullptr)
 {
 }
 

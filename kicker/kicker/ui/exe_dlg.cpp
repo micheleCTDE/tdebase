@@ -142,7 +142,7 @@ void PanelExeDialog::fillCompletion()
         TQFileInfoListIterator it2( *list );
         TQFileInfo *fi;
 
-        while ( (fi = it2.current()) != 0 ) {
+        while ( (fi = it2.current()) != nullptr ) {
             m_partialPath2full.insert(fi->fileName(), fi->filePath(), false);
             comp->addItem(fi->fileName());
             comp->addItem(fi->filePath());
@@ -186,7 +186,7 @@ void PanelExeDialog::slotSelect(const TQString& exec)
     TQFileInfo fi(exec);
     if (!fi.isExecutable())
     {
-        if(KMessageBox::warningYesNo(0, i18n("The selected file is not executable.\n"
+        if(KMessageBox::warningYesNo(nullptr, i18n("The selected file is not executable.\n"
                                              "Do you want to select another file?"), i18n("Not Executable"), i18n("Select Other"), KStdGuiItem::cancel())
                 == KMessageBox::Yes)
         {

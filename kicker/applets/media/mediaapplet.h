@@ -42,7 +42,7 @@ TQ_OBJECT
 
 public:
 	MediaApplet(const TQString& configFile, Type t = Normal, int actions = 0,
-	              TQWidget *parent = 0, const char *name = 0);
+	              TQWidget *parent = nullptr, const char *name = nullptr);
 	~MediaApplet();
 
 	int widthForHeight(int height) const;

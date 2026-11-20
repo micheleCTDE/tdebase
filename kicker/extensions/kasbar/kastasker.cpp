@@ -81,9 +81,9 @@ static const int SWITCH_DESKTOPS_REGROUP_DELAY = 50;
 
 KasTasker::KasTasker( Orientation o, TQWidget* parent, const char* name, WFlags f )
   : KasBar( o, parent, name, f ),
-    menu( 0 ),
-    conf( 0 ),
-    grouper( 0 ),
+    menu( nullptr ),
+    conf( nullptr ),
+    grouper( nullptr ),
     standalone_( false ),
     enableThumbs_( true ),
     embedThumbs_( false ),
@@ -97,9 +97,9 @@ KasTasker::KasTasker( Orientation o, TQWidget* parent, const char* name, WFlags 
     groupInactiveDesktops_( false ),
     showAttention_( true ),
     showClock_( false ),
-    clockItem(0),
+    clockItem(nullptr),
     showLoad_( false ),
-    loadItem(0)
+    loadItem(nullptr)
 {
    setAcceptDrops( true );
    connect(TaskManager::the(), TQ_SIGNAL(taskAdded(Task::Ptr)), TQ_SLOT(addTask(Task::Ptr)));
@@ -117,9 +117,9 @@ KasTasker::KasTasker( Orientation o, TQWidget* parent, const char* name, WFlags 
 
 KasTasker::KasTasker( Orientation o, KasTasker *master, TQWidget* parent, const char* name, WFlags f )
   : KasBar( o, master, parent, name, f ),
-    menu( 0 ),
-    conf( 0 ),
-    grouper( 0 ),
+    menu( nullptr ),
+    conf( nullptr ),
+    grouper( nullptr ),
     standalone_( master->standalone_ ),
     enableThumbs_( master->enableThumbs_ ),
     embedThumbs_( master->embedThumbs_ ),
@@ -133,9 +133,9 @@ KasTasker::KasTasker( Orientation o, KasTasker *master, TQWidget* parent, const 
     groupInactiveDesktops_( false ),
     showAttention_( master->showAttention_ ),
     showClock_( false ),
-    clockItem(0),
+    clockItem(nullptr),
     showLoad_( false ),
-    loadItem(0)
+    loadItem(nullptr)
 {
   setAcceptDrops( true );
 }
@@ -223,7 +223,7 @@ KasTasker *KasTasker::createChildBar( Orientation o, TQWidget *parent, const cha
 
 KasTaskItem *KasTasker::findItem( Task::Ptr t )
 {
-   KasTaskItem *result = 0;
+   KasTaskItem *result = nullptr;
    for ( uint i = 0; i < itemCount(); i++ ) {
       if ( itemAt(i)->inherits( "KasTaskItem" ) ) {
 	 KasTaskItem *curr = static_cast<KasTaskItem *> (itemAt( i ));
@@ -238,7 +238,7 @@ KasTaskItem *KasTasker::findItem( Task::Ptr t )
 
 KasStartupItem *KasTasker::findItem( Startup::Ptr s )
 {
-   KasStartupItem *result = 0;
+   KasStartupItem *result = nullptr;
    for ( uint i = 0; i < itemCount(); i++ ) {
       if ( itemAt(i)->inherits( "KasStartupItem" ) ) {
 	 KasStartupItem *curr = static_cast<KasStartupItem *> (itemAt( i ));
@@ -253,7 +253,7 @@ KasStartupItem *KasTasker::findItem( Startup::Ptr s )
 
 void KasTasker::addTask( Task::Ptr t )
 {
-   KasItem *item = 0;
+   KasItem *item = nullptr;
 
    if ( onlyShowMinimized_ && !t->isMinimized() )
        return;
@@ -471,7 +471,7 @@ void KasTasker::setShowClock( bool enable )
   }
   else if ( clockItem ) {
       remove( clockItem );
-      clockItem = 0;
+      clockItem = nullptr;
   }
 
 
@@ -492,7 +492,7 @@ void KasTasker::setShowLoad( bool enable )
   }
   else if ( loadItem ) {
       remove( loadItem );
-      loadItem = 0;
+      loadItem = nullptr;
   }
 
   emit showLoadChanged( showLoad_ );
@@ -738,7 +738,7 @@ void KasTasker::showPreferences()
 
 void KasTasker::showAbout()
 {
-  KasAboutDialog *dlg = new KasAboutDialog( 0 );
+  KasAboutDialog *dlg = new KasAboutDialog( nullptr );
   dlg->exec();
   delete dlg;
 }

@@ -63,16 +63,16 @@ Kicker* Kicker::the() { return static_cast<Kicker*>(kapp); }
 
 Kicker::Kicker()
     : KUniqueApplication(),
-      keys(0),
-      m_twinModule(0),
-      m_configDialog(0),
+      keys(nullptr),
+      m_twinModule(nullptr),
+      m_configDialog(nullptr),
       m_canAddContainers(true),
       m_reloadingConfigDialog(false)
 {
     // initialize the configuration object
     KickerSettings::instance(instanceName() + "rc");
 
-    if (TDECrash::crashHandler() == 0 )
+    if (!TDECrash::crashHandler() )
     {
         // this means we've most likely crashed once. so let's see if we
         // stay up for more than 2 minutes time, and if so reset the
@@ -270,7 +270,7 @@ void Kicker::slotRestart()
 
     char ** o_argv = new char*[2];
     o_argv[0] = strdup("kicker");
-    o_argv[1] = 0L;
+    o_argv[1] = nullptr;
     execv(TQFile::encodeName(locate("exe", "tdeinit_wrapper")), o_argv);
 
     exit(1);
@@ -325,7 +325,7 @@ void Kicker::showConfig(const TQString& configPath, const TQString& configFile, 
 {
     if (!m_configDialog)
     {
-         m_configDialog = new KCMultiDialog(0);
+         m_configDialog = new KCMultiDialog(nullptr);
 
          TQStringList modules = configModules(false);
          TQStringList::ConstIterator end(modules.end());
@@ -409,7 +409,7 @@ void Kicker::configureMenubar()
 void Kicker::configDialogFinished()
 {
     m_configDialog->delayedDestruct();
-    m_configDialog = 0;
+    m_configDialog = nullptr;
     if (m_reloadingConfigDialog) {
         TQByteArray data;
         m_reloadingConfigDialog = false;

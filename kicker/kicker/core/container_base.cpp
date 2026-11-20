@@ -44,7 +44,7 @@ BaseContainer::BaseContainer( TQPopupMenu* appletOpMenu, TQWidget* parent, const
   , _aid(TQString::null)
   , _actions(0)
   , m_immutable(false)
-  , _opMnu(0)
+  , _opMnu(nullptr)
   , _appletOpMnu(appletOpMenu)
 {
     setCursor(TQt::arrowCursor);
@@ -125,7 +125,7 @@ void BaseContainer::setAlignment(KPanelExtension::Alignment a)
 
 TQPopupMenu* BaseContainer::opMenu()
 {
-    if (_opMnu == 0)
+    if (!_opMnu)
     {
         _opMnu = createOpMenu();
     }
@@ -136,6 +136,6 @@ TQPopupMenu* BaseContainer::opMenu()
 void BaseContainer::clearOpMenu()
 {
     delete _opMnu;
-    _opMnu = 0;
+    _opMnu = nullptr;
 }
 

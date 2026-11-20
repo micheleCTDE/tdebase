@@ -69,7 +69,7 @@ class KasTaskPopup : public KasPopup
     TQ_OBJECT
 
 public:
-    KasTaskPopup( KasTaskItem *item, const char *name=0 );
+    KasTaskPopup( KasTaskItem *item, const char *name=nullptr );
     virtual ~KasTaskPopup();
 
 public slots:

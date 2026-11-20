@@ -74,7 +74,7 @@ class FlipScrollView : public TQScrollView
     TQ_OBJECT
 public:
     enum State{ StoppedLeft, StoppedRight, ScrollingLeft, ScrollingRight };
-    FlipScrollView( TQWidget * parent = 0, const char * name = 0 );
+    FlipScrollView( TQWidget * parent = nullptr, const char * name = nullptr );
     ~FlipScrollView();
 
     ItemView *currentView() const;

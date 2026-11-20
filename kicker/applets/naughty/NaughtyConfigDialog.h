@@ -37,8 +37,8 @@ class NaughtyConfigDialog : public KDialogBase
        const TQStringList & items,
        uint interval,
        uint threshold,
-       TQWidget * parent = 0,
-       const char * name = 0
+       TQWidget * parent = nullptr,
+       const char * name = nullptr
       );
 
     ~NaughtyConfigDialog();

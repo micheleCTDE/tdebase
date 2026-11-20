@@ -74,7 +74,7 @@ class TaskBar : public Panner
     TQ_OBJECT
 
 public:
-    TaskBar( TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent = 0, const char *name = 0 );
+    TaskBar( TaskBarSettings* settingsObject, TaskBarSettings* globalSettingsObject, TQWidget *parent = nullptr, const char *name = nullptr );
     ~TaskBar();
 
     TQSize sizeHint() const;
@@ -110,8 +110,8 @@ protected slots:
     void add(Task::Ptr);
     void add(Startup::Ptr);
     void showTaskContainer(TaskContainer*);
-    void remove(Task::Ptr task, TaskContainer *container = 0);
-    void remove(Startup::Ptr startup, TaskContainer *container = 0);
+    void remove(Task::Ptr task, TaskContainer *container = nullptr);
+    void remove(Startup::Ptr startup, TaskContainer *container = nullptr);
 
     void desktopChanged( int );
     void windowChanged(Task::Ptr);

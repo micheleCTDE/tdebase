@@ -60,7 +60,7 @@ public:
 	, category (category)
 	, icon (icon)
 	, score (score)
-        , service (NULL) { }
+        , service (nullptr) { }
 
     ~HitMenuItem () { }
 
@@ -94,7 +94,7 @@ namespace KickoffSearch {
         TQ_OBJECT
 
     public:
-        Plugin(TQObject *parent, const char* name=0);
+        Plugin(TQObject *parent, const char* name=nullptr);
         virtual ~Plugin();
 
         virtual bool daemonRunning()=0;

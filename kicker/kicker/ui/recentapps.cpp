@@ -121,13 +121,13 @@ void RecentlyLaunchedApps::appLaunched(const TQString& strApp)
         if ((*it).getDesktopPath() == strApp)
         {
             (*it).increaseLaunchCount();
-            (*it).setLastLaunchTime(time(0));
+            (*it).setLastLaunchTime(time(nullptr));
             qHeapSort(m_appInfos);
             return;
         }
     }
 
-    m_appInfos.append(RecentlyLaunchedAppInfo(strApp, 1, time(0)));
+    m_appInfos.append(RecentlyLaunchedAppInfo(strApp, 1, time(nullptr)));
     qHeapSort(m_appInfos);
 }
 

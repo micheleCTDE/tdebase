@@ -34,7 +34,7 @@ class PanelRemoveExtensionMenu : public TQPopupMenu
     TQ_OBJECT
 
 public:
-    PanelRemoveExtensionMenu( TQWidget *parent=0, const char *name=0 );
+    PanelRemoveExtensionMenu( TQWidget *parent=nullptr, const char *name=nullptr );
     PanelRemoveExtensionMenu();
 
 protected slots:

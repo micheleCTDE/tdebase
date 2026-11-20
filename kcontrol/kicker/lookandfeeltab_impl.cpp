@@ -46,7 +46,7 @@ using namespace std;
 
 LookAndFeelTab::LookAndFeelTab( TQWidget *parent, const char* name )
   : LookAndFeelTabBase(parent, name),
-    m_advDialog(0)
+    m_advDialog(nullptr)
 {
     connect(m_kmenuTile, TQ_SIGNAL(activated(int)), TQ_SIGNAL(changed()));
     connect(m_desktopTile, TQ_SIGNAL(activated(int)), TQ_SIGNAL(changed()));
@@ -101,7 +101,7 @@ void LookAndFeelTab::launchAdvancedDialog()
 void LookAndFeelTab::finishAdvancedDialog()
 {
     m_advDialog->delayedDestruct();
-    m_advDialog = 0;
+    m_advDialog = nullptr;
 }
 
 void LookAndFeelTab::enableTransparency(bool useTransparency)

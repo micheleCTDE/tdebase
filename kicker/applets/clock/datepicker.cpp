@@ -31,7 +31,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <netwm.h>
 
 DatePicker::DatePicker(TQWidget *parent, const TQDate& date, Prefs* _prefs)
-    : TQVBox( parent, 0,
+    : TQVBox( parent, nullptr,
              _prefs->calendarFullWindow()
                 ? (WFlags)(WType_TopLevel | WDestructiveClose |
                    WStyle_StaysOnTop)

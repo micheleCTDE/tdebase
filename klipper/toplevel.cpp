@@ -178,7 +178,7 @@ KlipperWidget::KlipperWidget( TQWidget *parent, TDEConfig* config )
                               collection,
                               "quitAction" );
     quitAction->setGroup( "exit" );
-    myURLGrabber = 0L;
+    myURLGrabber = nullptr;
     TDEConfig *kc = m_config;
     readConfiguration( kc );
     setURLGrabberEnabled( bURLGrabber );
@@ -325,7 +325,7 @@ void KlipperWidget::slotStartShowTimer()
 
 void KlipperWidget::showPopupMenu( TQPopupMenu *menu )
 {
-    Q_ASSERT( menu != 0L );
+    Q_ASSERT( menu );
 
     TQSize size = menu->sizeHint(); // geometry is not valid until it's shown
     if (bPopupAtMouse) {
@@ -536,7 +536,7 @@ void KlipperWidget::slotSettingsChanged( int category )
 
 void KlipperWidget::disableURLGrabber()
 {
-    KMessageBox::information( 0L,
+    KMessageBox::information( nullptr,
                               i18n( "You can enable URL actions later by right-clicking on the "
                                     "Klipper icon and selecting 'Enable Actions'" ) );
 
@@ -575,7 +575,7 @@ void KlipperWidget::slotConfigure()
         bUseGUIRegExpEditor = dlg->useGUIRegExpEditor();
         dlg->commitShortcuts();
         // the keys need to be written to kdeglobals, not kickerrc --ellis, 22/9/02
-        globalKeys->writeSettings(0, true);
+        globalKeys->writeSettings(nullptr, true);
         globalKeys->updateConnections();
         toggleURLGrabAction->setShortcut(globalKeys->shortcut("Enable/Disable Clipboard Actions"));
 
@@ -604,7 +604,7 @@ void KlipperWidget::slotQuit()
     }
 
     saveSession();
-    int autoStart = KMessageBox::questionYesNoCancel( 0L, i18n("Should Klipper start automatically\nwhen you login?"), i18n("Automatically Start Klipper?"), i18n("Start"), i18n("Do Not Start") );
+    int autoStart = KMessageBox::questionYesNoCancel( nullptr, i18n("Should Klipper start automatically\nwhen you login?"), i18n("Automatically Start Klipper?"), i18n("Start"), i18n("Do Not Start") );
 
     TDEConfig *config = TDEGlobal::config();
     config->setGroup("General");
@@ -658,7 +658,7 @@ void KlipperWidget::setURLGrabberEnabled( bool enable )
 
     if ( !bURLGrabber ) {
         delete myURLGrabber;
-        myURLGrabber = 0L;
+        myURLGrabber = nullptr;
         toggleURLGrabAction->setText(i18n("Enable &Actions"));
     }
 
@@ -731,7 +731,7 @@ TQString KlipperWidget::clipboardContents( bool * /*isSelection*/ )
 
 #endif
 
-    return 0;
+    return nullptr;
 }
 
 void KlipperWidget::applyClipChanges( const TQMimeSource& clipData )
@@ -821,7 +821,7 @@ void KlipperWidget::slotDelayedSetClipboard()
                 return;
             }
 
-            bool clipEmpty = ( data->format() == 0L );
+            bool clipEmpty = !data->format();
             if ( clipEmpty && bNoNullClipboard )
             {
                 // keep old clipboard after someone set it to null
@@ -899,7 +899,7 @@ void KlipperWidget::checkClipData( bool selectionMode )
 
     int lastSerialNo = selectionMode ? m_lastSelection : m_lastClipboard;
     bool changed = data->serialNumber() != lastSerialNo;
-    bool clipEmpty = ( data->format() == 0L );
+    bool clipEmpty = !data->format();
 
     if ( changed && clipEmpty && bNoNullClipboard )
     {
@@ -1115,18 +1115,18 @@ void KlipperWidget::updateTimestamp()
     Time time = ( strcmp( tqVersion(), "3.3.1" ) == 0
                 || strcmp( tqVersion(), "3.3.0" ) == 0 )
                 ? get_tqt_x_user_time() : get_tqt_x_time();
-    static TQWidget* w = 0;
+    static TQWidget* w = nullptr;
     if ( !w )
         w = new TQWidget;
     unsigned char data[ 1 ];
     XChangeProperty( tqt_xdisplay(), w->winId(), XA_ATOM, XA_ATOM, 8, PropModeAppend, data, 1 );
     next_x_time = CurrentTime;
     XEvent dummy;
-    XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, NULL );
+    XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, nullptr );
     if( next_x_time == CurrentTime )
         {
         XSync( tqt_xdisplay(), False );
-        XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, NULL );
+        XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, nullptr );
         }
     Q_ASSERT( next_x_time != CurrentTime );
     time = next_x_time;
@@ -1169,7 +1169,7 @@ void KlipperWidget::createAboutData()
 void KlipperWidget::destroyAboutData()
 {
   delete about_data;
-  about_data = NULL;
+  about_data = nullptr;
 }
 
 TDEAboutData* KlipperWidget::about_data;

@@ -27,7 +27,7 @@ class HidingConfig : public TDECModule
     TQ_OBJECT
 
 public:
-    HidingConfig(TQWidget *parent = 0, const char *name = 0);
+    HidingConfig(TQWidget *parent = nullptr, const char *name = nullptr);
 
     void load();
     void save();

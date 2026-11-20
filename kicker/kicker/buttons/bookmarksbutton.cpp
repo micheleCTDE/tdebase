@@ -35,10 +35,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 BookmarksButton::BookmarksButton(TQWidget* parent)
     : PanelPopupButton(parent, "BookmarksButton"),
-      bookmarkParent(0),
-      bookmarkMenu(0),
-      actionCollection(0),
-      bookmarkOwner(0)
+      bookmarkParent(nullptr),
+      bookmarkMenu(nullptr),
+      actionCollection(nullptr),
+      bookmarkOwner(nullptr)
 {
     actionCollection = new TDEActionCollection( this );
     bookmarkParent = new TDEPopupMenu(this, "bookmarks");

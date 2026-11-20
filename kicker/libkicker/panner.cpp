@@ -37,8 +37,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Panner::Panner( TQWidget* parent, const char* name )
     : TQWidget( parent, name ),
-      _luSB(0),
-      _rdSB(0),
+      _luSB(nullptr),
+      _rdSB(nullptr),
       _cwidth(0), _cheight(0),
       _cx(0), _cy(0),
       _step(8)

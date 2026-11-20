@@ -39,7 +39,7 @@ class KPagerMainWindow : public TDEMainWindow, public virtual KPagerIface
     TQ_OBJECT
 
 public:
-    KPagerMainWindow(TQWidget *parent=0, const char *name=0);
+    KPagerMainWindow(TQWidget *parent=nullptr, const char *name=nullptr);
     ~KPagerMainWindow();
 
     virtual void showAt(int x, int y);
@@ -64,7 +64,7 @@ class KPager : public TQFrame
     friend class KPagerMainWindow;
 
 public:
-    KPager(KPagerMainWindow *parent=0, const char *name=0);
+    KPager(KPagerMainWindow *parent=nullptr, const char *name=nullptr);
     ~KPager();
 
     class TWinModule *twin() const { return m_winmodule; };

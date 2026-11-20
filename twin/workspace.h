@@ -284,7 +284,7 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
 
         bool forcedGlobalMouseGrab() const;
         void clientShortcutUpdated( Client* c );
-        bool shortcutAvailable( const TDEShortcut& cut, Client* ignore = NULL ) const;
+        bool shortcutAvailable( const TDEShortcut& cut, Client* ignore = nullptr ) const;
         bool globalShortcutsDisabled() const;
         void disableGlobalShortcuts( bool disable );
         void disableGlobalShortcutsForClient( bool disable );
@@ -467,7 +467,7 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
         void addTopMenu( Client* c );
         void removeTopMenu( Client* c );
         void setupTopMenuHandling();
-        void updateTopMenuGeometry( Client* c = NULL );
+        void updateTopMenuGeometry( Client* c = nullptr );
         void updateToolWindows( bool also_hide );
 
     // this is the right way to create a new client
@@ -748,7 +748,7 @@ inline Client* Workspace::activeClient() const
     // is drawn, but to do that the inactive window needs to know which window
     // will become active next. next_active_client is a Client pointer for that
     // purpose.
-    return next_active_client != NULL ? next_active_client : active_client;
+    return next_active_client ? next_active_client : active_client;
     }
 
 inline Client* Workspace::mostRecentlyActivatedClient() const
@@ -865,7 +865,7 @@ inline Client* Workspace::findClient( T predicate )
         return ret;
     if( Client* ret = findClientInList( desktops, predicate ))
         return ret;
-    return NULL;
+    return nullptr;
     }
 
 template< typename T1, typename T2 >

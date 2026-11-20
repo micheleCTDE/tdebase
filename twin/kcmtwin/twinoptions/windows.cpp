@@ -1435,7 +1435,7 @@ KTranslucencyConfig::~KTranslucencyConfig ()
 KTranslucencyConfig::KTranslucencyConfig (bool _standAlone, TDEConfig *_config, TQWidget *parent, const char *)
     : TDECModule(parent, "kcmkwm"), config(_config), standAlone(_standAlone)
 {
-  kompmgr = 0L;
+  kompmgr = nullptr;
   resetKompmgr_ = false;
   TQVBoxLayout *lay = new TQVBoxLayout (this);
   kompmgrAvailable_ = kompmgrAvailable();

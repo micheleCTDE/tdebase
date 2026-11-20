@@ -162,7 +162,7 @@ class KWIN_EXPORT KCommonDecoration : public KDecoration
          * @param respectWindowState Whether window states should be taken into account or a "default" state should be assumed.
          * @param button             For LM_ButtonWidth and LM_ButtonHeight, the button.
          */
-        virtual int layoutMetric(LayoutMetric lm, bool respectWindowState = true, const KCommonDecorationButton *button = 0) const;
+        virtual int layoutMetric(LayoutMetric lm, bool respectWindowState = true, const KCommonDecorationButton *button = nullptr) const;
 
         /**
          * Create a new title bar button. KCommonDecoration takes care of memory management.

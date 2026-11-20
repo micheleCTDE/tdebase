@@ -26,7 +26,7 @@ const char* const gravity_names[ 10 ] =
     "NW", "N", "NE", "W", "C", "E", "SW", "S", "SE", "ST"
     };
     
-Display* dpy = NULL;
+Display* dpy = nullptr;
 
 int get_gravity( const char* name )
     {
@@ -88,7 +88,7 @@ void test( const char* gravity )
 
 int main( int argc, char* argv[] )
     {
-    dpy = XOpenDisplay( NULL );
+    dpy = XOpenDisplay( nullptr );
     if( argc != 2 )
         {
         cerr << "specify gravity" << endl;

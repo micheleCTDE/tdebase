@@ -144,7 +144,7 @@ int Bridge::currentDesktop() const
 
 TQWidget* Bridge::initialParentWidget() const
     {
-    return NULL;
+    return nullptr;
     }
 
 TQt::WFlags Bridge::initialWFlags() const

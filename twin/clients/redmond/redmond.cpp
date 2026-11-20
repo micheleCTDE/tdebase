@@ -266,7 +266,7 @@ void RedmondButton::reset(unsigned long changed)
 				break;
 			}
 			default:
-				setBitmap(0);
+				setBitmap(nullptr);
 				break;
 		}
 
@@ -448,7 +448,7 @@ KCommonDecorationButton *RedmondDeco::createButton(ButtonType type)
             return new RedmondButton(CloseButton, this, "close");
 
         default:
-            return 0;
+            return nullptr;
     }
 }
 

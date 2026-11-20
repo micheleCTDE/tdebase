@@ -56,7 +56,7 @@ namespace KWinInternal
 extern int screen_number;
 extern bool disable_twin_composition_manager;
 
-Workspace *Workspace::_self = 0;
+Workspace *Workspace::_self = nullptr;
 
 bool supportsCompMgr()
 {
@@ -117,22 +117,22 @@ pid_t getCompositorPID() {
 // code.
 Workspace::Workspace( bool restore )
   : DCOPObject        ("KWinInterface"),
-    TQObject           (0, "workspace"),
+    TQObject           (nullptr, "workspace"),
     current_desktop   (0),
     number_of_desktops(0),
     active_screen     (0),
-    active_popup( NULL ),
-    active_popup_client( NULL ),
-    desktop_widget    (0),
-    temporaryRulesMessages( "_KDE_NET_WM_TEMPORARY_RULES", NULL, false ),
+    active_popup( nullptr ),
+    active_popup_client( nullptr ),
+    desktop_widget    (nullptr),
+    temporaryRulesMessages( "_KDE_NET_WM_TEMPORARY_RULES", nullptr, false ),
     rules_updates_disabled( false ),
-    active_client     (0),
-    last_active_client     (0),
-    next_active_client     (0),
-    most_recently_raised (0),
-    movingClient(0),
-    pending_take_activity ( NULL ),
-    delayfocus_client (0),
+    active_client     (nullptr),
+    last_active_client     (nullptr),
+    next_active_client     (nullptr),
+    most_recently_raised (nullptr),
+    movingClient(nullptr),
+    pending_take_activity ( nullptr ),
+    delayfocus_client (nullptr),
     showing_desktop( false ),
     block_showing_desktop( 0 ),
     was_user_interaction (false),
@@ -141,38 +141,38 @@ Workspace::Workspace( bool restore )
     tab_grab          (false),
     mouse_emulation   (false),
     block_focus       (0),
-    tab_box           (0),
-    popupinfo         (0),
-    popup             (0),
-    advanced_popup    (0),
-    desk_popup        (0),
+    tab_box           (nullptr),
+    popupinfo         (nullptr),
+    popup             (nullptr),
+    advanced_popup    (nullptr),
+    desk_popup        (nullptr),
     desk_popup_index  (0),
-    keys              (0),
-    client_keys       ( NULL ),
-    client_keys_dialog ( NULL ),
-    client_keys_client ( NULL ),
-    disable_shortcuts_keys ( NULL ),
+    keys              (nullptr),
+    client_keys       ( nullptr ),
+    client_keys_dialog ( nullptr ),
+    client_keys_client ( nullptr ),
+    disable_shortcuts_keys ( nullptr ),
     global_shortcuts_disabled( false ),
     global_shortcuts_disabled_for_client( false ),
     root              (0),
     workspaceInit     (true),
-    startup(0),
+    startup(nullptr),
     layoutOrientation(TQt::Vertical),
     layoutX(-1),
     layoutY(2),
-    workarea(NULL),
-    screenarea(NULL),
+    workarea(nullptr),
+    screenarea(nullptr),
     managing_topmenus( false ),
-    topmenu_selection( NULL ),
-    topmenu_watcher( NULL ),
+    topmenu_selection( nullptr ),
+    topmenu_watcher( nullptr ),
     topmenu_height( 0 ),
-    topmenu_space( NULL ),
+    topmenu_space( nullptr ),
     set_active_client_recursion( 0 ),
     block_stacking_updates( 0 ),
     forced_global_mouse_grab( false ),
-    kompmgr( NULL ),
-    kompmgr_selection( NULL ),
-    kompmgr_kill_timer( NULL ),
+    kompmgr( nullptr ),
+    kompmgr_selection( nullptr ),
+    kompmgr_kill_timer( nullptr ),
     allowKompmgrRestart( true )
     {
     _self = this;
@@ -194,7 +194,7 @@ Workspace::Workspace( bool restore )
 
     updateXTime(); // needed for proper initialization of user_time in Client ctor
 
-    delayFocusTimer = 0;
+    delayFocusTimer = nullptr;
 
     active_time_first = get_tqt_x_time();
     active_time_last = get_tqt_x_time();
@@ -208,7 +208,7 @@ Workspace::Workspace( bool restore )
 
     desktop_widget =
       new TQWidget(
-        0,
+        nullptr,
         "desktop_widget",
         (WFlags)(TQt::WType_Desktop | TQt::WPaintUnclipped)
     );
@@ -403,7 +403,7 @@ void Workspace::init()
             TQ_SLOT(slotSettingsChanged(int)));
     connect(tdeApp, TQ_SIGNAL( kipcMessage( int, int )), this, TQ_SLOT( kipcMessage( int, int )));
 
-    active_client = NULL;
+    active_client = nullptr;
     rootInfo->setActiveWindow( None );
     focusToNull();
     if( !tdeApp->isSessionRestored())
@@ -440,7 +440,7 @@ void Workspace::init()
                 if ( addSystemTrayWin( wins[i] ) )
                     continue;
                 Client* c = createClient( wins[i], true );
-                if ( c != NULL && root != tqt_xrootwin() )
+                if ( c && root != tqt_xrootwin() )
                     { // TODO what is this?
                 // TODO may use TQWidget:.create
                     XReparentWindow( tqt_xdisplay(), c->frameId(), root, 0, 0 );
@@ -468,21 +468,21 @@ void Workspace::init()
 
         } // end updates blocker block
 
-    Client* new_active_client = NULL;
+    Client* new_active_client = nullptr;
     if( !tdeApp->isSessionRestored())
         {
         --block_focus;
         new_active_client = findClient( WindowMatchPredicate( client_info.activeWindow()));
         }
-    if( new_active_client == NULL
-        && activeClient() == NULL && should_get_focus.count() == 0 ) // no client activated in manage()
+    if( !new_active_client
+        && !activeClient() && should_get_focus.count() == 0 ) // no client activated in manage()
         {
-        if( new_active_client == NULL )
+        if( !new_active_client )
             new_active_client = topClientOnDesktop( currentDesktop());
-        if( new_active_client == NULL && !desktops.isEmpty() )
+        if( !new_active_client && !desktops.isEmpty() )
             new_active_client = findDesktop( true, currentDesktop());
         }
-    if( new_active_client != NULL )
+    if( new_active_client )
         activateClient( new_active_client );
 
     // outline windows for active border maximize window mode
@@ -559,7 +559,7 @@ Workspace::~Workspace()
         }
     XDestroyWindow( tqt_xdisplay(), null_focus_window );
 // TODO    ungrabXServer();
-    _self = 0;
+    _self = nullptr;
     }
 
 Client* Workspace::createClient( Window w, bool is_mapped )
@@ -569,7 +569,7 @@ Client* Workspace::createClient( Window w, bool is_mapped )
     if( !c->manage( w, is_mapped ))
         {
         Client::deleteClient( c, Allowed );
-        return NULL;
+        return nullptr;
         }
     addClient( c, Allowed );
     return c;
@@ -602,13 +602,13 @@ void Workspace::addClient( Client* c, allowed_t )
         }
 //------------------------------------------------
     Group* grp = findGroup( c->window());
-    if( grp != NULL )
+    if( grp )
         grp->gotLeader( c );
 
     if ( c->isDesktop() )
         {
         desktops.append( c );
-        if( active_client == NULL && should_get_focus.isEmpty() && c->isOnCurrentDesktop())
+        if( !active_client && should_get_focus.isEmpty() && c->isOnCurrentDesktop())
             requestFocus( c ); // CHECKME? make sure desktop is active after startup if there's no other window active
         }
     else
@@ -628,7 +628,7 @@ void Workspace::addClient( Client* c, allowed_t )
         {
         raiseClient( c );
         // if there's no active client, make this desktop the active one
-        if( activeClient() == NULL && should_get_focus.count() == 0 )
+        if( !activeClient() && should_get_focus.count() == 0 )
             activateClient( findDesktop( true, currentDesktop()));
         }
     c->checkActiveModal();
@@ -672,17 +672,17 @@ void Workspace::removeClient( Client* c, allowed_t )
     if( c->isTopMenu())
         removeTopMenu( c );
     Group* group = findGroup( c->window());
-    if( group != NULL )
+    if( group )
         group->lostLeader();
 
     if ( c == most_recently_raised )
-        most_recently_raised = 0;
+        most_recently_raised = nullptr;
     should_get_focus.remove( c );
     Q_ASSERT( c != active_client );
     if ( c == last_active_client )
-        last_active_client = 0;
+        last_active_client = nullptr;
     if( c == pending_take_activity )
-        pending_take_activity = NULL;
+        pending_take_activity = nullptr;
     if( c == delayfocus_client )
         cancelDelayFocus();
 
@@ -720,7 +720,7 @@ void Workspace::updateFocusChains( Client* c, FocusChainChange change )
                 }
             else if( !focus_chain[ i ].contains( c ))
                 { // add it after the active one
-                if( active_client != NULL && active_client != c
+                if( active_client && active_client != c
                     && !focus_chain[ i ].isEmpty() && focus_chain[ i ].last() == active_client )
                     focus_chain[ i ].insert( focus_chain[ i ].fromLast(), c );
                 else
@@ -746,7 +746,7 @@ void Workspace::updateFocusChains( Client* c, FocusChainChange change )
                     }
                 else if( !focus_chain[ i ].contains( c ))
                     {
-                    if( active_client != NULL && active_client != c
+                    if( active_client && active_client != c
                         && !focus_chain[ i ].isEmpty() && focus_chain[ i ].last() == active_client )
                         focus_chain[ i ].insert( focus_chain[ i ].fromLast(), c );
                     else
@@ -769,7 +769,7 @@ void Workspace::updateFocusChains( Client* c, FocusChainChange change )
         }
     else if( !global_focus_chain.contains( c ))
         {
-        if( active_client != NULL && active_client != c
+        if( active_client && active_client != c
             && !global_focus_chain.isEmpty() && global_focus_chain.last() == active_client )
             global_focus_chain.insert( global_focus_chain.fromLast(), c );
         else
@@ -800,7 +800,7 @@ void Workspace::updateCurrentTopMenu()
     if( !managingTopMenus())
         return;
     // toplevel menubar handling
-    Client* menubar = 0;
+    Client* menubar = nullptr;
     bool block_desktop_menubar = false;
     if( active_client )
         {
@@ -818,9 +818,9 @@ void Workspace::updateCurrentTopMenu()
                     menubar = *it;
                     break;
                     }
-            if( menubar != NULL || !menu_client->isTransient())
+            if( menubar || !menu_client->isTransient())
                 break;
-            if( menu_client->isModal() || menu_client->transientFor() == NULL )
+            if( menu_client->isModal() || !menu_client->transientFor() )
                 break; // don't use mainwindow's menu if this is modal or group transient
             menu_client = menu_client->transientFor();
             }
@@ -840,7 +840,7 @@ void Workspace::updateCurrentTopMenu()
         {
         // Find the menubar of the desktop
         Client* desktop = findDesktop( true, currentDesktop());
-        if( desktop != NULL )
+        if( desktop )
             {
             for( ClientList::ConstIterator it = desktop->transients().begin();
                  it != desktop->transients().end();
@@ -854,7 +854,7 @@ void Workspace::updateCurrentTopMenu()
         // TODO to be cleaned app with window grouping
         // Without qt-copy patch #0009, the topmenu and desktop are not in the same group,
         // thus the topmenu is not transient for it :-/.
-        if( menubar == NULL )
+        if( !menubar )
             {
             for( ClientList::ConstIterator it = topmenus.begin();
                  it != topmenus.end();
@@ -905,11 +905,11 @@ void Workspace::updateToolWindows( bool also_hide )
             (*it)->hideClient( false );
         return;
         }
-    const Group* group = NULL;
+    const Group* group = nullptr;
     const Client* client = active_client;
 // Go up in transiency hiearchy, if the top is found, only tool transients for the top mainwindow
 // will be shown; if a group transient is group, all tools in the group will be shown
-    while( client != NULL )
+    while( client != nullptr )
         {
         if( !client->isTransient())
             break;
@@ -936,16 +936,16 @@ void Workspace::updateToolWindows( bool also_hide )
                 {
                 if( (*it)->group()->members().count() == 1 ) // has its own group, keep always visible
                     show = true;
-                else if( client != NULL && (*it)->group() == client->group())
+                else if( client && (*it)->group() == client->group())
                     show = true;
                 else
                     show = false;
                 }
             else
                 {
-                if( group != NULL && (*it)->group() == group )
+                if( group && (*it)->group() == group )
                     show = true;
-                else if( client != NULL && client->hasTransient( (*it), true ))
+                else if( client && client->hasTransient( (*it), true ))
                     show = true;
                 else
                     show = false;
@@ -1133,7 +1133,7 @@ void Workspace::loadDesktopSettings()
     delete workarea;
     workarea = new TQRect[ n + 1 ];
     delete screenarea;
-    screenarea = NULL;
+    screenarea = nullptr;
     rootInfo->setNumberOfDesktops( number_of_desktops );
     desktop_focus_chain.resize( n );
     // make it +1, so that it can be accessed as [1..numberofdesktops]
@@ -1252,12 +1252,12 @@ class ObscuringWindows
         static unsigned int max_cache_size;
     };
 
-TQValueList<Window>* ObscuringWindows::cached = 0;
+TQValueList<Window>* ObscuringWindows::cached = nullptr;
 unsigned int ObscuringWindows::max_cache_size = 0;
 
 void ObscuringWindows::create( Client* c )
     {
-    if( cached == 0 )
+    if( !cached )
         cached = new TQValueList<Window>;
     Window obs_win;
     XWindowChanges chngs;
@@ -1380,12 +1380,12 @@ bool Workspace::setCurrentDesktop( int new_desktop )
 
     // restore the focus on this desktop
     --block_focus;
-    Client* c = 0;
+    Client* c = nullptr;
 
     if ( options->focusPolicyIsReasonable())
         {
         // Search in focus chain
-        if ( movingClient != NULL && active_client == movingClient
+        if ( movingClient && active_client == movingClient
             && focus_chain[currentDesktop()].contains( active_client )
             && active_client->isShown( true ) && active_client->isOnCurrentDesktop())
             {
@@ -1412,11 +1412,11 @@ bool Workspace::setCurrentDesktop( int new_desktop )
     else if( active_client && active_client->isShown( true ) && active_client->isOnCurrentDesktop())
       c = active_client;
 
-    if( c == NULL && !desktops.isEmpty())
+    if( !c && !desktops.isEmpty())
         c = findDesktop( true, currentDesktop());
 
     if( c != active_client )
-        setActiveClient( NULL, Allowed );
+        setActiveClient( nullptr, Allowed );
 
     if ( c )
         requestFocus( c );
@@ -1686,7 +1686,7 @@ int Workspace::activeScreen() const
         return 0;
     if( !options->activeMouseScreen )
         {
-        if( activeClient() != NULL && !activeClient()->isOnScreen( active_screen ))
+        if( activeClient() && !activeClient()->isOnScreen( active_screen ))
             return tqApp->desktop()->screenNumber( activeClient()->geometry().center());
         return active_screen;
         }
@@ -1819,7 +1819,7 @@ bool Workspace::removeSystemTrayWin( WId w, bool check )
     // crash before removing it again ... *shrug* .
         int num_props;
         Atom* props = XListProperties( tqt_xdisplay(), w, &num_props );
-        if( props != NULL )
+        if( props )
             {
             for( int i = 0;
                  i < num_props;
@@ -1862,18 +1862,18 @@ void Workspace::killWindowId( Window window_to_kill )
     if( window_to_kill == None )
         return;
     Window window = window_to_kill;
-    Client* client = NULL;
+    Client* client = nullptr;
     for(;;)
         {
         client = findClient( FrameIdMatchPredicate( window ));
-        if( client != NULL ) // found the client
+        if( client ) // found the client
             break;
         Window parent = 0L;
         Window root = 0L;
-        Window* children = 0L;
+        Window* children = nullptr;
         unsigned int children_count;
         XQueryTree( tqt_xdisplay(), window, &root, &parent, &children, &children_count );
-        if( children != NULL )
+        if( children )
             XFree( children );
         if( window == root ) // we didn't find the client, probably an override-redirect window
             break;
@@ -1881,7 +1881,7 @@ void Workspace::killWindowId( Window window_to_kill )
         if( window == 0L )
             break;
         }
-    if( client != NULL )
+    if( client )
         client->killWindow();
     else
         XKillClient( tqt_xdisplay(), window_to_kill );
@@ -1892,18 +1892,18 @@ void Workspace::suspendWindowId( Window window_to_suspend )
     if( window_to_suspend == None )
         return;
     Window window = window_to_suspend;
-    Client* client = NULL;
+    Client* client = nullptr;
     for(;;)
         {
         client = findClient( FrameIdMatchPredicate( window ));
-        if( client != NULL ) // found the client
+        if( client ) // found the client
             break;
         Window parent = 0L;
         Window root = 0L;
-        Window* children = 0L;
+        Window* children = nullptr;
         unsigned int children_count;
         XQueryTree( tqt_xdisplay(), window, &root, &parent, &children, &children_count );
-        if( children != NULL )
+        if( children )
             XFree( children );
         if( window == root ) // we didn't find the client, probably an override-redirect window
             break;
@@ -1911,7 +1911,7 @@ void Workspace::suspendWindowId( Window window_to_suspend )
         if( window == 0L )
             break;
         }
-    if( client != NULL )
+    if( client )
         client->suspendWindow();
     else
         return;
@@ -1922,18 +1922,18 @@ void Workspace::resumeWindowId( Window window_to_resume )
     if( window_to_resume == None )
         return;
     Window window = window_to_resume;
-    Client* client = NULL;
+    Client* client = nullptr;
     for(;;)
         {
         client = findClient( FrameIdMatchPredicate( window ));
-        if( client != NULL ) // found the client
+        if( client ) // found the client
             break;
         Window parent = 0L;
         Window root = 0L;
-        Window* children = 0L;
+        Window* children = nullptr;
         unsigned int children_count;
         XQueryTree( tqt_xdisplay(), window, &root, &parent, &children, &children_count );
-        if( children != NULL )
+        if( children )
             XFree( children );
         if( window == root ) // we didn't find the client, probably an override-redirect window
             break;
@@ -1941,7 +1941,7 @@ void Workspace::resumeWindowId( Window window_to_resume )
         if( window == 0L )
             break;
         }
-    if( client != NULL )
+    if( client )
         client->resumeWindow();
     else
         return;
@@ -1953,18 +1953,18 @@ bool Workspace::isResumeableWindowID( Window window_to_check )
     if( window_to_check == None )
         return false;
     Window window = window_to_check;
-    Client* client = NULL;
+    Client* client = nullptr;
     for(;;)
         {
         client = findClient( FrameIdMatchPredicate( window ));
-        if( client != NULL ) // found the client
+        if( client ) // found the client
             break;
         Window parent = 0L;
         Window root = 0L;
-        Window* children = 0L;
+        Window* children = nullptr;
         unsigned int children_count;
         XQueryTree( tqt_xdisplay(), window, &root, &parent, &children, &children_count );
-        if( children != NULL )
+        if( children )
             XFree( children );
         if( window == root ) // we didn't find the client, probably an override-redirect window
             break;
@@ -1972,7 +1972,7 @@ bool Workspace::isResumeableWindowID( Window window_to_check )
         if( window == 0L )
             break;
         }
-    if( client != NULL )
+    if( client )
         return client->isResumeable();
     else
         return false;
@@ -2093,7 +2093,7 @@ WId Workspace::getMouseEmulationWindow()
     int root_x, root_y, lx, ly;
     uint state;
     Window w;
-    Client * c = 0;
+    Client * c = nullptr;
     do
         {
         w = child;
@@ -2313,7 +2313,7 @@ void Workspace::requestDelayFocus( Client* c )
 void Workspace::cancelDelayFocus()
     {
     delete delayFocusTimer;
-    delayFocusTimer = 0;
+    delayFocusTimer = nullptr;
     }
 
 /* Active (Electric) Borders
@@ -2738,7 +2738,7 @@ void Workspace::lostTopMenuSelection()
     disconnect( topmenu_selection, TQ_SIGNAL( lostOwnership()), this, TQ_SLOT( lostTopMenuSelection()));
     managing_topmenus = false;
     delete topmenu_space;
-    topmenu_space = NULL;
+    topmenu_space = nullptr;
     updateClientArea();
     for( ClientList::ConstIterator it = topmenus.begin();
          it != topmenus.end();
@@ -2854,7 +2854,7 @@ void Workspace::helperDialog( const TQString& message, const Client* c )
             return;                           // save launching kdialog
         proc << "--dontagain" << "twin_dialogsrc:" + type;
         }
-    if( c != NULL )
+    if( c )
         proc << "--embed" << TQString::number( c->window());
     proc.start( TDEProcess::DontCare );
     }
@@ -2887,7 +2887,7 @@ void Workspace::startKompmgr()
         }
 
     prop_root = XInternAtom(tqt_xdisplay(), "_XROOTPMAP_ID", False);
-    if( XGetWindowProperty( tqt_xdisplay(), tqt_xrootwin(), prop_root, 0L, 1L, False, AnyPropertyType, &type, &format, &length, &after, &data_root) != Success || data_root == NULL ) {
+    if( XGetWindowProperty( tqt_xdisplay(), tqt_xrootwin(), prop_root, 0L, 1L, False, AnyPropertyType, &type, &format, &length, &after, &data_root) != Success || !data_root ) {
         // Root pixmap is not available; try to start compton-tde later
         retry_later = true;
         }
@@ -2945,7 +2945,7 @@ void Workspace::startKompmgr()
         arg << "";
         tdeApp->dcopClient()->emitDCOPSignal("default", "kompmgrStarted()", ba);
     }
-    if (popup){ delete popup; popup = 0L; } // to add/remove opacity slider
+    if (popup){ delete popup; popup = nullptr; } // to add/remove opacity slider
 }
 
 void Workspace::stopKompmgr()
@@ -2954,10 +2954,10 @@ void Workspace::stopKompmgr()
         return;
     }
     delete kompmgr_selection;
-    kompmgr_selection = NULL;
+    kompmgr_selection = nullptr;
     kompmgr->disconnect(this, TQ_SLOT(restartKompmgr(TDEProcess*)));
     options->useTranslucency = false;
-    if (popup){ delete popup; popup = 0L; } // to add/remove opacity slider
+    if (popup){ delete popup; popup = nullptr; } // to add/remove opacity slider
     connect(kompmgr, TQ_SIGNAL(processExited(TDEProcess *)), kompmgr_kill_timer, TQ_SLOT());
     kompmgr->kill(SIGTERM);
     kompmgr_kill_timer->start(5000, /* sshot */ true);
@@ -3016,7 +3016,7 @@ void Workspace::restartKompmgr( TDEProcess *proc )
       if (!allowKompmgrRestart)   // uh oh, it exited recently already
       {
           delete kompmgr_selection;
-          kompmgr_selection = NULL;
+          kompmgr_selection = nullptr;
           options->useTranslucency = false;
           if (crashed) {
             TDEProcess proc;
@@ -3040,7 +3040,7 @@ void Workspace::restartKompmgr( TDEProcess *proc )
         if (!kompmgr->start(TDEProcess::NotifyOnExit, TDEProcess::Stderr))
         {
             delete kompmgr_selection;
-            kompmgr_selection = NULL;
+            kompmgr_selection = nullptr;
             options->useTranslucency = false;
             TDEProcess proc;
             proc << "kdialog" << "--error"

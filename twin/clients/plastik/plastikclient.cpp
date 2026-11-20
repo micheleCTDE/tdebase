@@ -184,7 +184,7 @@ KCommonDecorationButton *PlastikClient::createButton(ButtonType type)
             return new PlastikButton(ShadeButton, this, "shade");
 
         default:
-            return 0;
+            return nullptr;
     }
 }
 
@@ -520,7 +520,7 @@ void PlastikClient::clearCaptionPixmaps()
 {
     for (int i = 0; i < 2; ++i) {
         delete m_captionPixmaps[i];
-        m_captionPixmaps[i] = 0;
+        m_captionPixmaps[i] = nullptr;
     }
 
     oldCaption = caption();

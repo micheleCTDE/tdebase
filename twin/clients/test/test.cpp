@@ -9,7 +9,7 @@ namespace KWinTest
 
 Decoration::Decoration( KDecorationBridge* bridge, KDecorationFactory* factory )
     :   KDecoration( bridge, factory ),
-	button( NULL )
+	button( nullptr )
     {
     }
     

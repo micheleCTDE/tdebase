@@ -71,7 +71,7 @@ class KFocusConfig : public TDECModule
 {
   TQ_OBJECT
 public:
-  KFocusConfig( bool _standAlone, TDEConfig *_config, TQWidget *parent=0, const char* name=0 );
+  KFocusConfig( bool _standAlone, TDEConfig *_config, TQWidget *parent=nullptr, const char* name=nullptr );
   ~KFocusConfig();
 
   void load();
@@ -134,7 +134,7 @@ class KMovingConfig : public TDECModule
 {
   TQ_OBJECT
 public:
-  KMovingConfig( bool _standAlone, TDEConfig *config, TQWidget *parent=0, const char* name=0 );
+  KMovingConfig( bool _standAlone, TDEConfig *config, TQWidget *parent=nullptr, const char* name=nullptr );
   ~KMovingConfig();
 
   void load();
@@ -193,7 +193,7 @@ class KActiveBorderConfig : public TDECModule
 {
     TQ_OBJECT
     public:
-        KActiveBorderConfig(bool _standAlone, TDEConfig *config, TQWidget *parent=0, const char *name = 0);
+        KActiveBorderConfig(bool _standAlone, TDEConfig *config, TQWidget *parent=nullptr, const char *name = nullptr);
         ~KActiveBorderConfig();
 
         void load();
@@ -238,7 +238,7 @@ class KAdvancedConfig : public TDECModule
 {
   TQ_OBJECT
 public:
-  KAdvancedConfig( bool _standAlone, TDEConfig *config, TQWidget *parent=0, const char* name=0 );
+  KAdvancedConfig( bool _standAlone, TDEConfig *config, TQWidget *parent=nullptr, const char* name=nullptr );
   ~KAdvancedConfig();
 
   void load();
@@ -275,7 +275,7 @@ class KTranslucencyConfig : public TDECModule
 {
   TQ_OBJECT
 public:
-  KTranslucencyConfig( bool _standAlone, TDEConfig *config, TQWidget *parent=0, const char* name=0 );
+  KTranslucencyConfig( bool _standAlone, TDEConfig *config, TQWidget *parent=nullptr, const char* name=nullptr );
   ~KTranslucencyConfig();
 
   void load();

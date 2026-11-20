@@ -36,7 +36,7 @@ class KCMRulesList
     {
     TQ_OBJECT
     public:
-        KCMRulesList( TQWidget* parent = NULL, const char* name = NULL );
+        KCMRulesList( TQWidget* parent = nullptr, const char* name = nullptr );
         virtual ~KCMRulesList();
         void load();
         void save();

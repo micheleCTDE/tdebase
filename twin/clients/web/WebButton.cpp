@@ -115,7 +115,7 @@ void WebButton::reset(unsigned long changed)
         setBitmap(menu_bits);
         break;
       default:
-        setBitmap(0);
+        setBitmap(nullptr);
         break;
     }
 

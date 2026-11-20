@@ -92,24 +92,24 @@ static TQValueList<ShadowRegion> shadowRegions;
  is done in manage().
  */
 Client::Client( Workspace *ws )
-    :   TQObject( NULL ),
+    :   TQObject( nullptr ),
         client( None ),
         wrapper( None ),
         frame( None ),
-        decoration( NULL ),
+        decoration( nullptr ),
         wspace( ws ),
         bridge( new Bridge( this )),
         move_faked_activity( false ),
         move_resize_grab_window( None ),
-        transient_for( NULL ),
+        transient_for( nullptr ),
         transient_for_id( None ),
         original_transient_for_id( None ),
-        in_group( NULL ),
+        in_group( nullptr ),
         window_group( None ),
         in_layer( UnknownLayer ),
-        ping_timer( NULL ),
-        process_killer( NULL ),
-        process_resumer( NULL ),
+        ping_timer( nullptr ),
+        process_killer( nullptr ),
+        process_resumer( nullptr ),
         user_time( CurrentTime ), // not known yet
         allowed_actions( 0 ),
         postpone_geometry_updates( 0 ),
@@ -120,18 +120,18 @@ Client::Client( Workspace *ws )
         border_top( 0 ),
         border_bottom( 0 ),
         opacity_( Opacity::Opaque ),
-        demandAttentionKNotifyTimer( NULL ),
+        demandAttentionKNotifyTimer( nullptr ),
         activeMaximizing(false),
         activeTiled(false)
 // SELI do all as initialization
     {
-    autoRaiseTimer = 0;
-    shadeHoverTimer = 0;
+    autoRaiseTimer = nullptr;
+    shadeHoverTimer = nullptr;
 
     shadowDelayTimer = new TQTimer(this);
     opacityCache = &activeOpacityCache;
-    shadowAfterClient = NULL;
-    shadowWidget = NULL;
+    shadowAfterClient = nullptr;
+    shadowWidget = nullptr;
     shadowMe = true;
     connect(shadowDelayTimer, TQ_SIGNAL(timeout()), TQ_SLOT(drawShadow()));
 
@@ -143,7 +143,7 @@ Client::Client( Workspace *ws )
     buttonDown = false;
     moveResizeMode = false;
 
-    info = NULL;
+    info = nullptr;
 
     shade_mode = ShadeNone;
     active = false;
@@ -199,7 +199,7 @@ Client::~Client()
     assert(!moveResizeMode);
     assert( client == None );
     assert( frame == None && wrapper == None );
-    assert( decoration == NULL );
+    assert( !decoration );
     assert( postpone_geometry_updates == 0 );
     assert( !check_active_modal );
     delete info;
@@ -308,8 +308,8 @@ void Client::destroyClient()
 
 void Client::updateDecoration( bool check_workspace_pos, bool force )
     {
-    if( !force && (( decoration == NULL && noBorder())
-                    || ( decoration != NULL && !noBorder())))
+    if( !force && (( !decoration && noBorder())
+                    || ( decoration && !noBorder())))
         return;
     bool do_show = false;
     postponeGeometryUpdates( true );
@@ -346,10 +346,10 @@ void Client::updateDecoration( bool check_workspace_pos, bool force )
 
 void Client::destroyDecoration()
     {
-    if( decoration != NULL )
+    if( decoration )
         {
         delete decoration;
-        decoration = NULL;
+        decoration = nullptr;
         TQPoint grav = calculateGravitation( true );
         border_left = border_right = border_top = border_bottom = 0;
         setMask( TQRegion()); // reset shape mask
@@ -364,7 +364,7 @@ void Client::destroyDecoration()
 
 void Client::checkBorderSizes()
     {
-    if( decoration == NULL )
+    if( !decoration )
         return;
     int new_left, new_right, new_top, new_bottom;
     decoration->borders( new_left, new_right, new_top, new_bottom );
@@ -460,7 +460,7 @@ void Client::updateFrameExtents()
 // of the decoration stays the same).
 void Client::resizeDecoration( const TQSize& s )
     {
-    if( decoration == NULL )
+    if( !decoration )
         return;
     TQSize oldsize = decoration->widget()->size();
     decoration->resize( s );
@@ -520,7 +520,7 @@ bool Client::isUserNoBorderForced() const
 
 bool Client::isModalSystemNotification() const
     {
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     Atom actual;
     int format, result;
     unsigned long n, left;
@@ -655,7 +655,7 @@ bool Client::isMinimizable() const
     // this is here because kicker's taskbar doesn't provide separate entries
     // for windows with an explicitly given parent
     // TODO perhaps this should be redone
-    if( transientFor() != NULL )
+    if( transientFor() )
         return false;
     if( !wantsTabFocus()) // SELI - NET::Utility? why wantsTabFocus() - skiptaskbar? ?
         return false;
@@ -731,7 +731,7 @@ void Client::animateMinimizeOrUnminimize( bool minimize )
     if ( !options->animateMinimize )
         return;
 
-    if( decoration != NULL && decoration->animateMinimize( minimize ))
+    if( decoration && decoration->animateMinimize( minimize ))
         return; // decoration did it
 
     // the function is a bit tricky since it will ensure that an
@@ -863,7 +863,7 @@ void Client::setShade( ShadeMode mode )
     shade_mode = mode;
     if( was_shade == isShade())
         {
-        if( decoration != NULL ) // decoration may want to update after e.g. hover-shade changes
+        if( decoration ) // decoration may want to update after e.g. hover-shade changes
             decoration->shadeChange();
         return; // no real change in shaded state
         }
@@ -879,7 +879,7 @@ void Client::setShade( ShadeMode mode )
                 Notify::raise( Notify::ShadeDown );
         }
 
-    assert( decoration != NULL ); // noborder windows can't be shaded
+    assert( decoration ); // noborder windows can't be shaded
     GeometryUpdatesPostponer blocker( this );
     // decorations may turn off some borders when shaded
     decoration->borders( border_left, border_right, border_top, border_bottom );
@@ -987,7 +987,7 @@ void Client::shadeHover()
 void Client::cancelShadeHover()
     {
     delete shadeHoverTimer;
-    shadeHoverTimer = 0;
+    shadeHoverTimer = nullptr;
     }
 
 void Client::toggleShade()
@@ -1222,9 +1222,9 @@ void Client::drawShadow()
     int i, count, ordering;
 
     // If we are waiting for another Client's shadow to be drawn, stop waiting now
-    if (shadowAfterClient != NULL) {
+    if (shadowAfterClient) {
         disconnect(shadowAfterClient, TQ_SIGNAL(shadowDrawn()), this, TQ_SLOT(drawShadow()));
-        shadowAfterClient = NULL;
+        shadowAfterClient = nullptr;
     }
 
     if (!isOnCurrentDesktop())
@@ -1286,7 +1286,7 @@ void Client::drawShadow()
     shadowPixmap.resize(shadow.size());
 
     // Create a fake drop-down shadow effect via blended Xwindows
-    shadowWidget = new TQWidget(0, 0, (WFlags)(WStyle_Customize | WX11BypassWM));
+    shadowWidget = new TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WX11BypassWM));
     shadowWidget->setGeometry(shadow);
     XSelectInput(tqt_xdisplay(), shadowWidget->winId(),
             ButtonPressMask | ButtonReleaseMask | StructureNotifyMask);
@@ -1366,7 +1366,7 @@ void Client::drawShadow()
     }
     else {
         shadows[0] = frameId();
-        if (shadowWidget != NULL)
+        if (shadowWidget)
             shadows[1] = shadowWidget->winId();
     }
 
@@ -1389,14 +1389,14 @@ void Client::removeShadow()
 
     shadowDelayTimer->stop();
 
-    if (shadowWidget != NULL) {
+    if (shadowWidget) {
         for (it = shadowRegions.begin(); it != shadowRegions.end(); ++it)
             if ((*it).client == this) {
                 shadowRegions.remove(it);
                 break;
             }
         delete shadowWidget;
-        shadowWidget = NULL;
+        shadowWidget = nullptr;
     }
 }
 
@@ -1665,7 +1665,7 @@ void Client::setMappingState(int s)
  */
 void Client::rawShow()
     {
-    if( decoration != NULL )
+    if( decoration )
         decoration->widget()->show(); // not really necessary, but let it know the state
     XMapWindow( tqt_xdisplay(), frame );
     if( !isShade())
@@ -1697,7 +1697,7 @@ void Client::rawHide()
     XUnmapWindow( tqt_xdisplay(), wrapper );
     XUnmapWindow( tqt_xdisplay(), client );
     XSelectInput( tqt_xdisplay(), wrapper, ClientWinMask | SubstructureNotifyMask );
-    if( decoration != NULL )
+    if( decoration )
         decoration->widget()->hide(); // not really necessary, but let it know the state
     workspace()->clientHidden( this );
     }
@@ -1787,7 +1787,7 @@ void Client::pingWindow()
         return; // can't ping :(
     if( options->killPingTimeout == 0 )
         return; // turned off
-    if( ping_timer != NULL )
+    if( ping_timer )
         return; // pinging already
     ping_timer = new TQTimer( this );
     connect( ping_timer, TQ_SIGNAL( timeout()), TQ_SLOT( pingTimeout()));
@@ -1802,12 +1802,12 @@ void Client::gotPing( Time timestamp )
     if( NET::timestampCompare( timestamp, ping_timestamp ) != 0 )
         return;
     delete ping_timer;
-    ping_timer = NULL;
-    if( process_killer != NULL )
+    ping_timer = nullptr;
+    if( process_killer )
         {
         process_killer->kill();
         delete process_killer;
-        process_killer = NULL;
+        process_killer = nullptr;
         }
     }
 
@@ -1815,13 +1815,13 @@ void Client::pingTimeout()
     {
     kdDebug( 1212 ) << "Ping timeout:" << caption() << endl;
     delete ping_timer;
-    ping_timer = NULL;
+    ping_timer = nullptr;
     killProcess( true, ping_timestamp );
     }
 
 void Client::killProcess( bool ask, Time timestamp )
     {
-    if( process_killer != NULL )
+    if( process_killer )
         return;
     Q_ASSERT( !ask || timestamp != CurrentTime );
     TQCString machine = wmClientMachine( true );
@@ -1854,7 +1854,7 @@ void Client::killProcess( bool ask, Time timestamp )
         if( !process_killer->start( TDEProcess::NotifyOnExit ))
             {
             delete process_killer;
-            process_killer = NULL;
+            process_killer = nullptr;
             return;
             }
         }
@@ -1990,7 +1990,7 @@ bool Client::queryUserSuspendedResume()
     {
         if (isResumeable())
             {
-            if (process_resumer != NULL)
+            if (process_resumer)
                 {
                 return false;
                 }
@@ -2006,7 +2006,7 @@ bool Client::queryUserSuspendedResume()
             if( !process_resumer->start( TDEProcess::NotifyOnExit ))
                 {
                 delete process_resumer;
-                process_resumer = NULL;
+                process_resumer = nullptr;
                 return true;
                 }
             return false;
@@ -2089,7 +2089,7 @@ void Client::processKillerExited()
     {
     kdDebug( 1212 ) << "Killer exited" << endl;
     delete process_killer;
-    process_killer = NULL;
+    process_killer = nullptr;
     }
 
 void Client::processResumerExited()
@@ -2102,7 +2102,7 @@ void Client::processResumerExited()
         takeFocus( Allowed );
         }
     delete process_resumer;
-    process_resumer = NULL;
+    process_resumer = nullptr;
     }
 
 void Client::setSkipTaskbar( bool b, bool from_outside )
@@ -2160,7 +2160,7 @@ void Client::setDesktop( int desktop )
             Notify::raise( isOnAllDesktops() ? Notify::OnAllDesktops : Notify::NotOnAllDesktops );
         workspace()->updateOnAllDesktopsOfTransients( this );
         }
-    if( decoration != NULL )
+    if( decoration )
         decoration->desktopChange();
     workspace()->updateFocusChains( this, Workspace::FocusChainMakeFirst );
     updateVisibility();
@@ -2335,7 +2335,7 @@ void Client::setCaption( const TQString& s, bool force )
         else if( !cap_suffix.isEmpty() && !cap_iconic.isEmpty()) // keep the same suffix in iconic name if it's set
             info->setVisibleIconName( ( cap_iconic + cap_suffix ).utf8() );
 
-        if( isManaged() && decoration != NULL )
+        if( isManaged() && decoration )
                 decoration->captionChange();
         }
     }
@@ -2415,11 +2415,11 @@ void Client::getMotifHints()
 void Client::readIcons( Window win, TQPixmap* icon, TQPixmap* miniicon )
     {
     // get the icons, allow scaling
-    if( icon != NULL )
+    if( icon )
         *icon = KWin::icon( win, 32, 32, true, KWin::NETWM | KWin::WMHints );
-    if( miniicon != NULL )
+    if( miniicon )
         {
-        if( icon == NULL || !icon->isNull())
+        if( !icon || !icon->isNull())
             *miniicon = KWin::icon( win, 16, 16, true, KWin::NETWM | KWin::WMHints );
         else
             *miniicon = TQPixmap();
@@ -2451,7 +2451,7 @@ void Client::getIcons()
         icon_pix = KWin::icon( window(), 32, 32, true, KWin::ClassHint | KWin::XApp );
         miniicon_pix = KWin::icon( window(), 16, 16, true, KWin::ClassHint | KWin::XApp );
         }
-    if( isManaged() && decoration != NULL )
+    if( isManaged() && decoration )
         decoration->iconChange();
     }
 
@@ -2522,7 +2522,7 @@ Window Client::staticWmClientLeader(WId w)
     int format, status;
     unsigned long nitems = 0;
     unsigned long extra = 0;
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     Window result = w;
     XErrorHandler oldHandler = XSetErrorHandler(nullErrorHandler);
     status = XGetWindowProperty( tqt_xdisplay(), w, atoms->wm_client_leader, 0, 10000,
@@ -2741,14 +2741,14 @@ void Client::setCursor( const TQCursor& c )
     if( c.handle() == cursor.handle())
         return;
     cursor = c;
-    if( decoration != NULL )
+    if( decoration )
         decoration->widget()->setCursor( cursor );
     XDefineCursor( tqt_xdisplay(), frameId(), cursor.handle());
     }
 
 Client::Position Client::mousePosition( const TQPoint& p ) const
     {
-    if( decoration != NULL )
+    if( decoration )
         return decoration->mousePosition( p );
     return PositionCenter;
     }
@@ -2791,7 +2791,7 @@ void Client::autoRaise()
 void Client::cancelAutoRaise()
     {
     delete autoRaiseTimer;
-    autoRaiseTimer = 0;
+    autoRaiseTimer = nullptr;
     }
 
 void Client::setOpacity(uint opacity)
@@ -2935,7 +2935,7 @@ uint Client::ruleOpacityActive()
 
 bool Client::getWindowOpacity() //query translucency settings from X, returns true if window opacity is set
     {
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     Atom actual;
     int format, result;
     unsigned long n, left;
@@ -2991,7 +2991,7 @@ bool Client::touches(const Client* c)
 #ifndef NDEBUG
 kdbgstream& operator<<( kdbgstream& stream, const Client* cl )
     {
-    if( cl == NULL )
+    if( !cl )
         return stream << "\'NULL_CLIENT\'";
     return stream << "\'ID:" << cl->window() << ";WMCLASS:" << cl->resourceClass() << ":" << cl->resourceName() << ";Caption:" << cl->caption() << "\'";
     }

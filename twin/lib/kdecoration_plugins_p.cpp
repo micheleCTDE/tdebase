@@ -37,11 +37,11 @@ DEALINGS IN THE SOFTWARE.
 #include "kdecorationfactory.h"
 
 KDecorationPlugins::KDecorationPlugins( TDEConfig* cfg )
-    :   create_ptr( NULL ),
-        library( NULL ),
-        fact( NULL ),
-        old_library( NULL ),
-        old_fact( NULL ),
+    :   create_ptr( nullptr ),
+        library( nullptr ),
+        fact( nullptr ),
+        old_library( nullptr ),
+        old_fact( nullptr ),
         pluginStr( "twin_undefined " ),
         config( cfg )
     {
@@ -51,13 +51,13 @@ KDecorationPlugins::~KDecorationPlugins()
     {
     if(library)
         {
-        assert( fact != NULL );
+        assert( fact );
         delete fact;
 	library->unload();
         }
     if(old_library)
         {
-        assert( old_fact != NULL );
+        assert( old_fact );
         delete old_fact;
 	old_library->unload();
         }
@@ -71,7 +71,7 @@ bool KDecorationPlugins::reset( unsigned long changed )
     if(( !loadPlugin( "" ) && library ) // "" = read the one in cfg file
         || oldPlugin == pluginStr )
         { // no new plugin loaded, reset the old one
-        assert( fact != NULL );
+        assert( fact );
         ret = fact->reset( changed );
         }
     return ret || oldPlugin != pluginStr;
@@ -85,9 +85,9 @@ KDecorationFactory* KDecorationPlugins::factory()
 // convenience
 KDecoration* KDecorationPlugins::createDecoration( KDecorationBridge* bridge )
     {
-    if( fact != NULL )
+    if( fact )
         return fact->createDecoration( bridge );
-    return NULL;
+    return nullptr;
     }
     
 // returns true if plugin was loaded successfully
@@ -144,7 +144,7 @@ bool KDecorationPlugins::loadPlugin( TQString nameStr )
         return false;
         }
 
-    create_ptr = NULL;
+    create_ptr = nullptr;
     if( library->hasSymbol("create_factory"))
         {
         void* create_func = library->symbol("create_factory");
@@ -185,9 +185,9 @@ void KDecorationPlugins::destroyPreviousPlugin()
     if(old_library)
         {
         delete old_fact;
-        old_fact = NULL;
+        old_fact = nullptr;
 	old_library->unload();
-        old_library = NULL;
+        old_library = nullptr;
         }
 }
 

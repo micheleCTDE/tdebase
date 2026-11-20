@@ -63,19 +63,19 @@ KCMRulesList::~KCMRulesList()
 
 void KCMRulesList::activeChanged( TQListBoxItem* item )
     {
-    if( item != NULL )
+    if( item )
         rules_listbox->setSelected( item, true ); // make current==selected
-    modify_button->setEnabled( item != NULL );
-    delete_button->setEnabled( item != NULL );
-    moveup_button->setEnabled( item != NULL && item->prev() != NULL );
-    movedown_button->setEnabled( item != NULL && item->next() != NULL );
+    modify_button->setEnabled( item != nullptr );
+    delete_button->setEnabled( item != nullptr );
+    moveup_button->setEnabled( item && item->prev() );
+    movedown_button->setEnabled( item && item->next() );
     }
 
 void KCMRulesList::newClicked()
     {
     RulesDialog dlg;
-    Rules* rule = dlg.edit( NULL, 0, false );
-    if( rule == NULL )
+    Rules* rule = dlg.edit( nullptr, 0, false );
+    if( !rule )
         return;
     int pos = rules_listbox->currentItem() + 1;
     rules_listbox->insertItem( rule->description, pos );
@@ -166,7 +166,7 @@ void KCMRulesList::load()
     if( rules.count() > 0 )
         rules_listbox->setSelected( 0, true );
     else
-        activeChanged( NULL );
+        activeChanged( nullptr );
     }
 
 void KCMRulesList::save()

@@ -65,8 +65,8 @@ enum FramePixmap{FrameTop=0, FrameBottom, FrameLeft, FrameRight, FrameTopLeft,
 static TQPixmap *framePixmaps[8];
 static TQPixmap *menuPix, *iconifyPix, *closePix, *maxPix, *minmaxPix,
     *pinupPix, *pindownPix;
-static KPixmap *aTitlePix = 0;
-static KPixmap *iTitlePix = 0;
+static KPixmap *aTitlePix = nullptr;
+static KPixmap *iTitlePix = nullptr;
 static KPixmapEffect::GradientType grType;
 static int maxExtent, titleAlign;
 static bool titleGradient = true;
@@ -189,14 +189,14 @@ static void create_pixmaps()
             aTitlePix->load(locate("data", "twin/pics/" + tmpStr));
         }
         else
-            aTitlePix = NULL;
+            aTitlePix = nullptr;
         tmpStr = config->readEntry("TitlebarPixmapInactive", "");
         if(!tmpStr.isEmpty()){
             iTitlePix = new KPixmap;
             iTitlePix->load(locate("data", "twin/pics/" + tmpStr));
         }
         else
-            iTitlePix = NULL;
+            iTitlePix = nullptr;
     }
 }
 
@@ -213,9 +213,9 @@ static void delete_pixmaps()
    delete pinupPix;
    delete pindownPix;
    delete aTitlePix;
-   aTitlePix = 0;
+   aTitlePix = nullptr;
    delete iTitlePix;
-   iTitlePix = 0;
+   iTitlePix = nullptr;
 
    titleGradient = true;
    pixmaps_created = false;
@@ -246,7 +246,7 @@ void KWMThemeClient::init()
     createMainWidget( WResizeNoErase | WStaticContents );
     widget()->installEventFilter( this );
 
-    stickyBtn = maxBtn = mnuBtn = 0;
+    stickyBtn = maxBtn = mnuBtn = nullptr;
     layout = new TQGridLayout(widget());
     layout->addColSpacing(0, maxExtent);
     layout->addColSpacing(2, maxExtent);
@@ -267,7 +267,7 @@ void KWMThemeClient::init()
     layout->setRowStretch(2, 10);
     layout->setColStretch(1, 10);
     
-    TQBoxLayout* hb = new TQBoxLayout(0, TQBoxLayout::LeftToRight, 0, 0, 0);
+    TQBoxLayout* hb = new TQBoxLayout(nullptr, TQBoxLayout::LeftToRight, 0, 0, 0);
     layout->addLayout( hb, 1, 1 );
 
     TDEConfig *config = TDEGlobal::config();
@@ -344,8 +344,8 @@ void KWMThemeClient::init()
         iGradient = new KPixmap;
     }
     else{
-        aGradient = 0;
-        iGradient = 0;
+        aGradient = nullptr;
+        iGradient = nullptr;
     }
     widget()->setBackgroundMode(NoBackground);
 }

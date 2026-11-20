@@ -71,12 +71,12 @@ static unsigned char btnhighcolor_mask_bits[] = {
     0x00,0x40,0x80,0x00,0x00,0x00,0x39,0x00,0x00,0x00,0x20,0x99,0x0f,0x08,0xc4,
     0x00,0x00,0x00,0x67,0x00,0x00,0x00,0x58,0x5f,0x43,0x68,0x61,0x6e,0x67,0x65 };
 
-static KPixmap *aUpperGradient=0;
-static KPixmap *iUpperGradient=0;
-static TQPixmap *buttonPix=0;
-static TQPixmap *buttonPixDown=0;
-static TQPixmap *iButtonPix=0;
-static TQPixmap *iButtonPixDown=0;
+static KPixmap *aUpperGradient=nullptr;
+static KPixmap *iUpperGradient=nullptr;
+static TQPixmap *buttonPix=nullptr;
+static TQPixmap *buttonPixDown=nullptr;
+static TQPixmap *iButtonPix=nullptr;
+static TQPixmap *iButtonPixDown=nullptr;
 
 static TQColor *buttonFg;
 static bool pixmaps_created = false;
@@ -328,7 +328,7 @@ void ModernButton::reset(unsigned long changed)
                 setBitmap(menu_bits);
                 break;
             default:
-                setBitmap(0);
+                setBitmap(nullptr);
                 break;
         }
 
@@ -489,7 +489,7 @@ KCommonDecorationButton *ModernSys::createButton(ButtonType type)
             return new ModernButton(ShadeButton, this, "shade");
 
         default:
-            return 0;
+            return nullptr;
     }
 }
 

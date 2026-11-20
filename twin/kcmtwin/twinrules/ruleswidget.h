@@ -38,7 +38,7 @@ class RulesWidget
     {
     TQ_OBJECT
     public:
-        RulesWidget( TQWidget* parent = NULL, const char* name = NULL );
+        RulesWidget( TQWidget* parent = nullptr, const char* name = nullptr );
         void setRules( Rules* r );
         Rules* rules() const;
         bool finalCheck();
@@ -99,7 +99,7 @@ class RulesDialog
     {
     TQ_OBJECT
     public:
-        RulesDialog( TQWidget* parent = NULL, const char* name = NULL );
+        RulesDialog( TQWidget* parent = nullptr, const char* name = nullptr );
         Rules* edit( Rules* r, WId window, bool show_hints );
     protected:
         virtual void accept();
@@ -115,7 +115,7 @@ class EditShortcut
     {
     TQ_OBJECT
     public:
-        EditShortcut( TQWidget* parent = NULL, const char* name = NULL );
+        EditShortcut( TQWidget* parent = nullptr, const char* name = nullptr );
     protected:
         void editShortcut();
         void clearShortcut();
@@ -126,7 +126,7 @@ class EditShortcutDialog
     {
     TQ_OBJECT
     public:
-        EditShortcutDialog( TQWidget* parent = NULL, const char* name = NULL );
+        EditShortcutDialog( TQWidget* parent = nullptr, const char* name = nullptr );
         void setShortcut( const TQString& cut );
         TQString shortcut() const;
     private:
@@ -139,7 +139,7 @@ class ShortcutDialog
     {
     TQ_OBJECT
     public:
-        ShortcutDialog( const TDEShortcut& cut, TQWidget* parent = NULL, const char* name = NULL );
+        ShortcutDialog( const TDEShortcut& cut, TQWidget* parent = nullptr, const char* name = nullptr );
         virtual void accept();
     };
 

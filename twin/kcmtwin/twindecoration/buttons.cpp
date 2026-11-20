@@ -222,7 +222,7 @@ TQDragObject *ButtonSource::dragObject()
 		return bd;
 	}
 
-	return 0;
+	return nullptr;
 }
 
 ButtonDropSiteItem::ButtonDropSiteItem(const Button& btn)
@@ -265,7 +265,7 @@ void ButtonDropSiteItem::draw(TQPainter *p, const TQColorGroup& cg, TQRect r)
 
 ButtonDropSite::ButtonDropSite( TQWidget* parent, const char* name )
 	: TQFrame( parent, name ),
-	  m_selected(0)
+	  m_selected(nullptr)
 {
 	setAcceptDrops( true );
 	setFrameShape( WinPanel );
@@ -370,7 +370,7 @@ void ButtonDropSite::dropEvent( TQDropEvent* e )
 	TQPoint p = e->pos();
 
 	// collect information where to insert the dropped button
-	ButtonList *buttonList = 0;
+	ButtonList *buttonList = nullptr;
 	ButtonList::iterator buttonPosition;
 
 	if (leftDropArea().contains(p) ) {
@@ -410,9 +410,9 @@ void ButtonDropSite::dropEvent( TQDropEvent* e )
 
 	// know where to insert the button. now see if we can use an existing item (drag within the widget = move)
 	// orneed to create a new one
-	ButtonDropSiteItem *buttonItem = 0;
+	ButtonDropSiteItem *buttonItem = nullptr;
 	if (e->source() == this && m_selected) {
-		ButtonList *oldList = 0;
+		ButtonList *oldList = nullptr;
 		ButtonList::iterator oldPos;
 		if (getItemIterator(m_selected, oldList, oldPos) ) {
 			if (oldPos == buttonPosition)
@@ -533,7 +533,7 @@ ButtonDropSiteItem *ButtonDropSite::buttonAt(TQPoint p) {
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 bool ButtonDropSite::removeButton(ButtonDropSiteItem *item) {
@@ -570,7 +570,7 @@ bool ButtonDropSite::removeSelectedButton()
 		emit buttonRemoved(m_selected->button().type);
 		emit changed();
 		delete m_selected;
-		m_selected = 0;
+		m_selected = nullptr;
 		recalcItemGeometry();
 		update(); // repaint...
 	}
@@ -672,7 +672,7 @@ Button ButtonSourceItem::button() const
 
 ButtonPositionWidget::ButtonPositionWidget(TQWidget *parent, const char* name)
     : TQWidget(parent,name),
-      m_factory(0)
+      m_factory(nullptr)
 {
 	TQVBoxLayout *layout = new TQVBoxLayout(this, 0, KDialog::spacingHint() );
 	setSizePolicy(TQSizePolicy::Expanding, TQSizePolicy::Maximum);

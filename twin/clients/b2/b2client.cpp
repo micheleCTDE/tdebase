@@ -61,7 +61,7 @@ static KPixmap *pixmap[NUM_PIXMAPS];
 // inactive, down
 #define PIXMAP_ID(i) (pixmap[(i) * NumStates + IDown])
 
-static KPixmap* titleGradient[2] = {0, 0};
+static KPixmap* titleGradient[2] = {nullptr, nullptr};
 
 static int thickness = 4; // Frame thickness
 static int buttonSize = 16;
@@ -237,8 +237,8 @@ static void create_pixmaps()
     for (i = 0; i < NumStates; i++) 
 	pixmap[P_SHADE * NumStates + i]->setMask(shadeMask);
 
-    titleGradient[0] = 0;
-    titleGradient[1] = 0;
+    titleGradient[0] = nullptr;
+    titleGradient[1] = nullptr;
 
     redraw_pixmaps();
 }
@@ -247,11 +247,11 @@ static void delete_pixmaps()
 {
     for (int i = 0; i < NUM_PIXMAPS; i++) {
     	delete pixmap[i];
-	pixmap[i] = 0;
+	pixmap[i] = nullptr;
     }
     for (int i = 0; i < 2; i++) {
     	delete titleGradient[i];
-	titleGradient[i] = 0;
+	titleGradient[i] = nullptr;
     }
     pixmaps_created = false;
 }
@@ -363,7 +363,7 @@ void B2Client::init()
 
     // Set button pointers to NULL so we know what has been created
     for (int i = 0; i < BtnCount; i++)
-        button[i] = NULL;
+        button[i] = nullptr;
 
     g = new TQGridLayout(widget(), 3, 3);
     // Left and right border width
@@ -404,7 +404,7 @@ void B2Client::init()
     titlebar->setFixedHeight(buttonSize + 4);
 
     TQBoxLayout *titleLayout = new TQBoxLayout(titlebar, 
-	    TQBoxLayout::LeftToRight, 0, 1, 0);
+	    TQBoxLayout::LeftToRight, 0, 1, nullptr);
     titleLayout->addSpacing(3);
 
     if (options()->customButtonPositions()) {
@@ -435,7 +435,7 @@ void B2Client::init()
 
 bool B2Client::isModalSystemNotification()
 {
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     Atom actual;
     int format, result;
     unsigned long n, left;
@@ -902,7 +902,7 @@ void B2Client::borders(int &left, int &right, int &top, int &bottom) const
 
 void B2Client::menuButtonPressed()
 {
-    static B2Client *lastClient = NULL;
+    static B2Client *lastClient = nullptr;
     
     bool dbl = (lastClient == this && 
 	        time.elapsed() <= TQApplication::doubleClickInterval());
@@ -1045,7 +1045,7 @@ static void redraw_pixmaps()
         for (i = 0; i < NumStates; i++) {
             p.begin(pixmap[pix * NumStates + i]);
             kColorBitmaps(&p, (i < 3) ? aGrp : iGrp, off, off, 16, 16, true,
-                          light, NULL, NULL, dark, NULL, NULL);
+                          light, nullptr, nullptr, dark, nullptr, nullptr);
             p.end();
         }
     }
@@ -1058,7 +1058,7 @@ static void redraw_pixmaps()
         unsigned const char *dgray =isDown ? pindown_dgray_bits : pinup_dgray_bits;
         p.begin(pixmap[P_PINUP * NumStates + i]);
         kColorBitmaps(&p, (i < 3) ? aGrp : iGrp, 0, 0, 16, 16, true, white,
-                      gray, NULL, dgray, NULL, NULL);
+                      gray, nullptr, dgray, nullptr, nullptr);
         p.end();
     }
 
@@ -1103,7 +1103,7 @@ static void redraw_pixmaps()
 			KPixmapEffect::VerticalGradient);
 	    } else {
 	       delete titleGradient[i];
-	       titleGradient[i] = 0;
+	       titleGradient[i] = nullptr;
 	    }
 	}
     }
@@ -1172,7 +1172,7 @@ bool B2Client::drawbound(const TQRect& geom, bool clear)
 
     if (clear) {
 	delete visible_bound;
-	visible_bound = 0;
+	visible_bound = nullptr;
     }
     return true;
 }
@@ -1210,7 +1210,7 @@ bool B2Client::eventFilter(TQObject *o, TQEvent *e)
 
 B2Button::B2Button(B2Client *_client, TQWidget *parent, 
 	const TQString& tip, const int realizeBtns)
-   : TQButton(parent, 0), hover(false)
+   : TQButton(parent, nullptr), hover(false)
 {
     setBackgroundMode(NoBackground);
     setCursor(TQt::arrowCursor);
@@ -1311,7 +1311,7 @@ void B2Button::leaveEvent(TQEvent *e)
 // =====================================
 
 B2Titlebar::B2Titlebar(B2Client *parent)
-    : TQWidget(parent->widget(), 0, (WFlags)(WStyle_Customize | WRepaintNoErase)),
+    : TQWidget(parent->widget(), nullptr, (WFlags)(WStyle_Customize | WRepaintNoErase)),
       client(parent),
       set_x11mask(false), isfullyobscured(false), shift_move(false)
 {

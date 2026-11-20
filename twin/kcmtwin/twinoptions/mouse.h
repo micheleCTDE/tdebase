@@ -55,7 +55,7 @@ class KTitleBarActionsConfig : public TDECModule
 
 public:
 
-  KTitleBarActionsConfig( bool _standAlone, TDEConfig *_config, TQWidget *parent=0, const char* name=0 );
+  KTitleBarActionsConfig( bool _standAlone, TDEConfig *_config, TQWidget *parent=nullptr, const char* name=nullptr );
   ~KTitleBarActionsConfig( );
 
   void load();
@@ -101,7 +101,7 @@ class KWindowActionsConfig : public TDECModule
 
 public:
 
-  KWindowActionsConfig( bool _standAlone, TDEConfig *_config, TQWidget *parent=0, const char* name=0 );
+  KWindowActionsConfig( bool _standAlone, TDEConfig *_config, TQWidget *parent=nullptr, const char* name=nullptr );
   ~KWindowActionsConfig( );
 
   void load();

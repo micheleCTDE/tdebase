@@ -99,7 +99,7 @@ bool PlastikHandler::reset(unsigned long changed)
             for (int i=0; i < NumPixmaps; i++) {
                 if (m_pixmaps[t][a][i]) {
                     delete m_pixmaps[t][a][i];
-                    m_pixmaps[t][a][i] = 0;
+                    m_pixmaps[t][a][i] = nullptr;
                 }
             }
         }
@@ -108,7 +108,7 @@ bool PlastikHandler::reset(unsigned long changed)
         for (int i=0; i < NumButtonIcons; i++) {
             if (m_bitmaps[t][i]) {
                 delete m_bitmaps[t][i];
-                m_bitmaps[t][i] = 0;
+                m_bitmaps[t][i] = nullptr;
             }
         }
     }
@@ -248,7 +248,7 @@ const TQPixmap &PlastikHandler::pixmap(Pixmaps type, bool active, bool toolWindo
     if (m_pixmaps[toolWindow][active][type])
         return *m_pixmaps[toolWindow][active][type];
 
-    TQPixmap *pm = 0;
+    TQPixmap *pm = nullptr;
 
     switch (type) {
         case TitleBarTileTop:
@@ -558,7 +558,7 @@ const TQBitmap &PlastikHandler::buttonBitmap(ButtonIcon type, const TQSize &size
     // no matching pixmap found, create a new one...
 
     delete m_bitmaps[toolWindow][typeIndex];
-    m_bitmaps[toolWindow][typeIndex] = 0;
+    m_bitmaps[toolWindow][typeIndex] = nullptr;
 
     TQBitmap bmp = IconEngine::icon(type /*icon*/, TQMIN(w,h) );
     TQBitmap *bitmap = new TQBitmap(bmp);
@@ -576,7 +576,7 @@ PlastikHandler::borderSizes() const
 }
 
 // make the handler accessible to other classes...
-static PlastikHandler *handler = 0;
+static PlastikHandler *handler = nullptr;
 PlastikHandler* Handler()
 {
     return handler;

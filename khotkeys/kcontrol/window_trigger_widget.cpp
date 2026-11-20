@@ -54,7 +54,7 @@ void Window_trigger_widget::clear_data()
     
 void Window_trigger_widget::set_data( const Window_trigger* trigger_P )
     {
-    if( trigger_P == NULL )
+    if( !trigger_P )
         {
         clear_data();
         return;

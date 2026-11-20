@@ -38,7 +38,7 @@ class TDE_EXPORT SoundRecorder : public TQObject
 {
 TQ_OBJECT
 public:
-    static SoundRecorder* create( TQObject* parent = 0, const char* name = 0 );
+    static SoundRecorder* create( TQObject* parent = nullptr, const char* name = nullptr );
     virtual ~SoundRecorder();
 
     virtual void start();
@@ -51,7 +51,7 @@ signals:
     void recorded(const Sound&);
 
 protected:
-    SoundRecorder(TQObject *parent = 0, const char *name = 0);
+    SoundRecorder(TQObject *parent = nullptr, const char *name = nullptr);
     typedef SoundRecorder* (*create_ptr)( TQObject*, const char* );
 private:
     static create_ptr create_fun;

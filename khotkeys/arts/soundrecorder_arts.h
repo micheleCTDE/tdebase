@@ -40,7 +40,7 @@ class SoundRecorderArts : public SoundRecorder
 {
 TQ_OBJECT
 public:
-    SoundRecorderArts(TQObject *parent = 0, const char *name = 0);
+    SoundRecorderArts(TQObject *parent = nullptr, const char *name = nullptr);
     virtual ~SoundRecorderArts();
 
     virtual void start();

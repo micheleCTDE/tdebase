@@ -37,9 +37,9 @@ static bool _khotkeys_active = false;
 
 void init_global_data( bool active_P, TQObject* owner_P )
     {
-    assert( keyboard_handler == NULL );
-    assert( windows_handler == NULL );
-    assert( gesture_handler == NULL );
+    assert( !keyboard_handler );
+    assert( !windows_handler );
+    assert( !gesture_handler );
     static_cast< void >( new Kbd( active_P, owner_P ));
     static_cast< void >( new Windows( active_P, owner_P ));
     static_cast< void >( new Gesture( active_P, owner_P ));
@@ -84,9 +84,9 @@ bool haveArts()
         {
         have_arts = 0;
         KLibrary* arts = KLibLoader::self()->library( "khotkeys_arts" );
-        if( arts == NULL )
+        if( !arts )
             kdDebug( 1217 ) << "Couldn't load khotkeys_arts:" << KLibLoader::self()->lastErrorMessage() << endl;
-        if( arts != NULL && SoundRecorder::init( arts ))
+        if( arts && SoundRecorder::init( arts ))
             have_arts = 1;
         }
     return have_arts != 0;

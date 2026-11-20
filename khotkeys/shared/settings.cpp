@@ -33,7 +33,7 @@ namespace KHotKeys
 // Settings
 
 Settings::Settings()
-    : actions( NULL ), gestures_exclude( NULL )
+    : actions( nullptr ), gestures_exclude( nullptr )
     {
     }
     
@@ -50,9 +50,9 @@ bool Settings::import( TDEConfig& cfg_P, bool ask_P )
 
 bool Settings::read_settings( TDEConfig& cfg_P, bool include_disabled_P, ImportType import_P )
     {
-    if( actions == NULL )
-        actions = new Action_data_group( NULL, "should never see", "should never see",
-            NULL, Action_data_group::SYSTEM_ROOT, true );
+    if( !actions )
+        actions = new Action_data_group( nullptr, "should never see", "should never see",
+            nullptr, Action_data_group::SYSTEM_ROOT, true );
     if( cfg_P.groupList().count() == 0 ) // empty
         return false;
     cfg_P.setGroup( "Main" ); // main group
@@ -66,7 +66,7 @@ bool Settings::read_settings( TDEConfig& cfg_P, bool include_disabled_P, ImportT
             if( already_imported.contains( import_id ))
                 {
                 if( import_P == ImportSilent
-                    || KMessageBox::warningContinueCancel( NULL,
+                    || KMessageBox::warningContinueCancel( nullptr,
                         i18n( "This \"actions\" file has already been imported before. "
                               "Are you sure you want to import it again?" )) != KMessageBox::Continue )
                     return true; // import "successful"
@@ -77,7 +77,7 @@ bool Settings::read_settings( TDEConfig& cfg_P, bool include_disabled_P, ImportT
         else
             {
             if( import_P != ImportSilent
-                && KMessageBox::warningContinueCancel( NULL,
+                && KMessageBox::warningContinueCancel( nullptr,
                     i18n( "This \"actions\" file has no ImportId field and therefore it cannot be determined "
                           "whether or not it has been imported already. Are you sure you want to import it?" ))
                     == KMessageBox::Cancel )
@@ -134,7 +134,7 @@ void Settings::write_settings()
     cfg.writeEntry( "Disabled", gestures_disabled_globally );
     cfg.writeEntry( "MouseButton", gesture_mouse_button );
     cfg.writeEntry( "Timeout", gesture_timeout );
-    if( gestures_exclude != NULL )
+    if( gestures_exclude )
         {
         cfg.setGroup( "GesturesExclude" );
         gestures_exclude->cfg_write( cfg );
@@ -165,7 +165,7 @@ int Settings::write_actions_recursively_v2( TDEConfig& cfg_P, Action_data_group*
         cfg_P.setGroup( save_cfg_group + "_" + TQString::number( cnt ));
         ( *it )->cfg_write( cfg_P );
         Action_data_group* grp = dynamic_cast< Action_data_group* >( *it );
-        if( grp != NULL )
+        if( grp )
             enabled_cnt += write_actions_recursively_v2( cfg_P, grp, enabled_P && (*it)->enabled( true ));
         }
     cfg_P.setGroup( save_cfg_group );
@@ -193,7 +193,7 @@ void Settings::read_actions_recursively_v2( TDEConfig& cfg_P, Action_data_group*
             {
             Action_data_base* new_action = Action_data_base::create_cfg_read( cfg_P, parent_P );
             Action_data_group* grp = dynamic_cast< Action_data_group* >( new_action );
-            if( grp != NULL )
+            if( grp )
                 read_actions_recursively_v2( cfg_P, grp, include_disabled_P );
             }
         }
@@ -204,13 +204,13 @@ void Settings::read_actions_recursively_v2( TDEConfig& cfg_P, Action_data_group*
 void Settings::read_settings_v1( TDEConfig& cfg_P )
     {    
     int sections = cfg_P.readNumEntry( "Num_Sections", 0 );
-    Action_data_group* menuentries = NULL;
+    Action_data_group* menuentries = nullptr;
     for( Action_data_group::Iterator it( actions->first_child());
          *it;
          ++it )
         {
         Action_data_group* tmp = dynamic_cast< Action_data_group* >( *it );
-        if( tmp == NULL )
+        if( !tmp )
             continue;
         if( tmp->system_group() == Action_data_group::SYSTEM_MENUENTRIES )
             {
@@ -239,11 +239,11 @@ void Settings::read_settings_v1( TDEConfig& cfg_P )
         // CHECKME tohle pridavani az pak je trosku HACK
         if( menuentry )
             {
-            if( menuentries == NULL )
+            if( !menuentries )
                 {
                 menuentries = new Action_data_group( actions,
                     i18n( MENU_EDITOR_ENTRIES_GROUP_NAME ),
-                    i18n( "These entries were created using Menu Editor." ), NULL,
+                    i18n( "These entries were created using Menu Editor." ), nullptr,
                     Action_data_group::SYSTEM_MENUENTRIES, true );
                 menuentries->set_conditions( new Condition_list( "", menuentries ));
                 }

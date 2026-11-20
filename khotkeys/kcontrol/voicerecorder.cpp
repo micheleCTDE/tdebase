@@ -33,20 +33,20 @@
 namespace KHotKeys
 {
 
-VoiceRecorder::arts_play_fun VoiceRecorder::arts_play = NULL;
+VoiceRecorder::arts_play_fun VoiceRecorder::arts_play = nullptr;
 
 bool VoiceRecorder::init( KLibrary* lib )
 {
 #ifdef HAVE_ARTS
-    if( arts_play == NULL && lib != NULL )
+    if( !arts_play && lib )
         arts_play = (arts_play_fun) lib->symbol( "khotkeys_voicerecorder_arts_play" );
 #endif
 //    kdDebug( 1217 ) << "voicerecorder:" << arts_play << ":" << lib << endl;
-    return arts_play != NULL;
+    return arts_play;
 }
 
 VoiceRecorder::VoiceRecorder(const Sound& sound_P, const TQString &voiceId, TQWidget *parent, const char *name)
-	: Voice_input_widget_ui(parent, name) , _recorder( SoundRecorder::create(this)) , _state(sNotModified), _tempFile(0L) ,  _voiceId(voiceId)
+	: Voice_input_widget_ui(parent, name) , _recorder( SoundRecorder::create(this)) , _state(sNotModified), _tempFile(nullptr) ,  _voiceId(voiceId)
 {
 	_sound=sound_P;
 	buttonPlay->setEnabled(sound_P.size() > 50);
@@ -85,7 +85,7 @@ void VoiceRecorder::slotStopPressed()
 void VoiceRecorder::slotPlayPressed()
 {
 #ifdef HAVE_ARTS
-        if( !haveArts() || arts_play == NULL )
+        if( !haveArts() || !arts_play )
             return;
 	/*if(!_modified)
 	{

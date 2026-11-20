@@ -57,7 +57,7 @@ Action* Action::create_cfg_read( TDEConfig& cfg_P, Action_data* data_P )
     if( type == "WAITING" )
         return new Waiting_action( cfg_P, data_P );
     kdWarning( 1217 ) << "Unknown Action type read from cfg file: " << type << endl;
-    return NULL;
+    return nullptr;
     }
 
 void Action::cfg_write( TDEConfig& cfg_P ) const
@@ -154,11 +154,11 @@ void Command_url_action::execute()
             if( !uri.hasArgsAndOptions())
                 {
                 KService::Ptr service = KService::serviceByDesktopName( cmd );
-                if( service != NULL )
+                if( service )
                     {
                     if (!KRun::run( *service, KURL::List()))
                     {
-                        KMessageBox::sorry(0, "<qt>" + i18n("KHotKeys was unable to execute") + " '" + cmd + "'<p>" + i18n("Please verify existence of the service") + "</qt>", i18n("Unable to launch service!"));
+                        KMessageBox::sorry(nullptr, "<qt>" + i18n("KHotKeys was unable to execute") + " '" + cmd + "'<p>" + i18n("Please verify existence of the service") + "</qt>", i18n("Unable to launch service!"));
                     }
                   break;
                     }
@@ -172,12 +172,12 @@ void Command_url_action::execute()
             if( !KRun::runCommand(
                 cmd + ( uri.hasArgsAndOptions() ? uri.argsAndOptions() : "" ),
                 cmd, uri.iconName())) {
-                KMessageBox::sorry(0, "<qt>" + i18n("KHotKeys was unable to execute") + " '" + cmd + "'<p>" + i18n("Please verify existence and permissions of the executable file") + "</qt>", i18n("Unable to launch program"));
+                KMessageBox::sorry(nullptr, "<qt>" + i18n("KHotKeys was unable to execute") + " '" + cmd + "'<p>" + i18n("Please verify existence and permissions of the executable file") + "</qt>", i18n("Unable to launch program"));
              }
           break;
             }
         default: // error
-		KMessageBox::sorry(0, "<qt>" + i18n("KHotKeys was unable to execute") + " '" + cmd + "'<p>" + i18n("Please verify existence and permissions of the executable file") + "</qt>", i18n("Unable to launch program"));
+		KMessageBox::sorry(nullptr, "<qt>" + i18n("KHotKeys was unable to execute") + " '" + cmd + "'<p>" + i18n("Please verify existence and permissions of the executable file") + "</qt>", i18n("Unable to launch program"));
           return;
         }
     timeout.start( 1000, true ); // 1sec timeout
@@ -332,7 +332,7 @@ Keyboard_input_action::Keyboard_input_action( TDEConfig& cfg_P, Action_data* dat
         }
     else
         {
-        _dest_window = NULL;
+        _dest_window = nullptr;
         _active_window = cfg_P.readBoolEntry( "ActiveWindow" );
         }
     }
@@ -347,7 +347,7 @@ void Keyboard_input_action::cfg_write( TDEConfig& cfg_P ) const
     base::cfg_write( cfg_P );
     cfg_P.writeEntry( "Type", "KEYBOARD_INPUT" ); // overwrites value set in base::cfg_write()
     cfg_P.writeEntry( "Input", input());
-    if( dest_window() != NULL )
+    if( dest_window() )
         {
         cfg_P.writeEntry( "IsDestinationWindow", true );
         TQString save_cfg_group = cfg_P.group();
@@ -365,7 +365,7 @@ void Keyboard_input_action::execute()
     if( input().isEmpty())
         return;
     Window w = InputFocus;
-    if( dest_window() != NULL )
+    if( dest_window() )
         {
         w = windows_handler->find_window( dest_window());
         if( w == None )
@@ -406,7 +406,7 @@ TQString Keyboard_input_action::description() const
 Action* Keyboard_input_action::copy( Action_data* data_P ) const
     {
     return new Keyboard_input_action( data_P, input(),
-        dest_window() ? dest_window()->copy() : NULL, _active_window );
+        dest_window() ? dest_window()->copy() : nullptr, _active_window );
     }
 
 // Activate_window_action

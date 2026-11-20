@@ -24,7 +24,7 @@ class Window_trigger_widget
     {
     TQ_OBJECT
     public:
-        Window_trigger_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Window_trigger_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Window_trigger* trigger_P );
         Window_trigger* get_data( Action_data* data_P ) const;
     public slots:

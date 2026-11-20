@@ -41,7 +41,7 @@ namespace KHotKeys
 // Action_list_widget
 
 Action_list_widget::Action_list_widget( TQWidget* parent_P, const char* name_P )
-    : Action_list_widget_ui( parent_P, name_P ), selected_item( NULL )
+    : Action_list_widget_ui( parent_P, name_P ), selected_item( nullptr )
     {
     TQPopupMenu* popup = new TQPopupMenu; // CHECKME looks like setting parent doesn't work
     popup->insertItem( i18n( "Command/URL..." ), TYPE_COMMAND_URL_ACTION );
@@ -86,18 +86,18 @@ void Action_list_widget::clear_data()
 
 void Action_list_widget::set_data( const Action_list* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;
         }
     comment_lineedit->setText( data_P->comment());
-    Action_list_item* after = NULL;
+    Action_list_item* after = nullptr;
     actions_listview->clear();
     for( Action_list::Iterator it( *data_P );
          *it;
          ++it )
-        after = create_listview_item( *it, actions_listview, NULL, after, true );
+        after = create_listview_item( *it, actions_listview, nullptr, after, true );
     }
 
 Action_list* Action_list_widget::get_data( Action_data* data_P ) const
@@ -105,7 +105,7 @@ Action_list* Action_list_widget::get_data( Action_data* data_P ) const
 // CHECKME TODO hmm, tady to bude chtit asi i children :(
     Action_list* list = new Action_list( comment_lineedit->text());
     for( TQListViewItem* pos = actions_listview->firstChild();
-         pos != NULL;
+         pos;
          pos = pos->nextSibling())
         list->append( static_cast< Action_list_item* >( pos )->action()->copy( data_P ));
     return list;
@@ -113,36 +113,36 @@ Action_list* Action_list_widget::get_data( Action_data* data_P ) const
 
 void Action_list_widget::new_selected( int type_P )
     {
-    Action_dialog* dlg = NULL;
+    Action_dialog* dlg = nullptr;
     switch( type_P )
         {
         case TYPE_COMMAND_URL_ACTION: // Command_url_action_dialog
-            dlg = new Command_url_action_dialog( NULL );
+            dlg = new Command_url_action_dialog( nullptr );
           break;
         case TYPE_MENUENTRY_ACTION: // Menuentry_action_dialog
-            dlg = new Menuentry_action_dialog( NULL );
+            dlg = new Menuentry_action_dialog( nullptr );
           break;
         case TYPE_DCOP_ACTION: // Dcop_action_dialog
-            dlg = new Dcop_action_dialog( NULL );
+            dlg = new Dcop_action_dialog( nullptr );
           break;
         case TYPE_KEYBOARD_INPUT_ACTION: // Keyboard_input_action_dialog
-            dlg = new Keyboard_input_action_dialog( NULL );
+            dlg = new Keyboard_input_action_dialog( nullptr );
           break;
         case TYPE_ACTIVATE_WINDOW_ACTION: // Activate_window_action_dialog
-            dlg = new Activate_window_action_dialog( NULL );
+            dlg = new Activate_window_action_dialog( nullptr );
           break;
         case TYPE_WAITING_ACTION: // Waiting_action_dialog
-            dlg = new Waiting_action_dialog( NULL );
+            dlg = new Waiting_action_dialog( nullptr );
           break;
         default:
           assert( false );
         }
-    if( dlg != NULL )
+    if( dlg )
         {
         Action* action = dlg->edit_action();
-        if( action != NULL )
+        if( action )
             actions_listview->setSelected( create_listview_item( action, actions_listview,
-                NULL, selected_item, false ), true );
+                nullptr, selected_item, false ), true );
                 // CHECKME tady pak jeste spravne vnoreni, kdyz bude skupina
         delete dlg;
         }
@@ -156,7 +156,7 @@ void Action_list_widget::copy_pressed()
       }
 
     actions_listview->setSelected( create_listview_item( selected_item->action(),
-    selected_item->parent() ? NULL : actions_listview, selected_item->parent(),
+    selected_item->parent() ? nullptr : actions_listview, selected_item->parent(),
     selected_item, true ), true );
     }
 
@@ -169,7 +169,7 @@ void Action_list_widget::delete_pressed()
 
     Action_list_item *nextItem = static_cast< Action_list_item* >(selected_item->nextSibling());
     delete selected_item;
-    selected_item = NULL;
+    selected_item = nullptr;
     if (!nextItem)
         {
         // If the last item of the list was deleted, get the new last item
@@ -233,9 +233,9 @@ void Action_list_widget::current_changed( TQListViewItem* item_P )
 //        return;
     selected_item = static_cast< Action_list_item* >( item_P );
 //    actions_listview->setSelected( item_P, true );
-    copy_button->setEnabled( item_P != NULL );
-    modify_button->setEnabled( item_P != NULL );
-    delete_button->setEnabled( item_P != NULL );
+    copy_button->setEnabled( item_P != nullptr );
+    modify_button->setEnabled( item_P != nullptr );
+    delete_button->setEnabled( item_P != nullptr );
     move_up_button->setEnabled(selected_item != actions_listview->firstChild());
     move_down_button->setEnabled(selected_item != actions_listview->lastChild());
     }
@@ -243,18 +243,18 @@ void Action_list_widget::current_changed( TQListViewItem* item_P )
 Action_list_item* Action_list_widget::create_listview_item( Action* action_P,
     TQListView* parent1_P, TQListViewItem* parent2_P, TQListViewItem* after_P, bool copy_P )
     {
-    Action* new_win = copy_P ? action_P->copy( NULL ) : action_P;
+    Action* new_win = copy_P ? action_P->copy( nullptr ) : action_P;
 // CHECKME uz by nemelo byt treba
 /*    if( after_P == NULL )
         {
-        if( parent1_P == NULL )
+        if( !parent1_P )
             return new Action_list_item( parent2_P, new_win );
         else
             return new Action_list_item( parent1_P, new_win );
         }
     else*/
         {
-        if( parent1_P == NULL )
+        if( !parent1_P )
             return new Action_list_item( parent2_P, after_P, new_win );
         else
             return new Action_list_item( parent1_P, after_P, new_win );
@@ -263,7 +263,7 @@ Action_list_item* Action_list_widget::create_listview_item( Action* action_P,
 
 void Action_list_widget::edit_listview_item( Action_list_item* item_P )
     {
-    Action_dialog* dlg = NULL;
+    Action_dialog* dlg = nullptr;
     if( Command_url_action* action = dynamic_cast< Command_url_action* >( item_P->action()))
         dlg = new Command_url_action_dialog( action );
     else if( Menuentry_action* action = dynamic_cast< Menuentry_action* >( item_P->action()))
@@ -281,7 +281,7 @@ void Action_list_widget::edit_listview_item( Action_list_item* item_P )
     else // CHECKME TODO pridat dalsi
         assert( false );
     Action* new_action = dlg->edit_action();
-    if( new_action != NULL )
+    if( new_action )
         {
         item_P->set_action( new_action );
         item_P->widthChanged( 0 );
@@ -305,7 +305,7 @@ Action_list_item::~Action_list_item()
 // Command_url_action_dialog
 
 Command_url_action_dialog::Command_url_action_dialog( Command_url_action* action_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), action( NULL ) // CHECKME caption
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), action( nullptr ) // CHECKME caption
     {
     widget = new Command_url_widget( this );
     widget->set_data( action_P );
@@ -321,13 +321,13 @@ Action* Command_url_action_dialog::edit_action()
 void Command_url_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( NULL ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME NULL ?
     }
 
 // Menuentry_action_dialog
 
 Menuentry_action_dialog::Menuentry_action_dialog( Menuentry_action* action_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), action( NULL ) // CHECKME caption
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), action( nullptr ) // CHECKME caption
     {
     widget = new Menuentry_widget( this );
     widget->set_data( action_P );
@@ -343,13 +343,13 @@ Action* Menuentry_action_dialog::edit_action()
 void Menuentry_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( NULL ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME NULL ?
     }
 
 // Dcop_action_dialog
 
 Dcop_action_dialog::Dcop_action_dialog( Dcop_action* action_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), action( NULL ) // CHECKME caption
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), action( nullptr ) // CHECKME caption
     {
     widget = new Dcop_widget( this );
     widget->set_data( action_P );
@@ -365,13 +365,13 @@ Action* Dcop_action_dialog::edit_action()
 void Dcop_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( NULL ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME NULL ?
     }
 
 // Keyboard_input_action_dialog
 
 Keyboard_input_action_dialog::Keyboard_input_action_dialog( Keyboard_input_action* action_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), action( NULL ) // CHECKME caption
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), action( nullptr ) // CHECKME caption
     {
     widget = new Keyboard_input_widget( this );
     widget->set_data( action_P );
@@ -387,16 +387,16 @@ Action* Keyboard_input_action_dialog::edit_action()
 void Keyboard_input_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( NULL ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME NULL ?
     }
 
 // Activate_window_action_dialog
 
 Activate_window_action_dialog::Activate_window_action_dialog( Activate_window_action* action_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), action( NULL ) // CHECKME caption
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), action( nullptr ) // CHECKME caption
     {
     widget = new Activate_window_widget( this );
-    widget->set_data( action_P ? action_P->window() : NULL );
+    widget->set_data( action_P ? action_P->window() : nullptr );
     setMainWidget( widget );
     }
 
@@ -409,13 +409,13 @@ Action* Activate_window_action_dialog::edit_action()
 void Activate_window_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = new Activate_window_action( NULL, widget->get_data()); // CHECKME NULL ?
+    action = new Activate_window_action( nullptr, widget->get_data()); // CHECKME NULL ?
     }
 
 // Waiting_action_dialog
 
 Waiting_action_dialog::Waiting_action_dialog( Waiting_action* action_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), action( NULL )
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), action( nullptr )
     {
     widget = new Waiting_widget( this );
     widget->set_data( action_P );
@@ -431,7 +431,7 @@ Action* Waiting_action_dialog::edit_action()
 void Waiting_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( NULL );
+    action = widget->get_data( nullptr );
     }
 
 } // namespace KHotKeys

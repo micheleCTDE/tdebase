@@ -63,7 +63,7 @@ Condition* Condition::create_cfg_read( TDEConfig& cfg_P, Condition_list_base* pa
     if( type == "OR" )
         return new Or_condition( cfg_P, parent_P );
     kdWarning( 1217 ) << "Unknown Condition type read from cfg file\n";
-    return NULL;
+    return nullptr;
     }
 
 Condition::~Condition()
@@ -82,7 +82,7 @@ void Condition::updated() const
     {
     if( !khotkeys_active())
         return;
-    assert( _parent != NULL );
+    assert( _parent );
     _parent->updated();
     }
 
@@ -181,7 +181,7 @@ void Condition_list_base::debug( int depth_P )
 // Condition_list
 
 Condition_list::Condition_list( TDEConfig& cfg_P, Action_data_base* data_P )
-    : Condition_list_base( cfg_P, NULL ), data( data_P )
+    : Condition_list_base( cfg_P, nullptr ), data( data_P )
     {
     _comment = cfg_P.readEntry( "Comment" );
     }
@@ -226,7 +226,7 @@ void Condition_list::updated() const
 // CHECKME tohle je drobet hack, jeste to zvazit
 void Condition_list::set_data( Action_data_base* data_P )
     {
-    assert( data == NULL || data == data_P );
+    assert( !data || data == data_P );
     data = data_P;
     }
 
@@ -239,7 +239,7 @@ const TQString Condition_list::description() const
 Condition_list* Condition_list::copy( Condition_list_base* ) const
     {
     assert( false );
-    return NULL;
+    return nullptr;
     }
 
 // Active_window_condition
@@ -304,7 +304,7 @@ void Active_window_condition::active_window_changed( WId )
 
 Active_window_condition::~Active_window_condition()
     {
-    disconnect( windows_handler, NULL, this, NULL );
+    disconnect( windows_handler, nullptr, this, nullptr );
     delete _window;
     }
 
@@ -378,7 +378,7 @@ void Existing_window_condition::window_removed( WId )
 
 Existing_window_condition::~Existing_window_condition()
     {
-    disconnect( windows_handler, NULL, this, NULL );
+    disconnect( windows_handler, nullptr, this, nullptr );
     delete _window;
     }
 

@@ -32,7 +32,7 @@ Action_data_base::Action_data_base( Action_data_group* parent_P, const TQString&
     {
     if( parent())
         parent()->add_child( this );
-    if( _conditions != NULL )
+    if( _conditions )
         _conditions->set_data( this );
     }
     
@@ -66,7 +66,7 @@ void Action_data_base::cfg_write( TDEConfig& cfg_P ) const
     cfg_P.writeEntry( "Enabled", enabled( true ));
     TQString save_cfg_group = cfg_P.group();
     cfg_P.setGroup( save_cfg_group + "Conditions" );
-    assert( conditions() != NULL );
+    assert( conditions() );
     conditions()->cfg_write( cfg_P );
     cfg_P.setGroup( save_cfg_group );
     }
@@ -107,7 +107,7 @@ Action_data_base* Action_data_base::create_cfg_read( TDEConfig& cfg_P, Action_da
     if( type == "ACTIVATE_WINDOW_SHORTCUT_ACTION_DATA" )
         return new Activate_window_shortcut_action_data( cfg_P, parent_P );
     kdWarning( 1217 ) << "Unknown Action_data_base type read from cfg file\n";
-    return NULL;
+    return nullptr;
     }
     
 bool Action_data_base::cfg_is_enabled( TDEConfig& cfg_P )
@@ -129,7 +129,7 @@ bool Action_data_base::enabled( bool ignore_group_P ) const
     if( ignore_group_P )
         return _enabled;
     else
-        return _enabled && ( parent() == NULL || parent()->enabled( false ));
+        return _enabled && ( !parent() || parent()->enabled( false ));
     }
 
 bool Action_data_base::conditions_match() const
@@ -222,7 +222,7 @@ void Action_data::add_triggers( Trigger_list* triggers_P )
     
 void Action_data::set_triggers( Trigger_list* triggers_P )
     {
-    assert( _triggers == NULL );
+    assert( !_triggers );
     _triggers = triggers_P;
     }
 
@@ -261,7 +261,7 @@ void Action_data::add_actions( Action_list* actions_P, Action* after_P )
 
 void Action_data::set_actions( Action_list* actions_P )
     {
-    assert( _actions == NULL );
+    assert( !_actions );
     _actions = actions_P;
     }
 
@@ -364,8 +364,8 @@ void Keyboard_input_gesture_action_data::set_action( Keyboard_input_action* acti
 
 const Keyboard_input_action* Keyboard_input_gesture_action_data::action() const
     {
-    if( actions() == NULL ) // CHECKME tohle poradne zkontrolovat
-        return NULL;
+    if( !actions() ) // CHECKME tohle poradne zkontrolovat
+        return nullptr;
     return static_cast< Keyboard_input_action* >( const_cast< Action_list* >( actions())->first());
     }
 

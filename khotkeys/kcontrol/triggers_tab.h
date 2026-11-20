@@ -37,7 +37,7 @@ class Triggers_tab
     {
     TQ_OBJECT
     public:
-        Triggers_tab( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Triggers_tab( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         virtual ~Triggers_tab();
         void set_data( const Trigger_list* data_P );
         Trigger_list* get_data( Action_data* data_P ) const;
@@ -84,7 +84,7 @@ class Shortcut_trigger_widget
     {
     TQ_OBJECT
     public:
-        Shortcut_trigger_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Shortcut_trigger_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Shortcut_trigger* trigger_P );
         Shortcut_trigger* get_data( Action_data* data_P ) const;
     public slots:

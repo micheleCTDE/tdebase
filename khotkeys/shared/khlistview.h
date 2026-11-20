@@ -25,7 +25,7 @@ class TDE_EXPORT KHListView
     TQ_OBJECT
     TQ_PROPERTY( bool forceSelect READ forceSelect WRITE setForceSelect )
     public:
-        KHListView( TQWidget* parent_P, const char* name_P = NULL );
+        KHListView( TQWidget* parent_P, const char* name_P = nullptr );
         virtual void clear();
         virtual void insertItem( TQListViewItem* item_P );
         virtual void clearSelection();

@@ -40,15 +40,15 @@ namespace KHotKeys
 Kbd::Kbd( bool grabbing_enabled_P, TQObject* parent_P )
     : TQObject( parent_P )
     {
-    assert( keyboard_handler == NULL );
+    assert( !keyboard_handler );
     keyboard_handler = this;
-    kga = new TDEGlobalAccel( NULL );
+    kga = new TDEGlobalAccel( nullptr );
     kga->setEnabled( grabbing_enabled_P );
     }
     
 Kbd::~Kbd()
     {
-    keyboard_handler = NULL;
+    keyboard_handler = nullptr;
     delete kga;
     }
     

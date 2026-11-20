@@ -35,22 +35,22 @@
 namespace KHotKeys
 {
 
-SoundRecorder::create_ptr SoundRecorder::create_fun = NULL;
+SoundRecorder::create_ptr SoundRecorder::create_fun = nullptr;
 
 bool SoundRecorder::init( KLibrary* lib )
 {
 #ifdef HAVE_ARTS
-    if( create_fun == NULL && lib != NULL )
+    if( !create_fun && lib )
         create_fun = (create_ptr) lib->symbol( "khotkeys_soundrecorder_create" );
 #endif
 //    kdDebug( 1217 ) << "soundrecorder:" << create_fun << ":" << lib << endl;
-    return create_fun != NULL;
+    return create_fun;
 }
 
 SoundRecorder* SoundRecorder::create( TQObject* parent, const char* name )
 {
 #ifdef HAVE_ARTS
-    if( create_fun != NULL )
+    if( create_fun )
         return create_fun( parent, name );
 #endif
     return new SoundRecorder( parent, name );

@@ -217,7 +217,7 @@ Condition_list_base::Condition_list_base( const TQPtrList< Condition >& children
 
 inline
 Condition_list::Condition_list( const TQString& comment_P, Action_data_base* data_P )
-    : Condition_list_base( NULL ), _comment( comment_P ), data( data_P )
+    : Condition_list_base( nullptr ), _comment( comment_P ), data( data_P )
     {
     }
 

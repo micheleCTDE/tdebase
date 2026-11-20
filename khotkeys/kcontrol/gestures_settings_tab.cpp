@@ -52,7 +52,7 @@ void Gestures_settings_tab::read_data()
     mouse_gestures_globally->setChecked( module->gestures_disabled());
     mouse_button_combo->setCurrentItem( module->gesture_button() - 2 );
     timeout_input->setValue( module->gesture_timeout());
-    if( module->gestures_exclude() != NULL )
+    if( module->gestures_exclude() )
         windowdef_list_widget->set_data( module->gestures_exclude());
     else
         windowdef_list_widget->clear_data();

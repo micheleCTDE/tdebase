@@ -27,7 +27,7 @@ class General_tab
     {
     TQ_OBJECT
     public:
-        General_tab( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        General_tab( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Action_data* data_P );
         void get_data( TQString& name_O, TQString& comment_O, bool& enabled_O );
     public slots:

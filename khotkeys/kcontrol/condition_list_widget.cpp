@@ -40,7 +40,7 @@ namespace KHotKeys
 // Condition_list_widget
 
 Condition_list_widget::Condition_list_widget( TQWidget* parent_P, const char* name_P )
-    : Condition_list_widget_ui( parent_P, name_P ), selected_item( NULL )
+    : Condition_list_widget_ui( parent_P, name_P ), selected_item( nullptr )
     {
     conditions.setAutoDelete( true );
     TQPopupMenu* popup = new TQPopupMenu; // CHECKME looks like setting parent doesn't work
@@ -90,7 +90,7 @@ void Condition_list_widget::clear_data()
 
 void Condition_list_widget::set_data( const Condition_list* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;
@@ -98,7 +98,7 @@ void Condition_list_widget::set_data( const Condition_list* data_P )
     comment_lineedit->setText( data_P->comment());
     conditions.clear();
     conditions_listview->clear();
-    insert_listview_items( data_P, conditions_listview, NULL );
+    insert_listview_items( data_P, conditions_listview, nullptr );
 #ifdef KHOTKEYS_DEBUG
     kdDebug( 1217 ) << "Condition_list_widget::set_data():" << endl;
     Condition::debug_list( conditions );
@@ -108,14 +108,14 @@ void Condition_list_widget::set_data( const Condition_list* data_P )
 void Condition_list_widget::insert_listview_items( const Condition_list_base* parent_P,
     TQListView* parent1_P, Condition_list_item* parent2_P )
     {
-    Condition_list_item* prev = NULL;
+    Condition_list_item* prev = nullptr;
     for( Condition_list_base::Iterator it( *parent_P );
          *it;
          ++it )
         {
         prev = create_listview_item( *it, parent1_P, parent2_P, prev, true );
         if( Condition_list_base* group = dynamic_cast< Condition_list_base* >( *it ))
-            insert_listview_items( group, NULL, prev );
+            insert_listview_items( group, nullptr, prev );
         }
     }
 
@@ -136,7 +136,7 @@ void Condition_list_widget::get_listview_items( Condition_list_base* list_P,
     {
     list_P->clear();
     for( TQListViewItem* pos = first_item_P;
-         pos != NULL;
+         pos;
          pos = pos->nextSibling())
         {
         Condition* cond = static_cast< Condition_list_item* >( pos )->condition()->copy( list_P );
@@ -147,34 +147,34 @@ void Condition_list_widget::get_listview_items( Condition_list_base* list_P,
 
 void Condition_list_widget::new_selected( int type_P )
     {
-    Condition_list_item* parent = NULL;
-    Condition_list_item* after = NULL;
+    Condition_list_item* parent = nullptr;
+    Condition_list_item* after = nullptr;
     if( selected_item && selected_item->condition())
         {
         Condition_list_base* tmp = dynamic_cast< Condition_list_base* >
             ( selected_item->condition());
         if( tmp && tmp->accepts_children())
             {
-            int ret = KMessageBox::questionYesNoCancel( NULL,
+            int ret = KMessageBox::questionYesNoCancel( nullptr,
                 i18n( "A group is selected.\nAdd the new condition in this selected group?" ), TQString::null, i18n("Add in Group"), i18n("Ignore Group"));
             if( ret == KMessageBox::Cancel )
                 return;
             else if( ret == KMessageBox::Yes )
                 parent = selected_item;
             else
-                parent = NULL;
+                parent = nullptr;
             }
         }
-    if( parent == NULL && selected_item != NULL && selected_item->parent() != NULL )
+    if( !parent && selected_item && selected_item->parent() )
         {
         parent = static_cast< Condition_list_item* >( selected_item->parent());
         after = selected_item;
         }
     Condition_list_base* parent_cond = parent
-        ? static_cast< Condition_list_base* >( parent->condition()) : NULL;
+        ? static_cast< Condition_list_base* >( parent->condition()) : nullptr;
     assert( !parent || dynamic_cast< Condition_list_base* >( parent->condition()));
-    Condition_dialog* dlg = NULL;
-    Condition* condition = NULL;
+    Condition_dialog* dlg = nullptr;
+    Condition* condition = nullptr;
     switch( type_P )
         {
         case TYPE_ACTIVE_WINDOW: // Active_window_condition
@@ -195,19 +195,19 @@ void Condition_list_widget::new_selected( int type_P )
             condition = new Or_condition( parent_cond );
           break;
         }
-    if( dlg != NULL )
+    if( dlg )
         {
         condition = dlg->edit_condition();
         delete dlg;
         }
-    if( condition != NULL )
+    if( condition )
         {
-        if( parent != NULL )
+        if( parent )
             conditions_listview->setSelected( create_listview_item( condition,
-                NULL, parent, after, false ), true );
+                nullptr, parent, after, false ), true );
         else
             conditions_listview->setSelected( create_listview_item( condition,
-                conditions_listview, NULL, selected_item, false ), true );
+                conditions_listview, nullptr, selected_item, false ), true );
         }
     }
 
@@ -220,7 +220,7 @@ void Condition_list_widget::copy_pressed()
 
     conditions_listview->setSelected( create_listview_item(
         selected_item->condition()->copy( selected_item->condition()->parent()),
-        selected_item->parent() ? NULL : conditions_listview,
+        selected_item->parent() ? nullptr : conditions_listview,
         static_cast< Condition_list_item* >( selected_item->parent()),
         selected_item, true ), true );
     }
@@ -234,7 +234,7 @@ void Condition_list_widget::delete_pressed()
     Condition_list_item *nextItem = static_cast< Condition_list_item* >(selected_item->nextSibling());
     conditions.remove( selected_item->condition()); // we own it
     delete selected_item;
-    selected_item = NULL;
+    selected_item = nullptr;
     if (!nextItem)
         {
         // If the last item of the list was deleted, get the new last item
@@ -298,13 +298,13 @@ void Condition_list_widget::current_changed( TQListViewItem* item_P )
 //        return;
     selected_item = static_cast< Condition_list_item* >( item_P );
 //    conditions_listview->setSelected( selected_item, true );
-    copy_button->setEnabled( selected_item != NULL );
-    delete_button->setEnabled( selected_item != NULL );
-    if( selected_item != NULL )
+    copy_button->setEnabled( selected_item != nullptr );
+    delete_button->setEnabled( selected_item != nullptr );
+    if( selected_item )
         { // not,and,or can't be modified
-        if( dynamic_cast< Not_condition* >( selected_item->condition()) == NULL
-            && dynamic_cast< And_condition* >( selected_item->condition()) == NULL
-            && dynamic_cast< Or_condition* >( selected_item->condition()) == NULL )
+        if( !dynamic_cast< Not_condition* >( selected_item->condition())
+            && !dynamic_cast< And_condition* >( selected_item->condition())
+            && !dynamic_cast< Or_condition* >( selected_item->condition()) )
             {
             modify_button->setEnabled( true );
             }
@@ -326,28 +326,28 @@ Condition_list_item* Condition_list_widget::create_listview_item( Condition* con
   kdDebug( 1217 ) << kdBacktrace() << endl;
 #endif
     Condition* new_cond = copy_P ? condition_P->copy( parent2_P
-        ? static_cast< Condition_list_base* >( parent2_P->condition()) : NULL ) : condition_P;
+        ? static_cast< Condition_list_base* >( parent2_P->condition()) : nullptr ) : condition_P;
     assert( !copy_P || !parent2_P || dynamic_cast< Condition_list_base* >( parent2_P->condition()));
 // CHECKME uz by nemelo byt treba
 /*    if( after_P == NULL )
         {
-        if( parent1_P == NULL )
+        if( !parent1_P )
             return new Condition_list_item( parent2_P, new_win );
         else
             return new Condition_list_item( parent1_P, new_win );
         }
     else*/
         {
-        if( parent1_P == NULL )
+        if( !parent1_P )
             {
             parent2_P->setOpen( true );
-            if( new_cond->parent() == NULL ) // own only toplevels, they own the rest
+            if( !new_cond->parent() ) // own only toplevels, they own the rest
                 conditions.append( new_cond ); // we own it, not the listview
             return new Condition_list_item( parent2_P, after_P, new_cond );
             }
         else
             {
-            if( new_cond->parent() == NULL )
+            if( !new_cond->parent() )
                 conditions.append( new_cond ); // we own it, not the listview
             return new Condition_list_item( parent1_P, after_P, new_cond );
             }
@@ -356,23 +356,23 @@ Condition_list_item* Condition_list_widget::create_listview_item( Condition* con
 
 void Condition_list_widget::edit_listview_item( Condition_list_item* item_P )
     {
-    Condition_dialog* dlg = NULL;
+    Condition_dialog* dlg = nullptr;
     if( Active_window_condition* condition
         = dynamic_cast< Active_window_condition* >( item_P->condition()))
         dlg = new Active_window_condition_dialog( condition );
     else if( Existing_window_condition* condition
         = dynamic_cast< Existing_window_condition* >( item_P->condition()))
         dlg = new Existing_window_condition_dialog( condition );
-    else if( dynamic_cast< Not_condition* >( item_P->condition()) != NULL )
+    else if( dynamic_cast< Not_condition* >( item_P->condition()) )
         return;
-    else if( dynamic_cast< And_condition* >( item_P->condition()) != NULL )
+    else if( dynamic_cast< And_condition* >( item_P->condition()) )
         return;
-    else if( dynamic_cast< Or_condition* >( item_P->condition()) != NULL )
+    else if( dynamic_cast< Or_condition* >( item_P->condition()) )
         return;
     else // CHECKME TODO pridat dalsi
         assert( false );
     Condition* new_condition = dlg->edit_condition();
-    if( new_condition != NULL )
+    if( new_condition )
         {
         Condition* old_cond = item_P->condition();
         item_P->set_condition( new_condition );
@@ -403,7 +403,7 @@ TQString Condition_list_item::text( int column_P ) const
 
 Active_window_condition_dialog::Active_window_condition_dialog(
     Active_window_condition* condition_P )
-    : KDialogBase( NULL, NULL, true, i18n( "Window Details" ), Ok | Cancel ), condition( NULL )
+    : KDialogBase( nullptr, nullptr, true, i18n( "Window Details" ), Ok | Cancel ), condition( nullptr )
     {
     widget = new Windowdef_list_widget( this );
     widget->set_data( condition_P->window());
@@ -419,14 +419,14 @@ Condition* Active_window_condition_dialog::edit_condition()
 void Active_window_condition_dialog::accept()
     {
     KDialogBase::accept();
-    condition = new Active_window_condition( widget->get_data(), NULL ); // CHECKME NULL ?
+    condition = new Active_window_condition( widget->get_data(), nullptr ); // CHECKME NULL ?
     }
 
 // Existing_window_condition_dialog
 
 Existing_window_condition_dialog::Existing_window_condition_dialog(
     Existing_window_condition* condition_P )
-    : KDialogBase( NULL, NULL, true, i18n( "Window Details" ), Ok | Cancel ), condition( NULL )
+    : KDialogBase( nullptr, nullptr, true, i18n( "Window Details" ), Ok | Cancel ), condition( nullptr )
     {
     widget = new Windowdef_list_widget( this );
     widget->set_data( condition_P->window());
@@ -442,7 +442,7 @@ Condition* Existing_window_condition_dialog::edit_condition()
 void Existing_window_condition_dialog::accept()
     {
     KDialogBase::accept();
-    condition = new Existing_window_condition( widget->get_data(), NULL ); // CHECKME NULL ?
+    condition = new Existing_window_condition( widget->get_data(), nullptr ); // CHECKME NULL ?
     }
 
 } // namespace KHotKeys

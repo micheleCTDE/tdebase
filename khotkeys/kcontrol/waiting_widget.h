@@ -24,7 +24,7 @@ class Waiting_widget
     {
     TQ_OBJECT
     public:
-        Waiting_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Waiting_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Waiting_action* data_P );
         Waiting_action* get_data( Action_data* data_P ) const;
     };

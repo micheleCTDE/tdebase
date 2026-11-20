@@ -22,7 +22,7 @@ namespace KHotKeys
 {
 
 KHListBox::KHListBox( TQWidget* parent_P, const char* name_P )
-    : TQListBox( parent_P, name_P ), saved_current_item( NULL ),
+    : TQListBox( parent_P, name_P ), saved_current_item( nullptr ),
         in_clear( false ), force_select( false )
     {
     connect( this, TQ_SIGNAL( selectionChanged( TQListBoxItem* )),
@@ -38,8 +38,8 @@ KHListBox::KHListBox( TQWidget* parent_P, const char* name_P )
 
 void KHListBox::slot_selection_changed()
     {
-    if( saved_current_item == NULL )
-        slot_selection_changed( NULL );
+    if( !saved_current_item )
+        slot_selection_changed( nullptr );
     else if( !saved_current_item->isSelected()) // no way
         setSelected( saved_current_item, true );
     }
@@ -69,7 +69,7 @@ void KHListBox::clear()
     in_clear = true;
     TQListBox::clear();
     in_clear = false;
-    slot_selection_changed( NULL );
+    slot_selection_changed( nullptr );
     }
 
 

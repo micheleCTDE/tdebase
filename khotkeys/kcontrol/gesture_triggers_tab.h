@@ -28,7 +28,7 @@ class Gesture_triggers_tab
     {
     TQ_OBJECT
     public:
-        Gesture_triggers_tab( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Gesture_triggers_tab( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Trigger_list* triggers_P );
         Trigger_list* get_data( Action_data* data_P ) const;
     protected:

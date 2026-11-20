@@ -56,12 +56,12 @@ void Gesture_triggers_tab::clear_data()
     
 void Gesture_triggers_tab::set_data( const Trigger_list* triggers_P )
     {
-    if( triggers_P == NULL )
+    if( !triggers_P )
         {
         clear_data();
         return;
         }
-    Gesture_trigger* trig = NULL;
+    Gesture_trigger* trig = nullptr;
     Trigger_list::Iterator it( *triggers_P );
     if( it )
         {
@@ -69,7 +69,7 @@ void Gesture_triggers_tab::set_data( const Trigger_list* triggers_P )
         trig = static_cast< Gesture_trigger* >( *it );
         }
     else
-        trig = NULL;
+        trig = nullptr;
     gesture1 = trig ? trig->gesturecode() : TQString::null;
     gesture_lineedit1->setText( gesture1 );
     gesture_drawer1->setData( gesture1 );
@@ -80,7 +80,7 @@ void Gesture_triggers_tab::set_data( const Trigger_list* triggers_P )
         trig = static_cast< Gesture_trigger* >( *it );
         }
     else
-        trig = NULL;
+        trig = nullptr;
     gesture2 = trig ? trig->gesturecode() : TQString::null;
     gesture_lineedit2->setText( gesture2 );
     gesture_drawer2->setData( gesture2 );
@@ -91,7 +91,7 @@ void Gesture_triggers_tab::set_data( const Trigger_list* triggers_P )
         trig = static_cast< Gesture_trigger* >( *it );
         }
     else
-        trig = NULL;
+        trig = nullptr;
     gesture3 = trig ? trig->gesturecode() : TQString::null;
     gesture_lineedit3->setText( gesture3 );
     gesture_drawer3->setData( gesture3 );
@@ -136,8 +136,8 @@ void Gesture_triggers_tab::edit_gesture_pressed3()
 // Gesture_edit_dialog
 
 Gesture_edit_dialog::Gesture_edit_dialog( const TQString& gesture_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), // CHECKME caption
-        _gesture( gesture_P ), _page( NULL )
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), // CHECKME caption
+        _gesture( gesture_P ), _page( nullptr )
     {
     _page = new GestureRecordPage( _gesture,
                                   this, "GestureRecordPage");

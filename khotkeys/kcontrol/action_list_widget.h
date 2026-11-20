@@ -37,7 +37,7 @@ class Action_list_widget
     {
     TQ_OBJECT
     public:
-        Action_list_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Action_list_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         virtual ~Action_list_widget();
         void set_data( const Action_list* data_P );
         Action_list* get_data( Action_data* data_P ) const;

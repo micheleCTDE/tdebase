@@ -32,8 +32,8 @@ namespace KHotKeys
 {
 
 Actions_listview_widget::Actions_listview_widget( TQWidget* parent_P, const char* name_P )
-    : Actions_listview_widget_ui( parent_P, name_P ), recent_item( NULL ),
-        saved_current_item( NULL )
+    : Actions_listview_widget_ui( parent_P, name_P ), recent_item( nullptr ),
+        saved_current_item( nullptr )
     {
 //    actions_listview->setSorting( 0 );
     actions_listview->header()->hide();
@@ -56,7 +56,7 @@ void Actions_listview_widget::set_action_data( Action_data_base* data_P, bool re
     {
     if( recent_action_P )
         {
-        assert( recent_item != NULL );
+        assert( recent_item );
         recent_item->set_data( data_P );
         }
     else
@@ -77,7 +77,7 @@ void Actions_listview_widget::set_current_action( Action_listview_item* item_P )
     saved_current_item = item_P;
     if( actions_listview->currentItem() != item_P )
         {
-        if( item_P == NULL )
+        if( !item_P )
             actions_listview->clearSelection();
         actions_listview->setCurrentItem( item_P );
         }
@@ -86,17 +86,17 @@ void Actions_listview_widget::set_current_action( Action_listview_item* item_P )
 
 void Actions_listview_widget::new_action( Action_data_base* data_P )
     {
-    TQListViewItem* parent = NULL;
-    if( current_action() != NULL )
+    TQListViewItem* parent = nullptr;
+    if( current_action() )
         {
-        if( dynamic_cast< Action_data_group* >( current_action()->data()) != NULL )
+        if( dynamic_cast< Action_data_group* >( current_action()->data()) )
             parent = current_action();
         else
             parent = current_action()->parent();
         }
     if( parent )
         parent->setOpen( true );
-    Action_listview_item* tmp = create_item( parent, NULL, data_P );
+    Action_listview_item* tmp = create_item( parent, nullptr, data_P );
     recent_item = saved_current_item;
     saved_current_item = tmp;
     actions_listview->setSelected( tmp, true );
@@ -110,8 +110,8 @@ void Actions_listview_widget::delete_action()
 //    if( nw == NULL )
 //        nw = current_action()->itemBelow();
     delete saved_current_item;
-    saved_current_item = NULL;
-    recent_item = NULL;
+    saved_current_item = nullptr;
+    recent_item = nullptr;
 //    if( nw != NULL )
 //        {
 //        saved_current_item = static_cast< Action_listview_item* >( nw );
@@ -125,7 +125,7 @@ void Actions_listview_widget::item_moved( TQListViewItem* item_P, TQListViewItem
     {
     Action_listview_item* item = static_cast< Action_listview_item* >( item_P );
     Action_listview_item* parent = static_cast< Action_listview_item* >( item->parent());
-    if( parent == NULL )
+    if( !parent )
         item->data()->reparent( module->actions_root());
     else if( Action_data_group* group = dynamic_cast< Action_data_group* >( parent->data()))
         item->data()->reparent( group );
@@ -136,20 +136,20 @@ void Actions_listview_widget::item_moved( TQListViewItem* item_P, TQListViewItem
 
 void Actions_listview_widget::build_up()
     {
-    build_up_recursively( module->actions_root(), NULL );
+    build_up_recursively( module->actions_root(), nullptr );
     }
 
 void Actions_listview_widget::build_up_recursively( Action_data_group* parent_P,
     Action_listview_item* item_parent_P )
     {
-    Action_listview_item* prev = NULL;
+    Action_listview_item* prev = nullptr;
     for( Action_data_group::Iterator it = parent_P->first_child();
          it;
          ++it )
         {
         prev = create_item( item_parent_P, prev, ( *it ));
         Action_data_group* grp = dynamic_cast< Action_data_group* >( *it );
-        if( grp != NULL )
+        if( grp )
             build_up_recursively( grp, prev );
         }
     }
@@ -157,7 +157,7 @@ void Actions_listview_widget::build_up_recursively( Action_data_group* parent_P,
 Action_listview_item* Actions_listview_widget::create_item( TQListViewItem* parent_P,
     TQListViewItem* after_P, Action_data_base* data_P )
     {
-    if( parent_P != NULL )
+    if( parent_P )
         return new Action_listview_item( parent_P, after_P, data_P );
     else
         return new Action_listview_item( actions_listview, after_P, data_P );

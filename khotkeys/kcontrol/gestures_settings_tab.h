@@ -21,7 +21,7 @@ class Gestures_settings_tab
     {
     TQ_OBJECT
     public:
-        Gestures_settings_tab( TQWidget* parent = NULL, const char* name = NULL );
+        Gestures_settings_tab( TQWidget* parent = nullptr, const char* name = nullptr );
         void read_data();
         void write_data() const;
     public slots:

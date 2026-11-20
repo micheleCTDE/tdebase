@@ -78,7 +78,7 @@ namespace KFI
 CKCmFontInst::CKCmFontInst(TQWidget *parent, const char *, const TQStringList&)
             : TDECModule(parent, "tdefontinst"),
 #ifdef HAVE_XFT
-              itsPreview(NULL),
+              itsPreview(nullptr),
 #endif
               itsConfig(KFI_UI_CFG_FILE)
 {
@@ -86,7 +86,7 @@ CKCmFontInst::CKCmFontInst(TQWidget *parent, const char *, const TQStringList&)
 
     TDEAboutData* about = new TDEAboutData("kcmfontinst",
          I18N_NOOP("TDE Font Installer"),
-         0, 0,
+         nullptr, nullptr,
          TDEAboutData::License_GPL,
          I18N_NOOP("GUI front end to the fonts:/ ioslave.\n"
          "(c) Craig Drummond, 2000 - 2004"));
@@ -95,7 +95,7 @@ CKCmFontInst::CKCmFontInst(TQWidget *parent, const char *, const TQStringList&)
 
     const char *appName=TDECmdLineArgs::appName();
 
-    itsEmbeddedAdmin=Misc::root() && (NULL==appName || strcmp("kcontrol", appName) &&
+    itsEmbeddedAdmin=Misc::root() && (!appName || strcmp("kcontrol", appName) &&
                      TDECmdLineArgs::parsedArgs()->isSet("embed"));
 
     itsStatusLabel = new TQLabel(this);
@@ -389,7 +389,7 @@ void CKCmFontInst::fileHighlighted(const KFileItem *item)
                                        ? item
                                        : list && 1==list->count()
                                              ? list->getFirst()
-                                             : NULL;
+                                             : nullptr;
 
         if(previewItem && list && list->contains(previewItem))  // OK, check its been selected - not deselected!!!
             itsPreview->openURL(previewItem->url());
@@ -410,7 +410,7 @@ void CKCmFontInst::loadingFinished()
         if(iView)
             iView->sort();
     }
-    fileHighlighted(NULL);
+    fileHighlighted(nullptr);
 }
 
 void CKCmFontInst::addFonts()
@@ -564,7 +564,7 @@ void CKCmFontInst::updateInformation(int, int fonts)
 
     if(fonts>0)
     {
-        KFileItem *item=NULL;
+        KFileItem *item=nullptr;
 
         for (item=itsDirOp->view()->firstFileItem(); item; item=itsDirOp->view()->nextItem(item))
         {

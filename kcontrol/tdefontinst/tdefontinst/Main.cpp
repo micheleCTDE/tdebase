@@ -86,14 +86,14 @@ static const char * constXConfigFiles[]=
     "/usr/X11R6/lib/X11/" KFI_XF86CFG "-4",
     "/usr/X11R6/lib/X11/" KFI_XF86CFG,
 
-    NULL
+    nullptr
 };  
 
 static const char * constXfsConfigFiles[]=
 {
     "/etc/X11/fs/config",
     "/usr/openwin/lib/X11/fonts/fontserver.cfg",
-    NULL
+    nullptr
 };
 
 KFI::CXConfig * getXCfg(bool root)
@@ -104,7 +104,7 @@ KFI::CXConfig * getXCfg(bool root)
         // Try to determine location for X and xfs config files...
         // ...note on some systems (Solaris) only the xfs file will be found
         bool          xfs=false;
-        KFI::CXConfig *xcfg=NULL;
+        KFI::CXConfig *xcfg=nullptr;
         TQString       xConfigFile=getFile(TQFile::encodeName(constXConfigFiles[0]), constXConfigFiles),
                       xfsConfigFile=getFile(TQFile::encodeName(constXfsConfigFiles[0]), constXfsConfigFiles);
             
@@ -130,7 +130,7 @@ KFI::CXConfig * getXCfg(bool root)
         return xfs ? new KFI::CXConfig(KFI::CXConfig::XFS, xfsConfigFile) : xcfg;
     }
 
-    return NULL;
+    return nullptr;
 }
 
 static void usage(char *app)
@@ -195,13 +195,13 @@ int main(int argc, char *argv[])
 #ifdef HAVE_GETOPT_H
     static struct option options[]=
     {
-        { "configure_x",    0, 0, 'x' },
-        { "configure_gs",   0, 0, 'g' },
-        { "add_to_fc_cfg",  0, 0, 'f' },
-        { "add_to_x_cfg",   0, 0, 'a' },
-        { "refresh_x",      0, 0, 'r' },
-        { "refresh_xfs",    0, 0, 's' },
-        { 0,                0, 0, 0   }
+        { "configure_x",    0, nullptr, 'x' },
+        { "configure_gs",   0, nullptr, 'g' },
+        { "add_to_fc_cfg",  0, nullptr, 'f' },
+        { "add_to_x_cfg",   0, nullptr, 'a' },
+        { "refresh_x",      0, nullptr, 'r' },
+        { "refresh_xfs",    0, nullptr, 's' },
+        { nullptr,          0, nullptr, 0   }
     };
 #endif
 
@@ -300,7 +300,7 @@ int main(int argc, char *argv[])
 
                 if(0==rv && addToX && root)
                 {
-                    KFI::CXConfig *x=NULL;
+                    KFI::CXConfig *x=nullptr;
 
                     if((x=getXCfg(true)))
                     {

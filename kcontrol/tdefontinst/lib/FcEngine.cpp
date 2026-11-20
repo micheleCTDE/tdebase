@@ -516,7 +516,7 @@ bool CFcEngine::draw(const KURL &url, int w, int h, TQPixmap &pix, int faceNo, b
 
             if(xftDraw)
             {
-                XftFont *xftFont=NULL;
+                XftFont *xftFont=nullptr;
                 bool    drawGlyphs=false;
 
                 if(thumb)
@@ -917,7 +917,7 @@ bool CFcEngine::parseUrl(const KURL &url, int faceNo, bool all)
         TQString       name;
 
         FcInitReinitialize();
-        if(TDEIO::NetAccess::stat(url, udsEntry, NULL))  // Need to stat the url to get its font name...
+        if(TDEIO::NetAccess::stat(url, udsEntry, nullptr))  // Need to stat the url to get its font name...
         {
             TDEIO::UDSEntry::Iterator it(udsEntry.begin()),
                                     end(udsEntry.end());
@@ -959,7 +959,7 @@ bool CFcEngine::parseUrl(const KURL &url, int faceNo, bool all)
             itsName=url.path();
 
             int       count;
-            FcPattern *pat=FcFreeTypeQuery((const FcChar8 *)(TQFile::encodeName(itsName).data()), 0, NULL, &count);
+            FcPattern *pat=FcFreeTypeQuery((const FcChar8 *)(TQFile::encodeName(itsName).data()), 0, nullptr, &count);
 
             itsWeight=FC_WEIGHT_NORMAL;
 #ifndef KFI_FC_NO_WIDTHS
@@ -1028,16 +1028,16 @@ void CFcEngine::parseName(const TQString &name, int faceNo, bool all)
 
     if(all)
     {
-        FcObjectSet *os  = FcObjectSetBuild(FC_SPACING, FC_FOUNDRY, (void *)0);
-        FcPattern   *pat = FcPatternBuild(NULL,
+        FcObjectSet *os  = FcObjectSetBuild(FC_SPACING, FC_FOUNDRY, (void *)nullptr);
+        FcPattern   *pat = FcPatternBuild(nullptr,
                                             FC_FAMILY, FcTypeString, (const FcChar8 *)(itsName.utf8().data()),
                                             FC_WEIGHT, FcTypeInteger, itsWeight,
                                             FC_SLANT, FcTypeInteger, itsSlant,
 #ifndef KFI_FC_NO_WIDTHS
                                             FC_WIDTH, FcTypeInteger, itsWidth,
 #endif
-                                            NULL);
-        FcFontSet   *set = FcFontList(0, pat, os);
+                                            (char *)nullptr);
+        FcFontSet   *set = FcFontList(nullptr, pat, os);
 
         FcPatternDestroy(pat);
         FcObjectSetDestroy(os);
@@ -1065,14 +1065,14 @@ XftFont * CFcEngine::getFont(int size, TQPixmap *pix)
                            FC_WIDTH, FcTypeInteger, itsWidth,
 #endif
                            FC_PIXEL_SIZE, FcTypeDouble, (double)size,
-                           NULL);
+                           (char *)nullptr);
     else
     {
-        FcPattern *pattern = FcPatternBuild(NULL,
+        FcPattern *pattern = FcPatternBuild(nullptr,
                                             FC_FILE, FcTypeString, TQFile::encodeName(itsName).data(),
                                             FC_INDEX, FcTypeInteger, itsIndex,
                                             FC_PIXEL_SIZE, FcTypeDouble, (double)size,
-                                            NULL);
+                                            (char *)nullptr);
         return XftFontOpenPattern(KFI_DISPLAY(pix), pattern);
     }
 }

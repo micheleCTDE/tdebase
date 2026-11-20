@@ -57,7 +57,7 @@ class CKFileFontView::CKFileFontViewPrivate
 {
     public:
 
-    CKFileFontViewPrivate() : itsDropItem(0) {}
+    CKFileFontViewPrivate() : itsDropItem(nullptr) {}
 
     CFontListViewItem *itsDropItem;
     TQTimer            itsAutoOpenTimer;
@@ -125,7 +125,7 @@ KFileItem * CKFileFontView::currentFileItem() const
 {
     CFontListViewItem *current = static_cast<CFontListViewItem*>(currentItem());
 
-    return current ? current->fileInfo() : NULL;
+    return current ? current->fileInfo() : nullptr;
 }
 
 void CKFileFontView::clearSelection()
@@ -147,7 +147,7 @@ void CKFileFontView::invertSelection()
 void CKFileFontView::slotActivateMenu(TQListViewItem *item,const TQPoint& pos)
 {
     if (!item)
-        sig->activateMenu(0, pos);
+        sig->activateMenu(nullptr, pos);
     else
     {
         CFontListViewItem *i = (CFontListViewItem*) item;
@@ -399,14 +399,14 @@ void CKFileFontView::ensureItemVisible(const KFileItem *i)
 // we're in multiselection mode
 void CKFileFontView::slotSelectionChanged()
 {
-    sig->highlightFile(NULL);
+    sig->highlightFile(nullptr);
 }
 
 KFileItem * CKFileFontView::firstFileItem() const
 {
     CFontListViewItem *item = static_cast<CFontListViewItem*>(firstChild());
 
-    return item ? item->fileInfo() : NULL;
+    return item ? item->fileInfo() : nullptr;
 }
 
 KFileItem * CKFileFontView::nextItem(const KFileItem *fileItem) const
@@ -415,7 +415,7 @@ KFileItem * CKFileFontView::nextItem(const KFileItem *fileItem) const
     {
         CFontListViewItem *item = viewItem(fileItem);
 
-        return item && item->itemBelow() ? ((CFontListViewItem*) item->itemBelow())->fileInfo() : NULL;
+        return item && item->itemBelow() ? ((CFontListViewItem*) item->itemBelow())->fileInfo() : nullptr;
     }
 
     return firstFileItem();
@@ -427,7 +427,7 @@ KFileItem * CKFileFontView::prevItem(const KFileItem *fileItem) const
     {
         CFontListViewItem *item = viewItem(fileItem);
 
-        return item && item->itemAbove() ? ((CFontListViewItem*) item->itemAbove())->fileInfo() : NULL;
+        return item && item->itemAbove() ? ((CFontListViewItem*) item->itemAbove())->fileInfo() : nullptr;
     }
 
     return firstFileItem();
@@ -547,7 +547,7 @@ void CKFileFontView::contentsDragEnterEvent(TQDragEnterEvent *e)
             }
             else
             {
-                d->itsDropItem = 0;
+                d->itsDropItem = nullptr;
                 d->itsAutoOpenTimer.stop();
             }
         }
@@ -576,7 +576,7 @@ void CKFileFontView::contentsDragMoveEvent(TQDragMoveEvent *e)
             }
             else
             {
-                d->itsDropItem = 0;
+                d->itsDropItem = nullptr;
                 d->itsAutoOpenTimer.stop();
             }
         }
@@ -585,13 +585,13 @@ void CKFileFontView::contentsDragMoveEvent(TQDragMoveEvent *e)
 
 void CKFileFontView::contentsDragLeaveEvent(TQDragLeaveEvent *)
 {
-    d->itsDropItem = 0;
+    d->itsDropItem = nullptr;
     d->itsAutoOpenTimer.stop();
 }
 
 void CKFileFontView::contentsDropEvent(TQDropEvent *e)
 {
-    d->itsDropItem = 0;
+    d->itsDropItem = nullptr;
     d->itsAutoOpenTimer.stop();
 
     if (!acceptDrag(e)) // can we decode this ?
@@ -601,7 +601,7 @@ void CKFileFontView::contentsDropEvent(TQDropEvent *e)
         e->acceptAction();     // Yes
 
         CFontListViewItem *item = dynamic_cast<CFontListViewItem*>(itemAt(contentsToViewport(e->pos())));
-        KFileItem         *fileItem = item ? item->fileInfo() : 0;
+        KFileItem         *fileItem = item ? item->fileInfo() : nullptr;
         KURL::List        urls;
 
         emit dropped(e, fileItem);

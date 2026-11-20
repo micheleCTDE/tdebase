@@ -717,7 +717,7 @@ CKioFonts::CKioFonts(const TQCString &pool, const TQCString &app)
            itsLastDest(DEST_UNCHANGED),
            itsLastDestTime(0),
            itsLastFcCheckTime(0),
-           itsFontList(NULL)
+           itsFontList(nullptr)
 {
     KFI_DBUG << "Constructor" << endl;
 
@@ -789,7 +789,7 @@ CKioFonts::CKioFonts(const TQCString &pool, const TQCString &app)
     // Work out best params to send to tdefontinst
 
     // ...determine if X already knows about the system font path...
-    Display *xDisplay=XOpenDisplay(NULL);
+    Display *xDisplay=XOpenDisplay(nullptr);
 
     if(xDisplay)
     {
@@ -1174,7 +1174,7 @@ void CKioFonts::put(const KURL &u, int mode, bool overwrite, bool resume)
         finished();
 
         if(changed)
-            itsLastDestTime=time(NULL);
+            itsLastDestTime=time(nullptr);
     }
 }
 
@@ -1502,7 +1502,7 @@ void CKioFonts::copy(const KURL &src, const KURL &d, int mode, bool overwrite)
                 finished();
     
                 if(changed)
-                    itsLastDestTime=time(NULL);
+                    itsLastDestTime=time(nullptr);
             }
         }
     }
@@ -1601,7 +1601,7 @@ void CKioFonts::rename(const KURL &src, const KURL &d, bool overwrite)
                     }
                 }
                 if(changed)
-                    itsLastDestTime=time(NULL);
+                    itsLastDestTime=time(nullptr);
             }
         }
     }
@@ -1831,7 +1831,7 @@ void CKioFonts::doModified()
 
             //
             // If a non-default folder has been modified, always configure X
-            if(NULL==strchr(itsKfiParams, 'x') && 
+            if(!strchr(itsKfiParams, 'x') &&
                (itsFolders[FOLDER_SYS].modified.count()>1 || !itsFolders[FOLDER_SYS].modified.contains(itsFolders[FOLDER_SYS].location)))
             {
                 if(0==itsKfiParams[0])
@@ -1868,7 +1868,7 @@ void CKioFonts::doModified()
                 itsHasSys=true;
                 itsAddToSysFc=false;
             }
-            if(NULL==strstr(itsNrsKfiParams, "s"))
+            if(!strstr(itsNrsKfiParams, "s"))
                 Misc::doCmd("xset", "fp", "rehash");  // doRootCmd can only refresh if xfs is being used, so try here anyway...
         }
         itsFolders[FOLDER_SYS].modified.clear();
@@ -1957,7 +1957,7 @@ bool CKioFonts::confirmUrl(KURL &url)
         {
             bool changeToSystem=false;
 
-            if(DEST_UNCHANGED!=itsLastDest && itsLastDestTime && (abs(time(NULL)-itsLastDestTime) < constMaxLastDestTime))
+            if(DEST_UNCHANGED!=itsLastDest && itsLastDestTime && (abs(time(nullptr)-itsLastDestTime) < constMaxLastDestTime))
                 changeToSystem=DEST_SYS==itsLastDest;
             else
                 changeToSystem=KMessageBox::No==messageBox(QuestionYesNo,
@@ -1995,7 +1995,7 @@ void CKioFonts::clearFontList()
     if(itsFontList)
         FcFontSetDestroy(itsFontList);
 
-    itsFontList=NULL;
+    itsFontList=nullptr;
     itsFolders[FOLDER_SYS].fontMap.clear();
     itsFolders[FOLDER_USER].fontMap.clear();
 }
@@ -2004,8 +2004,8 @@ bool CKioFonts::updateFontList()
 {
     KFI_DBUG << "updateFontList" << endl;
 
-    if(!itsFontList || !FcConfigUptoDate(0)  ||   // For some reason just the "!FcConfigUptoDate(0)" check does not always work :-(
-       (abs(time(NULL)-itsLastFcCheckTime)>constMaxFcCheckTime))
+    if(!itsFontList || !FcConfigUptoDate(nullptr)  ||   // For some reason just the "!FcConfigUptoDate(0)" check does not always work :-(
+       (abs(time(nullptr)-itsLastFcCheckTime)>constMaxFcCheckTime))
     {
         FcInitReinitialize();
         clearFontList();
@@ -2015,16 +2015,16 @@ bool CKioFonts::updateFontList()
     {
         KFI_DBUG << "updateFontList - update list of fonts " << endl;
 
-        itsLastFcCheckTime=time(NULL);
+        itsLastFcCheckTime=time(nullptr);
 
         FcPattern   *pat = FcPatternCreate();
         FcObjectSet *os  = FcObjectSetBuild(FC_FILE, FC_FAMILY, FC_WEIGHT, FC_SCALABLE,
 #ifdef KFI_FC_HAS_WIDTHS
                                             FC_WIDTH,
 #endif
-                                            FC_SLANT, (void*)0);
+                                            FC_SLANT, (void*)nullptr);
+        itsFontList=FcFontList(nullptr, pat, os);
 
-        itsFontList=FcFontList(0, pat, os);
 
         FcPatternDestroy(pat);
         FcObjectSetDestroy(os);
@@ -2063,7 +2063,7 @@ bool CKioFonts::updateFontList()
         }
     }
 
-    if(NULL==itsFontList)
+    if(!itsFontList)
     {
         error(TDEIO::ERR_SLAVE_DEFINED, i18n("Internal fontconfig error."));
         return false;
@@ -2101,7 +2101,7 @@ TQValueList<FcPattern *> * CKioFonts::getEntries(const KURL &url)
         return &(it.data());
 
     error(TDEIO::ERR_SLAVE_DEFINED, i18n("Could not access \"%1\".").arg(url.prettyURL()));
-    return NULL;
+    return nullptr;
 }
 
 FcPattern * CKioFonts::getEntry(EFolder folder, const TQString &file, bool full)
@@ -2120,7 +2120,7 @@ FcPattern * CKioFonts::getEntry(EFolder folder, const TQString &file, bool full)
                 return *patIt;
     }
 
-    return NULL;
+    return nullptr;
 }
 
 bool CKioFonts::checkFile(const TQString &file)
@@ -2136,7 +2136,7 @@ bool CKioFonts::checkFile(const TQString &file)
     //
     // No exension match, so try querying with FreeType...
     int       count=0;
-    FcPattern *pat=FcFreeTypeQuery((const FcChar8 *)(TQFile::encodeName(file).data()), 0, NULL, &count);
+    FcPattern *pat=FcFreeTypeQuery((const FcChar8 *)(TQFile::encodeName(file).data()), 0, nullptr, &count);
 
     if(pat)
     {
@@ -2261,7 +2261,7 @@ bool CKioFonts::checkDestFiles(const KURL &src, TQMap<TQString, TQString> &map, 
                                          fEnd(map.end());
 
         for(; fIt!=fEnd; ++fIt)
-            if(NULL!=getEntry(destFolder, fIt.data()) || NULL!=getEntry(destFolder, modifyName(fIt.data())))
+            if(getEntry(destFolder, fIt.data()) || getEntry(destFolder, modifyName(fIt.data())))
             {
                 error(TDEIO::ERR_FILE_ALREADY_EXIST, dest.prettyURL());
                 return false;

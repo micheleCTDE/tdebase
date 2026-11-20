@@ -198,7 +198,7 @@ class CKFileFontView : public TDEListView, public KFileView
 
     inline CFontListViewItem * viewItem( const KFileItem *item ) const
     {
-        return item ? (CFontListViewItem *) item->extraData(this) : NULL;
+        return item ? (CFontListViewItem *) item->extraData(this) : nullptr;
     }
 
     void                setSortingKey( CFontListViewItem *item, const KFileItem *i);

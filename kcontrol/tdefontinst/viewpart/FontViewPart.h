@@ -49,7 +49,7 @@ class CFontViewPart : public KParts::ReadOnlyPart
 
     public:
 
-    CFontViewPart(TQWidget *parent=0, const char *name=0);
+    CFontViewPart(TQWidget *parent=nullptr, const char *name=nullptr);
     virtual ~CFontViewPart() {}
 
     bool openURL(const KURL &url);

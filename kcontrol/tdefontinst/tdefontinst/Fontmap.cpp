@@ -66,12 +66,12 @@ static bool parseLine(const char *line, TQString &ps, TQString &fname, bool &isA
          b[constFileMaxLen+1];
 
     char *slash1=const_cast<char*>(strchr(line, '/')),
-         *space1=slash1 ? (char*)findSpace(slash1) : NULL, //strchr(slash1, ' ') : NULL,
-         *ob=slash1 ? strchr(slash1, '(') : NULL,
-         *cb=ob ? strchr(ob, ')') : NULL,
-         *slash2=space1 && !ob && !cb ? strchr(space1, '/') : NULL,
-         *space2=slash2 ? (char*)findSpace(slash2) : NULL, // strchr(slash2, ' ') : NULL,
-         *semic=cb || space2 ? strchr(cb ? cb : space2, ';') : NULL;
+         *space1=slash1 ? (char*)findSpace(slash1) : nullptr, //strchr(slash1, ' ') : NULL,
+         *ob=slash1 ? strchr(slash1, '(') : nullptr,
+         *cb=ob ? strchr(ob, ')') : nullptr,
+         *slash2=space1 && !ob && !cb ? strchr(space1, '/') : nullptr,
+         *space2=slash2 ? (char*)findSpace(slash2) : nullptr, // strchr(slash2, ' ') : NULL,
+         *semic=cb || space2 ? strchr(cb ? cb : space2, ';') : nullptr;
 
     if(semic && space1-slash1<constMaxLen)
     {
@@ -146,7 +146,7 @@ static const char * getItalicStr(KFI::CFontEngine::EItalic it)
     {
         default:
         case KFI::CFontEngine::ITALIC_NONE:
-            return NULL;
+            return nullptr;
         case KFI::CFontEngine::ITALIC_ITALIC:
             return "Italic";
         case KFI::CFontEngine::ITALIC_OBLIQUE:
@@ -162,12 +162,12 @@ static TQString createName(const TQString &family, const TQString &weight, const
     TQTextOStream str(&name);
 
     str << family;
-    if(!weight.isEmpty() || NULL!=italic)
+    if(!weight.isEmpty() || italic)
     {
         str << '-';
         if(!weight.isEmpty())
             str << weight;
-        if(NULL!=italic)
+        if(italic)
             str << italic;
     }
 
@@ -252,7 +252,7 @@ static TQString locateFile(const char *dir, const char *file, int level=0)
                 TQFileInfo             *fInfo;
                 TQString               str;
 
-                for(; NULL!=(fInfo=it.current()); ++it)
+                for(; nullptr!=(fInfo=it.current()); ++it)
                     if("."!=fInfo->fileName() && ".."!=fInfo->fileName())
                         if(fInfo->isDir())
                         {
@@ -298,8 +298,8 @@ bool create(const TQString &dir, CFontEngine &fe)
     TQStringList entries;
     int         i;
     FcPattern   *pat = FcPatternCreate();
-    FcObjectSet *os = FcObjectSetBuild(FC_FILE, FC_SCALABLE, (void*)0);
-    FcFontSet   *fs = FcFontList(0, pat, os);
+    FcObjectSet *os = FcObjectSetBuild(FC_FILE, FC_SCALABLE, (void*)nullptr);
+    FcFontSet   *fs = FcFontList(nullptr, pat, os);
 
     FcPatternDestroy(pat);
     FcObjectSetDestroy(os);
@@ -351,7 +351,7 @@ bool create(const TQString &dir, CFontEngine &fe)
                                                       getItalicStr(fe.getItalic())),
                                                       fe.getPsName());
                                     addAliasEntry(entries,
-                                                  createName(x11Ps, NULL, getItalicStr(fe.getItalic())),
+                                                  createName(x11Ps, nullptr, getItalicStr(fe.getItalic())),
                                                   fe.getPsName());
                                     break;
                                 }
@@ -400,7 +400,7 @@ bool create(const TQString &dir, CFontEngine &fe)
             "/usr/share/ghostscript/",
             "/usr/local/share/ghostscript/",
             "/usr/share/gs-esp/",
-            NULL
+            nullptr
         };
 
         TQString gsFile=locateFile(FONTMAP, constGhostscriptDirs);
@@ -429,9 +429,9 @@ bool create(const TQString &dir, CFontEngine &fe)
                     {
                         line[constMaxLineLen-1]='\0';
 
-                        if(strstr(line, fmap.data())!=NULL && strstr(line, constRLF)!=NULL)
+                        if(strstr(line, fmap.data()) && strstr(line, constRLF))
                             kfiLine=lineNum;
-                        else if(strstr(line, FONTMAP".GS")!=NULL && strstr(line, constRLF)!=NULL)
+                        else if(strstr(line, FONTMAP".GS") && strstr(line, constRLF))
                             gsLine=lineNum;
                         if(-1==ncLine && '%'!=line[0])
                             ncLine=lineNum;
@@ -520,7 +520,7 @@ CFile::CFile(const TQString &dir)
         static const int constMaxLine=512;
 
         char   line[constMaxLine+1];
-        TEntry *current=NULL;
+        TEntry *current=nullptr;
 
         while(!f.eof())
         {
@@ -554,12 +554,12 @@ const TQStringList * CFile::getEntries(const TQString &fname)
 {
     TEntry *entry=findEntry(0==fname.find(itsDir) ? fname.mid(itsDir.length()) : fname, false);
 
-    return entry ? &entry->entries : NULL;
+    return entry ? &entry->entries : nullptr;
 }
 
 CFile::TEntry * CFile::findEntry(const TQString &fname, bool isAlias)
 {
-    TEntry *entry=NULL;
+    TEntry *entry=nullptr;
 
     for(entry=itsEntries.first(); entry; entry=itsEntries.next())
         if(isAlias ? entry->psName==fname : entry->filename==fname)

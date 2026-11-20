@@ -45,8 +45,8 @@ extern "C"
 namespace KFI
 {
 
-TDEInstance * CFontViewPartFactory::theirInstance=NULL;
-TDEAboutData * CFontViewPartFactory::theirAbout=NULL;
+TDEInstance * CFontViewPartFactory::theirInstance=nullptr;
+TDEAboutData * CFontViewPartFactory::theirAbout=nullptr;
 
 CFontViewPartFactory::CFontViewPartFactory()
 {
@@ -55,9 +55,9 @@ CFontViewPartFactory::CFontViewPartFactory()
 CFontViewPartFactory::~CFontViewPartFactory()
 {
     delete theirAbout;
-    theirAbout=0L;
+    theirAbout=nullptr;
     delete theirInstance;
-    theirInstance=0L;
+    theirInstance=nullptr;
 }
 
 TQObject * CFontViewPartFactory::createObject(TQObject *parent, const char *name, const char *, const TQStringList &)
@@ -65,7 +65,7 @@ TQObject * CFontViewPartFactory::createObject(TQObject *parent, const char *name
     if(parent && !parent->isWidgetType())
     {
         kdDebug() << "CFontViewPartFactory: parent does not inherit TQWidget" << endl;
-        return 0L;
+        return nullptr;
     }
 
     return new CFontViewPart((TQWidget*) parent, name);

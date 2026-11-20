@@ -46,7 +46,7 @@ class CFontPreview : public TQWidget
 
     public:
 
-    CFontPreview(TQWidget *parent, const char *name=NULL);
+    CFontPreview(TQWidget *parent, const char *name=nullptr);
     virtual ~CFontPreview() {}
 
     void        paintEvent(TQPaintEvent *);

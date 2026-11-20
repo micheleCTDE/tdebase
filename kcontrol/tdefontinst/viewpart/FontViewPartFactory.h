@@ -45,7 +45,7 @@ class CFontViewPartFactory : public KLibFactory
 
     CFontViewPartFactory();
     virtual ~CFontViewPartFactory();
-    virtual TQObject *createObject(TQObject *parent = 0, const char *name = 0, const char *classname = "TQObject", const TQStringList &args = TQStringList());
+    virtual TQObject *createObject(TQObject *parent = nullptr, const char *name = nullptr, const char *classname = "TQObject", const TQStringList &args = TQStringList());
 
     static TDEInstance * instance();
 

@@ -43,7 +43,7 @@ namespace KFI
 {
 
 CFontViewerAppMainWindow::CFontViewerAppMainWindow()
-                        : KParts::MainWindow((TQWidget *)0L)
+                        : KParts::MainWindow((TQWidget *)nullptr)
 {
     KLibFactory *factory=KLibLoader::self()->factory("libtdefontviewpart");
 
@@ -108,11 +108,11 @@ CFontViewerApp::CFontViewerApp()
 
 static TDECmdLineOptions options[] =
 {
-    { "+[URL]", I18N_NOOP("URL to open"), 0 },
+    { "+[URL]", I18N_NOOP("URL to open"), nullptr },
     TDECmdLineLastOption
 };
 
-static TDEAboutData aboutData("tdefontview", I18N_NOOP("Font Viewer"), 0, I18N_NOOP("Simple font viewer"),
+static TDEAboutData aboutData("tdefontview", I18N_NOOP("Font Viewer"), nullptr, I18N_NOOP("Simple font viewer"),
                             TDEAboutData::License_GPL,
                             I18N_NOOP("(c) Craig Drummond, 2004"));
 

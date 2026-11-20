@@ -140,7 +140,7 @@ FontUseItem::FontUseItem(
   const TQFont &default_fnt,
   bool f
 )
-  : TDEFontRequester(parent, 0L, f),
+  : TDEFontRequester(parent, nullptr, f),
     _rcfile(rc),
     _rcgroup(grp),
     _rckey(key),

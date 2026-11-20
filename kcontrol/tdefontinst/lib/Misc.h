@@ -66,7 +66,7 @@ namespace Misc
     extern TDE_EXPORT TQString changeExt(const TQString &f, const TQString &newExt);
     extern TDE_EXPORT bool    doCmd(const TQString &cmd, const TQString &p1=TQString::null, const TQString &p2=TQString::null, const TQString &p3=TQString::null);
     inline TDE_EXPORT bool    root() { return 0==getuid(); }
-    extern TDE_EXPORT void    getAssociatedUrls(const KURL &url, KURL::List &list, bool afmAndPfm=true, TQWidget *widget=NULL);
+    extern TDE_EXPORT void    getAssociatedUrls(const KURL &url, KURL::List &list, bool afmAndPfm=true, TQWidget *widget=nullptr);
     extern TDE_EXPORT void    createBackup(const TQString &f);
     extern TDE_EXPORT time_t  getTimeStamp(const TQString &item);
 }

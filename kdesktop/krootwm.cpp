@@ -68,7 +68,7 @@
 
 #include <dmctl.h>
 
-KRootWm * KRootWm::s_rootWm = 0;
+KRootWm * KRootWm::s_rootWm = nullptr;
 
 extern TQCString kdesktop_name, kicker_name, twin_name;
 
@@ -78,14 +78,14 @@ KRootWm::KRootWm(SaverEngine* _saver, KDesktop* _desktop) : TQObject(_desktop), 
   m_actionCollection = new TDEActionCollection(_desktop, this, "KRootWm::m_actionCollection");
   m_pSaver = _saver;
   m_pDesktop = _desktop;
-  m_bDesktopEnabled = (m_pDesktop->iconView() != 0);
-  customMenu1 = 0;
-  customMenu2 = 0;
-  m_configDialog = 0;
+  m_bDesktopEnabled = m_pDesktop->iconView() != nullptr;
+  customMenu1 = nullptr;
+  customMenu2 = nullptr;
+  m_configDialog = nullptr;
 
   // Creates the new menu
-  menuBar = 0; // no menubar yet
-  menuNew = 0;
+  menuBar = nullptr; // no menubar yet
+  menuNew = nullptr;
   if (m_bDesktopEnabled && kapp->authorize("editable_desktop_icons"))
   {
      menuNew = new KNewMenu( m_actionCollection, "new_menu" );
@@ -106,8 +106,8 @@ KRootWm::KRootWm(SaverEngine* _saver, KDesktop* _desktop) : TQObject(_desktop), 
   }
   else
   {
-     bookmarks = 0;
-     bookmarkMenu = 0;
+     bookmarks = nullptr;
+     bookmarkMenu = nullptr;
   }
 
   // The windowList and desktop menus can be part of a menubar (Mac style)
@@ -271,12 +271,12 @@ void KRootWm::buildMenus()
 //    kdDebug() << "KRootWm::buildMenus" << endl;
 
     delete menuBar;
-    menuBar = 0;
+    menuBar = nullptr;
 
     delete customMenu1;
-    customMenu1 = 0;
+    customMenu1 = nullptr;
     delete customMenu2;
-    customMenu2 = 0;
+    customMenu2 = nullptr;
 
     if (m_bShowMenuBar)
     {
@@ -286,10 +286,10 @@ void KRootWm::buildMenus()
     }
 
     // create Arrange menu
-    TQPopupMenu *pArrangeMenu = 0;
-    TQPopupMenu *pLineupMenu = 0;
+    TQPopupMenu *pArrangeMenu = nullptr;
+    TQPopupMenu *pLineupMenu = nullptr;
     TDEAction *action;
-    help = new KHelpMenu(0, 0, false);
+    help = new KHelpMenu(nullptr, nullptr, false);
     help->menu()->removeItem( KHelpMenu::menuAboutApp );
 
     if (m_bDesktopEnabled && m_actionCollection->action("realign"))
@@ -310,7 +310,7 @@ void KRootWm::buildMenus()
         m_actionCollection->action( "realign" )->plug( pLineupMenu );
     }
 
-    sessionsMenu = 0;
+    sessionsMenu = nullptr;
     if (m_actionCollection->action("newsession"))
     {
         sessionsMenu = new TQPopupMenu;
@@ -785,7 +785,7 @@ void KRootWm::slotOpenTerminal()
 void KRootWm::slotConfigureDesktop() {
   if (!m_configDialog)
   {
-    m_configDialog = new KCMultiDialog( (TQWidget*)0, "configureDialog" );
+    m_configDialog = new KCMultiDialog( (TQWidget*)nullptr, "configureDialog" );
     connect(m_configDialog, TQ_SIGNAL(finished()), this, TQ_SLOT(slotConfigClosed()));
 
     TQStringList modules = configModules();
@@ -806,7 +806,7 @@ void KRootWm::slotConfigureDesktop() {
 void KRootWm::slotConfigClosed()
 {
     m_configDialog->delayedDestruct();
-    m_configDialog = 0;
+    m_configDialog = nullptr;
 }
 
 void KRootWm::slotToggleDesktopMenu()

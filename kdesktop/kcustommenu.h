@@ -34,7 +34,7 @@ public:
    /**
     * Create a custome menu described by @p configfile.
     */
-   KCustomMenu(const TQString &configfile, TQWidget *parent=0);
+   KCustomMenu(const TQString &configfile, TQWidget *parent=nullptr);
 
    /**
     * Destructor

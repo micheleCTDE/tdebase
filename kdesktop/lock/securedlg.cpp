@@ -65,7 +65,7 @@ extern bool trinity_desktop_lock_use_sak;
 //
 SecureDlg::SecureDlg(LockProcess *parent)
 	: TQDialog(parent, "information dialog", true, (trinity_desktop_lock_use_system_modal_dialogs?((WFlags)WStyle_StaysOnTop):((WFlags)WX11BypassWM))),
-	mUnlockingFailed(false), retInt(NULL)
+	mUnlockingFailed(false), retInt(nullptr)
 {
 	if (trinity_desktop_lock_use_system_modal_dialogs) {
 		// Signal that we do not want any window controls to be shown at all
@@ -121,7 +121,7 @@ SecureDlg::SecureDlg(LockProcess *parent)
 	TQVBoxLayout *unlockDialogLayout = new TQVBoxLayout( this );
 	unlockDialogLayout->addWidget( frame );
 
-	TQHBoxLayout *layStatus = new TQHBoxLayout( 0, 0, KDialog::spacingHint());
+	TQHBoxLayout *layStatus = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint());
 	layStatus->addWidget( mLogonStatus );
 
 	TQGridLayout *layPBGrid = new TQGridLayout( 0, 0, KDialog::spacingHint());

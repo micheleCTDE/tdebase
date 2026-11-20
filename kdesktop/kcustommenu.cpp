@@ -85,9 +85,9 @@ KCustomMenu::insertMenuItem(KService::Ptr & s, int nId, int nIndex/*= -1*/)
     serviceName.replace("&", "&&");
 
     TQPixmap normal = TDEGlobal::instance()->iconLoader()->loadIcon(s->icon(), TDEIcon::Small,
-                                                                 0, TDEIcon::DefaultState, 0L, true);
+                                                                 0, TDEIcon::DefaultState, nullptr, true);
     TQPixmap active = TDEGlobal::instance()->iconLoader()->loadIcon(s->icon(), TDEIcon::Small,
-                                                                 0, TDEIcon::ActiveState, 0L, true);
+                                                                 0, TDEIcon::ActiveState, nullptr, true);
     // make sure they are not larger than 16x16
     if (normal.width() > 16 || normal.height() > 16) {
         TQImage tmp = normal.convertToImage();

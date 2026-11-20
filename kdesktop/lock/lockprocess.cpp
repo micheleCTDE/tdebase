@@ -192,7 +192,7 @@ mHackDelayStartupTimer->stop();
 // starting screensaver hacks, and password entry.
 //
 LockProcess::LockProcess()
-	: TQWidget(0L, "saver window", ((WFlags)(WStyle_StaysOnTop|WStyle_Customize|WStyle_NoBorder))),
+	: TQWidget(nullptr, "saver window", ((WFlags)(WStyle_StaysOnTop|WStyle_Customize|WStyle_NoBorder))),
 	mOpenGLVisual(0),
 	mParent(0),
 	mShowLockDateTime(false),
@@ -201,20 +201,20 @@ LockProcess::LockProcess()
 	mRestoreXF86Lock(false),
 	mForbidden(false),
 	mAutoLogout(false),
-	resizeTimer(NULL),
-	hackResumeTimer(NULL),
-	mVkbdProcess(NULL),
-	mKWinModule(NULL),
+	resizeTimer(nullptr),
+	hackResumeTimer(nullptr),
+	mVkbdProcess(nullptr),
+	mKWinModule(nullptr),
 	mPipeOpen(false),
 	mPipeOpen_out(false),
 	mInfoMessageDisplayed(false),
 	mDialogControlLock(false),
 	mForceReject(false),
-	currentDialog(NULL),
-	mEnsureScreenHiddenTimer(NULL),
-	mForceContinualLockDisplayTimer(NULL),
-	mEnsureVRootWindowSecurityTimer(NULL),
-	mHackDelayStartupTimer(NULL),
+	currentDialog(nullptr),
+	mEnsureScreenHiddenTimer(nullptr),
+	mForceContinualLockDisplayTimer(nullptr),
+	mEnsureVRootWindowSecurityTimer(nullptr),
+	mHackDelayStartupTimer(nullptr),
 	mHackDelayStartupTimeout(0),
 	mHackStartupEnabled(true),
 	mOverrideHackStartupEnabled(false),
@@ -223,17 +223,17 @@ LockProcess::LockProcess()
 	mClosingWindows(false),
 	mInSecureDialog(false),
 	mHackActive(false),
-	m_rootPixmap(NULL),
+	m_rootPixmap(nullptr),
 	mBackingStartupDelayTimer(0),
-	m_startupStatusDialog(NULL),
+	m_startupStatusDialog(nullptr),
 	m_mouseDown(0),
 	m_mousePrevX(0),
 	m_mousePrevY(0),
 	m_dialogPrevX(0),
 	m_dialogPrevY(0),
 	m_notifyReadyRequested(false),
-	m_loginCardDevice(NULL),
-	m_maskWidget(NULL),
+	m_loginCardDevice(nullptr),
+	m_maskWidget(nullptr),
 	m_saverRootWindow(0),
 	mControlPipeHandler(nullptr),
 	mControlPipeHandlerThread(nullptr)
@@ -319,7 +319,7 @@ LockProcess::LockProcess()
 	setEnabled(false);
 #endif
 
-	greetPlugin.library = 0;
+	greetPlugin.library = nullptr;
 
 	TDECrash::setCrashHandler(segv_handler);
 }
@@ -333,27 +333,27 @@ LockProcess::~LockProcess()
 	mControlPipeHandler->terminateThread();
 	mControlPipeHandlerThread->wait();
 	delete mControlPipeHandler;
-	if (resizeTimer != NULL) {
+	if (resizeTimer) {
 		resizeTimer->stop();
 		delete resizeTimer;
 	}
-	if (hackResumeTimer != NULL) {
+	if (hackResumeTimer) {
 		hackResumeTimer->stop();
 		delete hackResumeTimer;
 	}
-	if (mEnsureScreenHiddenTimer != NULL) {
+	if (mEnsureScreenHiddenTimer) {
 		mEnsureScreenHiddenTimer->stop();
 		delete mEnsureScreenHiddenTimer;
 	}
-	if (mForceContinualLockDisplayTimer != NULL) {
+	if (mForceContinualLockDisplayTimer) {
 		mForceContinualLockDisplayTimer->stop();
 		delete mForceContinualLockDisplayTimer;
 	}
-	if (mHackDelayStartupTimer != NULL) {
+	if (mHackDelayStartupTimer) {
 		mHackDelayStartupTimer->stop();
 		delete mHackDelayStartupTimer;
 	}
-	if (mEnsureVRootWindowSecurityTimer != NULL) {
+	if (mEnsureVRootWindowSecurityTimer) {
 		mEnsureVRootWindowSecurityTimer->stop();
 		delete mEnsureVRootWindowSecurityTimer;
 	}
@@ -466,7 +466,7 @@ static void sighup_handler(int)
 bool LockProcess::closeCurrentWindow()
 {
 	mClosingWindows = true;
-	if (currentDialog != NULL) {
+	if (currentDialog) {
 		mForceReject = true;
 		if (dynamic_cast<SAKDlg*>(currentDialog)) {
 			dynamic_cast<SAKDlg*>(currentDialog)->closeDialogForced();
@@ -512,25 +512,25 @@ void LockProcess::setupSignals()
 	sigemptyset(&(act.sa_mask));
 	sigaddset(&(act.sa_mask), SIGINT);
 	act.sa_flags = 0;
-	sigaction(SIGINT, &act, 0L);
+	sigaction(SIGINT, &act, nullptr);
 	// ignore SIGQUIT
 	act.sa_handler=SIG_IGN;
 	sigemptyset(&(act.sa_mask));
 	sigaddset(&(act.sa_mask), SIGQUIT);
 	act.sa_flags = 0;
-	sigaction(SIGQUIT, &act, 0L);
+	sigaction(SIGQUIT, &act, nullptr);
 	// exit uncleanly on SIGTERM
 	act.sa_handler= sigterm_handler;
 	sigemptyset(&(act.sa_mask));
 	sigaddset(&(act.sa_mask), SIGTERM);
 	act.sa_flags = 0;
-	sigaction(SIGTERM, &act, 0L);
+	sigaction(SIGTERM, &act, nullptr);
 	// SIGHUP forces lock
 	act.sa_handler= sighup_handler;
 	sigemptyset(&(act.sa_mask));
 	sigaddset(&(act.sa_mask), SIGHUP);
 	act.sa_flags = 0;
-	sigaction(SIGHUP, &act, 0L);
+	sigaction(SIGHUP, &act, nullptr);
 
 	if (pipe(signal_pipe) == -1) {
 		// Error handler to shut up gcc warnings
@@ -805,7 +805,7 @@ void LockProcess::readSaver()
 		bool opengl = kapp->authorize("opengl_screensavers");
 		bool manipulatescreen = kapp->authorize("manipulatescreen_screensavers");
 		KDesktopFile config(file, true);
-		if (config.readEntry("X-TDE-Type").utf8() != 0) {
+		if (config.readEntry("X-TDE-Type").utf8()) {
 			TQString saverType = config.readEntry("X-TDE-Type").utf8();
 			TQStringList saverTypes = TQStringList::split(";", saverType);
 			for (uint i = 0; i < saverTypes.count(); i++) {
@@ -848,7 +848,7 @@ void LockProcess::createSaverWindow()
 {
 	Visual* visual = CopyFromParent;
 	XSetWindowAttributes attrs;
-	XVisualInfo* info = NULL;
+	XVisualInfo* info = nullptr;
 	int flags = trinity_desktop_lock_use_system_modal_dialogs?0:CWOverrideRedirect;
 #ifdef HAVE_GLXCHOOSEVISUAL
 	if( mOpenGLVisual ) {
@@ -888,7 +888,7 @@ void LockProcess::createSaverWindow()
 						// CPU load, while Xorg tries to composite each frame on the CPU!
 						if ((info->depth < 32) || (info->bits_per_rgb != 8)) {
 							XFree( info );
-							info = NULL;
+							info = nullptr;
 							continue;
 						}
 					}
@@ -922,7 +922,7 @@ void LockProcess::createSaverWindow()
 		if (info && (info->depth < 32)) {
 			printf("[WARNING] Unable to locate matching X11 GLX Visual; this OpenGL application may not function correctly!\n");
 			XFree( info );
-			info = NULL;
+			info = nullptr;
 			flags &= ~CWColormap;
 		}
 
@@ -936,7 +936,7 @@ void LockProcess::createSaverWindow()
 				if (!XMatchVisualInfo( x11Display(), x11Screen(), 32, TrueColor, info )) {
 				printf("[ERROR] Unable to locate matching X11 Visual; this application will not function correctly!\n");
 				free(info);
-				info = NULL;
+				info = nullptr;
 				}
 			}
 			if (info) {
@@ -981,7 +981,7 @@ void LockProcess::createSaverWindow()
 	{
 		Window rootWindow = RootWindow(x11Display(), x11Screen());
 		Window parent;
-		Window* children = NULL;
+		Window* children = nullptr;
 		unsigned int noOfChildren = 0;
 		XWindowAttributes childAttr;
 		Window childTransient;
@@ -1030,7 +1030,7 @@ void LockProcess::desktopResized()
 			m_maskWidget->setGeometry(0, 0, mRootWidth, mRootHeight);
 		}
 		else {
-			m_maskWidget = new TQWidget(0, 0, TQt::WStyle_StaysOnTop | TQt::WX11BypassWM);
+			m_maskWidget = new TQWidget(nullptr, nullptr, TQt::WStyle_StaysOnTop | TQt::WX11BypassWM);
 			m_maskWidget->setGeometry(0, 0, mRootWidth, mRootHeight);
 			m_maskWidget->setBackgroundColor(TQt::black);
 			m_maskWidget->erase();
@@ -1065,7 +1065,7 @@ void LockProcess::desktopResized()
 
 	// This slot needs to be able to execute very rapidly so as to prevent the user's desktop from ever
 	// being displayed, so we finish the hack restarting/display prettying operations in a separate timed slot
-	if (resizeTimer == NULL) {
+	if (!resizeTimer) {
 		resizeTimer = new TQTimer( this );
 		connect( resizeTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(doDesktopResizeFinish()) );
 	}
@@ -1155,7 +1155,7 @@ void LockProcess::saveVRoot()
 			Atom actual_type;
 			int actual_format;
 			unsigned long nitems, bytesafter;
-			unsigned char *newRoot = 0;
+			unsigned char *newRoot = nullptr;
 
 			if ((XGetWindowProperty(tqt_xdisplay(), children[i], gXA_VROOT, 0, 1,
 				False, XA_WINDOW, &actual_type, &actual_format, &nitems, &bytesafter,
@@ -1190,7 +1190,7 @@ void LockProcess::setVRoot(Window win, Window vr)
 
 	Window rootReturn;
 	Window parentReturn;
-	Window *children = NULL;
+	Window *children = nullptr;
 	unsigned int numChildren;
 	Window top = win;
 	while (1) {
@@ -1574,7 +1574,7 @@ void LockProcess::repaintRootWindowIfNeeded()
 				}
 			}
 		}
-		if (currentDialog == NULL) {
+		if (!currentDialog) {
 			raise();
 		}
 		saverReadyIfNeeded();
@@ -1678,7 +1678,7 @@ bool LockProcess::startHack()
 						TQTimer::singleShot( 0, this, TQ_SLOT(closeCurrentWindow()) );
 					}
 				}
-				if (m_startupStatusDialog) { m_startupStatusDialog->closeSMDialog(); m_startupStatusDialog=NULL; }
+				if (m_startupStatusDialog) { m_startupStatusDialog->closeSMDialog(); m_startupStatusDialog=nullptr; }
 				return true;
 			}
 		}
@@ -1723,7 +1723,7 @@ bool LockProcess::startHack()
 
 	if (m_startupStatusDialog) {
 		m_startupStatusDialog->closeSMDialog();
-		m_startupStatusDialog=NULL;
+		m_startupStatusDialog=nullptr;
 	}
 
 	return false;
@@ -1795,7 +1795,7 @@ void LockProcess::displayLockDialogIfNeeded()
 {
 	if (m_startupStatusDialog) {
 		m_startupStatusDialog->closeSMDialog();
-		m_startupStatusDialog = NULL;
+		m_startupStatusDialog = nullptr;
 	}
 	if (!mInSecureDialog && trinity_desktop_lock_use_system_modal_dialogs) {
 		if (!mBusy) {
@@ -1832,7 +1832,7 @@ void LockProcess::suspend()
 			while (hackStatus != "T") {
 				char hackstat[8192];
 				FILE *fp = fopen(TQString("/proc/%1/stat").arg(mHackProc.pid()).ascii(),"r");
-				if (fp != NULL) {
+				if (fp) {
 				fgets (hackstat, 8192, fp);
 				fclose (fp);
 				}
@@ -2015,7 +2015,7 @@ int LockProcess::execDialog( TQDialog *dlg )
 	while (mDialogControlLock == true) {
 		usleep(100000);
 	}
-	currentDialog = NULL;
+	currentDialog = nullptr;
 	mDialogs.remove( dlg );
 	if( mDialogs.isEmpty() ) {
 		HANDLE cursorHandle;
@@ -2028,7 +2028,7 @@ int LockProcess::execDialog( TQDialog *dlg )
 		XChangeActivePointerGrab( tqt_xdisplay(), GRABEVENTS, cursorHandle, CurrentTime);
 		if (trinity_desktop_lock_use_system_modal_dialogs) {
 			// Slight delay before screensaver resume to allow the dialog window to fully disappear
-			if (hackResumeTimer == NULL) {
+			if (!hackResumeTimer) {
 				hackResumeTimer = new TQTimer( this );
 				connect( hackResumeTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(resumeUnforced()) );
 			}
@@ -2075,7 +2075,7 @@ void LockProcess::slotPaintBackground(const TQPixmap &rpm)
 	// Only remove the mask widget once the resize is 100% complete!
 	if (m_maskWidget) {
 		delete m_maskWidget;
-		m_maskWidget = NULL;
+		m_maskWidget = nullptr;
 		XSync(tqt_xdisplay(), False);
 	}
 
@@ -2426,7 +2426,7 @@ void LockProcess::unlockXF86()
 
 void LockProcess::msgBox( TQMessageBox::Icon type, const TQString &txt )
 {
-	TQDialog box( 0, "messagebox", true, (trinity_desktop_lock_use_system_modal_dialogs?((WFlags)WStyle_StaysOnTop):((WFlags)WX11BypassWM)) );
+	TQDialog box( nullptr, "messagebox", true, (trinity_desktop_lock_use_system_modal_dialogs?((WFlags)WStyle_StaysOnTop):((WFlags)WX11BypassWM)) );
 	if (trinity_desktop_lock_use_system_modal_dialogs) {
 		// Signal that we do not want any window controls to be shown at all
 		XChangeProperty(tqt_xdisplay(), box.winId(), kde_wm_system_modal_notification, XA_INTEGER, 32, PropModeReplace, (unsigned char *) "TRUE", 1L);
@@ -2467,7 +2467,7 @@ void LockProcess::showVkbd()
 	if( run_vkbd ) {
 		mVkbdWindows.clear();
 		mVkbdLastEventWindow = None;
-		mKWinModule = new KWinModule( NULL, KWinModule::INFO_WINDOWS );
+		mKWinModule = new KWinModule( nullptr, KWinModule::INFO_WINDOWS );
 		connect( mKWinModule, TQ_SIGNAL( windowAdded( WId )), TQ_SLOT( windowAdded( WId )));
 		mVkbdProcess = new TDEProcess;
 		*mVkbdProcess << "xvkbd" << "-compact" << "-geometry" << "-0-0" << "-xdm";
@@ -2477,12 +2477,12 @@ void LockProcess::showVkbd()
 
 void LockProcess::hideVkbd()
 {
-	if( mVkbdProcess != NULL ) {
+	if( mVkbdProcess ) {
 		mVkbdProcess->kill();
 		delete mVkbdProcess;
-		mVkbdProcess = NULL;
+		mVkbdProcess = nullptr;
 		delete mKWinModule;
-		mKWinModule = NULL;
+		mKWinModule = nullptr;
 		mVkbdWindows.clear();
 	}
 }
@@ -2553,7 +2553,7 @@ void LockProcess::windowAdded( WId w, bool managed )
 
 bool LockProcess::forwardVkbdEvent( XEvent* event )
 {
-	if( mVkbdProcess == NULL ) {
+	if( !mVkbdProcess ) {
 		return false;
 	}
 	TQPoint pos;
@@ -2732,7 +2732,7 @@ void LockProcess::processInputPipeCommand(TQString inputcommand) {
 		while (mDialogControlLock == true) usleep(100000);
 		mDialogControlLock = true;
 		if (mInfoMessageDisplayed || !trinity_desktop_lock_use_system_modal_dialogs) {
-			if (currentDialog != NULL) {
+			if (currentDialog) {
 				mForceReject = true;
 				closeCurrentWindow();
 			}
@@ -2748,7 +2748,7 @@ void LockProcess::processInputPipeCommand(TQString inputcommand) {
 		while (mDialogControlLock == true) usleep(100000);
 		mDialogControlLock = true;
 		if (mInfoMessageDisplayed || !trinity_desktop_lock_use_system_modal_dialogs) {
-			if (currentDialog != NULL) {
+			if (currentDialog) {
 				mForceReject = true;
 				closeCurrentWindow();
 			}
@@ -2771,7 +2771,7 @@ void LockProcess::processInputPipeCommand(TQString inputcommand) {
 		while (mDialogControlLock == true) usleep(100000);
 		mDialogControlLock = true;
 		if (mInfoMessageDisplayed || !trinity_desktop_lock_use_system_modal_dialogs) {
-			if (currentDialog != NULL) {
+			if (currentDialog) {
 				mForceReject = true;
 				closeCurrentWindow();
 			}
@@ -2797,7 +2797,7 @@ void LockProcess::processInputPipeCommand(TQString inputcommand) {
 		while (mDialogControlLock == true) usleep(100000);
 		mDialogControlLock = true;
 		if (mInfoMessageDisplayed || !trinity_desktop_lock_use_system_modal_dialogs) {
-			if (currentDialog != NULL) {
+			if (currentDialog) {
 				mForceReject = true;
 				closeCurrentWindow();
 			}
@@ -2834,7 +2834,7 @@ void LockProcess::cryptographicCardInserted(TDECryptographicCardDevice* cdevice)
 	TQString login_name = TQString::null;
 	X509CertificatePtrList certList = cdevice->cardX509Certificates();
 	if (certList.count() > 0) {
-		KSSLCertificate* card_cert = NULL;
+		KSSLCertificate* card_cert = nullptr;
 		card_cert = KSSLCertificate::fromX509(certList[0]);
 		TQStringList cert_subject_parts = TQStringList::split("/", card_cert->getSubject(), false);
 		for (TQStringList::Iterator it = cert_subject_parts.begin(); it != cert_subject_parts.end(); ++it ) {
@@ -2874,7 +2874,7 @@ void LockProcess::cryptographicCardRemoved(TDECryptographicCardDevice* cdevice) 
 		passDlg->resetCardLogin();
 	}
 	else {
-		m_loginCardDevice = NULL;
+		m_loginCardDevice = nullptr;
 		TQTimer::singleShot(0, this, TQ_SLOT(signalPassDlgToAttemptCardAbort()));
 	}
 #endif
@@ -2938,7 +2938,7 @@ TDECryptographicCardDevice* LockProcess::cryptographicCardDevice()
 #ifdef WITH_TDEHWLIB
 	return m_loginCardDevice;
 #else
-	return NULL;
+	return nullptr;
 #endif
 }
 
@@ -2986,7 +2986,7 @@ void ControlPipeHandlerObject::run(void) {
 	sigaddset(&new_mask, SIGUSR1);
 
 	// Unblock SIGUSR1
-	pthread_sigmask(SIG_UNBLOCK, &new_mask, NULL);
+	pthread_sigmask(SIG_UNBLOCK, &new_mask, nullptr);
 
 	int display_number = atoi(TQString(XDisplayString(tqt_xdisplay())).replace(":","").ascii());
 
@@ -3039,7 +3039,7 @@ void ControlPipeHandlerObject::run(void) {
 		TQString inputcommand = "";
 
 		// Wait for mParent->mPipe_fd to receive input
-		retval = select(mParent->mPipe_fd + 1, &rfds, NULL, NULL, NULL);
+		retval = select(mParent->mPipe_fd + 1, &rfds, nullptr, nullptr, nullptr);
 		if (retval < 0) {
 			// ERROR
 		}

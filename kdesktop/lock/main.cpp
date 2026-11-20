@@ -117,7 +117,7 @@ bool MyApp::x11EventFilter( XEvent *ev )
 		emit activity();
 	}
 	else if (ev->type == MotionNotify) {
-		time_t tick = time( 0 );
+		time_t tick = time( nullptr );
 		if (tick != lastTick) {
 			lastTick = tick;
 			emit activity();
@@ -204,11 +204,11 @@ bool MyApp::x11EventFilter( XEvent *ev )
 
 static TDECmdLineOptions options[] =
 {
-	{ "forcelock", I18N_NOOP("Force session locking"), 0 },
-	{ "dontlock", I18N_NOOP("Only start screensaver"), 0 },
-	{ "securedialog", I18N_NOOP("Launch the secure dialog"), 0 },
-	{ "blank", I18N_NOOP("Only use the blank screensaver"), 0 },
-	{ "internal <pid>", I18N_NOOP("TDE internal command for background process loading"), 0 },
+	{ "forcelock", I18N_NOOP("Force session locking"), nullptr },
+	{ "dontlock", I18N_NOOP("Only start screensaver"), nullptr },
+	{ "securedialog", I18N_NOOP("Launch the secure dialog"), nullptr },
+	{ "blank", I18N_NOOP("Only use the blank screensaver"), nullptr },
+	{ "internal <pid>", I18N_NOOP("TDE internal command for background process loading"), nullptr },
 	TDECmdLineLastOption
 };
 
@@ -244,7 +244,7 @@ int main( int argc, char **argv )
 
 		// Block reception of all signals in this thread
 		sigfillset(&new_mask);
-		sigprocmask(SIG_BLOCK, &new_mask, NULL);
+		sigprocmask(SIG_BLOCK, &new_mask, nullptr);
 
 		signalled_forcelock = false;
 		signalled_dontlock = false;
@@ -260,11 +260,11 @@ int main( int argc, char **argv )
 		TQValueList<int> child_sockets;
 
 		if (TDEGlobalSettings::isMultiHead()) {
-			Display *dpy = XOpenDisplay(NULL);
+			Display *dpy = XOpenDisplay(nullptr);
 			if (!dpy) {
 				fprintf(stderr,
 					"%s: FATAL ERROR: couldn't open display '%s'\n",
-					argv[0], XDisplayName(NULL));
+					argv[0], XDisplayName(nullptr));
 				exit(1);
 			}
 
@@ -274,7 +274,7 @@ int main( int argc, char **argv )
 			TQCString display_name = XDisplayString(dpy);
 			XCloseDisplay(dpy);
 			kdDebug() << "screen " << number_of_screens << " " << kdesktop_screen_number << " " << display_name << " " << starting_screen << endl;
-			dpy = 0;
+			dpy = nullptr;
 
 			if ((pos = display_name.findRev('.')) != -1) {
 				display_name.remove(pos, 10);
@@ -384,7 +384,7 @@ int main( int argc, char **argv )
 		LockProcess lock_process;
 
 		// Unblock reception of all signals in this thread
-		sigprocmask(SIG_UNBLOCK, &new_mask, NULL);
+		sigprocmask(SIG_UNBLOCK, &new_mask, nullptr);
 
 		// Start loading core functions, such as the desktop wallpaper interface
 		app->processEvents();
@@ -400,31 +400,31 @@ int main( int argc, char **argv )
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGUSR1);
 			act.sa_flags = 0;
-			sigaction(SIGUSR1, &act, 0L);
+			sigaction(SIGUSR1, &act, nullptr);
 			// handle SIGUSR2
 			act.sa_handler= sigusr2_handler;
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGUSR2);
 			act.sa_flags = 0;
-			sigaction(SIGUSR2, &act, 0L);
+			sigaction(SIGUSR2, &act, nullptr);
 			// handle SIGWINCH (as custom user signal rather than its inherent meaning)
 			act.sa_handler= sigwinch_handler;
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGWINCH);
 			act.sa_flags = 0;
-			sigaction(SIGWINCH, &act, 0L);
+			sigaction(SIGWINCH, &act, nullptr);
 			// handle SIGTTIN (as custom user signal rather than its inherent meaning)
 			act.sa_handler= sigttin_handler;
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGTTIN);
 			act.sa_flags = 0;
-			sigaction(SIGTTIN, &act, 0L);
+			sigaction(SIGTTIN, &act, nullptr);
 			// handle SIGTTOU (as custom user signal rather than its inherent meaning)
 			act.sa_handler= sigttou_handler;
 			sigemptyset(&(act.sa_mask));
 			sigaddset(&(act.sa_mask), SIGTTOU);
 			act.sa_flags = 0;
-			sigaction(SIGTTOU, &act, 0L);
+			sigaction(SIGTTOU, &act, nullptr);
 
 			// initialize the signal masks
 			sigemptyset(&new_mask);
@@ -454,14 +454,14 @@ int main( int argc, char **argv )
 				if (!signalled_run) {
 					sigsuspend(&orig_mask);
 				}
-				sigprocmask(SIG_UNBLOCK, &new_mask, NULL);
+				sigprocmask(SIG_UNBLOCK, &new_mask, nullptr);
 
 				// Reenable reception of X11 events on the root window
 				XSelectInput( tqt_xdisplay(), tqt_xrootwin(), rootAttr.your_event_mask );
 			}
 
 			// Block reception of all signals in this thread
-			sigprocmask(SIG_BLOCK, &new_mask, NULL);
+			sigprocmask(SIG_BLOCK, &new_mask, nullptr);
 		}
 
 		// (re)load settings here so that they actually reflect reality

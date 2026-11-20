@@ -135,10 +135,10 @@ KDesktop::WheelDirection KDesktop::m_eWheelDirection = KDesktop::m_eDefaultWheel
 const char* KDesktop::m_wheelDirectionStrings[2] = { "Forward", "Reverse" };
 
 KDesktop::KDesktop( SaverEngine* saver, bool x_root_hack, bool wait_for_kded ) :
-    TQWidget( 0L, "desktop", (WFlags)(WResizeNoErase | ( x_root_hack ? (WStyle_Customize | WStyle_NoBorder) : 0)) ),
+    TQWidget( nullptr, "desktop", (WFlags)(WResizeNoErase | ( x_root_hack ? (WStyle_Customize | WStyle_NoBorder) : 0)) ),
     KDesktopIface(),
     // those two WStyle_ break kdesktop when the root-hack isn't used (no Dnd)
-   startup_id( NULL ), m_waitForKicker(0)
+   startup_id( nullptr ), m_waitForKicker(nullptr)
 {
   m_pSaver = saver;
 
@@ -146,8 +146,8 @@ KDesktop::KDesktop( SaverEngine* saver, bool x_root_hack, bool wait_for_kded ) :
   m_wmSupport = i.isSupported( NET::WM2ShowingDesktop );
 
   m_bWaitForKded = wait_for_kded;
-  m_miniCli = 0; // created on demand
-  keys = 0; // created later
+  m_miniCli = nullptr; // created on demand
+  keys = nullptr; // created later
   TDEGlobal::locale()->insertCatalogue("kdesktop");
   TDEGlobal::locale()->insertCatalogue("libkonq"); // needed for apps using libkonq
   TDEGlobal::locale()->insertCatalogue("libdmctl");
@@ -197,9 +197,9 @@ KDesktop::KDesktop( SaverEngine* saver, bool x_root_hack, bool wait_for_kded ) :
   connect(KSycoca::self(), TQ_SIGNAL(databaseChanged()),
           this, TQ_SLOT(slotDatabaseChanged()));
 
-  m_pIconView = 0;
-  m_pRootWidget = 0;
-  bgMgr = 0;
+  m_pIconView = nullptr;
+  m_pRootWidget = nullptr;
+  bgMgr = nullptr;
   initRoot();
 
   TQTimer::singleShot(0, this, TQ_SLOT( slotStart() ));
@@ -221,11 +221,11 @@ KDesktop::initRoot()
   {
      hide();
      delete bgMgr;
-     bgMgr = 0;
+     bgMgr = nullptr;
      if ( m_pIconView )
         m_pIconView->saveIconPositions();
      delete m_pIconView;
-     m_pIconView = 0;
+     m_pIconView = nullptr;
 
      { // trigger creation of QToolTipManager, it does XSelectInput() on the root window
      TQWidget w;
@@ -259,10 +259,10 @@ KDesktop::initRoot()
   else if (m_bDesktopEnabled && !m_pIconView)
   {
      delete bgMgr;
-     bgMgr = 0;
+     bgMgr = nullptr;
      delete m_pRootWidget;
-     m_pRootWidget = 0;
-     m_pIconView = new KDIconView( this, 0 );
+     m_pRootWidget = nullptr;
+     m_pIconView = new KDIconView( this, nullptr );
      connect( m_pIconView, TQ_SIGNAL( imageDropEvent( TQDropEvent * ) ),
               this, TQ_SLOT( handleImageDropEvent( TQDropEvent * ) ) );
      connect( m_pIconView, TQ_SIGNAL( colorDropEvent( TQDropEvent * ) ),
@@ -438,9 +438,9 @@ KDesktop::runAutoStart()
 KDesktop::~KDesktop()
 {
   delete m_miniCli;
-  m_miniCli = 0; // see #120382
+  m_miniCli = nullptr; // see #120382
   delete bgMgr;
-  bgMgr = 0;
+  bgMgr = nullptr;
   delete startup_id;
 }
 
@@ -461,11 +461,11 @@ void KDesktop::initConfig()
     if( !TDELaunchSettings::busyCursor() )
     {
         delete startup_id;
-        startup_id = NULL;
+        startup_id = nullptr;
     }
     else
     {
-        if( startup_id == NULL )
+        if( !startup_id )
             startup_id = new StartupId;
         startup_id->configure();
     }
@@ -754,7 +754,7 @@ void KDesktop::toggleShowDesktop()
 TDEActionCollection * KDesktop::actionCollection()
 {
     if (!m_pIconView)
-       return 0;
+       return nullptr;
     return m_pIconView->actionCollection();
 }
 
@@ -945,7 +945,7 @@ void KDesktop::handleColorDropEvent(TQDropEvent * e)
       case 2: bgMgr->setColor(c, false); break;
       default: return;
     }
-    bgMgr->setWallpaper(0,0);
+    bgMgr->setWallpaper(nullptr,0);
 }
 
 void KDesktop::handleImageDropEvent(TQDropEvent * e)
@@ -987,7 +987,7 @@ void KDesktop::handleImageDropEvent(TQDropEvent * e)
         src.setPath( tmpFile.name() );
         KURL dest( KDIconView::desktopURL() );
         dest.addPath( filename );
-        TDEIO::NetAccess::copy( src, dest, 0 );
+        TDEIO::NetAccess::copy( src, dest, nullptr );
         tmpFile.unlink();
     }
     else if (result == 2)
@@ -1117,7 +1117,7 @@ void KDesktop::setIconsEnabled( bool enable )
     KDesktopSettings::writeConfig();
     if (!enable) {
         delete m_pIconView;
-        m_pIconView = 0;
+        m_pIconView = nullptr;
     }
     configure();
 }

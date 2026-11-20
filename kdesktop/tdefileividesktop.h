@@ -57,7 +57,7 @@ class KFileIVIDesktop : public KFileIVI
      * @param shadow reference to the shadow object
      */
     KFileIVIDesktop(KonqIconViewWidget *iconview, KFileItem* fileitem, int
-		     size, KShadowEngine *shadow = 0L);
+		     size, KShadowEngine *shadow = nullptr);
 
     /**
      * Default destructor. Doesn't really do anything.

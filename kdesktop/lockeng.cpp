@@ -90,30 +90,30 @@ SaverEngine::SaverEngine()
 	  mNewVTAfterLockEngage(false),
 	  mValidCryptoCardInserted(false),
 	  mSwitchVTAfterLockEngage(-1),
-	  dBusLocal(0),
-	  dBusWatch(0),
-	  systemdSession(0)
+	  dBusLocal(nullptr),
+	  dBusWatch(nullptr),
+	  systemdSession(nullptr)
 {
 	// handle SIGUSR1
 	mSignalAction.sa_handler= sigusr1_handler;
 	sigemptyset(&(mSignalAction.sa_mask));
 	sigaddset(&(mSignalAction.sa_mask), SIGUSR1);
 	mSignalAction.sa_flags = 0;
-	sigaction(SIGUSR1, &mSignalAction, 0L);
+	sigaction(SIGUSR1, &mSignalAction, nullptr);
 
 	// handle SIGUSR2
 	mSignalAction.sa_handler= sigusr2_handler;
 	sigemptyset(&(mSignalAction.sa_mask));
 	sigaddset(&(mSignalAction.sa_mask), SIGUSR2);
 	mSignalAction.sa_flags = 0;
-	sigaction(SIGUSR2, &mSignalAction, 0L);
+	sigaction(SIGUSR2, &mSignalAction, nullptr);
 
 	// handle SIGTTIN (as custom user signal rather than its inherent meaning)
 	mSignalAction.sa_handler= sigttin_handler;
 	sigemptyset(&(mSignalAction.sa_mask));
 	sigaddset(&(mSignalAction.sa_mask), SIGTTIN);
 	mSignalAction.sa_flags = 0;
-	sigaction(SIGTTIN, &mSignalAction, 0L);
+	sigaction(SIGTTIN, &mSignalAction, nullptr);
 
 	// Save X screensaver parameters
 	XGetScreenSaver(tqt_xdisplay(), &mXTimeout, &mXInterval, &mXBlanking, &mXExposures);
@@ -145,7 +145,7 @@ SaverEngine::SaverEngine()
 	sigaddset(&sigBlockMask, SIGUSR2);
 	sigaddset(&sigBlockMask, SIGTTIN);
 	sigaddset(&sigBlockMask, SIGCHLD);
-	pthread_sigmask(SIG_BLOCK, &sigBlockMask, NULL);
+	pthread_sigmask(SIG_BLOCK, &sigBlockMask, nullptr);
 
 	// Start SAK and lock processes
 	TQTimer::singleShot(0, m_saverEngineEventHandler, TQ_SLOT(restartLockProcess()));
@@ -214,7 +214,7 @@ void SaverEngine::cryptographicCardInserted(TDECryptographicCardDevice* cdevice)
 	X509CertificatePtrList certList = cdevice->cardX509Certificates();
 	if (certList.count() > 0)
 	{
-		KSSLCertificate* card_cert = NULL;
+		KSSLCertificate* card_cert = nullptr;
 		card_cert = KSSLCertificate::fromX509(certList[0]);
 		TQStringList cert_subject_parts = TQStringList::split("/", card_cert->getSubject(), false);
 		for (TQStringList::Iterator it = cert_subject_parts.begin(); it != cert_subject_parts.end(); ++it)

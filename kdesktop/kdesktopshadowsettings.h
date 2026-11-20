@@ -63,7 +63,7 @@ class KDesktopShadowSettings : public KShadowSettings
      * Constructor
      * @param cfg the configuration file
      */
-    KDesktopShadowSettings(TDEConfig *cfg = NULL);
+    KDesktopShadowSettings(TDEConfig *cfg = nullptr);
     
     virtual ~KDesktopShadowSettings();
     

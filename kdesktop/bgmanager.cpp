@@ -77,7 +77,7 @@ KBackgroundManager::KBackgroundManager(TQWidget *desktop, KWinModule* twinModule
     m_bEnabled = true;
 
     m_pDesktop = desktop;
-    if (desktop == 0L)
+    if (!desktop)
         desktop = TDEApplication::desktop()->screen();
 
     m_Renderer.resize( 1 );
@@ -93,7 +93,7 @@ KBackgroundManager::KBackgroundManager(TQWidget *desktop, KWinModule* twinModule
     for (unsigned i=0; i<m_Renderer.size(); i++)
     {
 	m_Cache.insert(i, new KBackgroundCacheEntry);
-        m_Cache[i]->pixmap = 0L;
+        m_Cache[i]->pixmap = nullptr;
         m_Cache[i]->hash = 0;
         m_Cache[i]->exp_from = -1;
         m_Renderer.insert (i, new KVirtualBGRenderer(i,m_pConfig));
@@ -160,7 +160,7 @@ KBackgroundManager::~KBackgroundManager()
     unsigned long length, after;
     unsigned char* data_root;
     if( XGetWindowProperty( tqt_xdisplay(), tqt_xrootwin(), prop_root, 0L, 1L, False, AnyPropertyType,
-	&type, &format, &length, &after, &data_root) == Success && data_root != NULL )
+	&type, &format, &length, &after, &data_root) == Success && data_root )
     {
 	if (type == XA_PIXMAP)
 	    pm = *((Pixmap*)data_root);
@@ -334,7 +334,7 @@ void KBackgroundManager::slotChangeNumberOfDesktops(int num)
 	for (int i=oldsz; i<num; i++)
 	{
 	    m_Cache.insert(i, new KBackgroundCacheEntry);
-	    m_Cache[i]->pixmap = 0L;
+	    m_Cache[i]->pixmap = nullptr;
 	    m_Cache[i]->hash = 0;
 	    m_Cache[i]->exp_from = -1;
             m_Renderer.insert(i, new KVirtualBGRenderer(i,m_pConfig));
@@ -515,9 +515,9 @@ void KBackgroundManager::setPixmap(KPixmap *pm, int hash, int desk)
 
             Picture fill = XRenderCreateSolidFill (tqt_xdisplay(), &fillColor);
             Picture src = XRenderCreatePicture(tqt_xdisplay(), pm->handle(),
-                                               format, 0, NULL);
+                                               format, 0, nullptr);
             Picture dst = XRenderCreatePicture(tqt_xdisplay(), ep->handle(),
-                                               format, 0, NULL);
+                                               format, 0, nullptr);
 
             XRenderComposite (tqt_xdisplay(), PictOpSrc, src, fill, dst, 0, 0, 0,
                               0, 0, 0, pm->width(), pm->height());
@@ -749,7 +749,7 @@ void KBackgroundManager::removeCache(int desk)
 	m_pPixmapServer->remove(KRootPixmap::pixmapName(desk+1));
     else
         delete m_Cache[desk]->pixmap;
-    m_Cache[desk]->pixmap = 0L;
+    m_Cache[desk]->pixmap = nullptr;
     m_Cache[desk]->hash = 0;
     m_Cache[desk]->exp_from = -1;
     m_Cache[desk]->atime = 0;

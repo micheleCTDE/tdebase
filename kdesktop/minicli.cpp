@@ -77,7 +77,7 @@
 
 Minicli::Minicli( TQWidget *parent, const char *name)
         :KDialog( parent, name, false, (WFlags)WType_TopLevel ),
-         m_autoCheckedRunInTerm(false), m_pURLCompletion(NULL), m_pEXECompletion(NULL)
+         m_autoCheckedRunInTerm(false), m_pURLCompletion(nullptr), m_pEXECompletion(nullptr)
 {
   setPlainCaption( i18n("Run Command") );
   KWin::setIcons( winId(), DesktopIcon("system-run"), SmallIcon("system-run") );
@@ -116,7 +116,7 @@ Minicli::Minicli( TQWidget *parent, const char *name)
   // Create a timer object...
   m_parseTimer = new TQTimer(this);
 
-  m_FocusWidget = 0;
+  m_FocusWidget = nullptr;
 
   m_prevCached = false;
   m_iPriority = 50;
@@ -259,7 +259,7 @@ void Minicli::loadConfig()
 
   struct passwd *pw;
   setpwent();
-  for (int count=0; ((pw = getpwent()) != 0L) && (count < maxEntries); count++)
+  for (int count=0; ((pw = getpwent()) != nullptr) && (count < maxEntries); count++)
     users << TQString::fromLocal8Bit(pw->pw_name);
   endpwent();
 
@@ -364,7 +364,7 @@ void Minicli::reset()
   m_dlg->cbRealtime->setChecked( m_iScheduler == StubProcess::SchedRealtime );
   m_dlg->lePassword->erase();
 
-  m_FocusWidget = 0;
+  m_FocusWidget = nullptr;
   m_iconName = TQString::null;
   m_prevIconName = TQString::null;
 
@@ -448,7 +448,7 @@ int Minicli::runCommand()
     if (m_dlg->cbRunAsOther)
     {
       pw = getpwnam(m_dlg->leUsername->text().local8Bit());
-      if (pw == 0L)
+      if (!pw)
       {
           KMessageBox::sorry( this, i18n("<qt>The user <b>%1</b> "
           "does not exist on this system.</qt>").arg(m_dlg->leUsername->text()));
@@ -458,7 +458,7 @@ int Minicli::runCommand()
     else
     {
       pw = getpwuid(getuid());
-      if (pw == 0L)
+      if (!pw)
       {
           KMessageBox::error( this, i18n("You do not exist.\n"));
         return 1;
@@ -531,7 +531,7 @@ int Minicli::runCommand()
     sigset_t sset;
     sigemptyset(&sset);
     sigaddset(&sset, SIGCHLD);
-    sigprocmask(SIG_BLOCK, &sset, 0L);
+    sigprocmask(SIG_BLOCK, &sset, nullptr);
     proc.setTerminal(true);
     proc.setErase(true);
     _exit(proc.exec(m_dlg->lePassword->password().local8Bit()));

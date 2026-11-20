@@ -215,11 +215,11 @@ void KPersonalizer::slotCountryPageLanguageChanged()
 
 /** restart kpersonalizer */
 void KPersonalizer::slotRestart() {
-	delete countrypage; countrypage = 0;
-	delete ospage; ospage = 0;
-	delete eyecandy; eyecandy = 0;
-	delete stylepage; stylepage = 0;
-	delete refinepage; refinepage = 0;
+	delete countrypage; countrypage = nullptr;
+	delete ospage; ospage = nullptr;
+	delete eyecandy; eyecandy = nullptr;
+	delete stylepage; stylepage = nullptr;
+	delete refinepage; refinepage = nullptr;
 
 	if( !beforeSession() )
 		KRun::runCommand("kpersonalizer -r", "kpersonalizer", "kpersonalizer");

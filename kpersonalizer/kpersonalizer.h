@@ -40,7 +40,7 @@ class KPersonalizer : public KWizard {
 	TQ_OBJECT
 public:
 	/** construtor */
-	KPersonalizer(TQWidget* parent=0, const char *name=0);
+	KPersonalizer(TQWidget* parent=nullptr, const char *name=nullptr);
 	/** destructor */
 	~KPersonalizer();
 

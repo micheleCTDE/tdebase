@@ -94,7 +94,7 @@ bool scanDesktopFile( TQPtrList<AppLnkCache> &appCache, const TQString &templ,
   cache->destDir = destDir;
   cache->destName = destName;
   cache->templ = templ;
-  cache->item = 0;
+  cache->item = nullptr;
 
   appCache.append( cache );
 
@@ -107,7 +107,7 @@ void createDesktopFiles( TQPtrList<AppLnkCache> &appCache, int &added )
 {
   AppLnkCache* cache;
   for ( cache = appCache.first(); cache; cache = appCache.next() ) {
-    if ( cache->item == 0 || ( cache->item && cache->item->isOn() ) ) {
+    if ( !cache->item || ( cache->item && cache->item->isOn() ) ) {
       added++;
 
       TQString destDir = cache->destDir;

@@ -30,7 +30,7 @@ class TDEStylePage : public TDEStylePageDlg  {
 	TQ_OBJECT
 
 public:
-	TDEStylePage(TQWidget *parent=0, const char *name=0);
+	TDEStylePage(TQWidget *parent=nullptr, const char *name=nullptr);
 	~TDEStylePage();
 	void save(bool curSettings=true);
 	/** resets to KDE style as default */

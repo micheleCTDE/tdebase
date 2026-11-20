@@ -63,11 +63,11 @@
 
 TreeItem::TreeItem(TQListViewItem *parent, TQListViewItem *after, const TQString& menuId, bool __init)
     :TQListViewItem(parent, after), _hidden(false), _init(__init), _layoutDirty(false), _menuId(menuId),
-     m_folderInfo(0), m_entryInfo(0) {}
+     m_folderInfo(nullptr), m_entryInfo(nullptr) {}
 
 TreeItem::TreeItem(TQListView *parent, TQListViewItem *after, const TQString& menuId, bool __init)
     : TQListViewItem(parent, after), _hidden(false), _init(__init), _layoutDirty(false), _menuId(menuId),
-     m_folderInfo(0), m_entryInfo(0) {}
+     m_folderInfo(nullptr), m_entryInfo(nullptr) {}
 
 void TreeItem::setName(const TQString &name)
 {
@@ -134,7 +134,7 @@ void TreeItem::setup()
 
 static TQPixmap appIcon(const TQString &iconName)
 {
-    TQPixmap normal = TDEGlobal::iconLoader()->loadIcon(iconName, TDEIcon::Small, 0, TDEIcon::DefaultState, 0L, true);
+    TQPixmap normal = TDEGlobal::iconLoader()->loadIcon(iconName, TDEIcon::Small, 0, TDEIcon::DefaultState, nullptr, true);
     // make sure they are not larger than 20x20
     if (normal.width() > 20 || normal.height() > 20)
     {
@@ -147,8 +147,8 @@ static TQPixmap appIcon(const TQString &iconName)
 
 
 TreeView::TreeView( bool controlCenter, TDEActionCollection *ac, TQWidget *parent, const char *name )
-    : TDEListView(parent, name), m_ac(ac), m_rmb(0), m_clipboard(0),
-      m_clipboardFolderInfo(0), m_clipboardEntryInfo(0),
+    : TDEListView(parent, name), m_ac(ac), m_rmb(nullptr), m_clipboard(0),
+      m_clipboardFolderInfo(nullptr), m_clipboardEntryInfo(nullptr),
       m_controlCenter(controlCenter), m_layoutDirty(false)
 {
     setFrameStyle(TQFrame::WinPanel | TQFrame::Sunken);
@@ -312,7 +312,7 @@ void TreeView::fill()
 {
     TQApplication::setOverrideCursor(TQt::WaitCursor);
     clear();
-    fillBranch(m_rootFolder, 0);
+    fillBranch(m_rootFolder, nullptr);
     TQApplication::restoreOverrideCursor();
 }
 
@@ -354,7 +354,7 @@ TQString TreeView::findName(KDesktopFile *df, bool deleted)
 TreeItem *TreeView::createTreeItem(TreeItem *parent, TQListViewItem *after, MenuFolderInfo *folderInfo, bool _init)
 {
    TreeItem *item;
-   if (parent == 0)
+   if (!parent)
      item = new TreeItem(this, after, TQString::null, _init);
    else
      item = new TreeItem(parent, after, TQString::null, _init);
@@ -373,7 +373,7 @@ TreeItem *TreeView::createTreeItem(TreeItem *parent, TQListViewItem *after, Menu
    bool hidden = entryInfo->hidden;
 
    TreeItem* item;
-   if (parent == 0)
+   if (!parent)
      item = new TreeItem(this, after, entryInfo->menuId(), _init);
    else
      item = new TreeItem(parent, after, entryInfo->menuId(),_init);
@@ -406,7 +406,7 @@ TreeItem *TreeView::createTreeItem(TreeItem *parent, TQListViewItem *after, Menu
 TreeItem *TreeView::createTreeItem(TreeItem *parent, TQListViewItem *after, MenuSeparatorInfo *, bool _init)
 {
    TreeItem* item;
-   if (parent == 0)
+   if (!parent)
      item = new TreeItem(this, after, TQString::null, _init);
    else
      item = new TreeItem(parent, after, TQString::null,_init);
@@ -418,7 +418,7 @@ void TreeView::fillBranch(MenuFolderInfo *folderInfo, TreeItem *parent)
 {
     TQString relPath = parent ? parent->directory() : TQString::null;
     TQPtrListIterator<MenuInfo> it( folderInfo->initialLayout );
-    TreeItem *after = 0;
+    TreeItem *after = nullptr;
     for (MenuInfo *info; (info = it.current()); ++it)
     {
        MenuEntryInfo *entry = dynamic_cast<MenuEntryInfo*>(info);
@@ -469,7 +469,7 @@ void TreeView::selectMenu(const TQString &menu)
    if (!restMenu.endsWith("/"))
       restMenu += "/";
 
-   TreeItem *item = 0;
+   TreeItem *item = nullptr;
    do
    {
       int i = restMenu.find("/");
@@ -553,8 +553,8 @@ void TreeView::itemSelected(TQListViewItem *item)
 void TreeView::currentChanged(MenuFolderInfo *folderInfo)
 {
     TreeItem *item = (TreeItem*)selectedItem();
-    if (item == 0) return;
-    if (folderInfo == 0) return;
+    if (!item) return;
+    if (!folderInfo) return;
 
     item->setName(folderInfo->caption);
     item->setPixmap(0, appIcon(folderInfo->icon));
@@ -563,8 +563,8 @@ void TreeView::currentChanged(MenuFolderInfo *folderInfo)
 void TreeView::currentChanged(MenuEntryInfo *entryInfo)
 {
     TreeItem *item = (TreeItem*)selectedItem();
-    if (item == 0) return;
-    if (entryInfo == 0) return;
+    if (!item) return;
+    if (!entryInfo) return;
 
     TQString	name;
 	 
@@ -938,7 +938,7 @@ TQDragObject *TreeView::dragObject()
 {
     m_dragPath = TQString::null;
     TreeItem *item = (TreeItem*)selectedItem();
-    if(item == 0) return 0;
+    if(!item) return nullptr;
 
     KMultipleDrag *drag = new KMultipleDrag( this );
 
@@ -951,7 +951,7 @@ TQDragObject *TreeView::dragObject()
     else if (item->isEntry())
     {
        m_drag = MOVE_FILE;
-       m_dragInfo = 0;
+       m_dragInfo = nullptr;
        m_dragItem = item;
        TQString menuId = item->menuId();
        m_dragPath = item->entryInfo()->service->desktopEntryPath();
@@ -961,17 +961,17 @@ TQDragObject *TreeView::dragObject()
        {
           KURL url;
           url.setPath(m_dragPath);
-          drag->addDragObject( new KURLDrag(url, 0));
+          drag->addDragObject( new KURLDrag(url, nullptr));
        }
     }
     else
     {
        m_drag = COPY_SEPARATOR;
-       m_dragInfo = 0;
+       m_dragInfo = nullptr;
        m_dragItem = item;
     }
 
-    drag->addDragObject( new TQStoredDrag("application/x-kmenuedit-internal", 0));
+    drag->addDragObject( new TQStoredDrag("application/x-kmenuedit-internal", nullptr));
     if ( item->pixmap(0) )
         drag->setPixmap(*item->pixmap(0));
     return drag;
@@ -980,14 +980,14 @@ TQDragObject *TreeView::dragObject()
 void TreeView::slotRMBPressed(TQListViewItem*, const TQPoint& p)
 {
     TreeItem *item = (TreeItem*)selectedItem();
-    if(item == 0) return;
+    if(!item) return;
 
     if(m_rmb) m_rmb->exec(p);
 }
 
 void TreeView::newsubmenu()
 {
-   TreeItem *parentItem = 0;
+   TreeItem *parentItem = nullptr;
    TreeItem *item = (TreeItem*)selectedItem();
 
    bool ok;
@@ -1006,13 +1006,13 @@ void TreeView::newsubmenu()
 
    if(!item)
    {
-      parentItem = 0;
+      parentItem = nullptr;
       folder = TQString::null;
    }
    else if(item->isDirectory())
    {
       parentItem = item;
-      item = 0;
+      item = nullptr;
       folder = parentItem->directory();
    }
    else
@@ -1058,7 +1058,7 @@ void TreeView::newsubmenu()
 
 void TreeView::newitem()
 {
-   TreeItem *parentItem = 0;
+   TreeItem *parentItem = nullptr;
    TreeItem *item = (TreeItem*)selectedItem();
 
    bool ok;
@@ -1082,13 +1082,13 @@ void TreeView::newitem()
 
    if(!item)
    {
-      parentItem = 0;
+      parentItem = nullptr;
       folder = TQString::null;
    }
    else if(item->isDirectory())
    {
       parentItem = item;
-      item = 0;
+      item = nullptr;
       folder = parentItem->directory();
    }
    else
@@ -1125,17 +1125,17 @@ void TreeView::newitem()
 
 void TreeView::newsep()
 {
-   TreeItem *parentItem = 0;
+   TreeItem *parentItem = nullptr;
    TreeItem *item = (TreeItem*)selectedItem();
 
    if(!item)
    {
-      parentItem = 0;
+      parentItem = nullptr;
    }
    else if(item->isDirectory())
    {
       parentItem = item;
-      item = 0;
+      item = nullptr;
    }
    else
    {
@@ -1178,7 +1178,7 @@ void TreeView::copy( bool cutting )
     TreeItem *item = (TreeItem*)selectedItem();
 
     // nil selected? -> nil to copy
-    if (item == 0) return;
+    if (!item) return;
 
     if (cutting)
        setLayoutDirty((TreeItem*)item->parent());
@@ -1236,11 +1236,11 @@ void TreeView::copy( bool cutting )
 
 void TreeView::paste()
 {
-   TreeItem *parentItem = 0;
+   TreeItem *parentItem = nullptr;
    TreeItem *item = (TreeItem*)selectedItem();
 
    // nil selected? -> nil to paste to
-   if (item == 0) return;
+   if (!item) return;
 
    // is there content in the clipboard?
    if (!m_clipboard) return;
@@ -1251,7 +1251,7 @@ void TreeView::paste()
    if(item->isDirectory())
    {
       parentItem = item;
-      item = 0;
+      item = nullptr;
       folder = parentItem->directory();
    }
    else
@@ -1369,7 +1369,7 @@ void TreeView::del()
     TreeItem *item = (TreeItem*)selectedItem();
 
     // nil selected? -> nil to delete
-    if (item == 0) return;
+    if (!item) return;
 
     del(item, true);
 
@@ -1457,11 +1457,11 @@ void TreeView::del(TreeItem *item, bool deleteInfo)
 void TreeView::cleanupClipboard() {
     if (m_clipboard == MOVE_FOLDER)
        delete m_clipboardFolderInfo;
-    m_clipboardFolderInfo = 0;
+    m_clipboardFolderInfo = nullptr;
 
     if (m_clipboard == MOVE_FILE)
        delete m_clipboardEntryInfo;
-    m_clipboardEntryInfo = 0;
+    m_clipboardEntryInfo = nullptr;
 
     m_clipboard = 0;
 }

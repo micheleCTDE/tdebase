@@ -22,7 +22,7 @@
 #include "widgets.h"
 
 ProgressDialog::ProgressDialog(TQWidget* parent, const TQString& caption, const TQString& text, int totalSteps)
-    : DCOPObject( "ProgressDialog" ), KProgressDialog(parent, 0, caption, text, false)
+    : DCOPObject( "ProgressDialog" ), KProgressDialog(parent, nullptr, caption, text, false)
 {
     setAutoClose( false );
     setTotalSteps( totalSteps );

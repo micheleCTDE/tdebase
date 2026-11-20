@@ -53,7 +53,7 @@ KSysInfo::~KSysInfo() {
  */
 
 void KSysInfo::initXInfo() {
-	Display *dpy = XOpenDisplay(0);
+	Display *dpy = XOpenDisplay(nullptr);
 	// vendor
 	m_xvendor = !dpy ? TQString::null : (TQString)ServerVendor(dpy);
 	// XFree-Inc?
@@ -206,7 +206,7 @@ TQFont KSysInfo::getFixedWidthFont(){
 			s1=s1.stripWhiteSpace();
 			s2=s2.stripWhiteSpace();
 			if(s1.contains("MHz")){
-				float fspeed = s2.toFloat(0);
+				float fspeed = s2.toFloat(nullptr);
 				fspeed = floor(fspeed);
 				m_cpu_speed = (int)fspeed;
 			}
@@ -240,19 +240,19 @@ TQFont KSysInfo::getFixedWidthFont(){
 		/* cpu_info:0:cpu_info0:current_clock_Hz */
 
 		kctl = kstat_open();
-		if (kctl == NULL)
+		if (!kctl)
 			return;
 		if (kstat_chain_update(kctl) != 0)
 			goto out;
 		ksp = kstat_lookup(kctl, "cpu_info", 0, "cpu_info0");
-		if (ksp == NULL)
+		if (!ksp)
 			goto out;
-		if (kstat_read(kctl, ksp, NULL) == -1 )
+		if (kstat_read(kctl, ksp, nullptr) == -1 )
 			goto out;
 
 		kdata = (kstat_named_t *)kstat_data_lookup(ksp,
 			"clock_Hz");
-		if (kdata != NULL)
+		if (kdata)
 			m_cpu_speed = kdata->value.ui64;
 		out:
 		kstat_close(kctl);

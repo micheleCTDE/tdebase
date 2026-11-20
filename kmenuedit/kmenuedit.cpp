@@ -38,7 +38,7 @@
 #include "kmenuedit.moc"
 
 KMenuEdit::KMenuEdit (bool controlCenter, TQWidget *, const char *name)
-  : TDEMainWindow (0, name), m_tree(0), m_basicTab(0), m_splitter(0), m_controlCenter(controlCenter)
+  : TDEMainWindow (nullptr, name), m_tree(nullptr), m_basicTab(nullptr), m_splitter(nullptr), m_controlCenter(controlCenter)
 {
 #if 0
     m_showHidden = config->readBoolEntry("ShowHidden");
@@ -69,13 +69,13 @@ void KMenuEdit::setupActions()
 
     (void)new TDEAction(i18n("Save && Quit"), "filesave_and_close", 0, this, TQ_SLOT( slotSave_and_close()), actionCollection(), "file_save_and_quit");
 
-    m_actionDelete = 0;
+    m_actionDelete = nullptr;
 
     KStdAction::save(this, TQ_SLOT( slotSave() ), actionCollection());
     KStdAction::quit(this, TQ_SLOT( close() ), actionCollection());
-    KStdAction::cut(0, 0, actionCollection());
-    KStdAction::copy(0, 0, actionCollection());
-    KStdAction::paste(0, 0, actionCollection());
+    KStdAction::cut(nullptr, nullptr, actionCollection());
+    KStdAction::copy(nullptr, nullptr, actionCollection());
+    KStdAction::paste(nullptr, nullptr, actionCollection());
 }
 
 void KMenuEdit::setupView()

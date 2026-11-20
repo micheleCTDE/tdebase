@@ -33,7 +33,7 @@ class KMenuEdit : public TDEMainWindow
     TQ_OBJECT
 
 public:
-    KMenuEdit( bool controlCenter, TQWidget *parent=0, const char *name=0 );
+    KMenuEdit( bool controlCenter, TQWidget *parent=nullptr, const char *name=nullptr );
     ~KMenuEdit();
 
     void selectMenu(const TQString &menu) { m_tree->selectMenu(menu); }

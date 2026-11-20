@@ -90,10 +90,10 @@ class TreeView : public TDEListView
     friend class TreeItem;
     TQ_OBJECT
 public:
-    TreeView(bool controlCenter, TDEActionCollection *ac, TQWidget *parent=0, const char *name=0);
+    TreeView(bool controlCenter, TDEActionCollection *ac, TQWidget *parent=nullptr, const char *name=nullptr);
     ~TreeView();
 
-    void readMenuFolderInfo(MenuFolderInfo *folderInfo=0, KServiceGroup::Ptr folder=0, const TQString &prefix=TQString::null);
+    void readMenuFolderInfo(MenuFolderInfo *folderInfo=nullptr, KServiceGroup::Ptr folder=nullptr, const TQString &prefix=TQString::null);
     void setViewMode(bool showHidden);
     bool save();
 

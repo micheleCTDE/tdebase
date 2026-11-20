@@ -27,7 +27,7 @@
 class KRefinePage : public KRefinePageDlg  {
    TQ_OBJECT
 public: 
-	KRefinePage(TQWidget *parent=0, const char *name=0);
+	KRefinePage(TQWidget *parent=nullptr, const char *name=nullptr);
 	~KRefinePage();
 public slots: // Public slots
   /** starts kcontrol via krun when the user presses the

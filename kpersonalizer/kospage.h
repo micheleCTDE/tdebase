@@ -28,7 +28,7 @@
 class KOSPage : public KOSPageDlg  {
 	TQ_OBJECT
 public:
-	KOSPage(TQWidget *parent=0, const char *name=0);
+	KOSPage(TQWidget *parent=nullptr, const char *name=nullptr);
 	~KOSPage();
 	void save(bool currSettings=true);
 	void saveCheckState(bool currSettings);

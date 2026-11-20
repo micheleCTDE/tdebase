@@ -237,10 +237,10 @@ TQString whatstr;
 
      TDEAboutData *about =
      new TDEAboutData(I18N_NOOP("kcmcrypto"), I18N_NOOP("TDE Crypto Control Module"),
-                    0, 0, TDEAboutData::License_GPL,
+                    nullptr, nullptr, TDEAboutData::License_GPL,
                     I18N_NOOP("(c) 2000 - 2001 George Staikos"));
-     about->addAuthor("George Staikos", 0, "staikos@kde.org");
-     about->addAuthor("Carsten Pfeiffer", 0, "pfeiffer@kde.org");
+     about->addAuthor("George Staikos", nullptr, "staikos@kde.org");
+     about->addAuthor("Carsten Pfeiffer", nullptr, "pfeiffer@kde.org");
      setAboutData( about );
 
   ///////////////////////////////////////////////////////////////////////////
@@ -1132,7 +1132,7 @@ void KCryptoConfig::save()
                                        " cipher, SSLv3 will not work."),
                                    i18n("SSLv3 Ciphers"));
   // SSL Policies code
-  for (OtherCertItem *x = otherCertDelList.first(); x != 0; x = otherCertDelList.next()) {
+  for (OtherCertItem *x = otherCertDelList.first(); x; x = otherCertDelList.next()) {
      KSSLX509Map cert(x->configName());
      TQString thisCN = cert.getValue("CN");
      _cc.removeByCN(thisCN);
@@ -1150,7 +1150,7 @@ void KCryptoConfig::save()
   }
 
   // SSL Personal certificates code
-  for (YourCertItem *x = yourCertDelList.first(); x != 0; x = yourCertDelList.next()) {
+  for (YourCertItem *x = yourCertDelList.first(); x; x = yourCertDelList.next()) {
      pcerts->deleteGroup(x->configName());
      yourCertDelList.remove(x);
   }
@@ -1167,7 +1167,7 @@ void KCryptoConfig::save()
   bool doGen = false;
 
   // CA certificates code
-  for (CAItem *x = caDelList.first(); x != 0; x = caDelList.next()) {
+  for (CAItem *x = caDelList.first(); x; x = caDelList.next()) {
      _signers->remove(x->configName());
      caDelList.remove(x);
      doGen = true;
@@ -1209,7 +1209,7 @@ void KCryptoConfig::save()
      config->writeEntry("DefaultCert", TQString());
   else config->writeEntry("DefaultCert", defCertBox->currentText());
 
-  for (HostAuthItem *x = authDelList.first(); x != 0; x = authDelList.next()) {
+  for (HostAuthItem *x = authDelList.first(); x; x = authDelList.next()) {
      authcfg->deleteGroup(x->configName());
      authDelList.remove(x);
   }
@@ -1619,7 +1619,7 @@ void KCryptoConfig::slotYourImport() {
       return;
 
 #ifdef HAVE_SSL
-KSSLPKCS12 *cert = NULL;
+KSSLPKCS12 *cert = nullptr;
 TQString pass;
 
 TryImportPassAgain:
@@ -1805,11 +1805,11 @@ void KCryptoConfig::slotYourCertSelect() {
 YourCertItem *x = static_cast<YourCertItem *>(yourSSLBox->selectedItem());
 TQString iss;
 
-   yourSSLExport->setEnabled(x != NULL);
-   yourSSLPass->setEnabled(x != NULL);
+   yourSSLExport->setEnabled(x != nullptr);
+   yourSSLPass->setEnabled(x != nullptr);
    yourSSLUnlock->setEnabled(false);
-   yourSSLVerify->setEnabled(x != NULL);
-   yourSSLRemove->setEnabled(x != NULL);
+   yourSSLVerify->setEnabled(x != nullptr);
+   yourSSLRemove->setEnabled(x != nullptr);
 
    if (x) {
       KSSLPKCS12 *pkcs = KSSLPKCS12::fromString(x->getPKCS(), x->getPass());
@@ -1838,7 +1838,7 @@ TQString iss;
          yHash->setText(cert->getMD5DigestText());
          delete pkcs;
       } else {
-         yourSSLUnlock->setEnabled(x != NULL);
+         yourSSLUnlock->setEnabled(x != nullptr);
          yHash->clear();
       }
    } else {
@@ -1948,7 +1948,7 @@ void KCryptoConfig::slotCAImport() {
 						   	   i18n("SSL"));
 					 delete x;
 					 delete y;
-					 x = NULL;
+					 x = nullptr;
 					 break;
 			            }
 				    delete y;
@@ -1977,7 +1977,7 @@ void KCryptoConfig::slotCAImport() {
 		qf.readLine(certtext, qf.size());
 
 		if (certStore) { KOSSL::self()->OPENSSL_sk_free(certStore);
-				certStore = NULL; }
+				certStore = nullptr; }
 
 		if (certtext.contains("-----BEGIN CERTIFICATE-----")) {
 			qf.reset();
@@ -2387,7 +2387,7 @@ STACK_OF(SSL_CIPHER)* sk;
 #if OPENSSL_VERSION_NUMBER < 0x10100000L && !defined(OPENSSL_NO_SSL2)
   meth = KOSSL::self()->SSLv2_client_method();
   ctx = KOSSL::self()->SSL_CTX_new(meth);
-  if (ctx == NULL) return false;
+  if (!ctx) return false;
 
   ssl = KOSSL::self()->SSL_new(ctx);
   if (!ssl) return false;
@@ -2417,7 +2417,7 @@ STACK_OF(SSL_CIPHER)* sk;
   // We repeat for SSLv3
   meth = KOSSL::self()->SSLv3_client_method();
   ctx = KOSSL::self()->SSL_CTX_new(meth);
-  if (ctx == NULL) return false;
+  if (!ctx) return false;
 
   ssl = KOSSL::self()->SSL_new(ctx);
   if (!ssl) return false;

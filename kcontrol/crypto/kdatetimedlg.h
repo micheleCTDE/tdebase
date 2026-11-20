@@ -36,7 +36,7 @@ class KDateTimeDlg : public KDialog
 {
   TQ_OBJECT
 public:
-  KDateTimeDlg(TQWidget *parent = 0L, const char *name = 0L);
+  KDateTimeDlg(TQWidget *parent = nullptr, const char *name = nullptr);
   virtual ~KDateTimeDlg();
 
   virtual TQTime     getTime();

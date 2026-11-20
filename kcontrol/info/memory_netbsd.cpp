@@ -46,7 +46,7 @@ void KMemoryWidget::update()
   mib[1] = HW_PHYSMEM;
 #endif
   len = sizeof(memory);
-  if( sysctl(mib,2,&memory,&len,NULL,0)< 0 )
+  if( sysctl(mib,2,&memory,&len,nullptr,0)< 0 )
     Memory_Info[TOTAL_MEM]    = NO_MEMORY_INFO;
   else
     Memory_Info[TOTAL_MEM]    = memory;
@@ -59,7 +59,7 @@ void KMemoryWidget::update()
   mib[1] = VM_UVMEXP;
 #endif
   len = sizeof(uvmexp);
-  if ( sysctl(mib, 2, &uvmexp, &len, NULL, 0) < 0 ) {
+  if ( sysctl(mib, 2, &uvmexp, &len, nullptr, 0) < 0 ) {
     Memory_Info[FREE_MEM]     = NO_MEMORY_INFO;
     Memory_Info[ACTIVE_MEM]   = NO_MEMORY_INFO;
     Memory_Info[INACTIVE_MEM] = NO_MEMORY_INFO;

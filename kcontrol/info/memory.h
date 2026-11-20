@@ -31,7 +31,7 @@ class KMemoryWidget:public TDECModule {
   TQ_OBJECT 
 	  
   public:
-    KMemoryWidget(TQWidget * parent, const char *name = 0);
+    KMemoryWidget(TQWidget * parent, const char *name = nullptr);
     ~KMemoryWidget();
 
     TQString quickHelp() const;

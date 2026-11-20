@@ -254,7 +254,7 @@ void SensorDisplayWidget::updateDisplay() {
 }
 
 DevicePropertiesDialog::DevicePropertiesDialog(TDEGenericDevice* device, TQWidget *parent)
-	: KDialogBase(Plain, TQString::null, Ok|Cancel, Ok, parent, 0L, true, true)
+	: KDialogBase(Plain, TQString::null, Ok|Cancel, Ok, parent, nullptr, true, true)
 {
 	m_device = device;
 	enableButtonOK( false );
@@ -1047,12 +1047,12 @@ void DevicePropertiesDialog::cryptLUKSAddKey() {
 
 		TQListViewItem* lvi = base->cryptLUKSKeySlotList->selectedItem();
 		if (lvi) {
-			TDECryptographicCardDevice* cdevice = NULL;
+			TDECryptographicCardDevice* cdevice = nullptr;
 			unsigned int key_slot = lvi->text(0).toUInt();
 			bool allow_card = false;
 			bool use_card = false;
 			bool luks_card_key_modified = false;
-			KSSLCertificate* card_cert = NULL;
+			KSSLCertificate* card_cert = nullptr;
 			X509* card_cert_x509;
 			TQString disk_uuid = sdevice->diskUUID();
 			TDEGenericDevice *hwdevice;
@@ -1142,7 +1142,7 @@ void DevicePropertiesDialog::cryptLUKSAddKey() {
 							TQFileInfoListIterator it(*luksKeyDirList);
 							TQFileInfo *luksKeyFileInfo;
 							TQString errstr;
-							while ((luksKeyFileInfo = it.current()) != 0) {
+							while ((luksKeyFileInfo = it.current()) != nullptr) {
 								if (luksKeyFileInfo->fileName().startsWith(disk_uuid) && luksKeyFileInfo->fileName().contains("_slot")) {
 									// Found candidate, try decryption
 									TQFile luksKeyFile(luksKeyFileInfo->absFilePath());
@@ -1260,7 +1260,7 @@ void DevicePropertiesDialog::cryptLUKSDelKey() {
 					TQFileInfoListIterator it(*luksKeyDirList);
 					TQFileInfo *luksKeyFileInfo;
 					TQString errstr;
-					while ((luksKeyFileInfo = it.current()) != 0) {
+					while ((luksKeyFileInfo = it.current()) != nullptr) {
 						if (luksKeyFileInfo->fileName().startsWith(disk_uuid) && luksKeyFileInfo->fileName().contains("_slot")) {
 							// Parse the file name and find the matching key slot
 							int current_card_keyslot = -1;

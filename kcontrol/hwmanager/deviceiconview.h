@@ -58,7 +58,7 @@ class DeviceIconView : public TDEListView
 	TQ_OBJECT
 
 public:
-	DeviceIconView(TQWidget * parent = 0, const char * name = 0);
+	DeviceIconView(TQWidget * parent = nullptr, const char * name = nullptr);
 	TDEIcon::StdSizes iconSize();
 
 signals:

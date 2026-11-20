@@ -34,7 +34,7 @@ class Tzone : public TQVGroupBox
   TQ_OBJECT
 
 public:
-  Tzone( TQWidget *parent=0, const char* name=0 );
+  Tzone( TQWidget *parent=nullptr, const char* name=nullptr );
 
   void	save();
   void  load();

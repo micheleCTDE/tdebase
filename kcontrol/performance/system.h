@@ -31,7 +31,7 @@ class SystemWidget
     {
     TQ_OBJECT
     public:
-        SystemWidget( TQWidget* parent_P = NULL );
+        SystemWidget( TQWidget* parent_P = nullptr );
         void load( bool useDefaults );
         void save();
         void defaults();

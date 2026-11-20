@@ -80,7 +80,7 @@ static int ReadPipe(TQString FileName, TQStringList &list)
 {
     FILE *pipe;
 
-    if ((pipe = popen(FileName.ascii(), "r")) == NULL) {
+    if (!(pipe = popen(FileName.ascii(), "r"))) {
 	pclose(pipe);
 	return 0;
     }
@@ -195,7 +195,7 @@ print_extension_list(const char *ext, TQListViewItem *l1)
    if (!ext || !ext[0])
       return;
    TQString qext = TQString::fromLatin1(ext);
-   TQListViewItem *l2 = NULL;
+   TQListViewItem *l2 = nullptr;
 
    i = j = 0;
    while (1) {
@@ -252,9 +252,9 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
 	const char *ext;
    };
 
-   TQListViewItem *l2 = NULL, *l3 = NULL;
+   TQListViewItem *l2 = nullptr, *l3 = nullptr;
 #if defined(PFNGLGETPROGRAMIVARBPROC)
-   PFNGLGETPROGRAMIVARBPROC kcm_glGetProgramivARB = NULL;
+   PFNGLGETPROGRAMIVARBPROC kcm_glGetProgramivARB = nullptr;
 #endif
 
    #define KCMGL_FLOAT 128
@@ -279,7 +279,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
 #ifdef GL_MAX_PALETTE_MATRICES_ARB
       { 1, GL_MAX_PALETTE_MATRICES_ARB, i18n("Max. vertex blend matrix palette size") },
 #endif
-      {0,0,0}
+      {0,0,nullptr}
      };
 
    const struct token_name texture_limits[] = {
@@ -301,7 +301,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
 #ifdef GL_NUM_COMPRESSED_TEXTURE_FORMATS_ARB
       { 1, GL_NUM_COMPRESSED_TEXTURE_FORMATS_ARB, i18n("Num. of compressed texture formats") },
 #endif
-      {0,0,0}
+      {0,0,nullptr}
      };
 
    const struct token_name float_limits[] = {
@@ -311,7 +311,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
       { 2 | KCMGL_FLOAT, GL_ALIASED_LINE_WIDTH_RANGE, 	"ALIASED_LINE_WIDTH_RANGE" },
       { 2 | KCMGL_FLOAT, GL_SMOOTH_LINE_WIDTH_RANGE, 	"SMOOTH_LINE_WIDTH_RANGE" },
       { 1 | KCMGL_FLOAT, GL_SMOOTH_LINE_WIDTH_GRANULARITY,"SMOOTH_LINE_WIDTH_GRANULARITY"},
-      {0,0,0}
+      {0,0,nullptr}
      };
 
    const struct token_name stack_depth[] = {
@@ -325,7 +325,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
 #ifdef GL_MAX_MATRIX_PALETTE_STACK_DEPTH_ARB
       { 1, GL_MAX_MATRIX_PALETTE_STACK_DEPTH_ARB,"MAX_MATRIX_PALETTE_STACK_DEPTH"},
 #endif
-      {0,0,0}
+      {0,0,nullptr}
    };
 
 #ifdef GL_ARB_fragment_program
@@ -350,7 +350,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
     { 1 | KCMGL_PROG, GL_MAX_PROGRAM_NATIVE_TEMPORARIES_ARB, "MAX_PROGRAM_NATIVE_TEMPORARIES" },
     { 1 | KCMGL_PROG, GL_MAX_PROGRAM_NATIVE_PARAMETERS_ARB, "MAX_PROGRAM_NATIVE_PARAMETERS" },
     { 1 | KCMGL_PROG, GL_MAX_PROGRAM_NATIVE_ATTRIBS_ARB, "MAX_PROGRAM_NATIVE_ATTRIBS" },
-    {0,0,0}
+    {0,0,nullptr}
    };
 #endif
 
@@ -371,7 +371,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
 { 1 | KCMGL_PROG, GL_MAX_PROGRAM_NATIVE_PARAMETERS_ARB,"MAX_PROGRAM_NATIVE_PARAMETERS"},
 { 1 | KCMGL_PROG, GL_MAX_PROGRAM_NATIVE_ATTRIBS_ARB,"MAX_PROGRAM_NATIVE_ATTRIBS"},
 { 1 | KCMGL_PROG, GL_MAX_PROGRAM_NATIVE_ADDRESS_REGISTERS_ARB ,"MAX_PROGRAM_NATIVE_ADDRESS_REGISTERS"},
-{0,0,0}
+{0,0,nullptr}
 };
 #endif
 
@@ -384,7 +384,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
     { 1, GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS_ARB,"MAX_VERTEX_TEXTURE_IMAGE_UNITS"},
     { 1, GL_MAX_TEXTURE_IMAGE_UNITS_ARB,"MAX_TEXTURE_IMAGE_UNITS"},
     { 1, GL_MAX_TEXTURE_COORDS_ARB,"MAX_TEXTURE_COORDS"},
-    {0,0,0}
+    {0,0,nullptr}
    };
 #endif
 
@@ -393,7 +393,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
     { 1, GL_MAX_FRAGMENT_UNIFORM_COMPONENTS_ARB,"MAX_FRAGMENT_UNIFORM_COMPONENTS"},
     { 1, GL_MAX_TEXTURE_IMAGE_UNITS_ARB,"MAX_TEXTURE_IMAGE_UNITS"},
     { 1, GL_MAX_TEXTURE_COORDS_ARB,"MAX_TEXTURE_COORDS"},
-    {0,0,0}
+    {0,0,nullptr}
    };
 #endif
 
@@ -401,16 +401,16 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
       { 2, GL_MAX_VIEWPORT_DIMS, 	i18n("Max. viewport dimensions") },
       { 1, GL_SUBPIXEL_BITS, 		i18n("Subpixel bits") },
       { 1, GL_AUX_BUFFERS, 		i18n("Aux. buffers")},
-      {0,0,0}
+      {0,0,nullptr}
     };
 
    const struct token_group groups[] =
    {
-    {KCMGL_SIZE(frame_buffer_props), 0, frame_buffer_props, i18n("Frame buffer properties"), NULL},
-    {KCMGL_SIZE(various_limits), 0, texture_limits, i18n("Texturing"), NULL},
-    {KCMGL_SIZE(various_limits), 0, various_limits, i18n("Various limits"), NULL},
-    {KCMGL_SIZE(float_limits), 0, float_limits, i18n("Points and lines"), NULL},
-    {KCMGL_SIZE(stack_depth), 0, stack_depth, i18n("Stack depth limits"), NULL},
+    {KCMGL_SIZE(frame_buffer_props), 0, frame_buffer_props, i18n("Frame buffer properties"), nullptr},
+    {KCMGL_SIZE(various_limits), 0, texture_limits, i18n("Texturing"), nullptr},
+    {KCMGL_SIZE(various_limits), 0, various_limits, i18n("Various limits"), nullptr},
+    {KCMGL_SIZE(float_limits), 0, float_limits, i18n("Points and lines"), nullptr},
+    {KCMGL_SIZE(stack_depth), 0, stack_depth, i18n("Stack depth limits"), nullptr},
 #ifdef GL_ARB_vertex_program
     {KCMGL_SIZE(arb_vp), GL_VERTEX_PROGRAM_ARB, arb_vp, "ARB_vertex_program", "GL_ARB_vertex_program"},
 #endif
@@ -435,7 +435,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
 
 	if (l2) l2 = new TQListViewItem(l1, l2, groups[i].descr);
    	   else l2 = new TQListViewItem(l1, groups[i].descr);
-	l3 = NULL;
+	l3 = nullptr;
    	const struct token_name *cur_token;
 	for (cur_token = groups[i].group; cur_token->type; cur_token++) {
 
@@ -471,7 +471,7 @@ print_limits(TQListViewItem *l1, const char * glExtensions, bool GetProcAddress)
 
 static TQListViewItem *print_screen_info(TQListViewItem *l1, TQListViewItem *after)
 {
-   	TQListViewItem *l2 = NULL, *l3 = NULL;
+	TQListViewItem *l2 = nullptr, *l3 = nullptr;
 
    	if (after) l1= new TQListViewItem(l1,after,IsDirect ? i18n("Direct Rendering") : i18n("Indirect Rendering"));
          	else l1= new TQListViewItem(l1,IsDirect ? i18n("Direct Rendering") : i18n("Indirect Rendering"));
@@ -502,9 +502,9 @@ static TQListViewItem *print_screen_info(TQListViewItem *l1, TQListViewItem *aft
     	print_extension_list(gli.glExtensions,l3);
 
     	l3 = new TQListViewItem(l2, l3, i18n("Implementation specific"));
-    	print_limits(l3, gli.glExtensions, strstr(gli.clientExtensions, "GLX_ARB_get_proc_address") != NULL);
+    	print_limits(l3, gli.glExtensions, strstr(gli.clientExtensions, "GLX_ARB_get_proc_address") != nullptr);
 
-        return l1;
+    	return l1;
 }
 
 void print_glx_glu(TQListViewItem *l1, TQListViewItem *l2)
@@ -578,7 +578,7 @@ static TQListViewItem *get_gl_info(Display *dpy, int scrnum, Bool allowDirect,TQ
    			0, visinfo->depth, InputOutput,
 		       visinfo->visual, mask, &attr);
 
-   ctx = glXCreateContext( dpy, visinfo, NULL, allowDirect );
+   ctx = glXCreateContext( dpy, visinfo, nullptr, allowDirect );
    if (!ctx) {
 		kdDebug() << "Error: glXCreateContext failed\n";
       XDestroyWindow(dpy, win);
@@ -597,7 +597,7 @@ static TQListViewItem *get_gl_info(Display *dpy, int scrnum, Bool allowDirect,TQ
       gli.glRenderer = (const char *) glGetString(GL_RENDERER);
       gli.glVersion = (const char *) glGetString(GL_VERSION);
       gli.glExtensions = (const char *) glGetString(GL_EXTENSIONS);
-      gli.displayName = NULL;
+      gli.displayName = nullptr;
 #ifdef KCMGL_DO_GLU
       gli.gluVersion = (const char *) gluGetString(GLU_VERSION);
       gli.gluExtensions = (const char *) gluGetString(GLU_EXTENSIONS);
@@ -619,9 +619,9 @@ static TQListViewItem *get_gl_info(Display *dpy, int scrnum, Bool allowDirect,TQ
 
 static bool GetInfo_OpenGL_Generic( TQListView *lBox )
 {
-   TQListViewItem *l1, *l2 = NULL;
+   TQListViewItem *l1, *l2 = nullptr;
+   char *displayName = nullptr;
 
-   char *displayName = NULL;
    Display *dpy;
    int numScreens, scrnum;
 
@@ -656,7 +656,7 @@ static bool GetInfo_OpenGL_Generic( TQListView *lBox )
     if (l2)
 	print_glx_glu(l1, l2);
     else
-	KMessageBox::error(0, i18n("Could not initialize OpenGL"));
+	KMessageBox::error(nullptr, i18n("Could not initialize OpenGL"));
 
     XCloseDisplay(dpy);
     return true;

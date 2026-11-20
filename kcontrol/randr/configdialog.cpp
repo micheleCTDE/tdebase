@@ -38,12 +38,12 @@ ConfigDialog::ConfigDialog(TDEGlobalAccel *accel,
                             bool isApplet )
     : KDialogBase( Tabbed, i18n("Configure"),
                     Ok | Cancel | Help,
-                    Ok, 0L, "config dialog" )
+                    Ok, nullptr, "config dialog" )
 {
     if ( isApplet )
         setHelp( TQString::null, "tderandrtray" );
 
-    TQFrame *w = 0L; // the parent for the widgets
+    TQFrame *w = nullptr; // the parent for the widgets
 
     w = addVBoxPage( i18n("Global &Shortcuts") );
     keysWidget = new KKeyChooser( accel, w );
@@ -58,7 +58,7 @@ ConfigDialog::~ConfigDialog()
 void ConfigDialog::show()
 {
     if ( !isVisible() ) {
-	TWinModule module(0, TWinModule::INFO_DESKTOP);
+	TWinModule module(nullptr, TWinModule::INFO_DESKTOP);
 	TQSize s1 = sizeHint();
 	TQSize s2 = module.workArea().size();
 	int w = s1.width();

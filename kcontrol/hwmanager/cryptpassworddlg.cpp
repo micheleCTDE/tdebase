@@ -51,7 +51,7 @@
 #include "cryptpassworddlg.h"
 
 CryptPasswordDialog::CryptPasswordDialog(TQWidget *parent, TQString passwordPrompt, TQString caption, bool allow_card, KSSLCertificate* card_cert, bool* use_card)
-	: KDialogBase(Plain, ((caption == "")?i18n("Enter Password"):caption), Ok|Cancel, Ok, parent, 0L, true, true),
+	: KDialogBase(Plain, ((caption == "")?i18n("Enter Password"):caption), Ok|Cancel, Ok, parent, nullptr, true, true),
 	m_useCard(use_card)
 {
 	m_base = new CryptPasswordDialogBase(plainPage());

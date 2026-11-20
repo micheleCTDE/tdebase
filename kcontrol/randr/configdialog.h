@@ -60,7 +60,7 @@ class ListView : public TDEListView
 public:
     ListView( ConfigDialog* configWidget, TQWidget *parent, const char *name )
 	: TDEListView( parent, name ), _configWidget( configWidget ),
-          _regExpEditor(0L) {}
+          _regExpEditor(nullptr) {}
     // TQListView has a weird idea of a sizeHint...
     virtual TQSize sizeHint () const {
 	int w = minimumSizeHint().width();

@@ -114,7 +114,7 @@ static struct _event_table {
     { "PropertyChangeMask",	PropertyChangeMask },
     { "ColormapChangeMask",	ColormapChangeMask },
     { "OwnerGrabButtonMask",	OwnerGrabButtonMask },
-    { 0L, 0 }};
+    { nullptr, 0 }};
 
 
 static TQListViewItem* XServer_fill_screen_info( TQListViewItem *lBox, TQListViewItem *last,
@@ -157,7 +157,7 @@ static TQListViewItem* XServer_fill_screen_info( TQListViewItem *lBox, TQListVie
 		.arg( (int)(yres+0.5) ));
 
     ndepths = 0;
-    depths  = 0;
+    depths  = nullptr;
     depths = XListDepths (dpy, scr, &ndepths);
     if (depths) {
 	TQString txt;
@@ -253,7 +253,7 @@ static bool GetInfo_XServer_Generic( TQListView *lBox )
     TQString str,txt;
     TQListViewItem *last, *item, *next;
 
-    dpy = XOpenDisplay(0);
+    dpy = XOpenDisplay(nullptr);
     if (!dpy)
         return false;
 
@@ -403,15 +403,15 @@ KInfoListWidget::KInfoListWidget(const TQString &_title, TQWidget *parent, const
     TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcminfo"),
 		I18N_NOOP("TDE Panel System Information Control Module"),
-		0, 0, TDEAboutData::License_GPL,
+		nullptr, nullptr, TDEAboutData::License_GPL,
 		I18N_NOOP("(c) 1998 - 2002 Helge Deller"));
 
-    about->addAuthor("Helge Deller", 0, "deller@kde.org");
+    about->addAuthor("Helge Deller", nullptr, "deller@kde.org");
     setAboutData( about );
 
     setButtons(TDECModule::Help);
     getlistbox 	= _getlistbox;
-    GetInfo_ErrorString = 0;
+    GetInfo_ErrorString = nullptr;
     TQHBoxLayout *layout = new TQHBoxLayout(this, 0, KDialog::spacingHint());
     widgetStack = new TQWidgetStack(this);
     layout->addWidget(widgetStack);
@@ -434,10 +434,10 @@ KInfoListWidget::KInfoListWidget(const TQString &_title, TQWidget *parent, const
 static int GetInfo_ReadfromPipe( TQListView *lBox, const char *FileName, bool WithEmptyLines = true )
 {
     FILE *pipe;
-    TQListViewItem* olditem = 0L;
+    TQListViewItem* olditem = nullptr;
     TQString s;
 
-    if ((pipe = popen(FileName, "r")) == NULL) {
+    if (!(pipe = popen(FileName, "r"))) {
 	pclose(pipe);
 	return 0;
     }

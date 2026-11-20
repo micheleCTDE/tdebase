@@ -40,7 +40,7 @@ class KRandRSystemTray :  public KSystemTray, public KRandrSimpleAPI
 	TQ_OBJECT
 
 public:
-	KRandRSystemTray(TQWidget* parent = 0, const char *name = 0);
+	KRandRSystemTray(TQWidget* parent = nullptr, const char *name = nullptr);
 	TDEGlobalAccel *globalKeys;
 
 	virtual void contextMenuAboutToShow(TDEPopupMenu* menu);

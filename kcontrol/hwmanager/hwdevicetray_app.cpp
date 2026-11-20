@@ -28,7 +28,7 @@
 #include "hwdevicetray.h"
 
 HwDeviceApp::HwDeviceApp()
-	: m_tray(new HwDeviceSystemTray(0L, "HwDeviceTray"))
+	: m_tray(new HwDeviceSystemTray(nullptr, "HwDeviceTray"))
 {
 	m_tray->show();
 }

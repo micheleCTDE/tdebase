@@ -31,7 +31,7 @@ class KCMNic:public TDECModule
 {
    TQ_OBJECT
    public:
-      KCMNic(TQWidget *parent=0, const char * name=0, const TQStringList &list = TQStringList( ));
+      KCMNic(TQWidget *parent=nullptr, const char * name=nullptr, const TQStringList &list = TQStringList( ));
 
    protected slots:
       void update();

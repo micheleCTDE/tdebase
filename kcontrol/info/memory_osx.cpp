@@ -59,7 +59,7 @@ void KMemoryWidget::update()
 
 	total = 0;
 
-	while ((dp = readdir (dirp)) != NULL) {
+	while ((dp = readdir (dirp)) != nullptr) {
 		struct stat sb;
 		char fname [MAXNAMLEN];
 

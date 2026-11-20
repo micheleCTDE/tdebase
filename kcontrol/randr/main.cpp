@@ -29,13 +29,13 @@
 static const char tderandrtrayVersion[] = "0.5";
 static const TDECmdLineOptions options[] =
 {
-	{ "login", I18N_NOOP("Application is being auto-started at TDE session start"), 0L },
+	{ "login", I18N_NOOP("Application is being auto-started at TDE session start"), nullptr },
 	TDECmdLineLastOption
 };
 
 int main(int argc, char **argv)
 {
-	TDEAboutData aboutData("randr", I18N_NOOP("Resize and Rotate"), tderandrtrayVersion, I18N_NOOP("Resize and Rotate System Tray App"), TDEAboutData::License_GPL, "(c) 2009,2010 Timothy Pearson", 0L, "");
+	TDEAboutData aboutData("randr", I18N_NOOP("Resize and Rotate"), tderandrtrayVersion, I18N_NOOP("Resize and Rotate System Tray App"), TDEAboutData::License_GPL, "(c) 2009,2010 Timothy Pearson", nullptr, "");
 	aboutData.addAuthor("Timothy Pearson",I18N_NOOP("Developer and maintainer"), "kb9vqf@pearsoncomputing.net");
 	aboutData.addAuthor("Hamish Rodda",I18N_NOOP("Original developer and maintainer"), "rodda@kde.org");
 	aboutData.addCredit("Lubos Lunak",I18N_NOOP("Many fixes"), "l.lunak@suse.cz");

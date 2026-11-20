@@ -67,8 +67,8 @@ class TDEUI_EXPORT SensorBar : public TQProgressBar
 {
 	TQ_OBJECT
 public:
-	SensorBar(TQWidget* parent=0, const char* name=0, WFlags f=0) : TQProgressBar(parent, name, f) {}
-	SensorBar(int totalSteps, TQWidget* parent=0, const char* name=0, WFlags f=0): TQProgressBar(totalSteps, parent, name, f) {}
+	SensorBar(TQWidget* parent=nullptr, const char* name=nullptr, WFlags f=0) : TQProgressBar(parent, name, f) {}
+	SensorBar(int totalSteps, TQWidget* parent=nullptr, const char* name=nullptr, WFlags f=0): TQProgressBar(totalSteps, parent, name, f) {}
 
 protected:
 	virtual bool setIndicator(TQString & progress_str, int progress, int totalSteps);

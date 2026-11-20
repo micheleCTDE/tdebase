@@ -60,34 +60,34 @@ USBDB::USBDB()
 
 	  if (cls.search(line) == 0 && cls.matchedLength() == 4)
 	    {
-	      id = line.mid(2,2).toInt(0, 16);
+	      id = line.mid(2,2).toInt(nullptr, 16);
 	      name = line.mid(4).stripWhiteSpace();
 	      _classes.insert(TQString("%1").arg(id), new TQString(name));
 	    }
 	  else if (prot.search(line) == 0 && prot.matchedLength() > 5)
 	    {
 	      line = line.stripWhiteSpace();
-	      protid = line.left(2).toInt(0, 16);
+	      protid = line.left(2).toInt(nullptr, 16);
 	      name = line.mid(4).stripWhiteSpace();
 	      _classes.insert(TQString("%1-%2-%3").arg(id).arg(subid).arg(protid), new TQString(name));
 	    }
 	  else if (subclass.search(line) == 0 && subclass.matchedLength() > 4)
 	    {
 	      line = line.stripWhiteSpace();
-	      subid = line.left(2).toInt(0, 16);
+	      subid = line.left(2).toInt(nullptr, 16);
 	      name = line.mid(4).stripWhiteSpace();
 	      _classes.insert(TQString("%1-%2").arg(id).arg(subid), new TQString(name));
 	    }
 	  else if (vendor.search(line) == 0 && vendor.matchedLength() == 5)
 	    {
-	      id = line.left(4).toInt(0,16);
+	      id = line.left(4).toInt(nullptr,16);
 	      name = line.mid(6);
 	      _ids.insert(TQString("%1").arg(id), new TQString(name));
 	    }
 	  else if (product.search(line) == 0 && product.matchedLength() > 5 )
 	    {
 	      line = line.stripWhiteSpace();
-	      subid = line.left(4).toInt(0,16);
+	      subid = line.left(4).toInt(nullptr,16);
 	      name = line.mid(6);
 	      _ids.insert(TQString("%1-%2").arg(id).arg(subid), new TQString(name));
 	    }

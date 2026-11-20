@@ -29,7 +29,7 @@ void KMemoryWidget::update()
 	while (file.readLine(buf, sizeof(buf) - 1) > 0) {
 		if (strncmp(buf,"Cached:",7)==0) {
 			unsigned long v;
-			v = strtoul(&buf[7],NULL,10);			
+			v = strtoul(&buf[7],nullptr,10);
 			Memory_Info[CACHED_MEM] = MEMORY(v) * 1024; // Cached memory in RAM
 		}
 	}

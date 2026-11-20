@@ -81,7 +81,7 @@ KRandRSystemTray::KRandRSystemTray(TQWidget* parent, const char *name)
 //	connect(this, TQ_SIGNAL(screenSizeChanged(int, int)), tdeApp->desktop(), TQ_SLOT( desktopResized()));
 #endif
 
-	randr_display = XOpenDisplay(NULL);
+	randr_display = XOpenDisplay(nullptr);
 
 	if (isValid() == true) {
 		last_known_x = currentScreen()->currentPixelWidth();
@@ -93,7 +93,7 @@ KRandRSystemTray::KRandRSystemTray(TQWidget* parent, const char *name)
 	TQString cur_profile;
 	cur_profile = getCurrentProfile();
 	if (cur_profile != "") {
-		applyIccConfiguration(cur_profile, NULL);
+		applyIccConfiguration(cur_profile, nullptr);
 	}
 
 #ifdef WITH_TDEHWLIB
@@ -111,7 +111,7 @@ void KRandRSystemTray::_quit (){
 	r_config = new TDESimpleConfig("tderandrtrayrc");
 
 	TQString tmp1 = i18n ("Start KRandRTray automatically when you log in?");
-	int tmp2 = KMessageBox::questionYesNo ( 0, tmp1, i18n("Question"), i18n("Start Automatically"), i18n("Do Not Start"));
+	int tmp2 = KMessageBox::questionYesNo ( nullptr, tmp1, i18n("Question"), i18n("Start Automatically"), i18n("Do Not Start"));
 	r_config->setGroup("General");
 	r_config->writeEntry ("Autostart", tmp2 == KMessageBox::Yes);
 	r_config->sync ();
@@ -371,7 +371,7 @@ void KRandRSystemTray::configChanged()
 	TQString cur_profile;
 	cur_profile = getCurrentProfile();
 	if (cur_profile != "") {
-		applyIccConfiguration(cur_profile, NULL);
+		applyIccConfiguration(cur_profile, nullptr);
 	}
 }
 
@@ -400,7 +400,7 @@ int KRandRSystemTray::GetDefaultResolutionParameter()
 	returnIndex = highestIndex;
 
 	delete [] sizeSort;
-	sizeSort = 0L;
+	sizeSort = nullptr;
 
 	return returnIndex;
 }
@@ -583,7 +583,7 @@ void KRandRSystemTray::slotSKeys()
 
 	if ( dlg->exec() == TQDialog::Accepted ) {
 		dlg->commitShortcuts();
-		globalKeys->writeSettings(0, true);
+		globalKeys->writeSettings(nullptr, true);
 		globalKeys->updateConnections();
 	}
 
@@ -685,7 +685,7 @@ void KRandRSystemTray::slotCycleDisplays()
 			set_primary_output(randr_screen_info, randr_screen_info->cur_output->id);
 
 			if (prev_on_index != -1) {
-				if (randr_screen_info->outputs[prev_on_index]->cur_crtc != NULL) {
+				if (randr_screen_info->outputs[prev_on_index]->cur_crtc) {
 					if (RR_Disconnected != randr_screen_info->outputs[prev_on_index]->info->connection) {
 						randr_screen_info->cur_crtc = randr_screen_info->outputs[prev_on_index]->cur_crtc;
 						randr_screen_info->cur_output = randr_screen_info->outputs[prev_on_index];
@@ -841,7 +841,7 @@ void KRandRSystemTray::addOutputMenu(TDEPopupMenu *menu)
 void KRandRSystemTray::slotColorProfileChanged(int parameter)
 {
 	t_config->writeEntry("CurrentProfile", m_menu->text(parameter));
-	applyIccConfiguration(m_menu->text(parameter), NULL);
+	applyIccConfiguration(m_menu->text(parameter), nullptr);
 }
 
 void KRandRSystemTray::slotDisplayProfileChanged(int parameter)

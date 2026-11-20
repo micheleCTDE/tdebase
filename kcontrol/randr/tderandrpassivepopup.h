@@ -30,14 +30,14 @@ class KRandrPassivePopup
     TQ_OBJECT
     public:
 	static KRandrPassivePopup *message( const TQString &caption, const TQString &text,
-	    const TQPixmap &icon, TQWidget *parent, const char *name=0, int timeout = -1 );
+	    const TQPixmap &icon, TQWidget *parent, const char *name=nullptr, int timeout = -1 );
     protected:
 	virtual bool eventFilter( TQObject* o, TQEvent* e );
 	virtual bool x11Event( XEvent* e );
     private slots:
 	void slotPositionSelf();
     private:
-        KRandrPassivePopup( TQWidget *parent=0, const char *name=0, WFlags f=0 );
+        KRandrPassivePopup( TQWidget *parent=nullptr, const char *name=nullptr, WFlags f=0 );
 	void startWatchingWidget( TQWidget* w );
 	TQValueList< TQWidget* > watched_widgets;
 	TQValueList< Window > watched_windows;

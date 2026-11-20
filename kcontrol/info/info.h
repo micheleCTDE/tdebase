@@ -35,7 +35,7 @@ extern bool GetInfo_OpenGL( TQListView *lBox );
 class KInfoListWidget : public TDECModule
 {
 public:
-  KInfoListWidget(const TQString &_title, TQWidget *parent, const char *name=0, bool _getlistbox (TQListView *)=0);
+  KInfoListWidget(const TQString &_title, TQWidget *parent, const char *name=nullptr, bool _getlistbox (TQListView *)=nullptr);
 
   virtual void load();
   virtual TQString quickHelp() const;

@@ -47,10 +47,10 @@ KCMXinerama::KCMXinerama(TQWidget *parent, const char *name)
 	TDEAboutData *about =
 	new TDEAboutData(I18N_NOOP("kcmxinerama"),
 			I18N_NOOP("TDE Multiple Monitor Configurator"),
-			0, 0, TDEAboutData::License_GPL,
+			nullptr, nullptr, TDEAboutData::License_GPL,
 			I18N_NOOP("(c) 2002-2003 George Staikos"));
  
-	about->addAuthor("George Staikos", 0, "staikos@kde.org");
+	about->addAuthor("George Staikos", nullptr, "staikos@kde.org");
 	setAboutData( about );
 
 	setQuickHelp( i18n("<h1>Multiple Monitors</h1> This module allows you to configure TDE support"
@@ -112,9 +112,9 @@ KCMXinerama::KCMXinerama(TQWidget *parent, const char *name)
 KCMXinerama::~KCMXinerama() {
 	_timer.stop();
 	delete ksplashrc;
-	ksplashrc = 0;
+	ksplashrc = nullptr;
 	delete config;
-	config = 0;
+	config = nullptr;
 	clearIndicator();
 }
 
@@ -216,7 +216,7 @@ void KCMXinerama::windowIndicator(int dpy) {
 }
 
 TQWidget *KCMXinerama::indicator(int dpy) {
-	TQLabel *si = new TQLabel(TQString::number(dpy+1), 0, "Screen Indicator", (WFlags)WX11BypassWM );
+	TQLabel *si = new TQLabel(TQString::number(dpy+1), nullptr, "Screen Indicator", (WFlags)WX11BypassWM );
 
 	TQFont fnt = TDEGlobalSettings::generalFont();
 	fnt.setPixelSize(100);

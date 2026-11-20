@@ -30,7 +30,7 @@
 static const char hwdevicetrayVersion[] = "0.1";
 static const TDECmdLineOptions options[] =
 {
-	{ "login", I18N_NOOP("Application is being auto-started at TDE session start"), 0L },
+	{ "login", I18N_NOOP("Application is being auto-started at TDE session start"), nullptr },
 	TDECmdLineLastOption
 };
 
@@ -42,7 +42,7 @@ int main(int argc, char **argv)
 	          "but also to open and eject storage devices if possible."),
 	TDEAboutData::License_GPL_V3,
 	I18N_NOOP("(c) 2015 Timothy Pearson\n"
-              "(c) 2019 The Trinity Desktop Project"), 0L, "");
+              "(c) 2019 The Trinity Desktop Project"), nullptr, "");
 	aboutData.addAuthor("Timothy Pearson",I18N_NOOP("Initial developer and maintainer"), "kb9vqf@pearsoncomputing.net");
 	aboutData.setProductName("hwdevices/hwdevicetray");
 	TDEGlobal::locale()->setMainCatalogue("tdehwdevicetray");

@@ -29,7 +29,7 @@ class Konqueror
     {
     TQ_OBJECT
     public:
-        Konqueror( TQWidget* parent_P = NULL );
+        Konqueror( TQWidget* parent_P = nullptr );
         void load(bool useDefaults);
         void save();
         void defaults();

@@ -386,7 +386,7 @@ void KSMServer::finishStartup()
     // See if there is a way to detect when all session managed applications have been fully started and wait to fire this until that point!
     if (startupNotifierIPDlg) {
         static_cast<KSMStartupIPDlg*>(startupNotifierIPDlg)->closeSMDialog();
-        startupNotifierIPDlg=0;
+        startupNotifierIPDlg=nullptr;
     }
 
     m_startupCompleted = true;

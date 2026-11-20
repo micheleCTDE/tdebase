@@ -183,7 +183,7 @@ TQListViewItem *ChooserDlg::findItem( int id )
 	for (TQListViewItemIterator it( host_view ); (itm = it.current()); ++it)
 		if (((ChooserListViewItem *)itm)->id == id)
 			return itm;
-	return 0;
+	return nullptr;
 }
 
 void ChooserDlg::slotReadPipe()

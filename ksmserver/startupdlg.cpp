@@ -64,7 +64,7 @@ Copyright (C) 2000 Matthias Ettrich <ettrich@kde.org>
 TQWidget* KSMStartupIPDlg::showStartupIP()
 {
     tdeApp->enableStyles();
-    KSMStartupIPDlg* l = new KSMStartupIPDlg( 0 );
+    KSMStartupIPDlg* l = new KSMStartupIPDlg( nullptr );
 
     tdeApp->disableStyles();
 

@@ -98,8 +98,8 @@ class TDMShutdown : public TDMShutdownBase {
 	typedef TDMShutdownBase inherited;
 
   public:
-	TDMShutdown( int _uid, TQWidget *_parent = 0 );
-	static void scheduleShutdown( TQWidget *_parent = 0 );
+	TDMShutdown( int _uid, TQWidget *_parent = nullptr );
+	static void scheduleShutdown( TQWidget *_parent = nullptr );
 
   protected slots:
 	virtual void accept();
@@ -143,7 +143,7 @@ class TDMDelayedPushButton : public KPushButton {
 	typedef KPushButton inherited;
 
   public:
-	TDMDelayedPushButton( const KGuiItem &item, TQWidget *parent, const char *name = 0 );
+	TDMDelayedPushButton( const KGuiItem &item, TQWidget *parent, const char *name = nullptr );
 	void setPopup( TQPopupMenu *pop );
 
   private slots:
@@ -161,7 +161,7 @@ class TDMSlimShutdown : public FDialog {
 	typedef FDialog inherited;
 
   public:
-	TDMSlimShutdown( TQWidget *_parent = 0 );
+	TDMSlimShutdown( TQWidget *_parent = nullptr );
 	~TDMSlimShutdown();
 	static void externShutdown( int type, const char *os, int uid );
 
@@ -183,7 +183,7 @@ class TDMConfShutdown : public TDMShutdownBase {
 
   public:
 	TDMConfShutdown( int _uid, struct dpySpec *sess, int type, const char *os,
-	                 TQWidget *_parent = 0 );
+	                 TQWidget *_parent = nullptr );
 };
 
 class TDMCancelShutdown : public TDMShutdownBase {
@@ -201,7 +201,7 @@ class KSMPushButton : public KPushButton
 
 public:
 
-  KSMPushButton( const KGuiItem &item, TQWidget *parent, const char *name = 0 );
+  KSMPushButton( const KGuiItem &item, TQWidget *parent, const char *name = nullptr );
 
 protected:
   virtual void keyPressEvent(TQKeyEvent*e);
@@ -219,7 +219,7 @@ class FlatButton : public TQToolButton
 
  public:
 
-  FlatButton( TQWidget *parent = 0, const char *name = 0 );
+  FlatButton( TQWidget *parent = nullptr, const char *name = nullptr );
   ~FlatButton();
 
  protected:

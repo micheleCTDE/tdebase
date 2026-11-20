@@ -41,7 +41,7 @@ class TDMAdmin : public FDialog, public KGVerifyHandler {
     typedef FDialog inherited;
 
 public:
-    TDMAdmin( const TQString &user, TQWidget *_parent = 0 );
+    TDMAdmin( const TQString &user, TQWidget *_parent = nullptr );
     ~TDMAdmin();
 
 public slots:

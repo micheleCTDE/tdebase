@@ -86,8 +86,8 @@ inline int tde_sak_verify_calling_process()
 			// Get the tdeinit command
 			char tdeinitcmdline[8192];
 			FILE *fp = fopen(TQString("/proc/%1/cmdline").arg(parentproc).ascii(),"r");
-			if (fp != NULL) {
-				if (fgets (tdeinitcmdline, 8192, fp) != NULL)
+			if (fp) {
+				if (fgets (tdeinitcmdline, 8192, fp))
 				fclose (fp);
 			}
 			tdeinitcmdline[8191] = 0;
@@ -97,7 +97,7 @@ inline int tde_sak_verify_calling_process()
 			TQString tdeinitEnvironment;
 			char tdeinitenviron[8192];
 			fp = fopen(TQString("/proc/%1/environ").arg(parentproc).ascii(),"r");
-			if (fp != NULL) {
+			if (fp) {
 				int c;
 				int pos = 0;
 				do {

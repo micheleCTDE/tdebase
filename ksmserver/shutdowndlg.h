@@ -41,7 +41,7 @@ class KSMShutdownFeedback : public TQWidget
 
 public:
 	static void start() { s_pSelf = new KSMShutdownFeedback(); }
-	static void stop() { if ( s_pSelf != 0L ) s_pSelf->fadeBack(); delete s_pSelf; s_pSelf = 0L; }
+	static void stop() { if ( s_pSelf ) s_pSelf->fadeBack(); delete s_pSelf; s_pSelf = nullptr; }
 	static KSMShutdownFeedback * self() { return s_pSelf; }
 
 protected:
@@ -75,10 +75,10 @@ class KSMShutdownIPFeedback : public TQWidget
 
 public:
 	static void start() { s_pSelf = new KSMShutdownIPFeedback(); }
-	static void showit() { if ( s_pSelf != 0L ) s_pSelf->showNow(); }
-	static void stop() { if ( s_pSelf != 0L ) s_pSelf->fadeBack(); delete s_pSelf; s_pSelf = 0L; }
+	static void showit() { if ( s_pSelf ) s_pSelf->showNow(); }
+	static void stop() { if ( s_pSelf ) s_pSelf->fadeBack(); delete s_pSelf; s_pSelf = nullptr; }
 	static KSMShutdownIPFeedback * self() { return s_pSelf; }
-	static bool ispainted() { if ( s_pSelf != 0L ) return s_pSelf->m_isPainted; else return false; }
+	static bool ispainted() { if ( s_pSelf ) return s_pSelf->m_isPainted; else return false; }
 
 protected:
 	~KSMShutdownIPFeedback();
@@ -117,7 +117,7 @@ class KSMShutdownDlg : public TQDialog
 	TQ_OBJECT
 
 public:
-	static bool confirmShutdown( bool maysd, bool mayrb, TDEApplication::ShutdownType& sdtype, TQString& bopt, int* selection=0 );
+	static bool confirmShutdown( bool maysd, bool mayrb, TDEApplication::ShutdownType& sdtype, TQString& bopt, int* selection=nullptr );
 
 public slots:
 	void slotLogout();
@@ -133,7 +133,7 @@ protected:
 	~KSMShutdownDlg();
 
 private:
-	KSMShutdownDlg( TQWidget* parent, bool maysd, bool mayrb, TDEApplication::ShutdownType sdtype, int* selection=0 );
+	KSMShutdownDlg( TQWidget* parent, bool maysd, bool mayrb, TDEApplication::ShutdownType sdtype, int* selection=nullptr );
 	TDEApplication::ShutdownType m_shutdownType;
 	TQString m_bootOption;
 	TQPopupMenu *targets;
@@ -174,7 +174,7 @@ class KSMDelayedPushButton : public KPushButton
 
 public:
 
-  KSMDelayedPushButton( const KGuiItem &item, TQWidget *parent, const char *name = 0 );
+  KSMDelayedPushButton( const KGuiItem &item, TQWidget *parent, const char *name = nullptr );
   void setPopup( TQPopupMenu *pop);
 
 private slots:
@@ -193,7 +193,7 @@ class KSMPushButton : public KPushButton
 
 public:
 
-  KSMPushButton( const KGuiItem &item, TQWidget *parent, const char *name = 0 );
+  KSMPushButton( const KGuiItem &item, TQWidget *parent, const char *name = nullptr );
 
 protected:
   virtual void keyPressEvent(TQKeyEvent*e);
@@ -213,7 +213,7 @@ class FlatButton : public TQToolButton
 
  public:
 
-  FlatButton( TQWidget *parent = 0, const char *name = 0 );
+  FlatButton( TQWidget *parent = nullptr, const char *name = nullptr );
   ~FlatButton();
 
  protected:

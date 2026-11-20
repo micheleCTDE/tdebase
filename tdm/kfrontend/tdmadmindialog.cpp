@@ -46,7 +46,7 @@ PluginList TDMAdmin::pluginList;
 
 TDMAdmin::TDMAdmin( const TQString &user, TQWidget *_parent )
     : inherited( _parent )
-    , verify( 0 ), curUser(user)
+    , verify( nullptr ), curUser(user)
 {
     TQSizePolicy fp( TQSizePolicy::Fixed, TQSizePolicy::Fixed );
 

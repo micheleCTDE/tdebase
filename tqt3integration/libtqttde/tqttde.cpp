@@ -71,10 +71,10 @@ static TQString convertBackFileFilter( const TQString& filter )
 static DCOPClient* dcopClient()
     {
     DCOPClient* dcop = DCOPClient::mainClient();
-    if( dcop == NULL )
+    if( !dcop )
         {
         static DCOPClient* dcop_private;
-        if( dcop_private == NULL )
+        if( !dcop_private )
             {
             dcop_private = new DCOPClient;
             dcop_private->attach();
@@ -84,7 +84,7 @@ static DCOPClient* dcopClient()
     static bool prepared = false;
     if( !prepared )
         {
-        assert( tqApp != NULL ); // TODO
+        assert( tqApp ); // TODO
         prepared = true;
         dcop->bindToApp();
         if( !tqApp->inherits( "TDEApplication" )) // TDEApp takes care of input blocking
@@ -117,7 +117,7 @@ static int input_filter( XEvent* e )
         default:
             break;
         }
-    if( old_filter != NULL )
+    if( old_filter )
         return old_filter( e );
     return false;
     }

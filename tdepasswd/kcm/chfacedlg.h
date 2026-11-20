@@ -42,7 +42,7 @@ class ChFaceDlg : public KDialogBase
 public:
 
 
-  ChFaceDlg(const TQString& picsdirs, TQWidget *parent=0, const char *name=0, bool modal=true);
+  ChFaceDlg(const TQString& picsdirs, TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true);
 
 
   TQPixmap getFaceImage() const 

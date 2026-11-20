@@ -42,12 +42,12 @@ extern bool argb_visual_available;
 
 KdmItem::KdmItem( KdmItem *parent, const TQDomNode &node, const char *name )
     : TQObject( parent, name )
-    , boxManager( 0 )
-    , fixedManager( 0 )
-    , image( 0 )
-    , myWidget( 0 )
-    , myLayoutItem( 0 )
-    , buttonParent( 0 )
+    , boxManager( nullptr )
+    , fixedManager( nullptr )
+    , image( nullptr )
+    , myWidget( nullptr )
+    , myLayoutItem( nullptr )
+    , buttonParent( nullptr )
 {
   init(node, name);
 }
@@ -55,12 +55,12 @@ KdmItem::KdmItem( KdmItem *parent, const TQDomNode &node, const char *name )
 
 KdmItem::KdmItem( TQWidget *parent, const TQDomNode &node, const char *name )
     : TQObject( parent, name )
-    , boxManager( 0 )
-    , fixedManager( 0 )
-    , image( 0 )
-    , myWidget( 0 )
-    , myLayoutItem( 0 )
-    , buttonParent( 0 )
+    , boxManager( nullptr )
+    , fixedManager( nullptr )
+    , image( nullptr )
+    , myWidget( nullptr )
+    , myLayoutItem( nullptr )
+    , buttonParent( nullptr )
 {
   init(node, name);
 }
@@ -201,7 +201,7 @@ KdmItem::findNode( const TQString &_id ) const
 			return t;
 	}
 
-	return 0;
+	return nullptr;
 }
 
 KdmItem *
@@ -217,7 +217,7 @@ KdmItem::findNodeByType( const TQString &_type ) const
 			return t;
 	}
 
-	return 0;
+	return nullptr;
 }
 
 void
@@ -244,7 +244,7 @@ KdmItem::setWidget( TQWidget *widget )
 void
 KdmItem::widgetGone()
 {
-	myWidget = 0;
+	myWidget = nullptr;
 }
 
 void
@@ -263,7 +263,7 @@ KdmItem::setLayoutItem( TQLayoutItem *item )
 void
 KdmItem::layoutItemGone()
 {
-	myLayoutItem = 0;
+	myLayoutItem = nullptr;
 }
 
 /* This is called as a result of KdmLayout::update, and directly on the root */
@@ -396,7 +396,7 @@ KdmItem::paint( TQPainter *p, const TQRect &rect )
 
 }
 
-KdmItem *KdmItem::currentActive = 0;
+KdmItem *KdmItem::currentActive = nullptr;
 
 void
 KdmItem::mouseEvent( int x, int y, bool pressed, bool released )
@@ -415,7 +415,7 @@ KdmItem::mouseEvent( int x, int y, bool pressed, bool released )
 			if (buttonParent)
 				emit activated( id );
 			state = Sprelight;
-			currentActive = 0;
+			currentActive = nullptr;
 		} else if (pressed || currentActive == this) {
 			state = Sactive;
 			currentActive = this;
@@ -425,7 +425,7 @@ KdmItem::mouseEvent( int x, int y, bool pressed, bool released )
 			state = Snormal;
 	} else {
 		if (released)
-			currentActive = 0;
+			currentActive = nullptr;
 		if (currentActive == this)
 			state = Sprelight;
 		else
@@ -661,7 +661,7 @@ KdmItem::parentWidget() const
   if (myWidget)
     return myWidget;
   if (!this->parent())
-    return 0;
+    return nullptr;
 
   if (parent()->tqt_cast("TQWidget"))
     return (TQWidget*)parent();

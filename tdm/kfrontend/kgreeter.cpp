@@ -111,7 +111,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 class UserListView : public TDEListView {
   public:
-        UserListView( bool _them, TQWidget *parent = 0, const char *name = 0 )
+        UserListView( bool _them, TQWidget *parent = nullptr, const char *name = nullptr )
 		: TDEListView( parent, name )
 		, themed(_them), cachedSizeHint( -1, 0 )
 	{
@@ -189,8 +189,8 @@ PluginList KGreeter::pluginList;
 KGreeter::KGreeter( bool framed )
   : inherited( framed )
   , dName( dname )
-  , userView( 0 )
-  , userList( 0 )
+  , userView( nullptr )
+  , userList( nullptr )
   , nNormals( 0 )
   , nSpecials( 0 )
   , curPrev( -1 )
@@ -497,7 +497,7 @@ KGreeter::insertUsers(int limit_users)
 		TQDict<int> dupes( 1000 );	// Potential crash risk with buffer overrun?
                 TQStringList toinsert;
                 int count = 0;
-		for (setpwent(); (ps = getpwent()) != 0;) {
+		for (setpwent(); (ps = getpwent()) != nullptr;) {
 			if (*ps->pw_dir && *ps->pw_shell &&
 			    ((ps->pw_uid >= (unsigned)_lowUserId) ||
 			     ((!ps->pw_uid) && _showRoot)) &&
@@ -562,7 +562,7 @@ KGreeter::insertUsers(int limit_users)
 		KGreeterUserList users( _users );
 		if (users.hasGroups()) {
 			TQDict<int> dupes( 1000 );
-			for (setpwent(); (ps = getpwent()) != 0;) {
+			for (setpwent(); (ps = getpwent()) != nullptr;) {
 				if (*ps->pw_dir && *ps->pw_shell &&
 				    (ps->pw_uid >= (unsigned)_lowUserId ||
 				     ((!ps->pw_uid) && _showRoot)) &&
@@ -801,9 +801,9 @@ KGreeter::pluginSetup()
 		else
 			ent = _preselUser == PRESEL_PREV ?
 				stsFile->readEntry( dn ) :
-				verify->getConf( 0, (pn + ".DefaultEntity").latin1(), TQVariant() ).toString();
+				verify->getConf( nullptr, (pn + ".DefaultEntity").latin1(), TQVariant() ).toString();
 		field = verify->entitiesFielded() ?
-			verify->getConf( 0, (pn + ".FocusField").latin1(), TQVariant( 0 ) ).toInt() :
+			verify->getConf( nullptr, (pn + ".FocusField").latin1(), TQVariant( 0 ) ).toInt() :
 			_focusPasswd;
 	}
 	verify->presetEntity( ent, field );
@@ -872,7 +872,7 @@ void KGreeter::cryptographicCardInserted(TDECryptographicCardDevice* cdevice) {
 #endif
 	// Make sure card logins are enabled before attempting one
 	TDESimpleConfig *systemconfig = new TDESimpleConfig( TQString::fromLatin1( KDE_CONFDIR "/ldap/ldapconfigrc" ));
-	systemconfig->setGroup(NULL);
+	systemconfig->setGroup(nullptr);
 	bool enabled = systemconfig->readBoolEntry("EnablePKCS11Login", false);
 	delete systemconfig;
 	if (!enabled)
@@ -883,7 +883,7 @@ void KGreeter::cryptographicCardInserted(TDECryptographicCardDevice* cdevice) {
 	TQString login_name = TQString::null;
 	X509CertificatePtrList certList = cdevice->cardX509Certificates();
 	if (certList.count() > 0) {
-		KSSLCertificate* card_cert = NULL;
+		KSSLCertificate* card_cert = nullptr;
 		card_cert = KSSLCertificate::fromX509(certList[0]);
 		TQStringList cert_subject_parts = TQStringList::split("/", card_cert->getSubject(), false);
 		for (TQStringList::Iterator it = cert_subject_parts.begin(); it != cert_subject_parts.end(); ++it ) {
@@ -960,14 +960,14 @@ void KGreeter::cryptographicCardRemoved(TDECryptographicCardDevice* cdevice) {
         verify->setInfoMessageDisplay(showInfoMessages);
 
 	verify->cardLoginInProgress = false;
-	verify->cardLoginDevice = NULL;
+	verify->cardLoginDevice = nullptr;
 #endif
 }
 
 KStdGreeter::KStdGreeter()
   : KGreeter()
-  , clock( 0 )
-  , pixLabel( 0 )
+  , clock( nullptr )
+  , pixLabel( nullptr )
 {
 	TQBoxLayout *main_box;
 #ifdef WITH_TDM_XCONSOLE
@@ -1151,7 +1151,7 @@ KStdGreeter::verifyRetry()
 
 KThemedGreeter::KThemedGreeter()
 	: KGreeter( true )
-	, themer( 0 )
+	, themer( nullptr )
 //	, clock( 0 )
 {
 	// We do all painting ourselves
@@ -1164,7 +1164,7 @@ KThemedGreeter::KThemedGreeter()
 	themer = new KdmThemer( _theme, "console", this );
 	if (!themer->isOK()) {
 		delete themer;
-		themer = 0;
+		themer = nullptr;
 		return;
 	}
 
@@ -1214,7 +1214,7 @@ KThemedGreeter::KThemedGreeter()
 		prec = consoleView;
 #endif
 	else
-		prec = 0;
+		prec = nullptr;
 	KGThemedVerify *tverify =
 		new KGThemedVerify( this, themer, this, prec, TQString::null,
 		                    pluginList, KGreeterPlugin::Authenticate,
@@ -1223,7 +1223,7 @@ KThemedGreeter::KThemedGreeter()
 	tverify->selectPlugin( curPlugin );
 	verify = tverify;
 
-	session_button = 0;
+	session_button = nullptr;
 	if ((itm = themer->findNode( "session_button" ))) {
 		if (sessMenu->count() <= 1)
 			itm->hide( true );
@@ -1404,8 +1404,8 @@ KThemedGreeter::slotAskAdminPassword()
 //
 ControlPipeHandlerObject::ControlPipeHandlerObject() : TQObject() {
 	mPipe_fd = -1;
-	mKGreeterParent = NULL;
-	mSAKDlgParent = NULL;
+	mKGreeterParent = nullptr;
+	mSAKDlgParent = nullptr;
 }
 
 ControlPipeHandlerObject::~ControlPipeHandlerObject() {
@@ -1493,7 +1493,7 @@ void ControlPipeHandlerObject::run(void) {
 			TQString inputcommand = "";
 			while ((!inputcommand.contains('\n')) && ((mKGreeterParent && (!mKGreeterParent->closingDown)) || (mSAKDlgParent && (!mSAKDlgParent->closingDown)))) {
 				// Wait for mPipe_fd to receive input
-				retval = select(mPipe_fd + 1, &rfds, NULL, NULL, NULL);
+				retval = select(mPipe_fd + 1, &rfds, nullptr, nullptr, nullptr);
 				if (retval < 0) {
 					// ERROR
 				}

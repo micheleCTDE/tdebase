@@ -123,7 +123,7 @@ class TDEFontDialog
     public:
         TDEFontDialog( TQWidget *parent, const char *name, bool onlyFixed, bool modal,
             const TQStringList &fontlist = TQStringList(), bool makeFrame = true,
-            bool diff = false, TQButton::ToggleState *sizeIsRelativeState = 0L )
+            bool diff = false, TQButton::ToggleState *sizeIsRelativeState = nullptr )
             : ::TDEFontDialog( parent, name, onlyFixed, modal, fontlist, makeFrame, diff, sizeIsRelativeState )
             {}
     signals:
@@ -140,7 +140,7 @@ class KDialogBase
     public:
         KDialogBase( const TQString &caption, int buttonMask=Yes|No|Cancel,
 		 ButtonCode defaultButton=Yes, ButtonCode escapeButton=Cancel,
-		 TQWidget *parent=0, const char *name=0,
+		 TQWidget *parent=nullptr, const char *name=nullptr,
 		 bool modal=true, bool separator=false,
 		 const KGuiItem &yes = KStdGuiItem::yes(), // i18n("&Yes")
 		 const KGuiItem &no = KStdGuiItem::no(), // i18n("&No"),

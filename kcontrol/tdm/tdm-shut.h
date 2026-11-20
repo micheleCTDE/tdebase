@@ -33,7 +33,7 @@ class TDMSessionsWidget : public TQWidget
 	TQ_OBJECT
 
 public:
-	TDMSessionsWidget(TQWidget *parent=0, const char *name=0);
+	TDMSessionsWidget(TQWidget *parent=nullptr, const char *name=nullptr);
 
 	void load();
 	void save();

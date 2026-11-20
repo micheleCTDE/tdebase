@@ -236,7 +236,7 @@ void KSMServer::shutdownInternal( TDEApplication::ShutdownConfirm confirm,
 	shutdownType = sdtype;
 	shutdownMode = sdmode;
 	bootOption = bopt;
-	shutdownNotifierIPDlg = 0;
+	shutdownNotifierIPDlg = nullptr;
 	if (showLogoutStatusDlg) {
 		shutdownNotifierIPDlg = KSMShutdownIPDlg::showShutdownIP();
 		if (shutdownNotifierIPDlg) {
@@ -599,7 +599,7 @@ void KSMServer::interactDone( KSMClient* client, bool cancelShutdown_ )
 {
     if ( client != clientInteracting )
         return; // should not happen
-    clientInteracting = 0;
+    clientInteracting = nullptr;
     if ( cancelShutdown_ )
         cancelShutdown( client );
     else
@@ -649,10 +649,10 @@ void KSMServer::cancelShutdown( TQString cancellationText )
 {
     if (shutdownNotifierIPDlg) {
         static_cast<KSMShutdownIPDlg*>(shutdownNotifierIPDlg)->closeSMDialog();
-        shutdownNotifierIPDlg=0;
+        shutdownNotifierIPDlg=nullptr;
     }
     KNotifyClient::event( 0, "cancellogout", cancellationText);
-    clientInteracting = 0;
+    clientInteracting = nullptr;
     for ( KSMClient* c = clients.first(); c; c = clients.next() ) {
         SmsShutdownCancelled( c->connection() );
         if( c->saveYourselfDone ) {
@@ -968,7 +968,7 @@ void KSMServer::killWM()
     bool iswm = false;
     if (shutdownNotifierIPDlg) {
         static_cast<KSMShutdownIPDlg*>(shutdownNotifierIPDlg)->closeSMDialog();
-        shutdownNotifierIPDlg=0;
+        shutdownNotifierIPDlg=nullptr;
     }
     for ( KSMClient* c = clients.first(); c; c = clients.next() ) {
         if( isDesktop( c )) {

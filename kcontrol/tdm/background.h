@@ -24,7 +24,7 @@ class KBackground: public TQWidget
 {
     TQ_OBJECT
 public:
-    KBackground(TQWidget *parent=0, const char *name=0);
+    KBackground(TQWidget *parent=nullptr, const char *name=nullptr);
     ~KBackground();
 
     void load();

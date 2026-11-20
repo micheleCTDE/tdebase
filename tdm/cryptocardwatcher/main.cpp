@@ -97,7 +97,7 @@ int main(int argc, char *argv[]) {
 	struct sigaction action;
 	memset(&action, 0, sizeof(struct sigaction));
 	action.sa_handler = handle_sigterm;
-	sigaction(SIGTERM, &action, NULL);
+	sigaction(SIGTERM, &action, nullptr);
 
 	// Ensure only one process is running
 	sprintf(lockFileName, "/var/lock/cryptocardwatcher.lock");

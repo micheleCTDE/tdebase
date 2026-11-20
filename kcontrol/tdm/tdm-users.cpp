@@ -313,7 +313,7 @@ void TDMUsersWidget::slotUserButtonClicked()
     KFileDialog dlg(m_notFirst ? TQString::null :
 	TDEGlobal::dirs()->resourceDirs("data").last() + "tdm/pics/users",
                     KImageIO::pattern( KImageIO::Reading ),
-                    this, 0, true);
+                    this, nullptr, true);
     dlg.setOperationMode( KFileDialog::Opening );
     dlg.setCaption( i18n("Choose Image") );
     dlg.setMode( KFile::File | KFile::LocalOnly );

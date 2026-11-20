@@ -44,7 +44,7 @@ class TDMConvenienceWidget : public TQWidget
 	TQ_OBJECT
 
 public:
-	TDMConvenienceWidget(TQWidget *parent=0, const char *name=0);
+	TDMConvenienceWidget(TQWidget *parent=nullptr, const char *name=nullptr);
 
         void load();
         void save();

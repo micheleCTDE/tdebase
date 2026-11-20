@@ -112,8 +112,8 @@ void Function::stripCreatedArguments()
 
 TQValueList< Function > functions;
 
-TQFile* input_file = NULL;
-TQTextStream* input_stream = NULL;
+TQFile* input_file = nullptr;
+TQTextStream* input_stream = nullptr;
 static TQString last_line;
 int last_lineno = 0;
 
@@ -135,7 +135,7 @@ void my_check( const char* file, int line, bool arg )
 
 void openInputFile( const TQString& filename )
     {
-    check( input_file == NULL );
+    check( !input_file );
     input_file = new TQFile( filename );
     printf("[INFO] Reading bindings definitions from file %s\n", filename.ascii());
     if( !input_file->open( IO_ReadOnly ))
@@ -162,8 +162,8 @@ void closeInputFile()
     {
     delete input_stream;
     delete input_file;
-    input_stream = NULL;
-    input_file = NULL;
+    input_stream = nullptr;
+    input_file = nullptr;
     }
 
 void parseArg( Function& function, const TQString& details )

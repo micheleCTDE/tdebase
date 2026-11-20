@@ -88,7 +88,7 @@ KGVerify::KGVerify(KGVerifyHandler *_handler, KdmThemer *_themer,
 	, themer(_themer)
 	, parent(_parent)
 	, predecessor(_predecessor)
-	, plugMenu(0)
+	, plugMenu(nullptr)
 	, curPlugin(-1)
 	, timedLeft(0)
 	, func(_func)
@@ -102,7 +102,7 @@ KGVerify::KGVerify(KGVerifyHandler *_handler, KdmThemer *_themer,
 	, abortRequested(false)
 #ifdef WITH_TDEHWLIB
 	, cardLoginInProgress(false)
-	, cardLoginDevice(NULL)
+	, cardLoginDevice(nullptr)
 #endif
 {
 	connect( &timer, TQ_SIGNAL(timeout()), TQ_SLOT(slotTimeout()) );
@@ -701,7 +701,7 @@ KGVerify::handleVerify()
 			ndelay = GRecvInt();
 			Debug( "  ndelay = %d\n%s->binaryPrompt(...)\n", ndelay, pName.data() );
 			if (abortRequested) {
-				gplugReturnBinary(NULL);
+				gplugReturnBinary(nullptr);
 			}
 			else {
 				inGreeterPlugin = true;
@@ -912,7 +912,7 @@ KGVerify::gplugReturnBinary( const char *data )
 	}
 	else {
 		Debug("%s: gplugReturnBinary(NULL)\n", pName.data());
-		GSendArr(0, 0);
+		GSendArr(0, nullptr);
 		coreLock = 0;
 	}
 }
@@ -1047,7 +1047,7 @@ KGVerify::init( const TQStringList &plugins )
 			continue;
 		}
 		plugin.info = (kgreeterplugin_info*)plugin.library->symbol( "kgreeterplugin_info" );
-		if (!plugin.info->init( TQString::null, getConf, 0 )) {
+		if (!plugin.info->init( TQString::null, getConf, nullptr )) {
 			LogError( "GreeterPlugin %s (%s) refuses to serve\n",
 			          (*it).latin1(), path.latin1() );
 			plugin.library->unload();
@@ -1077,7 +1077,7 @@ KGStdVerify::KGStdVerify( KGVerifyHandler *_handler, TQWidget *_parent,
                           const PluginList &_pluginList,
                           KGreeterPlugin::Function _func,
                           KGreeterPlugin::Context _ctx )
-	: inherited( _handler, 0, _parent, _predecessor, _fixedUser,
+	: inherited( _handler, nullptr, _parent, _predecessor, _fixedUser,
 	             _pluginList, _func, _ctx )
 	, failedLabelState( 0 )
 {
@@ -1237,7 +1237,7 @@ KGChTok::KGChTok( TQWidget *_parent, const TQString &user,
                   KGreeterPlugin::Function func,
                   KGreeterPlugin::Context ctx )
 	: inherited( _parent )
-	, verify( 0 )
+	, verify( nullptr )
 {
 	TQSizePolicy fp( TQSizePolicy::Fixed, TQSizePolicy::Fixed );
 	okButton = new KPushButton( KStdGuiItem::ok(), this );
@@ -1318,7 +1318,7 @@ KGChTok::verifySetUser( const TQString & )
 ////// helper class, nuke when qtimer supports suspend()/resume()
 
 QXTimer::QXTimer()
-	: inherited( 0 )
+	: inherited( nullptr )
 	, left( -1 )
 {
 	connect( &timer, TQ_SIGNAL(timeout()), TQ_SLOT(slotTimeout()) );
@@ -1329,7 +1329,7 @@ QXTimer::start( int msec )
 {
 	left = msec;
 	timer.start( left, true );
-	gettimeofday( &stv, 0 );
+	gettimeofday( &stv, nullptr );
 }
 
 void
@@ -1345,7 +1345,7 @@ QXTimer::suspend()
 	if (timer.isActive()) {
 		timer.stop();
 		struct timeval tv;
-		gettimeofday( &tv, 0 );
+		gettimeofday( &tv, nullptr );
 		left -= (tv.tv_sec - stv.tv_sec) * 1000 + (tv.tv_usec - stv.tv_usec) / 1000;
 		if (left < 0)
 			left = 0;
@@ -1357,7 +1357,7 @@ QXTimer::resume()
 {
 	if (left >= 0 && !timer.isActive()) {
 		timer.start( left, true );
-		gettimeofday( &stv, 0 );
+		gettimeofday( &stv, nullptr );
 	}
 }
 

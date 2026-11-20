@@ -53,8 +53,8 @@ extern bool argb_visual_available;
  */
 KdmThemer::KdmThemer( const TQString &_filename, const TQString &mode, TQWidget *parent )
     : TQObject( parent )
-    , rootItem( 0 )
-    , backBuffer( 0 )
+    , rootItem( nullptr )
+    , backBuffer( nullptr )
 {
 	// Set the mode we're working in
 	m_currentMode = mode;
@@ -270,7 +270,7 @@ KdmThemer::generateItems( KdmItem *parent, const TQDomNode &node )
 			// It's a new item. Draw it
 			TQString type = el.attribute( "type" );
 
-			KdmItem *newItem = 0;
+			KdmItem *newItem = nullptr;
 
 			if (type == "label") {
 				newItem = new KdmLabel( parent, subnode );
@@ -371,7 +371,7 @@ KdmThemer::showStructure( TQObject *obj )
 		TQObjectListIterator it( wlist );
 		TQObject *object;
 
-		while ((object = it.current()) != 0) {
+		while ((object = it.current()) != nullptr) {
 			++it;
 			TQString node;
 			for (int i = 1; i < counter; i++)

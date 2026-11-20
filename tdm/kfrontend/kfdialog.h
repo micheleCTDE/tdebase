@@ -36,7 +36,7 @@ class FDialog : public TQDialog {
 	typedef TQDialog inherited;
 
   public:
-	FDialog( TQWidget *parent = 0, bool framed = true );
+	FDialog( TQWidget *parent = nullptr, bool framed = true );
 	virtual int exec();
 
 	static void box( TQWidget *parent, TQMessageBox::Icon type,

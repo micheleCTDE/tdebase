@@ -34,7 +34,7 @@ class KConsole : public TQTextEdit {
 	typedef TQTextEdit inherited;
 
   public:
-	KConsole( TQWidget *_parent = 0 );
+	KConsole( TQWidget *_parent = nullptr );
 	~KConsole();
 
   private slots:

@@ -33,7 +33,7 @@ void Repository::add(const TQCString &key, Data_entry &data)
     if (data.timeout == 0)
         data.timeout = (unsigned) -1;
     else
-        data.timeout += time(0L);
+        data.timeout += time(nullptr);
     head_time = TQMIN(head_time, data.timeout);
     repo.insert(key, data);
 }
@@ -163,7 +163,7 @@ TQCString Repository::find(const TQCString &key) const
 
 int Repository::expire()
 {
-    unsigned current = time(0L);
+    unsigned current = time(nullptr);
     if (current < head_time)
 	return 0;
 

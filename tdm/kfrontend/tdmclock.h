@@ -31,7 +31,7 @@ class KdmClock : public TQFrame {
 	typedef TQFrame inherited;
 
   public:
-	KdmClock( TQWidget *parent=0, const char *name=0 );
+	KdmClock( TQWidget *parent=nullptr, const char *name=nullptr );
 
   protected:
 	virtual void showEvent( TQShowEvent * );

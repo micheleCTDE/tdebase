@@ -41,11 +41,11 @@ bool TQTDEIntegration::enabled()
 
 static TQCString findLibrary()
     {
-    if( getenv( "TDE_FULL_SESSION" ) == NULL )
+    if( !getenv( "TDE_FULL_SESSION" ) )
         return "";
     if( getenv( "TDE_FULL_SESSION" )[ 0 ] != 't' && getenv( "TDE_FULL_SESSION" )[ 0 ] != '1' )
         return "";
-    if( getenv( "TQT_NO_TDE_INTEGRATION" ) == NULL
+    if( !getenv( "TQT_NO_TDE_INTEGRATION" )
         || getenv( "TQT_NO_TDE_INTEGRATION" )[ 0 ] == '0' )
         {
         return TQCString( TQTTDELIBDIR ) + "/libtqttde";
@@ -55,7 +55,7 @@ static TQCString findLibrary()
 
 static long parentToWinId( const TQWidget* w )
     {
-    if( w != NULL )
+    if( w )
         return w->topLevelWidget()->winId();
     // try to find some usable parent
     if( tqApp->activeWindow() && w != tqApp->activeWindow())
@@ -67,7 +67,7 @@ static long parentToWinId( const TQWidget* w )
 
 inline static TQFont fontPtrToFontRef( const TQFont* f )
     {
-    return f != NULL ? *f : TQFont();
+    return f ? *f : TQFont();
     }
 
 // ---

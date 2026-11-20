@@ -42,8 +42,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 class TDMPasswordEdit : public KPasswordEdit {
 public:
-	TDMPasswordEdit( TQWidget *parent ) : KPasswordEdit( parent, 0 ) {}
-	TDMPasswordEdit( KPasswordEdit::EchoModes echoMode, TQWidget *parent ) : KPasswordEdit( echoMode, parent, 0 ) {}
+	TDMPasswordEdit( TQWidget *parent ) : KPasswordEdit( parent, nullptr ) {}
+	TDMPasswordEdit( KPasswordEdit::EchoModes echoMode, TQWidget *parent ) : KPasswordEdit( echoMode, parent, nullptr ) {}
 protected:
 	virtual void contextMenuEvent( TQContextMenuEvent * ) {}
 };
@@ -78,17 +78,17 @@ KWinbindGreeter::KWinbindGreeter( KGreeterPluginHandler *_handler,
 	userEntryLocked(false),
 	suppressInfoMsg(false)
 {
-	KdmItem *user_entry = 0, *pw_entry = 0, *domain_entry = 0;
-	TQGridLayout *grid = 0;
+	KdmItem *user_entry = nullptr, *pw_entry = nullptr, *domain_entry = nullptr;
+	TQGridLayout *grid = nullptr;
 
 	int line = 0;
-	layoutItem = 0;
+	layoutItem = nullptr;
 
 	if (themer &&
 	    (!(user_entry = themer->findNode( "user-entry" )) ||
 	     !(pw_entry = themer->findNode( "pw-entry" )) ||
 	     !(domain_entry = themer->findNode( "domain-entry" ))))
-		themer = 0;
+		themer = nullptr;
 
 	if (!themer)
 	{
@@ -96,11 +96,11 @@ KWinbindGreeter::KWinbindGreeter( KGreeterPluginHandler *_handler,
 		layoutItem = grid;
 	}
 
-	domainLabel = loginLabel = passwdLabel = passwd1Label = passwd2Label = 0;
-	domainCombo = 0;
-	loginEdit = 0;
-	passwdEdit = passwd1Edit = passwd2Edit = 0;
-	m_domainLister = 0;
+	domainLabel = loginLabel = passwdLabel = passwd1Label = passwd2Label = nullptr;
+	domainCombo = nullptr;
+	loginEdit = nullptr;
+	passwdEdit = passwd1Edit = passwd2Edit = nullptr;
+	m_domainLister = nullptr;
 	if (ctx == ExUnlock || ctx == ExChangeTok)
 		splitEntity( KUser().loginName(), fixedDomain, fixedUser );
 	else
@@ -411,7 +411,7 @@ KWinbindGreeter::textPrompt( const char *prompt, bool echo, bool nonBlocking )
 			handler->gplugMsgBox( TQMessageBox::Critical,
 			                      i18n("Unrecognized prompt \"%1\"")
 			                      .arg( prompt ) );
-			handler->gplugReturnText( 0, 0 );
+			handler->gplugReturnText( nullptr, 0 );
 			exp = -1;
 			return;
 		}
@@ -484,7 +484,7 @@ KWinbindGreeter::abort()
 	running = false;
 	if (exp >= 0) {
 		exp = -1;
-		handler->gplugReturnText( 0, 0 );
+		handler->gplugReturnText( nullptr, 0 );
 	}
 }
 
@@ -593,7 +593,7 @@ KWinbindGreeter::slotLoginLostFocus()
 		if (curUser == ent)
 			return;
 		exp = -1;
-		handler->gplugReturnText( 0, 0 );
+		handler->gplugReturnText( nullptr, 0 );
 	}
 	curUser = ent;
 	handler->gplugSetUser( curUser );
@@ -635,7 +635,7 @@ void
 KWinbindGreeter::slotEndDomainList()
 {
     delete m_domainLister;
-    m_domainLister = 0;
+    m_domainLister = nullptr;
 
     TQStringList domainList;
     domainList = staticDomains;

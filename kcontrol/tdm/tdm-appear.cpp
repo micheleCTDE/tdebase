@@ -56,7 +56,7 @@ extern TDESimpleConfig *config;
 #define TSAK_LOCKFILE "/tmp/tdesocket-global/tsak.lock"
 
 TDMAppearanceWidget::TDMAppearanceWidget(TQWidget *parent, const char *name)
-  : TQWidget(parent, name), sakwarning(0)
+  : TQWidget(parent, name), sakwarning(nullptr)
 {
   TQString wtstr;
 
@@ -384,7 +384,7 @@ void TDMAppearanceWidget::slotLogoButtonClicked()
     KImageIO::registerFormats();
     KFileDialog dialogue(locate("data", TQString::fromLatin1("tdm/pics/")),
 			 KImageIO::pattern( KImageIO::Reading ),
-			 this, 0, true);
+			 this, nullptr, true);
     dialogue.setOperationMode( KFileDialog::Opening );
     dialogue.setMode( KFile::File | KFile::LocalOnly );
 

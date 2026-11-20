@@ -217,7 +217,7 @@ bool
 DM::canShutdown()
 {
 	if (DMType == OldTDM) {
-		return strstr( ctl.ascii(), ",maysd" ) != 0;
+		return strstr(ctl.ascii(), ",maysd") != nullptr;
 	}
 
 	TQCString re;

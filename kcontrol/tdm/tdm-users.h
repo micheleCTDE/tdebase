@@ -42,7 +42,7 @@ class TDMUsersWidget : public TQWidget
 	TQ_OBJECT
 
 public:
-	TDMUsersWidget( TQWidget *parent = 0, const char *name = 0 );
+	TDMUsersWidget( TQWidget *parent = nullptr, const char *name = nullptr );
 
 	void load();
 	void save();

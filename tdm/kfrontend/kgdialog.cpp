@@ -39,14 +39,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include <stdlib.h>
 
-KGDialog::KGDialog( bool themed ) : inherited( 0, !themed )
+KGDialog::KGDialog( bool themed ) : inherited( nullptr, !themed )
 {
 #ifdef WITH_TDM_XCONSOLE
 	consoleView = _showLog ? new KConsole( this ) : 0;
 #endif
 
-	optMenu = 0;
-	verify = 0;
+	optMenu = nullptr;
+	verify = nullptr;
 }
 
 void
@@ -171,7 +171,7 @@ KGDialog::slotConsole()
 	if (sess) {
 		if (verify)
 			verify->suspend();
-		int ret = TDMConfShutdown( -1, sess, SHUT_CONSOLE, 0 ).exec();
+		int ret = TDMConfShutdown( -1, sess, SHUT_CONSOLE, nullptr ).exec();
 		if (verify)
 			verify->resume();
 		disposeSessions( sess );
@@ -198,7 +198,7 @@ KGDialog::slotShutdown( int id )
 		else
 			TDMSlimShutdown( this ).exec();
 	} else
-		TDMSlimShutdown::externShutdown( id, 0, -1 );
+		TDMSlimShutdown::externShutdown( id, nullptr, -1 );
 	if (verify)
 		verify->resume();
 }

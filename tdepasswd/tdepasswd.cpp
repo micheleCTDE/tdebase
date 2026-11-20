@@ -21,7 +21,7 @@
 
 static TDECmdLineOptions options[] = 
 {
-    { "+[user]", I18N_NOOP("Change password of this user"), 0 },
+    { "+[user]", I18N_NOOP("Change password of this user"), nullptr },
     TDECmdLineLastOption
 };
 
@@ -57,7 +57,7 @@ int main(int argc, char **argv)
     /* You must be able to run "tdepasswd loginName" */
     if ( !user.isEmpty() && user!=KUser().loginName() && !bRoot)
     {
-        KMessageBox::sorry(0, i18n("You need to be root to change the password of other users."));
+        KMessageBox::sorry(nullptr, i18n("You need to be root to change the password of other users."));
         return 0;
     }
 

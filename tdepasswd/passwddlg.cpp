@@ -137,7 +137,7 @@ bool TDEpasswd2Dialog::checkPassword(const TQString &password)
         if (!msg.isEmpty())
             msg = "<p>\"<i>" + msg + "</i>\"";
         msg = "<qt>" + i18n("Your password has been changed.") + msg;
-        KMessageBox::information(0L, msg);
+        KMessageBox::information(nullptr, msg);
         return true;
     }
 

@@ -42,7 +42,7 @@ extern bool has_twin;
 extern bool is_themed;
 
 FDialog::FDialog( TQWidget *parent, bool framed )
-	: inherited( parent, 0, true, (framed&&has_twin)?0:WX11BypassWM ), winFrame(NULL), m_wmTitle(has_twin)
+	: inherited( parent, nullptr, true, (framed&&has_twin)?0:WX11BypassWM ), winFrame(nullptr), m_wmTitle(has_twin)
 {
 	if (framed) {
 		// Signal that we do not want any window controls to be shown at all
@@ -52,14 +52,14 @@ FDialog::FDialog( TQWidget *parent, bool framed )
 	}
 
 	if (framed) {
-		winFrame = new TQFrame( this, 0, TQt::WNoAutoErase );
+		winFrame = new TQFrame( this, nullptr, TQt::WNoAutoErase );
 		if (m_wmTitle)
 			winFrame->setFrameStyle( TQFrame::NoFrame );
 		else
 			winFrame->setFrameStyle( TQFrame::WinPanel | TQFrame::Raised );
 		winFrame->setLineWidth( 2 );
 	} else
-		winFrame = 0;
+		winFrame = nullptr;
 
 	setCaption(TDM_LOGIN_SCREEN_BASE_TITLE);
 

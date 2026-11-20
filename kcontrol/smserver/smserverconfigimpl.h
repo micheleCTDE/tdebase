@@ -28,7 +28,7 @@
 class SMServerConfigImpl : public SMServerConfigDlg  {
    TQ_OBJECT
 public:
-	SMServerConfigImpl(TQWidget *parent=0, const char *name=0);
+	SMServerConfigImpl(TQWidget *parent=nullptr, const char *name=nullptr);
 	~SMServerConfigImpl();
 public slots: // Public slots
   /** No descriptions */

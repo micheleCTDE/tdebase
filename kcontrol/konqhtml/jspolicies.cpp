@@ -38,7 +38,7 @@ JSPolicies::JSPolicies(TDEConfig* config,const TQString &group,
 	Policies(config,group,global,domain,"javascript.","EnableJavaScript") {
 }
 
-JSPolicies::JSPolicies() : Policies(0,TQString::null,false,
+JSPolicies::JSPolicies() : Policies(nullptr,TQString::null,false,
 	TQString::null,TQString::null,TQString::null) {
 }
 
@@ -364,19 +364,19 @@ void JSPoliciesFrame::refresh() {
   TQRadioButton *button;
   button = static_cast<TQRadioButton *>(js_popup->find(
   		policies->window_open));
-  if (button != 0) button->setChecked(true);
+  if (button) button->setChecked(true);
   button = static_cast<TQRadioButton *>(js_resize->find(
   		policies->window_resize));
-  if (button != 0) button->setChecked(true);
+  if (button) button->setChecked(true);
   button = static_cast<TQRadioButton *>(js_move->find(
   		policies->window_move));
-  if (button != 0) button->setChecked(true);
+  if (button) button->setChecked(true);
   button = static_cast<TQRadioButton *>(js_focus->find(
   		policies->window_focus));
-  if (button != 0) button->setChecked(true);
+  if (button) button->setChecked(true);
   button = static_cast<TQRadioButton *>(js_statusbar->find(
   		policies->window_status));
-  if (button != 0) button->setChecked(true);
+  if (button) button->setChecked(true);
 }
 
 void JSPoliciesFrame::setWindowOpenPolicy(int id) {

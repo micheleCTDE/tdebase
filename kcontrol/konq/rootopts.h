@@ -37,7 +37,7 @@ class DesktopPathConfig : public TDECModule
 {
         TQ_OBJECT
 public:
-        DesktopPathConfig(TQWidget *parent = 0L, const char *name = 0L );
+        DesktopPathConfig(TQWidget *parent = nullptr, const char *name = nullptr );
         virtual void load();
         virtual void load( bool useDefaults );
         virtual void save();

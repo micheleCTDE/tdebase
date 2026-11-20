@@ -36,7 +36,7 @@ class FilterOptions : public TDECModule
     TQ_OBJECT
 
 public:
-    FilterOptions(TDEInstance *instance, TQWidget *parent = 0, const char *name = 0);
+    FilterOptions(TDEInstance *instance, TQWidget *parent = nullptr, const char *name = nullptr);
 
     void load();
     void load( bool useDefaults );

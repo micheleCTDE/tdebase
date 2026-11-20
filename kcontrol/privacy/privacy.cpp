@@ -47,10 +47,10 @@ Privacy::Privacy(TQWidget *parent, const char *name)
 
   TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcm_privacy"), I18N_NOOP("TDE Privacy Control Module"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   I18N_NOOP("(c) 2003 Ralf Hoelzer"));
 
-  about->addAuthor("Ralf Hoelzer", 0, "ralf@well.com");
+  about->addAuthor("Ralf Hoelzer", nullptr, "ralf@well.com");
   about->addAuthor("Benjamin Meyer", I18N_NOOP("Thumbnail Cache"), "ben+kdeprivacy@meyerhome.net");
   setAboutData( about );
 

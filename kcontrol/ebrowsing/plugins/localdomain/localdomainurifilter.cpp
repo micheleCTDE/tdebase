@@ -74,7 +74,7 @@ bool LocalDomainURIFilter::isLocalDomainHost( TQString& cmd ) const
     TQString host( cmd.left( cmd.find( '/' ) ) );
     host.truncate( host.find( ':' ) ); // Remove port number
 
-    if( !(host == last_host && last_time > time( NULL ) - 5 ) ) {
+    if( !(host == last_host && last_time > time( nullptr ) - 5 ) ) {
 
         TQString helper = TDEStandardDirs::findExe(TQString::fromLatin1( "klocaldomainurifilterhelper" ));
         if( helper.isEmpty())
@@ -90,7 +90,7 @@ bool LocalDomainURIFilter::isLocalDomainHost( TQString& cmd ) const
             return last_result = false;
 
         last_host = host;
-        last_time = time( (time_t *)0 );
+        last_time = time( (time_t *)nullptr );
 
         last_result = proc.wait( 1 ) && proc.normalExit() && !proc.exitStatus();
 

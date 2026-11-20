@@ -70,7 +70,7 @@ KURIFilterModule::KURIFilterModule(TQWidget *parent, const char *name, const TQS
     TQPtrListIterator<KURIFilterPlugin> it = filter->pluginsIterator();
     for (; it.current(); ++it)
     {
-        TDECModule *module = it.current()->configModule(this, 0);
+        TDECModule *module = it.current()->configModule(this, nullptr);
         if (module)
         {
             modules.append(module);

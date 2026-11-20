@@ -212,7 +212,7 @@ public:
    * @param parent parent widget
    */
   JSPoliciesFrame(JSPolicies *policies, const TQString &title,
-		TQWidget* parent = 0);
+		TQWidget* parent = nullptr);
 
   virtual ~JSPoliciesFrame();
 

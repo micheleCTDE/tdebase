@@ -488,7 +488,7 @@ const TQString& FilterOptions::getCurrentCategory()
 
 void FilterOptions::addSearchProvider()
 {
-    SearchProviderDialog dlg(0, getCurrentCategory(), this);
+    SearchProviderDialog dlg(nullptr, getCurrentCategory(), this);
     if (dlg.exec())
     {
         m_dlg->lvSearchProviders->setSelected(displaySearchProvider(dlg.provider()), true);

@@ -32,7 +32,7 @@ class KCMDnssd: public ConfigDialog
 	TQ_OBJECT
 
 public:
-	KCMDnssd( TQWidget *parent=0, const char *name=0, const TQStringList& = TQStringList() );
+	KCMDnssd( TQWidget *parent=nullptr, const char *name=nullptr, const TQStringList& = TQStringList() );
 	~KCMDnssd();
 	virtual void save();
 	virtual void load();

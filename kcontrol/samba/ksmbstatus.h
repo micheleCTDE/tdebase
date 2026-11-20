@@ -36,7 +36,7 @@ class NetMon : public TQWidget
 {
 TQ_OBJECT
 public:
-   NetMon(TQWidget *parent, TDEConfig * config=0, const char * name=0);
+   NetMon(TQWidget *parent, TDEConfig * config=nullptr, const char * name=nullptr);
    void saveSettings() {};
    void loadSettings() {};
 private:

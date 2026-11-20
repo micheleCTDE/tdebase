@@ -28,7 +28,7 @@ class userInterOpts : public userInterOptsBase
 
   public:
     userInterOpts(TDEConfig *config, TQString groupName,
-                  TQWidget* parent =0, const char* name =0);
+                  TQWidget* parent =nullptr, const char* name =nullptr);
 
     void load();
     void load(bool useDefaults);

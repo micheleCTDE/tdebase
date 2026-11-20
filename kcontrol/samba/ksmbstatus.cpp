@@ -37,7 +37,7 @@
 NetMon::NetMon( TQWidget * parent, TDEConfig *config, const char * name )
    : TQWidget(parent, name)
    ,configFile(config)
-   ,showmountProc(0)
+   ,showmountProc(nullptr)
    ,strShare("")
    ,strUser("")
    ,strGroup("")
@@ -185,7 +185,7 @@ void NetMon::update()
    else
    {
       // ok -> count the number of locked files for each pid
-      for (TQListViewItem *row=list->firstChild();row!=0;row=row->itemBelow())
+      for (TQListViewItem *row=list->firstChild();row;row=row->itemBelow())
       {
 //         cerr<<"NetMon::update: this should be the pid: "<<row->text(5)<<endl;
          int pid=row->text(5).toInt();
@@ -193,7 +193,7 @@ void NetMon::update()
       }
    }
    delete process;
-   process=0;
+   process=nullptr;
 
    readingpart=nfs;
    delete showmountProc;
@@ -209,7 +209,7 @@ void NetMon::update()
    if (!showmountProc->start(TDEProcess::NotifyOnExit,TDEProcess::Stdout)) // run showmount
    {
       delete showmountProc;
-      showmountProc=0;
+      showmountProc=nullptr;
    }
 
    version->adjustSize();
@@ -220,6 +220,6 @@ void NetMon::killShowmount()
 {
    //kdDebug()<<"killShowmount()"<<endl;
     delete showmountProc;
-    showmountProc=0;
+    showmountProc=nullptr;
 }
 

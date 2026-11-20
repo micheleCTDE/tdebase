@@ -134,7 +134,7 @@ bool KPrivacyManager::clearWebHistory()
   if(!isApplicationRegistered("konqueror"))
   {
     kdDebug() << "couldn't find Konqueror instance, preloading." << endl;
-    kapp->tdeinitExec("konqueror", args, 0,0);
+    kapp->tdeinitExec("konqueror", args, nullptr,nullptr);
   }
 
   return kapp->dcopClient()->send( "konqueror*", "KonqHistoryManager",

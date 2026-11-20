@@ -32,7 +32,7 @@
 class SambaContainer:public TDECModule
 {
    public:
-      SambaContainer(TQWidget *parent=0, const char * name=0, const TQStringList &list = TQStringList() );
+      SambaContainer(TQWidget *parent=nullptr, const char * name=nullptr, const TQStringList &list = TQStringList() );
       virtual ~SambaContainer();
       virtual void load();
       virtual void save();
@@ -86,14 +86,14 @@ SambaContainer::SambaContainer(TQWidget *parent, const char* name, const TQStrin
     TDEAboutData *about =
     new TDEAboutData(I18N_NOOP("kcmsamba"),
 		I18N_NOOP("TDE Panel System Information Control Module"),
-		0, 0, TDEAboutData::License_GPL,
+		nullptr, nullptr, TDEAboutData::License_GPL,
 		I18N_NOOP("(c) 2002 KDE Information Control Module Samba Team"));
-    about->addAuthor("Michael Glauche", 0, "glauche@isa.rwth-aachen.de");
-    about->addAuthor("Matthias Hoelzer", 0, "hoelzer@kde.org");
-    about->addAuthor("David Faure", 0, "faure@kde.org");
-    about->addAuthor("Harald Koschinski", 0, "Harald.Koschinski@arcormail.de");
-    about->addAuthor("Wilco Greven", 0, "greven@kde.org");
-    about->addAuthor("Alexander Neundorf", 0, "neundorf@kde.org");
+    about->addAuthor("Michael Glauche", nullptr, "glauche@isa.rwth-aachen.de");
+    about->addAuthor("Matthias Hoelzer", nullptr, "hoelzer@kde.org");
+    about->addAuthor("David Faure", nullptr, "faure@kde.org");
+    about->addAuthor("Harald Koschinski", nullptr, "Harald.Koschinski@arcormail.de");
+    about->addAuthor("Wilco Greven", nullptr, "greven@kde.org");
+    about->addAuthor("Alexander Neundorf", nullptr, "neundorf@kde.org");
     setAboutData( about );
 }
 

@@ -34,12 +34,12 @@ class KURISearchFilter : public KURIFilterPlugin, public DCOPObject
     TQ_OBJECT
     K_DCOP
 public:
-    KURISearchFilter(TQObject *parent = 0, const char *name = 0, 
+    KURISearchFilter(TQObject *parent = nullptr, const char *name = nullptr,
                      const TQStringList &args = TQStringList() );
     ~KURISearchFilter();
 
     virtual bool filterURI( KURIFilterData& ) const;
-    virtual TDECModule *configModule(TQWidget *parent = 0, const char *name = 0) const;
+    virtual TDECModule *configModule(TQWidget *parent = nullptr, const char *name = nullptr) const;
     virtual TQString configName() const;
 
 k_dcop:

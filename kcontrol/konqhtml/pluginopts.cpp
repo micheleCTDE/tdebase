@@ -48,7 +48,7 @@ KPluginOptions::KPluginOptions( TDEConfig* config, TQString group, TQWidget *par
     : TDECModule( parent, "kcmkonqhtml" ),
       m_pConfig( config ),
       m_groupname( group ),
-      m_nspluginscan (0),
+      m_nspluginscan (nullptr),
       global_policies(config,group,true)
 {
     TQVBoxLayout* toplevel = new TQVBoxLayout( this, 0, KDialog::spacingHint() );
@@ -296,7 +296,7 @@ void KPluginOptions::scan()
     if (!scanExe) {
         kdDebug() << "can't find nspluginviewer" << endl;
         delete m_nspluginscan; 
-        m_nspluginscan = 0L;
+        m_nspluginscan = nullptr;
 
         KMessageBox::sorry ( this,
                              i18n("The nspluginscan executable cannot be found. "
@@ -334,8 +334,8 @@ void KPluginOptions::scanDone()
     m_progress->setProgress(100);
     load();
 
-    delete m_progress; m_progress = 0L;
-    m_nspluginscan->deleteLater(); m_nspluginscan = 0L;
+    delete m_progress; m_progress = nullptr;
+    m_nspluginscan->deleteLater(); m_nspluginscan = nullptr;
     m_widget->scanButton->setEnabled(true);
 }
 
@@ -411,7 +411,7 @@ void KPluginOptions::dirSave( TDEConfig *config )
     // create stringlist
     TQStringList paths;
     TQListBoxItem *item = m_widget->dirList->firstItem();
-    for ( ; item!=0; item=item->next() )
+    for ( ; item; item=item->next() )
         if ( !item->text().isEmpty() )
             paths << item->text();
 
@@ -424,13 +424,13 @@ void KPluginOptions::dirSave( TDEConfig *config )
 
 void KPluginOptions::dirSelect( TQListBoxItem *item )
 {
-    m_widget->dirEdit->setEnabled( item!=0 );
-    m_widget->dirRemove->setEnabled( item!=0 );
+    m_widget->dirEdit->setEnabled( item != nullptr );
+    m_widget->dirRemove->setEnabled( item != nullptr );
 
     unsigned cur = m_widget->dirList->index(m_widget->dirList->selectedItem());
-    m_widget->dirDown->setEnabled( item!=0 && cur<m_widget->dirList->count()-1 );
-    m_widget->dirUp->setEnabled( item!=0 && cur>0 );
-    m_widget->dirEdit->setURL( item!=0 ? item->text() : TQString() );
+    m_widget->dirDown->setEnabled( item && cur<m_widget->dirList->count()-1 );
+    m_widget->dirUp->setEnabled( item && cur>0 );
+    m_widget->dirEdit->setURL( item ? item->text() : TQString() );
  }
 
 
@@ -530,8 +530,8 @@ void KPluginOptions::pluginLoad( TDEConfig* /*config*/ )
 
     // read in cache
     TQString line, plugin;
-    TQListViewItem *next = 0;
-    TQListViewItem *lastMIME = 0;
+    TQListViewItem *next = nullptr;
+    TQListViewItem *lastMIME = nullptr;
     while ( !cache.atEnd() ) {
 
         line = cache.readLine();
@@ -550,7 +550,7 @@ void KPluginOptions::pluginLoad( TDEConfig* /*config*/ )
             next->setSelectable( false );
             next->setExpandable( true );
 
-            lastMIME = 0;
+            lastMIME = nullptr;
 
             continue;
         }
@@ -567,7 +567,7 @@ void KPluginOptions::pluginLoad( TDEConfig* /*config*/ )
             lastMIME->setSelectable( false );
             lastMIME->setExpandable( true );
 
-            TQListViewItem *last = new TQListViewItem( lastMIME, 0, i18n("Description"), name );
+            TQListViewItem *last = new TQListViewItem( lastMIME, nullptr, i18n("Description"), name );
             last->setOpen( false );
             last->setSelectable( false );
             last->setExpandable( false );

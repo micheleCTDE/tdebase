@@ -535,7 +535,7 @@ bool TDEShortURIFilter::filterURI( KURIFilterData& data ) const
 
 TDECModule* TDEShortURIFilter::configModule( TQWidget*, const char* ) const
 {
-    return 0; //new TDEShortURIOptions( parent, name );
+    return nullptr; //new TDEShortURIOptions( parent, name );
 }
 
 TQString TDEShortURIFilter::configName() const

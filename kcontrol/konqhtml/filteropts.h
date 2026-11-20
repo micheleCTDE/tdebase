@@ -32,7 +32,7 @@ class KCMFilter : public TDECModule
 {
     TQ_OBJECT
 public:
-    KCMFilter( TDEConfig* config, TQString group, TQWidget* parent = 0, const char* name = 0 );
+    KCMFilter( TDEConfig* config, TQString group, TQWidget* parent = nullptr, const char* name = nullptr );
     ~KCMFilter();
     
     void load();

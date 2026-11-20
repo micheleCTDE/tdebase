@@ -68,7 +68,7 @@ public:
    * @param name internal name for debugging
    */
   DomainListView(TDEConfig *config,const TQString &title,TQWidget *parent,
-  		const char *name = 0);
+		const char *name = nullptr);
 
   virtual ~DomainListView();
 

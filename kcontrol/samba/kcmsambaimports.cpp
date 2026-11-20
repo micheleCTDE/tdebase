@@ -67,11 +67,11 @@ void ImportsView::updateList()
    char buf[250];
    TQCString s(""),strSource, strMount, strType;
    FILE *f=popen("mount","r");
-   if (f==0) return;
+   if (!f) return;
    do
    {
       e=fgets(buf,250,f);
-      if (e!=0)
+      if (e)
       {
          s=buf;
          if ((s.contains(" nfs ")) || (s.contains(" smbfs ")))

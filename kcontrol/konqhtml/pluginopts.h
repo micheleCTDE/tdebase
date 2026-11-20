@@ -56,7 +56,7 @@ class PluginDomainListView : public DomainListView {
   TQ_OBJECT
 public:
   PluginDomainListView(TDEConfig *config,const TQString &group,KPluginOptions *opt,
-  		TQWidget *parent,const char *name = 0);
+		TQWidget *parent,const char *name = nullptr);
   virtual ~PluginDomainListView();
 
 protected:
@@ -95,7 +95,7 @@ class KPluginOptions : public TDECModule
     TQ_OBJECT
 
 public:
-    KPluginOptions( TDEConfig* config, TQString group, TQWidget* parent = 0, const char* name = 0 );
+    KPluginOptions( TDEConfig* config, TQString group, TQWidget* parent = nullptr, const char* name = nullptr );
 	~KPluginOptions();
 
     virtual void load();

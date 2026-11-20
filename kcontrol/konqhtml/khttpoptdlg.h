@@ -19,7 +19,7 @@ class KHTTPOptions : public TDECModule
 {
 TQ_OBJECT
   public:
-    KHTTPOptions(TDEConfig *config, TQString group, TQWidget *parent = 0L, const char *name = 0L);
+    KHTTPOptions(TDEConfig *config, TQString group, TQWidget *parent = nullptr, const char *name = nullptr);
 
     virtual void load();
     virtual void load( bool useDefaults );

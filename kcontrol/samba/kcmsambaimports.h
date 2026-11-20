@@ -32,7 +32,7 @@ class ImportsView: public TQWidget
 {
    TQ_OBJECT
    public:
-      ImportsView(TQWidget *parent, TDEConfig *config=0, const char * name=0);
+      ImportsView(TQWidget *parent, TDEConfig *config=nullptr, const char * name=nullptr);
       virtual ~ImportsView() {};
       void saveSettings() {};
       void loadSettings() {};

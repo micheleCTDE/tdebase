@@ -40,7 +40,7 @@
 StatisticsView::StatisticsView(TQWidget *parent,TDEConfig *config, const char *name)
    :TQWidget (parent, name)
    ,configFile(config)
-   ,dataList(0)
+   ,dataList(nullptr)
    ,connectionsCount(0)
    ,filesCount(0)
    ,calcCount(0)
@@ -118,7 +118,7 @@ StatisticsView::StatisticsView(TQWidget *parent,TDEConfig *config, const char *n
 
    connect(clearButton,TQ_SIGNAL(clicked()),this,TQ_SLOT(clearStatistics()));
    connect(calcButton,TQ_SIGNAL(clicked()),this,TQ_SLOT(calculate()));
-   setListInfo(0,0,0);
+   setListInfo(nullptr,0,0);
 }
 
 void StatisticsView::setListInfo(TQListView *list, int nrOfFiles, int nrOfConnections)
@@ -133,7 +133,7 @@ void StatisticsView::setListInfo(TQListView *list, int nrOfFiles, int nrOfConnec
 
 void StatisticsView::calculate()
 {
-   if (dataList==0) return;
+   if (!dataList) return;
    TQApplication::setOverrideCursor(TQt::waitCursor);
    int connCount(0);
    if (eventCb->currentText()==i18n("Connection"))
@@ -146,7 +146,7 @@ void StatisticsView::calculate()
       TQRegExp rHost(hostLe->text(),false,true);
       TQString item2, item3;
       TQListViewItem* item=dataList->firstChild();
-      while (item!=0)
+      while (item)
       {
          if (connCount)
          {
@@ -176,9 +176,9 @@ void StatisticsView::calculate()
          };
          item=item->nextSibling();
       };
-      for (LogItem* tmpItem=sLog.items.first();tmpItem!=0;tmpItem=sLog.items.next())
+      for (LogItem* tmpItem=sLog.items.first();tmpItem;tmpItem=sLog.items.next())
       {
-         for (SmallLogItem *tmpStr=tmpItem->accessed.first();tmpStr!=0;tmpStr=tmpItem->accessed.next())
+         for (SmallLogItem *tmpStr=tmpItem->accessed.first();tmpStr;tmpStr=tmpItem->accessed.next())
          {
             calcCount++;
             TQString number("");
@@ -197,7 +197,7 @@ void StatisticsView::calculate()
       TQRegExp rService(serviceLe->text(),false,true);
       TQRegExp rHost(hostLe->text(),false,true);
       TQListViewItem* item=dataList->firstChild();
-      while (item!=0)
+      while (item)
       {
          if (connCount)
          {
@@ -231,10 +231,10 @@ void StatisticsView::clearStatistics()
 void SambaLog::printItems()
 {
    kdDebug() << "****** printing items: ******" << endl;
-   for (LogItem* tmpItem=items.first();tmpItem!=0;tmpItem=items.next())
+   for (LogItem* tmpItem=items.first();tmpItem;tmpItem=items.next())
    {
       kdDebug() << "SERVICE: " << tmpItem->name << endl;
-      for (SmallLogItem* tmpLog=tmpItem->accessed.first();tmpLog!=0;tmpLog=tmpItem->accessed.next())
+      for (SmallLogItem* tmpLog=tmpItem->accessed.first();tmpLog;tmpLog=tmpItem->accessed.next())
          kdDebug() << "      accessed by: " << tmpLog->name << "  " << tmpLog->count << endl;
    };
    kdDebug() << "------ end of printing ------" << endl << endl;
@@ -243,8 +243,8 @@ void SambaLog::printItems()
 LogItem* SambaLog::itemInList(TQString name)
 {
    LogItem* tmpItem(items.first());
-   LogItem* foundItem(0);
-   while ((tmpItem!=0) && (foundItem==0))
+   LogItem* foundItem(nullptr);
+   while (tmpItem && !foundItem)
    {
       if (tmpItem->name==name) foundItem=tmpItem;
       tmpItem=items.next();
@@ -256,7 +256,7 @@ void SambaLog::addItem(TQString share, TQString user)
 {
    //cout<<"            adding connection: -"<<share<<"-   -"<<user<<"-"<<endl;
    LogItem* tmp(itemInList(share));
-   if (tmp!=0)
+   if (tmp)
    {
       tmp->count++;
       tmp->addItem(user);
@@ -270,8 +270,8 @@ void SambaLog::addItem(TQString share, TQString user)
 SmallLogItem* LogItem::itemInList(TQString name)
 {
    SmallLogItem* tmpItem(accessed.first());
-   SmallLogItem* foundItem(0);
-   while ((tmpItem!=0) && (foundItem==0))
+   SmallLogItem* foundItem(nullptr);
+   while (tmpItem && !foundItem)
    {
       if (tmpItem->name==name) foundItem=tmpItem;
       tmpItem=accessed.next();
@@ -282,7 +282,7 @@ SmallLogItem* LogItem::itemInList(TQString name)
 void LogItem::addItem (TQString host)
 {
    SmallLogItem* tmp(itemInList(host));
-   if (tmp!=0)
+   if (tmp)
       tmp->count++;
    else
       accessed.append(new SmallLogItem(host));

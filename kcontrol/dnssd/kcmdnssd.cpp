@@ -57,12 +57,12 @@ KCMDnssd::KCMDnssd(TQWidget *parent, const char *name, const TQStringList&)
 		: ConfigDialog(parent, name), m_wdchanged(false)
 {
 	setAboutData(new TDEAboutData(I18N_NOOP("kcm_tdednssd"),
-	                            I18N_NOOP("ZeroConf configuration"),0,0,TDEAboutData::License_GPL,
+	                            I18N_NOOP("ZeroConf configuration"),nullptr,nullptr,TDEAboutData::License_GPL,
 	                            I18N_NOOP("(C) 2004,2005 Jakub Stachowski")));
 	setQuickHelp(i18n("Setup services browsing with ZeroConf"));
 	if (geteuid()!=0) tabs->removePage(tab_2); // normal user cannot change wide-area settings
 	// show only global things in 'administrator mode' to prevent confusion
-		else if (getenv("TDESU_USER")!=0) tabs->removePage(tab); 
+		else if (getenv("TDESU_USER")) tabs->removePage(tab);
 	addConfig(DNSSD::Configuration::self(),this);
 	// it is host-wide setting so it has to be in global config file
 	domain = new KSimpleConfig( TQString::fromLatin1( KDE_CONFDIR "/tdednssdrc" ));

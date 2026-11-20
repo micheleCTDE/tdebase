@@ -66,7 +66,7 @@ class JavaDomainListView : public DomainListView {
   TQ_OBJECT
 public:
   JavaDomainListView(TDEConfig *config,const TQString &group,KJavaOptions *opt,
-  		TQWidget *parent,const char *name = 0);
+		TQWidget *parent,const char *name = nullptr);
   virtual ~JavaDomainListView();
 
   /** remnant for importing pre KDE 3.2 settings
@@ -89,7 +89,7 @@ class KJavaOptions : public TDECModule
     TQ_OBJECT
 
 public:
-    KJavaOptions( TDEConfig* config, TQString group, TQWidget* parent = 0, const char* name = 0 );
+    KJavaOptions( TDEConfig* config, TQString group, TQWidget* parent = nullptr, const char* name = nullptr );
 
     virtual void load();
     virtual void load( bool useDefaults );

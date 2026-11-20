@@ -49,7 +49,7 @@
  * tdelibs/tdeio/tests/kurifiltertest
  */
 
-KURISearchFilterEngine *KURISearchFilterEngine::s_pSelf = 0;
+KURISearchFilterEngine *KURISearchFilterEngine::s_pSelf = nullptr;
 static KStaticDeleter<KURISearchFilterEngine> kurisearchfilterengsd;
 
 KURISearchFilterEngine::KURISearchFilterEngine()
@@ -530,7 +530,7 @@ void KURISearchFilterEngine::loadConfig()
   m_bVerbose = config.readBoolEntry("Verbose", false);
 
   // Use either a white space or a : as the keyword delimiter...
-  if (strchr (" :",m_cKeywordDelimiter) == 0)
+  if (!strchr (" :",m_cKeywordDelimiter))
     m_cKeywordDelimiter = ':';
 
   PIDDBG << "Keyword Delimiter: " << m_cKeywordDelimiter << endl;

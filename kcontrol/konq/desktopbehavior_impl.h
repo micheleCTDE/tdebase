@@ -30,7 +30,7 @@ class DesktopBehavior : public DesktopBehaviorBase
 {
         TQ_OBJECT
 public:
-        DesktopBehavior(TDEConfig *config, TQWidget *parent = 0L, const char *name = 0L );
+        DesktopBehavior(TDEConfig *config, TQWidget *parent = nullptr, const char *name = nullptr );
         virtual void load();
         virtual void load( bool useDefaults );
         virtual void save();
@@ -72,7 +72,7 @@ class DesktopBehaviorModule : public TDECModule
         TQ_OBJECT
 
 public:
-        DesktopBehaviorModule(TDEConfig *config, TQWidget *parent = 0L, const char *name = 0L );
+        DesktopBehaviorModule(TDEConfig *config, TQWidget *parent = nullptr, const char *name = nullptr );
         virtual void load() { m_behavior->load(); emit TDECModule::changed( false ); }
         virtual void save() { m_behavior->save(); emit TDECModule::changed( false ); }
         virtual void defaults() { m_behavior->defaults(); emit TDECModule::changed( true ); }

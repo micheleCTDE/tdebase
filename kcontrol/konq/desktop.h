@@ -35,7 +35,7 @@ class KDesktopConfig : public TDECModule
   TQ_OBJECT
 
  public:
-  KDesktopConfig(TQWidget *parent = 0L, const char *name = 0L);
+  KDesktopConfig(TQWidget *parent = nullptr, const char *name = nullptr);
 
   void load();
   void load( bool useDefaults );

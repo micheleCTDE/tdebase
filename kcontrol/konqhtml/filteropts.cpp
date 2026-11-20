@@ -189,7 +189,7 @@ void KCMFilter::importFilters()
                     }
                 }
 
-                if (!line.isEmpty() && mListBox->findItem(line, TQt::CaseSensitive|TQt::ExactMatch) == 0)
+                if (!line.isEmpty() && !mListBox->findItem(line, TQt::CaseSensitive|TQt::ExactMatch))
                     paths.append(line);
             }
             f.close();

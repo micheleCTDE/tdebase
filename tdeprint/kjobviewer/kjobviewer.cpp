@@ -38,8 +38,8 @@
 class JobTray : public KSystemTray
 {
 public:
-	JobTray(KJobViewerApp *parent, const char *name = 0)
-		: KSystemTray(0, name), m_app(parent) { connect( this, TQ_SIGNAL( quitSelected() ), tdeApp, TQ_SLOT( quit() ) ); }
+	JobTray(KJobViewerApp *parent, const char *name = nullptr)
+		: KSystemTray(nullptr, name), m_app(parent) { connect( this, TQ_SIGNAL( quitSelected() ), tdeApp, TQ_SLOT( quit() ) ); }
 protected:
 	void mousePressEvent(TQMouseEvent*);
 private:
@@ -92,8 +92,8 @@ void JobTray::mousePressEvent(TQMouseEvent *e)
 KJobViewerApp::KJobViewerApp() : TDEUniqueApplication()
 {
 	m_views.setAutoDelete(true);
-	m_tray = 0;
-	m_timer = 0;
+	m_tray = nullptr;
+	m_timer = nullptr;
 
 	// We handle autostart via standard autostart-enabled .desktop file instead of the session manager
 	disableSessionManagement();
@@ -115,7 +115,7 @@ void KJobViewerApp::initialize()
 	bool 	showIt = args->isSet("show");
 	bool	all = args->isSet("all");
 	TQString	prname = args->getOption("d");
-	KMJobViewer	*view(0);
+	KMJobViewer	*view(nullptr);
 
 	if (!m_timer)
 	{
@@ -131,7 +131,7 @@ void KJobViewerApp::initialize()
             if (prt)
                 prname = prt->printerName();
             else {
-                KMessageBox::error(0, i18n("There is no default printer. Start with --all to see all printers."), i18n("Print Error"));
+                KMessageBox::error(nullptr, i18n("There is no default printer. Start with --all to see all printers."), i18n("Print Error"));
                 exit(1);
                 return;
             }

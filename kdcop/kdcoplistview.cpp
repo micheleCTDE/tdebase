@@ -29,7 +29,7 @@ TQDragObject *KDCOPListView::dragObject()
 {
 	kdDebug() << "Drag object called... " << endl;
 	if(!currentItem())
-		return 0;
+		return nullptr;
 	else
 		return new TQTextDrag(encode(this->selectedItem()), this);
 }

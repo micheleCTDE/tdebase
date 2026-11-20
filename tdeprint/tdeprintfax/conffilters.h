@@ -29,7 +29,7 @@ class ConfFilters : public TQWidget
 {
 	TQ_OBJECT
 public:
-	ConfFilters(TQWidget *parent = 0, const char *name = 0);
+	ConfFilters(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void load();
 	void save();

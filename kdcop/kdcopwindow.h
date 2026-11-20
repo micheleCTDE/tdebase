@@ -26,7 +26,7 @@ class KDCOPWindow : public TDEMainWindow
 
   public:
 
-    KDCOPWindow( TQWidget* parent = 0, const char* name = 0 );
+    KDCOPWindow( TQWidget* parent = nullptr, const char* name = nullptr );
 
   protected slots:
 

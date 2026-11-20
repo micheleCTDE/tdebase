@@ -58,9 +58,9 @@ void showmsgdialog(const TQString& msg, int type = 0)
 {
 	switch (type)
 	{
-	   case 0: KMessageBox::information(NULL,msg,i18n("Print Information")); break;
-	   case 1: KMessageBox::sorry(NULL,msg,i18n("Print Warning")); break;
-	   case 2: KMessageBox::error(NULL,msg,i18n("Print Error")); break;
+	   case 0: KMessageBox::information(nullptr,msg,i18n("Print Information")); break;
+	   case 1: KMessageBox::sorry(nullptr,msg,i18n("Print Warning")); break;
+	   case 2: KMessageBox::error(nullptr,msg,i18n("Print Error")); break;
 	}
 }
 
@@ -204,7 +204,7 @@ void PrintWrapper::slotPrint()
 	    tm.tv_usec = 0;
 	    FD_ZERO( &in );
 	    FD_SET( 0, &in );
-	    if( select( 1, &in, NULL, NULL, &tm ) )
+	    if( select( 1, &in, nullptr, nullptr, &tm ) )
 	    { // we have data on stdin
 			if ( read( 0, &readchar, 1 ) > 0 )
 			{
@@ -232,7 +232,7 @@ void PrintWrapper::slotPrint()
 	KPrinter	kprinter;
 	if (nodialog)
 	{
-		KMPrinter	*prt(0);
+		KMPrinter	*prt(nullptr);
 		KMManager	*mgr = KMManager::self();
 
 		mgr->printerList(false);
@@ -241,7 +241,7 @@ void PrintWrapper::slotPrint()
 		else
 			prt = mgr->defaultPrinter();
 
-		if (prt == 0)
+		if (!prt)
 			errormsg(i18n("The specified printer or the default printer could not be found."));
 		else if (!prt->autoConfigure(&kprinter))
 			errormsg(i18n("Operation aborted."));
@@ -259,7 +259,7 @@ void PrintWrapper::slotPrint()
 		slotPrintRequested(&kprinter);
 	else
 	{
-		dlg = KPrintDialog::printerDialog(&kprinter, 0);
+		dlg = KPrintDialog::printerDialog(&kprinter, nullptr);
 		if (dlg)
 		{
 			connect(dlg, TQ_SIGNAL(printRequested(KPrinter*)), TQ_SLOT(slotPrintRequested(KPrinter*)));
@@ -333,9 +333,9 @@ void PrintWrapper::slotPrintRequested(KPrinter *kprinter)
 		memset(&action, 0, sizeof(action));
 		action.sa_handler = signal_handler;
 
-		sigaction(SIGHUP, &action, NULL);
-		sigaction(SIGINT, &action, NULL);
-		sigaction(SIGTERM, &action, NULL);
+		sigaction(SIGHUP, &action, nullptr);
+		sigaction(SIGINT, &action, nullptr);
+		sigaction(SIGTERM, &action, nullptr);
 #  else
 		signal(SIGHUP, signal_handler);
 		signal(SIGINT, signal_handler);

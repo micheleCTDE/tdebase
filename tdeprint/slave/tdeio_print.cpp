@@ -548,7 +548,7 @@ void TDEIO_Print::get(const KURL& url)
 
 	TQStringList	elems = TQStringList::split('/', url.encodedPathAndQuery(), false);
 	TQString		group(elems[0].lower()), printer(KURL::decode_string(elems[1])), path, query;
-	KMPrinter	*mprinter(0);
+	KMPrinter	*mprinter(nullptr);
 
 	if (group == "manager")
 	{
@@ -572,7 +572,7 @@ void TDEIO_Print::get(const KURL& url)
 			return;
 		}
 		PRINT_DEBUG << "listing jobs for all printers" << endl;
-		showJobs(0, query == "completed_jobs");
+		showJobs(nullptr, query == "completed_jobs");
 		return;
 	}
 
@@ -592,13 +592,13 @@ void TDEIO_Print::get(const KURL& url)
 		path = locateData(printer.isEmpty() ? group : printer);
 
 	if (elems.count() > 2 || (path.isEmpty() && group != "printers" && group != "classes" && group != "specials")
-	    || (mprinter == 0 && path.isEmpty()))
+	    || (!mprinter && path.isEmpty()))
 	{
 		error(TDEIO::ERR_DOES_NOT_EXIST, url.path());
 		return;
 	}
 
-	if (mprinter != 0)
+	if (mprinter)
 	{
 		if (!query.isEmpty() && query != "general")
 		{

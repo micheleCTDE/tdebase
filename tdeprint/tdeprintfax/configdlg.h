@@ -31,10 +31,10 @@ class ConfFilters;
 class ConfigDlg : public KDialogBase
 {
 public:
-	static bool configure(TQWidget *parent = 0);
+	static bool configure(TQWidget *parent = nullptr);
 
 protected:
-	ConfigDlg(TQWidget *parent = 0, const char *name = 0);
+	ConfigDlg(TQWidget *parent = nullptr, const char *name = nullptr);
 	void load();
 	void save();
 

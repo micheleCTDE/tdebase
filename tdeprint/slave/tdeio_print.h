@@ -57,7 +57,7 @@ private:
 	void showSpecialInfo(KMPrinter*);
 	void showData(const TQString&);
 	TQString locateData(const TQString&);
-	void showJobs(KMPrinter *p = 0, bool completed = false);
+	void showJobs(KMPrinter *p = nullptr, bool completed = false);
 	void showDriver(KMPrinter*);
 
 	bool loadTemplate(const TQString& filename, TQString& buffer);

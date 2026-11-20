@@ -31,7 +31,7 @@ class ConfSystem : public TQWidget
 {
 	TQ_OBJECT
 public:
-	ConfSystem(TQWidget *parent = 0, const char *name = 0);
+	ConfSystem(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void load();
 	void save();

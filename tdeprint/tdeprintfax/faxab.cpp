@@ -53,7 +53,7 @@ FaxAB::FaxAB(TQWidget *parent, const char *name)
 	TQVBoxLayout	*l0 = new TQVBoxLayout(this, 10, 10);
 	l0->addWidget( m_listlabel );
 	l0->addWidget( m_list );
-	TQHBoxLayout	*l2 = new TQHBoxLayout(0, 0, 10);
+	TQHBoxLayout	*l2 = new TQHBoxLayout(nullptr, 0, 10);
 	l0->addLayout(l2, 0);
 	l2->addWidget(m_ab, 0);
 	l2->addStretch(1);

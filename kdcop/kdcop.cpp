@@ -22,9 +22,9 @@ int main( int argc, char ** argv )
 			"0.1", I18N_NOOP( "A graphical DCOP browser/client" ),
 			TDEAboutData::License_Artistic,
 			"(c) 2000, Matthias Kalle Dalheimer");
-  aboutData.addAuthor("Matthias Kalle Dalheimer",0, "kalle@kde.org");
-  aboutData.addAuthor("Rik Hemsley",0, "rik@kde.org");
-  aboutData.addAuthor("Ian Reinhart Geiser",0,"geiseri@kde.org");
+  aboutData.addAuthor("Matthias Kalle Dalheimer",nullptr, "kalle@kde.org");
+  aboutData.addAuthor("Rik Hemsley",nullptr, "rik@kde.org");
+  aboutData.addAuthor("Ian Reinhart Geiser",nullptr,"geiseri@kde.org");
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options );
 

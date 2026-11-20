@@ -36,10 +36,10 @@ static const char description[] =
 
 static TDECmdLineOptions options[] =
 {
-  { "phone ", I18N_NOOP("Phone number to fax to"), 0 },
-  { "immediate", I18N_NOOP("Send fax immediately"), 0 },
-  { "batch", I18N_NOOP("Exit after sending"), 0 },
-  { "+[file]", I18N_NOOP("File to fax (added to the file list)"), 0 },
+  { "phone ", I18N_NOOP("Phone number to fax to"), nullptr },
+  { "immediate", I18N_NOOP("Send fax immediately"), nullptr },
+  { "batch", I18N_NOOP("Exit after sending"), nullptr },
+  { "+[file]", I18N_NOOP("File to fax (added to the file list)"), nullptr },
    TDECmdLineLastOption
   // INSERT YOUR COMMANDLINE OPTIONS HERE
 };
@@ -49,8 +49,8 @@ int main(int argc, char *argv[])
 
   TDEAboutData aboutData( "tdeprintfax", I18N_NOOP("TDEPrintFax"),
     "1.0", description, TDEAboutData::License_GPL,
-    "(c), 2001 Michael Goffioul", 0, 0);
-  aboutData.addAuthor("Michael Goffioul",0, "tdeprint@swing.be");
+    "(c), 2001 Michael Goffioul", nullptr, nullptr);
+  aboutData.addAuthor("Michael Goffioul",nullptr, "tdeprint@swing.be");
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options ); // Add our own options.
   TDEApplication::addCmdLineOptions();

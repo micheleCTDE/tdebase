@@ -49,9 +49,9 @@ KCMPrintMgr::KCMPrintMgr(TQWidget *parent, const char *name, const TQStringList 
 	
 	TDEAboutData *about =
 	  new TDEAboutData(I18N_NOOP("kcmprintmgr"), I18N_NOOP("TDE Printing Management"),
-                  0, 0, TDEAboutData::License_GPL,
+                  nullptr, nullptr, TDEAboutData::License_GPL,
                   I18N_NOOP("(c) 2000 - 2002 Michael Goffioul"));
-	about->addAuthor("Michael Goffioul", 0, "tdeprint@swing.be");
+	about->addAuthor("Michael Goffioul", nullptr, "tdeprint@swing.be");
 	setAboutData(about);
 }
 

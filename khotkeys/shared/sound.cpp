@@ -195,7 +195,7 @@ void Sound::load(const TQString& filename)
 	mb_int64_t     fileLen = 0;
 
 	source = fopen(filename.ascii(), "rb");
-	if (source == NULL)
+	if (!source)
 	{
 //		errorString = string("File not found");
 //		fclose(source);
@@ -310,7 +310,7 @@ void Sound::load(const TQString& filename)
 	cout << "Weeee "<< waveSize <<"\n";
 
 	copyBuffer = (unsigned char*)malloc(BUFFER_LEN);
-	if (copyBuffer == NULL)
+	if (!copyBuffer)
 	{
 //		errorString = strdup("Cannot allocate buffer space.");
 		return ;

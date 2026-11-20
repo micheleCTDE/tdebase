@@ -57,7 +57,7 @@ Trigger* Trigger::create_cfg_read( TDEConfig& cfg_P, Action_data* data_P )
         return new Voice_trigger (cfg_P, data_P );
 
     kdWarning( 1217 ) << "Unknown Trigger type read from cfg file\n";
-    return NULL;
+    return nullptr;
     }
 
 // Trigger_list
@@ -124,7 +124,7 @@ Shortcut_trigger::Shortcut_trigger( Action_data* data_P, const TDEShortcut& shor
     }
 
 Shortcut_trigger::Shortcut_trigger( TDEConfig& cfg_P, Action_data* data_P )
-    : Trigger( cfg_P, data_P ), _shortcut( cfg_P.readEntry( "Key", 0 ))
+    : Trigger( cfg_P, data_P ), _shortcut( cfg_P.readEntry( "Key", nullptr ))
     {
     keyboard_handler->insert_item( shortcut(), this );
     }
@@ -190,7 +190,7 @@ Window_trigger::Window_trigger( TDEConfig& cfg_P, Action_data* data_P )
 Window_trigger::~Window_trigger()
     {
 //    kdDebug( 1217 ) << "~Window_trigger :" << this << endl;
-    disconnect( windows_handler, NULL, this, NULL );
+    disconnect( windows_handler, nullptr, this, nullptr );
     delete _windows;
     }
 

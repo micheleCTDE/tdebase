@@ -40,13 +40,13 @@ namespace KHotKeys
 Voice* voice_handler;
 
 Voice::Voice( bool enabled_P, TQObject* parent_P )
-	: TQObject( parent_P) ,_enabled( enabled_P ), _recording( false ), _recorder(0)
+	: TQObject( parent_P) ,_enabled( enabled_P ), _recording( false ), _recorder(nullptr)
     {
-    assert( voice_handler == NULL );
+    assert( !voice_handler );
     voice_handler = this;
 
-	_kga=0L;
-	_timer=0L;
+	_kga=nullptr;
+	_timer=nullptr;
 
 	kdDebug(1217) << k_funcinfo << endl;
 	
@@ -56,7 +56,7 @@ Voice::~Voice()
     {
     kdDebug(1217) << k_funcinfo << endl;
     enable( false );
-    voice_handler = NULL;
+    voice_handler = nullptr;
     }
 
 
@@ -73,7 +73,7 @@ void Voice::enable( bool enabled_P )
     else
         {
         delete _kga;
-        _kga = NULL;
+        _kga = nullptr;
         }
     }
 
@@ -109,7 +109,7 @@ void Voice::record_stop()
 	
 	kdDebug(1217) << k_funcinfo << endl;
 	delete _timer;
-	_timer=0L;
+	_timer=nullptr;
 	_recording=false;
 	if(_recorder)
 		_recorder->stop();
@@ -120,8 +120,8 @@ void Voice::slot_sound_recorded(const Sound &sound_P)
 {
 	VoiceSignature signature(sound_P);
 
-	Voice_trigger *trig=0L;
-	Voice_trigger *sec_trig=0L;
+	Voice_trigger *trig=nullptr;
+	Voice_trigger *sec_trig=nullptr;
 	double minimum=800000;
 	double second_minimum=80000;
 	int got_count=0;
@@ -240,14 +240,14 @@ void Voice::slot_timeout()
 		_recording=false;
 	}
 	_timer->deleteLater();
-	_timer=0L;
+	_timer=nullptr;
 }
 
 
 TQString Voice::isNewSoundFarEnough(const VoiceSignature& signature, const TQString &currentTrigger)
 {
-	Voice_trigger *trig=0L;
-	Voice_trigger *sec_trig=0L;
+	Voice_trigger *trig=nullptr;
+	Voice_trigger *sec_trig=nullptr;
 	double minimum=800000;
 	double second_minimum=80000;
 	int got_count=0;

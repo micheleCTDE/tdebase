@@ -32,7 +32,7 @@ class Windowdef_list_widget
     {
     TQ_OBJECT
     public:
-        Windowdef_list_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Windowdef_list_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         virtual ~Windowdef_list_widget();
         void set_data( const Windowdef_list* data_P );
         Windowdef_list* get_data() const;

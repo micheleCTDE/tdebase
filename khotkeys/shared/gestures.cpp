@@ -44,10 +44,10 @@ namespace KHotKeys
 Gesture* gesture_handler;
 
 Gesture::Gesture( bool /*enabled_P*/, TQObject* parent_P )
-    : _enabled( false ), recording( false ), button( 0 ), exclude( NULL )
+    : _enabled( false ), recording( false ), button( 0 ), exclude( nullptr )
     {
     (void) new DeleteObject( this, parent_P );
-    assert( gesture_handler == NULL );
+    assert( !gesture_handler );
     gesture_handler = this;
     connect( &nostroke_timer, TQ_SIGNAL( timeout()), TQ_SLOT( stroke_timeout()));
     connect( windows_handler, TQ_SIGNAL( active_window_changed( WId )),
@@ -57,7 +57,7 @@ Gesture::Gesture( bool /*enabled_P*/, TQObject* parent_P )
 Gesture::~Gesture()
     {
     enable( false );
-    gesture_handler = NULL;
+    gesture_handler = nullptr;
     }
 
 void Gesture::enable( bool enabled_P )
@@ -74,17 +74,17 @@ void Gesture::set_exclude( Windowdef_list* windows_P )
     delete exclude;
     // check for count() > 0 - empty exclude list means no window is excluded,
     // but empty Windowdef_list matches everything
-    if( windows_P != NULL && windows_P->count() > 0 )
+    if( windows_P && windows_P->count() > 0 )
         exclude = windows_P->copy();
     else
-        exclude = NULL;
+        exclude = nullptr;
     update_grab();
     }
 
 void Gesture::update_grab()
     {
     if( _enabled && handlers.count() > 0
-        && ( exclude == NULL || !exclude->match( Window_data( windows_handler->active_window()))))
+        && ( !exclude || !exclude->match( Window_data( windows_handler->active_window()))))
         {
         tdeApp->removeX11EventFilter( this ); // avoid being installed twice
         tdeApp->installX11EventFilter( this );
@@ -363,7 +363,7 @@ bool Stroke::record( int x, int y )
 char* Stroke::translate( int min_bin_points_percentage_P, int scale_ratio_P, int min_points_P )
     {
     if( point_count < min_points_P )
-	return NULL;
+	return nullptr;
     // determine size of grid
     delta_x = max_x - min_x;
     delta_y = max_y - min_y;
@@ -412,7 +412,7 @@ char* Stroke::translate( int min_bin_points_percentage_P, int scale_ratio_P, int
 		|| sequence_count == 0 )
 		{
 		if( sequence_count >= MAX_SEQUENCE )
-		    return NULL;
+		    return nullptr;
 	        ret_val[ sequence_count++ ] = prev_bin + '0';
 		}
 	    // restart counting points in the new bin
@@ -423,7 +423,7 @@ char* Stroke::translate( int min_bin_points_percentage_P, int scale_ratio_P, int
 
     // add the last run of points to the sequence
     if( sequence_count >= MAX_SEQUENCE - 1 )
-        return NULL;
+        return nullptr;
     ret_val[ sequence_count++ ] = current_bin + '0';
     ret_val[ sequence_count ] = 0; // endmark
     return ret_val;

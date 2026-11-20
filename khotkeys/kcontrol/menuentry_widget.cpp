@@ -48,7 +48,7 @@ void Menuentry_widget::clear_data()
 
 void Menuentry_widget::set_data( const Menuentry_action* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;

@@ -22,7 +22,7 @@ namespace KHotKeys
 {
 
 KHListView::KHListView( TQWidget* parent_P, const char* name_P )
-    : TDEListView( parent_P, name_P ), saved_current_item( NULL ),
+    : TDEListView( parent_P, name_P ), saved_current_item( nullptr ),
         in_clear( false ), ignore( false ), force_select( false )
     {
     connect( this, TQ_SIGNAL( selectionChanged( TQListViewItem* )),
@@ -40,8 +40,8 @@ void KHListView::slot_selection_changed()
     {
     if( ignore )
         return;
-    if( saved_current_item == NULL )
-        slot_selection_changed( NULL );
+    if( !saved_current_item )
+        slot_selection_changed( nullptr );
     else if( !saved_current_item->isSelected()) // no way
         setSelected( saved_current_item, true );
     }
@@ -74,7 +74,7 @@ void KHListView::clear()
     in_clear = true;
     TDEListView::clear();
     in_clear = false;
-    slot_selection_changed( NULL );
+    slot_selection_changed( nullptr );
     }
     
 void KHListView::insertItem( TQListViewItem* item_P )

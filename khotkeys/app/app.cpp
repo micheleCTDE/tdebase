@@ -43,7 +43,7 @@ KHotKeysApp::KHotKeysApp()
         delete_helper( new TQObject )
     {
     init_global_data( true, delete_helper ); // grab keys
-    actions_root = NULL;
+    actions_root = nullptr;
     reread_configuration();
     }
 

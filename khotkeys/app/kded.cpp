@@ -57,7 +57,7 @@ KHotKeysModule::KHotKeysModule( const TQCString& obj )
     : KDEDModule( obj )
     {
     init_global_data( true, this ); // grab keys
-    actions_root = NULL;
+    actions_root = nullptr;
     reread_configuration();
     }
 

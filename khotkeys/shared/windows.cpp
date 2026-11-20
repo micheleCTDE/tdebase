@@ -41,7 +41,7 @@ Windows::Windows( bool enable_signal_P, TQObject* parent_P )
     : TQObject( parent_P ), signals_enabled( enable_signal_P ),
         twin_module( new TWinModule( this )), _action_window( 0 )
     {
-    assert( windows_handler == NULL );
+    assert( !windows_handler );
     windows_handler = this;
     if( signals_enabled )
         {
@@ -54,7 +54,7 @@ Windows::Windows( bool enable_signal_P, TQObject* parent_P )
 
 Windows::~Windows()
     {
-    windows_handler = NULL;
+    windows_handler = nullptr;
     }
 
 void Windows::window_added_slot( WId window_P )
@@ -164,7 +164,7 @@ WId Windows::window_at_position( int x, int y )
         if( XGetWindowProperty( tqt_xdisplay(), child, wm_state, 0, 0, False, AnyPropertyType,
 	    &type, &format, &nitems, &after, &prop ) == Success )
             {
-	    if( prop != NULL )
+	    if( prop )
 	        XFree( prop );
 	    if( type != None )
 	        return child;
@@ -218,7 +218,7 @@ Windowdef* Windowdef::create_cfg_read( TDEConfig& cfg_P )
     if( type == "SIMPLE" )
         return new Windowdef_simple( cfg_P );
     kdWarning( 1217 ) << "Unknown Windowdef type read from cfg file\n";
-    return NULL;
+    return nullptr;
     }
 
 // Windowdef_list

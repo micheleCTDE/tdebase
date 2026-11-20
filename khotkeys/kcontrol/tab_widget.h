@@ -35,7 +35,7 @@ class Tab_widget
             TYPE_ACTIVATE_WINDOW_SHORTCUT,
             TYPE_END
             };
-        Tab_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Tab_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         virtual ~Tab_widget();
         void set_action_type( action_type_t type_P, bool force_P = false );
         void save_current_action_changes();

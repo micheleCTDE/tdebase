@@ -48,7 +48,7 @@ void Command_url_widget::clear_data()
 
 void Command_url_widget::set_data( const Command_url_action* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;

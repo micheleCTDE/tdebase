@@ -25,7 +25,7 @@ class Action_group_tab
     {
     TQ_OBJECT
     public:
-        Action_group_tab( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Action_group_tab( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Action_data_group* data_P );
         Action_data_group* get_data( Action_data_group* parent_P,
             Condition_list* conditions_P ) const;

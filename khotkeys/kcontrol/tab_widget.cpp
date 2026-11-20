@@ -111,7 +111,7 @@ void Tab_widget::save_current_action_changes()
             static_cast< Action_data_group* >( module->current_action_data());
         Action_data_group* item =
             static_cast< Action_group_tab* >( pages[ TAB_GROUP_GENERAL ] )->get_data(
-            module->current_action_data()->parent(), NULL );
+            module->current_action_data()->parent(), nullptr );
         item->set_conditions( static_cast< Condition_list_tab* >( pages[ TAB_CONDITIONS ] )
             ->get_data( item ));
         for( Action_data_group::Iterator it = old->first_child();
@@ -134,7 +134,7 @@ void Tab_widget::save_current_action_changes()
             case TYPE_GENERIC:
                 {
                 Generic_action_data* tmp = new Generic_action_data(
-                    module->current_action_data()->parent(), name, comment, NULL, NULL, NULL,
+                    module->current_action_data()->parent(), name, comment, nullptr, nullptr, nullptr,
                     enabled );
                 tmp->set_triggers(
                     static_cast< Triggers_tab* >( pages[ TAB_TRIGGERS ] )->get_data( tmp ));
@@ -336,7 +336,7 @@ void Tab_widget::load_current_action()
 
 void Tab_widget::check_action_type()
     {
-    if( module->current_action_data() == NULL )
+    if( !module->current_action_data() )
         {
         kdDebug( 1217 ) << "setting none" << endl;
         if( current_type == NONE )
@@ -350,7 +350,7 @@ void Tab_widget::check_action_type()
         current_type = NONE;
         return;
         }
-    if( dynamic_cast< Action_data_group* >( module->current_action_data()) != NULL )
+    if( dynamic_cast< Action_data_group* >( module->current_action_data()) )
         {  // Action_data_group
         kdDebug( 1217 ) << "setting group" << endl;
         if( current_type == GROUP )
@@ -443,7 +443,7 @@ void Tab_widget::show_pages( const Pages_set& pages_P )
         }
     clear_pages();
     // reconnect all pages to this signal
-    disconnect( this, TQ_SIGNAL( clear_pages_signal()), NULL, NULL );
+    disconnect( this, TQ_SIGNAL( clear_pages_signal()), nullptr, nullptr );
     for( tab_pos_t i = TAB_FIRST;
          i < TAB_END;
          ++i )

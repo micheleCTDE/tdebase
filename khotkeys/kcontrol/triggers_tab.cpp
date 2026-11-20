@@ -45,7 +45,7 @@ namespace KHotKeys
 // Triggers_tab
 
 Triggers_tab::Triggers_tab( TQWidget* parent_P, const char* name_P )
-    : Triggers_tab_ui( parent_P, name_P ), selected_item( NULL )
+    : Triggers_tab_ui( parent_P, name_P ), selected_item( nullptr )
     {
     TQPopupMenu* popup = new TQPopupMenu; // CHECKME looks like setting parent doesn't work
     popup->insertItem( i18n( "Shortcut Trigger..." ), TYPE_SHORTCUT_TRIGGER );
@@ -94,13 +94,13 @@ void Triggers_tab::clear_data()
 
 void Triggers_tab::set_data( const Trigger_list* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;
         }
     comment_lineedit->setText( data_P->comment());
-    Trigger_list_item* after = NULL;
+    Trigger_list_item* after = nullptr;
     triggers_listview->clear();
     for( Trigger_list::Iterator it( *data_P );
          *it;
@@ -112,7 +112,7 @@ Trigger_list* Triggers_tab::get_data( Action_data* data_P ) const
     {
     Trigger_list* list = new Trigger_list( comment_lineedit->text());
     for( TQListViewItem* pos = triggers_listview->firstChild();
-         pos != NULL;
+         pos;
          pos = pos->nextSibling())
         list->append( static_cast< Trigger_list_item* >( pos )->trigger()->copy( data_P ));
     return list;
@@ -120,29 +120,29 @@ Trigger_list* Triggers_tab::get_data( Action_data* data_P ) const
 
 void Triggers_tab::new_selected( int type_P )
     {
-    Trigger_dialog* dlg = NULL;
+    Trigger_dialog* dlg = nullptr;
     switch( type_P )
         {
         case TYPE_SHORTCUT_TRIGGER: // Shortcut_trigger
             dlg = new Shortcut_trigger_dialog(
-                new Shortcut_trigger( NULL, TDEShortcut())); // CHECKME NULL ?
+                new Shortcut_trigger( nullptr, TDEShortcut())); // CHECKME NULL ?
           break;
         case TYPE_GESTURE_TRIGGER: // Gesture trigger
             dlg = new Gesture_trigger_dialog(
-                new Gesture_trigger( NULL, TQString::null )); // CHECKME NULL ?
+                new Gesture_trigger( nullptr, TQString::null )); // CHECKME NULL ?
           break;
         case TYPE_WINDOW_TRIGGER: // Window trigger
-            dlg = new Window_trigger_dialog( new Window_trigger( NULL, new Windowdef_list( "" ),
+            dlg = new Window_trigger_dialog( new Window_trigger( nullptr, new Windowdef_list( "" ),
                 0 )); // CHECKME NULL ?
           break;
         case TYPE_VOICE_TRIGGER: // Voice trigger
-			dlg = new Voice_trigger_dialog( new Voice_trigger(NULL,TQString::null,VoiceSignature(),VoiceSignature())); // CHECKME NULL ?
+			dlg = new Voice_trigger_dialog( new Voice_trigger(nullptr,TQString::null,VoiceSignature(),VoiceSignature())); // CHECKME NULL ?
 			break;
         }
-    if( dlg != NULL )
+    if( dlg )
         {
         Trigger* trg = dlg->edit_trigger();
-        if( trg != NULL )
+        if( trg )
             triggers_listview->setSelected( create_listview_item( trg, triggers_listview,
                 selected_item, false ), true );
         delete dlg;
@@ -160,7 +160,7 @@ void Triggers_tab::copy_pressed()
 void Triggers_tab::delete_pressed()
     {
     delete selected_item; // CHECKME snad vyvola signaly pro enable()
-    selected_item = NULL;
+    selected_item = nullptr;
     }
 
 void Triggers_tab::modify_pressed()
@@ -175,15 +175,15 @@ void Triggers_tab::current_changed( TQListViewItem* item_P )
 //        return;
     selected_item = static_cast< Trigger_list_item* >( item_P );
 //    triggers_listview->setSelected( item_P, true );
-    copy_button->setEnabled( item_P != NULL );
-    modify_button->setEnabled( item_P != NULL );
-    delete_button->setEnabled( item_P != NULL );
+    copy_button->setEnabled( item_P != nullptr );
+    modify_button->setEnabled( item_P != nullptr );
+    delete_button->setEnabled( item_P != nullptr );
     }
 
 Trigger_list_item* Triggers_tab::create_listview_item( Trigger* trigger_P,
     TQListView* parent_P, TQListViewItem* after_P, bool copy_P )
     {
-    Trigger* new_trg = copy_P ? trigger_P->copy( NULL ) : trigger_P; // CHECKME NULL ?
+    Trigger* new_trg = copy_P ? trigger_P->copy( nullptr ) : trigger_P; // CHECKME NULL ?
 // CHECKME uz by nemelo byt treba    if( after_P == NULL )
 //        return new Trigger_list_item( parent_P, new_trg );
 //    else
@@ -192,7 +192,7 @@ Trigger_list_item* Triggers_tab::create_listview_item( Trigger* trigger_P,
 
 void Triggers_tab::edit_listview_item( Trigger_list_item* item_P )
     {
-    Trigger_dialog* dlg = NULL;
+    Trigger_dialog* dlg = nullptr;
     if( Shortcut_trigger* trg = dynamic_cast< Shortcut_trigger* >( item_P->trigger()))
         dlg = new Shortcut_trigger_dialog( trg );
     else if( Gesture_trigger* trg = dynamic_cast< Gesture_trigger* >( item_P->trigger()))
@@ -205,7 +205,7 @@ void Triggers_tab::edit_listview_item( Trigger_list_item* item_P )
     else
         assert( false );
     Trigger* new_trigger = dlg->edit_trigger();
-    if( new_trigger != NULL )
+    if( new_trigger )
         item_P->set_trigger( new_trigger );
     delete dlg;
     }
@@ -251,7 +251,7 @@ void Shortcut_trigger_widget::capturedShortcut( const TDEShortcut& s_P )
 
 void Shortcut_trigger_widget::set_data( const Shortcut_trigger* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;
@@ -262,14 +262,14 @@ void Shortcut_trigger_widget::set_data( const Shortcut_trigger* data_P )
 Shortcut_trigger* Shortcut_trigger_widget::get_data( Action_data* data_P ) const
     {
     return !bt->shortcut().isNull()
-        ? new Shortcut_trigger( data_P, bt->shortcut()) : NULL;
+        ? new Shortcut_trigger( data_P, bt->shortcut()) : nullptr;
     }
 
 // Shortcut_trigger_dialog
 
 Shortcut_trigger_dialog::Shortcut_trigger_dialog( Shortcut_trigger* trigger_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), // CHECKME caption
-        trigger( NULL )
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), // CHECKME caption
+        trigger( nullptr )
     {
     widget = new Shortcut_trigger_widget( this );
     widget->set_data( trigger_P );
@@ -285,14 +285,14 @@ Trigger* Shortcut_trigger_dialog::edit_trigger()
 void Shortcut_trigger_dialog::accept()
     {
     KDialogBase::accept();
-    trigger = widget->get_data( NULL ); // CHECKME NULL ?
+    trigger = widget->get_data( nullptr ); // CHECKME NULL ?
     }
 
 // Window_trigger_dialog
 
 Window_trigger_dialog::Window_trigger_dialog( Window_trigger* trigger_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), // CHECKME caption
-        trigger( NULL )
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), // CHECKME caption
+        trigger( nullptr )
     {
     widget = new Window_trigger_widget( this );
     widget->set_data( trigger_P );
@@ -308,14 +308,14 @@ Trigger* Window_trigger_dialog::edit_trigger()
 void Window_trigger_dialog::accept()
     {
     KDialogBase::accept();
-    trigger = widget->get_data( NULL ); // CHECKME NULL ?
+    trigger = widget->get_data( nullptr ); // CHECKME NULL ?
     }
 
 // Gesture_trigger_dialog
 
 Gesture_trigger_dialog::Gesture_trigger_dialog( Gesture_trigger* trigger_P )
-    : KDialogBase( NULL, NULL, true, "", Ok | Cancel ), // CHECKME caption
-        _trigger( trigger_P ), _page( NULL )
+    : KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), // CHECKME caption
+        _trigger( trigger_P ), _page( nullptr )
     {
     _page = new GestureRecordPage( _trigger->gesturecode(),
                                   this, "GestureRecordPage");
@@ -329,17 +329,17 @@ Gesture_trigger_dialog::Gesture_trigger_dialog( Gesture_trigger* trigger_P )
 Trigger* Gesture_trigger_dialog::edit_trigger()
     {
     if( exec())
-        return new Gesture_trigger( NULL, _page->getGesture()); // CHECKME NULL?
+        return new Gesture_trigger( nullptr, _page->getGesture()); // CHECKME NULL?
     else
-        return NULL;
+        return nullptr;
     }
 
 
 // Voice_trigger_dialog
 
 Voice_trigger_dialog::Voice_trigger_dialog( Voice_trigger* trigger_P )
-: KDialogBase( NULL, NULL, true, "", Ok | Cancel ), // CHECKME caption
-_trigger( trigger_P ), _page( NULL )
+: KDialogBase( nullptr, nullptr, true, "", Ok | Cancel ), // CHECKME caption
+_trigger( trigger_P ), _page( nullptr )
 {
 	_page = new VoiceRecordPage( _trigger ? _trigger->voicecode() : TQString::null ,  this, "VoiceRecordPage");
 
@@ -351,11 +351,11 @@ _trigger( trigger_P ), _page( NULL )
 Trigger* Voice_trigger_dialog::edit_trigger()
 {
 	if( exec())
-		return new Voice_trigger(NULL, _page->getVoiceId(),
+		return new Voice_trigger(nullptr, _page->getVoiceId(),
 								 (_page->isModifiedSignature(1) || !_trigger) ?  _page->getVoiceSignature(1) : _trigger->voicesignature(1) ,
 								 (_page->isModifiedSignature(2) || !_trigger) ?  _page->getVoiceSignature(2) : _trigger->voicesignature(2) ); 
 	else
-		return NULL;
+		return nullptr;
 }
 
 

@@ -99,7 +99,7 @@ void General_tab::clear_data()
 
 void General_tab::set_data( const Action_data* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;

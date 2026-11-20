@@ -21,7 +21,7 @@ class Info_tab
     {
     TQ_OBJECT
     public:
-        Info_tab( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Info_tab( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
     public slots:
         void clear_data();
     };

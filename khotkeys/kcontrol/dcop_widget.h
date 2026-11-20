@@ -24,7 +24,7 @@ class Dcop_widget
     {
     TQ_OBJECT
     public:
-        Dcop_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Dcop_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Dcop_action* data_P );
         Dcop_action* get_data( Action_data* data_P ) const;
     public slots:

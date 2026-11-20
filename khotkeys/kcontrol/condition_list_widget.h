@@ -32,7 +32,7 @@ class Condition_list_widget
     {
     TQ_OBJECT
     public:
-        Condition_list_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Condition_list_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         virtual ~Condition_list_widget();
         void set_data( const Condition_list* data_P );
         Condition_list* get_data( Action_data_base* data_P ) const;

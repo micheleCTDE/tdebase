@@ -38,8 +38,8 @@ namespace KHotKeys
 // Windowdef_list_widget
 
 Windowdef_list_widget::Windowdef_list_widget( TQWidget* parent_P, const char* name_P )
-    : Windowdef_list_widget_ui( parent_P, name_P ), autodetect_object( NULL ),
-        autodetect_slot( NULL ), selected_item( NULL )
+    : Windowdef_list_widget_ui( parent_P, name_P ), autodetect_object( nullptr ),
+        autodetect_slot( nullptr ), selected_item( nullptr )
     {
     TQPopupMenu* popup = new TQPopupMenu; // CHECKME looks like setting parent doesn't work
     popup->insertItem( i18n( "Simple Window..." ), TYPE_WINDOWDEF_SIMPLE );
@@ -82,18 +82,18 @@ void Windowdef_list_widget::clear_data()
 
 void Windowdef_list_widget::set_data( const Windowdef_list* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;
         }
     comment_lineedit->setText( data_P->comment());
-    Windowdef_list_item* after = NULL;
+    Windowdef_list_item* after = nullptr;
     windows_listview->clear();
     for( Windowdef_list::Iterator it( *data_P );
          *it;
          ++it )
-        after = create_listview_item( *it, windows_listview, NULL, after, true );
+        after = create_listview_item( *it, windows_listview, nullptr, after, true );
     }
 
 Windowdef_list* Windowdef_list_widget::get_data() const
@@ -101,7 +101,7 @@ Windowdef_list* Windowdef_list_widget::get_data() const
 // CHECKME TODO hmm, tady to bude chtit asi i children :(
     Windowdef_list* list = new Windowdef_list( comment_lineedit->text());
     for( TQListViewItem* pos = windows_listview->firstChild();
-         pos != NULL;
+         pos;
          pos = pos->nextSibling())
         list->append( static_cast< Windowdef_list_item* >( pos )->window()->copy());
     return list;
@@ -109,7 +109,7 @@ Windowdef_list* Windowdef_list_widget::get_data() const
 
 void Windowdef_list_widget::new_selected( int type_P )
     {
-    Windowdef_dialog* dlg = NULL;
+    Windowdef_dialog* dlg = nullptr;
     switch( type_P )
         {
         case TYPE_WINDOWDEF_SIMPLE: // Windowdef_simple
@@ -117,15 +117,15 @@ void Windowdef_list_widget::new_selected( int type_P )
                 new Windowdef_simple( "", "", Windowdef_simple::NOT_IMPORTANT, "",
                 Windowdef_simple::NOT_IMPORTANT, "", Windowdef_simple::NOT_IMPORTANT,
                 Windowdef_simple::WINDOW_TYPE_NORMAL | Windowdef_simple::WINDOW_TYPE_DIALOG ),
-                NULL, NULL ); // CHECKME tady pak autodetect
+                nullptr, nullptr ); // CHECKME tady pak autodetect
           break;
         }
-    if( dlg != NULL )
+    if( dlg )
         {
         Windowdef* window = dlg->edit_windowdef();
-        if( window != NULL )
+        if( window )
             windows_listview->setSelected( create_listview_item( window, windows_listview,
-                NULL, selected_item, false ), true );
+                nullptr, selected_item, false ), true );
                 // CHECKME tady pak jeste spravne vnoreni, kdyz bude skupina
         delete dlg;
         }
@@ -134,7 +134,7 @@ void Windowdef_list_widget::new_selected( int type_P )
 void Windowdef_list_widget::copy_pressed()
     {
     windows_listview->setSelected( create_listview_item( selected_item->window(),
-        selected_item->parent() ? NULL : windows_listview, selected_item->parent(),
+        selected_item->parent() ? nullptr : windows_listview, selected_item->parent(),
         selected_item, true ), true );
     }
 
@@ -154,9 +154,9 @@ void Windowdef_list_widget::current_changed( TQListViewItem* item_P )
 //        return;
     selected_item = static_cast< Windowdef_list_item* >( item_P );
 //    windows_listview->setSelected( item_P, true );
-    copy_button->setEnabled( item_P != NULL );
-    modify_button->setEnabled( item_P != NULL );
-    delete_button->setEnabled( item_P != NULL );
+    copy_button->setEnabled( item_P != nullptr );
+    modify_button->setEnabled( item_P != nullptr );
+    delete_button->setEnabled( item_P != nullptr );
     }
 
 Windowdef_list_item* Windowdef_list_widget::create_listview_item( Windowdef* window_P,
@@ -166,14 +166,14 @@ Windowdef_list_item* Windowdef_list_widget::create_listview_item( Windowdef* win
 // CHECKME uz by nemelo byt treba
 /*    if( after_P == NULL )
         {
-        if( parent1_P == NULL )
+        if( !parent1_P )
             return new Windowdef_list_item( parent2_P, new_win );
         else
             return new Windowdef_list_item( parent1_P, new_win );
         }
     else*/
         {
-        if( parent1_P == NULL )
+        if( !parent1_P )
             return new Windowdef_list_item( parent2_P, after_P, new_win );
         else
             return new Windowdef_list_item( parent1_P, after_P, new_win );
@@ -182,13 +182,13 @@ Windowdef_list_item* Windowdef_list_widget::create_listview_item( Windowdef* win
 
 void Windowdef_list_widget::edit_listview_item( Windowdef_list_item* item_P )
     {
-    Windowdef_dialog* dlg = NULL;
+    Windowdef_dialog* dlg = nullptr;
     if( Windowdef_simple* window = dynamic_cast< Windowdef_simple* >( item_P->window()))
         dlg = new Windowdef_simple_dialog( window, autodetect_object, autodetect_slot );
     else // CHECKME TODO pridat dalsi
         assert( false );
     Windowdef* new_window = dlg->edit_windowdef();
-    if( new_window != NULL )
+    if( new_window )
         {
         item_P->set_window( new_window );
         item_P->widthChanged( 0 ); // SELI tohle i u dalsich listview?
@@ -213,7 +213,7 @@ Windowdef_list_item::~Windowdef_list_item()
 
 Windowdef_simple_dialog::Windowdef_simple_dialog( Windowdef_simple* window_P, TQObject* obj_P,
     const char* slot_P )
-    : KDialogBase( NULL, NULL, true, i18n( "Window Details" ), Ok | Cancel ), window( NULL )
+    : KDialogBase( nullptr, nullptr, true, i18n( "Window Details" ), Ok | Cancel ), window( nullptr )
     {
     widget = new Windowdef_simple_widget( this );
     widget->set_autodetect( obj_P, slot_P );

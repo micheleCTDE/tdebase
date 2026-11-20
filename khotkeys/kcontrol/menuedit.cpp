@@ -34,14 +34,14 @@
 namespace KHotKeys
 {
 
-static TQObject* owner = NULL;
+static TQObject* owner = nullptr;
 
 void khotkeys_init()
     {
     // I hope this works
     TDEGlobal::locale()->insertCatalogue("khotkeys");
     // CHECKME hack
-    assert( owner == NULL );
+    assert( !owner );
     owner = new TQObject;
     init_global_data( false, owner );
     }
@@ -49,14 +49,14 @@ void khotkeys_init()
 void khotkeys_cleanup()
     {
     delete owner;
-    owner = NULL;
+    owner = nullptr;
     }
 
 Menuentry_shortcut_action_data* khotkeys_get_menu_entry_internal2(
     const Action_data_group* data_P, const TQString& entry_P )
     {
     if( !data_P->enabled( false ))
-        return NULL;
+        return nullptr;
     for( Action_data_group::Iterator it = data_P->first_child();
          it;
          ++it )
@@ -66,7 +66,7 @@ Menuentry_shortcut_action_data* khotkeys_get_menu_entry_internal2(
         if( Menuentry_shortcut_action_data* entry
             = dynamic_cast< Menuentry_shortcut_action_data* >( *it ))
             {
-               KService::Ptr service = entry->action() ? entry->action()->service() : KService::Ptr(0);
+               KService::Ptr service = entry->action() ? entry->action()->service() : KService::Ptr(nullptr);
                if ( service && (service->storageId() == entry_P) )
                     return entry;
             }
@@ -74,11 +74,11 @@ Menuentry_shortcut_action_data* khotkeys_get_menu_entry_internal2(
             {
             Menuentry_shortcut_action_data* data
                 = khotkeys_get_menu_entry_internal2( group, entry_P );
-            if( data != NULL )
+            if( data )
                 return data;
             }
         }
-    return NULL;
+    return nullptr;
     }
 
 Action_data_group* khotkeys_get_menu_root( Action_data_group* data_P )
@@ -92,7 +92,7 @@ Action_data_group* khotkeys_get_menu_root( Action_data_group* data_P )
                 return group;
             }
     return new Action_data_group( data_P, i18n( MENU_EDITOR_ENTRIES_GROUP_NAME ),
-        i18n( "These entries were created using Menu Editor." ), new Condition_list( "", NULL ), // CHECKME tenhle condition list
+        i18n( "These entries were created using Menu Editor." ), new Condition_list( "", nullptr ), // CHECKME tenhle condition list
         Action_data_group::SYSTEM_MENUENTRIES, true );
     }
 
@@ -104,7 +104,7 @@ Menuentry_shortcut_action_data* khotkeys_get_menu_entry_internal( Action_data_gr
 
 TQString khotkeys_get_menu_shortcut( Menuentry_shortcut_action_data* data_P )
     {
-    if( data_P->trigger() != NULL )
+    if( data_P->trigger() )
         return data_P->trigger()->shortcut().toString();
     return "";
     }
@@ -148,7 +148,7 @@ TQStringList khotkeys_get_all_shortcuts( )
 KService::Ptr khotkeys_find_menu_entry_internal(const Action_data_group* data_P, const TQString &shortcut_P)
     {
     if( !data_P->enabled( false ))
-        return 0;
+        return nullptr;
     for( Action_data_group::Iterator it = data_P->first_child();
          it;
          ++it )
@@ -163,7 +163,7 @@ KService::Ptr khotkeys_find_menu_entry_internal(const Action_data_group* data_P,
                {
                   if (entry->action())
                      return entry->action()->service();
-                  return 0;
+                  return nullptr;
                }
             }
         if( Action_data_group* group = dynamic_cast< Action_data_group* >( *it ))
@@ -173,7 +173,7 @@ KService::Ptr khotkeys_find_menu_entry_internal(const Action_data_group* data_P,
                   return result;
             }
         }
-        return 0;
+        return nullptr;
     }
 
 
@@ -228,7 +228,7 @@ TQString khotkeys_get_menu_entry_shortcut( const TQString& entry_P )
     settings.read_settings( true );
     Menuentry_shortcut_action_data* entry
         = khotkeys_get_menu_entry_internal( settings.actions, entry_P );
-    if( entry == NULL )
+    if( !entry )
         {
         delete settings.actions;
         return "";
@@ -244,7 +244,7 @@ bool khotkeys_menu_entry_moved( const TQString& new_P, const TQString& old_P )
     settings.read_settings( true );
     Menuentry_shortcut_action_data* entry
         = khotkeys_get_menu_entry_internal( settings.actions, old_P );
-    if( entry == NULL )
+    if( !entry )
         {
         delete settings.actions;
         return false;
@@ -270,7 +270,7 @@ void khotkeys_menu_entry_deleted( const TQString& entry_P )
     settings.read_settings( true );
     Menuentry_shortcut_action_data* entry
         = khotkeys_get_menu_entry_internal( settings.actions, entry_P );
-    if( entry == NULL )
+    if( !entry )
         {
         delete settings.actions;
         return;
@@ -288,17 +288,17 @@ TQString khotkeys_change_menu_entry_shortcut( const TQString& entry_P,
     settings.read_settings( true );
     Menuentry_shortcut_action_data* entry
         = khotkeys_get_menu_entry_internal( settings.actions, entry_P );
-    bool new_entry = ( entry == NULL );
+    bool new_entry = entry == nullptr;
     if( new_entry )
         {
-        entry = new Menuentry_shortcut_action_data( NULL, i18n( "TDE Menu - " ) + entry_P,
+        entry = new Menuentry_shortcut_action_data( nullptr, i18n( "TDE Menu - " ) + entry_P,
             "" );
         entry->set_action( new Menuentry_action( entry, entry_P ));
         }
     else
         {
         // erase the trigger, i.e. replace with a copy with no trigger and no parent yet
-        Menuentry_shortcut_action_data* entry_tmp = new Menuentry_shortcut_action_data( NULL,
+        Menuentry_shortcut_action_data* entry_tmp = new Menuentry_shortcut_action_data( nullptr,
             entry->name(), entry->comment(), entry->enabled( false ));
         entry_tmp->set_action( new Menuentry_action( entry_tmp, entry_P ));
         delete entry;

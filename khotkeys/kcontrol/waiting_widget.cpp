@@ -39,7 +39,7 @@ Waiting_widget::Waiting_widget( TQWidget* parent_P, const char* name_P )
 
 void Waiting_widget::set_data( const Waiting_action* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         return;
         }

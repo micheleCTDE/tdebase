@@ -24,7 +24,7 @@ class KHListBox
     TQ_OBJECT
     TQ_PROPERTY( bool forceSelect READ forceSelect WRITE setForceSelect )
     public:
-        KHListBox( TQWidget* parent_P, const char* name_P = NULL );
+        KHListBox( TQWidget* parent_P, const char* name_P = nullptr );
         virtual void clear();
         virtual void insertItem( TQListBoxItem* item_P );
         bool forceSelect() const;

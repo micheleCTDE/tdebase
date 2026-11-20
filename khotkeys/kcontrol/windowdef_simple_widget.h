@@ -24,7 +24,7 @@ class Windowdef_simple_widget
     {
     TQ_OBJECT
     public:
-        Windowdef_simple_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Windowdef_simple_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         void set_data( const Windowdef_simple* data_P );
         Windowdef_simple* get_data() const;
         void set_autodetect( TQObject* obj_P, const char* slot_P );

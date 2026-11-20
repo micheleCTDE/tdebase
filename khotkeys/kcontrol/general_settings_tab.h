@@ -21,7 +21,7 @@ class General_settings_tab
     {
     TQ_OBJECT
     public:
-        General_settings_tab( TQWidget* parent = NULL, const char* name = NULL );
+        General_settings_tab( TQWidget* parent = nullptr, const char* name = nullptr );
     public slots:
         void clear_data();
     protected slots:

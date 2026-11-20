@@ -62,7 +62,7 @@ namespace KHotKeys
 {
 
 Module::Module( TQWidget* parent_P, const char* )
-    : TDECModule( parent_P, "khotkeys" ), _actions_root( NULL ), _current_action_data( NULL ),
+    : TDECModule( parent_P, "khotkeys" ), _actions_root( nullptr ), _current_action_data( nullptr ),
         listview_is_changed( false ), deleting_action( false )
     {
     setButtons( Help | Cancel | Apply | Ok );
@@ -87,9 +87,9 @@ Module::Module( TQWidget* parent_P, const char* )
 //    listview_current_action_changed(); // init
 						
 		TDEAboutData* about = new TDEAboutData("kcmkhotkeys", I18N_NOOP("KHotKeys"), KHOTKEYS_VERSION,
-      0,
+      nullptr,
       TDEAboutData::License_GPL,
-      I18N_NOOP("(c) 1999-2005 Lubos Lunak"), 0, 0);
+      I18N_NOOP("(c) 1999-2005 Lubos Lunak"), nullptr, nullptr);
     about->addAuthor("Lubos Lunak", I18N_NOOP("Maintainer"), "l.lunak@kde.org");
     setAboutData( about );
 							
@@ -97,18 +97,18 @@ Module::Module( TQWidget* parent_P, const char* )
     
 Module::~Module()
     {
-    _current_action_data = NULL;
+    _current_action_data = nullptr;
     tab_widget->load_current_action(); // clear tab_widget
     delete _actions_root;
-    module = NULL;
+    module = nullptr;
     }
     
 void Module::load()
     {
     actions_listview_widget->clear();
     delete _actions_root;
-    settings.actions = NULL;
-    _current_action_data = NULL;
+    settings.actions = nullptr;
+    _current_action_data = nullptr;
     settings.read_settings( true );
     _actions_root = settings.actions;
     kdDebug( 1217 ) << "actions_root:" << _actions_root << endl;
@@ -182,7 +182,7 @@ void Module::set_new_current_action( bool save_old_P )
     _current_action_data = actions_listview_widget->current_action_data();
     kdDebug( 1217 ) << "set_new_current_action : " << _current_action_data << endl;
     tab_widget->load_current_action();
-    buttons_widget->enable_delete( current_action_data() != NULL );
+    buttons_widget->enable_delete( current_action_data() );
     }
 
 // CHECKME volano jen z Tab_widget pro nastaveni zmenenych dat ( novy Action_data_base )
@@ -220,17 +220,17 @@ void Module::new_action()
     {
     tab_widget->save_current_action_changes();
 //    check_tree( actions_root());
-    Action_data_group* parent = current_action_data() != NULL
-        ? dynamic_cast< Action_data_group* >( current_action_data()) : NULL;
-    if( parent == NULL )
+    Action_data_group* parent = current_action_data()
+        ? dynamic_cast< Action_data_group* >( current_action_data()) : nullptr;
+    if( !parent )
         {
-        if( current_action_data() != NULL )
+        if( current_action_data() )
             parent = current_action_data()->parent();
         else
             parent = module->actions_root();
         }
     Action_data_base* item = new Generic_action_data( parent, i18n( "New Action" ), "",
-        new Trigger_list( "" ), new Condition_list( "", NULL ), new Action_list( "" ), true );
+        new Trigger_list( "" ), new Condition_list( "", nullptr ), new Action_list( "" ), true );
     actions_listview_widget->new_action( item );
 //    check_tree( actions_root());
     set_new_current_action( false );
@@ -241,17 +241,17 @@ void Module::new_action_group()
     {
     tab_widget->save_current_action_changes();
 //    check_tree( actions_root());
-    Action_data_group* parent = current_action_data() != NULL
-        ? dynamic_cast< Action_data_group* >( current_action_data()) : NULL;
-    if( parent == NULL )
+    Action_data_group* parent = current_action_data()
+        ? dynamic_cast< Action_data_group* >( current_action_data()) : nullptr;
+    if( !parent )
         {
-        if( current_action_data() != NULL )
+        if( current_action_data() )
             parent = current_action_data()->parent();
         else
             parent = module->actions_root();
         }
     Action_data_base* item = new Action_data_group( parent, i18n( "New Action Group" ), "",
-        new Condition_list( "", NULL ), Action_data_group::SYSTEM_NONE, true );
+        new Condition_list( "", nullptr ), Action_data_group::SYSTEM_NONE, true );
     actions_listview_widget->new_action( item );
 //    check_tree( actions_root());
     set_new_current_action( false );
@@ -260,7 +260,7 @@ void Module::new_action_group()
 void Module::delete_action()
     {
     delete _current_action_data;
-    _current_action_data = NULL;
+    _current_action_data = nullptr;
     deleting_action = true; // CHECKME zase tak trosku hack, jinak by se snazilo provest save
     actions_listview_widget->delete_action(); // prave mazane polozky
     deleting_action = false;
@@ -269,7 +269,7 @@ void Module::delete_action()
 
 void Module::global_settings()
     {
-    actions_listview_widget->set_current_action( NULL );
+    actions_listview_widget->set_current_action( nullptr );
     set_new_current_action( true );
     }
 
@@ -310,9 +310,9 @@ void Module::init_arts()
     if( haveArts())
         {
         KLibrary* arts = KLibLoader::self()->library( "khotkeys_arts" );
-        if( arts == NULL )
+        if( !arts )
             kdDebug( 1217 ) << "Couldn't load khotkeys_arts:" << KLibLoader::self()->lastErrorMessage() << endl;
-        if( arts != NULL && VoiceRecorder::init( arts ))
+        if( arts && VoiceRecorder::init( arts ))
             ; // ok
         else
             disableArts();

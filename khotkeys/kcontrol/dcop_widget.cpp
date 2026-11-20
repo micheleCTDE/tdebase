@@ -57,7 +57,7 @@ void Dcop_widget::clear_data()
 
 void Dcop_widget::set_data( const Dcop_action* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;
@@ -80,12 +80,12 @@ Dcop_action* Dcop_widget::get_data( Action_data* data_P ) const
 void Dcop_widget::run_kdcop_pressed()
     {
     if( KRun::runCommand( "kdcop" ) == 0 )
-        KMessageBox::sorry( NULL, i18n( "Failed to run KDCOP" ));
+        KMessageBox::sorry( nullptr, i18n( "Failed to run KDCOP" ));
     }
     
 void Dcop_widget::try_pressed()
     {
-    Dcop_action* tmp = get_data( NULL ); // CHECKME
+    Dcop_action* tmp = get_data( nullptr ); // CHECKME
     tmp->execute();
     delete tmp;
     }

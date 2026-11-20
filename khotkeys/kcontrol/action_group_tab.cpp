@@ -58,7 +58,7 @@ void Action_group_tab::clear_data()
 
 void Action_group_tab::set_data( const Action_data_group* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;

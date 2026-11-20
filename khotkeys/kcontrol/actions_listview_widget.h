@@ -30,7 +30,7 @@ class Actions_listview_widget
     {
     TQ_OBJECT
     public:
-        Actions_listview_widget( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Actions_listview_widget( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         Action_listview_item* current_action() const;
         void set_current_action( Action_listview_item* item );
         Action_data_base* current_action_data() const;
@@ -58,7 +58,7 @@ class Actions_listview
     {
     TQ_OBJECT
     public:
-        Actions_listview( TQWidget* parent_P = NULL, const char* name_P = NULL );
+        Actions_listview( TQWidget* parent_P = nullptr, const char* name_P = nullptr );
         Actions_listview_widget* widget();
     private:
         Actions_listview_widget* _widget;
@@ -95,15 +95,15 @@ Action_listview_item* Actions_listview_widget::current_action() const
 inline
 Action_data_base* Actions_listview_widget::current_action_data() const
     {
-    return current_action() != NULL ? current_action()->data() : NULL;
+    return current_action() ? current_action()->data() : nullptr;
     }
 
 inline
 void Actions_listview_widget::clear()
     {
     actions_listview->clear();
-    recent_item = 0;
-    saved_current_item = 0;
+    recent_item = nullptr;
+    saved_current_item = nullptr;
     }
 
 // Actions_listview

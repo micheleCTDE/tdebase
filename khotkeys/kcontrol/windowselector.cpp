@@ -65,7 +65,7 @@ WId WindowSelector::findRealWindow( WId w, int depth )
     if( XGetWindowProperty( tqt_xdisplay(), w, wm_state, 0, 0, False, AnyPropertyType,
 	&type, &format, &nitems, &after, &prop ) == Success )
         {
-	if( prop != NULL )
+	if( prop )
 	    XFree( prop );
 	if( type != None )
 	    return w;
@@ -80,7 +80,7 @@ WId WindowSelector::findRealWindow( WId w, int depth )
 	     i < nchildren && ret == None;
 	     ++i )
 	    ret = findRealWindow( children[ i ], depth + 1 );
-	if( children != NULL )
+	if( children )
 	    XFree( children );
         }
     return ret;

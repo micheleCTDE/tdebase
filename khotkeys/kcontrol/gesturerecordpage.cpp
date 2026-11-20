@@ -26,8 +26,8 @@ namespace KHotKeys
 GestureRecordPage::GestureRecordPage(const TQString &gesture,
                                      TQWidget *parent, const char *name)
   : TQVBox(parent, name),
-    _recorder(NULL), _resetButton(NULL),
-    _tryOne(NULL), _tryTwo(NULL), _tryThree(NULL), _gest(TQString::null),
+    _recorder(nullptr), _resetButton(nullptr),
+    _tryOne(nullptr), _tryTwo(nullptr), _tryThree(nullptr), _gest(TQString::null),
     _tryCount(1)
     {
     TQString message;

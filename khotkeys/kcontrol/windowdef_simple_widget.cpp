@@ -86,7 +86,7 @@ void Windowdef_simple_widget::clear_data()
     
 void Windowdef_simple_widget::set_data( const Windowdef_simple* data_P )
     {
-    if( data_P == NULL )
+    if( !data_P )
         {
         clear_data();
         return;
@@ -145,7 +145,7 @@ void Windowdef_simple_widget::window_title_combo_changed( int item_P )
 void Windowdef_simple_widget::set_autodetect( TQObject* obj_P, const char* slot_P )
     {
     disconnect( TQ_SIGNAL( autodetect_signal()));
-    if( obj_P != NULL )
+    if( obj_P )
         connect( this, TQ_SIGNAL( autodetect_signal()), obj_P, slot_P );
     }
     

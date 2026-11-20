@@ -28,7 +28,7 @@ using namespace KHotKeys;
 static const TDECmdLineOptions options[] =
     {
     // no need for I18N_NOOP(), this is not supposed to be used directly
-        { "id <id>", "Id of the script to add to khotkeysrc.", 0 },
+        { "id <id>", "Id of the script to add to khotkeysrc.", nullptr },
         TDECmdLineLastOption
     };
 

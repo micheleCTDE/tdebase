@@ -69,7 +69,7 @@ ConfFilters::ConfFilters(TQWidget *parent, const char *name)
 	TQToolTip::add(m_down, i18n("Move filter down"));
 
 	TQHBoxLayout	*l0 = new TQHBoxLayout(this, 10, 10);
-	TQVBoxLayout	*l1 = new TQVBoxLayout(0, 0, 0);
+	TQVBoxLayout	*l1 = new TQVBoxLayout(nullptr, 0, 0);
 	l0->addWidget(m_filters, 1);
 	l0->addLayout(l1, 0);
 	l1->addWidget(m_add);
@@ -91,7 +91,7 @@ void ConfFilters::load()
 		TQTextStream	t(&f);
 		TQString		line;
 		int		p(-1);
-		TQListViewItem	*item(0);
+		TQListViewItem	*item(nullptr);
 		while (!t.eof())
 		{
 			line = t.readLine().stripWhiteSpace();
@@ -160,7 +160,7 @@ void ConfFilters::slotUp()
 	TQListViewItem	*item = m_filters->currentItem();
 	if (item && item->itemAbove())
 	{
-		m_filters->moveItem(item, 0, item->itemAbove()->itemAbove());
+		m_filters->moveItem(item, nullptr, item->itemAbove()->itemAbove());
 		m_filters->setCurrentItem(item);
 		updateButton();
 	}
@@ -171,7 +171,7 @@ void ConfFilters::slotDown()
 	TQListViewItem	*item = m_filters->currentItem();
 	if (item && item->itemBelow())
 	{
-		m_filters->moveItem(item, 0, item->itemBelow());
+		m_filters->moveItem(item, nullptr, item->itemBelow());
 		m_filters->setCurrentItem(item);
 		updateButton();
 	}

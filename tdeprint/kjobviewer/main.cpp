@@ -26,17 +26,17 @@
 #include <stdlib.h>
 
 static TDECmdLineOptions options[] = {
-	{ "d <printer-name>", I18N_NOOP("The printer for which jobs are requested"), 0 },
-	{ "noshow", I18N_NOOP("Show job viewer at startup"), 0},
-	{ "all", I18N_NOOP("Show jobs for all printers"), 0},
+	{ "d <printer-name>", I18N_NOOP("The printer for which jobs are requested"), nullptr },
+	{ "noshow", I18N_NOOP("Show job viewer at startup"), nullptr},
+	{ "all", I18N_NOOP("Show jobs for all printers"), nullptr},
         TDECmdLineLastOption
 };
 
 
 extern "C" int TDE_EXPORT kdemain(int argc, char *argv[])
 {
-	TDEAboutData	aboutData("kjobviewer",I18N_NOOP("KJobViewer"),"0.1",I18N_NOOP("A print job viewer"),TDEAboutData::License_GPL,"(c) 2001, Michael Goffioul", 0, 0);
-	aboutData.addAuthor("Michael Goffioul",0,"tdeprint@swing.be");
+	TDEAboutData	aboutData("kjobviewer",I18N_NOOP("KJobViewer"),"0.1",I18N_NOOP("A print job viewer"),TDEAboutData::License_GPL,"(c) 2001, Michael Goffioul", nullptr, nullptr);
+	aboutData.addAuthor("Michael Goffioul",nullptr,"tdeprint@swing.be");
 	TDECmdLineArgs::init(argc,argv,&aboutData);
 	TDECmdLineArgs::addCmdLineOptions(options);
 	KJobViewerApp::addCmdLineOptions();

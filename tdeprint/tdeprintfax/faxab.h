@@ -34,11 +34,11 @@ class FaxAB : public KDialog
 {
 	TQ_OBJECT
 public:
-	FaxAB(TQWidget *parent = 0, const char *name = 0);
+	FaxAB(TQWidget *parent = nullptr, const char *name = nullptr);
 	~FaxAB();
 	bool isValid();
 
-	static bool getEntry(TQStringList& number, TQStringList& name, TQStringList& enterprise, TQWidget *parent = 0);
+	static bool getEntry(TQStringList& number, TQStringList& name, TQStringList& enterprise, TQWidget *parent = nullptr);
 	static bool getEntryByNumber(const TQString& number, TQString& name, TQString& enterprise);
 
 protected slots:

@@ -29,9 +29,9 @@ class FilterDlg : public KDialogBase
 {
   	TQ_OBJECT
 public:
-	FilterDlg(TQWidget *parent = 0, const char *name = 0);
+	FilterDlg(TQWidget *parent = nullptr, const char *name = nullptr);
 
-	static bool doIt(TQWidget *parent = 0, TQString* mime = 0, TQString *cmd = 0);
+	static bool doIt(TQWidget *parent = nullptr, TQString* mime = nullptr, TQString *cmd = nullptr);
 protected slots:
     void slotTextFilterChanged();
 private:

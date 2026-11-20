@@ -34,12 +34,12 @@ class FaxCtrl : public TQObject
 {
 	TQ_OBJECT
 public:
-	FaxCtrl(TQWidget *parent = 0, const char *name = 0);
+	FaxCtrl(TQWidget *parent = nullptr, const char *name = nullptr);
 	~FaxCtrl();
 
 	bool send(KdeprintFax *f);
 	bool abort();
-	void viewLog(TQWidget *parent = 0);
+	void viewLog(TQWidget *parent = nullptr);
 	TQString faxSystem();
 	TQString faxCommand();
 

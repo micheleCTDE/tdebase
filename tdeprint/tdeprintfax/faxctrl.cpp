@@ -188,7 +188,7 @@ static bool isTag( const TQString& m, const TQString& t )
 	return ( m == t || m.startsWith( t+"_" ) );
 }
 
-static TQString replaceTags( const TQString& s, const TQString& tags, KdeprintFax *fax = NULL, const KdeprintFax::FaxItem& item = KdeprintFax::FaxItem() )
+static TQString replaceTags( const TQString& s, const TQString& tags, KdeprintFax *fax = nullptr, const KdeprintFax::FaxItem& item = KdeprintFax::FaxItem() )
 {
 	// unquote variables (they will be replaced with quoted values later)
 
@@ -360,7 +360,7 @@ FaxCtrl::FaxCtrl(TQWidget *parent, const char *name)
 	connect(m_process, TQ_SIGNAL(receivedStderr(TDEProcess*,char*,int)), TQ_SLOT(slotReceivedStdout(TDEProcess*,char*,int)));
 	connect(m_process, TQ_SIGNAL(processExited(TDEProcess*)), TQ_SLOT(slotProcessExited(TDEProcess*)));
 	connect(this, TQ_SIGNAL(faxSent(bool)), TQ_SLOT(cleanTempFiles()));
-	m_logview = 0;
+	m_logview = nullptr;
 }
 
 FaxCtrl::~FaxCtrl()
@@ -461,7 +461,7 @@ void FaxCtrl::sendFax()
 
 		addLogTitle( i18n( "Sending fax to %1 (%2)" ).arg( item.number ).arg( item.name ) );
 
-		TQString cmd = replaceTags( m_command, tagList( 4, "%number", "%name", "%enterprise", "%rawnumber" ), NULL, item );
+		TQString cmd = replaceTags( m_command, tagList( 4, "%number", "%name", "%enterprise", "%rawnumber" ), nullptr, item );
 		m_process->clearArguments();
 		*m_process << cmd;
 		addLog(i18n("Sending to fax using: %1").arg(cmd));
@@ -518,7 +518,7 @@ void FaxCtrl::viewLog(TQWidget *)
 {
 	if (!m_logview)
 	{
-		TQWidget	*topView = new TQWidget(0, "LogView", (WFlags)(WType_TopLevel|WStyle_DialogBorder|WDestructiveClose));
+		TQWidget	*topView = new TQWidget(nullptr, "LogView", (WFlags)(WType_TopLevel|WStyle_DialogBorder|WDestructiveClose));
 		m_logview = new KTextEdit(topView);
 		m_logview->setTextFormat( TQt::LogText );
 		m_logview->setWordWrap( TQTextEdit::WidgetWidth );
@@ -538,7 +538,7 @@ void FaxCtrl::viewLog(TQWidget *)
 
 		TQVBoxLayout	*l0 = new TQVBoxLayout(topView, 10, 10);
 		l0->addWidget(m_logview);
-		TQHBoxLayout	*l1 = new TQHBoxLayout(0, 0, 10);
+		TQHBoxLayout	*l1 = new TQHBoxLayout(nullptr, 0, 10);
 		l0->addLayout(l1);
 		l1->addStretch(1);
 		l1->addWidget( m_save );
@@ -603,7 +603,7 @@ void FaxCtrl::slotCloseLog()
 	if (m_logview)
 	{
 		TQTextEdit	*view = m_logview;
-		m_logview = 0;
+		m_logview = nullptr;
 		if (obj && obj->inherits("TQPushButton"))
 			delete view->parentWidget();
 kdDebug() << "slotClose()" << endl;

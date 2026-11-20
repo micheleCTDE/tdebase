@@ -67,7 +67,7 @@ class DCOPBrowserFunctionItem;
 class KMultiIntEdit : public TQVBox
 {
 public:
-	KMultiIntEdit(TQWidget *parent , const char * name=0) : TQVBox(parent,name) {}
+	KMultiIntEdit(TQWidget *parent , const char * name=nullptr) : TQVBox(parent,name) {}
 	void addField(int key, const TQString & caption  )
 	{
 		TQHBox *l=new TQHBox(this);
@@ -154,7 +154,7 @@ DCOPBrowserApplicationItem::setOpen(bool o)
 {
   DCOPBrowserItem::setOpen(o);
 
-  if (0 == firstChild())
+  if (!firstChild())
     populate();
 }
 
@@ -237,7 +237,7 @@ DCOPBrowserInterfaceItem::setOpen(bool o)
 {
   DCOPBrowserItem::setOpen(o);
 
-  if (0 == firstChild())
+  if (!firstChild())
     populate();
 }
 
@@ -386,7 +386,7 @@ void KDCOPWindow::slotReload()
 
 void KDCOPWindow::slotCallFunction( TQListViewItem* it )
 {
-  if(it == 0)
+  if(!it)
     return;
   DCOPBrowserItem * item = static_cast<DCOPBrowserItem *>(it);
 

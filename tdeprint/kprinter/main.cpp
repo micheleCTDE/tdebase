@@ -26,19 +26,19 @@
 
 static TDECmdLineOptions options[] =
 {
-	{ "c",                I18N_NOOP("Make an internal copy of the files to print"), 0},
-	{ "P", 0, 0 },
-	{ "d <printer>",      I18N_NOOP("Printer/destination to print on"),      0},
-	{ "J", 0, 0 },
-	{ "t <title>",        I18N_NOOP("Title/Name for the print job" ),              0},
-	{ "#", 0, 0 },
-	{ "n <number>",       I18N_NOOP("Number of copies"), 0 },
-	{ "o <option=value>", I18N_NOOP("Printer option" ),                       0},
+	{ "c",                I18N_NOOP("Make an internal copy of the files to print"), nullptr},
+	{ "P", nullptr, nullptr },
+	{ "d <printer>",      I18N_NOOP("Printer/destination to print on"),      nullptr},
+	{ "J", nullptr, nullptr },
+	{ "t <title>",        I18N_NOOP("Title/Name for the print job" ),              nullptr},
+	{ "#", nullptr, nullptr },
+	{ "n <number>",       I18N_NOOP("Number of copies"), nullptr },
+	{ "o <option=value>", I18N_NOOP("Printer option" ),                       nullptr},
 	{ "j <mode>",         I18N_NOOP("Job output mode (gui, console, none)" ), "gui"},
-	{ "system <printsys>",I18N_NOOP("Print system to use (lpd, cups)" ), 0},
-	{ "stdin",            I18N_NOOP("Allow printing from STDIN" ),         0},
-	{ "nodialog",         I18N_NOOP("Do not show the print dialog (print directly)"), 0},
-	{ "+file(s)",	      I18N_NOOP("Files to load" ),                        0},
+	{ "system <printsys>",I18N_NOOP("Print system to use (lpd, cups)" ), nullptr},
+	{ "stdin",            I18N_NOOP("Allow printing from STDIN" ),         nullptr},
+	{ "nodialog",         I18N_NOOP("Do not show the print dialog (print directly)"), nullptr},
+	{ "+file(s)",	      I18N_NOOP("Files to load" ),                        nullptr},
 	TDECmdLineLastOption
 };
 

@@ -28,7 +28,7 @@ class TQComboBox;
 class ConfFax : public TQWidget
 {
 public:
-	ConfFax(TQWidget *parent = 0, const char *name = 0);
+	ConfFax(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void load();
 	void save();

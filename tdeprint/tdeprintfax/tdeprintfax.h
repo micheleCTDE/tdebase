@@ -49,7 +49,7 @@ public:
 	typedef TQValueList<FaxItem> FaxItemList;
 	typedef TQValueList<FaxItem>::ConstIterator FaxItemListIterator;
 
-	KdeprintFax(TQWidget *parent = 0, const char *name = 0);
+	KdeprintFax(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KdeprintFax();
 
 	void addURL(KURL url);

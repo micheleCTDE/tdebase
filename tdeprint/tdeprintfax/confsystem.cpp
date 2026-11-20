@@ -74,7 +74,7 @@ ConfSystem::ConfSystem(TQWidget *parent, const char *name)
 	sep->setMinimumHeight(10);
  
 	TQVBoxLayout	*l0 = new TQVBoxLayout(this, 10, 10);
-	TQGridLayout	*l1 = new TQGridLayout(0, 2, 2, 0, 10);
+	TQGridLayout	*l1 = new TQGridLayout(nullptr, 2, 2, 0, 10);
 	l0->addLayout(l1);
 	l1->setColStretch(1, 1);
 	l1->addWidget(syslabel, 0, 0);

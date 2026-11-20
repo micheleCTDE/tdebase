@@ -16,7 +16,7 @@ class KDCOPListView : public TDEListView
   TQ_OBJECT
 
   public:
-  	KDCOPListView ( TQWidget * parent = 0, const char * name = 0 );
+  	KDCOPListView ( TQWidget * parent = nullptr, const char * name = nullptr );
 	virtual ~KDCOPListView();
   	TQDragObject *dragObject();
 	void setMode(const TQString &mode);

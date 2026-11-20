@@ -134,8 +134,8 @@ KdeprintFax::KdeprintFax(TQWidget *parent, const char *name)
 	TQGridLayout	*l0 = new TQGridLayout(mainw, 10, 2, 10, 5);
 	l0->setColStretch(1,1);
 	l0->addWidget(m_filelabel, 0, 0, TQt::AlignLeft|TQt::AlignTop);
-	TQHBoxLayout *l2 = new TQHBoxLayout( 0, 0, 10 );
-	TQVBoxLayout *l3 = new TQVBoxLayout( 0, 0, 5 );
+	TQHBoxLayout *l2 = new TQHBoxLayout( nullptr, 0, 10 );
+	TQVBoxLayout *l3 = new TQVBoxLayout( nullptr, 0, 5 );
 	l0->addLayout( l2, 0, 1 );
 	l2->addWidget( m_files );
 	l2->addLayout( l3 );
@@ -145,8 +145,8 @@ KdeprintFax::KdeprintFax(TQWidget *parent, const char *name)
 	l3->addStretch( 1 );
 	l0->addMultiCellWidget(m_line, 1, 1, 0, 1);
 	l0->addRowSpacing(1, 10);
-	TQHBoxLayout *l5 = new TQHBoxLayout( 0, 0, 10 );
-	TQVBoxLayout *l6 = new TQVBoxLayout( 0, 0, 5 );
+	TQHBoxLayout *l5 = new TQHBoxLayout( nullptr, 0, 10 );
+	TQVBoxLayout *l6 = new TQVBoxLayout( nullptr, 0, 5 );
 	l0->addMultiCellLayout( l5, 2, 4, 0, 1 );
 	l5->addWidget( m_numbers );
 	l5->addLayout( l6 );
@@ -162,7 +162,7 @@ KdeprintFax::KdeprintFax(TQWidget *parent, const char *name)
 	l0->addWidget(m_commentlabel, 8, 0, TQt::AlignTop|TQt::AlignLeft);
 	l0->addWidget(m_comment, 8, 1);
 	l0->addWidget(m_timelabel, 9, 0);
-	TQHBoxLayout	*l1 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*l1 = new TQHBoxLayout(nullptr, 0, 5);
 	l0->addLayout(l1, 9, 1);
 	l1->addWidget(m_timecombo, 1);
 	l1->addWidget(m_time, 0);
@@ -515,7 +515,7 @@ void KdeprintFax::slotCurrentChanged()
 void KdeprintFax::slotFaxSelectionChanged()
 {
 	TQListViewItemIterator it( m_numbers, TQListViewItemIterator::Selected );
-	m_delbtn->setEnabled( it.current() != NULL );
+	m_delbtn->setEnabled( it.current() != nullptr );
 }
 
 void KdeprintFax::slotFaxRemove()

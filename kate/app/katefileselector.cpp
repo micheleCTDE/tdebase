@@ -85,7 +85,7 @@ void KateFileSelectorToolBar::setMovingEnabled( bool)
 
 
 KateFileSelectorToolBarParent::KateFileSelectorToolBarParent(TQWidget *parent)
-	:TQFrame(parent),m_tb(0){}
+	:TQFrame(parent),m_tb(nullptr){}
 KateFileSelectorToolBarParent::~KateFileSelectorToolBarParent(){}
 void KateFileSelectorToolBarParent::setToolBar(KateFileSelectorToolBar *tb)
 {
@@ -506,7 +506,7 @@ bool KateFileSelector::eventFilter( TQObject* o, TQEvent *e )
 */
 class ActionLBItem : public TQListBoxPixmap {
   public:
-  ActionLBItem( TQListBox *lb=0,
+  ActionLBItem( TQListBox *lb=nullptr,
                 const TQPixmap &pm = TQPixmap(),
                 const TQString &text=TQString::null,
                 const TQString &str=TQString::null ) :

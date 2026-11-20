@@ -61,7 +61,7 @@
 */
 class KVSSBSep : public TQWidget {
 public:
-  KVSSBSep( KateViewSpace *parent=0) : TQWidget(parent)
+  KVSSBSep( KateViewSpace *parent=nullptr) : TQWidget(parent)
   {
     setFixedHeight( 2 );
   }
@@ -152,7 +152,7 @@ void KateViewSpace::removeView(Kate::View* v)
   if ( ! active )
     return;
 
-  if (currentView() != 0L)
+  if (currentView())
     showView(mViewList.current());
   else if (mViewList.count() > 0)
     showView(mViewList.last());
@@ -194,7 +194,7 @@ Kate::View* KateViewSpace::currentView()
   if (mViewList.count() > 0)
     return (Kate::View*)stack->visibleWidget();
 
-  return 0L;
+  return nullptr;
 }
 
 bool KateViewSpace::isActiveSpace()

@@ -94,7 +94,7 @@ class KateDocManager : public TQObject
 
     TQPtrList<Kate::Document> &documentList () { return m_docList; };
 
-    Kate::Document *openURL(const KURL&,const TQString &encoding=TQString::null,uint *id =0,bool isTempFile=false);
+    Kate::Document *openURL(const KURL&,const TQString &encoding=TQString::null,uint *id =nullptr,bool isTempFile=false);
 
     bool closeDocument(class Kate::Document *,bool closeURL=true);
     bool closeDocument(uint);

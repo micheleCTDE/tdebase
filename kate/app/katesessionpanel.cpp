@@ -60,7 +60,7 @@ KateSessionNameChooser::KateSessionNameChooser(TQWidget *parent, bool showSwitch
   
   if (m_showSwitchTo)
   {
-		m_activateCB = new TQCheckBox(i18n("Switch to the new session"), vb, NULL);
+		m_activateCB = new TQCheckBox(i18n("Switch to the new session"), vb, nullptr);
 		m_activateCB->setChecked(true);
 	}
 
@@ -443,7 +443,7 @@ void KateSessionPanel::slotActivateSession()
 void KateSessionPanel::slotSessionToggleReadOnly()
 {
   KateSessionPanelItem *sessionItem = dynamic_cast<KateSessionPanelItem*>(m_listview->selectedItem());
-	const KateSession *ks(NULL);
+	const KateSession *ks(nullptr);
   if (sessionItem)
   {
 		ks = m_sessionManager->getSessionFromId(sessionItem->getSessionId());
@@ -503,7 +503,7 @@ void KateSessionPanel::slotItemExecuted(TQListViewItem *item)
 void KateSessionPanel::slotSelectionChanged()
 {
   KateSessionPanelItem *sessionItem = dynamic_cast<KateSessionPanelItem*>(m_listview->selectedItem());
-	const KateSession *ks(NULL);
+	const KateSession *ks(nullptr);
   if (sessionItem)
   {
 		ks = m_sessionManager->getSessionFromId(sessionItem->getSessionId());
@@ -567,7 +567,7 @@ void KateSessionPanel::slotSelectionChanged()
 void KateSessionPanel::slotSessionActivated(int newSessionId, int oldSessionId)
 {
   // Move the active session marker
-	TQListViewItem *item = NULL;
+	TQListViewItem *item = nullptr;
   if (oldSessionId != KateSessionManager::INVALID_SESSION)
   {
     // Old volatile sessions may have already been deleted. 
@@ -639,9 +639,9 @@ void KateSessionPanel::slotSessionsSwapped(int sessionIdMin, int sessionIdMax)
 	TQListViewItem *selectedItem = m_listview->selectedItem();
 
 	// Looks for the previous siblings of the two items
-	TQListViewItem *siblMin(NULL), *siblMax(NULL), *itemMin(NULL), *itemMax(NULL);
+	TQListViewItem *siblMin(nullptr), *siblMax(nullptr), *itemMin(nullptr), *itemMax(nullptr);
 	TQListViewItem *currItem = m_listview->firstChild();
-	TQListViewItem *nextItem(NULL);
+	TQListViewItem *nextItem(nullptr);
 	while (currItem)
 	{
 	  nextItem = currItem->nextSibling();
@@ -722,7 +722,7 @@ int KateSessionPanel::handleSessionSwitch()
   {
     KDialogBase *dlg = new KDialogBase(i18n("Save Session"),
             KDialogBase::Yes | KDialogBase::No | KDialogBase::Cancel,
-            KDialogBase::Cancel, KDialogBase::Cancel, NULL, NULL, true, false,
+            KDialogBase::Cancel, KDialogBase::Cancel, nullptr, nullptr, true, false,
             KStdGuiItem::save(), KStdGuiItem::del(), KStdGuiItem::cancel());
     bool dontAgain = false;
     int res = KMessageBox::createKMessageBox(dlg, TQMessageBox::Warning,

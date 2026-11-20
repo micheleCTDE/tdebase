@@ -40,7 +40,7 @@ KBookmarkHandler::KBookmarkHandler( KateFileSelector *parent, TDEPopupMenu* tdep
       KBookmarkOwner(),
       mParent( parent ),
       m_menu( tdepopupmenu ),
-      m_importStream( 0L )
+      m_importStream( nullptr )
 {
     if (!m_menu)
       m_menu = new TDEPopupMenu( parent, "bookmark menu" );
@@ -53,7 +53,7 @@ KBookmarkHandler::KBookmarkHandler( KateFileSelector *parent, TDEPopupMenu* tdep
     manager->setUpdate( true );
     manager->setShowNSBookmarks( false );
 
-    m_bookmarkMenu = new KBookmarkMenu( manager, this, m_menu, 0, true );
+    m_bookmarkMenu = new KBookmarkMenu( manager, this, m_menu, nullptr, true );
 }
 
 KBookmarkHandler::~KBookmarkHandler()

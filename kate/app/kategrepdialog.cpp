@@ -52,7 +52,7 @@ const char *template_desc[] = {
   "->MEMBER(",
   "class::MEMBER(",
   "OBJECT->member(",
-  0
+  nullptr
 };
 
 const char *strTemplate[] = {
@@ -61,12 +61,12 @@ const char *strTemplate[] = {
   "\\->[\\t ]*\\<%s\\>[\\t ]*(",
   "[a-z0-9_$]\\+[\\t ]*::[\\t ]*\\<%s\\>[\\t ]*(",
   "\\<%s\\>[\\t ]*\\->[\\t ]*[a-z0-9_$]\\+[\\t ]*(",
-  0
+  nullptr
 };
 
 
 GrepTool::GrepTool(TQWidget *parent, const char *name)
-  : TQWidget(parent, name/*, false*/), m_fixFocus(true), childproc(0)
+  : TQWidget(parent, name/*, false*/), m_fixFocus(true), childproc(nullptr)
 {
   setCaption(i18n("Find in Files"));
   config = TDEGlobal::config();
@@ -417,7 +417,7 @@ void GrepTool::finish()
   buf += '\n';
   processOutput();
   delete childproc;
-  childproc = 0;
+  childproc = nullptr;
 
   config->setGroup("GrepTool");
 

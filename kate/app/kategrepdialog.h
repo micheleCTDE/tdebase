@@ -40,7 +40,7 @@ class GrepTool : public TQWidget
     TQ_OBJECT
 
 public:
-    GrepTool(TQWidget *parent, const char *name=0);
+    GrepTool(TQWidget *parent, const char *name=nullptr);
     ~GrepTool();
 
     // only updates if the dir you give to it differs from the last one given to it !

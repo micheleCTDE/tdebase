@@ -29,8 +29,8 @@ namespace Kate
 class ListboxView : public DockViewBase {
   TQ_OBJECT
   public:
-    ListboxView( TQWidget *parent=0, const char *name=0 );
-    ListboxView( const TQString &titlePrefix, const TQString &title, TQWidget *parent=0, const char *name=0 );
+    ListboxView( TQWidget *parent=nullptr, const char *name=nullptr );
+    ListboxView( const TQString &titlePrefix, const TQString &title, TQWidget *parent=nullptr, const char *name=nullptr );
     ~ListboxView();
     
     TDEListBox * listbox();

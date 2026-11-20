@@ -58,7 +58,7 @@ class KateViewSpaceContainer: public TQVBox
      * create and activate a new view for doc, if doc == 0, then
      * create a new document
      */
-    bool createView ( Kate::Document *doc =0L );
+    bool createView ( Kate::Document *doc =nullptr );
 
     bool deleteView ( Kate::View *view, bool delViewSpace = true);
 
@@ -69,7 +69,7 @@ class KateViewSpaceContainer: public TQVBox
      * If child splitters are found, it calls it self with those as the argument.
      * If a viewspace child is found, it is asked to save its filelist.
      */
-    void saveSplitterConfig(KateMDI::Splitter* s, int idx=0, TDEConfig* config=0L, const TQString& viewConfGrp="");
+    void saveSplitterConfig(KateMDI::Splitter* s, int idx=0, TDEConfig* config=nullptr, const TQString& viewConfGrp="");
 
     /** Restore a single splitter.
      * This is all the work is done for @see saveSplitterConfig()
@@ -116,7 +116,7 @@ class KateViewSpaceContainer: public TQVBox
       * If a newViewUrl is provided, the new view will show the document in that URL if any, otherwise
       * the document of the current view in the viewspace to be split is used.
       */
-    void splitViewSpace( KateViewSpace* vs=0L, bool isHoriz=true, bool atTop=false );
+    void splitViewSpace( KateViewSpace* vs=nullptr, bool isHoriz=true, bool atTop=false );
 
     bool getShowFullPath() const { return showFullPath; }
 
@@ -126,7 +126,7 @@ class KateViewSpaceContainer: public TQVBox
     /** Splits the active viewspace horizontally */
     void slotSplitViewSpaceHoriz () { splitViewSpace(); }
     /** Splits the active viewspace vertically */
-    void slotSplitViewSpaceVert () { splitViewSpace( 0L, false ); }
+    void slotSplitViewSpaceVert () { splitViewSpace( nullptr, false ); }
 
     void slotCloseCurrentViewSpace();
 

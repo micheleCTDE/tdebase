@@ -184,7 +184,7 @@ bool KateApp::startupKate()
     }
     else // startupOption == KateSessionManager::STARTUP_MANUAL
     {
-      KateSessionChooser *chooser = new KateSessionChooser(NULL);
+      KateSessionChooser *chooser = new KateSessionChooser(nullptr);
       int result = chooser->exec();
       switch (result)
       {
@@ -217,7 +217,7 @@ bool KateApp::startupKate()
   // notify about start
   TDEStartupInfo::setNewStartupId( activeMainWindow(), startupId());
 
-  TQTextCodec *codec = m_args->isSet("encoding") ? TQTextCodec::codecForName(m_args->getOption("encoding")) : 0;
+  TQTextCodec *codec = m_args->isSet("encoding") ? TQTextCodec::codecForName(m_args->getOption("encoding")) : nullptr;
 
   bool tempfileSet = TDECmdLineArgs::isTempFileSet();
 
@@ -329,7 +329,7 @@ bool KateApp::query_session_close()
   {
     KDialogBase *dlg = new KDialogBase(i18n("Save Sessions"),
             KDialogBase::Yes | KDialogBase::No | KDialogBase::Cancel,
-            KDialogBase::Cancel, KDialogBase::Cancel, NULL, NULL, true, false,
+            KDialogBase::Cancel, KDialogBase::Cancel, nullptr, nullptr, true, false,
             KStdGuiItem::save(), KStdGuiItem::del(), KStdGuiItem::cancel());
     bool dontAgain = false;
     int res = KMessageBox::createKMessageBox(dlg, TQMessageBox::Warning,
@@ -393,7 +393,7 @@ bool KateApp::openURL (const KURL &url, const TQString &encoding, bool isTempFil
   if (!mainWindow)
     return false;
 
-  TQTextCodec *codec = encoding.isEmpty() ? 0 : TQTextCodec::codecForName(encoding.latin1());
+  TQTextCodec *codec = encoding.isEmpty() ? nullptr : TQTextCodec::codecForName(encoding.latin1());
 
   kdDebug () << "OPEN URL "<< encoding << endl;
 
@@ -464,7 +464,7 @@ void KateApp::removeMainWindow (KateMainWindow *mainWindow)
 KateMainWindow *KateApp::activeMainWindow ()
 {
   if (m_mainWindows.isEmpty())
-    return 0;
+    return nullptr;
 
   int n = m_mainWindows.findIndex ((KateMainWindow *)activeWindow());
 
@@ -484,5 +484,5 @@ KateMainWindow *KateApp::mainWindow (uint n)
   if (n < m_mainWindows.size())
     return m_mainWindows[n];
 
-  return 0;
+  return nullptr;
 }

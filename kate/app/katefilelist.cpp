@@ -581,7 +581,7 @@ const TQPixmap *KateFileListItem::pixmap ( int column ) const
       return doc->isModified() ? &modPm : &mimeIcons[mime->name()];
   }
 
-  return 0;
+  return nullptr;
 }
 
 void KateFileListItem::paintCell( TQPainter *painter, const TQColorGroup & cg, int column, int width, int align )

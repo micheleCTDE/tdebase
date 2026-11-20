@@ -112,7 +112,7 @@ bool KateViewSpaceContainer::createView ( Kate::Document *doc )
     doc = KateDocManager::self()->createDoc ();
 
   // create view
-  Kate::View *view = (Kate::View *) doc->createView (this, 0L);
+  Kate::View *view = (Kate::View *) doc->createView (this, nullptr);
 
   m_viewList.append (view);
 
@@ -173,13 +173,13 @@ KateViewSpace* KateViewSpaceContainer::activeViewSpace ()
     return m_viewSpaceList.first();
   }
 
-  return 0L;
+  return nullptr;
 }
 
 Kate::View* KateViewSpaceContainer::activeView ()
 {
   if (m_activeViewRunning)
-    return 0L;
+    return nullptr;
 
   m_activeViewRunning = true;
 
@@ -218,7 +218,7 @@ Kate::View* KateViewSpaceContainer::activeView ()
   m_activeViewRunning = false;
 
   // no views exists!
-  return 0L;
+  return nullptr;
 }
 
 void KateViewSpaceContainer::setActiveSpace ( KateViewSpace* vs )
@@ -510,7 +510,7 @@ void KateViewSpaceContainer::removeViewSpace (KateViewSpace *viewspace)
   bool pIsFirst = false;
 
   // save some size information
-  KateMDI::Splitter* pp=0L;
+  KateMDI::Splitter* pp=nullptr;
   TQValueList<int> ppsizes;
   if (m_viewSpaceList.count() > 2 && p->parentWidget() != this)
   {
@@ -563,7 +563,7 @@ void KateViewSpaceContainer::removeViewSpace (KateViewSpace *viewspace)
     }
     else {
       TQObjectList* l = other->queryList( "KateViewSpace" );
-      if ( l->first() != 0 ) { // I REALLY hope so!
+      if ( l->first() ) { // I REALLY hope so!
         setActiveSpace( (KateViewSpace*)l->first() );
       }
       delete l;
@@ -620,10 +620,10 @@ void KateViewSpaceContainer::saveViewConfiguration(TDEConfig *config,const TQStr
 
   // I need the first splitter, the one which has this as parent.
   KateMDI::Splitter* s;
-  TQObjectList *l = queryList("KateMDI::Splitter", 0, false, false);
+  TQObjectList *l = queryList("KateMDI::Splitter", nullptr, false, false);
   TQObjectListIt it( *l );
 
-  if ( (s = (KateMDI::Splitter*)it.current()) != 0 )
+  if ( (s = (KateMDI::Splitter*)it.current()) != nullptr )
     saveSplitterConfig( s, 0, config , group);
 
   delete l;

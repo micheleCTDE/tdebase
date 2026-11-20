@@ -134,7 +134,7 @@ GUIClient::GUIClient ( MainWindow *mw )
     setXML( completeDescription, false /*merge*/ );
   }
 
-  if (actionCollection()->tdeaccel()==0)
+  if (!actionCollection()->tdeaccel())
     actionCollection()->setWidget(m_mw);
 
   m_toolMenu = new TDEActionMenu(i18n("Tool &Views"),actionCollection(),"kate_mdi_toolview_menu");
@@ -271,8 +271,8 @@ void ToolView::childEvent ( TQChildEvent *ev )
 Sidebar::Sidebar (KMultiTabBar::KMultiTabBarPosition pos, MainWindow *mainwin, TQWidget *parent)
   : KMultiTabBar ((pos == KMultiTabBar::Top || pos == KMultiTabBar::Bottom) ? KMultiTabBar::Horizontal : KMultiTabBar::Vertical, parent)
   , m_mainWin (mainwin)
-  , m_splitter (0)
-  , m_ownSplit (0)
+  , m_splitter (nullptr)
+  , m_ownSplit (nullptr)
   , m_lastSize (0)
 {
   setPosition( pos );
@@ -663,7 +663,7 @@ void Sidebar::saveSession (TDEConfig *config)
 MainWindow::MainWindow (TQWidget* parentWidget, const char* name)
  : KParts::MainWindow( parentWidget, name)
  , m_sidebarsVisible(true)
- , m_restoreConfig (0)
+ , m_restoreConfig (nullptr)
  , m_guiClient (new GUIClient (this))
 {
   // init the internal widgets
@@ -718,7 +718,7 @@ TQWidget *MainWindow::centralWidget () const
 ToolView *MainWindow::createToolView (const TQString &identifier, KMultiTabBar::KMultiTabBarPosition pos, const TQPixmap &icon, const TQString &text)
 {
   if (m_idToWidget[identifier])
-    return 0;
+    return nullptr;
 
   // try the restore config to figure out real pos
   if (m_restoreConfig && m_restoreConfig->hasGroup (m_restoreGroup))
@@ -727,7 +727,7 @@ ToolView *MainWindow::createToolView (const TQString &identifier, KMultiTabBar::
     pos = (KMultiTabBar::KMultiTabBarPosition) m_restoreConfig->readNumEntry (TQString ("Kate-MDI-ToolView-%1-Position").arg(identifier), pos);
   }
 
-  ToolView *v  = m_sidebars[pos]->addWidget (icon, text, 0);
+  ToolView *v  = m_sidebars[pos]->addWidget (icon, text, nullptr);
   v->id = identifier;
 
   m_idToWidget.insert (identifier, v);
@@ -925,7 +925,7 @@ void MainWindow::finishRestore ()
   }
 
   // clear this stuff, we are done ;)
-  m_restoreConfig = 0;
+  m_restoreConfig = nullptr;
   m_restoreGroup = "";
 }
 

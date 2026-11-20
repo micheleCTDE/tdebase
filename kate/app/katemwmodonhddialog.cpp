@@ -114,7 +114,7 @@ KateMwModOnHdDialog::KateMwModOnHdDialog( DocVector docs, TQWidget *parent, cons
   connect( btnDiff, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotDiff()) );
 
   slotSelectionChanged();
-  m_tmpfile = 0;
+  m_tmpfile = nullptr;
 }
 
 KateMwModOnHdDialog::~KateMwModOnHdDialog()
@@ -269,11 +269,11 @@ void KateMwModOnHdDialog::slotPDone( TDEProcess *p )
                             "diff(1) is installed and in your PATH."),
                         i18n("Error Creating Diff") );
     delete m_tmpfile;
-    m_tmpfile = 0;
+    m_tmpfile = nullptr;
     return;
   }
 
   KRun::runURL( m_tmpfile->name(), "text/x-diff", true );
   delete m_tmpfile;
-  m_tmpfile = 0;
+  m_tmpfile = nullptr;
 }

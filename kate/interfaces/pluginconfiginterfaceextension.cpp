@@ -62,7 +62,7 @@ unsigned int PluginConfigInterfaceExtension::pluginConfigInterfaceExtensionNumbe
 PluginConfigInterfaceExtension *Kate::pluginConfigInterfaceExtension (Plugin *plugin)
 {                       
   if (!plugin)
-    return 0;
+    return nullptr;
 
   return static_cast<PluginConfigInterfaceExtension*>(plugin->tqt_cast("Kate::PluginConfigInterfaceExtension"));
 }

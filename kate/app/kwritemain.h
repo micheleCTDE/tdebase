@@ -41,7 +41,7 @@ class KWrite : public KParts::MainWindow
   
 
   public:
-    KWrite(KTextEditor::Document * = 0L);
+    KWrite(KTextEditor::Document * = nullptr);
     ~KWrite();
 
     void loadURL(const KURL &url);

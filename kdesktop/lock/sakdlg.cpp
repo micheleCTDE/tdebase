@@ -94,7 +94,7 @@ SAKDlg::SAKDlg(LockProcess *parent)
 	TQVBoxLayout *unlockDialogLayout = new TQVBoxLayout( this );
 	unlockDialogLayout->addWidget( frame );
 
-	TQHBoxLayout *layStatus = new TQHBoxLayout( 0, 0, KDialog::spacingHint());
+	TQHBoxLayout *layStatus = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint());
 	layStatus->addWidget( mStatusLabel );
 
 	frameLayout = new TQGridLayout( frame, 1, 1, KDialog::marginHint(), KDialog::spacingHint() );

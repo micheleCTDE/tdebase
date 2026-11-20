@@ -98,15 +98,15 @@ QueryDlg::QueryDlg(LockProcess *parent)
 	TQVBoxLayout *unlockDialogLayout = new TQVBoxLayout( this );
 	unlockDialogLayout->addWidget( frame );
 
-	TQHBoxLayout *layStatus = new TQHBoxLayout( 0, 0, KDialog::spacingHint());
+	TQHBoxLayout *layStatus = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint());
 	layStatus->addWidget( mStatusLabel );
 
-	TQHBoxLayout *layPin = new TQHBoxLayout( 0, 0, KDialog::spacingHint());
+	TQHBoxLayout *layPin = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint());
 	pin_box = new KPasswordEdit( this, "pin_box" );
 	layPin->addWidget( pin_box );
 	pin_box->setFocus();
 
-	TQHBoxLayout *layButtons = new TQHBoxLayout( 0, 0, KDialog::spacingHint());
+	TQHBoxLayout *layButtons = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint());
 	layButtons->addStretch();
 	layButtons->addWidget( ok );
 

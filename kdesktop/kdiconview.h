@@ -51,7 +51,7 @@ class KDIconView : public KonqIconViewWidget, public KDirNotify
     TQ_OBJECT
 
 public:
-    KDIconView( TQWidget *parent, const char* name = 0L );
+    KDIconView( TQWidget *parent, const char* name = nullptr );
     ~KDIconView();
 
     virtual void initConfig( bool init );

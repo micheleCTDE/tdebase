@@ -32,7 +32,7 @@ class KWebDesktop : public TQObject
 public:
     KWebDesktop( TQObject* parent, const TQCString & imageFile, int width, int height )
         : TQObject( parent ),
-          m_part( 0 ),
+          m_part( nullptr ),
           m_imageFile( imageFile ),
           m_width( width ),
           m_height( height ) {}

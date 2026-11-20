@@ -63,7 +63,7 @@ void KDesktopShadowSettings::setConfig(TDEConfig *val)
 {
     config = val;
 
-    if (val == NULL)
+    if (!val)
 	return;
 
     // increment the UID so the items will rebuild their

@@ -45,8 +45,8 @@
 KFileIVIDesktop::KFileIVIDesktop(KonqIconViewWidget *iconview, KFileItem* fileitem,
 				 int size, KShadowEngine *shadow) :
   KFileIVI(iconview, fileitem, size),
-  m_selectedImage(0L),
-  m_normalImage(0L),
+  m_selectedImage(nullptr),
+  m_normalImage(nullptr),
   _selectedUID(0),
   _normalUID(0)
 {
@@ -105,7 +105,7 @@ void KFileIVIDesktop::paintItem( TQPainter *p, const TQColorGroup &cg)
   //
   // Paint the text as shadowed if the shadow is available
   //
-  if (m_shadow != 0L && (static_cast<KDesktopShadowSettings *> (m_shadow->shadowSettings()))->isEnabled())
+  if (m_shadow && (static_cast<KDesktopShadowSettings *> (m_shadow->shadowSettings()))->isEnabled())
     drawShadowedText(p, colors);
   else {
     paintFontUpdate(p);

@@ -57,7 +57,7 @@ static bool testDir( const TQString &_name )
 {
   DIR *dp;
   dp = opendir( TQFile::encodeName(_name) );
-  if ( dp == NULL )
+  if ( !dp )
   {
     TQString m = _name;
     if ( m.endsWith( "/" ) )
@@ -66,7 +66,7 @@ static bool testDir( const TQString &_name )
 
     bool ok = ::mkdir( path, S_IRWXU ) == 0;
     if ( !ok && errno == EEXIST ) {
-        int ret = KMessageBox::warningYesNo( 0, i18n("%1 is a file, but TDE needs it to be a directory; move it to %2.orig and create directory?").arg(m).arg(m), TQString::null, i18n("Move It"), i18n("Do Not Move") );
+        int ret = KMessageBox::warningYesNo( nullptr, i18n("%1 is a file, but TDE needs it to be a directory; move it to %2.orig and create directory?").arg(m).arg(m), TQString::null, i18n("Move It"), i18n("Do Not Move") );
         if ( ret == KMessageBox::Yes ) {
             if ( ::rename( path, path + ".orig" ) == 0 ) {
                 ok = ::mkdir( path, S_IRWXU ) == 0;
@@ -80,7 +80,7 @@ static bool testDir( const TQString &_name )
     }
     if ( !ok )
     {
-        KMessageBox::sorry( 0, i18n( "Could not create directory %1; check for permissions or reconfigure the desktop to use another path." ).arg( m ) );
+        KMessageBox::sorry( nullptr, i18n( "Could not create directory %1; check for permissions or reconfigure the desktop to use another path." ).arg( m ) );
         return false;
     }
     return true;
@@ -232,7 +232,7 @@ void testLocalInstallation()
         TQDataStream stream( packedArgs, IO_WriteOnly );
         stream << (int)2;
         TDEIO::Job* job = TDEIO::special( "trash:/", packedArgs );
-        (void)TDEIO::NetAccess::synchronousRun( job, 0 );
+        (void)TDEIO::NetAccess::synchronousRun( job, nullptr );
 
         // OK the only thing missing is to convert the icon position...
         TDESimpleConfig cfg( locateLocal("appdata", "IconPositions") );

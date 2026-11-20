@@ -43,7 +43,7 @@ static Atom kde_splash_progress;
 StartupId::StartupId( TQWidget* parent, const char* name )
     :   TQWidget( parent, name ),
 	startup_info( TDEStartupInfo::CleanOnCantDetect ),
-	startup_widget( NULL ),
+	startup_widget( nullptr ),
 	blinking( true ),
 	bouncing( false )
     {
@@ -148,7 +148,7 @@ void StartupId::finishKDEStartup()
 void StartupId::stop_startupid()
     {
     delete startup_widget;
-    startup_widget = NULL;
+    startup_widget = nullptr;
     if( blinking )
         for( int i = 0;
              i < NUM_BLINKING_PIXMAPS;
@@ -180,12 +180,12 @@ void StartupId::start_startupid( const TQString& icon_P )
 
 
     TQPixmap icon_pixmap = TDEGlobal::iconLoader()->loadIcon( icon_P, TDEIcon::Small, 0,
-        TDEIcon::DefaultState, 0, true ); // return null pixmap if not found
+        TDEIcon::DefaultState, nullptr, true ); // return null pixmap if not found
     if( icon_pixmap.isNull())
         icon_pixmap = SmallIcon( "application-x-executable" );
-    if( startup_widget == NULL )
+    if( !startup_widget )
         {
-        startup_widget = new TQWidget( NULL, NULL, WX11BypassWM );
+        startup_widget = new TQWidget( nullptr, nullptr, WX11BypassWM );
         XSetWindowAttributes attr;
         attr.save_under = True; // useful saveunder if possible to avoid redrawing
         XChangeWindowAttributes( tqt_xdisplay(), startup_widget->winId(), CWSaveUnder, &attr );
@@ -218,7 +218,7 @@ void StartupId::start_startupid( const TQString& icon_P )
         }
     else
         {
-        if( icon_pixmap.mask() != NULL )
+        if( icon_pixmap.mask() )
             startup_widget->setMask( *icon_pixmap.mask());
         else
             startup_widget->clearMask();
@@ -257,7 +257,7 @@ void StartupId::update_startupid()
         yoffset = frame_to_yoffset[ frame ];
         TQPixmap pm = pixmaps[ frame_to_pixmap[ frame ] ];
         startup_widget->setBackgroundPixmap( pm );
-        if ( pm.mask() != NULL )
+        if ( pm.mask() )
             startup_widget->setMask( *pm.mask() );
         else
             startup_widget->clearMask();

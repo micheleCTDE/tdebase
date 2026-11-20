@@ -21,8 +21,8 @@
 
 int main()
     {
-    Display* dpy = XOpenDisplay( NULL );
-    if( dpy == NULL )
+    Display* dpy = XOpenDisplay( nullptr );
+    if( !dpy )
         return 1;
     Atom atom = XInternAtom( dpy, "_KDE_RUNNING", False );
     return XGetSelectionOwner( dpy, atom ) != None ? 0 : 1;

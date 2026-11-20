@@ -133,7 +133,7 @@ void KDIconView::readIconPosition(TDESimpleConfig *config, int &x, int &y)
 KDIconView::KDIconView( TQWidget *parent, const char* name )
     : KonqIconViewWidget( parent, name, (WFlags)WResizeNoErase, true ),
       m_actionCollection( this, "KDIconView::m_actionCollection" ),
-      m_accel( 0L ),
+      m_accel( nullptr ),
       m_bNeedRepaint( false ),
       m_bNeedSave( false ),
       m_autoAlign( false ),
@@ -141,9 +141,9 @@ KDIconView::KDIconView( TQWidget *parent, const char* name )
       m_bEditableDesktopIcons( tdeApp->authorize("editable_desktop_icons") ),
       m_bShowDot( false ),
       m_bVertAlign( true ),
-      m_dirLister( 0L ),
+      m_dirLister( nullptr ),
       m_mergeDirs(),
-      m_dotDirectory( 0L ),
+      m_dotDirectory( nullptr ),
       m_lastDeletedIconPos(),
       m_eSortCriterion( NameCaseInsensitive ),
       m_bSortDirectoriesFirst( true ),
@@ -151,7 +151,7 @@ KDIconView::KDIconView( TQWidget *parent, const char* name )
       m_enableMedia(false),
       m_gotIconsArea(false),
       m_needDesktopAlign(true),
-      m_paOutstandingFreeSpaceOverlaysTimer( 0L )
+      m_paOutstandingFreeSpaceOverlaysTimer( nullptr )
 {
     setResizeMode( Fixed );
     setIconArea( desktopRect() );  // the default is the whole desktop
@@ -336,7 +336,7 @@ void KDIconView::initConfig( bool init )
                 else
                 {
                     KService::Ptr serv = KService::serviceByDesktopName( *it );
-                    Q_ASSERT( serv != 0L );
+                    Q_ASSERT( serv );
                     if ( serv )
                     {
                         setIcons( iconSize( ), serv->property("MimeTypes").toStringList() /* revert no-longer wanted previews to icons */ );
@@ -403,7 +403,7 @@ void KDIconView::configureMedia()
         for (KURL::List::Iterator it2=m_mergeDirs.begin();it2!=m_mergeDirs.end();++it2) {
             if ((*it2).url()=="media:/") {
                 delete m_dirLister;
-                m_dirLister=0;
+                m_dirLister=nullptr;
                 start();
                 if (m_mergeDirs.contains(*it2)) {
                     m_mergeDirs.remove(*it2);
@@ -848,11 +848,11 @@ void KDIconView::removeBuiltinIcon(TQString iconName)
     DesktopBehaviorMediaItem *changeItem;
     fillMediaListView();
     changeItem = static_cast<DesktopBehaviorMediaItem *>(mMediaListView->findItem(iconName, 0));
-    if (changeItem != 0) {
+    if (changeItem) {
         changeItem->setOn(false);
     }
     saveMediaListView();
-    KMessageBox::information(0, i18n("You have chosen to remove a system icon") + TQString(".\n") + i18n("You can restore this icon in the future through the") + TQString(" \"") + ("Device Icons") + TQString("\" ") + i18n("tab in the") + TQString(" \"") + i18n("Behavior") + TQString("\" ") + i18n("pane of the Desktop Settings control module."), "System Icon Removed", "sysiconremovedwarning");
+    KMessageBox::information(nullptr, i18n("You have chosen to remove a system icon") + TQString(".\n") + i18n("You can restore this icon in the future through the") + TQString(" \"") + ("Device Icons") + TQString("\" ") + i18n("tab in the") + TQString(" \"") + i18n("Behavior") + TQString("\" ") + i18n("pane of the Desktop Settings control module."), "System Icon Removed", "sysiconremovedwarning");
 }
 
 /**
@@ -875,7 +875,7 @@ bool KDIconView::deleteGlobalDesktopFiles()
     TQString desktopPath = desktop_URL.path();
 
     bool itemsLeft = false;
-    TQIconViewItem *it = 0;
+    TQIconViewItem *it = nullptr;
     TQIconViewItem *nextIt = firstItem();
     for (; (it = nextIt); )
     {
@@ -1132,7 +1132,7 @@ void KDIconView::slotNewItems( const KFileItemList & entries )
   m_bNeedRepaint = true;
   kdDebug(1214) << "KDIconView::slotNewItems count=" << entries.count() << endl;
   KFileItemListIterator it(entries);
-  KFileIVI* fileIVI = 0L;
+  KFileIVI* fileIVI = nullptr;
 
   typedef TQValueList<KFileIVI*> KFileIVIList;
   KFileIVIList newItemsList;
@@ -1149,7 +1149,7 @@ void KDIconView::slotNewItems( const KFileItemList & entries )
       // recursion
       slotNewItems( entries );
       delete m_dotDirectory;
-      m_dotDirectory = 0;
+      m_dotDirectory = nullptr;
       return;
   }
 
@@ -2043,7 +2043,7 @@ TQPoint KDIconView::findPlaceForIconCol( int column, int dx, int dy, const TQRec
 
     while ( rect.bottom() < viewport()->height() - spacing() )
     {
-        if ( !isFreePosition(0,rect,currentIconArea) ) {
+        if ( !isFreePosition(nullptr,rect,currentIconArea) ) {
             rect.moveBy(0, rect.height());
         }
         else {
@@ -2069,7 +2069,7 @@ TQPoint KDIconView::findPlaceForIconRow( int row, int dx, int dy, const TQRect &
 
     while (rect.right() < viewport()->width() - spacing())
     {
-        if (!isFreePosition(0,rect,currentIconArea))
+        if (!isFreePosition(nullptr,rect,currentIconArea))
             rect.moveBy(rect.width()+spacing(), 0);
         else
             return rect.topLeft();

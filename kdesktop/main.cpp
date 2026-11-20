@@ -61,11 +61,11 @@ static const char version[] = VERSION;
 
 static TDECmdLineOptions options[] =
 {
-   { "x-root", I18N_NOOP("Use this if the desktop window appears as a real window"), 0 },
-   { "noautostart", I18N_NOOP("Obsolete"), 0 },
-   { "waitforkded", I18N_NOOP("Wait for kded to finish building database"), 0 },
+   { "x-root", I18N_NOOP("Use this if the desktop window appears as a real window"), nullptr },
+   { "noautostart", I18N_NOOP("Obsolete"), nullptr },
+   { "waitforkded", I18N_NOOP("Wait for kded to finish building database"), nullptr },
 #ifdef COMPOSITE
-   { "bg-transparency",  I18N_NOOP("Enable background transparency"), 0 },
+   { "bg-transparency",  I18N_NOOP("Enable background transparency"), nullptr },
 #endif
    TDECmdLineLastOption
 };
@@ -90,7 +90,7 @@ static void crashHandler(int sigId)
 static void signalHandler(int sigId)
 {
     fprintf(stderr, "*** kdesktop got signal %d (Exiting)\n", sigId);
-    TDECrash::setEmergencySaveFunction(0); // No restarts any more
+    TDECrash::setEmergencySaveFunction(nullptr); // No restarts any more
     // try to cleanup all windows
     signal(SIGTERM, SIG_DFL); // next one kills
     signal(SIGHUP,  SIG_DFL); // next one kills
@@ -101,7 +101,7 @@ static void signalHandler(int sigId)
 void KDesktop::slotUpAndRunning()
 {
     // Activate crash recovery
-    if (getenv("TDE_DEBUG") == NULL)
+    if (!getenv("TDE_DEBUG"))
         TDECrash::setEmergencySaveFunction(crashHandler); // Try to restart on crash
 }
 
@@ -114,11 +114,11 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
     {
         if (TDEGlobalSettings::isMultiHead())
         {
-       	    Display *dpy = XOpenDisplay(NULL);
+	    Display *dpy = XOpenDisplay(nullptr);
 	    if (! dpy) {
 		fprintf(stderr,
 			"%s: FATAL ERROR: couldn't open display '%s'\n",
-			argv[0], XDisplayName(NULL));
+			argv[0], XDisplayName(nullptr));
 		exit(1);
 	    }
 
@@ -127,7 +127,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
 	    int pos;
 	    TQCString display_name = XDisplayString(dpy);
 	    XCloseDisplay(dpy);
-	    dpy = 0;
+	    dpy = nullptr;
 
 	    if ((pos = display_name.findRev('.')) != -1)
 		display_name.remove(pos, 10);
@@ -171,15 +171,15 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
     TDEAboutData aboutData( kdesktop_name, I18N_NOOP("KDesktop"),
 			  version, description, TDEAboutData::License_GPL,
 			  "(c) 1998-2000, The KDesktop Authors");
-    aboutData.addAuthor("David Faure", 0, "faure@kde.org");
-    aboutData.addAuthor("Martin Koller", 0, "m.koller@surfeu.at");
-    aboutData.addAuthor("Waldo Bastian", 0, "bastian@kde.org");
-    aboutData.addAuthor("Luboš Luňák", 0, "l.lunak@kde.org");
-    aboutData.addAuthor("Joseph Wenninger", 0, "kde@jowenn.at");
-    aboutData.addAuthor("Tim Jansen", 0, "tim@tjansen.de");
-    aboutData.addAuthor("Benoit Walter", 0, "b.walter@free.fr");
-    aboutData.addAuthor("Torben Weis", 0, "weis@kde.org");
-    aboutData.addAuthor("Matthias Ettrich", 0, "ettrich@kde.org");
+    aboutData.addAuthor("David Faure", nullptr, "faure@kde.org");
+    aboutData.addAuthor("Martin Koller", nullptr, "m.koller@surfeu.at");
+    aboutData.addAuthor("Waldo Bastian", nullptr, "bastian@kde.org");
+    aboutData.addAuthor("Luboš Luňák", nullptr, "l.lunak@kde.org");
+    aboutData.addAuthor("Joseph Wenninger", nullptr, "kde@jowenn.at");
+    aboutData.addAuthor("Tim Jansen", nullptr, "tim@tjansen.de");
+    aboutData.addAuthor("Benoit Walter", nullptr, "b.walter@free.fr");
+    aboutData.addAuthor("Torben Weis", nullptr, "weis@kde.org");
+    aboutData.addAuthor("Matthias Ettrich", nullptr, "ettrich@kde.org");
 
     TDECmdLineArgs::init( argc, argv, &aboutData );
     TDECmdLineArgs::addCmdLineOptions( options );
@@ -202,7 +202,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
     TDECmdLineArgs *qtargs = TDECmdLineArgs::parsedArgs("qt");
 
     if ( args->isSet("bg-transparency")) {
-        char *display = 0;
+        char *display = nullptr;
         if ( qtargs->isSet("display"))
             display = qtargs->getOption( "display" ).data();
 
@@ -214,7 +214,7 @@ extern "C" TDE_EXPORT int kdemain( int argc, char **argv )
 
         int screen = DefaultScreen( dpy );
 
-        Visual *visual = 0;
+        Visual *visual = nullptr;
         int event_base, error_base;
 
         if ( XRenderQueryExtension( dpy, &event_base, &error_base ) ) {

@@ -37,7 +37,7 @@
 
 
 KPixmapServer::KPixmapServer()
-    : TQWidget(0L, "shpixmap comm window")
+    : TQWidget(nullptr, "shpixmap comm window")
 {
     tdeApp->installX11EventFilter(this);
     pixmap = XInternAtom(tqt_xdisplay(), "PIXMAP", false);

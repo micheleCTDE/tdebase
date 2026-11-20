@@ -49,7 +49,7 @@ class Minicli : public KDialog
   TQ_OBJECT
 
 public:
-  Minicli( TQWidget *parent=0, const char *name=0 );
+  Minicli( TQWidget *parent=nullptr, const char *name=nullptr );
   virtual ~Minicli();
 
   void setCommand(const TQString& command);

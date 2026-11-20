@@ -41,7 +41,7 @@ int xautolock_useXidle = 0;
 int xautolock_useMit = 0;
 xautolock_corner_t xautolock_corners[ 4 ];
 
-static XAutoLock* self = NULL;
+static XAutoLock* self = nullptr;
 
 extern "C" {
 static int catchFalseAlarms(Display *, XErrorEvent *)
@@ -97,7 +97,7 @@ XAutoLock::XAutoLock()
 //
 XAutoLock::~XAutoLock()
 {
-  self = NULL;
+  self = nullptr;
 }
 
 //---------------------------------------------------------------------------
@@ -148,7 +148,7 @@ void XAutoLock::stop()
 //
 void XAutoLock::resetTrigger()
 {
-    mTrigger = time(0) + mTimeout;
+    mTrigger = time(nullptr) + mTimeout;
 }
 
 //---------------------------------------------------------------------------
@@ -157,7 +157,7 @@ void XAutoLock::resetTrigger()
 //
 void XAutoLock::postpone()
 {
-    mTrigger = time(0) + 60; // delay by 60sec
+    mTrigger = time(nullptr) + 60; // delay by 60sec
 }
 
 //---------------------------------------------------------------------------
@@ -181,7 +181,7 @@ void XAutoLock::timerEvent(TQTimerEvent *ev)
         return;
     }
 
-    int (*oldHandler)(Display *, XErrorEvent *) = NULL;
+    int (*oldHandler)(Display *, XErrorEvent *) = nullptr;
     if( !xautolock_useXidle && !xautolock_useMit )
     { // only the diy way needs special X handler
         XSync( tqt_xdisplay(), False );
@@ -190,7 +190,7 @@ void XAutoLock::timerEvent(TQTimerEvent *ev)
 
     xautolock_processQueue();
 
-    time_t now = time(0);
+    time_t now = time(nullptr);
     if ((now > mLastTimeout && now - mLastTimeout > TIME_CHANGE_LIMIT) ||
         (mLastTimeout > now && mLastTimeout - now > TIME_CHANGE_LIMIT+1))
     {
@@ -239,7 +239,7 @@ void XAutoLock::timerEvent(TQTimerEvent *ev)
 #endif
     
 #ifdef HAVE_XSCREENSAVER
-    static XScreenSaverInfo* mitInfo = 0;
+    static XScreenSaverInfo* mitInfo = nullptr;
     if (!mitInfo) mitInfo = XScreenSaverAllocInfo ();
     if (XScreenSaverQueryInfo (tqt_xdisplay(), DefaultRootWindow (tqt_xdisplay()), mitInfo)) {
         //kdDebug() << "XScreenSaverQueryInfo " << mitInfo->state << " " << ScreenSaverDisabled << endl;

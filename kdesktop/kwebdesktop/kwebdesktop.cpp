@@ -40,10 +40,10 @@
 
 static TDECmdLineOptions options[] =
 {
-  { "+width", I18N_NOOP("Width of the image to create"), 0 },
-  { "+height", I18N_NOOP("Height of the image to create"), 0 },
-  { "+file", I18N_NOOP("File sname where to dump the output in png format"), 0 },
-  { "+[URL]", I18N_NOOP("URL to open (if not specified, it is read from kwebdesktoprc)"), 0 },
+  { "+width", I18N_NOOP("Width of the image to create"), nullptr },
+  { "+height", I18N_NOOP("Height of the image to create"), nullptr },
+  { "+file", I18N_NOOP("File sname where to dump the output in png format"), nullptr },
+  { "+[URL]", I18N_NOOP("URL to open (if not specified, it is read from kwebdesktoprc)"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -112,7 +112,7 @@ int main( int argc, char **argv )
     if (args->count() == 4)
         url = TQString::fromLocal8Bit(args->arg(3));
 
-    KWebDesktop *webDesktop = new KWebDesktop( 0, imageFile, width, height );
+    KWebDesktop *webDesktop = new KWebDesktop( nullptr, imageFile, width, height );
 
     if (url.isEmpty())
       url = KWebDesktopSettings::uRL();
@@ -147,11 +147,11 @@ void KWebDesktop::slotCompleted()
 KParts::ReadOnlyPart* KWebDesktop::createPart( const TQString& mimeType )
 {
     delete m_part;
-    m_part = 0;
+    m_part = nullptr;
 
     KMimeType::Ptr mime = KMimeType::mimeType( mimeType );
     if ( !mime || mime == KMimeType::defaultMimeTypePtr() )
-        return 0;
+        return nullptr;
     if ( mime->is( "text/html" ) || mime->is( "text/xml" ) || mime->is( "application/xhtml+xml" ) )
     {
         TDEHTMLPart* htmlPart = new TDEHTMLPart;
@@ -171,7 +171,7 @@ KParts::ReadOnlyPart* KWebDesktop::createPart( const TQString& mimeType )
     } else {
         // Try to find an appropriate viewer component
         m_part = KParts::ComponentFactory::createPartInstanceFromQuery<KParts::ReadOnlyPart>
-                 ( mimeType, TQString(), 0, 0, this, 0 );
+                 ( mimeType, TQString(), nullptr, nullptr, this, nullptr );
         if ( !m_part )
             kdWarning() << "No handler found for " << mimeType << endl;
         else {

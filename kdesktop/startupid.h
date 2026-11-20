@@ -36,7 +36,7 @@ class StartupId
     {
     TQ_OBJECT
     public:
-        StartupId( TQWidget* parent = 0, const char* name = 0 );
+        StartupId( TQWidget* parent = nullptr, const char* name = nullptr );
         virtual ~StartupId();
         void configure();
     protected:

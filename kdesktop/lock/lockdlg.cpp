@@ -131,7 +131,7 @@ void PasswordDlg::init(GreeterPluginHandle *plugin)
 	}
 	frame->setLineWidth( 2 );
 
-	TQLabel *pixLabel = NULL;
+	TQLabel *pixLabel = nullptr;
 	if (!trinity_desktop_lock_use_system_modal_dialogs) {
 		pixLabel = new TQLabel( frame, "pixlabel" );
 		pixLabel->setPixmap(DesktopIcon("system-lock-screen"));
@@ -150,7 +150,7 @@ void PasswordDlg::init(GreeterPluginHandle *plugin)
 			i18n("<nobr><b>The session was locked by %1</b><br>").arg( user.fullName() ), frame );
 	}
 
-	TQLabel *lockDTLabel = NULL;
+	TQLabel *lockDTLabel = nullptr;
 	if ((trinity_desktop_lock_use_system_modal_dialogs) && (!m_lockStartDT.isNull())) {
 		lockDTLabel = new TQLabel(i18n("This session has been locked since %1").arg(m_lockStartDT.toString()), frame);
 	}
@@ -174,20 +174,20 @@ void PasswordDlg::init(GreeterPluginHandle *plugin)
 		cancel = new KPushButton( KStdGuiItem::cancel(), frame );
 	}
 	else {
-		cancel = NULL;
+		cancel = nullptr;
 	}
 
-	greet = plugin->info->create( this, 0, this, mLayoutButton, TQString::null,
+	greet = plugin->info->create( this, nullptr, this, mLayoutButton, TQString::null,
 		KGreeterPlugin::Authenticate, KGreeterPlugin::ExUnlock );
 
 	TQVBoxLayout *unlockDialogLayout = new TQVBoxLayout( this );
 	unlockDialogLayout->addWidget( frame );
 
-	TQHBoxLayout *layStatus = new TQHBoxLayout( 0, 0, KDialog::spacingHint());
+	TQHBoxLayout *layStatus = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint());
 	layStatus->addWidget( mStatusLabel );
 	layStatus->addWidget( mLayoutButton );
 
-	TQHBoxLayout *layButtons = new TQHBoxLayout( 0, 0, KDialog::spacingHint());
+	TQHBoxLayout *layButtons = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint());
 	layButtons->addWidget( mNewSessButton );
 	layButtons->addStretch();
 	layButtons->addWidget(ok);
@@ -457,7 +457,7 @@ bool PasswordDlg::GRecvArr (char **ret)
 		return false;
 	}
 	if (!len) {
-		*ret = 0;
+		*ret = nullptr;
 		return true;
 	}
 	if (!(buf = (char *)::malloc (len))) {
@@ -625,7 +625,7 @@ void PasswordDlg::gplugReturnBinary( const char *data )
 		}
 	}
 	else {
-		GSendArr( 0, 0 );
+		GSendArr( 0, nullptr );
 	}
 	handleVerify();
 }
@@ -672,7 +672,7 @@ void PasswordDlg::gplugStart()
 #endif
 		"-m", mPlugin->info->method,
 		"-S", fdbuf,
-		(char *)0);
+		(char *)nullptr);
 		exit(20);
 	}
 	::close(sfd[1]);
@@ -687,7 +687,7 @@ void PasswordDlg::gplugActivity()
 
 void PasswordDlg::gplugMsgBox( TQMessageBox::Icon type, const TQString &text )
 {
-	TQDialog dialog( this, 0, true, (trinity_desktop_lock_use_system_modal_dialogs?((WFlags)WStyle_StaysOnTop):((WFlags)WX11BypassWM)) );
+	TQDialog dialog( this, nullptr, true, (trinity_desktop_lock_use_system_modal_dialogs?((WFlags)WStyle_StaysOnTop):((WFlags)WX11BypassWM)) );
 	if (trinity_desktop_lock_use_system_modal_dialogs) {
 		// Signal that we do not want any window controls to be shown at all
 		Atom kde_wm_system_modal_notification;
@@ -908,7 +908,7 @@ void PasswordDlg::slotSwitchUser()
 		lv->addColumn( i18n("Location") );
 		lv->setColumnWidthMode( 0, TQListView::Maximum );
 		lv->setColumnWidthMode( 1, TQListView::Maximum );
-		TQListViewItem *itm = 0;
+		TQListViewItem *itm = nullptr;
 		TQString user, loc;
 		int ns = 0;
 		for (SessList::ConstIterator it = sess.begin(); it != sess.end(); ++it) {
@@ -988,7 +988,7 @@ void PasswordDlg::attemptCardLogin() {
 
 	// Make sure card logins are enabled before attempting one
 	TDESimpleConfig *systemconfig = new TDESimpleConfig( TQString::fromLatin1( KDE_CONFDIR "/ldap/ldapconfigrc" ));
-	systemconfig->setGroup(NULL);
+	systemconfig->setGroup(nullptr);
 	bool enabled = systemconfig->readBoolEntry("EnablePKCS11Login", false);
 	delete systemconfig;
 	if (!enabled)

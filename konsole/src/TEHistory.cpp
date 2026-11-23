@@ -115,6 +115,15 @@ int HistoryFile::len()
   return length;
 }
 
+void HistoryFile::reset()
+{
+  if (ion >= 0) {
+    lseek(ion, 0, SEEK_SET);
+    ftruncate(ion, 0);
+  }
+  length = 0;
+}
+
 
 // History Scroll abstract base class //////////////////////////////////////
 
@@ -208,8 +217,11 @@ void HistoryScrollFile::addLine(bool previousWrapped)
 
 void HistoryScrollFile::clear()
 {
-  // File-based log history is not affected by ESC[3J.
-  // The scrollback buffer is managed at the Screen level via m_histCursor reset.
+  // Actually clear the file-based history content for ESC[3J.
+  // Reset all three temp files (index, cells, lineflags) to empty state.
+  index.reset();
+  cells.reset();
+  lineflags.reset();
 }
 
 
@@ -487,9 +499,17 @@ void HistoryScrollBlockArray::addLine(bool)
 
 void HistoryScrollBlockArray::clear()
 {
-  // Recreate BlockArray to reset all internal state (no clear() method exists)
-  m_blockArray = BlockArray();
+  // Explicitly unmap any cached mmap'd blocks before clearing to prevent resource leaks.
+  m_blockArray.unmap();
+
+  // Reset BlockArray internal state: closes temp file fd, deletes lastblock.
+  m_blockArray.setHistorySize(0);
+
+  // Clear per-line lengths tracking.
   m_lineLengths.clear();
+
+  // Re-initialize BlockArray with the configured history size so subsequent adds work.
+  m_blockArray.setHistorySize(m_histType->getSize());
 }
 
 //////////////////////////////////////////////////////////////////////

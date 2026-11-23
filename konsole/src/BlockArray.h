@@ -99,8 +99,10 @@ public:
 
     size_t getCurrent() const { return current; }
 
-private:
+    // Unmap any cached mmap'd block to prevent resource leaks.
     void unmap();
+
+private:
     void increaseBuffer();
     void decreaseBuffer(size_t newsize);
 

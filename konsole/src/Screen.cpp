@@ -484,6 +484,10 @@ void Screen::clearEntireHistory()
 {
   if (hasScroll())
     m_hist->clear();
+
+  // Clear any active selection so stale indices don't cause invalid reads.
+  clearSelection();
+
   // Reset history cursor so no content is scrollable back to
   m_histCursor = 0;
 }

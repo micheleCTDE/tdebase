@@ -48,6 +48,9 @@ public:
   virtual void get(unsigned char* bytes, int len, int loc);
   virtual int  len();
 
+  // Reset the file content to empty (truncates temp file, seek to 0)
+  void reset();
+
 private:
   int  ion;
   int  length;

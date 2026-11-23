@@ -95,6 +95,7 @@ private:
 	void setRealResolutionSliderValue(int index);
 	TDECModule* addTab( const TQString name, const TQString label );
 	void moveMonitor(DraggableMonitor* monitor, int realx, int realy);
+	int layoutAnchorScreenIndex(bool *hasPrimary = nullptr);
 	bool applyMonitorLayoutRules(void);
 	bool applyMonitorLayoutRules(DraggableMonitor* primary_monitor);
 	void updateDraggableMonitorInformationInternal (int, bool);

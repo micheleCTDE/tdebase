@@ -422,9 +422,27 @@ void KDisplayConfig::updateDraggableMonitorInformation (int monitor_id) {
 	changed();
 }
 
+int KDisplayConfig::layoutAnchorScreenIndex(bool *hasPrimary) {
+	int fallback = -1;
+	SingleScreenData *screendata;
+	for (int i = 0; i < numberOfScreens; ++i) {
+		screendata = m_screenInfoArray[activeProfileName].at(i);
+		if (screendata->is_primary) {
+			if (hasPrimary) *hasPrimary = true;
+			return i;
+		}
+		if (fallback < 0 && screendata->screen_connected && screendata->is_extended) {
+			fallback = i;
+		}
+	}
+	if (hasPrimary) *hasPrimary = false;
+	return fallback;
+}
+
 void KDisplayConfig::updateDraggableMonitorInformationInternal (int monitor_id, bool recurse) {
 	int i;
-	int j=0;
+	bool hasPrimary = false;
+	int anchorIndex = layoutAnchorScreenIndex(&hasPrimary);
 	DraggableMonitor *primary_monitor = nullptr;
 	DraggableMonitor *moved_monitor = nullptr;
 	SingleScreenData *screendata = nullptr;
@@ -465,20 +483,17 @@ void KDisplayConfig::updateDraggableMonitorInformationInternal (int monitor_id, 
 		moved_monitor->setFixedSize(screendata->current_x_pixel_count*base->monitorPhyArrange->resize_factor, screendata->current_y_pixel_count*base->monitorPhyArrange->resize_factor);
 	}
 
-	// Find the primary monitor
-	for (i=0;i<numberOfScreens;i++) {
-		screendata = m_screenInfoArray[activeProfileName].at(i);
-		if (screendata->is_primary)
-			j=i;
-	}
+	if (anchorIndex < 0) return;
 	monitors = base->monitorPhyArrange->childrenListObject();
 	primary_monitor = nullptr;
 	if ( monitors.count() ) {
 		for ( i = 0; i < int(monitors.count()); ++i ) {
 			if (::tqt_cast<DraggableMonitor*>(monitors.at( i ))) {
 				DraggableMonitor *monitor = static_cast<DraggableMonitor*>(monitors.at( i ));
-				if (monitor->screen_id == j) {
-					monitor->is_primary = true;	// Prevent dragging of the primary monitor
+				if (monitor->screen_id == anchorIndex) {
+					// The visual anchor is fixed in the diagram; it is not
+					// necessarily the RandR primary output.
+					monitor->is_primary = true;
 					primary_monitor = monitor;
 				}
 				else {
@@ -500,12 +515,16 @@ void KDisplayConfig::updateDraggableMonitorInformationInternal (int monitor_id, 
 			int offset_y = toffset_y / base->monitorPhyArrange->resize_factor;
 
 			screendata = m_screenInfoArray[activeProfileName].at(monitor_id);
-			screendata->absolute_x_position = offset_x;
-			screendata->absolute_y_position = offset_y;
+			SingleScreenData *anchorData = m_screenInfoArray[activeProfileName].at(anchorIndex);
+			screendata->absolute_x_position = offset_x + ((!hasPrimary) ? anchorData->absolute_x_position : 0);
+			screendata->absolute_y_position = offset_y + ((!hasPrimary) ? anchorData->absolute_y_position : 0);
 		}
 		else {
-			// Reset the position of the primary monitor
-			moveMonitor(primary_monitor, 0, 0);
+			// Center the visual anchor without changing the configuration's
+			// primary state or stored coordinates.
+			SingleScreenData *anchorData = m_screenInfoArray[activeProfileName].at(anchorIndex);
+			moveMonitor(primary_monitor, hasPrimary ? 0 : anchorData->absolute_x_position,
+					hasPrimary ? 0 : anchorData->absolute_y_position);
 		}
 	}
 	else {
@@ -623,28 +642,22 @@ bool KDisplayConfig::applyMonitorLayoutRules(DraggableMonitor* monitor_to_move) 
 
 void KDisplayConfig::moveMonitor(DraggableMonitor* monitor, int realx, int realy) {
 	int i;
-	int j=0;
-	bool primary_found;
+	bool hasPrimary = false;
+	int anchorIndex = layoutAnchorScreenIndex(&hasPrimary);
 	DraggableMonitor *primary_monitor;
 	SingleScreenData *screendata;
-
-	// Find the primary monitor
-	primary_found = false;
-	for (i=0;i<numberOfScreens;i++) {
-		screendata = m_screenInfoArray[activeProfileName].at(i);
-		if (screendata->is_primary) {
-			j=i;
-			primary_found = true;
-		}
-	}
+	if (anchorIndex < 0) return;
+	SingleScreenData *anchorData = m_screenInfoArray[activeProfileName].at(anchorIndex);
 	TQObjectList monitors = base->monitorPhyArrange->childrenListObject();
 	primary_monitor = nullptr;
 	if ( monitors.count() ) {
 		for ( i = 0; i < int(monitors.count()); ++i ) {
 			if (::tqt_cast<DraggableMonitor*>(monitors.at( i ))) {
 				DraggableMonitor *monitor = static_cast<DraggableMonitor*>(monitors.at( i ));
-				if (monitor->screen_id == j) {
-					monitor->is_primary = true;	// Prevent dragging of the primary monitor
+				if (monitor->screen_id == anchorIndex) {
+					// Keep the diagram's coordinate anchor fixed, independently
+					// of whether RandR has a primary output.
+					monitor->is_primary = true;
 					primary_monitor = monitor;
 				}
 				else {
@@ -654,9 +667,11 @@ void KDisplayConfig::moveMonitor(DraggableMonitor* monitor, int realx, int realy
 		}
 	}
 
-	if (primary_found && primary_monitor) {
-		int tx = realx * base->monitorPhyArrange->resize_factor;
-		int ty = realy * base->monitorPhyArrange->resize_factor;
+	if (primary_monitor) {
+		int origin_x = hasPrimary ? 0 : anchorData->absolute_x_position;
+		int origin_y = hasPrimary ? 0 : anchorData->absolute_y_position;
+		int tx = (realx - origin_x) * base->monitorPhyArrange->resize_factor;
+		int ty = (realy - origin_y) * base->monitorPhyArrange->resize_factor;
 	
 		if (!monitor->isHidden())
 			monitor->move((base->monitorPhyArrange->width()/2)-(primary_monitor->width()/2)+tx,(base->monitorPhyArrange->height()/2)-(primary_monitor->height()/2)+ty);
@@ -1324,6 +1339,7 @@ void KDisplayConfig::updateDragDropDisplay() {
 	int j;
 	TQObjectList monitors;
 	SingleScreenData *screendata;
+	int anchorIndex = layoutAnchorScreenIndex();
 
 	// Clear any screens from the workspace
 	monitors = base->monitorPhyArrange->childrenListObject();
@@ -1346,7 +1362,7 @@ void KDisplayConfig::updateDragDropDisplay() {
 	for (j=0;j<2;j++) {
 		for (i=0;i<numberOfScreens;i++) {
 			screendata = m_screenInfoArray[activeProfileName].at(i);
-			if (((j==0) && (screendata->is_primary==true)) || ((j==1) && (screendata->is_primary==false))) {	// This ensures that the primary monitor is always the first one created and placed on the configuration widget
+			if (((j==0) && (i == anchorIndex)) || ((j==1) && (i != anchorIndex))) {	// Place the layout anchor first; it need not be the RandR primary.
 				bool isvisiblyrotated = ((screendata->current_rotation_index == ROTATION_90_DEGREES_INDEX) || (screendata->current_rotation_index == ROTATION_270_DEGREES_INDEX));
 				DraggableMonitor *m = new DraggableMonitor( base->monitorPhyArrange, nullptr, WStyle_Customize | WDestructiveClose | WStyle_NoBorder | WX11BypassWM );
 				connect(m, TQ_SIGNAL(workspaceRelayoutNeeded()), this, TQ_SLOT(layoutDragDropDisplay()));

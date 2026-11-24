@@ -57,6 +57,7 @@ View::View( TQWidget *parentWidget, const char *widgetName,
 
 View::~View()
 {
+  History::self().removeView( this );
   delete mFormatter;
 }
 

@@ -20,6 +20,7 @@
 
 #include "application.h"
 #include "mainwindow.h"
+
 #include "tdeversion.h"
 #include <tdecmdlineargs.h>
 #include <tdeaboutdata.h>
@@ -40,9 +41,27 @@ int Application::newInstance()
   if ( args->count() )
     url = args->url( 0 );
 
-  if( !mMainWindow ) {
+  // Session restoration constructs MainWindow instances without updating
+  // mMainWindow. Re-resolve the pointer on each request because a restored
+  // window may have been closed since the previous request.
+  mMainWindow = 0;
+  TQPtrList<TDEMainWindow> *windows = TDEMainWindow::getMemberList();
+  if ( windows ) {
+    TQPtrListIterator<TDEMainWindow> it( *windows );
+    for ( ; it.current(); ++it ) {
+      mMainWindow = dynamic_cast<MainWindow *>( it.current() );
+      if ( mMainWindow )
+        break;
+    }
+  }
+
+  if ( !mMainWindow ) {
     mMainWindow = new MainWindow;
     setMainWidget( mMainWindow );
+    mMainWindow->show();
+  }
+
+  if ( mMainWindow->isHidden() ) {
     mMainWindow->show();
   }
 

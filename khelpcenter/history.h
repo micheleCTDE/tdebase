@@ -24,6 +24,7 @@
 
 #include <tqobject.h>
 #include <tqptrlist.h>
+#include <tqguardedptr.h>
 
 class TDEActionCollection;
 class TDEMainWindow;
@@ -41,9 +42,9 @@ class History : public TQObject
     friend class foo; // to make gcc shut up
     struct Entry
     {
-      Entry() : view( 0 ), search( false ) {}
+      Entry() : search( false ) {}
 
-      View *view;
+      TQGuardedPtr<View> view;
       KURL url;
       TQString title;
       TQByteArray buffer;
@@ -59,6 +60,7 @@ class History : public TQObject
 
     void createEntry();
     void updateCurrentEntry( KHC::View *view );
+    void removeView( KHC::View *view );
 
   signals:
     void goInternalUrl( const KURL & );
@@ -69,6 +71,7 @@ class History : public TQObject
     void fillBackMenu();
     void forwardActivated( int id );
     void fillForwardMenu();
+    void actionDestroyed( TQObject *object );
     void goMenuActivated( int id );
     void fillGoMenu();
     void back();
@@ -85,17 +88,21 @@ class History : public TQObject
 
     bool canGoBack() const;
     bool canGoForward() const;
+    TQPopupMenu *popupMenuForSender( const TQPtrList<TDEToolBarPopupAction> &actions );
     void fillHistoryPopup( TQPopupMenu *, bool, bool, bool, uint = 0 );
 
     static History *m_instance;
 
     TQPtrList<Entry> m_entries;
+    TQPtrList<TDEToolBarPopupAction> m_backActions;
+    TQPtrList<TDEToolBarPopupAction> m_forwardActions;
 
 
     int m_goBuffer;
     int m_goMenuIndex;
     int m_goMenuHistoryStartPos;
     int m_goMenuHistoryCurrentPos;
+
   public:
     TDEToolBarPopupAction *m_backAction;
     TDEToolBarPopupAction *m_forwardAction;

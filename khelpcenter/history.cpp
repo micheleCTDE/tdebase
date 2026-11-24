@@ -42,7 +42,7 @@ History &History::self()
 }
 
 History::History() : TQObject(),
-  m_goBuffer( 0 )
+  m_goBuffer( 0 ), m_backAction( 0 ), m_forwardAction( 0 )
 {
   m_entries.setAutoDelete( true );
 }
@@ -55,22 +55,30 @@ void History::setupActions( TDEActionCollection *coll )
 {
   TQPair<KGuiItem, KGuiItem> backForward = KStdGuiItem::backAndForward();
 
-  m_backAction = new TDEToolBarPopupAction( backForward.first, ALT+Key_Left,
+  TDEToolBarPopupAction *backAction = new TDEToolBarPopupAction( backForward.first, ALT+Key_Left,
       this, TQ_SLOT( back() ), coll, "back" );
-  connect( m_backAction->popupMenu(), TQ_SIGNAL( activated( int ) ),
+  m_backAction = backAction;
+  m_backActions.append( backAction );
+  connect( backAction, TQ_SIGNAL( destroyed( TQObject* ) ),
+           TQ_SLOT( actionDestroyed( TQObject* ) ) );
+  connect( backAction->popupMenu(), TQ_SIGNAL( activated( int ) ),
            TQ_SLOT( backActivated( int ) ) );
-  connect( m_backAction->popupMenu(), TQ_SIGNAL( aboutToShow() ),
+  connect( backAction->popupMenu(), TQ_SIGNAL( aboutToShow() ),
            TQ_SLOT( fillBackMenu() ) );
-  m_backAction->setEnabled( false );
+  backAction->setEnabled( false );
 
-  m_forwardAction = new TDEToolBarPopupAction( backForward.second, ALT+Key_Right,
+  TDEToolBarPopupAction *forwardAction = new TDEToolBarPopupAction( backForward.second, ALT+Key_Right,
       this, TQ_SLOT( forward() ), coll,
       "forward" );
-  connect( m_forwardAction->popupMenu(), TQ_SIGNAL( activated( int ) ),
+  m_forwardAction = forwardAction;
+  m_forwardActions.append( forwardAction );
+  connect( forwardAction, TQ_SIGNAL( destroyed( TQObject* ) ),
+           TQ_SLOT( actionDestroyed( TQObject* ) ) );
+  connect( forwardAction->popupMenu(), TQ_SIGNAL( activated( int ) ),
            TQ_SLOT( forwardActivated( int ) ) );
-  connect( m_forwardAction->popupMenu(), TQ_SIGNAL( aboutToShow() ),
+  connect( forwardAction->popupMenu(), TQ_SIGNAL( aboutToShow() ),
            TQ_SLOT( fillForwardMenu() ) );
-  m_forwardAction->setEnabled( false );
+  forwardAction->setEnabled( false );
 }
 
 void History::installMenuBarHook( TDEMainWindow *mainWindow )
@@ -142,10 +150,58 @@ void History::updateCurrentEntry( View *view )
   current->search = view->state() == View::Search;
 }
 
+void History::removeView( View *view )
+{
+  if ( !view || m_entries.isEmpty() )
+    return;
+
+  Entry *oldCurrent = m_entries.current();
+  const int oldPosition = m_entries.at();
+  int removedBeforeCurrent = 0;
+  bool currentRemoved = false;
+  bool removedAny = false;
+
+  for ( int i = static_cast<int>( m_entries.count() ) - 1; i >= 0; --i ) {
+    Entry *entry = m_entries.at( i );
+    if ( static_cast<View *>( entry->view ) == view ) {
+      removedAny = true;
+      if ( i < oldPosition )
+        ++removedBeforeCurrent;
+      if ( entry == oldCurrent ) {
+        currentRemoved = true;
+        oldCurrent = 0;
+      }
+      delete m_entries.take( i );
+    }
+  }
+
+  if ( !m_entries.isEmpty() ) {
+    if ( !removedAny && oldCurrent ) {
+      m_entries.findRef( oldCurrent );
+    } else {
+      int newPosition = oldPosition - removedBeforeCurrent;
+      if ( currentRemoved )
+        --newPosition;
+      if ( newPosition < 0 )
+        newPosition = 0;
+      if ( newPosition >= static_cast<int>( m_entries.count() ) )
+        newPosition = static_cast<int>( m_entries.count() ) - 1;
+      m_entries.at( newPosition );
+    }
+  }
+
+  updateActions();
+}
+
 void History::updateActions()
 {
-  m_backAction->setEnabled( canGoBack() );
-  m_forwardAction->setEnabled( canGoForward() );
+  TQPtrListIterator<TDEToolBarPopupAction> backIt( m_backActions );
+  for ( ; backIt.current(); ++backIt )
+    backIt.current()->setEnabled( canGoBack() );
+
+  TQPtrListIterator<TDEToolBarPopupAction> forwardIt( m_forwardActions );
+  for ( ; forwardIt.current(); ++forwardIt )
+    forwardIt.current()->setEnabled( canGoForward() );
 }
 
 void History::back()
@@ -157,7 +213,10 @@ void History::back()
 void History::backActivated( int id )
 {
   kdDebug( 1400 ) << "History::backActivated(): id = " << id << endl;
-  goHistoryActivated( -( m_backAction->popupMenu()->indexOf( id ) + 1 ) );
+  TQPopupMenu *menu = popupMenuForSender( m_backActions );
+  if ( !menu ) return;
+  const int index = menu->indexOf( id );
+  if ( index >= 0 ) goHistoryActivated( -( index + 1 ) );
 }
 
 void History::forward()
@@ -169,7 +228,10 @@ void History::forward()
 void History::forwardActivated( int id )
 {
   kdDebug( 1400 ) << "History::forwardActivated(): id = " << id << endl;
-  goHistoryActivated( m_forwardAction->popupMenu()->indexOf( id ) + 1 );
+  TQPopupMenu *menu = popupMenuForSender( m_forwardActions );
+  if ( !menu ) return;
+  const int index = menu->indexOf( id );
+  if ( index >= 0 ) goHistoryActivated( index + 1 );
 }
 
 void History::goHistoryActivated( int steps )
@@ -212,57 +274,105 @@ void History::goHistory( int steps )
     return;
   }
 
-  if ( current->search ) {
+  // Keep a guarded snapshot: synchronous navigation signals can mutate the
+  // history or destroy the window that owns the selected view.
+  Entry historyEntry( *current );
+  TQGuardedPtr<View> targetView = historyEntry.view;
+
+  if ( historyEntry.search ) {
     kdDebug() << "History::goHistory(): search" << endl;
-    current->view->lastSearch();
+    if ( targetView )
+      targetView->lastSearch();
     return;
   }
 
-  if ( current->url.protocol() == "khelpcenter" ) {
+  if ( historyEntry.url.protocol() == "khelpcenter" ) {
     kdDebug() << "History::goHistory(): internal" << endl;
-    emit goInternalUrl( current->url );
+    emit goInternalUrl( historyEntry.url );
     return;
   }
 
   kdDebug() << "History::goHistory(): restore state" << endl;
 
-  emit goUrl( current->url );
+  emit goUrl( historyEntry.url );
 
-  Entry h( *current );
-  h.buffer.detach();
+  if ( !targetView ) {
+    // The view owning this entry may have been closed. The URL can still be
+    // opened by a surviving window, but its browser state cannot be restored.
+    updateActions();
+    return;
+  }
 
-  TQDataStream stream( h.buffer, IO_ReadOnly );
+  historyEntry.buffer.detach();
+  TQDataStream stream( historyEntry.buffer, IO_ReadOnly );
 
-  h.view->closeURL();
-  updateCurrentEntry( h.view );
-  h.view->browserExtension()->restoreState( stream );
+  targetView->closeURL();
+  if ( !targetView ) {
+    updateActions();
+    return;
+  }
+  updateCurrentEntry( targetView );
+  targetView->browserExtension()->restoreState( stream );
 
   updateActions();
 }
 
 void History::fillBackMenu()
 {
-  TQPopupMenu *menu = m_backAction->popupMenu();
+  TQPopupMenu *menu = popupMenuForSender( m_backActions );
+  if ( !menu ) return;
   menu->clear();
   fillHistoryPopup( menu, true, false, false );
 }
 
 void History::fillForwardMenu()
 {
-  TQPopupMenu *menu = m_forwardAction->popupMenu();
+  TQPopupMenu *menu = popupMenuForSender( m_forwardActions );
+  if ( !menu ) return;
   menu->clear();
   fillHistoryPopup( menu, false, true, false );
 }
 
+TQPopupMenu *History::popupMenuForSender( const TQPtrList<TDEToolBarPopupAction> &actions )
+{
+  const TQObject *source = sender();
+  TQPtrListIterator<TDEToolBarPopupAction> it( actions );
+  for ( ; it.current(); ++it ) {
+    if ( it.current()->popupMenu() == source )
+      return it.current()->popupMenu();
+  }
+  return 0;
+}
+
+void History::actionDestroyed( TQObject *object )
+{
+  TDEToolBarPopupAction *action = static_cast<TDEToolBarPopupAction *>( object );
+  if ( action == m_backAction ) {
+    m_backAction = 0;
+  }
+  if ( action == m_forwardAction ) {
+    m_forwardAction = 0;
+  }
+  m_backActions.remove( action );
+  m_forwardActions.remove( action );
+  if ( !m_backAction ) m_backAction = m_backActions.last();
+  if ( !m_forwardAction ) m_forwardAction = m_forwardActions.last();
+}
+
 void History::fillGoMenu()
 {
-  TDEMainWindow *mainWindow = static_cast<TDEMainWindow *>( tdeApp->mainWidget() );
-  TQPopupMenu *goMenu = dynamic_cast<TQPopupMenu *>( mainWindow->guiFactory()->container( TQString::fromLatin1( "go" ), mainWindow ) );
+  TQPopupMenu *goMenu = dynamic_cast<TQPopupMenu *>( const_cast<TQObject *>( sender() ) );
   if ( !goMenu || m_goMenuIndex == -1 )
     return;
 
   for ( int i = goMenu->count() - 1 ; i >= m_goMenuIndex; i-- )
     goMenu->removeItemAt( i );
+
+  if ( m_entries.isEmpty() ) {
+    m_goMenuHistoryStartPos = -1;
+    m_goMenuHistoryCurrentPos = -1;
+    return;
+  }
 
   // TODO perhaps smarter algorithm (rename existing items, create new ones only if not enough) ?
 
@@ -289,9 +399,10 @@ void History::fillGoMenu()
 
 void History::goMenuActivated( int id )
 {
-  TDEMainWindow *mainWindow = static_cast<TDEMainWindow *>( tdeApp->mainWidget() );
-  TQPopupMenu *goMenu = dynamic_cast<TQPopupMenu *>( mainWindow->guiFactory()->container( TQString::fromLatin1( "go" ), mainWindow ) );
+  TQPopupMenu *goMenu = dynamic_cast<TQPopupMenu *>( const_cast<TQObject *>( sender() ) );
   if ( !goMenu )
+    return;
+  if ( m_goMenuHistoryStartPos < 0 || m_entries.isEmpty() )
     return;
 
   // 1 for first item in the list, etc.

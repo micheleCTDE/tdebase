@@ -36,6 +36,18 @@
 
 using namespace KHC;
 
+static TDEMainWindow *mainWindowFor( const TQWidget *widget )
+{
+	TQObject *parent = widget->parent();
+	while ( parent ) {
+		TDEMainWindow *mainWindow = dynamic_cast<TDEMainWindow *>( parent );
+		if ( mainWindow )
+			return mainWindow;
+		parent = parent->parent();
+	}
+	return 0;
+}
+
 class SectionItem : public TDEListViewItem
 {
 	public:
@@ -142,9 +154,9 @@ int Glossary::glossaryCTime() const
 
 void Glossary::rebuildGlossaryCache()
 {
-	TDEMainWindow *mainWindow = dynamic_cast<TDEMainWindow *>( tdeApp->mainWidget() );
-	Q_ASSERT( mainWindow );
-	mainWindow->statusBar()->message( i18n( "Rebuilding cache..." ) );
+	TDEMainWindow *mainWindow = mainWindowFor( this );
+	if ( mainWindow )
+		mainWindow->statusBar()->message( i18n( "Rebuilding cache..." ) );
 
 	TDEProcess *meinproc = new TDEProcess;
 	connect( meinproc, TQ_SIGNAL( processExited( TDEProcess * ) ),
@@ -172,9 +184,9 @@ void Glossary::meinprocExited( TDEProcess *meinproc )
 	
 	m_status = CacheOk;
 
-	TDEMainWindow *mainWindow = dynamic_cast<TDEMainWindow *>( tdeApp->mainWidget() );
-	Q_ASSERT( mainWindow );
-	mainWindow->statusBar()->message( i18n( "Rebuilding cache... done." ), 2000 );
+	TDEMainWindow *mainWindow = mainWindowFor( this );
+	if ( mainWindow )
+		mainWindow->statusBar()->message( i18n( "Rebuilding cache... done." ), 2000 );
 
 	buildGlossaryTree();
 }

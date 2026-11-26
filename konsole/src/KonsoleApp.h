@@ -266,8 +266,8 @@ private slots:
   void slotSetEncoding();
 
   // Split view
-  void slotSplitVertical();
-  void slotSplitHorizontal();
+  void slotSplitTopBottom();
+  void slotSplitLeftRight();
   void slotNextTerminal();
   void slotPrevTerminal();
   void slotFocusPaneUnderPointer();   // focus follows mouse without a mouse move
@@ -429,8 +429,8 @@ private:
 
   TDEAction       *m_copyClipboard;
   TDEAction       *m_selectAll;
-  TDEAction       *m_splitVertical;
-  TDEAction       *m_splitHorizontal;
+  TDEAction       *m_splitTopBottom;
+  TDEAction       *m_splitLeftRight;
   bool            m_focusFollowsMouse;
   bool            m_kbdFocusLock;   // focus was set by keyboard / split: ignore hover until the pointer moves
   TQPoint          m_kbdFocusPos;

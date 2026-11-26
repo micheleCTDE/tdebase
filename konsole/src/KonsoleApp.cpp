@@ -276,8 +276,8 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
 ,wallpaperSource(0)
 ,sessionIdCounter(0)
 ,m_activating(0)
-,m_splitVertical(0)
-,m_splitHorizontal(0)
+,m_splitTopBottom(0)
+,m_splitLeftRight(0)
 ,m_focusFollowsMouse(false)
 ,m_focusPolicyRead(0)
 ,m_kbdFocusLock(false)
@@ -773,8 +773,8 @@ void KonsoleApp::makeGUI()
       // Split view entries at the top of the menu, followed by a separator
       // (updateRMBMenu() plugs "Show Menubar"/"Exit Fullscreen" above them)
       TDEPopupMenu* splitMenu = new TDEPopupMenu(this);
-      m_splitVertical->plug(splitMenu);
-      m_splitHorizontal->plug(splitMenu);
+      m_splitTopBottom->plug(splitMenu);
+      m_splitLeftRight->plug(splitMenu);
       splitMenu->insertSeparator();
       m_nextTerminal->plug(splitMenu);
       m_prevTerminal->plug(splitMenu);
@@ -1275,10 +1275,10 @@ void KonsoleApp::makeBasicGUI()
                             TQ_SLOT(slotSelectAll()), m_shortcuts, "edit_select_all");
 
   // Split view (window-wide shortcuts, shown in the context menu)
-  m_splitVertical = new TDEAction(i18n("Split &vertically"), TQt::CTRL+TQt::SHIFT+TQt::Key_V, this,
-                                TQ_SLOT(slotSplitVertical()), m_shortcuts, "split_vertically");
-  m_splitHorizontal = new TDEAction(i18n("Split &horizontally"), TQt::CTRL+TQt::SHIFT+TQt::Key_H, this,
-                                  TQ_SLOT(slotSplitHorizontal()), m_shortcuts, "split_horizontally");
+  m_splitTopBottom = new TDEAction(i18n("Split &Top/Bottom"), TQt::CTRL+TQt::SHIFT+TQt::Key_V, this,
+                                TQ_SLOT(slotSplitTopBottom()), m_shortcuts, "split_top_bottom");
+  m_splitLeftRight = new TDEAction(i18n("Split &Left/Right"), TQt::CTRL+TQt::SHIFT+TQt::Key_H, this,
+                                  TQ_SLOT(slotSplitLeftRight()), m_shortcuts, "split_left_right");
 
   m_nextTerminal = new TDEAction(i18n("&Next Terminal"), TQt::CTRL+TQt::SHIFT+TQt::Key_N, this,
                                TQ_SLOT(slotNextTerminal()), m_shortcuts, "next_terminal");
@@ -4929,9 +4929,9 @@ static TQWidget* siblingPaneOf(TQWidget* leaf)
   return 0;
 }
 
-void KonsoleApp::slotSplitVertical()
+void KonsoleApp::slotSplitTopBottom()
 {
-  // top / bottom; acts on the focused terminal (a right click focuses the
+  // Split Top/Bottom (TQt::Vertical splitter); acts on the focused terminal (a right click focuses the
   // terminal it was made on, so this also covers the context menu)
   splitView(te, TQt::Vertical);
 }
@@ -5125,9 +5125,9 @@ void KonsoleApp::slotPrevTerminal()
   focusTerminal(-1);
 }
 
-void KonsoleApp::slotSplitHorizontal()
+void KonsoleApp::slotSplitLeftRight()
 {
-  // left | right
+  // Split Left/Right (TQt::Horizontal splitter)
   splitView(te, TQt::Horizontal);
 }
 

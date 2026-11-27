@@ -162,6 +162,7 @@ public slots:
 
 protected slots:
    void slotAutoScroll();
+   void slotRemoveSelectedItem( TQListViewItem *item );
 
    // from TQListView
    virtual void slotReturnPressed( TQListViewItem *_item );
@@ -250,6 +251,9 @@ protected:
 
    TQRect *m_rubber;
    TQPixmap *m_backrubber;
+
+   // Ctrl rubberband toggles against the selection captured at press time.
+   bool m_rubberBandToggle:1;
    
    bool m_bTopLevelComplete:1;
    bool m_showIcons:1;

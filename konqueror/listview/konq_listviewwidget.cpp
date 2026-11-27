@@ -94,6 +94,7 @@ KonqBaseListViewWidget::KonqBaseListViewWidget( KonqListView *parent, TQWidget *
    ,m_selected(0)
    ,m_scrollTimer(0)
    ,m_rubber(0)
+   ,m_rubberBandToggle(false)
    ,m_showIcons(true)
    ,m_bCaseInsensitive(true)
    ,m_bUpdateContentsPosAfterListing(false)
@@ -141,6 +142,8 @@ KonqBaseListViewWidget::KonqBaseListViewWidget( KonqListView *parent, TQWidget *
    connect( this, TQ_SIGNAL(renamePrev( TQListViewItem *, int )),
             this, TQ_SLOT(slotRenamePrevItem( TQListViewItem*, int)) );
    connect( this, TQ_SIGNAL(selectionChanged()), this, TQ_SLOT(slotSelectionChanged()) );
+   connect( this, TQ_SIGNAL(itemRemoved(TQListViewItem *)),
+            this, TQ_SLOT(slotRemoveSelectedItem(TQListViewItem *)) );
 
    connect( horizontalScrollBar(), TQ_SIGNAL(valueChanged( int )),
             this, TQ_SIGNAL(viewportAdjusted()) );
@@ -428,7 +431,9 @@ void KonqBaseListViewWidget::contentsMousePressEvent( TQMouseEvent *e ) {
 	else {
 		if ( e->button() == TQt::LeftButton ) {
 			m_rubber = new TQRect( e->x(), e->y(), 0, 0 );
-			clearSelection();
+			m_rubberBandToggle = (e->state() & TQt::ControlButton);
+			if (!m_rubberBandToggle)
+				clearSelection();
 			emit selectionChanged();
 			m_fileTip->setItem( 0 );
 		}
@@ -437,7 +442,8 @@ void KonqBaseListViewWidget::contentsMousePressEvent( TQMouseEvent *e ) {
 		}
 	}
 
-	// Store list of selected items at mouse-press time.
+	// Store the selection at mouse-press time.  For a Ctrl rubberband this
+	// is the baseline used to calculate the toggled selection on every move.
 	// This is used when autoscrolling (why?)
 	// and during dnd (the target item is temporarily selected)
 	selectedItems( m_selected );
@@ -449,6 +455,7 @@ void KonqBaseListViewWidget::contentsMouseReleaseEvent( TQMouseEvent *e ) {
 		TQRect r( m_rubber->normalize() );
 		delete m_rubber;
 		m_rubber = 0;
+		m_rubberBandToggle = false;
 		repaintContents( r, false );
 	}
 
@@ -606,13 +613,7 @@ void KonqBaseListViewWidget::slotAutoScroll()
 
    TQRect oldRubber = *m_rubber;
 
-   const int oldTop = m_rubber->normalize().top();
-   const int oldBottom = m_rubber->normalize().bottom();
-
-
    m_rubber->setBottomRight( vc );
-
-   TQListViewItem *cur = itemAt( TQPoint(0,0) );
 
    bool block = signalsBlocked();
    blockSignals( true );
@@ -621,9 +622,10 @@ void KonqBaseListViewWidget::slotAutoScroll()
    TQRect nr = m_rubber->normalize();
    bool changed = false;
 
-   if ( cur )
+   TQListViewItem *cur = firstChild();
+   while ( cur )
    {
-         TQRect rect;
+      TQRect rect;
       if ( allColumnsShowFocus() )
           rect = itemRect( cur );
       else {
@@ -646,80 +648,27 @@ void KonqBaseListViewWidget::slotAutoScroll()
          rect.setWidth( header()->headerWidth() );
       }
 
-      TQRect r = rect;
-      TQListViewItem *tmp = cur;
+      const bool inRubber = rect.intersects( nr );
+      KonqBaseListViewItem *listItem = static_cast<KonqBaseListViewItem *>(cur);
+      const bool selectedAtStart = m_selected && m_selected->contains( listItem );
+      bool shouldBeSelected = m_rubberBandToggle
+         ? (selectedAtStart != inRubber)
+         : inRubber;
 
-      while ( cur && rect.top() <= oldBottom )
+      if (inRubber && shouldBeSelected && !cur->isSelectable())
+         shouldBeSelected = false;
+
+      if (cur->isSelected() != shouldBeSelected)
       {
-         if ( rect.intersects( nr ) )
-         {
-            if ( !cur->isSelected() && cur->isSelectable() )
-	    {
-               setSelected( cur, true );
-               setActiveMultiSelectItem( at );
-               changed = true;
-               rr = rr.unite( itemRect( cur ) );
-	    }
-         }
-	 else
-	 {
-            if ( cur->isSelected() )
-	    {
-               changed = true;
-               rr = rr.unite( itemRect( cur ) );
-	    }
-
-	    if ( !m_selected || !m_selected->contains( (KonqBaseListViewItem*)cur ) )
-	    {
-               setSelected( cur, false );
-               setActiveMultiSelectItem( at );
-	    }
-	 }
-
-
-         cur = cur->itemBelow();
-         if (cur && !allColumnsShowFocus())
-            rect.setWidth( executeArea( cur ) );
-         rect.moveBy( 0, rect.height() );
+         setSelected( cur, shouldBeSelected );
+         setActiveMultiSelectItem( at );
+         changed = true;
+         rr = rr.unite( itemRect( cur ) );
       }
 
-      rect = r;
-      rect.moveBy( 0, -rect.height() );
-      cur = tmp->itemAbove();
-
-      while ( cur && rect.bottom() >= oldTop )
-      {
-         if ( rect.intersects( nr ) )
-         {
-            if ( !cur->isSelected() && cur->isSelectable() )
-	    {
-               setSelected( cur, true );
-               setActiveMultiSelectItem( at );
-               changed = true;
-               rr = rr.unite( itemRect( cur ) );
-	    }
-	 }
-	 else 
-	 {
-            if ( cur->isSelected() )
-	    {
-               changed = true;
-              rr = rr.unite( itemRect( cur ) );
-	    }
-
-            if ( !m_selected || !m_selected->contains( (KonqBaseListViewItem*)cur ) )
-	    {
-               setSelected( cur, false );
-               setActiveMultiSelectItem( at );
-	    }
-	 }
-	 
-
-         cur = cur->itemAbove();
-         if (cur && !allColumnsShowFocus())
-            rect.setWidth( executeArea( cur ) );
-         rect.moveBy( 0, -rect.height() );
-      }
+      // itemBelow() follows the displayed tree and skips rows hidden by
+      // collapsed ancestors, unlike a full item iterator.
+      cur = cur->itemBelow();
    }
 
    blockSignals( block );
@@ -999,6 +948,12 @@ void KonqBaseListViewWidget::selectedItems( TQPtrList<KonqBaseListViewItem> *_li
    for ( ; it != end(); it++ )
       if ( it->isVisible() && it->isSelected() )
          _list->append( &*it );
+}
+
+void KonqBaseListViewWidget::slotRemoveSelectedItem( TQListViewItem *item )
+{
+   if (m_selected)
+      m_selected->removeRef( static_cast<KonqBaseListViewItem *>(item) );
 }
 
 KFileItemList KonqBaseListViewWidget::visibleFileItems()

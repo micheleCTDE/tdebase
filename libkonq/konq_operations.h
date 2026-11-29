@@ -20,10 +20,12 @@
 #define __konq_operations_h__
 
 #include <kurl.h>
+#include <tdefileitem.h>
 #include <libkonq_export.h>
 
 #include <tqobject.h>
 #include <tqevent.h>
+#include <tqstringlist.h>
 
 namespace TDEIO { class Job; class CopyInfo; }
 class TQWidget;
@@ -56,6 +58,12 @@ public:
      * @param selectedURLs the URLs to be deleted
      */
     static void del( TQWidget * parent, int method, const KURL::List & selectedURLs );
+    /**
+     * Delete selected items while retaining Trash entry metadata from the
+     * KFileItems.  This overload is required for identity-conditional Trash
+     * operations; the URL-only overload retains its legacy semantics.
+     */
+    static void del( TQWidget * parent, int method, const KFileItemList & selectedItems );
 
     /**
      * Copy the @p selectedURLs to the destination @p destURL.
@@ -87,6 +95,7 @@ public:
 
     static void emptyTrash();
     static void restoreTrashedItems( const KURL::List& urls );
+    static void restoreTrashedItems( const KFileItemList& items );
 
     /**
      * Create a directory
@@ -143,6 +152,8 @@ signals:
 
 protected:
     void _del( int method, const KURL::List & selectedURLs, ConfirmationType confirmation );
+    void _del( int method, const KURL::List & selectedURLs, ConfirmationType confirmation,
+               const TQStringList & expectedIdentities );
     void _restoreTrashedItems( const KURL::List& urls );
     void _statURL( const KURL & url, const TQObject *receiver, const char *member );
 

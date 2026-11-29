@@ -43,6 +43,8 @@ servicetypedir = $(kde_servicetypesdir)
 
 METASOURCES = AUTO
 
+noinst_HEADERS = konq_operations_p.h
+
 include_HEADERS = konq_popupmenu.h knewmenu.h \
     tdefileivi.h konq_drag.h konq_iconviewwidget.h \
     konq_defaults.h konq_settings.h \

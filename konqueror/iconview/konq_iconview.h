@@ -264,7 +264,7 @@ public slots:
   void trash();
   void del() { KonqOperations::del(m_iconView->iconViewWidget(),
                                    KonqOperations::DEL,
-                                   m_iconView->iconViewWidget()->selectedUrls()); }
+                                   m_iconView->iconViewWidget()->selectedFileItems()); }
   void properties();
   void editMimeType();
 

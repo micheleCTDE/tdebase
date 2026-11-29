@@ -104,6 +104,9 @@ public:
   TQString m_urlTitle;
   TQWidget *m_parentWidget;
   KParts::BrowserExtension::PopupFlags m_itemFlags;
+  // Preserve selected KFileItems while the popup is open without changing
+  // the exported KonqPopupMenu object layout.
+  KFileItemList m_restoreItems;
 
   bool localURLSlotFired;
   KURL localURLResultURL;
@@ -230,6 +233,9 @@ void KonqPopupMenu::init (TQWidget * parentWidget, KonqPopupFlags kpf, KParts::B
     d = new KonqPopupMenuPrivate;
     d->m_parentWidget = parentWidget;
     d->m_itemFlags = flags;
+    d->m_restoreItems.setAutoDelete( true );
+    for ( KFileItemListIterator it( m_lstItems ); it.current(); ++it )
+        d->m_restoreItems.append( new KFileItem( *it.current() ) );
     setup(kpf);
 }
 
@@ -1059,7 +1065,7 @@ void KonqPopupMenu::slotPopupEmptyTrashBin()
 
 void KonqPopupMenu::slotPopupRestoreTrashedItems()
 {
-  KonqOperations::restoreTrashedItems( m_lstPopupURLs );
+  KonqOperations::restoreTrashedItems( d->m_restoreItems );
 }
 
 void KonqPopupMenu::slotPopupOpenWith()

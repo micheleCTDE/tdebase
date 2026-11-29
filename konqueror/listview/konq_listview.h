@@ -231,7 +231,7 @@ class ListViewBrowserExtension : public KonqDirPartBrowserExtension
       void trash();
       void del() { KonqOperations::del(m_listView->listViewWidget(),
                                        KonqOperations::DEL,
-                                       m_listView->listViewWidget()->selectedUrls()); }
+                                       m_listView->listViewWidget()->selectedFileItems()); }
 
       void reparseConfiguration();
       void setSaveViewPropertiesLocally( bool value );

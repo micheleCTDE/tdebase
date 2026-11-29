@@ -68,6 +68,7 @@ tde_add_library( konq SHARED AUTOMOC
   SOURCES
     konq_popupmenu.cpp knewmenu.cpp konq_xmlguiclient.cpp tdefileivi.cpp
     konq_iconviewwidget.cpp konq_settings.cpp konq_drag.cpp konq_operations.cpp
+    konq_operations_p.h
     konq_dirpart.cpp konq_propsview.cpp konq_events.cpp konq_bgnddlg.cpp konq_undo.cpp
     konq_undo.skel konq_historymgr.cpp konq_historycomm.cpp konq_historycomm.skel
     konq_pixmapprovider.cpp kivdirectoryoverlay.cpp kivfreespaceoverlay.cpp

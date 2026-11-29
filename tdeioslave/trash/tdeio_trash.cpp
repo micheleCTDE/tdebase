@@ -395,11 +395,9 @@ void TrashProtocol::deleteTrashedObject( const KURL& url, bool conditional, cons
         }
     }
 
-    if ( !relativePath.isEmpty() ) {
-        error( TDEIO::ERR_ACCESS_DENIED, url.prettyURL() );
-        return;
-    }
-    ok = impl.del( trashId, fileId );
+    ok = relativePath.isEmpty()
+        ? impl.del( trashId, fileId )
+        : impl.delDescendant( trashId, fileId, relativePath );
     if ( !ok ) {
         error( impl.lastErrorCode(), impl.lastErrorMessage() );
         return;

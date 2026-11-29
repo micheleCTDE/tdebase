@@ -1299,6 +1299,72 @@ bool TrashImpl::del( int trashId, const TQString& fileId )
     return true;
 }
 
+bool TrashImpl::delDescendant( int trashId, const TQString& fileId, const TQString& relativePath )
+{
+#if !defined(O_DIRECTORY) || !defined(O_NOFOLLOW) || !defined(AT_SYMLINK_NOFOLLOW)
+    error( TDEIO::ERR_UNSUPPORTED_ACTION, relativePath );
+    return false;
+#else
+    if ( !safeRelativePath( relativePath ) ) {
+        error( TDEIO::ERR_ACCESS_DENIED, relativePath );
+        return false;
+    }
+
+    const TQCString rootPathEnc = TQFile::encodeName( filesPath( trashId, fileId ) );
+    int directoryFd = ::open( rootPathEnc, O_RDONLY | O_DIRECTORY | O_NOFOLLOW );
+    if ( directoryFd < 0 ) {
+        error( errno == EACCES ? TDEIO::ERR_ACCESS_DENIED : TDEIO::ERR_DOES_NOT_EXIST, filesPath( trashId, fileId ) );
+        return false;
+    }
+    std::vector<int> openedDirectories;
+    openedDirectories.push_back( directoryFd );
+
+    int componentStart = 0;
+    int openError = 0;
+    while ( true ) {
+        const int slash = relativePath.find( '/', componentStart );
+        const int componentEnd = slash < 0 ? relativePath.length() : slash;
+        const TQString component = relativePath.mid( componentStart, componentEnd - componentStart );
+        const TQCString componentEnc = TQFile::encodeName( component );
+        if ( slash < 0 ) {
+            struct stat targetStat;
+            if ( ::fstatat( directoryFd, componentEnc, &targetStat, AT_SYMLINK_NOFOLLOW ) != 0 ) {
+                openError = errno;
+            } else if ( S_ISDIR( targetStat.st_mode ) ) {
+                if ( !removeTreeAt( directoryFd, componentEnc ) )
+                    openError = errno ? errno : EACCES;
+            } else if ( ::unlinkat( directoryFd, componentEnc, 0 ) != 0 ) {
+                openError = errno;
+            }
+            break;
+        }
+
+        const int childFd = ::openat( directoryFd, componentEnc, O_RDONLY | O_DIRECTORY | O_NOFOLLOW );
+        if ( childFd < 0 ) {
+            openError = errno;
+            break;
+        }
+        directoryFd = childFd;
+        openedDirectories.push_back( childFd );
+        componentStart = componentEnd + 1;
+    }
+
+    for ( std::vector<int>::reverse_iterator it = openedDirectories.rbegin(); it != openedDirectories.rend(); ++it )
+        ::close( *it );
+    if ( openError != 0 ) {
+        if ( openError == EACCES || openError == EPERM )
+            error( TDEIO::ERR_ACCESS_DENIED, relativePath );
+        else if ( openError == ENOENT )
+            error( TDEIO::ERR_DOES_NOT_EXIST, relativePath );
+        else
+            error( TDEIO::ERR_CANNOT_DELETE, relativePath );
+        return false;
+    }
+    fileRemoved();
+    return true;
+#endif
+}
+
 bool TrashImpl::synchronousDel( const TQString& path, bool setLastErrorCode, bool isDir )
 {
     const int oldErrorCode = m_lastErrorCode;

@@ -97,6 +97,15 @@ tde_add_executable( testtrashidentity
   LINK trashcommon-static tdeio-shared
 )
 
+##### descendant Delete extension regression test ###########
+tde_add_executable( testtrashidentity_descendant
+  SOURCES testtrashidentity.cpp
+  LINK trashcommon-static tdeio-shared
+)
+set_property( TARGET testtrashidentity_descendant APPEND PROPERTY COMPILE_DEFINITIONS
+  TDE_TEST_TRASH_DESCENDANT_DELETE
+)
+
 ##### deterministic Restore cancellation regression test #######
 # This binary is only a TDEIO client helper. The regression requires the
 # isolated namespace/barrier orchestrator; invoking this helper alone is not a test.

@@ -93,6 +93,9 @@ public:
     /// Get rid of a trashed file
     bool del( int trashId, const TQString& fileId );
 
+    /// Delete one physical descendant while retaining its Trash root and metadata.
+    bool delDescendant( int trashId, const TQString& fileId, const TQString& relativePath );
+
     /// Empty trash, i.e. delete all trashed files
     bool emptyTrash();
 

@@ -2391,10 +2391,6 @@ void KonsoleApp::disableMasterModeConnections()
         {
           disconnect(from->widget(), TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
                      to->getEmulation(), TQ_SLOT(onKeyPress(TQKeyEvent*)));
-          disconnect(from->widget(), TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
-                     to->getEmulation(), TQ_SLOT(onKeyReleased(TQKeyEvent*)));
-          disconnect(from->widget(), TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
-                     to->getEmulation(), TQ_SLOT(onFocusIn(TQFocusEvent*)));
         }
       }
     }
@@ -2414,10 +2410,6 @@ void KonsoleApp::enableMasterModeConnections()
         {
           connect(from->widget(), TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
                   to->getEmulation(), TQ_SLOT(onKeyPress(TQKeyEvent*)));
-          connect(from->widget(), TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
-                  to->getEmulation(), TQ_SLOT(onKeyReleased(TQKeyEvent*)));
-          connect(from->widget(), TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
-                  to->getEmulation(), TQ_SLOT(onFocusIn(TQFocusEvent*)));
         }
       }
     }
@@ -3763,10 +3755,6 @@ void KonsoleApp::detachSession(TESession* _se) {
       {
         disconnect(from->widget(), TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
 	            _se->getEmulation(), TQ_SLOT(onKeyPress(TQKeyEvent*)));
-        disconnect(from->widget(), TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
-              _se->getEmulation(), TQ_SLOT(onKeyReleased(TQKeyEvent*)));
-        disconnect(from->widget(), TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
-              _se->getEmulation(), TQ_SLOT(onFocusIn(TQFocusEvent*)));
       }
     }
   }

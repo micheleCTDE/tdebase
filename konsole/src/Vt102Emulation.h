@@ -66,7 +66,7 @@ class Vt102Emulation : public Emulation
      */
     void changeGUI(TEWidget *newgui);
 
-    virtual void doKeyPress(TQKeyEvent*);
+    virtual void onKeyPress(TQKeyEvent*);
 
     /**
      * Clears the screen.

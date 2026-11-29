@@ -103,7 +103,6 @@ Emulation::Emulation(TEWidget* w)
   m_connected(false),
   m_listenToKeyPress(false),
   m_metaKeyMode(false),
-  m_metaIsPressed(false),
   m_codec(0),
   m_decoder(0),
   m_keyTranslator(0),
@@ -140,10 +139,6 @@ void Emulation::connectGUI()
                    this,TQ_SLOT(onHistoryCursorChange(int)));
   TQObject::connect(m_gui,TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
                    this,TQ_SLOT(onKeyPress(TQKeyEvent*)));
-  TQObject::connect(m_gui,TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
-                   this,TQ_SLOT(onKeyReleased(TQKeyEvent*)));
-  TQObject::connect(m_gui,TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
-                   this,TQ_SLOT(onFocusIn(TQFocusEvent*)));
   TQObject::connect(m_gui,TQ_SIGNAL(beginSelectionSignal(const int,const int,const bool)),
 		   this,TQ_SLOT(onSelectionBegin(const int,const int,const bool)) );
   TQObject::connect(m_gui,TQ_SIGNAL(extendSelectionSignal(const int,const int)),
@@ -172,10 +167,6 @@ void Emulation::changeGUI(TEWidget* newgui)
                      this,TQ_SLOT(onHistoryCursorChange(int)));
     TQObject::disconnect(m_gui,TQ_SIGNAL(keyPressedSignal(TQKeyEvent*)),
                      this,TQ_SLOT(onKeyPress(TQKeyEvent*)));
-    TQObject::disconnect(m_gui,TQ_SIGNAL(keyReleasedSignal(TQKeyEvent*)),
-                     this,TQ_SLOT(onKeyReleased(TQKeyEvent*)));
-    TQObject::disconnect(m_gui,TQ_SIGNAL(focusInSignal(TQFocusEvent*)),
-                     this,TQ_SLOT(onFocusIn(TQFocusEvent*)));
     TQObject::disconnect(m_gui,TQ_SIGNAL(beginSelectionSignal(const int,const int,const bool)),
                      this,TQ_SLOT(onSelectionBegin(const int,const int,const bool)) );
     TQObject::disconnect(m_gui,TQ_SIGNAL(extendSelectionSignal(const int,const int)),
@@ -305,24 +296,6 @@ void Emulation::onKeyPress( TQKeyEvent* ev )
 {
   if (!m_listenToKeyPress) return; // someone else gets the keys
 
-  // HACK - workaround for what looks like a bug in Qt.
-  // Specifically keep track of when the meta button is pressed or released.
-  // Upon restarting TDE, restored windows do not received the correct KeyEvent state
-  // when multiple keys are pressed: the MetaButton is missing. 
-  // Instead on new created window, MetaButton information is correct.
-  // Ex:
-  // Meta is pressed --> the state is correct, both before and after 
-  //   State: Before=0x0000/After=0x0800 Key: 0x1022 
-  // Then h is presed --> the state does not contain the MetaButton anymore
-  //   State: Before=0x0000/After=0x0000 Key: 0x0048
-  if (ev->key() == TQt::Key_Meta)
-    m_metaIsPressed = true;
-  
-  doKeyPress(ev);
-}
-
-void Emulation::doKeyPress( TQKeyEvent* ev )
-{
   emit notifySessionState(NOTIFYNORMAL);
 
   if (m_currentScreen->getHistCursor() != m_currentScreen->getHistLines() && !ev->text().isEmpty())
@@ -339,44 +312,6 @@ void Emulation::doKeyPress( TQKeyEvent* ev )
     c[0] = ev->ascii();
     emit sendData((char*)c,1);
   }
-}
-
-void Emulation::onKeyReleased( TQKeyEvent* ev )
-{
-  if (!m_listenToKeyPress) return; // someone else gets the keys
-
-  // HACK - workaround for what looks like a bug in Qt.
-  // Specifically keep track of when the meta button is pressed or released.
-  // Upon restarting TDE, restored windows do not received the correct KeyEvent state
-  // when multiple keys are pressed: the MetaButton is missing. 
-  // Instead on new created window, MetaButton information is correct.
-  // Ex:
-  // Meta is pressed --> the state is correct, both before and after 
-  //   State: Before=0x0000/After=0x0800 Key: 0x1022 
-  // Then h is presed --> the state does not contain the MetaButton anymore
-  //   State: Before=0x0000/After=0x0000 Key: 0x0048
-  if (ev->key() == TQt::Key_Meta || !(ev->state() & TQt::MetaButton))
-    m_metaIsPressed = false;
-  
-  doKeyReleased(ev);
-}
-
-void Emulation::doKeyReleased( TQKeyEvent* ke )
-{
-}
-
-void Emulation::onFocusIn( TQFocusEvent* fe )
-{
-  // HACK - workaround for what looks like a bug in Qt.
-  // Always reset the status of 'm_metaIsPressed' when the emulation gets the focus,
-  // to avoid pending cases. A pending case is a case where the emulation lost the 
-  // focus while Meta was pressed but gets the focus when Meta is no longer pressed.
-  m_metaIsPressed = false;
-  doFocusIn(fe);
-}
-
-void Emulation::doFocusIn( TQFocusEvent* fe )
-{
 }
 
 // Unblocking, Byte to Unicode translation --------------------------------- --

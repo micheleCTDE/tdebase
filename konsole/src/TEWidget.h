@@ -164,8 +164,6 @@ public slots:
 signals:
 
     void keyPressedSignal(TQKeyEvent *e);
-    void keyReleasedSignal(TQKeyEvent *e);
-    void focusInSignal(TQFocusEvent *e);
     void mouseSignal(int cb, int cx, int cy, int eventType);
     void changedFontMetricSignal(int height, int width);
     void changedContentSizeSignal(int height, int width);

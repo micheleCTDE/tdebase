@@ -57,12 +57,15 @@ private slots:
 
 private:
     enum CopyOrMove { Copy, Move };
-    void copyOrMove( const KURL& src, const KURL& dest, bool overwrite, CopyOrMove action );
+    void copyOrMove( const KURL& src, const KURL& dest, bool overwrite, CopyOrMove action,
+                     const TrashImpl::OperationLock* heldTrashLock = 0,
+                     bool conditionalRestore = false );
     void createTopLevelDirEntry(TDEIO::UDSEntry& entry);
     bool createUDSEntry( const TQString& physicalPath, const TQString& fileName, const TQString& url,
                          TDEIO::UDSEntry& entry, const TrashedFileInfo& info );
     void listRoot();
-    void restore( const KURL& trashURL );
+    void restore( const KURL& trashURL, bool conditional = false, const TQString& expectedIdentity = TQString::null );
+    void deleteTrashedObject( const KURL& trashURL, bool conditional, const TQString& expectedIdentity );
 
     TrashImpl impl;
     TQString m_userName;

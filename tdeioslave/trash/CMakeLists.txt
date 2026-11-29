@@ -90,3 +90,17 @@ tde_add_executable( testtrash
   SOURCES testtrash.cpp AUTOMOC
   LINK trashcommon-static tdeio-shared
 )
+
+##### trash operation identity regression test #######
+tde_add_executable( testtrashidentity
+  SOURCES testtrashidentity.cpp
+  LINK trashcommon-static tdeio-shared
+)
+
+##### deterministic Restore cancellation regression test #######
+# This binary is only a TDEIO client helper. The regression requires the
+# isolated namespace/barrier orchestrator; invoking this helper alone is not a test.
+tde_add_executable( testtrashrestorecancel
+  SOURCES testtrashrestorecancel.cpp AUTOMOC
+  LINK tdeio-shared
+)

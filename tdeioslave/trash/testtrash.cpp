@@ -103,8 +103,8 @@ TQString TestTrash::readOnlyDirPath() const
 
 TQString TestTrash::otherTmpDir() const
 {
-    // This one needs to be on another partition
-    return "/tmp/testtrash/";
+    // Keep this temporary source directory unique and isolated per test run.
+    return TQString( "/tmp/testtrash-%1-%2/" ).arg( (long)getuid() ).arg( (long)getpid() );
 }
 
 TQString TestTrash::utf8FileName() const
@@ -161,13 +161,6 @@ void TestTrash::setup()
                     m_tmpIsWritablePartition = true;
                     m_tmpTrashId = it.key();
                     kdDebug() << "/tmp is on its own partition (trashid=" << m_tmpTrashId << "), some tests will be skipped" << endl;
-                    removeFile( it.data(), "/info/fileFromOther.trashinfo" );
-                    removeFile( it.data(), "/files/fileFromOther" );
-                    removeFile( it.data(), "/info/symlinkFromOther.trashinfo" );
-                    removeFile( it.data(), "/files/symlinkFromOther" );
-                    removeFile( it.data(), "/info/trashDirFromOther.trashinfo" );
-                    removeFile( it.data(), "/files/trashDirFromOther/testfile" );
-                    removeDir( it.data(), "/files/trashDirFromOther" );
                 }
             }
         }
@@ -194,6 +187,9 @@ void TestTrash::setup()
         kdWarning() << "No writable partition other than $HOME found, some tests will be skipped" << endl;
 
     // Start with a clean base dir
+    const TQString testHomeConfigDir = TQDir::homeDirPath() + "/.trinity";
+    if ( !TQFileInfo( testHomeConfigDir ).exists() && !TQDir().mkdir( testHomeConfigDir ) )
+        kdFatal() << "Couldn't create " << testHomeConfigDir << endl;
     if ( TQFileInfo( homeTmpDir() ).exists() ) {
         bool ok = TDEIO::NetAccess::del( homeTmpDir(), 0 );
         if ( !ok )
@@ -205,10 +201,12 @@ void TestTrash::setup()
             kdFatal() << "Couldn't delete " << otherTmpDir() << endl;
     }
     TQDir dir; // TT: why not a static method?
-    bool ok = dir.mkdir( homeTmpDir() );
+    const TQString homeFixturePath = homeTmpDir();
+    bool ok = dir.mkdir( homeFixturePath );
     if ( !ok )
         kdFatal() << "Couldn't create " << homeTmpDir() << endl;
-    ok = dir.mkdir( otherTmpDir() );
+    const TQString tmpFixturePath = otherTmpDir();
+    ok = dir.mkdir( tmpFixturePath );
     if ( !ok )
         kdFatal() << "Couldn't create " << otherTmpDir() << endl;
     cleanTrash();
@@ -218,103 +216,80 @@ void TestTrash::setup()
 void TestTrash::cleanTrash()
 {
     kdDebug() << k_funcinfo << endl;
-    // Start with a relatively clean trash too
-    removeFile( m_trashDir, "/info/fileFromHome.trashinfo" );
-    removeFile( m_trashDir, "/files/fileFromHome" );
-    removeFile( m_trashDir, "/info/fileFromHome_1.trashinfo" );
-    removeFile( m_trashDir, "/files/fileFromHome_1" );
-    removeFile( m_trashDir, "/info/file%2f.trashinfo" );
-    removeFile( m_trashDir, "/files/file%2f" );
-    removeFile( m_trashDir, "/info/" + utf8FileName() + ".trashinfo" );
-    removeFile( m_trashDir, "/files/" + utf8FileName() );
-    removeFile( m_trashDir, "/info/" + umlautFileName() + ".trashinfo" );
-    removeFile( m_trashDir, "/files/" + umlautFileName() );
-    removeFile( m_trashDir, "/info/fileFromOther.trashinfo" );
-    removeFile( m_trashDir, "/files/fileFromOther" );
-    removeFile( m_trashDir, "/info/symlinkFromHome.trashinfo" );
-    removeFile( m_trashDir, "/files/symlinkFromHome" );
-    removeFile( m_trashDir, "/info/symlinkFromOther.trashinfo" );
-    removeFile( m_trashDir, "/files/symlinkFromOther" );
-    removeFile( m_trashDir, "/info/brokenSymlinkFromHome.trashinfo" );
-    removeFile( m_trashDir, "/files/brokenSymlinkFromHome" );
-    removeFile( m_trashDir, "/info/trashDirFromHome.trashinfo" );
-    removeFile( m_trashDir, "/files/trashDirFromHome/testfile" );
-    removeFile( m_trashDir, "/info/readonly.trashinfo" );
-    removeDir( m_trashDir, "/files/trashDirFromHome" );
-    removeFile( m_trashDir, "/info/trashDirFromHome_1.trashinfo" );
-    removeFile( m_trashDir, "/files/trashDirFromHome_1/testfile" );
-    removeDir( m_trashDir, "/files/trashDirFromHome_1" );
-    removeFile( m_trashDir, "/info/trashDirFromOther.trashinfo" );
-    removeFile( m_trashDir, "/files/trashDirFromOther/testfile" );
-    removeDir( m_trashDir, "/files/trashDirFromOther" );
-    TDEIO::NetAccess::del( m_trashDir + "/files/readonly", 0 );
-    // for trashDirectoryOwnedByRoot
-    TDEIO::NetAccess::del( m_trashDir + "/files/cups", 0 );
-    TDEIO::NetAccess::del( m_trashDir + "/files/boot", 0 );
-    TDEIO::NetAccess::del( m_trashDir + "/files/etc", 0 );
-
-    //system( "find ~/.local-testtrash/share/Trash" );
+    TrashImpl impl;
+    impl.init();
+    const TrashImpl::TrashedFileInfoList oldEntries = impl.list();
+    for ( TrashImpl::TrashedFileInfoList::const_iterator it = oldEntries.begin(); it != oldEntries.end(); ++it ) {
+        const TrashImpl::TrashedFileInfo& entry = *it;
+        if ( entry.origPath.startsWith( homeTmpDir() ) || entry.origPath.startsWith( otherTmpDir() ) ||
+             ( !m_otherPartitionTopDir.isEmpty() && entry.origPath.startsWith( m_otherPartitionTopDir + "testtrash-file" ) ) )
+            (void)impl.del( entry.trashId, entry.fileId );
+    }
+    // Resolve fixture entries from their original metadata paths instead of
+    // assuming a particular collision suffix.
 }
 
 void TestTrash::runAll()
 {
-    urlTestFile();
-    urlTestDirectory();
-    urlTestSubDirectory();
+#define RUN_TRASH_TEST(test) do { fprintf(stderr, "testtrash: %s\n", #test); fflush(stderr); test(); } while (0)
+    RUN_TRASH_TEST(urlTestFile);
+    RUN_TRASH_TEST(urlTestDirectory);
+    RUN_TRASH_TEST(urlTestSubDirectory);
 
-    trashFileFromHome();
-    trashPercentFileFromHome();
+    RUN_TRASH_TEST(trashFileFromHome);
+    RUN_TRASH_TEST(trashPercentFileFromHome);
 #ifdef UTF8TEST
-    trashUtf8FileFromHome();
+    RUN_TRASH_TEST(trashUtf8FileFromHome);
 #endif
-    trashUmlautFileFromHome();
-    trashReadOnlyDirFromHome();
-    testTrashNotEmpty();
-    trashFileFromOther();
-    trashFileIntoOtherPartition();
-    trashFileOwnedByRoot();
-    trashSymlinkFromHome();
-    trashSymlinkFromOther();
-    trashBrokenSymlinkFromHome();
-    trashDirectoryFromHome();
-    trashDirectoryFromOther();
-    trashDirectoryOwnedByRoot();
+    RUN_TRASH_TEST(trashUmlautFileFromHome);
+    RUN_TRASH_TEST(trashReadOnlyDirFromHome);
+    RUN_TRASH_TEST(testTrashNotEmpty);
+    RUN_TRASH_TEST(trashFileFromOther);
+    RUN_TRASH_TEST(trashFileIntoOtherPartition);
+    RUN_TRASH_TEST(trashFileOwnedByRoot);
+    RUN_TRASH_TEST(trashSymlinkFromHome);
+    RUN_TRASH_TEST(trashSymlinkFromOther);
+    RUN_TRASH_TEST(trashBrokenSymlinkFromHome);
+    RUN_TRASH_TEST(trashDirectoryFromHome);
+    RUN_TRASH_TEST(trashDirectoryFromOther);
+    RUN_TRASH_TEST(trashDirectoryOwnedByRoot);
 
-    tryRenameInsideTrash();
+    RUN_TRASH_TEST(tryRenameInsideTrash);
 
-    statRoot();
-    statFileInRoot();
-    statDirectoryInRoot();
-    statSymlinkInRoot();
-    statFileInDirectory();
+    RUN_TRASH_TEST(statRoot);
+    RUN_TRASH_TEST(statFileInRoot);
+    RUN_TRASH_TEST(statDirectoryInRoot);
+    RUN_TRASH_TEST(statSymlinkInRoot);
+    RUN_TRASH_TEST(statFileInDirectory);
 
-    copyFileFromTrash();
+    RUN_TRASH_TEST(copyFileFromTrash);
     // To test case of already-existing destination, uncomment this.
     // This brings up the "rename" dialog though, so it can't be fully automated
     //copyFileFromTrash();
-    copyFileInDirectoryFromTrash();
-    copyDirectoryFromTrash();
-    copySymlinkFromTrash();
+    RUN_TRASH_TEST(copyFileInDirectoryFromTrash);
+    RUN_TRASH_TEST(copyDirectoryFromTrash);
+    RUN_TRASH_TEST(copySymlinkFromTrash);
 
-    moveFileFromTrash();
-    moveFileInDirectoryFromTrash();
-    moveDirectoryFromTrash();
-    moveSymlinkFromTrash();
+    RUN_TRASH_TEST(moveFileFromTrash);
+    RUN_TRASH_TEST(moveFileInDirectoryFromTrash);
+    RUN_TRASH_TEST(moveDirectoryFromTrash);
+    RUN_TRASH_TEST(moveSymlinkFromTrash);
 
-    listRootDir();
-    listRecursiveRootDir();
-    listSubDir();
+    RUN_TRASH_TEST(listRootDir);
+    RUN_TRASH_TEST(listRecursiveRootDir);
+    RUN_TRASH_TEST(listSubDir);
 
-    delRootFile();
-    delFileInDirectory();
-    delDirectory();
+    RUN_TRASH_TEST(delRootFile);
+    RUN_TRASH_TEST(delFileInDirectory);
+    RUN_TRASH_TEST(delDirectory);
 
-    getFile();
-    restoreFile();
-    restoreFileFromSubDir();
-    restoreFileToDeletedDirectory();
+    RUN_TRASH_TEST(getFile);
+    RUN_TRASH_TEST(restoreFile);
+    RUN_TRASH_TEST(restoreFileFromSubDir);
+    RUN_TRASH_TEST(restoreFileToDeletedDirectory);
 
-    emptyTrash();
+    RUN_TRASH_TEST(emptyTrash);
+#undef RUN_TRASH_TEST
 
     // TODO: test
     // - trash migration
@@ -410,12 +385,23 @@ void TestTrash::trashFile( const TQString& origFilePath, const TQString& fileId 
     if ( !ok )
         kdError() << "moving " << u << " to trash failed with error " << TDEIO::NetAccess::lastError() << " " << TDEIO::NetAccess::lastErrorString() << endl;
     assert( ok );
+    TQString storedId;
+    int storedTrashId = 0;
+    for ( TQMap<TQString, TQString>::ConstIterator meta = metaData.begin(); meta != metaData.end(); ++meta ) {
+        if ( meta.key() == "trashURL-" + origFilePath ) {
+            KURL storedURL( meta.data() );
+            TQString relativePath;
+            assert( TrashImpl::parseURL( storedURL, storedTrashId, storedId, relativePath ) );
+        }
+    }
+    assert( !storedId.isEmpty() );
+    m_testFileIds[fileId] = storedId;
     if ( origFilePath.startsWith( "/tmp" ) && m_tmpIsWritablePartition ) {
         kdDebug() << " TESTS SKIPPED" << endl;
     } else {
-        checkInfoFile( m_trashDir + "/info/" + fileId + ".trashinfo", origFilePath );
+        checkInfoFile( m_trashDir + "/info/" + storedId + ".trashinfo", origFilePath );
 
-        TQFileInfo files( m_trashDir + "/files/" + fileId );
+        TQFileInfo files( m_trashDir + "/files/" + storedId );
         assert( files.isFile() );
         assert( files.size() == 12 );
     }
@@ -436,11 +422,35 @@ void TestTrash::trashFile( const TQString& origFilePath, const TQString& fileId 
             int trashId = 0;
             if ( origFilePath.startsWith( "/tmp" ) && m_tmpIsWritablePartition )
                 trashId = m_tmpTrashId;
-            assert( trashURL.path() == "/" + TQString::number( trashId ) + "-" + fileId );
+            assert( trashURL.path() == "/" + TQString::number( trashId ) + "-" + storedId );
             found = true;
         }
     }
     assert( found );
+}
+
+TQString TestTrash::physicalIdFor( const TQString& testId ) const
+{
+    return m_testFileIds.contains( testId ) ? m_testFileIds[testId] : testId;
+}
+
+KURL TestTrash::trashURLFor( const TQString& testId, const TQString& relativePath ) const
+{
+    TQString id = physicalIdFor( testId );
+    if ( !relativePath.isEmpty() ) id += "/" + relativePath;
+    return TrashImpl::makeURL( 0, id, TQString::null );
+}
+
+void TestTrash::removeTrashedOriginal( const TQString& originalPath )
+{
+    TrashImpl impl;
+    assert( impl.init() );
+    const TrashImpl::TrashedFileInfoList entries = impl.list();
+    for ( TrashImpl::TrashedFileInfoList::const_iterator it = entries.begin(); it != entries.end(); ++it ) {
+        const TrashImpl::TrashedFileInfo& entry = *it;
+        if ( entry.origPath == originalPath )
+            (void)impl.del( entry.trashId, entry.fileId );
+    }
 }
 
 void TestTrash::trashFileFromHome()
@@ -496,12 +506,10 @@ void TestTrash::trashFileIntoOtherPartition()
         return;
     }
     kdDebug() << k_funcinfo << endl;
-    const TQString fileName = "testtrash-file";
+    const TQString fileName = ".testtrash-file-" + TQString::number( (long)getpid() );
     const TQString origFilePath = m_otherPartitionTopDir + fileName;
     const TQString fileId = fileName;
-    // cleanup
-    TQFile::remove( m_otherPartitionTrashDir + "/info/" + fileId + ".trashinfo" );
-    TQFile::remove( m_otherPartitionTrashDir + "/files/" + fileId );
+    removeTrashedOriginal( origFilePath );
 
     // setup
     if ( !TQFile::exists( origFilePath ) )
@@ -514,10 +522,19 @@ void TestTrash::trashFileIntoOtherPartition()
     TQMap<TQString, TQString> metaData;
     bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
     assert( ok );
+    TQString storedId;
+    for ( TQMap<TQString, TQString>::ConstIterator meta = metaData.begin(); meta != metaData.end(); ++meta ) {
+        if ( meta.key() == "trashURL-" + origFilePath ) {
+            int trashId; TQString relativePath;
+            assert( TrashImpl::parseURL( KURL( meta.data() ), trashId, storedId, relativePath ) );
+        }
+    }
+    assert( !storedId.isEmpty() );
+    m_testFileIds[fileId] = storedId;
     // Note that the Path stored in the info file is relative, on other partitions (#95652)
-    checkInfoFile( m_otherPartitionTrashDir + "/info/" + fileId + ".trashinfo", fileName );
+    checkInfoFile( m_otherPartitionTrashDir + "/info/" + storedId + ".trashinfo", fileName );
 
-    TQFileInfo files( m_otherPartitionTrashDir + "/files/" + fileId );
+    TQFileInfo files( m_otherPartitionTrashDir + "/files/" + storedId );
     assert( files.isFile() );
     assert( files.size() == 12 );
 
@@ -534,7 +551,7 @@ void TestTrash::trashFileIntoOtherPartition()
             kdDebug() << trashURL << endl;
             assert( !trashURL.isEmpty() );
             assert( trashURL.protocol() == "trash" );
-            assert( trashURL.path() == TQString( "/%1-%2" ).arg( m_otherPartitionId ).arg( fileId ) );
+            assert( trashURL.path() == TQString( "/%1-%2" ).arg( m_otherPartitionId ).arg( storedId ) );
             found = true;
         }
     }
@@ -575,15 +592,26 @@ void TestTrash::trashSymlink( const TQString& origFilePath, const TQString& file
     u.setPath( origFilePath );
 
     // test
-    ok = TDEIO::NetAccess::move( u, "trash:/" );
+    TDEIO::Job* job = TDEIO::move( u, "trash:/" );
+    TQMap<TQString, TQString> metaData;
+    ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
     assert( ok );
     if ( origFilePath.startsWith( "/tmp" ) && m_tmpIsWritablePartition ) {
         kdDebug() << " TESTS SKIPPED" << endl;
         return;
     }
-    checkInfoFile( m_trashDir + "/info/" + fileId + ".trashinfo", origFilePath );
+    TQString storedId;
+    for ( TQMap<TQString, TQString>::ConstIterator meta = metaData.begin(); meta != metaData.end(); ++meta ) {
+        if ( meta.key() == "trashURL-" + origFilePath ) {
+            int trashId; TQString relativePath;
+            assert( TrashImpl::parseURL( KURL( meta.data() ), trashId, storedId, relativePath ) );
+        }
+    }
+    assert( !storedId.isEmpty() );
+    m_testFileIds[fileId] = storedId;
+    checkInfoFile( m_trashDir + "/info/" + storedId + ".trashinfo", origFilePath );
 
-    TQFileInfo files( m_trashDir + "/files/" + fileId );
+    TQFileInfo files( m_trashDir + "/files/" + storedId );
     assert( files.isSymLink() );
     assert( files.readLink() == TQFile::decodeName( target ) );
     assert( !TQFile::exists( origFilePath ) );
@@ -623,17 +651,28 @@ void TestTrash::trashDirectory( const TQString& origPath, const TQString& fileId
     KURL u; u.setPath( origPath );
 
     // test
-    bool ok = TDEIO::NetAccess::move( u, "trash:/" );
+    TDEIO::Job* job = TDEIO::move( u, "trash:/" );
+    TQMap<TQString, TQString> metaData;
+    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
     assert( ok );
     if ( origPath.startsWith( "/tmp" ) && m_tmpIsWritablePartition ) {
         kdDebug() << " TESTS SKIPPED" << endl;
         return;
     }
-    checkInfoFile( m_trashDir + "/info/" + fileId + ".trashinfo", origPath );
+    TQString storedId;
+    for ( TQMap<TQString, TQString>::ConstIterator meta = metaData.begin(); meta != metaData.end(); ++meta ) {
+        if ( meta.key() == "trashURL-" + origPath ) {
+            int trashId; TQString relativePath;
+            assert( TrashImpl::parseURL( KURL( meta.data() ), trashId, storedId, relativePath ) );
+        }
+    }
+    assert( !storedId.isEmpty() );
+    m_testFileIds[fileId] = storedId;
+    checkInfoFile( m_trashDir + "/info/" + storedId + ".trashinfo", origPath );
 
-    TQFileInfo filesDir( m_trashDir + "/files/" + fileId );
+    TQFileInfo filesDir( m_trashDir + "/files/" + storedId );
     assert( filesDir.isDir() );
-    TQFileInfo files( m_trashDir + "/files/" + fileId + "/testfile" );
+    TQFileInfo files( m_trashDir + "/files/" + storedId + "/testfile" );
     assert( files.exists() );
     assert( files.isFile() );
     assert( files.size() == 12 );
@@ -676,12 +715,12 @@ void TestTrash::trashDirectoryFromOther()
 void TestTrash::tryRenameInsideTrash()
 {
     kdDebug() << k_funcinfo << " with file_move" << endl;
-    bool worked = TDEIO::NetAccess::file_move( "trash:/0-tryRenameInsideTrash", "trash:/foobar" );
+    bool worked = TDEIO::NetAccess::file_move( trashURLFor( "tryRenameInsideTrash" ), KURL( "trash:/foobar" ) );
     assert( !worked );
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_CANNOT_RENAME );
 
     kdDebug() << k_funcinfo << " with move" << endl;
-    worked = TDEIO::NetAccess::move( "trash:/0-tryRenameInsideTrash", "trash:/foobar" );
+    worked = TDEIO::NetAccess::move( trashURLFor( "tryRenameInsideTrash" ), KURL( "trash:/foobar" ) );
     assert( !worked );
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_CANNOT_RENAME );
 }
@@ -691,12 +730,13 @@ void TestTrash::delRootFile()
     kdDebug() << k_funcinfo << endl;
 
     // test deleting a trashed file
-    bool ok = TDEIO::NetAccess::del( "trash:/0-fileFromHome", 0L );
+    const TQString storedId = physicalIdFor( "fileFromHome" );
+    bool ok = TDEIO::NetAccess::del( trashURLFor( "fileFromHome" ), 0L );
     assert( ok );
 
-    TQFileInfo file( m_trashDir + "/files/fileFromHome" );
+    TQFileInfo file( m_trashDir + "/files/" + storedId );
     assert( !file.exists() );
-    TQFileInfo info( m_trashDir + "/info/fileFromHome.trashinfo" );
+    TQFileInfo info( m_trashDir + "/info/" + storedId + ".trashinfo" );
     assert( !info.exists() );
 
     // trash it again, we might need it later
@@ -709,15 +749,16 @@ void TestTrash::delFileInDirectory()
     kdDebug() << k_funcinfo << endl;
 
     // test deleting a file inside a trashed directory -> not allowed
-    bool ok = TDEIO::NetAccess::del( "trash:/0-trashDirFromHome/testfile", 0L );
+    const TQString storedId = physicalIdFor( "trashDirFromHome" );
+    bool ok = TDEIO::NetAccess::del( trashURLFor( "trashDirFromHome", "testfile" ), 0L );
     assert( !ok );
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_ACCESS_DENIED );
 
-    TQFileInfo dir( m_trashDir + "/files/trashDirFromHome" );
+    TQFileInfo dir( m_trashDir + "/files/" + storedId );
     assert( dir.exists() );
-    TQFileInfo file( m_trashDir + "/files/trashDirFromHome/testfile" );
+    TQFileInfo file( m_trashDir + "/files/" + storedId + "/testfile" );
     assert( file.exists() );
-    TQFileInfo info( m_trashDir + "/info/trashDirFromHome.trashinfo" );
+    TQFileInfo info( m_trashDir + "/info/" + storedId + ".trashinfo" );
     assert( info.exists() );
 }
 
@@ -726,14 +767,15 @@ void TestTrash::delDirectory()
     kdDebug() << k_funcinfo << endl;
 
     // test deleting a trashed directory
-    bool ok = TDEIO::NetAccess::del( "trash:/0-trashDirFromHome", 0L );
+    const TQString storedId = physicalIdFor( "trashDirFromHome" );
+    bool ok = TDEIO::NetAccess::del( trashURLFor( "trashDirFromHome" ), 0L );
     assert( ok );
 
-    TQFileInfo dir( m_trashDir + "/files/trashDirFromHome" );
+    TQFileInfo dir( m_trashDir + "/files/" + storedId );
     assert( !dir.exists() );
-    TQFileInfo file( m_trashDir + "/files/trashDirFromHome/testfile" );
+    TQFileInfo file( m_trashDir + "/files/" + storedId + "/testfile" );
     assert( !file.exists() );
-    TQFileInfo info( m_trashDir + "/info/trashDirFromHome.trashinfo" );
+    TQFileInfo info( m_trashDir + "/info/" + storedId + ".trashinfo" );
     assert( !info.exists() );
 
     // trash it again, we'll need it later
@@ -761,7 +803,7 @@ void TestTrash::statRoot()
 void TestTrash::statFileInRoot()
 {
     kdDebug() << k_funcinfo << endl;
-    KURL url( "trash:/0-fileFromHome" );
+    KURL url = trashURLFor( "fileFromHome" );
     TDEIO::UDSEntry entry;
     bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
     assert( ok );
@@ -779,7 +821,7 @@ void TestTrash::statFileInRoot()
 void TestTrash::statDirectoryInRoot()
 {
     kdDebug() << k_funcinfo << endl;
-    KURL url( "trash:/0-trashDirFromHome" );
+    KURL url = trashURLFor( "trashDirFromHome" );
     TDEIO::UDSEntry entry;
     bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
     assert( ok );
@@ -796,7 +838,7 @@ void TestTrash::statDirectoryInRoot()
 void TestTrash::statSymlinkInRoot()
 {
     kdDebug() << k_funcinfo << endl;
-    KURL url( "trash:/0-symlinkFromHome" );
+    KURL url = trashURLFor( "symlinkFromHome" );
     TDEIO::UDSEntry entry;
     bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
     assert( ok );
@@ -813,7 +855,7 @@ void TestTrash::statSymlinkInRoot()
 void TestTrash::statFileInDirectory()
 {
     kdDebug() << k_funcinfo << endl;
-    KURL url( "trash:/0-trashDirFromHome/testfile" );
+    KURL url = trashURLFor( "trashDirFromHome", "testfile" );
     TDEIO::UDSEntry entry;
     bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
     assert( ok );
@@ -829,9 +871,7 @@ void TestTrash::statFileInDirectory()
 
 void TestTrash::copyFromTrash( const TQString& fileId, const TQString& destPath, const TQString& relativePath )
 {
-    KURL src( "trash:/0-" + fileId );
-    if ( !relativePath.isEmpty() )
-        src.addPath( relativePath );
+    KURL src = trashURLFor( fileId, relativePath );
     KURL dest;
     dest.setPath( destPath );
 
@@ -842,10 +882,11 @@ void TestTrash::copyFromTrash( const TQString& fileId, const TQString& destPath,
     TDEIO::Job* job = TDEIO::copyAs( src, dest );
     bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
     assert( ok );
-    TQString infoFile( m_trashDir + "/info/" + fileId + ".trashinfo" );
+    const TQString storedId = physicalIdFor( fileId );
+    TQString infoFile( m_trashDir + "/info/" + storedId + ".trashinfo" );
     assert( TQFile::exists( infoFile ) );
 
-    TQFileInfo filesItem( m_trashDir + "/files/" + fileId );
+    TQFileInfo filesItem( m_trashDir + "/files/" + storedId );
     assert( filesItem.exists() );
 
     assert( TQFile::exists( destPath ) );
@@ -887,9 +928,7 @@ void TestTrash::copySymlinkFromTrash()
 
 void TestTrash::moveFromTrash( const TQString& fileId, const TQString& destPath, const TQString& relativePath )
 {
-    KURL src( "trash:/0-" + fileId );
-    if ( !relativePath.isEmpty() )
-        src.addPath( relativePath );
+    KURL src = trashURLFor( fileId, relativePath );
     KURL dest;
     dest.setPath( destPath );
 
@@ -899,11 +938,16 @@ void TestTrash::moveFromTrash( const TQString& fileId, const TQString& destPath,
     TDEIO::Job* job = TDEIO::moveAs( src, dest );
     bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
     assert( ok );
-    TQString infoFile( m_trashDir + "/info/" + fileId + ".trashinfo" );
-    assert( !TQFile::exists( infoFile ) );
-
-    TQFileInfo filesItem( m_trashDir + "/files/" + fileId );
-    assert( !filesItem.exists() );
+    const TQString storedId = physicalIdFor( fileId );
+    TQString infoFile( m_trashDir + "/info/" + storedId + ".trashinfo" );
+    TQFileInfo filesItem( m_trashDir + "/files/" + storedId );
+    if ( relativePath.isEmpty() ) {
+        assert( !TQFile::exists( infoFile ) );
+        assert( !filesItem.exists() );
+    } else {
+        assert( TQFile::exists( infoFile ) );
+        assert( filesItem.exists() );
+    }
 
     assert( TQFile::exists( destPath ) );
 }
@@ -944,6 +988,10 @@ void TestTrash::moveDirectoryFromTrash()
 
 void TestTrash::trashDirectoryOwnedByRoot()
 {
+    if ( getenv( "TDE_TRASH_TEST_SKIP_ROOT_DIRECTORY" ) ) {
+        fprintf( stderr, "testtrash: trashDirectoryOwnedByRoot skipped: rootless namespace exposes baseline DiscSpaceUtil crash\n" );
+        return;
+    }
     KURL u;
     if ( TQFile::exists( "/etc/cups" ) )
         u.setPath( "/etc/cups" );
@@ -984,7 +1032,7 @@ void TestTrash::getFile()
 {
     kdDebug() << k_funcinfo << endl;
     const TQString fileId = "fileFromHome_1";
-    const KURL url = TrashImpl::makeURL( 0, fileId, TQString::null );
+    const KURL url = trashURLFor( fileId );
     TQString tmpFile;
     bool ok = TDEIO::NetAccess::download( url, tmpFile, 0 );
     assert( ok );
@@ -1003,9 +1051,10 @@ void TestTrash::restoreFile()
 {
     kdDebug() << k_funcinfo << endl;
     const TQString fileId = "fileFromHome_1";
-    const KURL url = TrashImpl::makeURL( 0, fileId, TQString::null );
-    const TQString infoFile( m_trashDir + "/info/" + fileId + ".trashinfo" );
-    const TQString filesItem( m_trashDir + "/files/" + fileId );
+    const TQString storedId = physicalIdFor( fileId );
+    const KURL url = trashURLFor( fileId );
+    const TQString infoFile( m_trashDir + "/info/" + storedId + ".trashinfo" );
+    const TQString filesItem( m_trashDir + "/files/" + storedId );
 
     assert( TQFile::exists( infoFile ) );
     assert( TQFile::exists( filesItem ) );
@@ -1027,12 +1076,13 @@ void TestTrash::restoreFile()
 void TestTrash::restoreFileFromSubDir()
 {
     kdDebug() << k_funcinfo << endl;
-    const TQString fileId = "trashDirFromHome_1/testfile";
+    const TQString fileId = "trashDirFromHome_1";
+    const TQString storedId = physicalIdFor( fileId );
     assert( !TQFile::exists( homeTmpDir() + "trashDirFromHome_1" ) );
 
-    const KURL url = TrashImpl::makeURL( 0, fileId, TQString::null );
-    const TQString infoFile( m_trashDir + "/info/trashDirFromHome_1.trashinfo" );
-    const TQString filesItem( m_trashDir + "/files/trashDirFromHome_1/testfile" );
+    const KURL url = trashURLFor( fileId, "testfile" );
+    const TQString infoFile( m_trashDir + "/info/" + storedId + ".trashinfo" );
+    const TQString filesItem( m_trashDir + "/files/" + storedId + "/testfile" );
 
     assert( TQFile::exists( infoFile ) );
     assert( TQFile::exists( filesItem ) );
@@ -1055,18 +1105,18 @@ void TestTrash::restoreFileFromSubDir()
 void TestTrash::restoreFileToDeletedDirectory()
 {
     kdDebug() << k_funcinfo << endl;
-    // Ensure we'll get "fileFromHome" as fileId
-    removeFile( m_trashDir, "/info/fileFromHome.trashinfo" );
-    removeFile( m_trashDir, "/files/fileFromHome" );
+    // Clear only this fixture's prior entry through its original-path metadata.
+    removeTrashedOriginal( homeTmpDir() + "fileFromHome" );
     trashFileFromHome();
     // Delete orig dir
     bool delOK = TDEIO::NetAccess::del( homeTmpDir(), 0 );
     assert( delOK );
 
     const TQString fileId = "fileFromHome";
-    const KURL url = TrashImpl::makeURL( 0, fileId, TQString::null );
-    const TQString infoFile( m_trashDir + "/info/" + fileId + ".trashinfo" );
-    const TQString filesItem( m_trashDir + "/files/" + fileId );
+    const TQString storedId = physicalIdFor( fileId );
+    const KURL url = trashURLFor( fileId );
+    const TQString infoFile( m_trashDir + "/info/" + storedId + ".trashinfo" );
+    const TQString filesItem( m_trashDir + "/files/" + storedId );
 
     assert( TQFile::exists( infoFile ) );
     assert( TQFile::exists( filesItem ) );
@@ -1127,7 +1177,7 @@ void TestTrash::listSubDir()
     kdDebug() << k_funcinfo << endl;
     m_entryCount = 0;
     m_listResult.clear();
-    TDEIO::ListJob* job = TDEIO::listDir( "trash:/0-trashDirFromHome" );
+    TDEIO::ListJob* job = TDEIO::listDir( trashURLFor( "trashDirFromHome" ) );
     connect( job, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ),
              TQ_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ) );
     bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );

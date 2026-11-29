@@ -39,6 +39,7 @@
 #include <grp.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <errno.h>
 #include <stdlib.h>
 
 static const TDECmdLineOptions options[] =
@@ -87,7 +88,7 @@ TrashProtocol::~TrashProtocol()
 {
 }
 
-void TrashProtocol::restore( const KURL& trashURL )
+void TrashProtocol::restore( const KURL& trashURL, bool conditional, const TQString& expectedIdentity )
 {
     int trashId;
     TQString fileId, relativePath;
@@ -96,10 +97,24 @@ void TrashProtocol::restore( const KURL& trashURL )
         error( TDEIO::ERR_SLAVE_DEFINED, i18n( "Malformed URL %1" ).arg( trashURL.prettyURL() ) );
         return;
     }
+    if ( conditional && expectedIdentity.isEmpty() ) {
+        error( TDEIO::ERR_DOES_NOT_EXIST, trashURL.prettyURL() );
+        return;
+    }
+    TrashImpl::OperationLock lock( impl, trashId );
+    if ( conditional ? !lock.isLocked() : !lock.canProceedLegacy() ) {
+        error( TDEIO::ERR_ACCESS_DENIED, trashURL.prettyURL() );
+        return;
+    }
     TrashedFileInfo info;
     ok = impl.infoForFile( trashId, fileId, info );
     if ( !ok ) {
         error( impl.lastErrorCode(), impl.lastErrorMessage() );
+        return;
+    }
+    if ( conditional && ( !info.hasStableIdentity || expectedIdentity != info.stableIdentity ||
+                          !impl.hasUniqueStableIdentity( trashId, fileId, expectedIdentity ) ) ) {
+        error( TDEIO::ERR_DOES_NOT_EXIST, trashURL.prettyURL() );
         return;
     }
     KURL dest;
@@ -117,7 +132,7 @@ void TrashProtocol::restore( const KURL& trashURL )
         return;
     }
 
-    copyOrMove( trashURL, dest, false /*overwrite*/, Move );
+    copyOrMove( trashURL, dest, false /*overwrite*/, Move, &lock, conditional );
 }
 
 void TrashProtocol::rename( const KURL &oldURL, const KURL &newURL, bool overwrite )
@@ -148,7 +163,8 @@ void TrashProtocol::copy( const KURL &src, const KURL &dest, int /*permissions*/
     copyOrMove( src, dest, overwrite, Copy );
 }
 
-void TrashProtocol::copyOrMove( const KURL &src, const KURL &dest, bool overwrite, CopyOrMove action )
+void TrashProtocol::copyOrMove( const KURL &src, const KURL &dest, bool overwrite, CopyOrMove action,
+                               const TrashImpl::OperationLock* heldTrashLock, bool conditionalRestore )
 {
     if ( src.protocol() == "trash" && dest.isLocalFile() ) {
         // Extracting (e.g. via dnd). Ignore original location stored in info file.
@@ -159,23 +175,41 @@ void TrashProtocol::copyOrMove( const KURL &src, const KURL &dest, bool overwrit
             error( TDEIO::ERR_SLAVE_DEFINED, i18n( "Malformed URL %1" ).arg( src.prettyURL() ) );
             return;
         }
+        TrashImpl::OperationLock sourceLock( impl, trashId, heldTrashLock );
+        if ( conditionalRestore ? !sourceLock.isLocked() : !sourceLock.canProceedLegacy() ) {
+            error( TDEIO::ERR_ACCESS_DENIED, src.prettyURL() );
+            return;
+        }
         const TQString destPath = dest.path();
-        if ( TQFile::exists( destPath ) ) {
-            if ( overwrite ) {
-                ok = TQFile::remove( destPath );
-                Q_ASSERT( ok ); // ### TODO
-            } else {
-                error( TDEIO::ERR_FILE_ALREADY_EXIST, destPath );
+        KDE_struct_stat destinationStat;
+        const int destinationResult = KDE_lstat( TQFile::encodeName( destPath ), &destinationStat );
+        if ( destinationResult == 0 ) {
+            if ( conditionalRestore ) {
+                // Conditional restore is currently no-clobber: the job only
+                // carries an overwrite boolean, not the destination identity
+                // shown in the conflict dialog.
+                error( S_ISDIR( destinationStat.st_mode ) ? TDEIO::ERR_DIR_ALREADY_EXIST : TDEIO::ERR_FILE_ALREADY_EXIST,
+                       destPath );
                 return;
             }
+            if ( !overwrite || !TQFile::remove( destPath ) ) {
+                error( S_ISDIR( destinationStat.st_mode ) ? TDEIO::ERR_DIR_ALREADY_EXIST : TDEIO::ERR_FILE_ALREADY_EXIST,
+                       destPath );
+                return;
+            }
+        } else if ( errno != ENOENT ) {
+            error( TDEIO::ERR_ACCESS_DENIED, destPath );
+            return;
         }
 
         if ( action == Move ) {
             kdDebug() << "calling moveFromTrash(" << destPath << " " << trashId << " " << fileId << ")" << endl;
-            ok = impl.moveFromTrash( destPath, trashId, fileId, relativePath );
+            ok = impl.moveFromTrash( destPath, trashId, fileId, relativePath,
+                                     overwrite, conditionalRestore,
+                                     conditionalRestore ? static_cast<const TDEIO::SlaveBase*>( this ) : 0 );
         } else { // Copy
             kdDebug() << "calling copyFromTrash(" << destPath << " " << trashId << " " << fileId << ")" << endl;
-            ok = impl.copyFromTrash( destPath, trashId, fileId, relativePath );
+            ok = impl.copyFromTrash( destPath, trashId, fileId, relativePath, overwrite );
         }
         if ( !ok ) {
             error( impl.lastErrorCode(), impl.lastErrorMessage() );
@@ -200,6 +234,16 @@ void TrashProtocol::copyOrMove( const KURL &src, const KURL &dest, bool overwrit
             // for the trash (New/... or Rename from iconview/listview).
             int trashId;
             TQString fileId;
+            trashId = impl.trashDirectoryIdForPath( srcPath );
+            if ( trashId < 0 ) {
+                error( TDEIO::ERR_ACCESS_DENIED, src.prettyURL() );
+                return;
+            }
+            TrashImpl::OperationLock destinationLock( impl, trashId );
+            if ( !destinationLock.canProceedLegacy() ) {
+                error( TDEIO::ERR_ACCESS_DENIED, src.prettyURL() );
+                return;
+            }
             if ( !impl.createInfo( srcPath, trashId, fileId ) ) {
                 error( impl.lastErrorCode(), impl.lastErrorMessage() );
             } else {
@@ -292,7 +336,7 @@ void TrashProtocol::stat(const KURL& url)
         }
 
         TDEIO::UDSEntry entry;
-        TrashedFileInfo info;
+        TrashImpl::TrashedFileInfo info;
         ok = impl.infoForFile( trashId, fileId, info );
         if ( ok )
             ok = createUDSEntry( filePath, fileName, fileURL, entry, info );
@@ -308,6 +352,11 @@ void TrashProtocol::stat(const KURL& url)
 
 void TrashProtocol::del( const KURL &url, bool /*isfile*/ )
 {
+    deleteTrashedObject( url, false, TQString::null );
+}
+
+void TrashProtocol::deleteTrashedObject( const KURL& url, bool conditional, const TQString& expectedIdentity )
+{
     int trashId;
     TQString fileId, relativePath;
 
@@ -317,13 +366,40 @@ void TrashProtocol::del( const KURL &url, bool /*isfile*/ )
         return;
     }
 
-    ok = relativePath.isEmpty();
-    if ( !ok ) {
+    if ( conditional && expectedIdentity.isEmpty() ) {
+        error( TDEIO::ERR_DOES_NOT_EXIST, url.prettyURL() );
+        return;
+    }
+
+    TrashImpl::OperationLock lock( impl, trashId );
+    if ( conditional ? !lock.isLocked() : !lock.canProceedLegacy() ) {
         error( TDEIO::ERR_ACCESS_DENIED, url.prettyURL() );
         return;
     }
 
-    ok = impl.del(trashId, fileId);
+    if ( !conditional && !relativePath.isEmpty() ) {
+        error( TDEIO::ERR_ACCESS_DENIED, url.prettyURL() );
+        return;
+    }
+
+    if ( conditional ) {
+        TrashedFileInfo info;
+        if ( !impl.infoForFile( trashId, fileId, info ) ) {
+            error( impl.lastErrorCode(), impl.lastErrorMessage() );
+            return;
+        }
+        if ( !info.hasStableIdentity || expectedIdentity != info.stableIdentity ||
+             !impl.hasUniqueStableIdentity( trashId, fileId, expectedIdentity ) ) {
+            error( TDEIO::ERR_DOES_NOT_EXIST, url.prettyURL() );
+            return;
+        }
+    }
+
+    if ( !relativePath.isEmpty() ) {
+        error( TDEIO::ERR_ACCESS_DENIED, url.prettyURL() );
+        return;
+    }
+    ok = impl.del( trashId, fileId );
     if ( !ok ) {
         error( impl.lastErrorCode(), impl.lastErrorMessage() );
         return;
@@ -436,6 +512,8 @@ bool TrashProtocol::createUDSEntry( const TQString& physicalPath, const TQString
     addAtom( entry, TDEIO::UDS_ACCESS_TIME, buff.st_atime ); // ## or use it for deletion time?
     addAtom( entry, TDEIO::UDS_EXTRA, 0, info.origPath );
     addAtom( entry, TDEIO::UDS_EXTRA, 0, info.deletionDate.toString( TQt::ISODate ) );
+    if ( info.hasStableIdentity )
+        addAtom( entry, TDEIO::UDS_EXTRA, 0, info.stableIdentity );
     return true;
 }
 
@@ -483,6 +561,20 @@ void TrashProtocol::special( const TQByteArray & data )
         KURL url;
         stream >> url;
         restore( url );
+        break;
+    }
+    case 4:
+    {
+        KURL url;
+        stream >> url;
+        restore( url, true, metaData( "trash:expectedIdentity" ) );
+        break;
+    }
+    case 5:
+    {
+        KURL url;
+        stream >> url;
+        deleteTrashedObject( url, true, metaData( "trash:expectedIdentity" ) );
         break;
     }
     default:

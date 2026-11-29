@@ -25,7 +25,10 @@
 
 #include <tqstring.h>
 #include <tqdatetime.h>
+#include <tqtimer.h>
 #include <assert.h>
+
+namespace TDEIO { class SlaveBase; }
 
 /**
  * Implementation of all low-level operations done by tdeio_trash
@@ -35,11 +38,29 @@ class TrashImpl : public TQObject
 {
     TQ_OBJECT
 public:
+    class OperationLock {
+    public:
+        OperationLock( TrashImpl& impl, int trashId, const OperationLock* inheritedLock = 0 );
+        ~OperationLock();
+        bool isLocked() const { return m_fd >= 0 || m_fd == -2; }
+        /// Legacy jobs retain their previous behavior if this platform/filesystem
+        /// cannot flock directories. Conditional jobs must still require isLocked().
+        bool canProceedLegacy() const { return isLocked() || m_lockUnavailable; }
+        bool protectsTrash( int trashId ) const { return isLocked() && m_trashId == trashId; }
+    private:
+        int m_fd;
+        int m_trashId;
+        bool m_lockUnavailable;
+    };
+
     TrashImpl();
 
     /// Check the "home" trash directory
     /// This MUST be called before doing anything else
     bool init();
+
+    /// Return the trash directory selected for a local source path.
+    int trashDirectoryIdForPath( const TQString& origPath );
 
     /// Create info for a file to be trashed
     /// Returns trashId and fileId
@@ -54,13 +75,17 @@ public:
     bool moveToTrash( const TQString& origPath, int trashId, const TQString& fileId );
 
     /// Moving a file or directory out of the trash. The ids come from createInfo.
-    bool moveFromTrash( const TQString& origPath, int trashId, const TQString& fileId, const TQString& relativePath );
+    bool moveFromTrash( const TQString& origPath, int trashId, const TQString& fileId,
+                        const TQString& relativePath, bool overwrite = false,
+                        bool noReplace = true,
+                        const TDEIO::SlaveBase* cancellationSource = 0 );
 
     /// Copying a file or directory into the trash. The ids come from createInfo.
     bool copyToTrash( const TQString& origPath, int trashId, const TQString& fileId );
 
     /// Copying a file or directory out of the trash. The ids come from createInfo.
-    bool copyFromTrash( const TQString& origPath, int trashId, const TQString& fileId, const TQString& relativePath );
+    bool copyFromTrash( const TQString& origPath, int trashId, const TQString& fileId,
+                        const TQString& relativePath, bool overwrite = false );
 
     /// Create a top-level trashed directory
     //bool mkdir( int trashId, const TQString& fileId, int permissions );
@@ -80,6 +105,8 @@ public:
         TQString physicalPath; // for stat'ing etc.
         TQString origPath; // from info file
         TQDateTime deletionDate; // from info file
+        TQString stableIdentity; // independent generation token from X-TDE-Identity
+        bool hasStableIdentity; // explicit marker written by this implementation
     };
     /// List trashed files
     typedef TQValueList<TrashedFileInfo> TrashedFileInfoList;
@@ -87,6 +114,10 @@ public:
 
     /// Return the info for a given trashed file
     bool infoForFile( int trashId, const TQString& fileId, TrashedFileInfo& info );
+
+    /// Confirm under the caller's OperationLock that an identity occurs once
+    /// in this metadata record and is bound to the URL's physical fileId.
+    bool hasUniqueStableIdentity( int trashId, const TQString& fileId, const TQString& identity );
 
     /// Return the physicalPath for a given trashed file - helper method which
     /// encapsulates the call to infoForFile. Don't use if you need more info from TrashedFileInfo.
@@ -115,10 +146,15 @@ public:
 
 private:
     /// Helper method. Moves a file or directory using the appropriate method.
-    bool move( const TQString& src, const TQString& dest );
-    bool copy( const TQString& src, const TQString& dest );
-    /// Helper method. Tries to call ::rename(src,dest) and does error handling.
-    bool directRename( const TQString& src, const TQString& dest );
+    bool move( const TQString& src, const TQString& dest, bool noReplace = false,
+               const TDEIO::SlaveBase* cancellationSource = 0 );
+    bool copy( const TQString& src, const TQString& dest, bool overwrite = false );
+    bool copy( const TQString& src, const TQString& dest, bool overwrite,
+               const TDEIO::SlaveBase* cancellationSource );
+    bool copyOrMoveViaStage( const TQString& src, const TQString& dest, bool moveSource,
+                             const TDEIO::SlaveBase* cancellationSource = 0 );
+    /// Helper method. Uses an atomic no-replace rename when requested.
+    bool directRename( const TQString& src, const TQString& dest, bool noReplace, int& systemError );
 
     void fileAdded();
     void fileRemoved();
@@ -130,6 +166,7 @@ private:
     void error( int e, const TQString& s );
 
     bool readInfoFile( const TQString& infoPath, TrashedFileInfo& info, int trashId );
+    TrashedFileInfoList list( const TrashDirMap& trashDirectories );
 
     TQString infoPath( int trashId, const TQString& fileId ) const;
     TQString filesPath( int trashId, const TQString& fileId ) const;
@@ -152,6 +189,7 @@ private:
 
 private slots:
     void jobFinished(TDEIO::Job *job);
+    void checkCopyCancellation();
 
 private:
     /// Last error code stored in class to simplify API.
@@ -173,6 +211,9 @@ private:
     int m_mibEnum;
 
     TDESimpleConfig m_config;
+    TDEIO::CopyJob* m_activeCopyJob;
+    const TDEIO::SlaveBase* m_copyCancellationSource;
+    TQTimer m_copyCancellationTimer;
 
     // We don't cache any data related to the trashed files.
     // Another tdeioslave could change that behind our feet.

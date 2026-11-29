@@ -35,6 +35,7 @@
 #include <tdemessagebox.h>
 #include <tdefileitem.h>
 #include <tdeio/chmodjob.h>
+#include <tdeio/slavebase.h>
 
 #include <tqapplication.h>
 #include <tqeventloop.h>
@@ -44,11 +45,377 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/param.h>
+#include <sys/file.h>
+#include <sys/syscall.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <dirent.h>
+#include <signal.h>
 #include <stdlib.h>
 #include <errno.h>
+#include <string.h>
+#include <vector>
+#include <algorithm>
+#if defined(__linux__)
+#include <linux/fs.h>
+extern "C" int renameat2( int, const char*, int, const char*, unsigned int ) __attribute__((weak));
+#endif
+
+namespace {
+
+class ScopedSignalMask
+{
+public:
+    ScopedSignalMask( int signalNumber ) : m_active( false )
+    {
+        sigset_t signalSet;
+        sigemptyset( &signalSet );
+        sigaddset( &signalSet, signalNumber );
+        m_active = ::sigprocmask( SIG_BLOCK, &signalSet, &m_previous ) == 0;
+    }
+
+    ~ScopedSignalMask()
+    {
+        if ( m_active )
+            (void)::sigprocmask( SIG_SETMASK, &m_previous, 0 );
+    }
+
+    bool isActive() const { return m_active; }
+
+private:
+    sigset_t m_previous;
+    bool m_active;
+};
+
+static bool createRandomToken( const TQString& prefix, TQString& token )
+{
+    static const char hex[] = "0123456789abcdef";
+    unsigned char randomBytes[16];
+    int fd = ::open( "/dev/urandom", O_RDONLY );
+    if ( fd < 0 )
+        return false;
+
+    size_t offset = 0;
+    while ( offset < sizeof( randomBytes ) ) {
+        const ssize_t count = ::read( fd, randomBytes + offset, sizeof( randomBytes ) - offset );
+        if ( count < 0 && errno == EINTR )
+            continue;
+        if ( count <= 0 ) {
+            ::close( fd );
+            return false;
+        }
+        offset += count;
+    }
+    ::close( fd );
+
+    TQString suffix;
+    for ( unsigned int i = 0; i < sizeof( randomBytes ); ++i ) {
+        suffix += hex[randomBytes[i] >> 4];
+        suffix += hex[randomBytes[i] & 0x0f];
+    }
+    token = prefix + suffix;
+    return true;
+}
+
+static bool createTrashFileId( TQString& fileId )
+{
+    // Staging names are private temporary locators, not persisted Trash names.
+    return createRandomToken( "tde-", fileId );
+}
+
+static bool quarantineCanceledStage( int parentFd, const TQCString& stageName,
+                                    TQCString& quarantineName )
+{
+#if defined(__linux__) && defined(RENAME_NOREPLACE)
+    // A nested CopyJob result can precede termination of its file-slave
+    // worker. Move the private stage out of the path it was writing instead
+    // of recursively deleting files that may still have open writers.
+    for ( int attempt = 0; attempt < 16; ++attempt ) {
+        TQString token;
+        if ( !createTrashFileId( token ) )
+            return false;
+        const TQCString quarantine = TQFile::encodeName( "." + token + ".restore-canceled" );
+        if ( !::renameat2 ) {
+            errno = ENOTSUP;
+            return false;
+        }
+        if ( ::renameat2( parentFd, stageName, parentFd, quarantine, RENAME_NOREPLACE ) == 0 ) {
+            quarantineName = quarantine;
+            return true;
+        }
+        if ( errno != EEXIST )
+            return false;
+    }
+    return false;
+#else
+    (void)parentFd;
+    (void)stageName;
+    errno = ENOTSUP;
+    return false;
+#endif
+}
+
+static bool validStableIdentity( const TQString& identity )
+{
+    if ( identity.length() < 41 || !identity.startsWith( "tdeid-" ) || identity[38] != '-' )
+        return false;
+    for ( unsigned int i = 6; i < 38; ++i ) {
+        const TQChar c = identity[i];
+        if ( !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')) )
+            return false;
+    }
+    if ( (identity.length() - 39) % 2 != 0 )
+        return false;
+    for ( unsigned int i = 39; i < identity.length(); ++i ) {
+        const TQChar c = identity[i];
+        if ( !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')) )
+            return false;
+    }
+    return true;
+}
+
+static TQString stableIdentityForFileId( const TQString& identity, const TQString& fileId )
+{
+    static const char hex[] = "0123456789abcdef";
+    const TQCString encoded = TQFile::encodeName( fileId );
+    TQString result = identity + '-';
+    for ( unsigned int i = 0; i < encoded.length(); ++i ) {
+        const unsigned char byte = static_cast<unsigned char>( encoded[i] );
+        result += hex[byte >> 4];
+        result += hex[byte & 0x0f];
+    }
+    return result;
+}
+
+static bool stableIdentityMatchesFileId( const TQString& identity, const TQString& fileId )
+{
+    if ( !validStableIdentity( identity ) )
+        return false;
+    const TQString randomPart = identity.left( 38 );
+    return stableIdentityForFileId( randomPart, fileId ) == identity;
+}
+
+static bool readStableIdentityField( const TQString& path, TQString& identity, unsigned int& occurrences )
+{
+    identity = TQString::null;
+    occurrences = 0;
+    const TQCString encodedPath = TQFile::encodeName( path );
+#if defined(O_NOFOLLOW)
+    const int fd = ::open( encodedPath, O_RDONLY | O_NOFOLLOW );
+#else
+    return false;
+#endif
+    if ( fd < 0 )
+        return false;
+    struct stat st;
+    if ( ::fstat( fd, &st ) != 0 || !S_ISREG( st.st_mode ) || st.st_uid != getuid() || (st.st_mode & 0022) ) {
+        ::close( fd );
+        return false;
+    }
+    FILE* file = ::fdopen( fd, "r" );
+    if ( !file ) {
+        ::close( fd );
+        return false;
+    }
+    // A filesystem component may be up to NAME_MAX bytes; the identity stores
+    // its hex encoding after the random generation token.
+    char line[1024];
+    while ( ::fgets( line, sizeof( line ), file ) ) {
+        static const char key[] = "X-TDE-Identity=";
+        if ( strncmp( line, key, sizeof( key ) - 1 ) != 0 )
+            continue;
+        ++occurrences;
+        char* value = line + sizeof( key ) - 1;
+        value[strcspn( value, "\r\n" )] = '\0';
+        identity = TQString::fromLatin1( value );
+    }
+    const bool readOK = !::ferror( file );
+    ::fclose( file );
+    return readOK;
+}
+
+static int renameNoReplace( int oldDirFd, const char* oldName, int newDirFd, const char* newName )
+{
+#if defined(__linux__) && defined(RENAME_NOREPLACE)
+    if ( ::renameat2 )
+        return ::renameat2( oldDirFd, oldName, newDirFd, newName, RENAME_NOREPLACE );
+    errno = ENOTSUP;
+    return -1;
+#else
+    errno = ENOTSUP;
+    return -1;
+#endif
+}
+
+static int openRenameDirectoryFlags()
+{
+#if defined(O_PATH)
+    return O_PATH | O_DIRECTORY;
+#else
+    return O_RDONLY | O_DIRECTORY;
+#endif
+}
+
+static bool removeTreeAt( int parentFd, const char* name )
+{
+    struct stat entryStat;
+    if ( ::fstatat( parentFd, name, &entryStat, AT_SYMLINK_NOFOLLOW ) != 0 )
+        return errno == ENOENT;
+
+    if ( !S_ISDIR( entryStat.st_mode ) )
+        return ::unlinkat( parentFd, name, 0 ) == 0;
+
+    const int childFd = ::openat( parentFd, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW );
+    if ( childFd < 0 )
+        return false;
+    if ( ::fchmod( childFd, entryStat.st_mode | S_IRWXU ) != 0 ) {
+        ::close( childFd );
+        return false;
+    }
+    const int scanFd = ::dup( childFd );
+    DIR* directory = scanFd >= 0 ? ::fdopendir( scanFd ) : 0;
+    if ( !directory ) {
+        if ( scanFd >= 0 ) ::close( scanFd );
+        ::close( childFd );
+        return false;
+    }
+
+    bool ok = true;
+    struct dirent* item;
+    while ( (item = ::readdir( directory )) != 0 ) {
+        if ( strcmp( item->d_name, "." ) == 0 || strcmp( item->d_name, ".." ) == 0 )
+            continue;
+        if ( !removeTreeAt( childFd, item->d_name ) ) {
+            ok = false;
+            break;
+        }
+    }
+    ::closedir( directory );
+    ::close( childFd );
+    if ( !ok )
+        return false;
+    return ::unlinkat( parentFd, name, AT_REMOVEDIR ) == 0;
+}
+
+struct TrashLockTarget {
+    int trashId;
+    TQString path;
+    int fd;
+    dev_t device;
+    ino_t inode;
+    bool lockUnavailable;
+};
+
+static bool directoryLockUnsupported( int errorNumber )
+{
+    // ENOSYS and the explicit operation/filesystem-not-supported errors are
+    // evidence that this locking primitive is unavailable. EINVAL, EBADF and
+    // ENOLCK can instead indicate a programming or transient resource error;
+    // callers must fail rather than silently drop interprocess protection.
+    return errorNumber == ENOSYS || errorNumber == ENOTSUP || errorNumber == EOPNOTSUPP;
+}
+
+static bool trashLockTargetLess( const TrashLockTarget& left, const TrashLockTarget& right )
+{
+    if ( left.device != right.device ) return left.device < right.device;
+    if ( left.inode != right.inode ) return left.inode < right.inode;
+    return left.path < right.path;
+}
+
+static TQString parentPath( const TQString& path )
+{
+    const int slash = path.findRev( '/' );
+    if ( slash < 0 ) return TQString( "." );
+    if ( slash == 0 ) return TQString( "/" );
+    return path.left( slash );
+}
+
+static TQString baseName( const TQString& path )
+{
+    return path.section( '/', -1, -1, TQString::SectionSkipEmpty );
+}
+
+static bool safeRelativePath( const TQString& path )
+{
+    if ( path.isEmpty() || path[0] == '/' || path[path.length() - 1] == '/' )
+        return false;
+    int start = 0;
+    while ( start < (int)path.length() ) {
+        const int slash = path.find( '/', start );
+        const int end = slash < 0 ? path.length() : slash;
+        const TQString component = path.mid( start, end - start );
+        if ( component.isEmpty() || component == "." || component == ".." || component.contains( '\0' ) )
+            return false;
+        start = end + 1;
+    }
+    return true;
+}
+
+}
+
+TrashImpl::OperationLock::OperationLock( TrashImpl& impl, int trashId, const OperationLock* inheritedLock )
+    : m_fd( -1 ), m_trashId( trashId ), m_lockUnavailable( false )
+{
+    if ( inheritedLock ) {
+        if ( inheritedLock->protectsTrash( trashId ) )
+            m_fd = -2;
+        else if ( inheritedLock->canProceedLegacy() )
+            m_lockUnavailable = true;
+        return;
+    }
+    if ( !impl.init() )
+        return;
+    const TQString infoDirectory = impl.trashDirectoryPath( trashId ) + "/info";
+#if defined(O_DIRECTORY) && defined(O_NOFOLLOW)
+    const TQCString encodedDirectory = TQFile::encodeName( infoDirectory );
+    m_fd = ::open( encodedDirectory, O_RDONLY | O_DIRECTORY | O_NOFOLLOW );
+#else
+    // Conditional jobs still fail closed; legacy jobs may preserve their
+    // historical behavior without cross-process locking on this platform.
+    m_lockUnavailable = true;
+    return;
+#endif
+    if ( m_fd < 0 ) {
+        m_lockUnavailable = directoryLockUnsupported( errno );
+        return;
+    }
+
+    struct stat openedDirectory;
+    struct stat namedDirectory;
+    const TQCString encodedDirectoryAgain = TQFile::encodeName( infoDirectory );
+    if ( ::fstat( m_fd, &openedDirectory ) != 0 ||
+         ::lstat( encodedDirectoryAgain, &namedDirectory ) != 0 ||
+         !S_ISDIR( openedDirectory.st_mode ) || !S_ISDIR( namedDirectory.st_mode ) ||
+         openedDirectory.st_uid != getuid() || namedDirectory.st_uid != getuid() ||
+         (openedDirectory.st_mode & 0022) || (namedDirectory.st_mode & 0022) ||
+         openedDirectory.st_dev != namedDirectory.st_dev || openedDirectory.st_ino != namedDirectory.st_ino ) {
+        ::close( m_fd );
+        m_fd = -1;
+        return;
+    }
+
+    int lockResult;
+    do {
+        lockResult = ::flock( m_fd, LOCK_EX );
+    } while ( lockResult != 0 && errno == EINTR );
+    if ( lockResult != 0 || ::lstat( encodedDirectoryAgain, &namedDirectory ) != 0 ||
+         namedDirectory.st_dev != openedDirectory.st_dev || namedDirectory.st_ino != openedDirectory.st_ino ) {
+        const int lockError = errno;
+        m_lockUnavailable = lockResult != 0 && directoryLockUnsupported( lockError );
+        if ( lockResult == 0 )
+            (void)::flock( m_fd, LOCK_UN );
+        ::close( m_fd );
+        m_fd = -1;
+    }
+}
+
+TrashImpl::OperationLock::~OperationLock()
+{
+    if ( m_fd >= 0 ) {
+        ::flock( m_fd, LOCK_UN );
+        ::close( m_fd );
+    }
+}
 
 TrashImpl::TrashImpl() :
     TQObject(),
@@ -60,8 +427,12 @@ TrashImpl::TrashImpl() :
     m_mibEnum( TDEGlobal::locale()->fileEncodingMib() ),
     // not using tdeio_trashrc since TDEIO uses that one already for tdeio_trash
     // so better have a separate one, for faster parsing by e.g. kmimetype.cpp
-    m_config( "trashrc" )
+    m_config( "trashrc" ),
+    m_activeCopyJob( 0 ),
+    m_copyCancellationSource( 0 )
 {
+    connect( &m_copyCancellationTimer, TQ_SIGNAL(timeout()),
+             this, TQ_SLOT(checkCopyCancellation()) );
     KDE_struct_stat buff;
     if ( KDE_lstat( TQFile::encodeName( TQDir::homeDirPath() ), &buff ) == 0 ) {
         m_homeDevice = buff.st_dev;
@@ -159,6 +530,11 @@ bool TrashImpl::init()
     return true;
 }
 
+int TrashImpl::trashDirectoryIdForPath( const TQString& origPath )
+{
+    return findTrashDirectory( origPath );
+}
+
 void TrashImpl::migrateOldTrash()
 {
     kdDebug() << k_funcinfo << endl;
@@ -173,6 +549,16 @@ void TrashImpl::migrateOldTrash()
         srcPath.prepend( oldTrashDir ); // make absolute
         int trashId;
         TQString fileId;
+        trashId = trashDirectoryIdForPath( srcPath );
+        if ( trashId < 0 ) {
+            allOK = false;
+            continue;
+        }
+        OperationLock lock( *this, trashId );
+        if ( !lock.canProceedLegacy() ) {
+            allOK = false;
+            continue;
+        }
         if ( !createInfo( srcPath, trashId, fileId ) ) {
             kdWarning() << "Trash migration: failed to create info for " << srcPath << endl;
             allOK = false;
@@ -216,38 +602,73 @@ bool TrashImpl::createInfo( const TQString& origPath, int& trashId, TQString& fi
     }
     kdDebug() << k_funcinfo << "trashing to " << trashId << endl;
 
-    // Grab original filename
-    KURL url;
-    url.setPath( origPath );
-    const TQString origFileName = url.fileName();
-
-    // Make destination file in info/
-    url.setPath( infoPath( trashId, origFileName ) ); // we first try with origFileName
+    // Keep the conventional physical name for FreeDesktop interoperability.
+    // X-TDE-Identity is the independent generation token checked by conditional
+    // jobs; a reused locator therefore cannot authorize an operation on a new
+    // object. The per-trash lock serializes name selection among TDE clients.
+    KURL originalURL;
+    originalURL.setPath( origPath );
+    const TQString originalName = originalURL.fileName();
+    KURL infoURL;
+    infoURL.setPath( infoPath( trashId, originalName ) );
     KURL baseDirectory;
-    baseDirectory.setPath( url.directory() );
-    // Here we need to use O_EXCL to avoid race conditions with other tdeioslave processes
-    int fd = 0;
+    baseDirectory.setPath( infoURL.directory() );
+    int fd = -1;
+    TQString infoFilePath;
+    TQString stableIdentity;
+    unsigned int attempts = 0;
     do {
-        kdDebug() << k_funcinfo << "trying to create " << url.path()  << endl;
-        fd = ::open( TQFile::encodeName( url.path() ), O_WRONLY | O_CREAT | O_EXCL, 0600 );
-        if ( fd < 0 ) {
-            if ( errno == EEXIST ) {
-                url.setFileName( TDEIO::RenameDlg::suggestName( baseDirectory, url.fileName() ) );
-                // and try again on the next iteration
-            } else {
-                error( TDEIO::ERR_COULD_NOT_WRITE, url.path() );
+        ++attempts;
+        infoFilePath = infoURL.path();
+        kdDebug() << k_funcinfo << "trying to create " << infoFilePath << endl;
+        fd = ::open( TQFile::encodeName( infoFilePath ), O_WRONLY | O_CREAT | O_EXCL, 0600 );
+        if ( fd < 0 && errno == EEXIST ) {
+            infoURL.setFileName( TDEIO::RenameDlg::suggestName( baseDirectory, infoURL.fileName() ) );
+        } else if ( fd < 0 ) {
+            error( TDEIO::ERR_COULD_NOT_WRITE, infoFilePath );
+            return false;
+        }
+        if ( fd >= 0 ) {
+            fileId = infoURL.fileName();
+            fileId.truncate( fileId.length() - 10 );
+            KDE_struct_stat existingPayload;
+            if ( KDE_lstat( TQFile::encodeName( filesPath( trashId, fileId ) ), &existingPayload ) == 0 ) {
+                ::close( fd );
+                TQFile::remove( infoFilePath );
+                fd = -1;
+                infoURL.setFileName( TDEIO::RenameDlg::suggestName( baseDirectory, infoURL.fileName() ) );
+            } else if ( errno != ENOENT ) {
+                ::close( fd );
+                TQFile::remove( infoFilePath );
+                error( TDEIO::ERR_ACCESS_DENIED, filesPath( trashId, fileId ) );
                 return false;
             }
         }
-    } while ( fd < 0 );
-    const TQString infoPath = url.path();
-    fileId = url.fileName();
-    Q_ASSERT( fileId.endsWith( ".trashinfo" ) );
-    fileId.truncate( fileId.length() - 10 ); // remove .trashinfo from fileId
+    } while ( fd < 0 && attempts < 16 );
+    if ( fd < 0 ) {
+        error( TDEIO::ERR_COULD_NOT_WRITE, infoPath( trashId, "" ) );
+        return false;
+    }
+
+    TQString generationToken;
+    if ( !createRandomToken( "tdeid-", generationToken ) ) {
+        ::close( fd );
+        TQFile::remove( infoFilePath );
+        error( TDEIO::ERR_COULD_NOT_WRITE, infoFilePath );
+        return false;
+    }
+    // The conventional fileId is an active-generation discriminator, not the
+    // identity itself. Binding it into the random token gives active entries
+    // deterministic uniqueness without scanning every .trashinfo on every
+    // insertion. The random component prevents a reused fileId from reusing
+    // its former generation identity.
+    stableIdentity = stableIdentityForFileId( generationToken, fileId );
 
     FILE* file = ::fdopen( fd, "w" );
-    if ( !file ) { // can't see how this would happen
-        error( TDEIO::ERR_COULD_NOT_WRITE, infoPath );
+    if ( !file ) {
+        ::close( fd );
+        TQFile::remove( infoFilePath );
+        error( TDEIO::ERR_COULD_NOT_WRITE, infoFilePath );
         return false;
     }
 
@@ -265,17 +686,31 @@ bool TrashImpl::createInfo( const TQString& origPath, int& trashId, TQString& fi
     info += "DeletionDate=";
     info += TQDateTime::currentDateTime().toString( TQt::ISODate ).latin1();
     info += "\n";
+    info += "X-TDE-Identity=";
+    info += stableIdentity.latin1();
+    info += "\n";
     size_t sz = info.size() - 1; // avoid trailing 0 from QCString
 
     size_t written = ::fwrite(info.data(), 1, sz, file);
     if ( written != sz ) {
         ::fclose( file );
-        TQFile::remove( infoPath );
-        error( TDEIO::ERR_DISK_FULL, infoPath );
+        TQFile::remove( infoFilePath );
+        error( TDEIO::ERR_DISK_FULL, infoFilePath );
         return false;
     }
 
-    ::fclose( file );
+    bool closeError = false;
+    if ( ::fflush( file ) != 0 )
+        closeError = true;
+    if ( ::fsync( fileno( file ) ) != 0 )
+        closeError = true;
+    if ( ::fclose( file ) != 0 )
+        closeError = true;
+    if ( closeError ) {
+        TQFile::remove( infoFilePath );
+        error( TDEIO::ERR_COULD_NOT_WRITE, infoFilePath );
+        return false;
+    }
 
     kdDebug() << k_funcinfo << "info file created in trashId=" << trashId << " : " << fileId << endl;
     return true;
@@ -340,21 +775,115 @@ bool TrashImpl::moveToTrash( const TQString& origPath, int trashId, const TQStri
     return true;
 }
 
-bool TrashImpl::moveFromTrash( const TQString& dest, int trashId, const TQString& fileId, const TQString& relativePath )
+bool TrashImpl::moveFromTrash( const TQString& dest, int trashId, const TQString& fileId,
+                              const TQString& relativePath, bool overwrite, bool noReplace,
+                              const TDEIO::SlaveBase* cancellationSource )
 {
+    // Conditional restores of descendants must stay rooted at the selected
+    // stored directory. Do not let path concatenation follow an intermediate
+    // symlink out of that directory. The final component is intentionally not
+    // opened: renameat() moves a final symlink itself, as required.
+    if ( noReplace && !overwrite && !relativePath.isEmpty() ) {
+#if !defined(O_DIRECTORY) || !defined(O_NOFOLLOW) || !defined(AT_SYMLINK_NOFOLLOW)
+        error( TDEIO::ERR_UNSUPPORTED_ACTION, relativePath );
+        return false;
+#else
+        if ( !safeRelativePath( relativePath ) ) {
+            error( TDEIO::ERR_ACCESS_DENIED, relativePath );
+            return false;
+        }
+
+        const TQCString rootPath = TQFile::encodeName( filesPath( trashId, fileId ) );
+        int sourceFd = ::open( rootPath, openRenameDirectoryFlags() | O_NOFOLLOW );
+        if ( sourceFd < 0 ) {
+            error( errno == EACCES ? TDEIO::ERR_ACCESS_DENIED : TDEIO::ERR_DOES_NOT_EXIST,
+                   filesPath( trashId, fileId ) );
+            return false;
+        }
+        std::vector<int> openedDirectories;
+        openedDirectories.push_back( sourceFd );
+
+        int componentStart = 0;
+        int systemError = 0;
+        TQCString leafName;
+        while ( true ) {
+            const int slash = relativePath.find( '/', componentStart );
+            const int end = slash < 0 ? relativePath.length() : slash;
+            const TQString component = relativePath.mid( componentStart, end - componentStart );
+            const TQCString componentName = TQFile::encodeName( component );
+            if ( slash < 0 ) {
+                struct stat leafStat;
+                if ( ::fstatat( sourceFd, componentName, &leafStat, AT_SYMLINK_NOFOLLOW ) != 0 )
+                    systemError = errno;
+                else
+                    leafName = componentName;
+                break;
+            }
+
+            const int childFd = ::openat( sourceFd, componentName,
+                                          openRenameDirectoryFlags() | O_NOFOLLOW );
+            if ( childFd < 0 ) {
+                systemError = errno;
+                break;
+            }
+            sourceFd = childFd;
+            openedDirectories.push_back( childFd );
+            componentStart = end + 1;
+        }
+
+        const TQCString destParentName = TQFile::encodeName( parentPath( dest ) );
+        const TQCString destLeafName = TQFile::encodeName( baseName( dest ) );
+        int destFd = -1;
+        if ( !systemError ) {
+            destFd = ::open( destParentName, openRenameDirectoryFlags() );
+            if ( destFd < 0 )
+                systemError = errno;
+        }
+        if ( !systemError && renameNoReplace( sourceFd, leafName, destFd, destLeafName ) != 0 )
+            systemError = errno;
+
+        if ( destFd >= 0 )
+            ::close( destFd );
+        for ( std::vector<int>::reverse_iterator it = openedDirectories.rbegin();
+              it != openedDirectories.rend(); ++it )
+            ::close( *it );
+
+        if ( systemError == 0 )
+            return true;
+        if ( systemError == EXDEV ) {
+            // The generic CopyJob accepts a pathname and would resolve the
+            // descendant again, outside the pinned directory descriptors.
+            // Fail closed until staging can copy from these descriptors.
+            error( TDEIO::ERR_UNSUPPORTED_ACTION,
+                   TQString::fromLatin1( "safe cross-filesystem descendant restore is unavailable" ) );
+        } else if ( systemError == EACCES || systemError == EPERM ) {
+            error( TDEIO::ERR_ACCESS_DENIED, dest );
+        } else if ( systemError == ENOENT ) {
+            error( TDEIO::ERR_DOES_NOT_EXIST, relativePath );
+        } else if ( systemError == EEXIST ) {
+            error( TDEIO::ERR_FILE_ALREADY_EXIST, dest );
+        } else {
+            error( TDEIO::ERR_CANNOT_RENAME, relativePath );
+        }
+        return false;
+#endif
+    }
+
     TQString src = filesPath( trashId, fileId );
     if ( !relativePath.isEmpty() ) {
         src += '/';
         src += relativePath;
     }
-    if ( !move( src, dest ) )
+    if ( !move( src, dest, noReplace && !overwrite, cancellationSource ) )
         return false;
     return true;
 }
 
-bool TrashImpl::move( const TQString& src, const TQString& dest )
+bool TrashImpl::move( const TQString& src, const TQString& dest, bool noReplace,
+                      const TDEIO::SlaveBase* cancellationSource )
 {
-    if ( directRename( src, dest ) ) {
+    int systemError = 0;
+    if ( directRename( src, dest, noReplace, systemError ) ) {
         // This notification is done by TDEIO::moveAs when using the code below
         // But if we do a direct rename we need to do the notification ourselves
         KDirNotify_stub allDirNotify( "*", "KDirNotify*" );
@@ -363,8 +892,15 @@ bool TrashImpl::move( const TQString& src, const TQString& dest )
         allDirNotify.FilesAdded( urlDest );
         return true;
     }
-    if ( m_lastErrorCode != TDEIO::ERR_UNSUPPORTED_ACTION )
+    if ( systemError == EXDEV ) {
+        if ( noReplace )
+            return copyOrMoveViaStage( src, dest, true, cancellationSource );
+        // Preserve the established legacy move/copy behavior across
+        // filesystems. The conditional path above has stricter publication
+        // guarantees and never falls back to this unconditional job.
+    } else {
         return false;
+    }
 
     KURL urlSrc, urlDest;
     urlSrc.setPath( src );
@@ -384,6 +920,10 @@ bool TrashImpl::move( const TQString& src, const TQString& dest )
 void TrashImpl::jobFinished(TDEIO::Job* job)
 {
     kdDebug() << k_funcinfo << " error=" << job->error() << endl;
+    if ( m_activeCopyJob == job ) {
+        m_activeCopyJob = 0;
+        m_copyCancellationTimer.stop();
+    }
     error( job->error(), job->errorText() );
     tqApp->eventLoop()->exitLoop();
 }
@@ -401,17 +941,24 @@ bool TrashImpl::copyToTrash( const TQString& origPath, int trashId, const TQStri
     return true;
 }
 
-bool TrashImpl::copyFromTrash( const TQString& dest, int trashId, const TQString& fileId, const TQString& relativePath )
+bool TrashImpl::copyFromTrash( const TQString& dest, int trashId, const TQString& fileId,
+                               const TQString& relativePath, bool overwrite )
 {
     TQString src = filesPath( trashId, fileId );
     if ( !relativePath.isEmpty() ) {
         src += '/';
         src += relativePath;
     }
-    return copy( src, dest );
+    return copy( src, dest, overwrite );
 }
 
-bool TrashImpl::copy( const TQString& src, const TQString& dest )
+bool TrashImpl::copy( const TQString& src, const TQString& dest, bool overwrite )
+{
+    return copy( src, dest, overwrite, 0 );
+}
+
+bool TrashImpl::copy( const TQString& src, const TQString& dest, bool overwrite,
+                      const TDEIO::SlaveBase* cancellationSource )
 {
     // tdeio_file's copy() method is quite complex (in order to be fast), let's just call it...
     m_lastErrorCode = 0;
@@ -420,28 +967,99 @@ bool TrashImpl::copy( const TQString& src, const TQString& dest )
     KURL urlDest;
     urlDest.setPath( dest );
     kdDebug() << k_funcinfo << "copying " << src << " to " << dest << endl;
-    TDEIO::CopyJob* job = TDEIO::copyAs( urlSrc, urlDest, false );
+    TDEIO::CopyJob* job = TDEIO::copyAs( urlSrc, urlDest, overwrite );
 #ifdef TDEIO_COPYJOB_HAS_SETINTERACTIVE
     job->setInteractive( false );
 #endif
     connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
              this, TQ_SLOT( jobFinished( TDEIO::Job* ) ) );
+    m_activeCopyJob = job;
+    m_copyCancellationSource = cancellationSource;
+    if ( cancellationSource )
+        m_copyCancellationTimer.start( 20 );
     tqApp->eventLoop()->enterLoop();
+    m_copyCancellationTimer.stop();
+    m_activeCopyJob = 0;
+    m_copyCancellationSource = 0;
 
     return m_lastErrorCode == 0;
 }
 
-bool TrashImpl::directRename( const TQString& src, const TQString& dest )
+void TrashImpl::checkCopyCancellation()
+{
+    if ( !m_activeCopyJob || !m_copyCancellationSource ||
+         !m_copyCancellationSource->wasKilled() )
+        return;
+
+    m_copyCancellationTimer.stop();
+    TDEIO::CopyJob* job = m_activeCopyJob;
+    m_activeCopyJob = 0;
+    job->kill( false );
+}
+
+bool TrashImpl::directRename( const TQString& src, const TQString& dest, bool noReplace, int& systemError )
 {
     kdDebug() << k_funcinfo << src << " -> " << dest << endl;
-    if ( ::rename( TQFile::encodeName( src ), TQFile::encodeName( dest ) ) != 0 ) {
-        if (errno == EXDEV) {
+    systemError = 0;
+    if ( !noReplace ) {
+        // Keep the historical rename() permission semantics for legacy jobs:
+        // opening parent directories read-only would incorrectly require the
+        // caller to have directory read permission as well as write/search.
+        if ( ::rename( TQFile::encodeName( src ), TQFile::encodeName( dest ) ) == 0 )
+            return true;
+        systemError = errno;
+        if ( systemError == EXDEV ) {
+            error( TDEIO::ERR_UNSUPPORTED_ACTION, TQString::fromLatin1("rename") );
+            return false;
+        }
+        if ( systemError == EACCES || systemError == EPERM )
+            error( TDEIO::ERR_ACCESS_DENIED, dest );
+        else if ( systemError == ENOENT )
+            error( TDEIO::ERR_DOES_NOT_EXIST, src );
+        else
+            error( TDEIO::ERR_CANNOT_RENAME, src );
+        return false;
+    }
+    const TQCString srcParentEnc = TQFile::encodeName( parentPath( src ) );
+    const TQCString destParentEnc = TQFile::encodeName( parentPath( dest ) );
+    const TQCString srcNameEnc = TQFile::encodeName( baseName( src ) );
+    const TQCString destNameEnc = TQFile::encodeName( baseName( dest ) );
+    const int srcDirFd = ::open( srcParentEnc, openRenameDirectoryFlags() );
+    if ( srcDirFd < 0 ) {
+        systemError = errno;
+    } else {
+        const int destDirFd = ::open( destParentEnc, openRenameDirectoryFlags() );
+        if ( destDirFd < 0 ) {
+            systemError = errno;
+            ::close( srcDirFd );
+        } else {
+            const int result = noReplace
+                ? renameNoReplace( srcDirFd, srcNameEnc, destDirFd, destNameEnc )
+                : ::renameat( srcDirFd, srcNameEnc, destDirFd, destNameEnc );
+            if ( result != 0 )
+                systemError = errno;
+            ::close( destDirFd );
+            ::close( srcDirFd );
+        }
+    }
+    if ( systemError != 0 ) {
+        if (systemError == EXDEV) {
             error( TDEIO::ERR_UNSUPPORTED_ACTION, TQString::fromLatin1("rename") );
         } else {
-            if (( errno == EACCES ) || (errno == EPERM)) {
+            if (systemError == EEXIST) {
+                struct stat destStat;
+                if ( ::lstat( TQFile::encodeName( dest ), &destStat ) == 0 && S_ISDIR( destStat.st_mode ) )
+                    error( TDEIO::ERR_DIR_ALREADY_EXIST, dest );
+                else
+                    error( TDEIO::ERR_FILE_ALREADY_EXIST, dest );
+            } else if (( systemError == EACCES ) || (systemError == EPERM)) {
                 error( TDEIO::ERR_ACCESS_DENIED, dest );
-            } else if (errno == EROFS) { // The file is on a read-only filesystem
+            } else if (systemError == EROFS) { // The file is on a read-only filesystem
                 error( TDEIO::ERR_CANNOT_DELETE, src );
+            } else if (systemError == ENOENT) {
+                error( TDEIO::ERR_DOES_NOT_EXIST, src );
+            } else if (systemError == ENOSYS || systemError == EINVAL || systemError == ENOTSUP) {
+                error( TDEIO::ERR_UNSUPPORTED_ACTION, TQString::fromLatin1("atomic no-replace rename is unavailable") );
             } else {
                 error( TDEIO::ERR_CANNOT_RENAME, src );
             }
@@ -449,6 +1067,181 @@ bool TrashImpl::directRename( const TQString& src, const TQString& dest )
         return false;
     }
     return true;
+}
+
+bool TrashImpl::copyOrMoveViaStage( const TQString& src, const TQString& dest, bool moveSource,
+                                    const TDEIO::SlaveBase* cancellationSource )
+{
+#if !defined(O_DIRECTORY) || !defined(O_NOFOLLOW)
+    error( TDEIO::ERR_UNSUPPORTED_ACTION, TQString::fromLatin1("safe staging is unavailable on this platform") );
+    return false;
+#else
+    const TQString destParent = parentPath( dest );
+    const TQString destName = baseName( dest );
+    if ( destName.isEmpty() || destName == "." || destName == ".." ) {
+        error( TDEIO::ERR_CANNOT_RENAME, dest );
+        return false;
+    }
+    const TQCString destParentEnc = TQFile::encodeName( destParent );
+    const TQCString destNameEnc = TQFile::encodeName( destName );
+    const int destDirFd = ::open( destParentEnc, openRenameDirectoryFlags() );
+    if ( destDirFd < 0 ) {
+        error( TDEIO::ERR_ACCESS_DENIED, destParent );
+        return false;
+    }
+    struct stat originalParentStat;
+    if ( ::fstat( destDirFd, &originalParentStat ) != 0 ) {
+        ::close( destDirFd );
+        error( TDEIO::ERR_ACCESS_DENIED, destParent );
+        return false;
+    }
+
+    TQString stageName;
+    TQCString stageNameEnc;
+    int attempts = 0;
+    for ( ; attempts < 16; ++attempts ) {
+        TQString stageId;
+        if ( !createTrashFileId( stageId ) ) {
+            ::close( destDirFd );
+            error( TDEIO::ERR_COULD_NOT_WRITE, destParent );
+            return false;
+        }
+        stageName = "." + stageId + ".restore-stage";
+        stageNameEnc = TQFile::encodeName( stageName );
+        if ( ::mkdirat( destDirFd, stageNameEnc, 0700 ) == 0 )
+            break;
+        if ( errno != EEXIST ) {
+            ::close( destDirFd );
+            error( TDEIO::ERR_COULD_NOT_MKDIR, destParent );
+            return false;
+        }
+    }
+    if ( attempts == 16 ) {
+        ::close( destDirFd );
+        error( TDEIO::ERR_COULD_NOT_MKDIR, destParent );
+        return false;
+    }
+
+    const int stageDirFd = ::openat( destDirFd, stageNameEnc, O_RDONLY | O_DIRECTORY | O_NOFOLLOW );
+    if ( stageDirFd < 0 ) {
+        (void)::unlinkat( destDirFd, stageNameEnc, AT_REMOVEDIR );
+        ::close( destDirFd );
+        error( TDEIO::ERR_ACCESS_DENIED, destParent );
+        return false;
+    }
+    struct stat stageStat;
+    if ( ::fstat( stageDirFd, &stageStat ) != 0 || stageStat.st_uid != getuid() || (stageStat.st_mode & 0077) ) {
+        ::close( stageDirFd );
+        (void)::unlinkat( destDirFd, stageNameEnc, AT_REMOVEDIR );
+        ::close( destDirFd );
+        error( TDEIO::ERR_ACCESS_DENIED, destParent );
+        return false;
+    }
+
+    const TQString stagePath = destParent + "/" + stageName + "/" + destName;
+    bool copied = copy( src, stagePath, false, cancellationSource );
+    const bool copyCanceled = !copied && cancellationSource && cancellationSource->wasKilled();
+    struct stat currentParentStat;
+    struct stat stagedObjectStat;
+    if ( copied && ( ::stat( destParentEnc, &currentParentStat ) != 0 ||
+                     currentParentStat.st_dev != originalParentStat.st_dev ||
+                     currentParentStat.st_ino != originalParentStat.st_ino ||
+                     ::fstatat( stageDirFd, destNameEnc, &stagedObjectStat, AT_SYMLINK_NOFOLLOW ) != 0 ) ) {
+        copied = false;
+        error( TDEIO::ERR_CANNOT_RENAME, dest );
+    }
+
+    if ( copied ) {
+        int publishResult = -1;
+        int publishError = 0;
+        bool canceledBeforePublish = false;
+        if ( cancellationSource ) {
+            // Make the final cancellation check and publication one commit
+            // point. A SIGTERM arriving after the check is observed only
+            // after the complete staged object has been published.
+            ScopedSignalMask signalMask( SIGTERM );
+            if ( !signalMask.isActive() ) {
+                publishError = errno;
+            } else {
+                if ( cancellationSource->wasKilled() ) {
+                    canceledBeforePublish = true;
+                    publishError = ECANCELED;
+                } else {
+                    publishResult = renameNoReplace( stageDirFd, destNameEnc,
+                                                     destDirFd, destNameEnc );
+                    if ( publishResult != 0 )
+                        publishError = errno;
+                }
+            }
+        } else {
+            publishResult = renameNoReplace( stageDirFd, destNameEnc,
+                                             destDirFd, destNameEnc );
+            if ( publishResult != 0 )
+                publishError = errno;
+        }
+        if ( publishResult != 0 ) {
+            if ( canceledBeforePublish ) {
+                error( TDEIO::ERR_USER_CANCELED, dest );
+            } else if ( publishError == EEXIST ) {
+                struct stat destStat;
+                if ( ::fstatat( destDirFd, destNameEnc, &destStat, AT_SYMLINK_NOFOLLOW ) == 0 && S_ISDIR( destStat.st_mode ) )
+                    error( TDEIO::ERR_DIR_ALREADY_EXIST, dest );
+                else
+                    error( TDEIO::ERR_FILE_ALREADY_EXIST, dest );
+            } else if ( publishError == ENOSYS || publishError == EINVAL || publishError == ENOTSUP ) {
+                error( TDEIO::ERR_UNSUPPORTED_ACTION, TQString::fromLatin1("atomic no-replace publication is unavailable") );
+            } else if ( publishError == EACCES || publishError == EPERM ) {
+                error( TDEIO::ERR_ACCESS_DENIED, dest );
+            } else {
+                error( TDEIO::ERR_CANNOT_RENAME, dest );
+            }
+            copied = false;
+        }
+    }
+
+    if ( !copied ) {
+        if ( copyCanceled ) {
+            // CopyJob::kill(false) reports cancellation before its slave
+            // worker is necessarily gone. Renaming the stage prevents new
+            // path-based writes through the original staging path; retain it
+            // for later manual cleanup rather than racing an active writer.
+            TQCString quarantineName;
+            if ( quarantineCanceledStage( destDirFd, stageNameEnc, quarantineName ) ) {
+                kdWarning() << "Canceled Restore staging retained at " << destParent << "/"
+                            << quarantineName.data() << endl;
+            } else {
+                const int quarantineError = errno ? errno : EIO;
+                kdWarning() << "Unable to quarantine canceled Restore staging path " << destParent << "/"
+                            << stageName << "; staging remains in place: "
+                            << strerror( quarantineError ) << endl;
+            }
+        } else {
+            // A non-canceled CopyJob has completed before this point, or the
+            // copy completed before cancellation was observed at commit.
+            (void)removeTreeAt( destDirFd, stageNameEnc );
+        }
+    } else {
+        (void)::unlinkat( destDirFd, stageNameEnc, AT_REMOVEDIR );
+    }
+    ::close( stageDirFd );
+    ::close( destDirFd );
+    if ( !copied )
+        return false;
+
+    if ( moveSource ) {
+        struct stat sourceStat;
+        if ( ::lstat( TQFile::encodeName( src ), &sourceStat ) != 0 ||
+             !synchronousDel( src, true, S_ISDIR( sourceStat.st_mode ) ) )
+            return false;
+    }
+
+    KDirNotify_stub allDirNotify( "*", "KDirNotify*" );
+    KURL urlDest;
+    urlDest.setPath( dest );
+    urlDest.setPath( urlDest.directory() );
+    allDirNotify.FilesAdded( urlDest );
+    return true;
+#endif
 }
 
 #if 0
@@ -490,7 +1283,15 @@ bool TrashImpl::del( int trashId, const TQString& fileId )
         return false;
     }
 
-    if ( !synchronousDel( file, true, TQFileInfo(file).isDir() ) )
+    KDE_struct_stat fileStat;
+    if ( KDE_lstat( TQFile::encodeName( file ), &fileStat ) == -1 ) {
+        error( errno == EACCES ? TDEIO::ERR_ACCESS_DENIED : TDEIO::ERR_DOES_NOT_EXIST, file );
+        return false;
+    }
+    // isDir() follows symlinks. Only chmod recursively when the stored object
+    // itself is a directory; deleting a link to a directory must not touch its
+    // target.
+    if ( !synchronousDel( file, true, S_ISDIR( fileStat.st_mode ) ) )
         return false;
 
     TQFile::remove( info );
@@ -539,18 +1340,139 @@ bool TrashImpl::emptyTrash()
     // We need to ensure that the .trashinfo file is only removed when the
     // corresponding files could indeed be removed.
 
-    const TrashedFileInfoList fileInfoList = list();
+    // Snapshot the mount enumeration before locking. list() rescans mount
+    // points; doing that under the locks could add a newly mounted Trash that
+    // was never part of this lock set. A later Empty Trash invocation will see
+    // that volume.
+    scanTrashDirectories();
+    const TrashDirMap snapshot = m_trashDirectories;
+    std::vector<TrashLockTarget> targets;
+    TrashDirMap lockedDirectories;
+    std::vector<int> lockFds;
+    for ( TrashDirMap::const_iterator dir = snapshot.begin(); dir != snapshot.end(); ++dir ) {
+        TrashLockTarget target;
+        target.trashId = dir.key();
+        target.path = dir.data();
+        target.lockUnavailable = false;
+        const TQCString infoPath = TQFile::encodeName( target.path + "/info" );
+#if defined(O_DIRECTORY) && defined(O_NOFOLLOW)
+        target.fd = ::open( infoPath, O_RDONLY | O_DIRECTORY | O_NOFOLLOW );
+#else
+        target.fd = -1;
+        target.lockUnavailable = true;
+#endif
+        struct stat opened, named;
+#if defined(O_DIRECTORY) && defined(O_NOFOLLOW)
+        if ( target.fd < 0 || ::fstat( target.fd, &opened ) != 0 ||
+             ::lstat( infoPath, &named ) != 0 || !S_ISDIR( opened.st_mode ) ||
+             !S_ISDIR( named.st_mode ) || opened.st_uid != getuid() ||
+             named.st_uid != getuid() || (opened.st_mode & 0022) ||
+             (named.st_mode & 0022) || opened.st_dev != named.st_dev ||
+             opened.st_ino != named.st_ino ) {
+            if ( target.fd >= 0 ) ::close( target.fd );
+            for ( std::vector<int>::reverse_iterator fd = lockFds.rbegin(); fd != lockFds.rend(); ++fd ) {
+                (void)::flock( *fd, LOCK_UN );
+                ::close( *fd );
+            }
+            for ( std::vector<TrashLockTarget>::iterator fd = targets.begin(); fd != targets.end(); ++fd )
+                if ( fd->fd >= 0 ) ::close( fd->fd );
+            error( TDEIO::ERR_ACCESS_DENIED, target.path );
+            return false;
+        }
+#else
+        // Preserve the pre-lock Empty Trash behavior where directory handles
+        // cannot be acquired. Conditional operations remain unavailable there.
+        if ( ::stat( infoPath, &named ) != 0 || !S_ISDIR( named.st_mode ) ) {
+            error( TDEIO::ERR_ACCESS_DENIED, target.path );
+            return false;
+        }
+        opened = named;
+#endif
+        target.device = opened.st_dev;
+        target.inode = opened.st_ino;
+        targets.push_back( target );
+    }
+
+    std::sort( targets.begin(), targets.end(), trashLockTargetLess );
+    dev_t previousDevice = 0;
+    ino_t previousInode = 0;
+    bool havePrevious = false;
+    for ( std::vector<TrashLockTarget>::iterator target = targets.begin(); target != targets.end(); ++target ) {
+        // Mount aliases can enumerate the same info directory more than once.
+        // One flock on that inode protects all aliases; avoid self-deadlock by
+        // never opening/locking the same inode twice in this process.
+        if ( havePrevious && target->device == previousDevice && target->inode == previousInode ) {
+            ::close( target->fd );
+            target->fd = -1;
+            continue;
+        }
+        if ( target->lockUnavailable ) {
+            lockedDirectories.insert( target->trashId, target->path );
+            previousDevice = target->device;
+            previousInode = target->inode;
+            havePrevious = true;
+            continue;
+        }
+        int lockResult;
+        do { lockResult = ::flock( target->fd, LOCK_EX ); }
+        while ( lockResult != 0 && errno == EINTR );
+        if ( lockResult != 0 && directoryLockUnsupported( errno ) ) {
+            // Legacy Empty Trash historically ran without interprocess locks.
+            // Keep that behavior on filesystems without directory flock; all
+            // conditional operations still require a real OperationLock.
+            ::close( target->fd );
+            target->fd = -1;
+            target->lockUnavailable = true;
+            lockedDirectories.insert( target->trashId, target->path );
+            previousDevice = target->device;
+            previousInode = target->inode;
+            havePrevious = true;
+            continue;
+        }
+        struct stat named;
+        const TQCString infoPath = TQFile::encodeName( target->path + "/info" );
+        if ( lockResult != 0 || ::lstat( infoPath, &named ) != 0 ||
+             named.st_dev != target->device || named.st_ino != target->inode ) {
+            if ( lockResult == 0 ) (void)::flock( target->fd, LOCK_UN );
+            ::close( target->fd );
+            target->fd = -1;
+            for ( std::vector<int>::reverse_iterator fd = lockFds.rbegin(); fd != lockFds.rend(); ++fd ) {
+                (void)::flock( *fd, LOCK_UN );
+                ::close( *fd );
+            }
+            for ( std::vector<TrashLockTarget>::iterator fd = target + 1; fd != targets.end(); ++fd )
+                if ( fd->fd >= 0 ) ::close( fd->fd );
+            error( TDEIO::ERR_ACCESS_DENIED, target->path );
+            return false;
+        }
+        lockFds.push_back( target->fd );
+        lockedDirectories.insert( target->trashId, target->path );
+        previousDevice = target->device;
+        previousInode = target->inode;
+        havePrevious = true;
+    }
+
+    // This overload only enumerates the roots in our locked snapshot and does
+    // not refresh the mount list while the lock set is held.
+    const TrashedFileInfoList fileInfoList = list( lockedDirectories );
 
     TrashedFileInfoList::const_iterator it = fileInfoList.begin();
     const TrashedFileInfoList::const_iterator end = fileInfoList.end();
     for ( ; it != end ; ++it ) {
         const TrashedFileInfo& info = *it;
         const TQString filesPath = info.physicalPath;
-        if ( synchronousDel( filesPath, true, true ) ) {
+        KDE_struct_stat filesStat;
+        const bool isDirectory = KDE_lstat( TQFile::encodeName( filesPath ), &filesStat ) == 0 && S_ISDIR( filesStat.st_mode );
+        if ( synchronousDel( filesPath, true, isDirectory ) ) {
             TQFile::remove( infoPath( info.trashId, info.fileId ) );
         } // else error code is set
     }
     fileRemoved();
+
+    for ( std::vector<int>::reverse_iterator fd = lockFds.rbegin(); fd != lockFds.rend(); ++fd ) {
+        (void)::flock( *fd, LOCK_UN );
+        ::close( *fd );
+    }
 
     return m_lastErrorCode == 0;
 }
@@ -561,10 +1483,15 @@ TrashImpl::TrashedFileInfoList TrashImpl::list()
     // noticing plugged-in [e.g. removeable] devices, or new mounts etc.
     scanTrashDirectories();
 
+    return list( m_trashDirectories );
+}
+
+TrashImpl::TrashedFileInfoList TrashImpl::list( const TrashDirMap& trashDirectories )
+{
     TrashedFileInfoList lst;
     // For each known trash directory...
-    TrashDirMap::const_iterator it = m_trashDirectories.begin();
-    for ( ; it != m_trashDirectories.end() ; ++it ) {
+    TrashDirMap::const_iterator it = trashDirectories.begin();
+    for ( ; it != trashDirectories.end() ; ++it ) {
         const int trashId = it.key();
         TQString infoPath = it.data();
         infoPath += "/info";
@@ -620,12 +1547,19 @@ bool TrashImpl::infoForFile( int trashId, const TQString& fileId, TrashedFileInf
 
 bool TrashImpl::readInfoFile( const TQString& infoPath, TrashedFileInfo& info, int trashId )
 {
+    info.hasStableIdentity = false;
+    info.stableIdentity = TQString::null;
     TDESimpleConfig cfg( infoPath, true );
     if ( !cfg.hasGroup( "Trash Info" ) ) {
         error( TDEIO::ERR_CANNOT_OPEN_FOR_READING, infoPath );
         return false;
     }
     cfg.setGroup( "Trash Info" );
+    const TQString storedIdentity = cfg.readEntry( "X-TDE-Identity" );
+    if ( stableIdentityMatchesFileId( storedIdentity, info.fileId ) ) {
+        info.stableIdentity = storedIdentity;
+        info.hasStableIdentity = true;
+    }
     info.origPath = KURL::decode_string( cfg.readEntry( "Path" ), m_mibEnum );
     if ( info.origPath.isEmpty() )
         return false; // path is mandatory...
@@ -640,6 +1574,18 @@ bool TrashImpl::readInfoFile( const TQString& infoPath, TrashedFileInfo& info, i
         info.deletionDate = TQDateTime::fromString( line, TQt::ISODate );
     }
     return true;
+}
+
+bool TrashImpl::hasUniqueStableIdentity( int trashId, const TQString& fileId, const TQString& identity )
+{
+    if ( !stableIdentityMatchesFileId( identity, fileId ) )
+        return false;
+
+    TQString storedIdentity;
+    unsigned int occurrences = 0;
+    if ( !readStableIdentityField( infoPath( trashId, fileId ), storedIdentity, occurrences ) )
+        return false;
+    return occurrences == 1 && storedIdentity == identity;
 }
 
 TQString TrashImpl::physicalPath( int trashId, const TQString& fileId, const TQString& relativePath )
@@ -941,6 +1887,8 @@ bool TrashImpl::parseURL( const KURL& url, int& trashId, TQString& fileId, TQStr
     if ( url.protocol() != "trash" )
         return false;
     const TQString path = url.path();
+    if ( path.isEmpty() )
+        return false;
     int start = 0;
     if ( path[0] == '/' ) // always true I hope
         start = 1;
@@ -949,7 +1897,6 @@ bool TrashImpl::parseURL( const KURL& url, int& trashId, TQString& fileId, TQStr
         return false;
     bool ok = false;
     trashId = path.mid( start, slashPos - start ).toInt( &ok );
-    Q_ASSERT( ok );
     if ( !ok )
         return false;
     start = slashPos + 1;
@@ -983,7 +1930,11 @@ bool TrashImpl::adaptTrashSize( const TQString& origPath, int trashId )
         const int maxDays = config.readNumEntry( "Days", 32000 );
         const TQDateTime currentDate = TQDateTime::currentDateTime();
 
-        const TrashedFileInfoList trashedFiles = list();
+        // The caller holds the lock for trashId. Keep this operation on the
+        // mount enumeration captured when that lock was resolved; a fresh
+        // scan here could remap trashIds after a volume change and prune an
+        // entry from a different, unlocked Trash directory.
+        const TrashedFileInfoList trashedFiles = list( m_trashDirectories );
         for ( uint i = 0; i < trashedFiles.count(); ++i ) {
             struct TrashedFileInfo info = trashedFiles[ i ];
             if ( info.trashId != trashId )
@@ -1059,6 +2010,11 @@ bool TrashImpl::adaptTrashSize( const TQString& origPath, int trashId )
 
 void TrashImpl::resizeTrash(int trashId)
 {
+	OperationLock lock( *this, trashId );
+	if ( !lock.canProceedLegacy() ) {
+		error( TDEIO::ERR_ACCESS_DENIED, trashDirectoryPath( trashId ) );
+		return;
+	}
 	TDEConfig config("trashrc");
 	const TQString trashPath = trashDirectoryPath(trashId);
 	config.setGroup(trashPath);
@@ -1076,7 +2032,10 @@ void TrashImpl::resizeTrash(int trashId)
 		// delete all files in trash older than X days
 		const int maxDays = config.readNumEntry("Days", 32000);
 		const TQDateTime currentDate = TQDateTime::currentDateTime();
-		const TrashedFileInfoList trashedFiles = list();
+		// resizeTrash holds this Trash's lock; do not refresh the mount map
+		// midway through the operation and accidentally address an unlocked
+		// directory after trashId remapping.
+		const TrashedFileInfoList trashedFiles = list( m_trashDirectories );
 		for (uint i = 0; i < trashedFiles.count(); ++i)
 		{
 			struct TrashedFileInfo info = trashedFiles[ i ];

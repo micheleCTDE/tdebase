@@ -21,6 +21,8 @@
 #define TESTTRASH_H
 
 #include <tqobject.h>
+#include <tqmap.h>
+#include <kurl.h>
 
 class TestTrash : public TQObject
 {
@@ -96,6 +98,10 @@ private:
     void trashDirectory( const TQString& origPath, const TQString& fileName );
     void copyFromTrash( const TQString& fileId, const TQString& destPath, const TQString& relativePath = TQString::null );
     void moveFromTrash( const TQString& fileId, const TQString& destPath, const TQString& relativePath = TQString::null );
+    TQString physicalIdFor( const TQString& testId ) const;
+    KURL trashURLFor( const TQString& testId, const TQString& relativePath = TQString::null ) const;
+    void removeTrashedOriginal( const TQString& originalPath );
+    void rememberCurrentEntry( const TQString& testId, const TQString& origin );
 
     TQString homeTmpDir() const;
     TQString otherTmpDir() const;
@@ -113,6 +119,7 @@ private:
 
     int m_entryCount;
     TQStringList m_listResult;
+    TQMap<TQString, TQString> m_testFileIds;
 };
 
 #endif

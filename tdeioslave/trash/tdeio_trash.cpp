@@ -19,6 +19,7 @@
 
 #include "tdeio_trash.h"
 #include <tdeio/job.h>
+#include <kdirnotify_stub.h>
 
 #include <tdeapplication.h>
 #include <kdebug.h>
@@ -210,6 +211,18 @@ void TrashProtocol::copyOrMove( const KURL &src, const KURL &dest, bool overwrit
         } else { // Copy
             kdDebug() << "calling copyFromTrash(" << destPath << " " << trashId << " " << fileId << ")" << endl;
             ok = impl.copyFromTrash( destPath, trashId, fileId, relativePath, overwrite );
+        }
+        if ( action == Move ) {
+            // A client-side CopyJob can report cancellation before the
+            // synchronous cross-filesystem restore has physically finished.
+            // Notify the Trash entry only after moveFromTrash has returned so
+            // listers re-read the actual state. FilesChanged (rather than
+            // FilesRemoved) is deliberate: the physical locator may already
+            // have been reused, and a re-list must retain any replacement.
+            KDirNotify_stub allDirNotify( "*", "KDirNotify*" );
+            KURL::List changedItems;
+            changedItems.append( src );
+            allDirNotify.FilesChanged( changedItems );
         }
         if ( !ok ) {
             error( impl.lastErrorCode(), impl.lastErrorMessage() );
@@ -512,15 +525,24 @@ bool TrashProtocol::createUDSEntry( const TQString& physicalPath, const TQString
     addAtom( entry, TDEIO::UDS_ACCESS_TIME, buff.st_atime ); // ## or use it for deletion time?
     addAtom( entry, TDEIO::UDS_EXTRA, 0, info.origPath );
     addAtom( entry, TDEIO::UDS_EXTRA, 0, info.deletionDate.toString( TQt::ISODate ) );
-    if ( info.hasStableIdentity )
-        addAtom( entry, TDEIO::UDS_EXTRA, 0, info.stableIdentity );
+    addAtom( entry, TDEIO::UDS_EXTRA, 0,
+             info.hasStableIdentity ? info.stableIdentity : TQString::null );
+    const char* identityStatus = "unavailable";
+    switch ( info.identityStatus ) {
+    case TrashedFileInfo::IdentityValid: identityStatus = "valid"; break;
+    case TrashedFileInfo::IdentityAbsent: identityStatus = "absent"; break;
+    case TrashedFileInfo::IdentityInvalid: identityStatus = "invalid"; break;
+    case TrashedFileInfo::IdentityUnavailable: break;
+    }
+    addAtom( entry, TDEIO::UDS_EXTRA, 0,
+             TQString::fromLatin1( "X-TDE-Identity-Status=" ) + identityStatus );
     return true;
 }
 
 void TrashProtocol::listRoot()
 {
     INIT_IMPL;
-    const TrashedFileInfoList lst = impl.list();
+    const TrashedFileInfoList lst = impl.listForDisplay();
     totalSize( lst.count() );
     TDEIO::UDSEntry entry;
     createTopLevelDirEntry( entry );
@@ -528,9 +550,11 @@ void TrashProtocol::listRoot()
     for ( TrashedFileInfoList::ConstIterator it = lst.begin(); it != lst.end(); ++it ) {
         const KURL url = TrashImpl::makeURL( (*it).trashId, (*it).fileId, TQString::null );
         KURL origURL;
-        origURL.setPath( (*it).origPath );
+        if ( !(*it).origPath.isEmpty() )
+            origURL.setPath( (*it).origPath );
         entry.clear();
-        if ( createUDSEntry( (*it).physicalPath, origURL.fileName(), url.url(), entry, *it ) )
+        const TQString displayName = origURL.fileName().isEmpty() ? (*it).fileId : origURL.fileName();
+        if ( createUDSEntry( (*it).physicalPath, displayName, url.url(), entry, *it ) )
             listEntry( entry, false );
     }
     entry.clear();

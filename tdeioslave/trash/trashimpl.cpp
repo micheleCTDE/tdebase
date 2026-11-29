@@ -195,27 +195,87 @@ static bool stableIdentityMatchesFileId( const TQString& identity, const TQStrin
     return stableIdentityForFileId( randomPart, fileId ) == identity;
 }
 
-static bool readStableIdentityField( const TQString& path, TQString& identity, unsigned int& occurrences )
+enum StableIdentityReadResult { StableIdentityReadAvailable, StableIdentityReadUnavailable };
+
+static bool safeInfoFileForLegacyRead( const TQCString& encodedPath )
+{
+    struct stat before;
+    if ( ::lstat( encodedPath, &before ) != 0 || !S_ISREG( before.st_mode ) ||
+         before.st_uid != getuid() || (before.st_mode & 0022) )
+        return false;
+
+    // O_NONBLOCK is ignored for regular files, and prevents a replacement by
+    // a FIFO from hanging the compatibility check on systems without
+    // O_NOFOLLOW (or filesystems which reject that flag).
+    const int fd = ::open( encodedPath, O_RDONLY | O_NONBLOCK );
+    if ( fd < 0 )
+        return false;
+    struct stat opened;
+    struct stat after;
+    const bool safe = ::fstat( fd, &opened ) == 0 && ::lstat( encodedPath, &after ) == 0 &&
+                      S_ISREG( opened.st_mode ) && opened.st_uid == getuid() &&
+                      !(opened.st_mode & 0022) && opened.st_dev == before.st_dev &&
+                      opened.st_ino == before.st_ino && S_ISREG( after.st_mode ) &&
+                      after.st_dev == opened.st_dev && after.st_ino == opened.st_ino;
+    ::close( fd );
+    return safe;
+}
+
+static bool noFollowUnsupported( int errorNumber )
+{
+    if ( errorNumber == EINVAL )
+        return true;
+#if defined(ENOTSUP)
+    if ( errorNumber == ENOTSUP )
+        return true;
+#endif
+#if defined(EOPNOTSUPP) && (!defined(ENOTSUP) || EOPNOTSUPP != ENOTSUP)
+    if ( errorNumber == EOPNOTSUPP )
+        return true;
+#endif
+    return false;
+}
+
+static StableIdentityReadResult readStableIdentityField( const TQString& path,
+                                                          TQString& identity,
+                                                          unsigned int& occurrences,
+                                                          bool& safeForLegacyRead )
 {
     identity = TQString::null;
     occurrences = 0;
+    safeForLegacyRead = false;
     const TQCString encodedPath = TQFile::encodeName( path );
-#if defined(O_NOFOLLOW)
-    const int fd = ::open( encodedPath, O_RDONLY | O_NOFOLLOW );
-#else
-    return false;
-#endif
-    if ( fd < 0 )
-        return false;
-    struct stat st;
-    if ( ::fstat( fd, &st ) != 0 || !S_ISREG( st.st_mode ) || st.st_uid != getuid() || (st.st_mode & 0022) ) {
-        ::close( fd );
-        return false;
+    int fd = -1;
+    struct stat pathStat;
+    bool pathStatAvailable = false;
+#if defined(O_NOFOLLOW) && !defined(TDE_TRASH_TEST_FORCE_IDENTITY_UNAVAILABLE)
+    if ( ::lstat( encodedPath, &pathStat ) != 0 || !S_ISREG( pathStat.st_mode ) ||
+         pathStat.st_uid != getuid() || (pathStat.st_mode & 0022) )
+        return StableIdentityReadUnavailable;
+    pathStatAvailable = true;
+    fd = ::open( encodedPath, O_RDONLY | O_NOFOLLOW | O_NONBLOCK );
+    if ( fd < 0 ) {
+        const int openError = errno;
+        if ( noFollowUnsupported( openError ) )
+            safeForLegacyRead = safeInfoFileForLegacyRead( encodedPath );
+        return StableIdentityReadUnavailable;
     }
+#else
+    safeForLegacyRead = safeInfoFileForLegacyRead( encodedPath );
+    return StableIdentityReadUnavailable;
+#endif
+    struct stat st;
+    if ( ::fstat( fd, &st ) != 0 || !S_ISREG( st.st_mode ) || st.st_uid != getuid() ||
+         (st.st_mode & 0022) ||
+         (pathStatAvailable && (pathStat.st_dev != st.st_dev || pathStat.st_ino != st.st_ino)) ) {
+        ::close( fd );
+        return StableIdentityReadUnavailable;
+    }
+    safeForLegacyRead = true;
     FILE* file = ::fdopen( fd, "r" );
     if ( !file ) {
         ::close( fd );
-        return false;
+        return StableIdentityReadUnavailable;
     }
     // A filesystem component may be up to NAME_MAX bytes; the identity stores
     // its hex encoding after the random generation token.
@@ -231,7 +291,7 @@ static bool readStableIdentityField( const TQString& path, TQString& identity, u
     }
     const bool readOK = !::ferror( file );
     ::fclose( file );
-    return readOK;
+    return readOK ? StableIdentityReadAvailable : StableIdentityReadUnavailable;
 }
 
 static int renameNoReplace( int oldDirFd, const char* oldName, int newDirFd, const char* newName )
@@ -1486,7 +1546,17 @@ TrashImpl::TrashedFileInfoList TrashImpl::list()
     return list( m_trashDirectories );
 }
 
-TrashImpl::TrashedFileInfoList TrashImpl::list( const TrashDirMap& trashDirectories )
+TrashImpl::TrashedFileInfoList TrashImpl::listForDisplay()
+{
+    // Like list(), notice newly mounted trash directories before presenting
+    // the view. Only this UI-facing path retains entries with unavailable
+    // metadata; Empty Trash and size policies keep the historical filtering.
+    scanTrashDirectories();
+    return list( m_trashDirectories, true );
+}
+
+TrashImpl::TrashedFileInfoList TrashImpl::list( const TrashDirMap& trashDirectories,
+                                                bool includeUnavailableIdentity )
 {
     TrashedFileInfoList lst;
     // For each known trash directory...
@@ -1513,7 +1583,9 @@ TrashImpl::TrashedFileInfoList TrashImpl::list( const TrashDirMap& trashDirector
             fileName.truncate( fileName.length() - 10 );
 
             TrashedFileInfo info;
-            if ( infoForFile( trashId, fileName, info ) )
+            if ( infoForFile( trashId, fileName, info ) ||
+                 ( includeUnavailableIdentity &&
+                   info.identityStatus == TrashedFileInfo::IdentityUnavailable ) )
                 lst << info;
         }
     }
@@ -1542,13 +1614,30 @@ bool TrashImpl::infoForFile( int trashId, const TQString& fileId, TrashedFileInf
     info.trashId = trashId; // easy :)
     info.fileId = fileId; // equally easy
     info.physicalPath = filesPath( trashId, fileId );
+    info.origPath = TQString::null;
+    info.deletionDate = TQDateTime();
+    info.stableIdentity = TQString::null;
+    info.hasStableIdentity = false;
+    info.identityStatus = TrashedFileInfo::IdentityUnavailable;
     return readInfoFile( infoPath( trashId, fileId ), info, trashId );
 }
 
 bool TrashImpl::readInfoFile( const TQString& infoPath, TrashedFileInfo& info, int trashId )
 {
+    info.origPath = TQString::null;
+    info.deletionDate = TQDateTime();
     info.hasStableIdentity = false;
     info.stableIdentity = TQString::null;
+    info.identityStatus = TrashedFileInfo::IdentityUnavailable;
+    TQString rawIdentity;
+    unsigned int identityOccurrences = 0;
+    bool safeForLegacyRead = false;
+    const StableIdentityReadResult identityReadResult =
+        readStableIdentityField( infoPath, rawIdentity, identityOccurrences, safeForLegacyRead );
+    if ( !safeForLegacyRead ) {
+        error( TDEIO::ERR_CANNOT_OPEN_FOR_READING, infoPath );
+        return false;
+    }
     TDESimpleConfig cfg( infoPath, true );
     if ( !cfg.hasGroup( "Trash Info" ) ) {
         error( TDEIO::ERR_CANNOT_OPEN_FOR_READING, infoPath );
@@ -1556,13 +1645,26 @@ bool TrashImpl::readInfoFile( const TQString& infoPath, TrashedFileInfo& info, i
     }
     cfg.setGroup( "Trash Info" );
     const TQString storedIdentity = cfg.readEntry( "X-TDE-Identity" );
-    if ( stableIdentityMatchesFileId( storedIdentity, info.fileId ) ) {
+    const bool configHasIdentity = cfg.hasKey( "X-TDE-Identity" );
+    if ( identityReadResult == StableIdentityReadUnavailable ) {
+        // Keep conventional Path/DeletionDate handling available for older
+        // clients, but never report a failed identity verification as absent.
+        info.identityStatus = TrashedFileInfo::IdentityUnavailable;
+    } else if ( identityOccurrences == 0 && !configHasIdentity ) {
+        info.identityStatus = TrashedFileInfo::IdentityAbsent;
+    } else if ( identityOccurrences == 1 && configHasIdentity &&
+                rawIdentity == storedIdentity && stableIdentityMatchesFileId( storedIdentity, info.fileId ) ) {
         info.stableIdentity = storedIdentity;
         info.hasStableIdentity = true;
+        info.identityStatus = TrashedFileInfo::IdentityValid;
+    } else {
+        info.identityStatus = TrashedFileInfo::IdentityInvalid;
     }
     info.origPath = KURL::decode_string( cfg.readEntry( "Path" ), m_mibEnum );
-    if ( info.origPath.isEmpty() )
+    if ( info.origPath.isEmpty() ) {
+        info.identityStatus = TrashedFileInfo::IdentityUnavailable;
         return false; // path is mandatory...
+    }
     if ( trashId == 0 )
         Q_ASSERT( info.origPath[0] == '/' );
     else {
@@ -1583,7 +1685,9 @@ bool TrashImpl::hasUniqueStableIdentity( int trashId, const TQString& fileId, co
 
     TQString storedIdentity;
     unsigned int occurrences = 0;
-    if ( !readStableIdentityField( infoPath( trashId, fileId ), storedIdentity, occurrences ) )
+    bool safeForLegacyRead = false;
+    if ( readStableIdentityField( infoPath( trashId, fileId ), storedIdentity,
+                                  occurrences, safeForLegacyRead ) != StableIdentityReadAvailable )
         return false;
     return occurrences == 1 && storedIdentity == identity;
 }

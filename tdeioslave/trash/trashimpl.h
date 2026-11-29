@@ -100,6 +100,7 @@ public:
     bool isEmpty() const;
 
     struct TrashedFileInfo {
+        enum IdentityStatus { IdentityUnavailable, IdentityAbsent, IdentityInvalid, IdentityValid };
         int trashId; // for the url
         TQString fileId; // for the url
         TQString physicalPath; // for stat'ing etc.
@@ -107,10 +108,14 @@ public:
         TQDateTime deletionDate; // from info file
         TQString stableIdentity; // independent generation token from X-TDE-Identity
         bool hasStableIdentity; // explicit marker written by this implementation
+        IdentityStatus identityStatus; // validity state exposed through UDS_EXTRA
     };
     /// List trashed files
     typedef TQValueList<TrashedFileInfo> TrashedFileInfoList;
     TrashedFileInfoList list();
+    /// List entries for a user interface, including records whose metadata
+    /// cannot be verified. Internal deletion and size policies use list().
+    TrashedFileInfoList listForDisplay();
 
     /// Return the info for a given trashed file
     bool infoForFile( int trashId, const TQString& fileId, TrashedFileInfo& info );
@@ -166,7 +171,8 @@ private:
     void error( int e, const TQString& s );
 
     bool readInfoFile( const TQString& infoPath, TrashedFileInfo& info, int trashId );
-    TrashedFileInfoList list( const TrashDirMap& trashDirectories );
+    TrashedFileInfoList list( const TrashDirMap& trashDirectories,
+                              bool includeUnavailableIdentity = false );
 
     TQString infoPath( int trashId, const TQString& fileId ) const;
     TQString filesPath( int trashId, const TQString& fileId ) const;

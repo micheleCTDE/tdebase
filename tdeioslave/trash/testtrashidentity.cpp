@@ -223,6 +223,19 @@ static TQString selectedIdentity( const KURL& url )
     return TQString::null;
 }
 
+static TQString selectedIdentityStatus( const KURL& url )
+{
+    TDEIO::UDSEntry entry;
+    if ( !TDEIO::NetAccess::stat( url, entry, 0 ) )
+        return TQString::null;
+    unsigned int extra = 0;
+    for ( TDEIO::UDSEntry::ConstIterator it = entry.begin(); it != entry.end(); ++it ) {
+        if ( (*it).m_uds == TDEIO::UDS_EXTRA && ++extra == 4 )
+            return (*it).m_str;
+    }
+    return TQString::null;
+}
+
 static bool replaceTextFile( const TQString& path, const TQString& before, const TQString& after )
 {
     TQString contents = readFile( path );
@@ -426,6 +439,11 @@ static int runClientMode( int argc, char** argv )
         fprintf( stdout, "identity=%s\n", identity.latin1() );
         return identity.isEmpty() ? 1 : 0;
     }
+    if ( mode == "identity-status" && argc >= 4 ) {
+        const TQString status = selectedIdentityStatus( KURL( argv[3] ) );
+        fprintf( stdout, "identity-status=%s\n", status.latin1() );
+        return status.isEmpty() ? 1 : 0;
+    }
     if ( mode == "trash" && argc >= 4 ) {
         KURL source;
         source.setPath( TQString::fromLocal8Bit( argv[3] ) );
@@ -539,6 +557,14 @@ static int runClientMode( int argc, char** argv )
 int main( int argc, char** argv )
 {
     const bool clientMode = argc > 1 && TQString::fromLocal8Bit( argv[1] ) == "--client";
+    const bool legacyVerificationUnavailableMode =
+        argc > 1 && TQString::fromLocal8Bit( argv[1] ) == "--legacy-verification-unavailable";
+#if !defined(TDE_TRASH_TEST_FORCE_IDENTITY_UNAVAILABLE)
+    if ( legacyVerificationUnavailableMode ) {
+        fprintf( stderr, "this focused mode requires TDE_TRASH_TEST_FORCE_IDENTITY_UNAVAILABLE\n" );
+        return 2;
+    }
+#endif
     TQString xdg, sourceDir;
     if ( !clientMode && !createIdentityTestFixture( xdg, sourceDir ) ) {
         fprintf( stderr, "refusing to run identity tests without a newly created private fixture\n" );
@@ -566,6 +592,56 @@ int main( int argc, char** argv )
     if ( !expect( impl.init(), "TrashImpl initialization" ) ||
          !expect( validateIdentityTrashFixture( xdg, impl ), "Trash root belongs to the exclusive test fixture" ) )
         return 1;
+
+#if defined(TDE_TRASH_TEST_FORCE_IDENTITY_UNAVAILABLE)
+    if ( legacyVerificationUnavailableMode ) {
+        const TQString fileId = "legacy-verifier-unavailable";
+        const TQString original = sourceDir + "/legacy-verifier-unavailable";
+        const TQString payload = xdg + "/Trash/files/" + fileId;
+        const TQString infoPath = xdg + "/Trash/info/" + fileId + ".trashinfo";
+        const TQString metadata = TQString( "[Trash Info]\nPath=%1\nDeletionDate=2026-11-29T15:00:00\n" )
+                                     .arg( original );
+        if ( !expect( writeFile( payload, "legacy payload\n" ) &&
+                      writeFile( infoPath, metadata.local8Bit() ) &&
+                      ::chmod( TQFile::encodeName( infoPath ), 0600 ) == 0,
+                      "create legacy metadata without a generation field" ) )
+            return 1;
+        TrashImpl::TrashedFileInfo info;
+        const bool infoRead = impl.infoForFile( 0, fileId, info );
+        if ( !expect( infoRead &&
+                      info.identityStatus == TrashImpl::TrashedFileInfo::IdentityUnavailable &&
+                      !info.hasStableIdentity && info.stableIdentity.isNull() &&
+                      info.origPath == original && info.deletionDate.isValid(),
+                      "legacy Path and DeletionDate remain readable while identity verification is unavailable" ) ) {
+            fprintf( stderr, "fallback detail: read=%d status=%d stable=%d token-null=%d path=%s expected=%s date-valid=%d\n",
+                     infoRead, (int)info.identityStatus, info.hasStableIdentity,
+                     info.stableIdentity.isNull(), info.origPath.local8Bit().data(),
+                     original.local8Bit().data(), info.deletionDate.isValid() );
+            return 1;
+        }
+        bool found = false;
+        const TrashImpl::TrashedFileInfoList entries = impl.list();
+        for ( TrashImpl::TrashedFileInfoList::ConstIterator it = entries.begin(); it != entries.end(); ++it ) {
+            if ( (*it).fileId == fileId &&
+                 (*it).identityStatus == TrashImpl::TrashedFileInfo::IdentityUnavailable &&
+                 (*it).origPath == original )
+                found = true;
+        }
+        if ( !expect( found, "identity verification limits conditional use without hiding the legacy entry" ) )
+            return 1;
+        const KURL url( "trash:/0-legacy-verifier-unavailable" );
+        if ( !expect( selectedIdentityStatus( url ) == "X-TDE-Identity-Status=unavailable",
+                      "TDEIO does not downgrade unsupported verification to a legacy-absent state" ) )
+            return 1;
+        TDEIO::Job* conditionalRestore = conditionalOperation( url, 4, "test-expected-identity" );
+        if ( !expect( !TDEIO::NetAccess::synchronousRun( conditionalRestore, 0 ),
+                      "conditional Restore remains unavailable when identity verification is unsupported" ) )
+            return 1;
+        printf( "PASS legacy metadata remains available when identity verification is unavailable\n" );
+        return 0;
+    }
+#endif
+
     if ( !expect( testInterprocessLock( impl ), "per-trash lock serializes independent processes" ) )
         return 1;
     if ( !expect( testLockReleasedOnProcessExit( impl ), "kernel releases the lock when its holder exits" ) )
@@ -675,7 +751,13 @@ int main( int argc, char** argv )
     if ( !expect( !selectedToken.isEmpty() && selectedToken != identityURL.path() && metadataBefore.contains( markerLine ),
                   "selected generation token differs from URL locator and is persisted" ) )
         return 1;
+    if ( !expect( selectedIdentityStatus( identityURL ) == "X-TDE-Identity-Status=valid",
+                  "TDEIO exposes valid generation status" ) )
+        return 1;
     if ( !expect( replaceTextFile( identityInfoPath, markerLine, "" ), "remove identity extension fixture" ) )
+        return 1;
+    if ( !expect( selectedIdentityStatus( identityURL ) == "X-TDE-Identity-Status=absent",
+                  "TDEIO distinguishes a genuinely absent identity" ) )
         return 1;
     TDEIO::Job* missingIdentityRestore = conditionalOperation( identityURL, 4, selectedToken );
     if ( !expect( !TDEIO::NetAccess::synchronousRun( missingIdentityRestore, 0 ),
@@ -685,6 +767,9 @@ int main( int argc, char** argv )
         return 1;
     if ( !expect( replaceTextFile( identityInfoPath, markerLine, "X-TDE-Identity=invalid" ),
                   "corrupt identity extension fixture" ) )
+        return 1;
+    if ( !expect( selectedIdentityStatus( identityURL ) == "X-TDE-Identity-Status=invalid",
+                  "TDEIO explicitly reports a present invalid identity" ) )
         return 1;
     TDEIO::Job* corruptIdentityDelete = conditionalOperation( identityURL, 5, selectedToken );
     if ( !expect( !TDEIO::NetAccess::synchronousRun( corruptIdentityDelete, 0 ),
@@ -726,11 +811,82 @@ int main( int argc, char** argv )
     if ( !expect( writeFile( identityInfoPath, (metadataBefore + markerLine + "\n").local8Bit() ),
                   "duplicate identity field within one metadata record" ) )
         return 1;
+    if ( !expect( selectedIdentityStatus( identityURL ) == "X-TDE-Identity-Status=invalid",
+                  "TDEIO reports duplicate identity fields as invalid" ) )
+        return 1;
     TDEIO::Job* duplicateFieldRestore = conditionalOperation( identityURL, 4, selectedToken );
     if ( !expect( !TDEIO::NetAccess::synchronousRun( duplicateFieldRestore, 0 ),
                   "conditional Restore rejects duplicated identity key" ) )
         return 1;
     if ( !expect( writeFile( identityInfoPath, metadataBefore.local8Bit() ), "restore metadata after duplicate-field test" ) )
+        return 1;
+    const TQString unreadableIdentityBackup = xdg + "/identity-metadata-readable-backup";
+    if ( !expect( ::rename( TQFile::encodeName( identityInfoPath ),
+                            TQFile::encodeName( unreadableIdentityBackup ) ) == 0 &&
+                  ::symlink( TQFile::encodeName( unreadableIdentityBackup ),
+                             TQFile::encodeName( identityInfoPath ) ) == 0,
+                  "make identity metadata unavailable through a symlink" ) )
+        return 1;
+    TrashImpl::TrashedFileInfo unavailableInfo;
+    if ( !expect( !impl.infoForFile( 0, physicalIdentityId, unavailableInfo ) &&
+                  unavailableInfo.identityStatus == TrashImpl::TrashedFileInfo::IdentityUnavailable,
+                  "backend distinguishes metadata that cannot be safely read" ) )
+        return 1;
+    bool unavailableEntryListed = false;
+    const TrashImpl::TrashedFileInfoList unavailableListing = impl.listForDisplay();
+    for ( TrashImpl::TrashedFileInfoList::ConstIterator it = unavailableListing.begin();
+          it != unavailableListing.end(); ++it ) {
+        if ( (*it).fileId == physicalIdentityId &&
+             (*it).identityStatus == TrashImpl::TrashedFileInfo::IdentityUnavailable )
+            unavailableEntryListed = true;
+    }
+    if ( !expect( unavailableEntryListed,
+                  "unavailable metadata remains visible as an explicitly unverified listing item" ) )
+        return 1;
+    (void)::unlink( TQFile::encodeName( identityInfoPath ) );
+    if ( !expect( ::rename( TQFile::encodeName( unreadableIdentityBackup ),
+                            TQFile::encodeName( identityInfoPath ) ) == 0,
+                  "restore identity metadata after unavailable-state test" ) )
+        return 1;
+
+    const TQString fifoInfoBackup = xdg + "/identity-metadata-fifo-backup";
+    if ( !expect( ::rename( TQFile::encodeName( identityInfoPath ),
+                            TQFile::encodeName( fifoInfoBackup ) ) == 0 &&
+                  ::mkfifo( TQFile::encodeName( identityInfoPath ), 0600 ) == 0,
+                  "replace metadata with a FIFO fixture" ) )
+        return 1;
+    TrashImpl::TrashedFileInfo fifoInfo;
+    if ( !expect( !impl.infoForFile( 0, physicalIdentityId, fifoInfo ) &&
+                  fifoInfo.identityStatus == TrashImpl::TrashedFileInfo::IdentityUnavailable &&
+                  fifoInfo.trashId == 0 && fifoInfo.fileId == physicalIdentityId &&
+                  fifoInfo.physicalPath == trashRoot + physicalIdentityId &&
+                  fifoInfo.origPath.isNull() && fifoInfo.deletionDate.isNull() &&
+                  fifoInfo.stableIdentity.isNull() && !fifoInfo.hasStableIdentity,
+                  "special metadata is rejected without inventing or leaving stale fields" ) )
+        return 1;
+
+    bool fifoListedForDisplay = false;
+    const TrashImpl::TrashedFileInfoList fifoDisplayListing = impl.listForDisplay();
+    for ( TrashImpl::TrashedFileInfoList::ConstIterator it = fifoDisplayListing.begin();
+          it != fifoDisplayListing.end(); ++it ) {
+        if ( (*it).fileId == physicalIdentityId &&
+             (*it).identityStatus == TrashImpl::TrashedFileInfo::IdentityUnavailable )
+            fifoListedForDisplay = true;
+    }
+    bool fifoListedForInternalPolicy = false;
+    const TrashImpl::TrashedFileInfoList fifoInternalListing = impl.list();
+    for ( TrashImpl::TrashedFileInfoList::ConstIterator it = fifoInternalListing.begin();
+          it != fifoInternalListing.end(); ++it ) {
+        if ( (*it).fileId == physicalIdentityId )
+            fifoListedForInternalPolicy = true;
+    }
+    if ( !expect( fifoListedForDisplay && !fifoListedForInternalPolicy,
+                  "unavailable records are visible only to the UI, not internal deletion policies" ) )
+        return 1;
+    (void)::unlink( TQFile::encodeName( identityInfoPath ) );
+    if ( !expect( ::rename( TQFile::encodeName( fifoInfoBackup ),
+                            TQFile::encodeName( identityInfoPath ) ) == 0,
+                  "restore regular metadata after FIFO rejection test" ) )
         return 1;
     if ( !expect( readFile( trashRoot + physicalIdentityId ) == "metadata identity fixture\n" &&
                   TQFile::exists( identityInfoPath ), "identity validation failures preserve stored object" ) )

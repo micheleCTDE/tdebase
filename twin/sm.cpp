@@ -198,7 +198,7 @@ void Workspace::loadSessionInfo()
  */
 SessionInfo* Workspace::takeSessionInfo( Client* c )
     {
-    SessionInfo *realInfo = 0;
+    SessionInfo *realInfo = nullptr;
     TQCString sessionId = c->sessionId();
     TQCString windowRole = c->windowRole();
     TQCString wmCommand = c->wmCommand();
@@ -287,7 +287,7 @@ const char* Workspace::windowTypeToTxt( NET::WindowType type )
     if( type == -2 ) // undefined (not really part of NET::WindowType)
         return "Undefined";
     kdFatal() << "Unknown Window Type" << endl;
-    return NULL;
+    return nullptr;
     }
 
 NET::WindowType Workspace::txtToWindowType( const char* txt )
@@ -371,14 +371,14 @@ SessionSaveDoneHelper::SessionSaveDoneHelper()
     calls.save_complete.client_data = reinterpret_cast< SmPointer >(this);
     calls.shutdown_cancelled.callback = shutdown_cancelled;
     calls.shutdown_cancelled.client_data = reinterpret_cast< SmPointer >(this);
-    char* id = NULL;
+    char* id = nullptr;
     char err[ 11 ];
-    conn = SmcOpenConnection( NULL, 0, 1, 0,
+    conn = SmcOpenConnection( nullptr, nullptr, 1, 0,
         SmcSaveYourselfProcMask | SmcDieProcMask | SmcSaveCompleteProcMask
-        | SmcShutdownCancelledProcMask, &calls, NULL, &id, 10, err );
-    if( id != NULL )
+        | SmcShutdownCancelledProcMask, &calls, nullptr, &id, 10, err );
+    if( id )
         free( id );
-    if( conn == NULL )
+    if( !conn )
         return; // no SM
     // set the required properties, mostly dummy values
     SmPropValue propvalue[ 5 ];
@@ -391,8 +391,8 @@ SessionSaveDoneHelper::SessionSaveDoneHelper()
     props[ 0 ].num_vals = 1;
     props[ 0 ].vals = &propvalue[ 0 ];
     struct passwd* entry = getpwuid( geteuid() );
-    propvalue[ 1 ].length = entry != NULL ? strlen( entry->pw_name ) : 0;
-    propvalue[ 1 ].value = (SmPointer)( entry != NULL ? entry->pw_name : "" );
+    propvalue[ 1 ].length = entry ? strlen( entry->pw_name ) : 0;
+    propvalue[ 1 ].value = (SmPointer)( entry ? entry->pw_name : "" );
     props[ 1 ].name = const_cast< char* >( SmUserID );
     props[ 1 ].type = const_cast< char* >( SmARRAY8 );
     props[ 1 ].num_vals = 1;
@@ -429,18 +429,18 @@ SessionSaveDoneHelper::~SessionSaveDoneHelper()
 
 void SessionSaveDoneHelper::close()
     {
-    if( conn != NULL )
+    if( conn )
         {
         delete notifier;
-        SmcCloseConnection( conn, 0, NULL );
+        SmcCloseConnection( conn, 0, nullptr );
         }
-    conn = NULL;
+    conn = nullptr;
     }
 
 void SessionSaveDoneHelper::processData()
     {
-    if( conn != NULL )
-        IceProcessMessages( SmcGetIceConnection( conn ), 0, 0 );
+    if( conn )
+        IceProcessMessages( SmcGetIceConnection( conn ), nullptr, nullptr );
     }
 
 } // namespace

@@ -14,7 +14,7 @@ namespace KWinInternal
 {
 
 GeometryTip::GeometryTip( const XSizeHints* xSizeHints, bool save_under ):
-    TQLabel(NULL, "twingeometry" )
+    TQLabel(nullptr, "twingeometry" )
     {
     setMargin(1);
     setIndent(0);

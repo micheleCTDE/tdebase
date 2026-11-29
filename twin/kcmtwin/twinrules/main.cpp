@@ -74,7 +74,7 @@ static Rules* findRule( const TQValueList< Rules* >& rules, Window wid, bool who
         NET::WMName | NET::WMWindowType,
         NET::WM2WindowClass | NET::WM2WindowRole | NET::WM2ClientMachine );
     if( !info.valid()) // shouldn't really happen
-        return NULL;
+        return nullptr;
     TQCString wmclass_class = info.windowClassClass().lower();
     TQCString wmclass_name = info.windowClassName().lower();
     TQCString role = info.windowRole().lower();
@@ -84,7 +84,7 @@ static Rules* findRule( const TQValueList< Rules* >& rules, Window wid, bool who
     TQString title = info.name();
 //    TQCString extrarole = ""; // TODO
     TQCString machine = info.clientMachine().lower();
-    Rules* best_match = NULL;
+    Rules* best_match = nullptr;
     int match_quality = 0;
     for( TQValueList< Rules* >::ConstIterator it = rules.begin();
          it != rules.end();
@@ -146,7 +146,7 @@ static Rules* findRule( const TQValueList< Rules* >& rules, Window wid, bool who
             match_quality = quality;
             }
         }
-    if( best_match != NULL )
+    if( best_match )
         return best_match;
     Rules* ret = new Rules;
     if( whole_app )
@@ -239,7 +239,7 @@ static int edit( Window wid, bool whole_app )
     RulesDialog dlg;
     // dlg.edit() creates new Rules instance if edited
     Rules* edited_rule = dlg.edit( orig_rule, wid, true );
-    if( edited_rule == NULL || edited_rule->isEmpty())
+    if( !edited_rule || edited_rule->isEmpty())
         {
         rules.remove( orig_rule );
         delete orig_rule;
@@ -267,8 +267,8 @@ static int edit( Window wid, bool whole_app )
 static const TDECmdLineOptions options[] =
     {
     // no need for I18N_NOOP(), this is not supposed to be used directly
-        { "wid <wid>", "WId of the window for special window settings.", 0 },
-        { "whole-app", "Whether the settings should affect all windows of the application.", 0 },
+        { "wid <wid>", "WId of the window for special window settings.", nullptr },
+        { "whole-app", "Whether the settings should affect all windows of the application.", nullptr },
         TDECmdLineLastOption
     };
 

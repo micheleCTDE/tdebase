@@ -34,12 +34,12 @@ DEALINGS IN THE SOFTWARE.
 static const TDECmdLineOptions options[] =
     {
     // no need for I18N_NOOP(), this is not supposed to be used directly
-        { "pid <pid>", "PID of the application to terminate.", 0 },
-        { "hostname <hostname>", "Hostname on which the application is running.", 0 },
-        { "windowname <caption>", "Caption of the window to be terminated.", 0 },
-        { "applicationname <name>", "Name of the application to be terminated.", 0 },
-        { "wid <id>", "ID of resource belonging to the application.", 0 },
-        { "timestamp <time>", "Time of user action causing killing.", 0 },
+        { "pid <pid>", "PID of the application to terminate.", nullptr },
+        { "hostname <hostname>", "Hostname on which the application is running.", nullptr },
+        { "windowname <caption>", "Caption of the window to be terminated.", nullptr },
+        { "applicationname <name>", "Name of the application to be terminated.", nullptr },
+        { "wid <id>", "ID of resource belonging to the application.", nullptr },
+        { "timestamp <time>", "Time of user action causing killing.", nullptr },
         TDECmdLineLastOption
     };
 

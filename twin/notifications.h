@@ -50,7 +50,7 @@ class Notify
             DesktopChange = 100
             };
 
-        static bool raise( Event, const TQString& message = TQString::null, Client* c = NULL );
+        static bool raise( Event, const TQString& message = TQString::null, Client* c = nullptr );
         static bool makeDemandAttention( Event );
         static void sendPendingEvents();
     private:

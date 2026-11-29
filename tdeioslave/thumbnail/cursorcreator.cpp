@@ -44,7 +44,7 @@ bool CursorCreator::create( const TQString &path, int width, int height, TQImage
     if ( cursor ) {
     	img = TQImage( reinterpret_cast<uchar *>( cursor->pixels ),
 			cursor->width, cursor->height, 32,
-			NULL, 0, TQImage::BigEndian );
+			nullptr, 0, TQImage::BigEndian );
 	img.setAlphaBuffer( true );
 
 	// Convert the image to non-premultiplied alpha

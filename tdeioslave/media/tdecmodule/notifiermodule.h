@@ -31,7 +31,7 @@ class NotifierModule : public TDECModule
 	TQ_OBJECT
 
 public:
-	NotifierModule( TQWidget* parent = 0, const char* name = 0);
+	NotifierModule( TQWidget* parent = nullptr, const char* name = nullptr);
 	~NotifierModule();
 
 	void load();

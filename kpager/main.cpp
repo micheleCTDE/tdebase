@@ -34,7 +34,7 @@
 
 static TDECmdLineOptions pagerOpts[] =
 {
-    { "hidden", I18N_NOOP("Create pager but keep the window hidden"), 0 },
+    { "hidden", I18N_NOOP("Create pager but keep the window hidden"), nullptr },
     TDECmdLineLastOption
 };
 
@@ -90,7 +90,7 @@ int main(int argc, char **argv)
     TDEApplication * app = new KPagerApplication;
     TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();
 
-    KPagerMainWindow *kpager = new KPagerMainWindow(0,"KPager");
+    KPagerMainWindow *kpager = new KPagerMainWindow(nullptr,"KPager");
     kpager->setPlainCaption( i18n("Desktop Pager") );
 
 

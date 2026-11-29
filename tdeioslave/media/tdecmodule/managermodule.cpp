@@ -164,12 +164,12 @@ void ManagerModule::defaults()
 
 void ManagerModule::rememberSettings()
 {
-	TQObjectList *options = view->queryList(0, "^option_");
-	TQObject *current = 0;
+	TQObjectList *options = view->queryList(nullptr, "^option_");
+	TQObject *current = nullptr;
 	TQObjectListIterator it(*options);
 
 	settings.clear();	
-	while ( (current = it.current()) != 0 ) {
+	while ( (current = it.current()) != nullptr ) {
 	    if (current->isA("TQCheckBox"))
 		settings[current] = ((TQCheckBox *)current)->state();
 	    else if (current->isA("TQComboBox"))
@@ -182,13 +182,13 @@ void ManagerModule::rememberSettings()
 
 void ManagerModule::emitChanged()
 {
-	TQObjectList *options = view->queryList(0, "^option_");
-	TQObject *current = 0;
+	TQObjectList *options = view->queryList(nullptr, "^option_");
+	TQObject *current = nullptr;
 	TQObjectListIterator it(*options);
 	int value = -1;
 	bool somethingChanged = false;
 	
-	while ( (current = it.current()) != 0 ) {
+	while ( (current = it.current()) != nullptr ) {
 	    if (current->isA("TQCheckBox"))
 		value = ((TQCheckBox *)current)->state();
 	    else if (current->isA("TQComboBox"))

@@ -104,7 +104,7 @@ int kdemain(int argc, char **argv)
   }
 
 #ifdef HAVE_LIBSASL2
-  if ( sasl_client_init( NULL ) != SASL_OK ) {
+  if ( sasl_client_init( nullptr ) != SASL_OK ) {
     fprintf(stderr, "SASL library initialization failed!\n");
     exit(-1);
   }

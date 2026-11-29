@@ -122,7 +122,7 @@ void RootInfo::changeActiveWindow( Window w, NET::RequestSource src, Time timest
                 workspace->activateClient( c );
             // if activation of the requestor's window would be allowed, allow activation too
             else if( active_window != None
-                && ( c2 = workspace->findClient( WindowMatchPredicate( active_window ))) != NULL
+                && ( c2 = workspace->findClient( WindowMatchPredicate( active_window ))) != nullptr
                 && workspace->allowClientActivation( c2,
                     timestampCompare( timestamp, c2->userTime() > 0 ? timestamp : c2->userTime())))
                 workspace->activateClient( c );
@@ -277,7 +277,7 @@ bool Workspace::workspaceEvent( XEvent * e )
                     return true;
                 }
         }
-    if( movingClient != NULL && movingClient->moveResizeGrabWindow() == e->xany.window
+    if( movingClient && movingClient->moveResizeGrabWindow() == e->xany.window
         && ( e->type == MotionNotify || e->type == ButtonPress || e->type == ButtonRelease ))
         {
         if( movingClient->windowEvent( e ))
@@ -364,12 +364,12 @@ bool Workspace::workspaceEvent( XEvent * e )
                 if ( addSystemTrayWin( e->xmaprequest.window ) )
                     return true;
                 c = createClient( e->xmaprequest.window, false );
-                if ( c != NULL && root != tqt_xrootwin() )
+                if ( c && root != tqt_xrootwin() )
                     { // TODO what is this?
                     // TODO may use TQWidget::create
                     XReparentWindow( tqt_xdisplay(), c->frameId(), root, 0, 0 );
                     }
-                if( c == NULL ) // refused to manage, simply map it (most probably override redirect)
+                if( !c ) // refused to manage, simply map it (most probably override redirect)
                     XMapRaised( tqt_xdisplay(), e->xmaprequest.window );
                 return true;
                 }
@@ -442,9 +442,9 @@ bool Workspace::workspaceEvent( XEvent * e )
                     {
                     //kdWarning( 1212 ) << "X focus set to None/PointerRoot, reseting focus" << endl;
                     Client *c = mostRecentlyActivatedClient();
-                    if( c != NULL )
+                    if( c )
                         requestFocus( c, true );
-                    else if( activateNextClient( NULL ))
+                    else if( activateNextClient( nullptr ))
                         ; // ok, activated
                     else
                         focusToNull();
@@ -536,7 +536,7 @@ bool Client::windowEvent( XEvent* e )
             startupIdChanged();
         if( dirty[ WinInfo::PROTOCOLS ] & NET::WMIconGeometry )
             {
-            if( demandAttentionKNotifyTimer != NULL )
+            if( demandAttentionKNotifyTimer )
                 demandAttentionKNotify();
             }
         }
@@ -958,7 +958,7 @@ void Client::leaveNotifyEvent( XCrossingEvent* e )
             }
         if ( options->focusPolicy == Options::FocusStrictlyUnderMouse )
             if ( isActive() && lostMouse )
-                workspace()->requestFocus( 0 ) ;
+                workspace()->requestFocus( nullptr ) ;
         return;
         }
     }
@@ -1295,7 +1295,7 @@ bool Client::eventFilter( TQObject* o, TQEvent* e )
             return true;
             }
         }
-    if( decoration == NULL
+    if( !decoration
         || o != decoration->widget())
         return false;
     if( e->type() == TQEvent::MouseButtonPress )
@@ -1560,7 +1560,7 @@ static bool waitingMotionEvent()
     was_motion = false;
     XSync( tqt_xdisplay(), False ); // this helps to discard more MotionNotify events
     XEvent dummy;
-    XCheckIfEvent( tqt_xdisplay(), &dummy, motion_predicate, NULL );
+    XCheckIfEvent( tqt_xdisplay(), &dummy, motion_predicate, nullptr );
     return was_motion;
     }
 

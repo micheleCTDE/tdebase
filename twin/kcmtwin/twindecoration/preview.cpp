@@ -43,7 +43,7 @@ KDecorationPreview::KDecorationPreview( TQWidget* parent, const char* name )
     bridge[Active]   = new KDecorationPreviewBridge( this, true );
     bridge[Inactive] = new KDecorationPreviewBridge( this, false );
 
-    deco[Active] = deco[Inactive] = NULL;
+    deco[Active] = deco[Inactive] = nullptr;
 
     no_preview = new TQLabel( i18n( "No preview available.\n"
                                    "Most probably there\n"
@@ -74,7 +74,7 @@ bool KDecorationPreview::recreateDecoration( KDecorationPlugins* plugins )
         deco[i]->init();
         }
 
-    if( deco[Active] == NULL || deco[Inactive] == NULL )
+    if( !deco[Active] || !deco[Inactive] )
         {
         return false;
         }
@@ -95,7 +95,7 @@ void KDecorationPreview::disablePreview()
     {
     delete deco[Active];
     delete deco[Inactive];
-    deco[Active] = deco[Inactive] = NULL;
+    deco[Active] = deco[Inactive] = nullptr;
     no_preview->show();
     }
 

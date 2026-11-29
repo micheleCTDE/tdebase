@@ -105,8 +105,8 @@
 #define sendmimeType(x) mimeType(x)
 #endif
 
-static char *sshPath = NULL;
-static char *suPath = NULL;
+static char *sshPath = nullptr;
+static char *suPath = nullptr;
 // disabled: currently not needed. Didn't work reliably.
 // static int isOpenSSH = 0;
 
@@ -119,7 +119,7 @@ extern "C" {
 
 static void ripper(int)
 {
-    while (waitpid(-1,0,WNOHANG) > 0) {
+    while (waitpid(-1,nullptr,WNOHANG) > 0) {
       // do nothing, go on
     }
 }
@@ -148,7 +148,7 @@ int TDE_EXPORT kdemain( int argc, char **argv )
     | SA_RESTART
 #endif
     ;
-    sigaction(SIGCHLD,&act,NULL);
+    sigaction(SIGCHLD,&act,nullptr);
 
     if (qstrcmp(argv[1],"nxfish")==0) {
         // Set NXFish - Mode
@@ -250,7 +250,7 @@ fishProtocol::fishProtocol(const TQCString &pool_socket, const TQCString &app_so
     mimeTypeSent(false)
 {
     myDebug( << "fishProtocol::fishProtocol()" << endl);
-    if (sshPath == NULL) {
+    if (!sshPath) {
         // disabled: currently not needed. Didn't work reliably.
         // isOpenSSH = !system("ssh -V 2>&1 | grep OpenSSH > /dev/null");
 	if (isNXFish)
@@ -258,7 +258,7 @@ fishProtocol::fishProtocol(const TQCString &pool_socket, const TQCString &app_so
 	else
             sshPath = strdup(TQFile::encodeName(TDEStandardDirs::findExe("ssh")));
     }
-    if (suPath == NULL) {
+    if (!suPath) {
         suPath = strdup(TQFile::encodeName(TDEStandardDirs::findExe("su")));
     }
     childPid = 0;
@@ -276,7 +276,7 @@ fishProtocol::fishProtocol(const TQCString &pool_socket, const TQCString &app_so
     connectionAuth.keepPassword = true;
     connectionAuth.url.setProtocol("fish");
     outBufPos = -1;
-    outBuf = NULL;
+    outBuf = nullptr;
     outBufLen = 0;
     typeAtom.m_uds = UDS_FILE_TYPE;
     typeAtom.m_long = 0;
@@ -350,7 +350,7 @@ Reference Manual for Version 2.2.x of the GNU C Library */
     if (grantpt(master) < 0 || unlockpt(master) < 0) goto close_master;
 
     name = ptsname(master);
-    if (name == NULL) goto close_master;
+    if (!name) goto close_master;
 
     slave = open(name, O_RDWR);
     if (slave == -1) goto close_master;
@@ -383,7 +383,7 @@ close_master:
     ti.c_cflag = CLOCAL|CREAD|CS8;
     ti.c_cc[VMIN] = 1;
 
-    return openpty(fd,fd+1,NULL,&ti,NULL);
+    return openpty(fd,fd+1,nullptr,&ti,nullptr);
 #else
 #ifdef __GNUC__
 #warning "No tty support available. Password dialog won't work."
@@ -453,7 +453,7 @@ bool fishProtocol::connectionStart() {
         setpgid(0,0);
 
         if (local) {
-            execl(suPath, "su", "-", connectionUser.latin1(), "-c", "cd ~;echo FISH:;exec /bin/sh -c \"if env true 2>/dev/null; then env PS1= PS2= TZ=UTC LANG=C LC_ALL=C LOCALE=C /bin/sh; else PS1= PS2= TZ=UTC LANG=C LC_ALL=C LOCALE=C /bin/sh; fi\"", (void *)0);
+            execl(suPath, "su", "-", connectionUser.latin1(), "-c", "cd ~;echo FISH:;exec /bin/sh -c \"if env true 2>/dev/null; then env PS1= PS2= TZ=UTC LANG=C LC_ALL=C LOCALE=C /bin/sh; else PS1= PS2= TZ=UTC LANG=C LC_ALL=C LOCALE=C /bin/sh; fi\"", (void *)nullptr);
         } else {
             #define common_args "-l", connectionUser.latin1(), "-x", "-e", "none", \
                 "-q", connectionHost.latin1(), \
@@ -487,7 +487,7 @@ bool fishProtocol::connectionStart() {
         struct timeval timeout;
         timeout.tv_sec = 0;
         timeout.tv_usec = 1000;
-        rc = select(childFd+1, &rfds, &wfds, NULL, &timeout);
+        rc = select(childFd+1, &rfds, &wfds, nullptr, &timeout);
         if (rc < 0) {
             if (errno == EINTR)
                 continue;
@@ -507,7 +507,7 @@ bool fishProtocol::connectionStart() {
             }
             if (outBufPos >= outBufLen) {
                 outBufPos = -1;
-                outBuf = NULL;
+                outBuf = nullptr;
                 outBufLen = 0;
             }
         }
@@ -711,7 +711,7 @@ void fishProtocol::shutdownConnection(bool forced){
         }
     }
     outBufPos = -1;
-    outBuf = NULL;
+    outBuf = nullptr;
     outBufLen = 0;
     qlist.clear();
     commandList.clear();
@@ -1063,7 +1063,7 @@ void fishProtocol::manageConnection(const TQString &l) {
         case FISH_APPEND:
             rawWrite = sendLen;
             //myDebug( << "sending " << sendLen << endl);
-            writeChild(NULL,0);
+            writeChild(nullptr,0);
             break;
         default : break;
         }
@@ -1400,7 +1400,7 @@ void fishProtocol::run() {
             struct timeval timeout;
             timeout.tv_sec = 0;
             timeout.tv_usec = 1000;
-            rc = select(childFd+1, &rfds, &wfds, NULL, &timeout);
+            rc = select(childFd+1, &rfds, &wfds, nullptr, &timeout);
             if (rc < 0) {
                 if (errno == EINTR)
                     continue;
@@ -1428,7 +1428,7 @@ void fishProtocol::run() {
                 }
                 if (outBufPos >= outBufLen) {
                     outBufPos = -1;
-                    outBuf = NULL;
+                    outBuf = nullptr;
                     sent();
                 }
             }

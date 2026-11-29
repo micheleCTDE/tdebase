@@ -35,7 +35,7 @@ class DetectWidget
     {
     TQ_OBJECT
     public:
-        DetectWidget( TQWidget* parent = NULL, const char* name = NULL );
+        DetectWidget( TQWidget* parent = nullptr, const char* name = nullptr );
     };
 
 class DetectDialog
@@ -43,7 +43,7 @@ class DetectDialog
     {
     TQ_OBJECT
     public:
-        DetectDialog( TQWidget* parent = NULL, const char* name = NULL );
+        DetectDialog( TQWidget* parent = nullptr, const char* name = nullptr );
         void detect( WId window );
         TQCString selectedClass() const;
         bool selectedWholeClass() const;

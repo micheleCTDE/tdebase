@@ -77,14 +77,14 @@ using namespace TDEIO;
 
 #ifdef HAVE_LIBSASL2
 static sasl_callback_t callbacks[] = {
-    { SASL_CB_ECHOPROMPT, NULL, NULL },
-    { SASL_CB_NOECHOPROMPT, NULL, NULL },
-    { SASL_CB_GETREALM, NULL, NULL },
-    { SASL_CB_USER, NULL, NULL },
-    { SASL_CB_AUTHNAME, NULL, NULL },
-    { SASL_CB_PASS, NULL, NULL },
-    { SASL_CB_CANON_USER, NULL, NULL },
-    { SASL_CB_LIST_END, NULL, NULL }
+    { SASL_CB_ECHOPROMPT, nullptr, nullptr },
+    { SASL_CB_NOECHOPROMPT, nullptr, nullptr },
+    { SASL_CB_GETREALM, nullptr, nullptr },
+    { SASL_CB_USER, nullptr, nullptr },
+    { SASL_CB_AUTHNAME, nullptr, nullptr },
+    { SASL_CB_PASS, nullptr, nullptr },
+    { SASL_CB_CANON_USER, nullptr, nullptr },
+    { SASL_CB_LIST_END, nullptr, nullptr }
 };
 #endif
 
@@ -98,7 +98,7 @@ int kdemain(int argc, char **argv)
   }
 
 #ifdef HAVE_LIBSASL2
-  if ( sasl_client_init( NULL ) != SASL_OK ) {
+  if ( sasl_client_init( nullptr ) != SASL_OK ) {
     fprintf(stderr, "SASL library initialization failed!\n");
     return -1;
   }
@@ -199,7 +199,7 @@ ssize_t POP3Protocol::myReadLine(char *data, ssize_t len)
 POP3Protocol::Resp POP3Protocol::getResponse(char *r_buf, unsigned int r_len,
                                const char *cmd)
 {
-  char *buf = 0;
+  char *buf = nullptr;
   unsigned int recv_len = 0;
   // fd_set FDs;
 
@@ -442,7 +442,7 @@ bool POP3Protocol::saslInteract( void *in, AuthInfo &ai )
         interact->len = strlen( (const char *) interact->result );
         break;
       default:
-        interact->result = NULL; interact->len = 0;
+        interact->result = nullptr; interact->len = 0;
         break;
     }
     interact++;
@@ -464,16 +464,16 @@ int POP3Protocol::loginSASL( TDEIO::AuthInfo &ai )
   TQString sasl_buffer = TQString::fromLatin1("AUTH");
 
   int result;
-  sasl_conn_t *conn = NULL;
-  sasl_interact_t *client_interact = NULL;
-  const char *out = NULL;
+  sasl_conn_t *conn = nullptr;
+  sasl_interact_t *client_interact = nullptr;
+  const char *out = nullptr;
   uint outlen;
-  const char *mechusing = NULL;
+  const char *mechusing = nullptr;
   Resp resp;
 
   result = sasl_client_new( "pop",
                        m_sServer.latin1(),
-                       0, 0, callbacks, 0, &conn );
+                       nullptr, nullptr, callbacks, 0, &conn );
 
   if ( result != SASL_OK ) {
     POP3_DEBUG << "sasl_client_new failed with: " << result << endl;
@@ -541,7 +541,7 @@ int POP3Protocol::loginSASL( TDEIO::AuthInfo &ai )
 //      POP3_DEBUG << "S: " << TQCString(challenge.data(),challenge.size()+1) << endl;
       KCodecs::base64Decode( challenge, tmp );
       do {
-        result = sasl_client_step(conn, tmp.isEmpty() ? 0 : tmp.data(),
+        result = sasl_client_step(conn, tmp.isEmpty() ? nullptr : tmp.data(),
                                 tmp.size(),
                                 &client_interact,
                                 &out, &outlen);

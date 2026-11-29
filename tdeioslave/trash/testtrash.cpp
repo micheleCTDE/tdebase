@@ -81,7 +81,7 @@ int main(int argc, char *argv[])
     setenv( "TDE_FORK_SLAVES", "yes", true );
 
     TDEApplication::disableAutoDcopRegistration();
-    TDECmdLineArgs::init(argc,argv,"testtrash", 0, 0, 0, 0);
+    TDECmdLineArgs::init(argc,argv,"testtrash", nullptr, nullptr, nullptr, 0);
     TDEApplication app;
 
     TestTrash test;
@@ -191,12 +191,12 @@ void TestTrash::setup()
     if ( !TQFileInfo( testHomeConfigDir ).exists() && !TQDir().mkdir( testHomeConfigDir ) )
         kdFatal() << "Couldn't create " << testHomeConfigDir << endl;
     if ( TQFileInfo( homeTmpDir() ).exists() ) {
-        bool ok = TDEIO::NetAccess::del( homeTmpDir(), 0 );
+        bool ok = TDEIO::NetAccess::del( homeTmpDir(), nullptr );
         if ( !ok )
             kdFatal() << "Couldn't delete " << homeTmpDir() << endl;
     }
     if ( TQFileInfo( otherTmpDir() ).exists() ) {
-        bool ok = TDEIO::NetAccess::del( otherTmpDir(), 0 );
+        bool ok = TDEIO::NetAccess::del( otherTmpDir(), nullptr );
         if ( !ok )
             kdFatal() << "Couldn't delete " << otherTmpDir() << endl;
     }
@@ -381,7 +381,7 @@ void TestTrash::trashFile( const TQString& origFilePath, const TQString& fileId 
     TDEIO::Job* job = TDEIO::move( u, "trash:/" );
     TQMap<TQString, TQString> metaData;
     //bool ok = TDEIO::NetAccess::move( u, "trash:/" );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     if ( !ok )
         kdError() << "moving " << u << " to trash failed with error " << TDEIO::NetAccess::lastError() << " " << TDEIO::NetAccess::lastErrorString() << endl;
     assert( ok );
@@ -520,7 +520,7 @@ void TestTrash::trashFileIntoOtherPartition()
     // test
     TDEIO::Job* job = TDEIO::move( u, "trash:/" );
     TQMap<TQString, TQString> metaData;
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     assert( ok );
     TQString storedId;
     for ( TQMap<TQString, TQString>::ConstIterator meta = metaData.begin(); meta != metaData.end(); ++meta ) {
@@ -569,7 +569,7 @@ void TestTrash::trashFileOwnedByRoot()
     job->setInteractive( false ); // no skip dialog, thanks
     TQMap<TQString, TQString> metaData;
     //bool ok = TDEIO::NetAccess::move( u, "trash:/" );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     assert( !ok );
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_ACCESS_DENIED );
     const TQString infoPath( m_trashDir + "/info/" + fileId + ".trashinfo" );
@@ -594,7 +594,7 @@ void TestTrash::trashSymlink( const TQString& origFilePath, const TQString& file
     // test
     TDEIO::Job* job = TDEIO::move( u, "trash:/" );
     TQMap<TQString, TQString> metaData;
-    ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     assert( ok );
     if ( origFilePath.startsWith( "/tmp" ) && m_tmpIsWritablePartition ) {
         kdDebug() << " TESTS SKIPPED" << endl;
@@ -653,7 +653,7 @@ void TestTrash::trashDirectory( const TQString& origPath, const TQString& fileId
     // test
     TDEIO::Job* job = TDEIO::move( u, "trash:/" );
     TQMap<TQString, TQString> metaData;
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     assert( ok );
     if ( origPath.startsWith( "/tmp" ) && m_tmpIsWritablePartition ) {
         kdDebug() << " TESTS SKIPPED" << endl;
@@ -731,7 +731,7 @@ void TestTrash::delRootFile()
 
     // test deleting a trashed file
     const TQString storedId = physicalIdFor( "fileFromHome" );
-    bool ok = TDEIO::NetAccess::del( trashURLFor( "fileFromHome" ), 0L );
+    bool ok = TDEIO::NetAccess::del( trashURLFor( "fileFromHome" ), nullptr );
     assert( ok );
 
     TQFileInfo file( m_trashDir + "/files/" + storedId );
@@ -750,7 +750,7 @@ void TestTrash::delFileInDirectory()
 
     // test deleting a file inside a trashed directory -> not allowed
     const TQString storedId = physicalIdFor( "trashDirFromHome" );
-    bool ok = TDEIO::NetAccess::del( trashURLFor( "trashDirFromHome", "testfile" ), 0L );
+    bool ok = TDEIO::NetAccess::del( trashURLFor( "trashDirFromHome", "testfile" ), nullptr );
     assert( !ok );
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_ACCESS_DENIED );
 
@@ -768,7 +768,7 @@ void TestTrash::delDirectory()
 
     // test deleting a trashed directory
     const TQString storedId = physicalIdFor( "trashDirFromHome" );
-    bool ok = TDEIO::NetAccess::del( trashURLFor( "trashDirFromHome" ), 0L );
+    bool ok = TDEIO::NetAccess::del( trashURLFor( "trashDirFromHome" ), nullptr );
     assert( ok );
 
     TQFileInfo dir( m_trashDir + "/files/" + storedId );
@@ -788,7 +788,7 @@ void TestTrash::statRoot()
     kdDebug() << k_funcinfo << endl;
     KURL url( "trash:/" );
     TDEIO::UDSEntry entry;
-    bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
+    bool ok = TDEIO::NetAccess::stat( url, entry, nullptr );
     assert( ok );
     KFileItem item( entry, url );
     assert( item.isDir() );
@@ -805,7 +805,7 @@ void TestTrash::statFileInRoot()
     kdDebug() << k_funcinfo << endl;
     KURL url = trashURLFor( "fileFromHome" );
     TDEIO::UDSEntry entry;
-    bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
+    bool ok = TDEIO::NetAccess::stat( url, entry, nullptr );
     assert( ok );
     KFileItem item( entry, url );
     assert( item.isFile() );
@@ -823,7 +823,7 @@ void TestTrash::statDirectoryInRoot()
     kdDebug() << k_funcinfo << endl;
     KURL url = trashURLFor( "trashDirFromHome" );
     TDEIO::UDSEntry entry;
-    bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
+    bool ok = TDEIO::NetAccess::stat( url, entry, nullptr );
     assert( ok );
     KFileItem item( entry, url );
     assert( item.isDir() );
@@ -840,7 +840,7 @@ void TestTrash::statSymlinkInRoot()
     kdDebug() << k_funcinfo << endl;
     KURL url = trashURLFor( "symlinkFromHome" );
     TDEIO::UDSEntry entry;
-    bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
+    bool ok = TDEIO::NetAccess::stat( url, entry, nullptr );
     assert( ok );
     KFileItem item( entry, url );
     assert( item.isLink() );
@@ -857,7 +857,7 @@ void TestTrash::statFileInDirectory()
     kdDebug() << k_funcinfo << endl;
     KURL url = trashURLFor( "trashDirFromHome", "testfile" );
     TDEIO::UDSEntry entry;
-    bool ok = TDEIO::NetAccess::stat( url, entry, 0 );
+    bool ok = TDEIO::NetAccess::stat( url, entry, nullptr );
     assert( ok );
     KFileItem item( entry, url );
     assert( item.isFile() );
@@ -875,12 +875,12 @@ void TestTrash::copyFromTrash( const TQString& fileId, const TQString& destPath,
     KURL dest;
     dest.setPath( destPath );
 
-    assert( TDEIO::NetAccess::exists( src, true, (TQWidget*)0 ) );
+    assert( TDEIO::NetAccess::exists( src, true, (TQWidget*)nullptr ) );
 
     // A dnd would use copy(), but we use copyAs to ensure the final filename
     //kdDebug() << k_funcinfo << "copyAs:" << src << " -> " << dest << endl;
     TDEIO::Job* job = TDEIO::copyAs( src, dest );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
     const TQString storedId = physicalIdFor( fileId );
     TQString infoFile( m_trashDir + "/info/" + storedId + ".trashinfo" );
@@ -932,11 +932,11 @@ void TestTrash::moveFromTrash( const TQString& fileId, const TQString& destPath,
     KURL dest;
     dest.setPath( destPath );
 
-    assert( TDEIO::NetAccess::exists( src, true, (TQWidget*)0 ) );
+    assert( TDEIO::NetAccess::exists( src, true, (TQWidget*)nullptr ) );
 
     // A dnd would use move(), but we use moveAs to ensure the final filename
     TDEIO::Job* job = TDEIO::moveAs( src, dest );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
     const TQString storedId = physicalIdFor( fileId );
     TQString infoFile( m_trashDir + "/info/" + storedId + ".trashinfo" );
@@ -1005,7 +1005,7 @@ void TestTrash::trashDirectoryOwnedByRoot()
     TDEIO::CopyJob* job = TDEIO::move( u, "trash:/" );
     job->setInteractive( false ); // no skip dialog, thanks
     TQMap<TQString, TQString> metaData;
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     assert( !ok );
     const int err = TDEIO::NetAccess::lastError();
     assert( err == TDEIO::ERR_ACCESS_DENIED
@@ -1034,7 +1034,7 @@ void TestTrash::getFile()
     const TQString fileId = "fileFromHome_1";
     const KURL url = trashURLFor( fileId );
     TQString tmpFile;
-    bool ok = TDEIO::NetAccess::download( url, tmpFile, 0 );
+    bool ok = TDEIO::NetAccess::download( url, tmpFile, nullptr );
     assert( ok );
     TQFile file( tmpFile );
     ok = file.open( IO_ReadOnly );
@@ -1063,7 +1063,7 @@ void TestTrash::restoreFile()
     TQDataStream stream( packedArgs, IO_WriteOnly );
     stream << (int)3 << url;
     TDEIO::Job* job = TDEIO::special( url, packedArgs );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
 
     assert( !TQFile::exists( infoFile ) );
@@ -1091,7 +1091,7 @@ void TestTrash::restoreFileFromSubDir()
     TQDataStream stream( packedArgs, IO_WriteOnly );
     stream << (int)3 << url;
     TDEIO::Job* job = TDEIO::special( url, packedArgs );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( !ok );
     // dest dir doesn't exist -> error message
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_SLAVE_DEFINED );
@@ -1109,7 +1109,7 @@ void TestTrash::restoreFileToDeletedDirectory()
     removeTrashedOriginal( homeTmpDir() + "fileFromHome" );
     trashFileFromHome();
     // Delete orig dir
-    bool delOK = TDEIO::NetAccess::del( homeTmpDir(), 0 );
+    bool delOK = TDEIO::NetAccess::del( homeTmpDir(), nullptr );
     assert( delOK );
 
     const TQString fileId = "fileFromHome";
@@ -1125,7 +1125,7 @@ void TestTrash::restoreFileToDeletedDirectory()
     TQDataStream stream( packedArgs, IO_WriteOnly );
     stream << (int)3 << url;
     TDEIO::Job* job = TDEIO::special( url, packedArgs );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( !ok );
     // dest dir doesn't exist -> error message
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_SLAVE_DEFINED );
@@ -1146,7 +1146,7 @@ void TestTrash::listRootDir()
     TDEIO::ListJob* job = TDEIO::listDir( "trash:/" );
     connect( job, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ),
              TQ_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ) );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
     kdDebug() << "listDir done - m_entryCount=" << m_entryCount << endl;
     assert( m_entryCount > 1 );
@@ -1163,7 +1163,7 @@ void TestTrash::listRecursiveRootDir()
     TDEIO::ListJob* job = TDEIO::listRecursive( "trash:/" );
     connect( job, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ),
              TQ_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ) );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
     kdDebug() << "listDir done - m_entryCount=" << m_entryCount << endl;
     assert( m_entryCount > 1 );
@@ -1180,7 +1180,7 @@ void TestTrash::listSubDir()
     TDEIO::ListJob* job = TDEIO::listDir( trashURLFor( "trashDirFromHome" ) );
     connect( job, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ),
              TQ_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ) );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
     kdDebug() << "listDir done - m_entryCount=" << m_entryCount << endl;
     assert( m_entryCount == 2 );
@@ -1226,7 +1226,7 @@ void TestTrash::emptyTrash()
     TQDataStream stream( packedArgs, IO_WriteOnly );
     stream << (int)1;
     TDEIO::Job* job = TDEIO::special( "trash:/", packedArgs );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
 
     TDESimpleConfig cfg( "trashrc", true );

@@ -32,7 +32,7 @@ class KEnvVarProxyDlg : public KProxyDialogBase
     TQ_OBJECT
 
 public:
-    KEnvVarProxyDlg( TQWidget* parent = 0, const char* name = 0 );
+    KEnvVarProxyDlg( TQWidget* parent = nullptr, const char* name = nullptr );
     ~KEnvVarProxyDlg();
 
     virtual const KProxyData data() const;

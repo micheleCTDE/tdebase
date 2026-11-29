@@ -145,7 +145,7 @@ void Workspace::updateClientArea( bool force )
         }
 #endif
     // TODO topmenu update for screenarea changes?
-    if( topmenu_space != NULL )
+    if( topmenu_space )
         {
         TQRect topmenu_area = desktopArea;
         topmenu_area.setTop( topMenuHeight());
@@ -177,10 +177,10 @@ void Workspace::updateClientArea( bool force )
         {
         delete[] workarea;
         workarea = new_wareas;
-        new_wareas = NULL;
+        new_wareas = nullptr;
         delete[] screenarea;
         screenarea = new_sareas;
-        new_sareas = NULL;
+        new_sareas = nullptr;
         NETRect r;
         for( int i = 1; i <= numberOfDesktops(); i++)
             {
@@ -670,7 +670,7 @@ void Workspace::updateTopMenuGeometry( Client* c )
     {
     if( !managingTopMenus())
         return;
-    if( c != NULL )
+    if( c )
         {
         XEvent ev;
         ev.xclient.display = tqt_xdisplay();
@@ -1111,7 +1111,7 @@ TQSize Client::sizeForClientSize( const TQSize& wsize, Sizemode mode, bool nofra
     // even if they're not set in flags - see getWmNormalHints()
     TQSize min_size = minSize();
     TQSize max_size = maxSize();
-    if( decoration != NULL )
+    if( decoration )
         {
         TQSize decominsize = decoration->minimumSize();
         TQSize border_size( border_left + border_right, border_top + border_bottom );
@@ -1934,7 +1934,7 @@ void Client::changeMaximize( bool vertical, bool horizontal, bool adjust )
             Notify::raise( Notify::UnMaximize );
         }
 
-    if( decoration != NULL ) // decorations may turn off some borders when maximized
+    if( decoration ) // decorations may turn off some borders when maximized
         decoration->borders( border_left, border_right, border_top, border_bottom );
 
     // restore partial maximizations
@@ -2049,7 +2049,7 @@ void Client::changeMaximize( bool vertical, bool horizontal, bool adjust )
         }
 
     updateAllowedActions();
-    if( decoration != NULL )
+    if( decoration )
         decoration->maximizeChange();
     updateWindowRules();
     }
@@ -2062,13 +2062,13 @@ void Client::resetMaximize()
     Notify::raise( Notify::UnMaximize );
     info->setState( 0, NET::Max );
     updateAllowedActions();
-    if( decoration != NULL )
+    if( decoration )
         decoration->borders( border_left, border_right, border_top, border_bottom );
     if( isShade())
         setGeometry( TQRect( pos(), sizeForClientSize( clientSize())), ForceGeometrySet );
     else
         setGeometry( geometry(), ForceGeometrySet );
-    if( decoration != NULL )
+    if( decoration )
         decoration->maximizeChange();
     }
 
@@ -2222,23 +2222,23 @@ static GeometryTip*  geometryTip    = nullptr;
 
 void Client::drawbound( const TQRect& geom )
     {
-    assert( visible_bound == NULL );
+    assert( !visible_bound );
     visible_bound = new TQRect( geom );
     doDrawbound( *visible_bound, false );
     }
 
 void Client::clearbound()
     {
-    if( visible_bound == NULL )
+    if( !visible_bound )
         return;
     doDrawbound( *visible_bound, true );
     delete visible_bound;
-    visible_bound = 0;
+    visible_bound = nullptr;
     }
 
 void Client::doDrawbound( const TQRect& geom, bool clear )
     {
-    if( decoration != NULL && decoration->drawbound( geom, clear ))
+    if( decoration && decoration->drawbound( geom, clear ))
         return; // done by decoration
     TQPainter p ( workspace()->desktopWidget() );
     p.setPen( TQPen( TQt::white, 5 ) );
@@ -2292,14 +2292,14 @@ class EatAllPaintEvents
             { return e->type() == TQEvent::Paint && o != geometryTip; }
     };
 
-static EatAllPaintEvents* eater = 0;
+static EatAllPaintEvents* eater = nullptr;
 
 bool Client::startMoveResize()
 {
     assert( !moveResizeMode );
-    assert( TQWidget::keyboardGrabber() == NULL );
-    assert( TQWidget::mouseGrabber() == NULL );
-    if( TQApplication::activePopupWidget() != NULL )
+    assert( !TQWidget::keyboardGrabber() );
+    assert( !TQWidget::mouseGrabber() );
+    if( TQApplication::activePopupWidget() )
         return false; // popups have grab
     bool has_grab = false;
     // This reportedly improves smoothness of the moveresize operation,
@@ -2436,7 +2436,7 @@ void Client::leaveMoveResize()
         {
         geometryTip->hide();
         delete geometryTip;
-        geometryTip = NULL;
+        geometryTip = nullptr;
         }
     if ( ( isMove() && rules()->checkMoveResizeMode( options->moveMode ) != Options::Opaque )
       || ( isResize() && rules()->checkMoveResizeMode( options->resizeMode ) != Options::Opaque ) )
@@ -2445,13 +2445,13 @@ void Client::leaveMoveResize()
     XUngrabPointer( tqt_xdisplay(), get_tqt_x_time() );
     XDestroyWindow( tqt_xdisplay(), move_resize_grab_window );
     move_resize_grab_window = None;
-    workspace()->setClientIsMoving(0);
+    workspace()->setClientIsMoving(nullptr);
     if( move_faked_activity )
         workspace()->unfakeActivity( this );
     move_faked_activity = false;
     moveResizeMode = false;
     delete eater;
-    eater = 0;
+    eater = nullptr;
     if (options->shadowEnabled(isActive()))
     {
         drawIntersectingShadows();

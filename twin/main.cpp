@@ -233,9 +233,9 @@ static const char description[] = I18N_NOOP( "TDE window manager" );
 
 static TDECmdLineOptions args[] =
     {
-        { "lock", I18N_NOOP("Disable configuration options"), 0 },
-        { "replace", I18N_NOOP("Replace already-running ICCCM2.0-compliant window manager"), 0 },
-        { "disablecompositionmanager", I18N_NOOP("Do not start composition manager"), 0 },
+        { "lock", I18N_NOOP("Disable configuration options"), nullptr },
+        { "replace", I18N_NOOP("Replace already-running ICCCM2.0-compliant window manager"), nullptr },
+        { "disablecompositionmanager", I18N_NOOP("Do not start composition manager"), nullptr },
         TDECmdLineLastOption
     };
 
@@ -261,11 +261,11 @@ TDE_EXPORT int kdemain( int argc, char * argv[] )
         if (multiHead.lower() == "true") 
             {
 
-            Display* dpy = XOpenDisplay( NULL );
+            Display* dpy = XOpenDisplay( nullptr );
             if ( !dpy ) 
                 {
                 fprintf(stderr, "%s: FATAL ERROR while trying to open display %s\n",
-                        argv[0], XDisplayName(NULL ) );
+                        argv[0], XDisplayName(nullptr ) );
                 exit (1);
                 }
 
@@ -274,7 +274,7 @@ TDE_EXPORT int kdemain( int argc, char * argv[] )
             int pos; // temporarily needed to reconstruct DISPLAY var if multi-head
             TQCString display_name = XDisplayString( dpy );
             XCloseDisplay( dpy );
-            dpy = 0;
+            dpy = nullptr;
 
             if ((pos = display_name.findRev('.')) != -1 )
                 display_name.remove(pos,10); // 10 is enough to be sure we removed ".s"
@@ -314,9 +314,9 @@ TDE_EXPORT int kdemain( int argc, char * argv[] )
     TDEAboutData aboutData( "twin", I18N_NOOP("TWin"),
                           version, description, TDEAboutData::License_GPL,
                           I18N_NOOP("(c) 1999-2005, The KDE Developers"));
-    aboutData.addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
-    aboutData.addAuthor("Cristian Tibirna",0, "tibirna@kde.org");
-    aboutData.addAuthor("Daniel M. Duley",0, "mosfet@kde.org");
+    aboutData.addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
+    aboutData.addAuthor("Cristian Tibirna",nullptr, "tibirna@kde.org");
+    aboutData.addAuthor("Daniel M. Duley",nullptr, "mosfet@kde.org");
     aboutData.addAuthor("Luboš Luňák", I18N_NOOP( "Maintainer" ), "l.lunak@kde.org");
 
     TDECmdLineArgs::init(argc, argv, &aboutData);

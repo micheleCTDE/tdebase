@@ -40,7 +40,7 @@ KDecorationOptions* KDecoration::options_;
 
 KDecoration::KDecoration( KDecorationBridge* bridge, KDecorationFactory* factory )
     :   bridge_( bridge ),
-	w_( NULL ),
+	w_( nullptr ),
         factory_( factory )
     {
     factory->addDecoration( this );
@@ -65,7 +65,7 @@ void KDecoration::createMainWidget( TQt::WFlags flags )
 
 void KDecoration::setMainWidget( TQWidget* w )
     {
-    assert( w_ == NULL );
+    assert( !w_ );
     w_ = w;
     w->setMouseTracking( true );
     widget()->resize( geometry().size());
@@ -365,14 +365,14 @@ KDecoration::Position KDecoration::mousePosition( const TQPoint& p ) const
 
 KDecorationOptions::KDecorationOptions()
     {
-    assert( KDecoration::options_ == NULL );
+    assert( !KDecoration::options_ );
     KDecoration::options_ = this;
     }
 
 KDecorationOptions::~KDecorationOptions()
     {
     assert( KDecoration::options_ == this );
-    KDecoration::options_ = NULL;
+    KDecoration::options_ = nullptr;
     }
 
 const TQColor& KDecorationOptions::color(ColorType type, bool active) const
@@ -422,7 +422,7 @@ bool KDecorationOptions::showTooltips() const
 
 KDecorationOptions::BorderSize KDecorationOptions::preferredBorderSize( KDecorationFactory* factory ) const
 {
-    assert( factory != NULL );
+    assert( factory );
     if( d->cached_border_size == BordersCount ) // invalid
         d->cached_border_size = d->findPreferredBorderSize( d->border_size,
             factory->borderSizes());

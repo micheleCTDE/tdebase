@@ -40,7 +40,7 @@ class DiscSpaceUtil : public TQObject
      * @param directory A directory the util shall work on.
      * @param parent The parent object.
      */
-    explicit DiscSpaceUtil( const TQString &directory, TQObject *parent = 0 );
+    explicit DiscSpaceUtil( const TQString &directory, TQObject *parent = nullptr );
 
     /**
      * Returns the usage of the directory pass in the constructor on this

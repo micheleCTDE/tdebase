@@ -129,7 +129,7 @@ void NotificationDialog::slotOk()
 {
 	TQListBoxItem *item = m_view->actionsList->selectedItem();
 
-	if ( item != 0L )
+	if ( item )
 	{
 		ActionListBoxItem *action_item
 			= static_cast<ActionListBoxItem*>( item );

@@ -49,7 +49,7 @@ namespace KWinInternal
 
 RulesWidget::RulesWidget( TQWidget* parent, const char* name )
 : RulesWidgetBase( parent, name )
-, detect_dlg( NULL )
+, detect_dlg( nullptr )
     {
     TQString enableDesc =
         i18n( "Enable this checkbox to alter this window property for the specified window(s)." );
@@ -374,7 +374,7 @@ static NET::WindowType comboToType( int val )
 void RulesWidget::setRules( Rules* rules )
     {
     Rules tmp;
-    if( rules == NULL )
+    if( !rules )
         rules = &tmp; // empty
     description->setText( rules->description );
     wmclass->setText( rules->wmclass );
@@ -548,7 +548,7 @@ STRING_MATCH_COMBO( machine )
 
 void RulesWidget::detectClicked()
     {
-    assert( detect_dlg == NULL );
+    assert( !detect_dlg );
     detect_dlg = new DetectDialog;
     connect( detect_dlg, TQ_SIGNAL( detectionDone( bool )), this, TQ_SLOT( detected( bool )));
     detect_dlg->detect( 0 );
@@ -593,7 +593,7 @@ void RulesWidget::detected( bool ok )
         prefillUnusedValues( info );
         }
     delete detect_dlg;
-    detect_dlg = NULL;
+    detect_dlg = nullptr;
     detect_dlg_ok = ok;
     }
 

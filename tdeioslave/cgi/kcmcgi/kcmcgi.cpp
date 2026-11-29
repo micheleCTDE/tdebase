@@ -70,10 +70,10 @@ KCMCgi::KCMCgi(TQWidget *parent, const char *name)
   TDEAboutData *about =
     new TDEAboutData( I18N_NOOP("kcmcgi"),
                     I18N_NOOP("CGI TDEIO Slave Control Module"),
-                    0, 0, TDEAboutData::License_GPL,
+                    nullptr, nullptr, TDEAboutData::License_GPL,
                     I18N_NOOP("(c) 2002 Cornelius Schumacher") );
 
-  about->addAuthor( "Cornelius Schumacher", 0, "schumacher@kde.org" );
+  about->addAuthor( "Cornelius Schumacher", nullptr, "schumacher@kde.org" );
   setAboutData(about);
 }
 

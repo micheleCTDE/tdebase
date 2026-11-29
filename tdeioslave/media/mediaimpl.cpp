@@ -36,7 +36,7 @@
 
 #include <config.h>
 
-MediaImpl::MediaImpl() : TQObject(), DCOPObject("mediaimpl"), mp_mounting(0L)
+MediaImpl::MediaImpl() : TQObject(), DCOPObject("mediaimpl"), mp_mounting(nullptr)
 {
 
 }
@@ -270,7 +270,7 @@ bool MediaImpl::ensureMediumMounted(Medium &medium)
 		  tqApp->eventLoop()->enterLoop();
 		}
 
-		mp_mounting = 0L;
+		mp_mounting = nullptr;
 		
 		tdeApp->dcopClient()
 		->disconnectDCOPSignal("kded", "mediamanager",

@@ -111,12 +111,12 @@ bool onAllDesktopsButtonOnLeft = true;
 bool coloredFrame		= true;
 bool extraSlim = false;
 
-KPixmap* titleBlocks 	= NULL;
-KPixmap* ititleBlocks 	= NULL;
-KPixmap* pinDownPix		= NULL;
-KPixmap* pinUpPix		= NULL;
-KPixmap* ipinDownPix	= NULL;
-KPixmap* ipinUpPix		= NULL;
+KPixmap* titleBlocks 	= nullptr;
+KPixmap* ititleBlocks 	= nullptr;
+KPixmap* pinDownPix		= nullptr;
+KPixmap* pinUpPix		= nullptr;
+KPixmap* ipinDownPix	= nullptr;
+KPixmap* ipinUpPix		= nullptr;
 static int normalTitleHeight;
 static int toolTitleHeight;
 static int borderWidth;
@@ -322,7 +322,7 @@ void QuartzHandler::createPixmaps()
 	p.begin( pinUpPix );
 	p.fillRect( 0, 0, 16, 16, c);
 	kColorBitmaps( &p, g2, 0, 1, 16, 16, true, pinup_white_bits,
-					pinup_gray_bits, NULL, NULL, pinup_dgray_bits, NULL );
+					pinup_gray_bits, nullptr, nullptr, pinup_dgray_bits, nullptr );
 	p.end();
 
 	pinDownPix = new KPixmap();
@@ -330,7 +330,7 @@ void QuartzHandler::createPixmaps()
 	p.begin( pinDownPix );
 	p.fillRect( 0, 0, 16, 16, c);
 	kColorBitmaps( &p, g2, 0, 1, 16, 16, true, pindown_white_bits,
-					pindown_gray_bits, NULL, NULL, pindown_dgray_bits, NULL );
+					pindown_gray_bits, nullptr, nullptr, pindown_dgray_bits, nullptr );
 	p.end();
 
 
@@ -344,7 +344,7 @@ void QuartzHandler::createPixmaps()
 	p.begin( ipinUpPix );
 	p.fillRect( 0, 0, 16, 16, c);
 	kColorBitmaps( &p, g2, 0, 1, 16, 16, true, pinup_white_bits,
-					pinup_gray_bits, NULL, NULL, pinup_dgray_bits, NULL );
+					pinup_gray_bits, nullptr, nullptr, pinup_dgray_bits, nullptr );
 	p.end();
 
 	ipinDownPix = new KPixmap();
@@ -352,7 +352,7 @@ void QuartzHandler::createPixmaps()
 	p.begin( ipinDownPix );
 	p.fillRect( 0, 0, 16, 16, c);
 	kColorBitmaps( &p, g2, 0, 1, 16, 16, true, pindown_white_bits,
-					pindown_gray_bits, NULL, NULL, pindown_dgray_bits, NULL );
+					pindown_gray_bits, nullptr, nullptr, pindown_dgray_bits, nullptr );
 	p.end();
 }
 
@@ -383,7 +383,7 @@ QuartzButton::QuartzButton(ButtonType type, QuartzClient *parent, const char *na
     // Eliminate any possible background flicker
     setBackgroundMode( TQWidget::NoBackground );
 
-	deco = 0;
+	deco = nullptr;
 }
 
 
@@ -409,7 +409,7 @@ void QuartzButton::reset(unsigned long changed)
 				setBitmap( isOn() ? minmax_bits : maximize_bits );
 				break;
 			case OnAllDesktopsButton:
-				setBitmap(0);
+				setBitmap(nullptr);
 				break;
 			case ShadeButton:
 				setBitmap( isOn() ? shade_on_bits : shade_off_bits );
@@ -421,7 +421,7 @@ void QuartzButton::reset(unsigned long changed)
 				setBitmap( isOn() ? below_on_bits : below_off_bits );
 				break;
 			default:
-				setBitmap(0);
+				setBitmap(nullptr);
 				break;
 		}
 
@@ -432,7 +432,7 @@ void QuartzButton::reset(unsigned long changed)
 void QuartzButton::setBitmap(const unsigned char *bitmap)
 {
 	delete deco;
-	deco = 0;
+	deco = nullptr;
 
 	if (bitmap) {
 		deco = new TQBitmap(10, 10, bitmap, true);
@@ -617,7 +617,7 @@ KCommonDecorationButton *QuartzClient::createButton(ButtonType type)
             return new QuartzButton(ShadeButton, this, "shade");
 
         default:
-            return 0;
+            return nullptr;
     }
 }
 

@@ -253,7 +253,7 @@ Client* findClientInList( const ClientList& list, T predicate )
         if ( predicate( const_cast< const Client* >( *it)))
             return *it;
         }
-    return NULL;
+    return nullptr;
     }
 
 inline

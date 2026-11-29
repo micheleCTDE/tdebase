@@ -95,7 +95,7 @@ void NotifierModule::defaults()
 void NotifierModule::updateListBox()
 {
 	m_view->actionsList->clear();
-	slotActionSelected( 0L );
+	slotActionSelected( nullptr );
 
 	TQValueList<NotifierAction*> services;
 	if ( m_mimetype.isEmpty() )
@@ -117,20 +117,20 @@ void NotifierModule::updateListBox()
 
 void NotifierModule::slotActionSelected(TQListBoxItem *item)
 {
-	NotifierAction *action = 0L;
+	NotifierAction *action = nullptr;
 
-	if ( item!=0L )
+	if ( item )
 	{
 		ActionListBoxItem *action_item
 			= static_cast<ActionListBoxItem*>(item);
 		action = action_item->action();
 	}
 
-	bool isWritable = action!=0L && action->isWritable();
+	bool isWritable = action && action->isWritable();
 	m_view->deleteButton->setEnabled( isWritable );
 	m_view->editButton->setEnabled( isWritable );
 	m_view->addButton->setEnabled( true );
-	m_view->toggleAutoButton->setEnabled( action!=0L && !m_mimetype.isEmpty() );
+	m_view->toggleAutoButton->setEnabled( action && !m_mimetype.isEmpty() );
 }
 
 void NotifierModule::slotMimeTypeChanged(int index)

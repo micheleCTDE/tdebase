@@ -61,7 +61,7 @@ MacProtocol::~MacProtocol() {
     logStream = 0;
 */
     delete myTDEProcess;
-    myTDEProcess = 0L;
+    myTDEProcess = nullptr;
 }
 
 //get() called when a file is to be read
@@ -117,7 +117,7 @@ void MacProtocol::get(const KURL& url) {
     }
 
     //clean up
-    delete myTDEProcess; myTDEProcess = 0;
+    delete myTDEProcess; myTDEProcess = nullptr;
     //finish
     data(TQByteArray());
     finished();
@@ -145,7 +145,7 @@ void MacProtocol::listDir(const KURL& url) {
         }
 
         //clean up
-        delete myTDEProcess; myTDEProcess = 0;
+        delete myTDEProcess; myTDEProcess = nullptr;
         disconnect(myTDEProcess, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)),
                 this, TQ_SLOT(slotGetStdOutput(TDEProcess *, char *, int)));
 
@@ -155,7 +155,7 @@ void MacProtocol::listDir(const KURL& url) {
             TQString line = in.readLine(); //throw away top file which shows current directory
             line = in.readLine();
 
-            while (line != NULL) {
+            while (!line.isNull()) {
                 //1.0.4 puts this funny line in sometimes, we don't want it
                 if (line.contains("Thread               ") == 0) {
                     entry = makeUDS(line);
@@ -202,7 +202,7 @@ TQValueList<TDEIO::UDSAtom> MacProtocol::doStat(const KURL& url) {
         }
 
         //clean up
-        delete myTDEProcess; myTDEProcess = 0;
+        delete myTDEProcess; myTDEProcess = nullptr;
         disconnect(myTDEProcess, TQ_SIGNAL(receivedStdout(TDEProcess *, char *, int)),
                 this, TQ_SLOT(slotGetStdOutput(TDEProcess *, char *, int)));
 
@@ -251,7 +251,7 @@ TQString MacProtocol::prepareHP(const KURL& url) {
         device = query.mid(modepos + 4);
         config->writeEntry("device",device);
     }
-    delete config; config = 0;
+    delete config; config = nullptr;
 
     //first we run just hpmount and check the output to see if it's version 1.0.2 or 1.0.4
     myTDEProcess = new TDEProcess();
@@ -268,7 +268,7 @@ TQString MacProtocol::prepareHP(const KURL& url) {
         version102 = false;
     }
 
-    delete myTDEProcess; myTDEProcess = 0;
+    delete myTDEProcess; myTDEProcess = nullptr;
     disconnect(myTDEProcess, TQ_SIGNAL(receivedStderr(TDEProcess *, char *, int)),
             this, TQ_SLOT(slotGetStdOutput(TDEProcess *, char *, int)));
 
@@ -289,11 +289,11 @@ TQString MacProtocol::prepareHP(const KURL& url) {
                    "that you have permission to read the partition (ls -l /dev/hdaX)\n"
                    "and that you have specified the correct partition.\n"
                    "You can specify partitions by adding ?dev=/dev/hda2 to the URL."));
-        return NULL;
+        return nullptr;
     }
 
     //clean up
-    delete myTDEProcess; myTDEProcess = 0;
+    delete myTDEProcess; myTDEProcess = nullptr;
 
     //escape any funny characters
     //TODO are there any more characters to escape?
@@ -318,11 +318,11 @@ TQString MacProtocol::prepareHP(const KURL& url) {
         if ((!myTDEProcess->normalExit()) || (!myTDEProcess->exitStatus() == 0)) {
             error(ERR_SLAVE_DEFINED,
                   i18n("hpcd did not exit normally - please ensure it is installed"));
-            return NULL;
+            return nullptr;
         }
 
         //clean up
-        delete myTDEProcess; myTDEProcess = 0;
+        delete myTDEProcess; myTDEProcess = nullptr;
 
         s = path.find('/');
     }

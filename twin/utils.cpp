@@ -88,7 +88,7 @@ void Motif::readFlags( WId w, bool& noborder, bool& resize, bool& move,
     int format;
     unsigned long length, after;
     unsigned char* data;
-    MwmHints* hints = 0;
+    MwmHints* hints = nullptr;
     if ( XGetWindowProperty( tqt_xdisplay(), w, atoms->motif_wm_hints, 0, 5,
                              False, atoms->motif_wm_hints, &type, &format,
                              &length, &after, &data ) == Success ) 
@@ -192,7 +192,7 @@ TQCString getStringProperty(WId w, Atom prop, char separator)
     int format, status;
     unsigned long nitems = 0;
     unsigned long extra = 0;
-    unsigned char *data = 0;
+    unsigned char *data = nullptr;
     TQCString result = "";
     KXErrorHandler handler; // ignore errors
     status = XGetWindowProperty( tqt_xdisplay(), w, prop, 0, 10000,
@@ -259,7 +259,7 @@ static Bool update_x_time_predicate( Display*, XEvent* event, XPointer )
 */
 void updateXTime()
     {
-    static TQWidget* w = 0;
+    static TQWidget* w = nullptr;
     if ( !w )
         w = new TQWidget;
     long data = 1;
@@ -267,11 +267,11 @@ void updateXTime()
                     PropModeAppend, (unsigned char*) &data, 1);
     next_x_time = CurrentTime;
     XEvent dummy;
-    XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, NULL );
+    XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, nullptr );
     if( next_x_time == CurrentTime )
         {
         XSync( tqt_xdisplay(), False );
-        XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, NULL );
+        XCheckIfEvent( tqt_xdisplay(), &dummy, update_x_time_predicate, nullptr );
         }
     assert( next_x_time != CurrentTime );
     set_tqt_x_time(next_x_time);
@@ -333,7 +333,7 @@ bool isLocalMachine( const TQCString& host )
             hints.ai_socktype = SOCK_STREAM;
             hints.ai_flags |= AI_CANONNAME;
 
-            if( getaddrinfo( host, NULL, &hints, &res ) != 0)
+            if( getaddrinfo( host, nullptr, &hints, &res ) != 0)
                 return false;
             for(addr = res; !is_local && addr; addr = addr->ai_next)
                 {

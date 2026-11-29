@@ -44,9 +44,9 @@
 
 static const TDECmdLineOptions options[] =
 {
-    { "+protocol", I18N_NOOP( "Protocol name" ), 0 },
-    { "+pool", I18N_NOOP( "Socket name" ), 0 },
-    { "+app", I18N_NOOP( "Socket name" ), 0 },
+    { "+protocol", I18N_NOOP( "Protocol name" ), nullptr },
+    { "+pool", I18N_NOOP( "Socket name" ), nullptr },
+    { "+app", I18N_NOOP( "Socket name" ), nullptr },
     TDECmdLineLastOption
 };
 
@@ -56,7 +56,7 @@ extern "C" {
         //TDEInstance instance( "tdeio_trash" );
         // TDEApplication is necessary to use tdeio_file
         TDEApplication::disableAutoDcopRegistration();
-        TDECmdLineArgs::init(argc, argv, "tdeio_trash", 0, 0, 0, 0);
+        TDECmdLineArgs::init(argc, argv, "tdeio_trash", nullptr, nullptr, nullptr, 0);
         TDECmdLineArgs::addCmdLineOptions( options );
         TDEApplication app( false, false, false );
 

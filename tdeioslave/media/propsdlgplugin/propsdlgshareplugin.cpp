@@ -51,7 +51,7 @@ class PropsDlgSharePlugin::Private
 
 PropsDlgSharePlugin::PropsDlgSharePlugin( KPropertiesDialog *dlg,
 					  const char *, const TQStringList & )
-  : KPropsDlgPlugin(dlg), d(0)
+  : KPropsDlgPlugin(dlg), d(nullptr)
 {
   if (properties->items().count() != 1)
     return;

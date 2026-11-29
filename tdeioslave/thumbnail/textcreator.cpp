@@ -37,8 +37,8 @@ extern "C"
 }
 
 TextCreator::TextCreator()
-    : m_splitter(0),
-      m_data(0),
+    : m_splitter(nullptr),
+      m_data(nullptr),
       m_dataSize(0)
 {
 }

@@ -40,7 +40,7 @@ namespace KWinInternal
 extern TQPixmap* twin_get_menu_pix_hack();
 
 TabBox::TabBox( Workspace *ws, const char *name )
-    : TQFrame( 0, name, TQt::WNoAutoErase ), current_client( NULL ), wspace(ws)
+    : TQFrame( nullptr, name, TQt::WNoAutoErase ), current_client( nullptr ), wspace(ws)
     {
     setFrameStyle(TQFrame::StyledPanel | TQFrame::Plain);
     setLineWidth(2);
@@ -118,12 +118,12 @@ void TabBox::createClientList(ClientList &list, int desktop /*-1 = all*/, Client
 
     while ( c )
         {
-        Client* add = NULL;
+        Client* add = nullptr;
         if ( ((desktop == -1) || c->isOnDesktop(desktop))
              && c->wantsTabFocus() )
             { // don't add windows that have modal dialogs
             Client* modal = c->findModal();
-            if( modal == NULL || modal == c )
+            if( !modal || modal == c )
                 add = c;
             else if( !list.contains( modal ))
                 add = modal;
@@ -134,16 +134,16 @@ void TabBox::createClientList(ClientList &list, int desktop /*-1 = all*/, Client
             }
         if(appsOnly && (TQString::compare( startClass, c->resourceClass()) != 0))
             {
-            add = NULL;
+            add = nullptr;
             }
 
         if( options->separateScreenFocus && options->xineramaEnabled )
             {
             if( c->screen() != workspace()->activeScreen())
-                add = NULL;
+                add = nullptr;
             }
 
-        if( add != NULL )
+        if( add )
             {
             if ( start == add )
                 {
@@ -159,7 +159,7 @@ void TabBox::createClientList(ClientList &list, int desktop /*-1 = all*/, Client
         else
           {
           if ( idx >= (workspace()->stackingOrder().size()-1) )
-            c = 0;
+            c = nullptr;
           else
             c = workspace()->stackingOrder()[++idx];
           }
@@ -266,7 +266,7 @@ void TabBox::nextPrev( bool next)
     {
     if ( mode() == WindowsMode )
         {
-        Client* firstClient = NULL;
+        Client* firstClient = nullptr;
         Client* client = current_client;
         do
             {
@@ -283,7 +283,7 @@ void TabBox::nextPrev( bool next)
             else if (client == firstClient)
                 {
 		// No candidates found.
-                client = 0;
+                client = nullptr;
                 break;
                 }
             } while ( client && !clients.contains( client ));
@@ -324,9 +324,9 @@ void TabBox::nextPrev( bool next)
 Client* TabBox::currentClient()
     {
     if ( mode() != WindowsMode )
-        return 0;
+        return nullptr;
     if (!workspace()->hasClient( current_client ))
-        return 0;
+        return nullptr;
     return current_client;
     }
 
@@ -539,7 +539,7 @@ void TabBox::drawContents( TQPainter * )
             int x1 = x + 5 + iconWidth + 8 + wmax + 5;
 
             ClientList list;
-            createClientList(list, iDesktop, 0, false);
+            createClientList(list, iDesktop, nullptr, false);
             // clients are in reversed stacking order
             for (ClientList::ConstIterator it = list.fromLast(); it != list.end(); --it)
               {
@@ -570,7 +570,7 @@ void TabBox::drawContents( TQPainter * )
 void TabBox::updateOutline()
     {
     Client* c = currentClient();
-    if( !options->tabboxOutline || c == NULL || this->isHidden() || !c->isShown( true ) || !c->isOnCurrentDesktop())
+    if( !options->tabboxOutline || !c || this->isHidden() || !c->isShown( true ) || !c->isOnCurrentDesktop())
         {
         XUnmapWindow( tqt_xdisplay(), outline_left );
         XUnmapWindow( tqt_xdisplay(), outline_right );
@@ -1039,7 +1039,7 @@ void Workspace::walkThroughDesktops( bool forward )
 
 void Workspace::CDEWalkThroughWindows( bool forward )
     {
-    Client* c = NULL;
+    Client* c = nullptr;
 // this function find the first suitable client for unreasonable focus
 // policies - the topmost one, with some exceptions (can't be keepabove/below,
 // otherwise it gets stuck on them)
@@ -1063,7 +1063,7 @@ void Workspace::CDEWalkThroughWindows( bool forward )
         options_traverse_all = TDEGlobal::config()->readBoolEntry("TraverseAll", false );
         }
 
-    Client* firstClient = 0;
+    Client* firstClient = nullptr;
     do
         {
         nc = forward ? nextStaticClient(nc) : previousStaticClient(nc);
@@ -1076,7 +1076,7 @@ void Workspace::CDEWalkThroughWindows( bool forward )
         else if (nc == firstClient)
             {
             // No candidates found.
-            nc = 0;
+            nc = nullptr;
             break;
             }
         } while (nc && nc != c &&
@@ -1297,7 +1297,7 @@ int Workspace::previousDesktopFocusChain( int iDesktop ) const
 Client* Workspace::nextFocusChainClient( Client* c ) const
     {
     if ( global_focus_chain.isEmpty() )
-        return 0;
+        return nullptr;
     ClientList::ConstIterator it = global_focus_chain.find( c );
     if ( it == global_focus_chain.end() )
         return global_focus_chain.last();
@@ -1314,7 +1314,7 @@ Client* Workspace::nextFocusChainClient( Client* c ) const
 Client* Workspace::previousFocusChainClient( Client* c ) const
     {
     if ( global_focus_chain.isEmpty() )
-        return 0;
+        return nullptr;
     ClientList::ConstIterator it = global_focus_chain.find( c );
     if ( it == global_focus_chain.end() )
         return global_focus_chain.first();
@@ -1331,7 +1331,7 @@ Client* Workspace::previousFocusChainClient( Client* c ) const
 Client* Workspace::nextStaticClient( Client* c ) const
     {
     if ( !c || clients.isEmpty() )
-        return 0;
+        return nullptr;
     ClientList::ConstIterator it = clients.find( c );
     if ( it == clients.end() )
         return clients.first();
@@ -1347,7 +1347,7 @@ Client* Workspace::nextStaticClient( Client* c ) const
 Client* Workspace::previousStaticClient( Client* c ) const
     {
     if ( !c || clients.isEmpty() )
-        return 0;
+        return nullptr;
     ClientList::ConstIterator it = clients.find( c );
     if ( it == clients.end() )
         return clients.last();
@@ -1369,7 +1369,7 @@ bool Workspace::establishTabBoxGrab()
     // the active client, which may not have it.
     assert( !forced_global_mouse_grab );
     forced_global_mouse_grab = true;
-    if( active_client != NULL )
+    if( active_client )
         active_client->updateMouseGrab();
     return true;
     }
@@ -1379,7 +1379,7 @@ void Workspace::removeTabBoxGrab()
     XUngrabKeyboard(tqt_xdisplay(), get_tqt_x_time());
     assert( forced_global_mouse_grab );
     forced_global_mouse_grab = false;
-    if( active_client != NULL )
+    if( active_client )
         active_client->updateMouseGrab();
     }
 

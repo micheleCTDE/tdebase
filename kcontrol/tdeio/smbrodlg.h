@@ -33,7 +33,7 @@ class SMBRoOptions : public TDECModule
 {
    TQ_OBJECT
    public:
-      SMBRoOptions(TQWidget *parent = 0);
+      SMBRoOptions(TQWidget *parent = nullptr);
       ~SMBRoOptions();
 
       virtual void load();

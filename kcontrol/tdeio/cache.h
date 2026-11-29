@@ -31,7 +31,7 @@ class KCacheConfigDialog : public TDECModule
   TQ_OBJECT
   
 public:
-  KCacheConfigDialog( TQWidget* parent = 0 );
+  KCacheConfigDialog( TQWidget* parent = nullptr );
   ~KCacheConfigDialog() {};
   
   virtual void load();

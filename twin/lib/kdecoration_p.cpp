@@ -33,7 +33,7 @@ DEALINGS IN THE SOFTWARE.
 KDecorationOptionsPrivate::KDecorationOptionsPrivate()
     {
     for(int i=0; i < NUM_COLORS*2; ++i)
-        cg[i] = NULL;
+        cg[i] = nullptr;
     }
 
 KDecorationOptionsPrivate::~KDecorationOptionsPrivate()
@@ -44,7 +44,7 @@ KDecorationOptionsPrivate::~KDecorationOptionsPrivate()
         if(cg[i])
             {
             delete cg[i];
-            cg[i] = NULL;
+            cg[i] = nullptr;
             }
         }
     }
@@ -214,7 +214,7 @@ unsigned long KDecorationOptionsPrivate::updateKWinSettings( TDEConfig* config )
         if(cg[i])
             {
             delete cg[i];
-            cg[i] = NULL;
+            cg[i] = nullptr;
             }
         }
 

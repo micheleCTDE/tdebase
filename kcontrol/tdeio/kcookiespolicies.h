@@ -41,7 +41,7 @@ class KCookiesPolicies : public TDECModule
     TQ_OBJECT
 
 public:
-    KCookiesPolicies(TQWidget *parent = 0);
+    KCookiesPolicies(TQWidget *parent = nullptr);
     ~KCookiesPolicies();
 
     virtual void load();

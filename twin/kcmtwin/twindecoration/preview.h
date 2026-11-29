@@ -39,7 +39,7 @@ class KDecorationPreview
         //       and an inactive window.
         enum Windows { Inactive = 0, Active, NumWindows };
 
-        KDecorationPreview( TQWidget* parent = NULL, const char* name = NULL );
+        KDecorationPreview( TQWidget* parent = nullptr, const char* name = nullptr );
         virtual ~KDecorationPreview();
         bool recreateDecoration( KDecorationPlugins* plugin );
         void enablePreview();

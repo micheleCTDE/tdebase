@@ -160,7 +160,7 @@ bool Client::manage( Window w, bool isMapped )
             {
             ClientList mainclients = mainClients();
             bool on_current = false;
-            Client* maincl = NULL;
+            Client* maincl = nullptr;
             // this is slightly duplicated from Placement::placeOnMainWindow()
             for( ClientList::ConstIterator it = mainclients.begin();
                  it != mainclients.end();
@@ -174,7 +174,7 @@ bool Client::manage( Window w, bool isMapped )
                 }
             if( on_current )
                 desk = workspace()->currentDesktop();
-            else if( maincl != NULL )
+            else if( maincl )
                 desk = maincl->desktop();
             }
         if ( info->desktop() )
@@ -449,7 +449,7 @@ bool Client::manage( Window w, bool isMapped )
     XLowerWindow( tqt_xdisplay(), frameId());
 
     // set initial user time directly
-    user_time = readUserTimeMapTimestamp( asn_valid ? &asn_id : NULL, asn_valid ? &asn_data : NULL, session );
+    user_time = readUserTimeMapTimestamp( asn_valid ? &asn_id : nullptr, asn_valid ? &asn_data : nullptr, session );
     group()->updateUserTime( user_time ); // and do what Client::updateUserTime() does
 
     if( isTopMenu()) // they're shown in Workspace::addClient() if their mainwindow
@@ -466,7 +466,7 @@ bool Client::manage( Window w, bool isMapped )
         if( session )
             allow = session->active
                 && ( !workspace()->wasUserInteraction()
-                    || workspace()->activeClient() == NULL || workspace()->activeClient()->isDesktop());
+                    || !workspace()->activeClient() || workspace()->activeClient()->isDesktop());
         else
             allow = workspace()->allowClientActivation( this, userTime(), false );
 

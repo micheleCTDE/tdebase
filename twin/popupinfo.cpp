@@ -33,7 +33,7 @@ namespace KWinInternal
 {
 
 PopupInfo::PopupInfo( Workspace* ws, const char *name )
-    : TQWidget( 0, name ), workspace( ws )
+    : TQWidget( nullptr, name ), workspace( ws )
     {
     m_infoString = "";
     m_shown = false;

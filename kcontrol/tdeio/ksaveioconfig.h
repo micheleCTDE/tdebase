@@ -80,10 +80,10 @@ public:
 
 
   /** Update all running io-slaves */
-  static void updateRunningIOSlaves (TQWidget * parent = 0L);
+  static void updateRunningIOSlaves (TQWidget * parent = nullptr);
 
   /** Update proxy scout */
-  static void updateProxyScout( TQWidget * parent = 0L );
+  static void updateProxyScout( TQWidget * parent = nullptr );
 
 protected:
   static TDEConfig* config ();

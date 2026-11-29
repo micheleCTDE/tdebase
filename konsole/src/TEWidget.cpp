@@ -1955,22 +1955,6 @@ bool TEWidget::eventFilter( TQObject *obj, TQEvent *e )
     emit keyPressedSignal(ke);
     return true;
   }
-  if ( e->type() == TQEvent::KeyRelease )
-  {
-    TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
-    emit keyReleasedSignal(ke);
-    return true;
-  }
-  if ( e->type() == TQEvent::FocusIn )
-  {
-    TQFocusEvent *fe = static_cast<TQFocusEvent*>(e);
-    if (fe->gotFocus())
-    {
-      emit focusInSignal(fe);
-      // Do NOT return here otherwise the focusInEvent below will not fire, causing cursor drawing problems on focus
-      // See Bug 2142
-    }
-  }
   if ( e->type() == TQEvent::Enter )
   {
     TQObject::disconnect( (TQObject*)cb, TQ_SIGNAL(dataChanged()),

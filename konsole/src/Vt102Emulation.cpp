@@ -1060,8 +1060,10 @@ void Vt102Emulation::scrollLock(const bool lock)
    the complications towards a configuration file [see KeyTrans class].
 */
 
-void Vt102Emulation::doKeyPress(TQKeyEvent* ev)
+void Vt102Emulation::onKeyPress(TQKeyEvent* ev)
 {
+  if (!m_listenToKeyPress) return; // someone else gets the keys
+
   emit notifySessionState(NOTIFYNORMAL);
 
   // lookup in keyboard translation table ...
@@ -1070,7 +1072,7 @@ void Vt102Emulation::doKeyPress(TQKeyEvent* ev)
   int len;
   bool metaspecified;
   int bits = encodeMode(MODE_NewLine      , BITS_NewLine  ) + // OLD,
-             encodeMode(MODE_Ansi          , BITS_Ansi     ) + // OBSOLETE,
+             encodeMode(MODE_Ansi         , BITS_Ansi     ) + // OBSOLETE,
              encodeMode(MODE_AppCuKeys    , BITS_AppCuKeys) + // VT100 stuff
              encodeMode(MODE_AppScreen    , BITS_AppScreen) + // VT100 stuff
              encodeStat(TQt::ControlButton, BITS_Control  ) +
@@ -1115,7 +1117,7 @@ void Vt102Emulation::doKeyPress(TQKeyEvent* ev)
   if (cmd==CMD_send)
   {
     bool escPrefix = (ev->state() & TQt::AltButton) ||
-        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed) && !metaspecified);
+        (m_metaKeyMode && (ev->state() & TQt::MetaButton) && !metaspecified);
     TQByteArray seq;
     seq.resize(escPrefix ? len + 1 : len);
     char *p = seq.data();
@@ -1138,7 +1140,7 @@ void Vt102Emulation::doKeyPress(TQKeyEvent* ev)
       ((ev->state() & TQt::ControlButton) && ev->key() == TQt::Key_At))
   {
     bool escPrefix = (ev->state() & TQt::AltButton) ||
-        (m_metaKeyMode && ((ev->state() & TQt::MetaButton) || m_metaIsPressed));
+        (m_metaKeyMode && (ev->state() & TQt::MetaButton));
     TQCString tmpText = m_codec->fromUnicode(ev->text());   // encode for application
     // In case of the NUL byte (Ctrl+@), the text is empty,
     // so we need to recover the byte from ev->ascii().

@@ -30,7 +30,11 @@ include_directories(
 
 tde_add_library( ksysguardd STATIC
   SOURCES
-    ProcessList.c Memory.c stat.c netdev.c apm.c acpi.c
+    ProcessList.c ProcessTable.c Memory.c stat.c netdev.c apm.c acpi.c
     loadavg.c cpuinfo.c lmsensors.c netstat.c diskstat.c
     logfile.c i8k.c
 )
+
+if( BUILD_KSYSGUARD_LINUX_COLLECTOR_TESTS )
+  add_subdirectory( tests )
+endif( BUILD_KSYSGUARD_LINUX_COLLECTOR_TESTS )

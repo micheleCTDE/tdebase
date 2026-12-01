@@ -33,16 +33,16 @@
 #include "../../gui/SignalIDs.h"
 #include "Command.h"
 #include "PWUIDCache.h"
-#include "ccont.h"
 #include "ksysguardd.h"
 
 #include "ProcessList.h"
+#include "ProcessTable.h"
 
 #define BUFSIZE 1024
 #define TAGSIZE 32
 #define TDEINITLEN strlen( "tdeinit: " )
 
-static CONTAINER ProcessList = 0;
+static ProcessTable ProcessList;
 
 typedef struct {
   /**
@@ -142,21 +142,10 @@ static void validateStr( char* str )
     strcpy( str, " " );
 }
 
-static int processCmp( void* p1, void* p2 )
-{
-  return ( ((ProcessInfo*)p1)->pid - ((ProcessInfo*)p2)->pid );
-}
-
 static ProcessInfo* findProcessInList( int pid )
 {
-  ProcessInfo key;
-  long idx;
-
-  key.pid = pid;
-  if ( ( idx = search_ctnr( ProcessList, processCmp, &key ) ) < 0 )
-    return 0;
-
-  return get_ctnr( ProcessList, idx );
+  ProcessInfo* result = (ProcessInfo*)processTableFind( &ProcessList, pid );
+  return result;
 }
 
 static int updateProcess( int pid )
@@ -175,14 +164,18 @@ static int updateProcess( int pid )
     struct timeval tv;
 
     ps = (ProcessInfo*)malloc( sizeof( ProcessInfo ) );
+    if ( !ps )
+      return -1;
     ps->pid = pid;
     ps->alive = 0;
 
     gettimeofday( &tv, 0 );
     ps->centStamp = tv.tv_sec * 100 + tv.tv_usec / 10000;
 
-    push_ctnr( ProcessList, ps );
-    bsort_ctnr( ProcessList, processCmp );
+    if ( processTableInsert( &ProcessList, pid, ps ) != 0 ) {
+      free( ps );
+      return -1;
+    }
   }
 
   snprintf( buf, BUFSIZE - 1, "/proc/%d/status", pid );
@@ -316,29 +309,28 @@ static int updateProcess( int pid )
   return 0;
 }
 
+static int keepAliveProcess( void *value, void *context )
+{
+  ProcessInfo* ps = (ProcessInfo*)value;
+  (void)context;
+  if ( !ps->alive )
+    return 0;
+  ps->alive = 0;
+  ++ProcessCount;
+  return 1;
+}
+
+static void destroyProcessInfo( void *value, void *context )
+{
+  (void)context;
+  free( value );
+}
+
 static void cleanupProcessList( void )
 {
-  ProcessInfo* ps;
-
   ProcessCount = 0;
-  /**
-    All processes that do not have the active flag set are assumed dead
-    and will be removed from the list. The alive flag is cleared.
-   */
-  for ( ps = first_ctnr( ProcessList ); ps; ps = next_ctnr( ProcessList ) ) {
-    if ( ps->alive ) {
-      /* Process is still alive. Just clear flag. */
-      ps->alive = 0;
-      ProcessCount++;
-    } else {
-      /**
-        Process has probably died. We remove it from the list and
-        destruct the data structure. i needs to be decremented so
-        that after i++ the next list element will be inspected.
-       */
-      free( remove_ctnr( ProcessList ) );
-    }
-  }
+  processTablePrune( &ProcessList, keepAliveProcess, destroyProcessInfo, NULL );
+  processTableSort( &ProcessList );
 }
 
 int updateProcessList( void )
@@ -376,7 +368,7 @@ void initProcessList( struct SensorModul* sm )
 {
   initPWUIDCache();
 
-  ProcessList = new_ctnr();
+  processTableInit( &ProcessList );
 
   registerMonitor( "pscount", "integer", printProcessCount, printProcessCountInfo, sm );
   registerMonitor( "ps", "table", printProcessList, printProcessListInfo, sm );
@@ -399,7 +391,7 @@ void exitProcessList( void )
     removeCommand( "setpriority" );
   }
 
-  destr_ctnr( ProcessList, free );
+  processTableDestroy( &ProcessList, destroyProcessInfo, NULL );
 
   exitPWUIDCache();
 }
@@ -414,11 +406,12 @@ void printProcessListInfo( const char* cmd )
 
 void printProcessList( const char* cmd )
 {
-  ProcessInfo* ps;
+  size_t i;
 
   (void)cmd;
 
-  for ( ps = first_ctnr( ProcessList ); ps; ps = next_ctnr( ProcessList ) ) {
+  for ( i = 0; i < processTableSize( &ProcessList ); ++i ) {
+    ProcessInfo* ps = (ProcessInfo*)processTableAt( &ProcessList, i );
     fprintf( CurrentClient, "%s\t%ld\t%ld\t%ld\t%ld\t%s\t%.2f\t%.2f\t%d\t%zu\t%zu"
              "\t%s\t%s\n", ps->name, (long)ps->pid, (long)ps->ppid,
              (long)ps->uid, (long)ps->gid, ps->status, ps->userLoad,

@@ -331,6 +331,8 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
         void slotWindowToScreen( int );
         void slotSwitchToNextScreen();
         void slotWindowToNextScreen();
+        void slotSwitchToPreviousScreen();
+        void slotWindowToPreviousScreen();
 
         void slotWindowMaximize();
         void slotWindowMaximizeVertical();

@@ -843,6 +843,11 @@ void Workspace::slotSwitchToNextScreen()
     slotSwitchToScreen(( activeScreen() + 1 ) % numScreens());
     }
 
+void Workspace::slotSwitchToPreviousScreen()
+    {
+    slotSwitchToScreen(( activeScreen() - 1 + numScreens() ) % numScreens());
+    }
+
 void Workspace::slotWindowToScreen( int i )
     {
     Client* c = active_popup_client ? active_popup_client : active_client;
@@ -864,6 +869,18 @@ void Workspace::slotWindowToNextScreen()
         && !c->isTopMenu())
         {
         sendClientToScreen( c, ( c->screen() + 1 ) % numScreens());
+        }
+    }
+
+void Workspace::slotWindowToPreviousScreen()
+    {
+    Client* c = active_popup_client ? active_popup_client : active_client;
+    if( c
+        && !c->isDesktop()
+        && !c->isDock()
+        && !c->isTopMenu())
+        {
+        sendClientToScreen( c, ( c->screen() - 1 + numScreens() ) % numScreens());
         }
     }
 

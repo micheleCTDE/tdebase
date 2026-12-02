@@ -32,6 +32,15 @@ License. See the file "COPYING" for the exact licensing terms.
 namespace KWinInternal
 {
 
+void Workspace::deleteScreenAreas( TQRect** areas, int desktops )
+    {
+    if( !areas )
+        return;
+    for( int i = 1; i <= desktops; ++i )
+        delete[] areas[ i ];
+    delete[] areas;
+    }
+
 //********************************************
 // Workspace
 //********************************************
@@ -41,6 +50,7 @@ namespace KWinInternal
  */
 void Workspace::desktopResized()
 {
+    updateActiveScreenForTopology();
     //printf("Workspace::desktopResized()\n");
     TQRect geom = TDEApplication::desktop()->geometry();
     NETSize desktop_geometry;
@@ -52,6 +62,15 @@ void Workspace::desktopResized()
     destroyActiveBorders();
     updateActiveBorders();
 }
+
+void Workspace::desktopScreenCountChanged( int screenCount )
+    {
+    const int effectiveScreenCount = screenCount > 0 ? screenCount : 1;
+    if( screenCount <= 0 || effectiveScreenCount != screenarea_screens
+        || screenarea_desktops != numberOfDesktops()
+        || !screenarea )
+        desktopResized();
+    }
 
 /*!
   Resizes the workspace after kdesktop signals a desktop resize
@@ -76,20 +95,24 @@ void Workspace::kDestopResized()
 void Workspace::updateClientArea( bool force )
     {
     TQDesktopWidget *desktopwidget = TDEApplication::desktop();
-    int nscreens = desktopwidget -> numScreens ();
+    const int desktopScreenCount = desktopwidget->numScreens();
+    const int nscreens = desktopScreenCount > 0 ? desktopScreenCount : 1;
+    const int desktop_count = numberOfDesktops();
 //    kdDebug () << "screens: " << nscreens << endl;
-    TQRect* new_wareas = new TQRect[ numberOfDesktops() + 1 ];
-    TQRect** new_sareas = new TQRect*[ numberOfDesktops() + 1];
+    TQRect* new_wareas = new TQRect[ desktop_count + 1 ];
+    TQRect** new_sareas = new TQRect*[ desktop_count + 1];
     TQRect* screens = new TQRect [ nscreens ];
     TQRect desktopArea = desktopwidget -> geometry ();
     for( int iS = 0;
             iS < nscreens;
             iS ++ )
         {
-            screens [iS] = desktopwidget -> screenGeometry (iS);
+            screens [iS] = desktopScreenCount > 0
+                ? desktopwidget->screenGeometry( iS )
+                : desktopwidget->geometry();
         }
     for( int i = 1;
-            i <= numberOfDesktops();
+            i <= desktop_count;
             ++i )
         {
             new_wareas[ i ] = desktopArea;
@@ -106,7 +129,7 @@ void Workspace::updateClientArea( bool force )
             TQRect r = (*it)->adjustedClientArea( desktopArea, desktopArea );
             if( (*it)->isOnAllDesktops())
                 for( int i = 1;
-                        i <= numberOfDesktops();
+                        i <= desktop_count;
                         ++i )
                     {
                         new_wareas[ i ] = new_wareas[ i ].intersect( r );
@@ -150,18 +173,18 @@ void Workspace::updateClientArea( bool force )
         TQRect topmenu_area = desktopArea;
         topmenu_area.setTop( topMenuHeight());
         for( int i = 1;
-             i <= numberOfDesktops();
+             i <= desktop_count;
              ++i )
             new_wareas[ i ] = new_wareas[ i ].intersect( topmenu_area );
         }
 
-    bool changed = force;
-
-    if (! screenarea)
-        changed = true;
+    bool changed = force || !workarea || !screenarea
+        || workarea_desktops != desktop_count
+        || screenarea_screens != nscreens
+        || screenarea_desktops != desktop_count;
 
     for( int i = 1;
-         !changed && i <= numberOfDesktops();
+         !changed && i <= desktop_count;
          ++i )
         {
             if( workarea[ i ] != new_wareas[ i ] )
@@ -178,11 +201,14 @@ void Workspace::updateClientArea( bool force )
         delete[] workarea;
         workarea = new_wareas;
         new_wareas = nullptr;
-        delete[] screenarea;
+        workarea_desktops = desktop_count;
+        deleteScreenAreas( screenarea, screenarea_desktops );
         screenarea = new_sareas;
         new_sareas = nullptr;
+        screenarea_screens = nscreens;
+        screenarea_desktops = desktop_count;
         NETRect r;
-        for( int i = 1; i <= numberOfDesktops(); i++)
+        for( int i = 1; i <= desktop_count; i++)
             {
             r.pos.x = workarea[ i ].x();
             r.pos.y = workarea[ i ].y();
@@ -202,7 +228,7 @@ void Workspace::updateClientArea( bool force )
             (*it)->checkWorkspacePosition();
         }
     delete[] screens;
-    delete[] new_sareas;
+    deleteScreenAreas( new_sareas, desktop_count );
     delete[] new_wareas;
     }
 
@@ -224,11 +250,32 @@ TQRect Workspace::clientArea( clientAreaOption opt, int screen, int desktop ) co
     if( desktop == NETWinInfo::OnAllDesktops || desktop == 0 )
         desktop = currentDesktop();
     TQDesktopWidget *desktopwidget = tdeApp->desktop();
-    TQRect sarea = screenarea // may be NULL during KWin initialization
+    const int desktop_count = numberOfDesktops();
+    if( desktop < 1 || desktop > desktop_count )
+        desktop = currentDesktop();
+    if( desktop < 1 || desktop > desktop_count )
+        desktop = 1;
+
+    const int desktop_screen_count = desktopwidget->numScreens();
+    const int screen_count = desktop_screen_count > 0 ? desktop_screen_count : 1;
+    if( screen < 0 || screen >= screen_count )
+        screen = desktop_screen_count > 0 ? desktopwidget->primaryScreen() : 0;
+    if( screen < 0 || screen >= screen_count )
+        screen = 0;
+
+    const bool screenarea_matches_topology = desktop_screen_count > 0
+        && screenarea
+        && screenarea_desktops == desktop_count
+        && screenarea_screens == screen_count;
+    TQRect sarea = screenarea_matches_topology
         ? screenarea[ desktop ][ screen ]
-        : desktopwidget->screenGeometry( screen );
-    TQRect warea = workarea[ desktop ].isNull()
-        ? tdeApp->desktop()->geometry()
+        : ( desktop_screen_count > 0
+            ? desktopwidget->screenGeometry( screen )
+            : desktopwidget->geometry());
+    const bool workarea_matches_desktops = workarea
+        && workarea_desktops == desktop_count;
+    TQRect warea = !workarea_matches_desktops || workarea[ desktop ].isNull()
+        ? desktopwidget->geometry()
         : workarea[ desktop ];
     switch (opt)
         {
@@ -277,10 +324,9 @@ TQRect Workspace::clientArea( clientAreaOption opt, int screen, int desktop ) co
         case FullArea:
             return desktopwidget->geometry();
         case ScreenArea:
-            if (desktopwidget->numScreens() < 2)
+            if (desktop_screen_count < 2)
                 return desktopwidget->geometry();
-            else
-                return desktopwidget->screenGeometry( screen );
+            return desktopwidget->screenGeometry( screen );
         }
     assert( false );
     return TQRect();

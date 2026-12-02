@@ -369,8 +369,8 @@ void Workspace::takeActivity( Client* c, int flags, bool handled )
         return;
         }
     c->takeActivity( flags, handled, Allowed );
-    if( !c->isOnScreen( active_screen ))
-        active_screen = c->screen();
+    if( !isValidActiveScreen( active_screen ) || !c->isOnScreen( active_screen ))
+        setActiveScreen( c->screen());
     }
 
 void Workspace::handleTakeActivity( Client* c, Time /*timestamp*/, int flags )
@@ -483,7 +483,7 @@ void Workspace::setCurrentScreen( int new_screen )
         get_focus = findDesktop( true, currentDesktop());
     if( get_focus && get_focus != mostRecentlyActivatedClient())
         requestFocus( get_focus );
-    active_screen = new_screen;
+    setActiveScreen( new_screen );
     }
 
 void Workspace::gotFocusIn( const Client* c )

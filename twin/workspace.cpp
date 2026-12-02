@@ -121,6 +121,8 @@ Workspace::Workspace( bool restore )
     current_desktop   (0),
     number_of_desktops(0),
     active_screen     (0),
+    active_screen_geometry(),
+    active_screen_geometry_valid(false),
     active_popup( nullptr ),
     active_popup_client( nullptr ),
     desktop_widget    (nullptr),
@@ -161,7 +163,10 @@ Workspace::Workspace( bool restore )
     layoutX(-1),
     layoutY(2),
     workarea(nullptr),
+    workarea_desktops(0),
     screenarea(nullptr),
+    screenarea_screens(0),
+    screenarea_desktops(0),
     managing_topmenus( false ),
     topmenu_selection( nullptr ),
     topmenu_watcher( nullptr ),
@@ -250,9 +255,11 @@ Workspace::Workspace( bool restore )
     popupinfo = new PopupInfo( this );
 
     init();
+    setActiveScreen( active_screen );
 
 #if (TQT_VERSION-0 >= 0x030200) // XRANDR support
     connect( tdeApp->desktop(), TQ_SIGNAL( resized( int )), TQ_SLOT( desktopResized()));
+    connect( tdeApp->desktop(), TQ_SIGNAL( screenCountChanged( int )), TQ_SLOT( desktopScreenCountChanged( int )));
 #endif
 
     if (!supportsCompMgr()) {
@@ -545,7 +552,8 @@ Workspace::~Workspace()
     delete supportWindow;
     delete mgr;
     delete[] workarea;
-    delete[] screenarea;
+    deleteScreenAreas( screenarea, screenarea_desktops );
+    screenarea = nullptr;
     delete startup;
     delete initPositioning;
     delete topmenu_watcher;
@@ -1129,11 +1137,17 @@ void Workspace::loadDesktopSettings()
     TDEConfigGroupSaver saver(c,groupname);
 
     int n = c->readNumEntry("Number", 4);
+    if( n < 1 )
+        n = 1;
     number_of_desktops = n;
-    delete workarea;
-    workarea = new TQRect[ n + 1 ];
-    delete screenarea;
+    TQRect* new_workarea = new TQRect[ n + 1 ];
+    delete[] workarea;
+    workarea = new_workarea;
+    workarea_desktops = n;
+    deleteScreenAreas( screenarea, screenarea_desktops );
     screenarea = nullptr;
+    screenarea_screens = 0;
+    screenarea_desktops = 0;
     rootInfo->setNumberOfDesktops( number_of_desktops );
     desktop_focus_chain.resize( n );
     // make it +1, so that it can be accessed as [1..numberofdesktops]
@@ -1588,6 +1602,8 @@ int Workspace::desktopDown( int desktop ) const
  */
 void Workspace::setNumberOfDesktops( int n )
     {
+    if( n < 1 )
+        n = 1;
     if ( n == number_of_desktops )
         return;
     int old_number_of_desktops = number_of_desktops;
@@ -1677,7 +1693,98 @@ int Workspace::numScreens() const
     {
     if( !options->xineramaEnabled )
         return 1;
-    return tqApp->desktop()->numScreens();
+    const int screens = tqApp->desktop()->numScreens();
+    return screens > 0 ? screens : 1;
+    }
+
+bool Workspace::isValidActiveScreen( int screen ) const
+    {
+    return screen >= 0 && screen < numScreens();
+    }
+
+int Workspace::fallbackActiveScreen() const
+    {
+    if( !options->xineramaEnabled )
+        return 0;
+    TQDesktopWidget* desktop = tdeApp->desktop();
+    const int screen = desktop->numScreens() > 0 ? desktop->primaryScreen() : 0;
+    return isValidActiveScreen( screen ) ? screen : 0;
+    }
+
+int Workspace::screenForGeometry( const TQRect& geometry ) const
+    {
+    if( !active_screen_geometry_valid )
+        return -1;
+
+    TQDesktopWidget* desktop = tdeApp->desktop();
+    const int screens = numScreens();
+    int best_screen = -1;
+    long long best_overlap = 0;
+    for( int screen = 0; screen < screens; ++screen )
+        {
+        TQRect screen_geometry = desktop->numScreens() > 0
+            ? desktop->screenGeometry( screen )
+            : desktop->geometry();
+        if( geometry == screen_geometry )
+            return screen;
+        TQRect overlap = geometry.intersect( screen_geometry );
+        const long long overlap_area = static_cast<long long>( overlap.width())
+            * static_cast<long long>( overlap.height());
+        if( overlap_area > best_overlap )
+            {
+            best_overlap = overlap_area;
+            best_screen = screen;
+            }
+        }
+    return best_screen;
+    }
+
+void Workspace::setActiveScreen( int screen )
+    {
+    if( !isValidActiveScreen( screen ))
+        screen = fallbackActiveScreen();
+    active_screen = screen;
+
+    TQDesktopWidget* desktop = tdeApp->desktop();
+    if( isValidActiveScreen( screen ))
+        {
+        active_screen_geometry = desktop->numScreens() > 0
+            ? desktop->screenGeometry( screen )
+            : desktop->geometry();
+        active_screen_geometry_valid = true;
+        }
+    else
+        {
+        active_screen_geometry = TQRect();
+        active_screen_geometry_valid = false;
+        }
+    }
+
+void Workspace::updateActiveScreenForTopology()
+    {
+    const int screens = numScreens();
+    int screen = -1;
+    const int previous_screen = screenForGeometry( active_screen_geometry );
+
+    if( options->activeMouseScreen )
+        screen = screenNumber( TQCursor::pos());
+    else if( activeClient())
+        {
+        if( isValidActiveScreen( previous_screen )
+            && activeClient()->isOnScreen( previous_screen ))
+            screen = previous_screen;
+        else
+            screen = screenNumber( activeClient()->geometry().center());
+        }
+
+    if( !isValidActiveScreen( screen )
+        && isValidActiveScreen( previous_screen ))
+        screen = previous_screen;
+    if( !isValidActiveScreen( screen ))
+        screen = fallbackActiveScreen();
+
+    if( screens > 0 )
+        setActiveScreen( screen );
     }
 
 int Workspace::activeScreen() const
@@ -1686,11 +1793,16 @@ int Workspace::activeScreen() const
         return 0;
     if( !options->activeMouseScreen )
         {
-        if( activeClient() && !activeClient()->isOnScreen( active_screen ))
-            return tqApp->desktop()->screenNumber( activeClient()->geometry().center());
-        return active_screen;
+        if( activeClient() && ( !isValidActiveScreen( active_screen )
+            || !activeClient()->isOnScreen( active_screen )))
+            {
+            const int screen = screenNumber( activeClient()->geometry().center());
+            return isValidActiveScreen( screen ) ? screen : fallbackActiveScreen();
+            }
+        return isValidActiveScreen( active_screen ) ? active_screen : fallbackActiveScreen();
         }
-    return tqApp->desktop()->screenNumber( TQCursor::pos());
+    const int screen = screenNumber( TQCursor::pos());
+    return isValidActiveScreen( screen ) ? screen : fallbackActiveScreen();
     }
 
 // check whether a client moved completely out of what's considered the active screen,
@@ -1701,8 +1813,8 @@ void Workspace::checkActiveScreen( const Client* c )
         return;
     if( !c->isActive())
         return;
-    if( !c->isOnScreen( active_screen ))
-        active_screen = c->screen();
+    if( !isValidActiveScreen( active_screen ) || !c->isOnScreen( active_screen ))
+        setActiveScreen( c->screen());
     }
 
 // called e.g. when a user clicks on a window, set active screen to be the screen
@@ -1711,7 +1823,7 @@ void Workspace::setActiveScreenMouse( TQPoint mousepos )
     {
     if( !options->xineramaEnabled )
         return;
-    active_screen = tqApp->desktop()->screenNumber( mousepos );
+    setActiveScreen( screenNumber( mousepos ));
     }
 
 TQRect Workspace::screenGeometry( int screen ) const
@@ -1725,11 +1837,15 @@ int Workspace::screenNumber( TQPoint pos ) const
     {
     if( !options->xineramaEnabled )
         return 0;
+    if( tqApp->desktop()->numScreens() < 1 )
+        return 0;
     return tqApp->desktop()->screenNumber( pos );
     }
 
 void Workspace::sendClientToScreen( Client* c, int screen )
     {
+    if( !isValidActiveScreen( screen ))
+        return;
     if( c->screen() == screen ) // don't use isOnScreen(), that's true even when only partially
         return;
     GeometryUpdatesPostponer blocker( c );
@@ -1744,7 +1860,7 @@ void Workspace::sendClientToScreen( Client* c, int screen )
          ++it )
         sendClientToScreen( *it, screen );
     if( c->isActive())
-        active_screen = screen;
+        setActiveScreen( screen );
     }
 
 

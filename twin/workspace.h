@@ -415,6 +415,7 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
         void gotTemporaryRulesMessage( const TQString& );
         void cleanupTemporaryRules();
         void writeWindowRules();
+        void desktopScreenCountChanged( int screenCount );
         void kipcMessage( int id, int data );
         void updateActiveBorders();
         void tileCurrentWindowToBorder(int position);
@@ -515,6 +516,12 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
         void closeActivePopup();
 
         void updateClientArea( bool force );
+        void setActiveScreen( int screen );
+        void updateActiveScreenForTopology();
+        int screenForGeometry( const TQRect& geometry ) const;
+        int fallbackActiveScreen() const;
+        bool isValidActiveScreen( int screen ) const;
+        static void deleteScreenAreas( TQRect** areas, int desktops );
 
         SystemTrayWindowList systemTrayWins;
 
@@ -522,6 +529,8 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
         int number_of_desktops;
         TQMemArray<int> desktop_focus_chain;
         int active_screen;
+        TQRect active_screen_geometry;
+        bool active_screen_geometry_valid;
 
         TQWidget* active_popup;
         Client* active_popup_client;
@@ -651,7 +660,10 @@ class Workspace : public TQObject, public KWinInterface, public KDecorationDefin
         Placement *initPositioning;
 
         TQRect* workarea; //  array of workareas for virtual desktops
+        int workarea_desktops;
         TQRect** screenarea; // array of workareas per xinerama screen for all virtual desktops
+        int screenarea_screens;
+        int screenarea_desktops;
 
         bool managing_topmenus;
         TDESelectionOwner* topmenu_selection;

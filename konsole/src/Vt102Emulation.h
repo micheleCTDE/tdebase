@@ -68,7 +68,7 @@ class Vt102Emulation : public Emulation
      */
     void changeGUI(TEWidget *newgui);
 
-    virtual void onKeyPress(TQKeyEvent*);
+    virtual void onKeyPress(TQKeyEvent *event);
 
     /**
      * Clears the screen.
@@ -81,7 +81,7 @@ class Vt102Emulation : public Emulation
     /** Sets the connection state of the terminal. */
     void setConnect(bool c);
 
-    char eraseChar();
+    char eraseChar() const;
 
   signals:
     /**

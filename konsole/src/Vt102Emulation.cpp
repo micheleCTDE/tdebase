@@ -104,7 +104,7 @@ void Vt102Emulation::reset()
   m_screen[0]->reset();
   resetCharset(1);
   m_screen[1]->reset();
-  setCodec(0);
+  setCodec(LocaleCodec);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -640,20 +640,20 @@ void Vt102Emulation::processToken(int token, int p, int q)
     case token_esc('<') : setMode(MODE_Ansi);                        break;
 
     // Escape codes of the form <ESC><any of '()+*%'> C
-    case token_esc_cs('(', '0') : setCharset(0, '0'); break;
-    case token_esc_cs('(', 'A') : setCharset(0, 'A'); break;
-    case token_esc_cs('(', 'B') : setCharset(0, 'B'); break;
-    case token_esc_cs(')', '0') : setCharset(1, '0'); break;
-    case token_esc_cs(')', 'A') : setCharset(1, 'A'); break;
-    case token_esc_cs(')', 'B') : setCharset(1, 'B'); break;
-    case token_esc_cs('*', '0') : setCharset(2, '0'); break;
-    case token_esc_cs('*', 'A') : setCharset(2, 'A'); break;
-    case token_esc_cs('*', 'B') : setCharset(2, 'B'); break;
-    case token_esc_cs('+', '0') : setCharset(3, '0'); break;
-    case token_esc_cs('+', 'A') : setCharset(3, 'A'); break;
-    case token_esc_cs('+', 'B') : setCharset(3, 'B'); break;
-    case token_esc_cs('%', 'G') : setCodec  (1);      break;
-    case token_esc_cs('%', '@') : setCodec  (0);      break;
+    case token_esc_cs('(', '0') : setCharset(0, '0');    break;
+    case token_esc_cs('(', 'A') : setCharset(0, 'A');    break;
+    case token_esc_cs('(', 'B') : setCharset(0, 'B');    break;
+    case token_esc_cs(')', '0') : setCharset(1, '0');    break;
+    case token_esc_cs(')', 'A') : setCharset(1, 'A');    break;
+    case token_esc_cs(')', 'B') : setCharset(1, 'B');    break;
+    case token_esc_cs('*', '0') : setCharset(2, '0');    break;
+    case token_esc_cs('*', 'A') : setCharset(2, 'A');    break;
+    case token_esc_cs('*', 'B') : setCharset(2, 'B');    break;
+    case token_esc_cs('+', '0') : setCharset(3, '0');    break;
+    case token_esc_cs('+', 'A') : setCharset(3, 'A');    break;
+    case token_esc_cs('+', 'B') : setCharset(3, 'B');    break;
+    case token_esc_cs('%', 'G') : setCodec(Utf8Codec);   break;
+    case token_esc_cs('%', '@') : setCodec(LocaleCodec); break;
 
     // Escape codes of the form <ESC>'#' C
     case token_esc_de('3') : /* Ignored: double high, top half     */            break;
@@ -946,7 +946,7 @@ void Vt102Emulation::processToken(int token, int p, int q)
    - Keyboard Events
 */
 
-void Vt102Emulation::sendString(const char* s)
+void Vt102Emulation::sendString(const char *s)
 {
   emit sendData(s, strlen(s));
 }
@@ -1060,7 +1060,7 @@ void Vt102Emulation::scrollLock(const bool lock)
    the complications towards a configuration file [see KeyTrans class].
 */
 
-void Vt102Emulation::onKeyPress(TQKeyEvent* ev)
+void Vt102Emulation::onKeyPress(TQKeyEvent *ev)
 {
   if (!m_listenToKeyPress) return; // someone else gets the keys
 
@@ -1426,10 +1426,10 @@ void Vt102Emulation::setConnect(bool c)
   }
 }
 
-char Vt102Emulation::eraseChar()
+char Vt102Emulation::eraseChar() const
 {
   int cmd = CMD_none;
-  const char* txt;
+  const char *txt;
   int len;
   bool metaspecified;
 
@@ -1452,7 +1452,7 @@ char Vt102Emulation::eraseChar()
     to inform about strings that cannot be decoded or handled by the emulation.
     \sa reportDecodingError
 */
-static void hexdump(int* s, int len)
+static void hexdump(int *s, int len)
 {
   int i;
   for (i = 0; i < len; i++)
@@ -1532,7 +1532,7 @@ static int xkb_init()
 static unsigned int xkb_scrolllock_mask()
 {
   int scrolllock_mask = 0;
-  XModifierKeymap* map = XGetModifierMapping(tqt_xdisplay());
+  XModifierKeymap *map = XGetModifierMapping(tqt_xdisplay());
   KeyCode scrolllock_keycode = XKeysymToKeycode(tqt_xdisplay(), XK_Scroll_Lock);
   if (scrolllock_keycode == NoSymbol)
   {

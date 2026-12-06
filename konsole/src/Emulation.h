@@ -36,132 +36,311 @@ class Screen;
 
 enum { NOTIFYNORMAL=0, NOTIFYBELL=1, NOTIFYACTIVITY=2, NOTIFYSILENCE=3 };
 
+/**
+ * Base class for terminal emulation back-ends.
+ *
+ * The back-end is responsible for decoding an incoming character stream and
+ * producing an output image of characters.
+ *
+ * When input from the terminal is received, the receiveData() slot should be called with
+ * the data which has arrived. The emulation will process the data and update the
+ * screen image accordingly. The codec used to decode the incoming character stream
+ * into the unicode characters used internally can be specified using setCodec().
+ *
+ * Two screens are maintained: the primary screen used by most programs and the
+ * alternate screen used by full-screen applications. setScreen() selects the
+ * active one. The size of each screen can be changed with setImageSize() and
+ * the amount of output history retained depends on the history type set with
+ * setHistory().
+ *
+ * This class also converts input from the connected widget into a character
+ * stream. Key presses received by onKeyPress() are translated using KeyTrans
+ * and emitted through sendData(). Terminal activity and alerts are reported
+ * to the session with notifySessionState() and the NOTIFY* constants.
+ *
+ * The emulation maintains certain state information which changes depending on the
+ * input received.  The emulation can be reset back to its starting state by calling
+ * reset().
+ *
+ * The emulation also maintains an activity state, which specifies whether
+ * terminal is currently active (when data is received), normal
+ * (when the terminal is idle or receiving user input) or trying to alert
+ * the user (also known as a 'Bell' event). The notifySessionState() signal
+ * is emitted whenever the activity state is set. This can be used to determine
+ * how long the emulation has been active/idle for and also respond to
+ * a 'bell' event in different ways.
+ *
+ * The resulting image is pushed to the associated TEWidget by showBulk().
+ * Refreshing is timer-driven: bufferedUpdate() starts two timers, one restarted
+ * for every incoming batch of data and a second one which is never restarted
+ * if already active. The first timer coalesces rapid output into a single refresh,
+ * while the second guarantees that continuous output is displayed at a minimum
+ * fixed rate.
+ */
 class Emulation : public TQObject
-{ TQ_OBJECT
+{
+    TQ_OBJECT
 
-public:
+  public:
+    Emulation(TEWidget *gui);
+    ~Emulation() override;
 
-  Emulation(TEWidget* gui);
-  virtual void changeGUI(TEWidget* newgui);
-  ~Emulation() override;
+    Emulation(const Emulation&) = delete;
+    Emulation& operator=(const Emulation&) = delete;
 
-public:
-  TQSize imageSize();
-  void setHistory(const HistoryType&);
-  const TQTextCodec *codec() { return m_codec; }
-  void setCodec(const TQTextCodec *);
-  const HistoryType& history();
-  void streamHistory(TQTextStream*);
+    /** Replaces the GUI widget associated with this emulation with @p newgui. */
+    virtual void changeGUI(TEWidget *newgui);
 
-  virtual void findTextBegin();
-  virtual bool findTextNext( const TQString &str, bool forward, bool caseSensitive, bool regExp );
+    //// Image and history
 
-public slots: // signals incoming from TEWidget
+    /** Returns the size of the screen image which the emulation produces */
+    TQSize imageSize() const;
 
-  virtual void setImageSize(int lines, int columns);
-  virtual void onHistoryCursorChange(int cursor);
-  virtual void onKeyPress(TQKeyEvent*);
-  virtual void clearSelection();
-  virtual void selectAll(bool wholeHistory = true);
-  virtual void copySelection();
-  virtual TQString getSelection();
-  virtual void onSelectionBegin(const int x, const int y, const bool columnmode);
-  virtual void onSelectionExtend(const int x, const int y);
-  virtual void setSelection(const bool preserve_line_breaks);
-  virtual void isBusySelecting(bool busy);
-  virtual void checkIsSelected(const int x, const int y, bool &selected);
+    /** Returns the total number of lines, including those kept in history. */
+    int lineCount() const;
 
-public slots: // signals incoming from data source
+    /**
+     * Sets the @p history store used by this emulation. When new lines are
+     * added to the output, older lines at the top of the screen are
+     * transferred to a history store.
+     *
+     * The number of lines which are kept and the storage location depend
+     * on the type of store.
+     */
+    void setHistory(const HistoryType &history);
 
-  void receiveData(const char* txt,int len);
+    /** Returns the history store used by this emulation. See setHistory(). */
+    const HistoryType& history() const;
 
-signals:
+    /** Writes the history of the current screen into @p stream. */
+    void streamHistory(TQTextStream *stream);
 
-  void lockPty(bool);
-  void useUtf8(bool);
-  void sendData(const char* txt,int len);
-  void ImageSizeChanged(int columns, int lines);
-  void changeColumns(int columns);
-  void changeImageSize(int columns, int lines);
-  void notifySessionState(int state);
-  void zmodemDownloadDetected();
-  void changeTabTextColor(int color);
-  void programBracketedPasteModeChanged(bool bracketedPasteMode);
+    //// Codec
 
-public:
+    /** Returns the codec used to decode incoming characters. */
+    const TQTextCodec* codec() const { return m_codec; }
 
-  void setMetaKeyMode(bool mode) { m_metaKeyMode = mode; }
+    /** Sets the codec used to decode incoming characters. */
+    void setCodec(const TQTextCodec *codec);
 
-  virtual void sendString(const char*) = 0;
+    //// Searching
 
-  virtual void setConnect(bool c);
-  bool isConnected() { return m_connected; }
-  bool programBracketedPasteMode() const { return m_bracketedPasteMode; }
-  
-  bool utf8() { return m_codec->mibEnum() == 106; }
+    /** Resets the position used by findTextNext(). */
+    virtual void findTextBegin();
 
-  virtual char eraseChar();
+    /**
+     * Searches the current screen and its history for @p str.
+     * @param forward If true, search forwards from the current position,
+     * otherwise search backwards.
+     * @param caseSensitive Whether the search is case sensitive.
+     * @param regExp Whether @p str should be treated as a regular expression.
+     */
+    virtual bool findTextNext(const TQString &str, bool forward, bool caseSensitive, bool regExp);
 
-  virtual void setListenToKeyPress(bool l);
+    /** Enables handling the Meta key as Alt. */
+    void setMetaKeyMode(bool mode) { m_metaKeyMode = mode; }
 
-  void setKeyBindings(int no);
-  void setKeyBindings(const TQString &id);
-  int keyBindingsNo();
-  TQString keyBindings();
+    /** Sets the connection state of the emulation. */
+    virtual void setConnect(bool c);
 
-  virtual void clearEntireScreen() =0;
-  virtual void reset() =0;
+    /** Returns whether the emulation is connected to its widget. */
+    bool isConnected() const { return m_connected; }
 
-protected:
-  /** Sets (enables) the specified screen @p m. */
-  virtual void setMode  (int) = 0;
+    /** Returns whether a terminal program requested bracketed paste mode. */
+    bool programBracketedPasteMode() const { return m_bracketedPasteMode; }
 
-  /** Resets (clears) the specified screen @p m. */
-  virtual void resetMode(int) = 0;
+    /** Returns true if the current codec is UTF-8. */
+    bool utf8() const { return m_codec->mibEnum() == 106; }
 
-  /**
-   * Processes an incoming unicode character. See Emulation::receiveData()
-   * @p cc A unicode character code.
-   */
-  virtual void receiveChars(int);
+    /** Returns the special character used for erasing. */
+    virtual char eraseChar() const;
 
+    /** Enables or disables forwarding key presses from the widget. */
+    virtual void setListenToKeyPress(bool l);
 
-  TQGuardedPtr<TEWidget> m_gui;
-  Screen* m_currentScreen; // referes to one `screen'
-  Screen* m_screen[2];     // 0 = primary, 1 = alternate
-  void setScreen(int n);   // set `m_currentScreen' to `m_screen[n]'
+    /** Selects key bindings by their numeric index. */
+    void setKeyBindings(int index);
 
-  bool   m_connected;         // communicate with widget
-  bool   m_listenToKeyPress;  // listen to input
-  bool   m_metaKeyMode;       // true -> meta key is handled as Alt
+    /** Selects key bindings by their identifier. */
+    void setKeyBindings(const TQString &id);
 
-  void setCodec(int c); // codec number, 0 = locale, 1=utf8
+    /** Returns the numeric index of the current key bindings. */
+    int keyBindingsIndex() const;
 
-  const TQTextCodec* m_codec;
-  TQTextDecoder* m_decoder;
+    /** Returns the identifier of the current key bindings. */
+    TQString keyBindings() const;
 
-  KeyTrans* m_keyTranslator;
+    /** Copies the current image into history and clears the screen. */
+    virtual void clearEntireScreen() = 0;
 
-// refreshing related material.
-// this is localized in the class.
-private slots: // triggered by timer
+    /** Resets the state of the terminal. */
+    virtual void reset() = 0;
 
-  void showBulk();
-  void bracketedPasteModeChanged(bool bracketedPasteMode);
+  public slots:
 
-private:
+    /** Changes the size of both screens to @p lines by @p columns. */
+    virtual void setImageSize(int lines, int columns);
 
-  void connectGUI();
+    /** Moves the displayed history position to @p cursor. */
+    virtual void onHistoryCursorChange(int cursor);
 
-  void bufferedUpdate();
+    /** Translates a key press into a byte sequence for the terminal process. */
+    virtual void onKeyPress(TQKeyEvent *event);
 
-private:
+    /**
+     * Converts information about a mouse event into an xterm-compatible escape
+     * sequence and emits the character sequence via sendString().
+     * @p buttons reports the active mouse buttons
+     * @p column and @p line are 1-based indexes.
+     * @p eventType indicates a press (0), motion (1), or release (2).
+     */
+    virtual void sendMouseEvent(int buttons, int column, int line, int eventType) = 0;
 
-  TQTimer m_bulk_timer1;
-  TQTimer m_bulk_timer2;
-  
-  bool   m_bracketedPasteMode;
-  int    m_findPos;
+    /**
+     * Emits a sequence of characters through a TQt signal
+     * @param s the sequence to emit
+     */
+    virtual void sendString(const char *s) = 0;
+
+    /** Clears the current selection. */
+    virtual void clearSelection();
+
+    /**
+     * Selects all text on the current screen.
+     * If @p wholeHistory is true, the history is selected as well.
+     */
+    virtual void selectAll(bool wholeHistory = true);
+
+    /** Copies the current selection to the clipboard. */
+    virtual void copySelection();
+
+    /** Returns the currently selected text. */
+    virtual TQString getSelection();
+
+    /**
+     * Starts a selection at column @p x, line @p y.
+     * @param columnmode If true, the selection is column (block) shaped.
+     */
+    virtual void onSelectionBegin(const int x, const int y, const bool columnmode);
+
+    /** Extends the current selection to column @p x, line @p y. */
+    virtual void onSelectionExtend(const int x, const int y);
+
+    /** Copies the selected text into the widget's selection buffer. */
+    virtual void setSelection(const bool preserve_line_breaks);
+
+    /** Tracks whether the widget is in the middle of selecting text. */
+    virtual void isBusySelecting(bool busy);
+
+    /** Checks whether the character at column @p x, line @p y is selected. */
+    virtual void checkIsSelected(const int x, const int y, bool &selected);
+
+    /**
+     * Processes a stream of characters received from the terminal program.
+     * The buffer is decoded with the current codec and each unicode character
+     * is passed to receiveChars(). A refresh is scheduled with bufferedUpdate().
+     */
+    void receiveData(const char *txt, int len);
+
+  signals:
+
+    /** Requests the pty flow-control lock state. */
+    void lockPty(bool);
+
+    /** Requests that the pty use UTF-8 I/O mode. */
+    void useUtf8(bool);
+
+    /** A buffer of data is ready for the terminal process's standard input. */
+    void sendData(const char *txt, int len);
+
+    /** The image size changed. Note the parameter order: columns, lines. */
+    void ImageSizeChanged(int columns, int lines);
+
+    /** Requests a change of the terminal's column count. */
+    void changeColumns(int columns);
+
+    /** Requests a change of the terminal's image size. */
+    void changeImageSize(int columns, int lines);
+
+    /** Reports an activity state: NOTIFYNORMAL, NOTIFYBELL, NOTIFYACTIVITY or NOTIFYSILENCE. */
+    void notifySessionState(int state);
+
+    /** Emitted when the special ZModem download sequence is detected. */
+    void zmodemDownloadDetected();
+
+    /** Requests a change of the session's tab text color. */
+    void changeTabTextColor(int color);
+
+    /** Emitted when a program enables or disables bracketed paste mode. */
+    void programBracketedPasteModeChanged(bool bracketedPasteMode);
+
+  protected:
+
+    enum EmulationCodec
+    {
+        LocaleCodec = 0,
+        Utf8Codec = 1
+    };
+
+    /** Enables the specified @p mode. */
+    virtual void setMode(int) = 0;
+
+    /** Disables the specified @p mode. */
+    virtual void resetMode(int) = 0;
+
+    /**
+     * Processes an incoming unicode character. See Emulation::receiveData().
+     * @param cc A unicode character code.
+     */
+    virtual void receiveChars(int cc);
+
+    /** Switches between the primary (0) and alternate (1) screens. */
+    void setScreen(int index);
+
+    /** Selects the locale or UTF-8 codec. */
+    void setCodec(EmulationCodec codec);
+
+    TQGuardedPtr<TEWidget> m_gui; // guarded pointer to the attached TEWidget
+    Screen *m_currentScreen;      // points to one of m_screen[]
+    Screen *m_screen[2];          // 0 = primary screen, 1 = alternate screen
+                                  
+    bool m_connected;             // communicate with widget
+    bool m_listenToKeyPress;      // listen to input
+    bool m_metaKeyMode;           // true -> meta key is handled as Alt
+
+    // the codec used to decode incoming characters
+    const TQTextCodec *m_codec;
+    TQTextDecoder *m_decoder;
+
+    KeyTrans *m_keyTranslator; // the keyboard layout
+
+  private slots:
+
+    /** Pushes the current screen image to the attached widget. */
+    void showBulk();
+
+    /** Tracks programBracketedPasteModeChanged(). */
+    void bracketedPasteModeChanged(bool bracketedPasteMode);
+
+  private:
+
+    /** Connect/disconnect from a widget. */
+    void connectGUI();
+    void disconnectGUI();
+
+    /**
+     * Schedules an update of the attached widget.
+     * Repeated calls in close succession result in a single refresh.
+     */
+    void bufferedUpdate();
+
+    // The first timer is restarted for each batch of output, the second one
+    // guarantees a refresh at a minimum fixed rate even during continuous output.
+    TQTimer m_bulk_timer1;
+    TQTimer m_bulk_timer2;
+
+    bool m_bracketedPasteMode;
+    int m_findPos;
 };
 
 }

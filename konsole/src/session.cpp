@@ -429,7 +429,7 @@ int TESession::encodingNo()
 
 int TESession::keymapNo()
 {
-  return em->keyBindingsNo();
+  return em->keyBindingsIndex();
 }
 
 TQString TESession::keymap()

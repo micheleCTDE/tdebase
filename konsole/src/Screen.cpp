@@ -567,11 +567,13 @@ void Screen::displayCharacter(unsigned short c)
     return;
   }
 
-  // The screen image cannot store more cells than its width. If a terminal
-  // is narrower than a glyph, render that glyph in the available cells.
+  // A glyph wider than the entire screen cannot be represented. Discard it
+  // without changing the cursor or composing later marks onto the prior cell.
   if (w > m_columns)
   {
-    w = m_columns;
+    m_lastDrawnChar = c;
+    m_lastPos = -1;
+    return;
   }
 
   if (m_cursorX + w > m_columns)

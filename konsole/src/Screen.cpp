@@ -567,6 +567,13 @@ void Screen::displayCharacter(unsigned short c)
     return;
   }
 
+  // The screen image cannot store more cells than its width. If a terminal
+  // is narrower than a glyph, render that glyph in the available cells.
+  if (w > m_columns)
+  {
+    w = m_columns;
+  }
+
   if (m_cursorX + w > m_columns)
   {
     if (getMode(MODE_Wrap))

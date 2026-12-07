@@ -23,18 +23,117 @@
 
 #include <tdefileitem.h>
 #include <tdeglobalsettings.h>
-#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 
 #include <tqlabel.h>
-#include <tqtooltip.h>
 #include <tqlayout.h>
 #include <tqpainter.h>
 #include <tqscrollview.h>
 #include <tqtimer.h>
+#include <tqpointarray.h>
+#include <tqapplication.h>
 
-#include <fixx11h.h>
+
 //--------------------------------------------------------------------------------
+
+// Tip colours from the current application/style window palette:
+//   fill       → window background
+//   text/arrow → window foreground
+//   1px border → black (required for the X11 drop-shadow outline)
+static TQPalette windowTipPalette()
+{
+    const TQColorGroup &ag = TQApplication::palette().active();
+    const TQColor bg = ag.background();
+    const TQColor fg = ag.foreground();
+    const TQColor border(TQt::black);
+
+    // foreground, background, light, dark, mid, text, base
+    // Put black into light/dark/mid so Plain|Box draws a black outline.
+    TQColorGroup cg(border, bg,
+                   border, border, border,
+                   fg, bg);
+    return TQPalette(cg, cg, cg);
+}
+
+
+// KFileItem::getToolTipText() embeds <font color="black"> so the tip stays
+// readable on the classic yellow tooltip. On a dark window background that
+// hard-coded black is wrong — rewrite it to the window foreground colour.
+static TQString recolorTipHtml( const TQString &html, const TQColor &fg )
+{
+    TQString out = html;
+    const TQString hex = fg.name(); // "#rrggbb"
+    out.replace( TQString::fromLatin1( "color=\"black\"" ),
+                 TQString::fromLatin1( "color=\"%1\"" ).arg( hex ) );
+    out.replace( TQString::fromLatin1( "color='black'" ),
+                 TQString::fromLatin1( "color='%1'" ).arg( hex ) );
+    return out;
+}
+
+static void applyWindowTipPalette( TQWidget *frame, TQLabel *textLabel, TQLabel *iconLabel )
+{
+    const TQPalette tipPal = windowTipPalette();
+    const TQColor bg = tipPal.active().background();
+    const TQColor fg = tipPal.active().text();
+
+    frame->setPalette( tipPal );
+    frame->setPaletteBackgroundColor( bg );
+    // Black outline for the 1px Plain|Box frame (drop-shadow).
+    frame->setPaletteForegroundColor( TQt::black );
+
+    if ( textLabel ) {
+        textLabel->setPalette( tipPal );
+        textLabel->setPaletteBackgroundColor( bg );
+        textLabel->setPaletteForegroundColor( fg );
+        // Rich text uses the Text colour role for default content colour.
+        TQPalette lp = textLabel->palette();
+        lp.setColor( TQColorGroup::Text, fg );
+        lp.setColor( TQColorGroup::Foreground, fg );
+        textLabel->setPalette( lp );
+    }
+    if ( iconLabel ) {
+        iconLabel->setPalette( tipPal );
+        iconLabel->setPaletteBackgroundColor( bg );
+    }
+}
+
+// Small filled triangle in the window foreground colour (not a fixed black PNG).
+static void drawCornerArrow( TQPainter *p, int corner, int w, int h, const TQColor &fg )
+{
+    const int s = 8;
+    TQPointArray tri(3);
+
+    switch ( corner ) {
+        case 0: // upper left
+            tri.setPoint( 0, 3, 3 + s );
+            tri.setPoint( 1, 3, 3 );
+            tri.setPoint( 2, 3 + s, 3 );
+            break;
+        case 1: // upper right
+            tri.setPoint( 0, w - 3 - s, 3 );
+            tri.setPoint( 1, w - 3, 3 );
+            tri.setPoint( 2, w - 3, 3 + s );
+            break;
+        case 2: // lower left
+            tri.setPoint( 0, 3, h - 3 - s );
+            tri.setPoint( 1, 3, h - 3 );
+            tri.setPoint( 2, 3 + s, h - 3 );
+            break;
+        case 3: // lower right
+            tri.setPoint( 0, w - 3 - s, h - 3 );
+            tri.setPoint( 1, w - 3, h - 3 );
+            tri.setPoint( 2, w - 3, h - 3 - s );
+            break;
+        default:
+            return;
+    }
+
+    p->save();
+    p->setPen( fg );
+    p->setBrush( fg );
+    p->drawPolygon( tri );
+    p->restore();
+}
 
 KonqFileTip::KonqFileTip( TQScrollView* parent )
   : TQFrame( nullptr, nullptr, (WFlags)(WStyle_Customize | WStyle_NoBorder | WStyle_Tool | WStyle_StaysOnTop | WX11BypassWM) ),
@@ -56,9 +155,13 @@ KonqFileTip::KonqFileTip( TQScrollView* parent )
     layout->addWidget(m_textLabel, 0, 1);
     layout->setResizeMode(TQLayout::Fixed);
 
-    setPalette( TQToolTip::palette() );
+    // Window background + foreground from the application/style palette.
+    // Keep a plain black 1px box frame so the X11 drop-shadow outline works.
+    applyWindowTipPalette( this, m_textLabel, m_iconLabel );
     setMargin( 1 );
     setFrameStyle( TQFrame::Plain | TQFrame::Box );
+    setLineWidth( 1 );
+    setMidLineWidth( 0 );
 
     m_timer = new TQTimer(this);
 
@@ -176,38 +279,14 @@ void KonqFileTip::gotPreviewResult()
 
 void KonqFileTip::drawContents( TQPainter *p )
 {
-    static const char * const names[] = {
-        "arrow_topleft",
-        "arrow_topright",
-        "arrow_bottomleft",
-        "arrow_bottomright"
-    };
-
     if (m_corner >= 4) {  // 4 is empty, so don't draw anything
         TQFrame::drawContents( p );
         return;
     }
 
-    if ( m_corners[m_corner].isNull())
-        m_corners[m_corner].load( locate( "data", TQString::fromLatin1( "konqueror/pics/%1.png" ).arg( names[m_corner] ) ) );
-
-    TQPixmap &pix = m_corners[m_corner];
-
-    switch ( m_corner )
-    {
-        case 0:
-            p->drawPixmap( 3, 3, pix );
-            break;
-        case 1:
-            p->drawPixmap( width() - pix.width() - 3, 3, pix );
-            break;
-        case 2:
-            p->drawPixmap( 3, height() - pix.height() - 3, pix );
-            break;
-        case 3:
-            p->drawPixmap( width() - pix.width() - 3, height() - pix.height() - 3, pix );
-            break;
-    }
+    // Arrow uses window foreground (text colour), not the black frame colour.
+    const TQColor fg = TQApplication::palette().active().foreground();
+    drawCornerArrow( p, m_corner, width(), height(), fg );
 
     TQFrame::drawContents( p );
 }
@@ -232,6 +311,14 @@ void KonqFileTip::showTip()
     TQString text = m_item->getToolTipText(m_num);
 
     if ( text.isEmpty() ) return;
+
+    // Re-sync to current window palette (style may have changed colours).
+    applyWindowTipPalette( this, m_textLabel, m_iconLabel );
+
+    // getToolTipText() hard-codes <font color="black">; replace with window text.
+    const TQColor winFg = TQApplication::palette().active().foreground();
+    text = recolorTipHtml( text, winFg );
+    m_textLabel->setPaletteForegroundColor( winFg );
 
     m_timer->disconnect( this );
     connect(m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(hideTip()));

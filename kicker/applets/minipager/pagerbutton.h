@@ -50,7 +50,12 @@ public:
 
     void rename();
     void backgroundChanged();
+    void loadBgPixmap();
     void windowsChanged();
+
+    static bool hasCommonTransferInFlight();
+    static void markCommonReloadPending();
+    static void clearCommonBgCache();
 
     bool shouldPaintWindow( KWin::WindowInfo *info ) const;
 
@@ -79,10 +84,11 @@ private slots:
     void slotClicked();
     void slotDragSwitch();
 
+    void commonBackgroundLoaded( bool loaded );
     void backgroundLoaded( bool loaded );
+    void slotReloadDesktopBackground();
 
 private:
-    void loadBgPixmap();
     TQRect mapGeometryToViewport(const KWin::WindowInfo&) const;
     TQPoint mapPointToViewport(const TQPoint&) const;
 
@@ -102,7 +108,10 @@ private:
     KPixmap *m_bgPixmap;
     static TDESharedPixmap *s_commonSharedPixmap;
     static KPixmap *s_commonBgPixmap;
+    static bool s_commonReloadPending;
+    static int s_instanceCount;
     bool m_isCommon;
+    bool m_reloadPending;
 
     Task::Ptr m_currentWindow;
     bool m_inside;

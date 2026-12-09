@@ -29,6 +29,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <tqpainter.h>
 #include <tqpopupmenu.h>
 #include <tqstylesheet.h>
+#include <tqtimer.h>
 #include <tqinputdialog.h>
 
 #include <netwm.h>
@@ -56,8 +57,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #undef FocusOut
 #endif
 
-TDESharedPixmap* KMiniPagerButton::s_commonSharedPixmap;
-KPixmap* KMiniPagerButton::s_commonBgPixmap;
+TDESharedPixmap* KMiniPagerButton::s_commonSharedPixmap = nullptr;
+KPixmap* KMiniPagerButton::s_commonBgPixmap = nullptr;
+bool KMiniPagerButton::s_commonReloadPending = false;
+int KMiniPagerButton::s_instanceCount = 0;
 
 KMiniPagerButton::KMiniPagerButton(int desk, bool useViewPorts, const TQPoint& viewport,
         KMiniPager *parent, const char *name)
@@ -70,11 +73,13 @@ KMiniPagerButton::KMiniPagerButton(int desk, bool useViewPorts, const TQPoint& v
       m_sharedPixmap(nullptr),
       m_bgPixmap(nullptr),
       m_isCommon(false),
+      m_reloadPending(false),
       m_currentWindow(nullptr),
       m_updateCompressor(nullptr, "KMiniPagerButton::updateCompressor"),
       m_dragSwitchTimer(nullptr, "KMiniPagerButton::dragSwitchTimer"),
       m_inside(false)
 {
+    ++s_instanceCount;
     setToggleButton(true);
     setAcceptDrops(true);
     setWFlags(TQt::WNoAutoErase);
@@ -100,6 +105,18 @@ KMiniPagerButton::~KMiniPagerButton()
 {
     delete m_sharedPixmap;
     delete m_bgPixmap;
+    if (s_instanceCount > 0)
+    {
+        --s_instanceCount;
+    }
+    if (s_instanceCount == 0)
+    {
+        delete s_commonSharedPixmap;
+        s_commonSharedPixmap = nullptr;
+        delete s_commonBgPixmap;
+        s_commonBgPixmap = nullptr;
+        s_commonReloadPending = false;
+    }
 }
 
 TQRect KMiniPagerButton::mapGeometryToViewport(const KWin::WindowInfo& info) const
@@ -198,12 +215,50 @@ void KMiniPagerButton::windowsChanged()
     }
 }
 
-void KMiniPagerButton::backgroundChanged()
+bool KMiniPagerButton::hasCommonTransferInFlight()
 {
-    delete s_commonSharedPixmap;
-    s_commonSharedPixmap = nullptr;
+    return (s_commonSharedPixmap != nullptr);
+}
+
+void KMiniPagerButton::markCommonReloadPending()
+{
+    s_commonReloadPending = true;
+}
+
+void KMiniPagerButton::clearCommonBgCache()
+{
     delete s_commonBgPixmap;
     s_commonBgPixmap = nullptr;
+}
+
+void KMiniPagerButton::backgroundChanged()
+{
+    clearCommonBgCache();
+
+    // Only keep loading when live background thumbnails are active
+    const bool liveBgDisabled = (m_pager->bgType() != PagerSettings::EnumBackgroundType::BgLive);
+    if (liveBgDisabled)
+        return;
+
+    // Coalesce overlapping notifications while a shared common transfer is in flight
+    if (s_commonSharedPixmap)
+    {
+        s_commonReloadPending = true;
+        disconnect(s_commonSharedPixmap, TQ_SIGNAL(done(bool)),
+                   this, TQ_SLOT(commonBackgroundLoaded(bool)));
+        connect(s_commonSharedPixmap, TQ_SIGNAL(done(bool)),
+                TQ_SLOT(commonBackgroundLoaded(bool)));
+        return;
+    }
+
+    // Coalesce overlapping notifications while this desktop's transfer is in flight
+    if (m_sharedPixmap)
+    {
+        m_reloadPending = true;
+        return;
+    }
+
+    m_reloadPending = false;
     loadBgPixmap();
 }
 
@@ -243,25 +298,21 @@ void KMiniPagerButton::loadBgPixmap()
     {
         if (s_commonBgPixmap)
         { // pixmap is already ready, just use it
-            backgroundLoaded( true );
+            commonBackgroundLoaded(true);
             return;
         }
         else if (s_commonSharedPixmap)
         { // other button is already fetching the pixmap
+            disconnect(s_commonSharedPixmap, TQ_SIGNAL(done(bool)),
+                       this, TQ_SLOT(commonBackgroundLoaded(bool)));
             connect(s_commonSharedPixmap, TQ_SIGNAL(done(bool)),
-                    TQ_SLOT(backgroundLoaded(bool)));
+                    TQ_SLOT(commonBackgroundLoaded(bool)));
             return;
         }
-    }
 
-    if (m_isCommon)
-    {
-        if (!s_commonSharedPixmap)
-        {
-            s_commonSharedPixmap = new TDESharedPixmap;
-            connect(s_commonSharedPixmap, TQ_SIGNAL(done(bool)),
-                    TQ_SLOT(backgroundLoaded(bool)));
-        }
+        s_commonSharedPixmap = new TDESharedPixmap;
+        connect(s_commonSharedPixmap, TQ_SIGNAL(done(bool)),
+                TQ_SLOT(commonBackgroundLoaded(bool)));
         retval = s_commonSharedPixmap->loadFromShared(TQString("DESKTOP1"));
         if (retval == false) {
             TQDataStream args( data, IO_WriteOnly );
@@ -269,21 +320,34 @@ void KMiniPagerButton::loadBgPixmap()
             client->send(kdesktop_name, "KBackgroundIface", "setExport(int)", data);
             retval = s_commonSharedPixmap->loadFromShared(TQString("DESKTOP1"));
         }
+        if (retval == false)
+        {
+            delete s_commonSharedPixmap;
+            s_commonSharedPixmap = nullptr;
+        }
     }
     else
     {
-        if (!m_sharedPixmap)
+        if (m_sharedPixmap)
         {
-            m_sharedPixmap = new TDESharedPixmap;
-            connect(m_sharedPixmap, TQ_SIGNAL(done(bool)),
-                    TQ_SLOT(backgroundLoaded(bool)));
+            m_reloadPending = true;
+            return;
         }
+
+        m_sharedPixmap = new TDESharedPixmap;
+        connect(m_sharedPixmap, TQ_SIGNAL(done(bool)),
+                TQ_SLOT(backgroundLoaded(bool)));
         retval = m_sharedPixmap->loadFromShared(TQString("DESKTOP%1").arg(m_desktop));
         if (retval == false) {
             TQDataStream args( data, IO_WriteOnly );
             args << 1;
             client->send(kdesktop_name, "KBackgroundIface", "setExport(int)", data);
             retval = m_sharedPixmap->loadFromShared(TQString("DESKTOP%1").arg(m_desktop));
+        }
+        if (retval == false)
+        {
+            delete m_sharedPixmap;
+            m_sharedPixmap = nullptr;
         }
     }
 }
@@ -304,38 +368,76 @@ static TQPixmap scalePixmap(const TQPixmap &pixmap, int width, int height)
     return pix;
 }
 
+void KMiniPagerButton::commonBackgroundLoaded( bool loaded )
+{
+    const bool finishActiveTransfer = (s_commonSharedPixmap != nullptr);
+
+    if (loaded)
+    {
+        if (!s_commonBgPixmap && s_commonSharedPixmap)
+        {
+            s_commonBgPixmap = new KPixmap;
+            *s_commonBgPixmap = scalePixmap(*s_commonSharedPixmap, width(), height());
+        }
+        if (s_commonBgPixmap)
+        {
+            if (!m_bgPixmap)
+            {
+                m_bgPixmap = new KPixmap;
+            }
+            *m_bgPixmap = *s_commonBgPixmap;
+            update();
+        }
+    }
+    else
+    {
+        kdWarning() << "Error getting the background\n";
+    }
+
+    if (finishActiveTransfer)
+    {
+        s_commonSharedPixmap->deleteLater(); // let others get the signal too
+        s_commonSharedPixmap = nullptr;
+        if (s_commonReloadPending)
+        {
+            s_commonReloadPending = false;
+            TQTimer::singleShot(0, m_pager, TQ_SLOT(slotReloadBackgrounds()));
+        }
+    }
+}
+
 void KMiniPagerButton::backgroundLoaded( bool loaded )
 {
+    if (!m_sharedPixmap)
+        return;
+
     if (loaded)
     {
         if (!m_bgPixmap)
         {
             m_bgPixmap = new KPixmap;
         }
-        if (m_isCommon)
-        {
-            if (!s_commonBgPixmap)
-            {
-                s_commonBgPixmap = new KPixmap;
-                *s_commonBgPixmap = scalePixmap(*s_commonSharedPixmap, width(), height());
-                s_commonSharedPixmap->deleteLater(); // let others get the signal too
-                s_commonSharedPixmap = nullptr;
-            }
-            *m_bgPixmap = *s_commonBgPixmap;
-        }
-        else
-        {
-            *m_bgPixmap = scalePixmap(*m_sharedPixmap, width(), height());
-            delete m_sharedPixmap;
-            m_sharedPixmap = nullptr;
-        }
-
+        *m_bgPixmap = scalePixmap(*m_sharedPixmap, width(), height());
         update();
     }
     else
     {
         kdWarning() << "Error getting the background\n";
     }
+
+    m_sharedPixmap->deleteLater();
+    m_sharedPixmap = nullptr;
+
+    if (m_reloadPending)
+    {
+        m_reloadPending = false;
+        TQTimer::singleShot(0, this, TQ_SLOT(slotReloadDesktopBackground()));
+    }
+}
+
+void KMiniPagerButton::slotReloadDesktopBackground()
+{
+    backgroundChanged();
 }
 
 void KMiniPagerButton::enterEvent(TQEvent *)

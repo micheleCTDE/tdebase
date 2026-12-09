@@ -187,6 +187,23 @@ void KMiniPager::slotBackgroundChanged(int desk)
     m_desktops[desk - 1]->backgroundChanged();
 }
 
+void KMiniPager::slotReloadBackgrounds()
+{
+    if (KMiniPagerButton::hasCommonTransferInFlight())
+    {
+        KMiniPagerButton::markCommonReloadPending();
+        return;
+    }
+
+    KMiniPagerButton::clearCommonBgCache();
+    TQValueList<KMiniPagerButton*>::ConstIterator it;
+    TQValueList<KMiniPagerButton*>::ConstIterator itEnd = m_desktops.end();
+    for (it = m_desktops.begin(); it != itEnd; ++it)
+    {
+        (*it)->loadBgPixmap();
+    }
+}
+
 void KMiniPager::slotSetDesktop(int desktop)
 {
     if (m_twin->numberOfDesktops() > static_cast<int>(m_desktops.count()))
@@ -837,12 +854,7 @@ void KMiniPager::contextMenuActivated(int result)
         {
            if (m_useViewports == false) {
                 m_settings->setBackgroundType(PagerSettings::EnumBackgroundType::BgLive);
-                TQValueList<KMiniPagerButton*>::ConstIterator it;
-                TQValueList<KMiniPagerButton*>::ConstIterator itEnd = m_desktops.end();
-                for( it = m_desktops.begin(); it != itEnd; ++it )
-                {
-                    (*it)->backgroundChanged();
-                }
+                slotReloadBackgrounds();
            }
            else {
                m_settings->setBackgroundType(PagerSettings::EnumBackgroundType::BgTransparent);

@@ -96,6 +96,7 @@ public slots:
     void slotShowMenu( const TQPoint&, int );
     void slotDesktopNamesChanged();
     void slotBackgroundChanged( int );
+    void slotReloadBackgrounds();
 
     void refresh();
 

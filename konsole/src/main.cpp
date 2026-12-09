@@ -239,8 +239,8 @@ extern "C" int TDE_EXPORT kdemain(int argc, char* argv[])
   TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();
   TDECmdLineArgs *qtargs = TDECmdLineArgs::parsedArgs("qt");
   has_noxft = !args->isSet("xft");
-  TEWidget::setAntialias( !has_noxft );
-  TEWidget::setStandalone( true );
+  TerminalDisplay::setAntialias( !has_noxft );
+  TerminalDisplay::setStandalone( true );
 
   // The following TQt options have no effect; warn users.
   if( qtargs->isSet("background") )

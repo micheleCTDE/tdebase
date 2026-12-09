@@ -30,7 +30,7 @@
 #include <tdemessagebox.h>
 
 #include "Vt102Emulation.h"
-#include "TEWidget.h"
+#include "TerminalDisplay.h"
 #include "Screen.h"
 
 #include <algorithm>
@@ -65,7 +65,7 @@ namespace Konsole
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-Vt102Emulation::Vt102Emulation(TEWidget *gui) : Emulation(gui)
+Vt102Emulation::Vt102Emulation(TerminalDisplay *gui) : Emulation(gui)
 {
   TQObject::connect(m_gui, TQ_SIGNAL(mouseSignal(int, int, int, int)),
           this, TQ_SLOT(sendMouseEvent(int, int, int, int)));
@@ -75,9 +75,9 @@ Vt102Emulation::Vt102Emulation(TEWidget *gui) : Emulation(gui)
   reset();
 }
 
-void Vt102Emulation::changeGUI(TEWidget *newgui)
+void Vt102Emulation::changeGUI(TerminalDisplay *newgui)
 {
-  if (!newgui || static_cast<TEWidget*>(m_gui) == newgui)
+  if (!newgui || static_cast<TerminalDisplay*>(m_gui) == newgui)
   {
     return;
   }
@@ -1187,7 +1187,7 @@ void Vt102Emulation::onKeyPress(TQKeyEvent *ev)
    in the pipeline. It only applies to tokens, which represent
    plain characters.
 
-   This conversion it eventually continued in TEWidget.C, since
+   This conversion it eventually continued in TerminalDisplay.cpp, since
    it might involve VT100 enhanced fonts, which have these
    particular glyphs allocated in (0x00-0x1f) in their code page.
 */

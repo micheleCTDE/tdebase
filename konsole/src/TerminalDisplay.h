@@ -18,8 +18,8 @@
     02110-1301  USA.
 */
 
-#ifndef TE_WIDGET_H
-#define TE_WIDGET_H
+#ifndef TERMINAL_DISPLAY_H
+#define TERMINAL_DISPLAY_H
 
 #include <tqbitarray.h>
 #include <tqwidget.h>
@@ -44,7 +44,7 @@ namespace Konsole
 class KonsoleApp;
 class Screen;
 
-class TEWidget : public TQFrame
+class TerminalDisplay : public TQFrame
 // a widget representing attributed text
 {
    TQ_OBJECT
@@ -53,8 +53,8 @@ class TEWidget : public TQFrame
   friend class KonsoleApp;
 public:
 
-    TEWidget(TQWidget *parent=nullptr, const char *name=nullptr);
-    virtual ~TEWidget();
+    TerminalDisplay(TQWidget *parent=nullptr, const char *name=nullptr);
+    virtual ~TerminalDisplay();
 
     void setBlendColor(const TQRgb color) { blend_color = color; }
 
@@ -168,7 +168,7 @@ signals:
     void changedFontMetricSignal(int height, int width);
     void changedContentSizeSignal(int height, int width);
     void changedHistoryCursor(int value);
-    void configureRequest( TEWidget*, int state, int x, int y );
+    void configureRequest( TerminalDisplay*, int state, int x, int y );
 
     void copySelectionSignal();
     void clearSelectionSignal();
@@ -352,4 +352,4 @@ private slots:
 
 }
 
-#endif // TE_WIDGET_H
+#endif

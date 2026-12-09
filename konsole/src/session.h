@@ -26,7 +26,7 @@
 #include <tqstrlist.h>
 
 #include "TEPty.h"
-#include "TEWidget.h"
+#include "TerminalDisplay.h"
 #include "Vt102Emulation.h"
 
 #include "sessioniface.h"
@@ -45,12 +45,12 @@ class TESession : public TQObject, virtual public SessionIface
 
 public:
 
-  TESession(TEWidget* w,
+  TESession(TerminalDisplay* w,
 	    const TQString &term, ulong winId, const TQString &sessionId="session-1",
 	    const TQString &initial_cwd = TQString::null);
-  void changeWidget(TEWidget* w);
+  void changeWidget(TerminalDisplay* w);
   void setPty( TEPty *_sh );
-  TEWidget* widget() { return te; }
+  TerminalDisplay* widget() { return te; }
   ~TESession();
 
   void        setConnect(bool c);  // calls setListenToKeyPress(r)
@@ -183,7 +183,7 @@ private slots:
 private:
 
   TEPty*         sh;
-  TEWidget*      te;
+  TerminalDisplay*      te;
   Emulation*     em;
 
   bool           connected;

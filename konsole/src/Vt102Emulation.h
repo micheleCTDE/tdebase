@@ -21,7 +21,7 @@
 #ifndef VT102EMULATION_H
 #define VT102EMULATION_H
 
-#include "TEWidget.h"
+#include "TerminalDisplay.h"
 #include "Screen.h"
 #include "Emulation.h"
 #include <stdio.h>
@@ -59,14 +59,14 @@ class Vt102Emulation : public Emulation
 
   public:
 
-    Vt102Emulation(TEWidget *gui);
+    Vt102Emulation(TerminalDisplay *gui);
     ~Vt102Emulation() override {}
 
     /**
      * Replace the associated GUI widget
      * @param newgui the new GUI widget
      */
-    void changeGUI(TEWidget *newgui);
+    void changeGUI(TerminalDisplay *newgui);
 
     virtual void onKeyPress(TQKeyEvent *event);
 

@@ -611,7 +611,7 @@ void Screen::displayCharacter(unsigned short c)
 
 void Screen::compose(TQString compose)
 {
-  if (m_lastPos == -1)
+  if (m_lastPos < 0 || m_lastPos >= m_lines * m_columns)
   {
     return;
   }
@@ -645,11 +645,11 @@ void Screen::resizeImage(int new_lines, int new_columns)
   int lastPosX = -1;
   int lastPosY = -1;
   bool lastPosWide = false;
-  if (m_lastPos >= 0 && m_columns > 0 && m_lastPos < m_lines * m_columns)
+  if (m_lastPos >= 0)
   {
     lastPosY = m_lastPos / m_columns;
     lastPosX = m_lastPos % m_columns;
-    lastPosWide = lastPosX + 1 < m_columns && m_image[m_lastPos + 1].m_character == 0;
+    lastPosWide = (lastPosX + 1) < m_columns && m_image[m_lastPos + 1].m_character == 0;
   }
 
   // make new image
@@ -694,7 +694,7 @@ void Screen::resizeImage(int new_lines, int new_columns)
   // Composition applies to the last displayed character. Invalidate it when
   // resizing discarded that cell (or the trailing half of a wide character).
   if (lastPosX >= 0 && lastPosX < m_columns && lastPosY >= 0 && lastPosY < m_lines &&
-      (!lastPosWide || lastPosX + 1 < m_columns))
+      (!lastPosWide || (lastPosX + 1) < m_columns))
   {
     m_lastPos = loc(lastPosX, lastPosY);
   }

@@ -32,12 +32,12 @@
 #include "Emulation.h"
 #include "TEHistory.h"
 #include "Screen.h"
-#include "TEWidget.h"
+#include "TerminalDisplay.h"
 
 namespace Konsole
 {
 
-Emulation::Emulation(TEWidget *w)
+Emulation::Emulation(TerminalDisplay *w)
   : m_gui(w),
     m_currentScreen(nullptr),
     m_connected(false),
@@ -110,9 +110,9 @@ void Emulation::disconnectGUI()
           this, TQ_SLOT(checkIsSelected(const int, const int, bool &)) );
 }
 
-void Emulation::changeGUI(TEWidget *newgui)
+void Emulation::changeGUI(TerminalDisplay *newgui)
 {
-  if (!newgui || static_cast<TEWidget*>(m_gui) == newgui)
+  if (!newgui || static_cast<TerminalDisplay*>(m_gui) == newgui)
   {
     return;
   }

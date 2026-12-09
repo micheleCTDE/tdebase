@@ -21,7 +21,7 @@
 #ifndef EMULATION_H
 #define EMULATION_H
 
-#include "TEWidget.h"
+#include "TerminalDisplay.h"
 #include <tqtimer.h>
 #include <stdio.h>
 #include <tqtextcodec.h>
@@ -70,7 +70,7 @@ enum { NOTIFYNORMAL=0, NOTIFYBELL=1, NOTIFYACTIVITY=2, NOTIFYSILENCE=3 };
  * how long the emulation has been active/idle for and also respond to
  * a 'bell' event in different ways.
  *
- * The resulting image is pushed to the associated TEWidget by showBulk().
+ * The resulting image is pushed to the associated TerminalDisplay by showBulk().
  * Refreshing is timer-driven: bufferedUpdate() starts two timers, one restarted
  * for every incoming batch of data and a second one which is never restarted
  * if already active. The first timer coalesces rapid output into a single refresh,
@@ -82,14 +82,14 @@ class Emulation : public TQObject
     TQ_OBJECT
 
   public:
-    Emulation(TEWidget *gui);
+    Emulation(TerminalDisplay *gui);
     ~Emulation() override;
 
     Emulation(const Emulation&) = delete;
     Emulation& operator=(const Emulation&) = delete;
 
     /** Replaces the GUI widget associated with this emulation with @p newgui. */
-    virtual void changeGUI(TEWidget *newgui);
+    virtual void changeGUI(TerminalDisplay *newgui);
 
     //// Image and history
 
@@ -301,7 +301,7 @@ class Emulation : public TQObject
     /** Selects the locale or UTF-8 codec. */
     void setCodec(EmulationCodec codec);
 
-    TQGuardedPtr<TEWidget> m_gui; // guarded pointer to the attached TEWidget
+    TQGuardedPtr<TerminalDisplay> m_gui; // guarded pointer to the attached TerminalDisplay
     Screen *m_currentScreen;      // points to one of m_screen[]
     Screen *m_screen[2];          // 0 = primary screen, 1 = alternate screen
                                   

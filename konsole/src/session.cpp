@@ -51,7 +51,7 @@
 namespace Konsole
 {
 
-TESession::TESession(TEWidget* _te, const TQString &_term, ulong _winId, const TQString &_sessionId, const TQString &_initial_cwd)
+TESession::TESession(TerminalDisplay* _te, const TQString &_term, ulong _winId, const TQString &_sessionId, const TQString &_initial_cwd)
    : DCOPObject( _sessionId.latin1() )
    , sh(nullptr)
    , connected(true)
@@ -147,7 +147,7 @@ void TESession::ptyError()
   emit done(this);
 }
 
-void TESession::changeWidget(TEWidget* w)
+void TESession::changeWidget(TerminalDisplay* w)
 {
   TQObject::disconnect(te,TQ_SIGNAL(changedContentSizeSignal(int,int)),
                      this,TQ_SLOT(onContentSizeChange(int,int)));

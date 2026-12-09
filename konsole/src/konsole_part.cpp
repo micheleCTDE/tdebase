@@ -153,13 +153,13 @@ konsolePart::konsolePart(TQWidget *_parentWidget, const char *widgetName, TQObje
   const char* shell = getenv("SHELL");
   if (!shell || *shell == '\0') shell = "/bin/sh";
   eargs.append(shell);
-  te = new TEWidget(parentWidget,widgetName);
-  te->setMinimumSize(150,70);    // allow resizing, cause resize in TEWidget
+  te = new TerminalDisplay(parentWidget,widgetName);
+  te->setMinimumSize(150,70);    // allow resizing, cause resize in TerminalDisplay
 
   setWidget(te);
   te->setFocus();
-  connect( te,TQ_SIGNAL(configureRequest(TEWidget*,int,int,int)),
-           this,TQ_SLOT(configureRequest(TEWidget*,int,int,int)) );
+  connect( te,TQ_SIGNAL(configureRequest(TerminalDisplay*,int,int,int)),
+           this,TQ_SLOT(configureRequest(TerminalDisplay*,int,int,int)) );
 
   colors = new ColorSchemaList();
   colors->checkSchemas();
@@ -263,7 +263,7 @@ void konsolePart::sessionDestroyed()
       delete this;
 }
 
-void konsolePart::configureRequest(TEWidget*_te,int,int x,int y)
+void konsolePart::configureRequest(TerminalDisplay*_te,int,int x,int y)
 {
   if (m_popupMenu)
      m_popupMenu->popup(_te->mapToGlobal(TQPoint(x,y)));
@@ -591,9 +591,9 @@ void konsolePart::readProperties()
   b_framevis = config->readBoolEntry("has frame",false);
   b_metaAsAlt = config->readBoolEntry("metaAsAltMode",false);
   b_histEnabled = config->readBoolEntry("historyenabled",true);
-  n_bell = TQMIN(config->readUnsignedNumEntry("bellmode",TEWidget::BELLSYSTEM),3);
+  n_bell = TQMIN(config->readUnsignedNumEntry("bellmode",TerminalDisplay::BELLSYSTEM),3);
   n_keytab=config->readNumEntry("keytab",0); // act. the keytab for this session
-  n_scroll = TQMIN(config->readUnsignedNumEntry("scrollbar",TEWidget::SCRRIGHT),2);
+  n_scroll = TQMIN(config->readUnsignedNumEntry("scrollbar",TerminalDisplay::SCRRIGHT),2);
   m_histSize = config->readNumEntry("history",DEFAULT_HISTORY_SIZE);
   s_word_seps= config->readEntry("wordseps",":@-./_~");
   n_encoding = config->readNumEntry("encoding",0);
@@ -1173,7 +1173,7 @@ void konsolePart::newSession()
   se->setConnect(true);
   // se->run();
   connect( se, TQ_SIGNAL( destroyed() ), this, TQ_SLOT( sessionDestroyed() ) );
-//  setFont( n_font ); // we do this here, to make TEWidget recalculate
+//  setFont( n_font ); // we do this here, to make TerminalDisplay recalculate
                      // its geometry..
 }
 

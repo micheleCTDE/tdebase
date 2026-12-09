@@ -39,7 +39,7 @@
 #include <tqsignalmapper.h>
 
 #include "TEPty.h"
-#include "TEWidget.h"
+#include "TerminalDisplay.h"
 #include "Vt102Emulation.h"
 #include "session.h"
 #include "schema.h"
@@ -145,7 +145,7 @@ protected:
  void readProperties(TDEConfig* config);
 
 private slots:
-  void configureRequest(TEWidget*,int,int,int);
+  void configureRequest(TerminalDisplay*,int,int,int);
   void activateSession();
   void activateSession(TESession*);
   void closeCurrentSession();
@@ -156,7 +156,7 @@ private slots:
   bool fullScreen();
   void setFullScreen(bool on);
   void schema_menu_activated(int item);
-  void pixmap_menu_activated(int item, TEWidget* tewidget=nullptr);
+  void pixmap_menu_activated(int item, TerminalDisplay* tewidget=nullptr);
   void keytab_menu_activated(int item);
   void schema_menu_check();
   void attachSession(TESession*);
@@ -181,7 +181,7 @@ private slots:
   void moveSessionLeft();
   void moveSessionRight();
   void allowPrevNext();
-  void setSchema(int n, TEWidget* tewidget=nullptr);   // no slot necessary?
+  void setSchema(int n, TerminalDisplay* tewidget=nullptr);   // no slot necessary?
   void sendSignal(int n);
   void slotClearTerminal();
   void slotResetClearTerminal();
@@ -275,7 +275,7 @@ private:
   void setColorPixmaps();
   void renameSession(TESession* ses);
 
-  void setSchema(ColorSchema* s, TEWidget* tewidget=nullptr);
+  void setSchema(ColorSchema* s, TerminalDisplay* tewidget=nullptr);
   void setMasterMode(bool _state, TESession* _se=nullptr);
 
   void buildSessionMenus();
@@ -286,9 +286,9 @@ private:
   void resetScreenSessions();
   void checkBitmapFonts();
 
-  void initTEWidget(TEWidget* new_te, TEWidget* default_te);
+  void initTerminalDisplay(TerminalDisplay* new_te, TerminalDisplay* default_te);
 
-  void createSessionTab(TEWidget *widget, const TQIconSet& iconSet,
+  void createSessionTab(TerminalDisplay *widget, const TQIconSet& iconSet,
                         const TQString &text, int index = -1);
   TQIconSet iconSetForSession(TESession *session) const;
 
@@ -296,7 +296,7 @@ private:
 
   void setMenuAcceleratos();
 
-  TQPtrList<TEWidget> activeTEs();
+  TQPtrList<TerminalDisplay> activeTEs();
 
   TQPtrDict<TESession> action2session;
   TQPtrDict<TDERadioAction> session2action;
@@ -308,7 +308,7 @@ private:
   TQString m_defaultSessionFilename;
 
   KTabWidget* tabwidget;
-  TEWidget*      te;     // the visible TEWidget, either sole one or one of many
+  TerminalDisplay* te;     // the visible TerminalDisplay, either sole one or one of many
   TESession*     se;
   TESession*     se_previous;
   TESession*     m_initialSession;

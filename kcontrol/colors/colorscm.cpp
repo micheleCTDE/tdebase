@@ -219,6 +219,8 @@ KColorScheme::KColorScheme(TQWidget *parent, const char *name, const TQStringLis
     setColorName(i18n("Link"), CSM_Link);
     setColorName(i18n("Followed Link"), CSM_Followed_Link);
     setColorName(i18n("Alternate Background in Lists"), CSM_Alternate_background);
+    setColorName(i18n("Tooltip Background"), CSM_Tooltip_background);
+    setColorName(i18n("Tooltip Text"), CSM_Tooltip_text);
 
     wcCombo->adjustSize();
     connect(wcCombo, TQ_SIGNAL(activated(int)), TQ_SLOT(slotWidgetColor(int)));
@@ -279,14 +281,14 @@ KColorScheme::KColorScheme(TQWidget *parent, const char *name, const TQStringLis
 
     load();
 
-    TDEAboutData* about = new TDEAboutData("kcmcolors", I18N_NOOP("Colors"), nullptr, nullptr,
+    TDEAboutData* about = new TDEAboutData("kcmcolors", I18N_NOOP("Colors"), 0, 0,
         TDEAboutData::License_GPL,
-        I18N_NOOP("(c) 1997-2005 Colors Developers"), nullptr, nullptr);
-    about->addAuthor("Mark Donohoe", nullptr, nullptr);
-    about->addAuthor("Matthias Hoelzer", nullptr, nullptr);
-    about->addAuthor("Matthias Ettrich", nullptr, nullptr);
-    about->addAuthor("Geert Jansen", nullptr, nullptr);
-    about->addAuthor("Waldo Bastian", nullptr, nullptr);
+        I18N_NOOP("(c) 1997-2005 Colors Developers"), 0, 0);
+    about->addAuthor("Mark Donohoe", 0, 0);
+    about->addAuthor("Matthias Hoelzer", 0, 0);
+    about->addAuthor("Matthias Ettrich", 0, 0);
+    about->addAuthor("Geert Jansen", 0, 0);
+    about->addAuthor("Waldo Bastian", 0, 0);
     setAboutData( about );
 }
 
@@ -348,6 +350,8 @@ void KColorScheme::save()
     cfg->writeEntry("linkColor", cs->link, true, true);
     cfg->writeEntry("visitedLinkColor", cs->visitedLink, true, true);
     cfg->writeEntry("alternateBackground", cs->alternateBackground, true, true);
+    cfg->writeEntry("tooltipBackground", cs->tooltipBg, true, true);
+    cfg->writeEntry("tooltipForeground", cs->tooltipFg, true, true);
 
     cfg->writeEntry("shadeSortColumn", cs->shadeSortColumn, true, true);
 
@@ -473,6 +477,8 @@ void KColorScheme::slotSave( )
     config->writeEntry("linkColor", cs->link);
     config->writeEntry("visitedLinkColor", cs->visitedLink);
     config->writeEntry("alternateBackground", cs->alternateBackground);
+    config->writeEntry("tooltipBackground", cs->tooltipBg);
+    config->writeEntry("tooltipForeground", cs->tooltipFg);
     config->writeEntry("shadeSortColumn", cs->shadeSortColumn);
 
     delete config;
@@ -486,7 +492,7 @@ void KColorScheme::slotRemove()
     if (!entry) return;
 
     if (unlink(TQFile::encodeName(entry->path).data())) {
-        KMessageBox::error( nullptr,
+        KMessageBox::error( 0,
           i18n("This color scheme could not be removed.\n"
            "Perhaps you do not have permission to alter the file"
            "system where the color scheme is stored." ));
@@ -659,6 +665,10 @@ TQColor &KColorScheme::color(int index)
     return cs->visitedLink;
     case CSM_Alternate_background:
     return cs->alternateBackground;
+    case CSM_Tooltip_background:
+    return cs->tooltipBg;
+    case CSM_Tooltip_text:
+    return cs->tooltipFg;
     }
 
     assert(0); // Should never be here!
@@ -782,6 +792,8 @@ void KColorScheme::readScheme( int index )
       cs->link        = link;
       cs->visitedLink = visitedLink;
       cs->alternateBackground = alternateBackground;
+      cs->tooltipBg   = TQColor(255, 255, 220);  // classic tooltip yellow
+      cs->tooltipFg   = black;                   // classic tooltip text
 
       cs->contrast    = 7;
       cs->shadeSortColumn = KDE_DEFAULT_SHADE_SORT_COLUMN;
@@ -820,6 +832,12 @@ void KColorScheme::readScheme( int index )
     cs->visitedLink = config->readColorEntry( "visitedLinkColor", &visitedLink );
     TQColor alternate = TDEGlobalSettings::calculateAlternateBackgroundColor(cs->window);
     cs->alternateBackground = config->readColorEntry( "alternateBackground", &alternate );
+
+    // Tooltip colours: default to classic TQt yellow + black when unset
+    TQColor tipBg(255, 255, 220);
+    TQColor tipFg = black;
+    cs->tooltipBg = config->readColorEntry( "tooltipBackground", &tipBg );
+    cs->tooltipFg = config->readColorEntry( "tooltipForeground", &tipFg );
 
     if (index == 0)
       config->setGroup( "WM" );

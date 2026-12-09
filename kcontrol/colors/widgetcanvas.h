@@ -39,7 +39,9 @@
 #define CSM_Inactive_frame		20
 #define CSM_Inactive_handle		21
 #define CSM_Alternate_background        22
-#define CSM_LAST			23
+#define CSM_Tooltip_background          23
+#define CSM_Tooltip_text                24
+#define CSM_LAST			25
 
 class TQPixmap;
 class TQColor;
@@ -64,7 +66,7 @@ class WidgetCanvas : public TQWidget
     TQ_OBJECT
 
 public:
-    WidgetCanvas( TQWidget *parent=nullptr, const char *name=nullptr );
+    WidgetCanvas( TQWidget *parent=0, const char *name=0 );
     void drawSampleWidgets();
     void resetTitlebarPixmaps(const TQColor &active,
 			      const TQColor &inactive);
@@ -94,6 +96,8 @@ public:
     TQColor link;
     TQColor visitedLink;
     TQColor alternateBackground;
+    TQColor tooltipBg;
+    TQColor tooltipFg;
 
     int contrast;
     bool shadeSortColumn;

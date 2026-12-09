@@ -26,6 +26,7 @@
 #include <tdeapplication.h>
 
 #include <tqlabel.h>
+#include <tqtooltip.h>
 #include <tqlayout.h>
 #include <tqpainter.h>
 #include <tqscrollview.h>
@@ -42,7 +43,7 @@
 //   1px border → black (required for the X11 drop-shadow outline)
 static TQPalette windowTipPalette()
 {
-    const TQColorGroup &ag = TQApplication::palette().active();
+    const TQColorGroup &ag = TQToolTip::palette().active();
     const TQColor bg = ag.background();
     const TQColor fg = ag.foreground();
     const TQColor border(TQt::black);
@@ -285,7 +286,7 @@ void KonqFileTip::drawContents( TQPainter *p )
     }
 
     // Arrow uses window foreground (text colour), not the black frame colour.
-    const TQColor fg = TQApplication::palette().active().foreground();
+    const TQColor fg = TQToolTip::palette().active().foreground();
     drawCornerArrow( p, m_corner, width(), height(), fg );
 
     TQFrame::drawContents( p );
@@ -316,7 +317,7 @@ void KonqFileTip::showTip()
     applyWindowTipPalette( this, m_textLabel, m_iconLabel );
 
     // getToolTipText() hard-codes <font color="black">; replace with window text.
-    const TQColor winFg = TQApplication::palette().active().foreground();
+    const TQColor winFg = TQToolTip::palette().active().foreground();
     text = recolorTipHtml( text, winFg );
     m_textLabel->setPaletteForegroundColor( winFg );
 

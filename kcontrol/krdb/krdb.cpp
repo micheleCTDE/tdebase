@@ -162,6 +162,29 @@ static void applyQtColors( TDEConfig& kglobals, TQSettings& settings, TQPalette&
 
 // -----------------------------------------------------------------------------
 
+// Copy the tooltip colors from kdeglobals to qtrc. TQt reads them there.
+// A color that is not set is removed, so that TQt uses its default.
+static void applyQtTooltipColors()
+{
+  TDEConfig config("kdeglobals", true, false);
+  config.setGroup("General");
+  TQSettings settings;
+
+  if (config.hasKey("tooltipBackground"))
+    settings.writeEntry("/qt/Tooltip/background",
+                        config.readColorEntry("tooltipBackground").name());
+  else
+    settings.removeEntry("/qt/Tooltip/background");
+
+  if (config.hasKey("tooltipForeground"))
+    settings.writeEntry("/qt/Tooltip/foreground",
+                        config.readColorEntry("tooltipForeground").name());
+  else
+    settings.removeEntry("/qt/Tooltip/foreground");
+}
+
+// -----------------------------------------------------------------------------
+
 static void applyQtSettings( TDEConfig& kglobals, TQSettings& settings )
 {
   /* export kde's plugin library path to qtrc */
@@ -334,7 +357,7 @@ static void createGtkrc( bool exportColors, const TQColorGroup& cg, int version 
     // pfeiffer: so that we don't overwrite the user's gtkrc.
     // it is found via the GTK_RC_FILES environment variable.
     KSaveFile saveFile( locateLocal( "config", 2==version?"gtkrc-2.0":"gtkrc" ) ); 
-    if ( saveFile.status() != 0 || !saveFile.textStream() )
+    if ( saveFile.status() != 0 || saveFile.textStream() == 0L )
         return;
 
     TQTextStream& t = *saveFile.textStream();
@@ -582,6 +605,9 @@ void runRdb( uint flags )
   applyGtkStyles(exportColors, 1);
   applyGtkStyles(exportColors, 2);
 
+  // Always export the tooltip colors, independent of the flags.
+  applyQtTooltipColors();
+
   /* Qt exports */
   if ( exportQtColors || exportQtSettings )
   {
@@ -608,7 +634,7 @@ void runRdb( uint flags )
     static Atom qt_settings_timestamp = 0;
     if (!qt_settings_timestamp) {
 	 TQString atomname("_QT_SETTINGS_TIMESTAMP_");
-	 atomname += XDisplayName( nullptr ); // Use the $DISPLAY envvar.
+	 atomname += XDisplayName( 0 ); // Use the $DISPLAY envvar.
 	 qt_settings_timestamp = XInternAtom( tqt_xdisplay(), atomname.latin1(), False);
     }
 

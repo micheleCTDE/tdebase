@@ -83,7 +83,7 @@ KBackgroundManager::KBackgroundManager(TQWidget *desktop, TWinModule* twinModule
     m_Renderer.resize( 1 );
     m_Cache.resize( 1 );
 
-    m_Serial = 0; m_Hash = 0;
+    m_Serial = 0; m_Hash = 0; m_Current = -1;
     m_pConfig = TDEGlobal::config();
     m_bExport = m_bCommon = m_bInit = false;
     m_pTWinModule = twinModule;
@@ -371,7 +371,13 @@ void KBackgroundManager::slotChangeDesktop(int desk)
     m_Serial++;
 
     // If the background is the same: do nothing
-    if ((m_Hash == m_Renderer[edesk]->hash()) && (desk != 0))
+    const bool sameBackground = (m_Hash == m_Renderer[edesk]->hash()) && (desk != 0);
+    // Current cache index points to a live slot in m_Cache
+    const bool validCurrentIndex = (m_Current >= 0) && ((unsigned)m_Current < m_Cache.size());
+    // Export either is disabled or has a rendered pixmap ready in m_Cache[m_Current]
+    const bool readyToExport = !m_bExport || (validCurrentIndex && m_Cache[m_Current]->pixmap);
+
+    if (sameBackground && readyToExport)
     {
 	exportBackground(m_Current, desk);
         return;
@@ -432,7 +438,13 @@ void KBackgroundManager::slotChangeViewport(int desk, const TQPoint& viewport)
     m_Serial++;
 
     // If the background is the same: do nothing
-    if ((m_Hash == m_Renderer[edesk]->hash()) && (desk != 0))
+    const bool sameBackground = (m_Hash == m_Renderer[edesk]->hash()) && (desk != 0);
+    // Current cache index points to a live slot in m_Cache
+    const bool validCurrentIndex = (m_Current >= 0) && ((unsigned)m_Current < m_Cache.size());
+    // Export either is disabled or has a rendered pixmap ready in m_Cache[m_Current]
+    const bool readyToExport = !m_bExport || (validCurrentIndex && m_Cache[m_Current]->pixmap);
+
+    if (sameBackground && readyToExport)
     {
         exportBackground(m_Current, desk);
         return;
@@ -477,7 +489,18 @@ void KBackgroundManager::slotChangeViewport(int desk, const TQPoint& viewport)
  */
 void KBackgroundManager::exportBackground(int pixmap, int desk)
 {
-    if (!m_bExport || (m_Cache[desk]->exp_from == pixmap))
+    // Background export is disabled
+    const bool exportDisabled = !m_bExport;
+    // Source cache index is outside m_Cache
+    const bool invalidPixmapIndex = (pixmap < 0) || ((unsigned)pixmap >= m_Cache.size());
+    // Target desktop index is outside m_Cache
+    const bool invalidDeskIndex = (desk < 0) || ((unsigned)desk >= m_Cache.size());
+    // Source cache entry has no rendered pixmap
+    const bool missingPixmap = !invalidPixmapIndex && !m_Cache[pixmap]->pixmap;
+    // Target desktop already exports this cache entry
+    const bool alreadyExported = !invalidDeskIndex && (m_Cache[desk]->exp_from == pixmap);
+
+    if (exportDisabled || invalidPixmapIndex || invalidDeskIndex || missingPixmap || alreadyExported)
         return;
 
     m_Cache[desk]->exp_from = pixmap;
@@ -643,6 +666,7 @@ void KBackgroundManager::slotImageDone(int desk)
     *pm = r->pixmap();
     // If current: paint it
     bool current = (r->hash() == m_Renderer[effectiveDesktop()]->hash());
+    bool painted = false;
     if (current)
     {
         //START
@@ -673,9 +697,11 @@ void KBackgroundManager::slotImageDone(int desk)
                 m_crossTimer->start(70);
             } else{
                 setPixmap(pm, r->hash(), desk);
+                painted = true;
             }
         }else{
             setPixmap(pm, r->hash(), desk);
+            painted = true;
         }
         //ENDS HERE  */
 
@@ -689,6 +715,10 @@ void KBackgroundManager::slotImageDone(int desk)
     }
     if (m_bExport || !m_bCommon) {
 	addCache(pm, r->hash(), desk);
+        if (painted && (unsigned)desk < m_Cache.size() && m_Cache[desk]->pixmap == pm) {
+            m_Hash = r->hash();
+            m_Current = desk;
+        }
     }
     else {
         delete pm;
@@ -753,6 +783,10 @@ void KBackgroundManager::removeCache(int desk)
     m_Cache[desk]->hash = 0;
     m_Cache[desk]->exp_from = -1;
     m_Cache[desk]->atime = 0;
+    if (desk == m_Current) {
+        m_Hash = 0;
+        m_Current = -1;
+    }
 
     // Remove cache entries pointing to the removed entry
     for (unsigned i=0; i<m_Cache.size(); i++)

@@ -58,6 +58,12 @@ KPixmapServer::~KPixmapServer()
 
 void KPixmapServer::add(TQString name, TQPixmap *pm, bool overwrite)
 {
+    if (!pm)
+    {
+        kdWarning(1204) << ID << "ignoring null pixmap for " << name << "\n";
+        return;
+    }
+
     if (m_Names.contains(name)) 
     {
 	if (overwrite)

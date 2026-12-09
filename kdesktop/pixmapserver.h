@@ -18,6 +18,8 @@
 #include <X11/X.h>
 #include <X11/Xlib.h>
 
+class TQTimer;
+
 /**
  * Used internally by KPixmapServer.
  */
@@ -39,6 +41,18 @@ struct TDESelectionInode
 {
     TQt::HANDLE handle;
     TQString name;
+};
+
+struct KPixmapTransfer
+{
+    TQt::HANDLE handle;
+    int ageTicks;
+};
+
+struct KPixmapWindowTransfers
+{
+    long origEventMask;
+    TQMap<Atom, KPixmapTransfer> transfers;
 };
 
 /**
@@ -106,18 +120,28 @@ signals:
 protected:
     bool x11Event(XEvent *);
 
+private slots:
+    void slotCleanupStaleTransfers();
+
 private:
+    void releasePixmapUse(HANDLE handle);
+    void releaseTransfer(Window win, Atom prop);
+    void releaseWindowTransfers(Window win, bool windowAlive);
+    void updateCleanupTimer();
+
     Atom pixmap;
+    TQTimer *m_CleanupTimer;
 
     TQMap<TQString,KPixmapInode> m_Names;
     TQMap<Atom,TDESelectionInode> m_Selections;
     TQMap<HANDLE,KPixmapData> m_Data;
-    TQMap<Atom,HANDLE> m_Active;
+    TQMap<Window,KPixmapWindowTransfers> m_Windows;
 
     typedef TQMap<TQString,KPixmapInode>::Iterator NameIterator;
     typedef TQMap<Atom,TDESelectionInode>::Iterator SelectionIterator;
     typedef TQMap<HANDLE,KPixmapData>::Iterator DataIterator;
-    typedef TQMap<Atom,HANDLE>::Iterator AtomIterator;
+    typedef TQMap<Window,KPixmapWindowTransfers>::Iterator WindowIterator;
+    typedef TQMap<Atom,KPixmapTransfer>::Iterator TransferIterator;
 };
 
 

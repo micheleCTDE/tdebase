@@ -20,6 +20,11 @@
 #include <tdeapplication.h>
 #include <kdebug.h>
 
+#include <tqtimer.h>
+#include <tqvaluelist.h>
+
+#include <kxerrorhandler.h>
+
 #include <X11/X.h>
 #include <X11/Xlib.h>
 
@@ -35,17 +40,33 @@
 #define ID "KPixmapServer: "
 #endif
 
+static const int CleanupIntervalMs = 5000;
+static const int MaxTransferAgeTicks = 7;
 
 KPixmapServer::KPixmapServer()
     : TQWidget(nullptr, "shpixmap comm window")
 {
     tdeApp->installX11EventFilter(this);
     pixmap = XInternAtom(tqt_xdisplay(), "PIXMAP", false);
+    m_CleanupTimer = new TQTimer(this);
+    connect(m_CleanupTimer, TQ_SIGNAL(timeout()),
+            this, TQ_SLOT(slotCleanupStaleTransfers()));
 }
 
 
 KPixmapServer::~KPixmapServer()
 {
+    if (tqt_xdisplay() && !m_Windows.isEmpty())
+    {
+        KXErrorHandler handler;
+        for (WindowIterator it = m_Windows.begin(); it != m_Windows.end(); ++it)
+        {
+            XSelectInput(tqt_xdisplay(), it.key(), it.data().origEventMask);
+        }
+        handler.error(true);
+        m_Windows.clear();
+    }
+
     SelectionIterator it;
     for (it=m_Selections.begin(); it!=m_Selections.end(); it++)
 	XSetSelectionOwner(tqt_xdisplay(), it.key(), None, CurrentTime);
@@ -154,7 +175,7 @@ bool KPixmapServer::x11Event(XEvent *event)
 	reply.xselection.display = tqt_xdisplay();
 	reply.xselection.requestor = ev->requestor;
 	reply.xselection.selection = ev->selection;
-	reply.xselection.target = pixmap;
+	reply.xselection.target = ev->target;
 	reply.xselection.property = None;
 	reply.xselection.time = ev->time;
 
@@ -165,19 +186,31 @@ bool KPixmapServer::x11Event(XEvent *event)
 	    return false;
 	TDESelectionInode si = it.data();
 
-	// Only convert to pixmap
-	if (ev->target != pixmap) 
+        if (ev->requestor == None)
+            return true;
+
+	// Only convert to PIXMAP into a valid requestor property
+        const bool invalidTarget = (ev->target != pixmap);
+        const bool missingProperty = (ev->property == None);
+        if (invalidTarget || missingProperty)
 	{
-	    kdDebug(1204) << ID << "illegal target\n";
+	    kdDebug(1204) << ID << "illegal target or missing property\n";
+            KXErrorHandler handler;
 	    XSendEvent(tqt_xdisplay(), ev->requestor, false, 0, &reply);
+            handler.error(true);
 	    return true;
 	}
 
-	// Check if there is no transaction in progress to the same property
-	if (m_Active.contains(ev->property)) 
+	// Check if there is no transaction in progress to the same (window, property)
+        WindowIterator winIt = m_Windows.find(ev->requestor);
+        const bool alreadyTracked = (winIt != m_Windows.end());
+        const bool transferBusy = (alreadyTracked && winIt.data().transfers.contains(ev->property));
+        if (transferBusy)
 	{
 	    kdDebug(1204) << ID << "selection is busy.\n";
+            KXErrorHandler handler;
 	    XSendEvent(tqt_xdisplay(), ev->requestor, false, 0, &reply);
+            handler.error(true);
 	    return true;
 	}
 
@@ -186,51 +219,92 @@ bool KPixmapServer::x11Event(XEvent *event)
 	if (it2 == m_Data.end()) 
 	{
 	    kdDebug(1204) << ID << "selection has been deleted.\n";
+            KXErrorHandler handler;
 	    XSendEvent(tqt_xdisplay(), ev->requestor, false, 0, &reply);
+            handler.error(true);
 	    return true;
 	}
 
 	kdDebug(1204) << ID << "request for " << si.name << "\n";
 
+        // Watch PropertyChangeMask (for PropertyDelete) and StructureNotifyMask
+        // (for DestroyNotify) before passing the pixmap handle, guarding against
+        // requestors that vanish mid-flight.
+        long origEventMask = 0;
+        KXErrorHandler handler;
+        if (!alreadyTracked)
+        {
+            XWindowAttributes attr;
+            const bool gotAttrs = (XGetWindowAttributes(tqt_xdisplay(), ev->requestor, &attr) != 0);
+            if (!gotAttrs || handler.error(false))
+            {
+                kdDebug(1204) << ID << "requestor window vanished before property transfer\n";
+                return true;
+            }
+            origEventMask = attr.your_event_mask;
+            XSelectInput(tqt_xdisplay(), ev->requestor, origEventMask | PropertyChangeMask | StructureNotifyMask);
+        }
+
 	// All OK: pass the pixmap handle.
 	XChangeProperty(tqt_xdisplay(), ev->requestor, ev->property, pixmap,
 		32, PropModeReplace, (unsigned char *) &si.handle, 1);
-	it2.data().usecount++;
-	m_Active[ev->property] = si.handle;
-
-	// Request PropertyNotify events for the target window
-	// XXX: The target window better not be handled by us!
-	XSelectInput(tqt_xdisplay(), ev->requestor, PropertyChangeMask);
 
 	// Acknowledge to the client and return
 	reply.xselection.property = ev->property;
 	XSendEvent(tqt_xdisplay(), ev->requestor, false, 0, &reply);
+
+        if (handler.error(true))
+        {
+            kdDebug(1204) << ID << "X error transferring pixmap to requestor " << ev->requestor << "\n";
+            if (!alreadyTracked)
+            {
+                KXErrorHandler restoreHandler;
+                XSelectInput(tqt_xdisplay(), ev->requestor, origEventMask);
+                restoreHandler.error(true);
+            }
+            return true;
+        }
+
+        if (!alreadyTracked)
+        {
+            KPixmapWindowTransfers wt;
+            wt.origEventMask = origEventMask;
+            winIt = m_Windows.insert(ev->requestor, wt);
+        }
+
+        KPixmapTransfer transfer;
+        transfer.handle = si.handle;
+        transfer.ageTicks = 0;
+        winIt.data().transfers.insert(ev->property, transfer);
+        it2.data().usecount++;
+        updateCleanupTimer();
 	return true;
     }
 
     // ICCCM says that the target property is to be deleted by the
-    // requestor. We are notified of this by a PropertyNotify. Only then, we
-    // can actually delete the pixmap if it was removed.
+    // requestor. We are notified of this by a PropertyDelete PropertyNotify.
+    // Only then, or if the requestor window is destroyed or times out, can we
+    // release our usecount on the pixmap.
 
     if (event->type == PropertyNotify) 
     {
 	XPropertyEvent *ev = &event->xproperty;
+        const bool isRealDelete = (!ev->send_event && (ev->state == PropertyDelete));
+        if (isRealDelete)
+        {
+            releaseTransfer(ev->window, ev->atom);
+        }
+        return false;
+    }
 
-	AtomIterator it = m_Active.find(ev->atom);
-	if (it == m_Active.end())
-	    return false;
-	HANDLE handle = it.data();
-	m_Active.remove(it);
-
-	DataIterator it2 = m_Data.find(handle);
-	assert(it2 != m_Data.end());
-	it2.data().usecount--;
-	if (!it2.data().usecount && !it2.data().refcount) 
-	{
-	    delete it2.data().pixmap;
-	    m_Data.remove(it2);
-	}
-	return true;
+    if (event->type == DestroyNotify)
+    {
+        XDestroyWindowEvent *ev = &event->xdestroywindow;
+        if (!ev->send_event)
+        {
+            releaseWindowTransfers(ev->window, false);
+        }
+        return false;
     }
         
     // Handle SelectionClear events.
@@ -249,6 +323,152 @@ bool KPixmapServer::x11Event(XEvent *event)
 
     // Process further
     return false;
+}
+
+
+void KPixmapServer::updateCleanupTimer()
+{
+    if (m_Windows.isEmpty())
+    {
+        if (m_CleanupTimer->isActive())
+        {
+            m_CleanupTimer->stop();
+        }
+    }
+    else if (!m_CleanupTimer->isActive())
+    {
+        m_CleanupTimer->start(CleanupIntervalMs);
+    }
+}
+
+
+void KPixmapServer::releasePixmapUse(HANDLE handle)
+{
+    DataIterator it = m_Data.find(handle);
+    if (it == m_Data.end())
+        return;
+
+    if (it.data().usecount > 0)
+    {
+        it.data().usecount--;
+    }
+
+    const bool noLongerReferenced = (!it.data().usecount && !it.data().refcount);
+    if (noLongerReferenced)
+    {
+        delete it.data().pixmap;
+        m_Data.remove(it);
+    }
+}
+
+
+void KPixmapServer::releaseTransfer(Window win, Atom prop)
+{
+    WindowIterator winIt = m_Windows.find(win);
+    if (winIt == m_Windows.end())
+        return;
+
+    TransferIterator trIt = winIt.data().transfers.find(prop);
+    if (trIt == winIt.data().transfers.end())
+        return;
+
+    HANDLE handle = trIt.data().handle;
+    winIt.data().transfers.remove(trIt);
+
+    if (winIt.data().transfers.isEmpty())
+    {
+        long origEventMask = winIt.data().origEventMask;
+        m_Windows.remove(winIt);
+
+        KXErrorHandler handler;
+        XSelectInput(tqt_xdisplay(), win, origEventMask);
+        handler.error(true);
+    }
+
+    releasePixmapUse(handle);
+    updateCleanupTimer();
+}
+
+
+void KPixmapServer::releaseWindowTransfers(Window win, bool windowAlive)
+{
+    WindowIterator winIt = m_Windows.find(win);
+    if (winIt == m_Windows.end())
+        return;
+
+    TQValueList<HANDLE> handles;
+    for (TransferIterator trIt = winIt.data().transfers.begin(); trIt != winIt.data().transfers.end(); ++trIt)
+    {
+        handles.append(trIt.data().handle);
+    }
+
+    long origEventMask = winIt.data().origEventMask;
+    m_Windows.remove(winIt);
+
+    if (windowAlive)
+    {
+        KXErrorHandler handler;
+        XSelectInput(tqt_xdisplay(), win, origEventMask);
+        handler.error(true);
+    }
+
+    for (TQValueList<HANDLE>::ConstIterator it = handles.begin(); it != handles.end(); ++it)
+    {
+        releasePixmapUse(*it);
+    }
+
+    updateCleanupTimer();
+}
+
+
+void KPixmapServer::slotCleanupStaleTransfers()
+{
+    if (m_Windows.isEmpty())
+    {
+        updateCleanupTimer();
+        return;
+    }
+
+    TQValueList<HANDLE> expiredHandles;
+    bool needSync = false;
+    KXErrorHandler handler;
+
+    for (WindowIterator winIt = m_Windows.begin(); winIt != m_Windows.end(); )
+    {
+        WindowIterator curWin = winIt++;
+        TQMap<Atom, KPixmapTransfer> &transfers = curWin.data().transfers;
+
+        for (TransferIterator trIt = transfers.begin(); trIt != transfers.end(); )
+        {
+            TransferIterator curTr = trIt++;
+            curTr.data().ageTicks++;
+            if (curTr.data().ageTicks >= MaxTransferAgeTicks)
+            {
+                kdDebug(1204) << ID << "expiring abandoned pixmap transfer on window " << curWin.key() << "\n";
+                expiredHandles.append(curTr.data().handle);
+                transfers.remove(curTr);
+            }
+        }
+
+        if (transfers.isEmpty())
+        {
+            XSelectInput(tqt_xdisplay(), curWin.key(), curWin.data().origEventMask);
+            m_Windows.remove(curWin);
+            needSync = true;
+        }
+    }
+
+    if (needSync)
+    {
+        handler.error(true);
+    }
+
+    for (TQValueList<HANDLE>::ConstIterator it = expiredHandles.begin(); it != expiredHandles.end(); ++it)
+    {
+        releasePixmapUse(*it);
+    }
+
+    updateCleanupTimer();
 }
 
 #include "pixmapserver.moc"

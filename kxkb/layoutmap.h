@@ -26,7 +26,7 @@
 
 // LayoutInfo is used for sticky switching and per-window/application switching policy
 struct LayoutState {
-	const LayoutUnit& layoutUnit;
+	const LayoutUnit layoutUnit;
 	
 	LayoutState(const LayoutUnit& layoutUnit_):
 		layoutUnit(layoutUnit_)

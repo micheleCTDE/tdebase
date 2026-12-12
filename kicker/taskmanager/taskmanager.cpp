@@ -751,7 +751,7 @@ void Task::setActive(bool a)
 
 bool Task::isMaximized() const
 {
-    return _info.valid() && (_info.state() & NET::Max);
+    return _info.valid() && (_info.state() & NET::Max) == NET::Max;
 }
 
 bool Task::isMinimized() const

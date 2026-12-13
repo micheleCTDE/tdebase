@@ -1263,7 +1263,8 @@ void TerminalDisplay::setScrollbarLocation(int loc)
   if (scrollLoc == loc) return; // quickly
   bY = bX = 1;
   scrollLoc = loc;
-  calcGeometry();
+  if (isFixedSize || !image)
+     calcGeometry();
   propagateSize();
   update();
 }

@@ -31,6 +31,8 @@
 #ifndef MINICLI_H
 #define MINICLI_H
 
+#include <string>
+
 #include <tqstring.h>
 #include <tqstringlist.h>
 
@@ -43,6 +45,7 @@ class TQTimer;
 class TQWidget;
 class MinicliDlgUI;
 class KURIFilterData;
+class TDEProcess;
 
 class Minicli : public KDialog
 {
@@ -87,6 +90,10 @@ private slots:
   void slotCmdChanged(const TQString&);
   void slotMatch( const TQString&);
   void slotEXEMatch( const TQString&);
+  void slotQalcStdout(TDEProcess*, char*, int);
+  void slotQalcStderr(TDEProcess*, char*, int);
+  void slotQalcExited(TDEProcess*);
+  void slotQalcTimeout();
 
 private:
   void setIcon();
@@ -94,6 +101,10 @@ private:
   void parseLine( bool final );
   TQString terminalCommand (const TQString&, const TQString&);
   TQString calculate(const TQString &exp);
+  void startQalc(const TQString& expression);
+  void cancelQalc();
+  void showQalcResult(const TQString& result);
+  void showQalcError(const TQString& message);
   void notifyServiceStarted(KService::Ptr service);
 
 
@@ -110,6 +121,16 @@ private:
   TQWidget* m_FocusWidget;
   MinicliDlgUI* m_dlg;
   KURIFilterData* m_filterData;
+
+  // Optional Qalculate CLI integration (one process per request).
+  TDEProcess* m_qalcProcess;
+  TQTimer* m_qalcTimer;
+  TQString m_qalcDefaultComment;
+  std::string m_qalcStdout;
+  std::string m_qalcStderr;
+  bool m_qalcUpdateRates;
+  bool m_qalcResultShown;
+  bool m_qalcOutputTruncated;
 
   // Cached values
   TQString m_prevUser;

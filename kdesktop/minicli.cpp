@@ -46,6 +46,7 @@
 #include <tqregexp.h>
 #include <tqwhatsthis.h>
 #include <tqstylesheet.h>
+#include <tqtimer.h>
 
 #include <dcopclient.h>
 #include <tdelocale.h>
@@ -75,8 +76,43 @@
 
 #define TDESU_ERR strerror(errno)
 
+namespace
+{
+  const unsigned int qalcOutputLimit = 16384; // bytes per output stream
+  const int qalcTimeoutMs = 30000;
+  const int qalcRatesTimeoutMs = 120000;
+
+  bool isQalcCommand(const TQString& text)
+  {
+    const TQString cmd = text.stripWhiteSpace();
+    return cmd == "qq" || (cmd.length() > 2 && cmd.startsWith("qq") && cmd[2].isSpace());
+  }
+
+  void appendQalcOutput(std::string& output, const char* data, int length, bool& truncated)
+  {
+    if (length <= 0)
+      return;
+    const unsigned int remaining = qalcOutputLimit - output.size();
+    const unsigned int count = static_cast<unsigned int>(length);
+    if (count > remaining)
+      truncated = true;
+    output.append(data, count > remaining ? remaining : count);
+  }
+
+  TQString qalcOutputText(const std::string& output)
+  {
+    if (output.empty())
+      return TQString::null;
+    // Decode once, so a multibyte character split across reads is preserved.
+    return TQString::fromLocal8Bit(output.data(), output.size()).stripWhiteSpace();
+  }
+}
+
+
 Minicli::Minicli( TQWidget *parent, const char *name)
         :KDialog( parent, name, false, (WFlags)WType_TopLevel ),
+         m_qalcProcess(nullptr), m_qalcTimer(nullptr), m_qalcUpdateRates(false),
+         m_qalcResultShown(false), m_qalcOutputTruncated(false),
          m_autoCheckedRunInTerm(false), m_pURLCompletion(nullptr), m_pEXECompletion(nullptr)
 {
   setPlainCaption( i18n("Run Command") );
@@ -88,6 +124,8 @@ Minicli::Minicli( TQWidget *parent, const char *name)
 
   m_dlg->lbRunIcon->setPixmap(DesktopIcon("kmenu"));
   m_dlg->lbComment->setAlignment( TQt::WordBreak );
+  m_qalcDefaultComment = m_dlg->lbComment->text();
+  m_dlg->lbComment->setTextFormat(TQt::PlainText);
 
   m_dlg->cbCommand->setDuplicatesEnabled( false );
   m_dlg->cbCommand->setTrapReturnKey( true );
@@ -115,6 +153,8 @@ Minicli::Minicli( TQWidget *parent, const char *name)
 
   // Create a timer object...
   m_parseTimer = new TQTimer(this);
+  m_qalcTimer = new TQTimer(this);
+  connect(m_qalcTimer, TQ_SIGNAL(timeout()), TQ_SLOT(slotQalcTimeout()));
 
   m_FocusWidget = nullptr;
 
@@ -167,6 +207,7 @@ Minicli::Minicli( TQWidget *parent, const char *name)
 
 Minicli::~Minicli()
 {
+  cancelQalc();
   delete m_filterData;
   delete m_pURLCompletion;
   delete m_pEXECompletion;
@@ -293,7 +334,17 @@ void Minicli::clearHistory()
 
 void Minicli::accept()
 {
+  // Never run an unedited calculator result as an application or URL.
+  if (m_qalcProcess || m_qalcResultShown)
+    return;
+
   TQString cmd = m_dlg->cbCommand->currentText().stripWhiteSpace();
+  if (isQalcCommand(cmd))
+  {
+    startQalc(cmd.mid(2).stripWhiteSpace());
+    return;
+  }
+
   if (!cmd.isEmpty() && (cmd[0].isNumber() || (cmd[0] == '(') ||
       ((cmd[0] == '-') && cmd[1].isNumber())) &&
       (TQRegExp("[a-zA-Z\\]\\[]").search(cmd) == -1))
@@ -338,6 +389,11 @@ void Minicli::reject()
 
 void Minicli::reset()
 {
+  cancelQalc();
+  m_parseTimer->stop();
+  m_qalcResultShown = false;
+  m_dlg->lbComment->setText(m_qalcDefaultComment);
+
   if( m_dlg->gbAdvanced->isShown() )
     slotAdvanced();
 
@@ -657,8 +713,25 @@ void Minicli::notifyServiceStarted(KService::Ptr service)
 
 void Minicli::slotCmdChanged(const TQString& text)
 {
+  // Editing or replacing a pending query invalidates its eventual result.
+  cancelQalc();
+  m_qalcResultShown = false;
+  if (m_dlg->lbComment->text() != m_qalcDefaultComment)
+    m_dlg->lbComment->setText(m_qalcDefaultComment);
+
   bool isEmpty = text.isEmpty();
   m_dlg->pbRun->setEnabled( !isEmpty );
+
+  if (isQalcCommand(text))
+  {
+    m_parseTimer->stop();
+    m_urlCompletionStarted = false;
+    m_exeCompletionStarted = false;
+    m_dlg->lbComment->setText(i18n("Qalculate: enter an expression or qq exrates."));
+    m_iconName = "kcalc";
+    setIcon();
+    return;
+  }
 
   if( isEmpty )
   {
@@ -701,6 +774,9 @@ void Minicli::slotCmdChanged(const TQString& text)
 // Handle match() from m_pURLCompletion
 void Minicli::slotMatch( const TQString &match )
 {
+  if (m_qalcProcess || m_qalcResultShown || isQalcCommand(m_dlg->cbCommand->currentText()))
+    return;
+
   TQString current_text;
   TQStringList histList = KDesktopSettings::history();
   int maxHistory = KDesktopSettings::historyLength();
@@ -740,6 +816,9 @@ void Minicli::slotMatch( const TQString &match )
 // Handle match() from m_pEXECompletion
 void Minicli::slotEXEMatch( const TQString &match )
 {
+  if (m_qalcProcess || m_qalcResultShown || isQalcCommand(m_dlg->cbCommand->currentText()))
+    return;
+
   TQString current_text;
   TQStringList histList = KDesktopSettings::history();
   int maxHistory = KDesktopSettings::historyLength();
@@ -803,6 +882,8 @@ void Minicli::slotAdvanced()
 
 void Minicli::slotParseTimer()
 {
+  if (m_qalcProcess || m_qalcResultShown || isQalcCommand(m_dlg->cbCommand->currentText()))
+    return;
   //kdDebug (1207) << "Minicli::slotParseTimer: Timed out..." << endl;
   parseLine( false );
 }
@@ -1068,6 +1149,171 @@ void Minicli::slotPriority(int priority)
   m_iPriority = priority;
 
   updateAuthLabel();
+}
+
+void Minicli::startQalc(const TQString& expression)
+{
+  m_parseTimer->stop();
+  if (expression.isEmpty())
+  {
+    showQalcError(i18n("Enter an expression after qq, or use qq exrates."));
+    return;
+  }
+
+  // Respect the same kiosk restriction as launching an external command.
+  if (!tdeApp->authorize("shell_access"))
+  {
+    showQalcError(i18n("You do not have permission to execute this command."));
+    return;
+  }
+
+  const TQString executable = TDEStandardDirs::findExe("qalc");
+  if (executable.isEmpty())
+  {
+    showQalcError(i18n("The qalc executable was not found. Install Qalculate CLI."));
+    return;
+  }
+
+  m_qalcUpdateRates = (expression.lower() == "exrates");
+  m_qalcStdout.clear();
+  m_qalcStderr.clear();
+  m_qalcOutputTruncated = false;
+  m_qalcProcess = new TDEProcess(this);
+  m_qalcProcess->setUseShell(false);
+  *m_qalcProcess << executable << "-t" << "-s" << "upxrates 0";
+  if (m_qalcUpdateRates)
+    *m_qalcProcess << "-e" << "--" << "1";
+  else
+    *m_qalcProcess << "--" << expression;
+
+  connect(m_qalcProcess, TQ_SIGNAL(receivedStdout(TDEProcess*, char*, int)),
+          TQ_SLOT(slotQalcStdout(TDEProcess*, char*, int)));
+  connect(m_qalcProcess, TQ_SIGNAL(receivedStderr(TDEProcess*, char*, int)),
+          TQ_SLOT(slotQalcStderr(TDEProcess*, char*, int)));
+  connect(m_qalcProcess, TQ_SIGNAL(processExited(TDEProcess*)),
+          TQ_SLOT(slotQalcExited(TDEProcess*)));
+
+  m_dlg->pbRun->setEnabled(false);
+  m_dlg->lbComment->setText(m_qalcUpdateRates ? i18n("Qalculate: updating exchange rates...")
+                                            : i18n("Qalculate: calculating..."));
+
+  if (!m_qalcProcess->start(TDEProcess::NotifyOnExit, TDEProcess::All))
+  {
+    cancelQalc();
+    showQalcError(i18n("Could not start qalc."));
+    return;
+  }
+
+  // No interactive questions, even if the user's qalc configuration changes.
+  m_qalcProcess->closeStdin();
+  m_qalcTimer->start(m_qalcUpdateRates ? qalcRatesTimeoutMs : qalcTimeoutMs, true);
+}
+
+void Minicli::cancelQalc()
+{
+  m_qalcTimer->stop();
+  if (!m_qalcProcess)
+    return;
+
+  TDEProcess* process = m_qalcProcess;
+  m_qalcProcess = nullptr;
+  // TDEProcess kills its still-running NotifyOnExit child on destruction.
+  // Disconnect first so an old query cannot update a new dialog state.
+  disconnect(process, nullptr, this, nullptr);
+  delete process;
+}
+
+void Minicli::slotQalcStdout(TDEProcess* process, char* data, int length)
+{
+  if (process == m_qalcProcess)
+    appendQalcOutput(m_qalcStdout, data, length, m_qalcOutputTruncated);
+}
+
+void Minicli::slotQalcStderr(TDEProcess* process, char* data, int length)
+{
+  if (process == m_qalcProcess)
+    appendQalcOutput(m_qalcStderr, data, length, m_qalcOutputTruncated);
+}
+
+void Minicli::slotQalcExited(TDEProcess* process)
+{
+  if (process != m_qalcProcess)
+    return;
+
+  m_qalcTimer->stop();
+  const bool success = process->normalExit() && process->exitStatus() == 0;
+  const TQString output = qalcOutputText(m_qalcStdout);
+  const TQString error = qalcOutputText(m_qalcStderr);
+  m_qalcProcess = nullptr;
+  process->deleteLater();
+
+  if (!isVisible())
+    return;
+
+  if (m_qalcOutputTruncated)
+  {
+    showQalcError(i18n("The qalc output is too long for the run dialog."));
+    return;
+  }
+  if (!success || output.isEmpty())
+  {
+    TQString detail = error.isEmpty() ? output : error;
+    if (detail.isEmpty())
+      detail = i18n("qalc returned no result or failed.");
+    showQalcError(detail);
+    return;
+  }
+
+  if (m_qalcUpdateRates)
+  {
+    if (!error.isEmpty() || output != "1")
+    {
+      showQalcError(error.isEmpty() ? output : error);
+      return;
+    }
+    // qalc 5.5.2 does not propagate fetchExchangeRates()'s return value.
+    // Report completion of the command, not verified freshness of every rate.
+    showQalcResult(i18n("Exchange rate update command completed."));
+    return;
+  }
+
+  showQalcResult(output);
+  if (!error.isEmpty())
+    m_dlg->lbComment->setText(i18n("Qalculate: %1").arg(error.simplifyWhiteSpace().left(300)));
+}
+
+void Minicli::slotQalcTimeout()
+{
+  if (!m_qalcProcess)
+    return;
+  cancelQalc();
+  if (isVisible())
+    showQalcError(i18n("The qalc operation timed out."));
+}
+
+void Minicli::showQalcResult(const TQString& result)
+{
+  TQString text = result;
+  // A line edit cannot display multi-line output; keep the individual lines
+  // in order and preserve other whitespace (e.g. digit grouping).
+  text.replace(TQRegExp("[\\r\\n]+"), " ");
+  const bool blocked = m_dlg->cbCommand->signalsBlocked();
+  m_dlg->cbCommand->blockSignals(true);
+  m_dlg->cbCommand->setCurrentText(text);
+  m_dlg->cbCommand->blockSignals(blocked);
+  m_qalcResultShown = true;
+  m_dlg->pbRun->setEnabled(false);
+  m_dlg->lbComment->setText(i18n("Qalculate result. Copy it or type another command."));
+  m_dlg->cbCommand->lineEdit()->setFocus();
+  m_dlg->cbCommand->lineEdit()->selectAll();
+}
+
+void Minicli::showQalcError(const TQString& message)
+{
+  // Keep the original query so it can be corrected or retried.
+  m_dlg->pbRun->setEnabled(!m_dlg->cbCommand->currentText().isEmpty());
+  m_dlg->lbComment->setText(i18n("Qalculate: %1").arg(message.simplifyWhiteSpace().left(300)));
+  m_dlg->cbCommand->lineEdit()->setFocus();
 }
 
 TQString Minicli::calculate(const TQString &exp)

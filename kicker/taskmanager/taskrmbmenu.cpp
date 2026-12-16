@@ -197,7 +197,10 @@ void TaskRMBMenu::fillMenu()
     itEnd = tasks.end();
     for (Task::List::iterator it = tasks.begin(); it != itEnd; ++it)
     {
-        if( (*it)->isIconified() || (*it)->isMaximized() ) {
+        // A partially maximized window is enough for the 'Restore All' command to be enabled,
+        // we do no need a fully maximized one. Hence we can't use 'isMaximized()' here.
+        if( (*it)->isIconified() ||
+            ((*it)->info().valid() && ((*it)->info().state() & NET::Max)) ) {
             enable = true;
             break;
         }

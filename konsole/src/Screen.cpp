@@ -611,7 +611,7 @@ void Screen::displayCharacter(unsigned short c)
 
 void Screen::compose(TQString compose)
 {
-  if (m_lastPos == -1)
+  if (m_lastPos < 0 || m_lastPos >= m_lines * m_columns)
   {
     return;
   }
@@ -638,6 +638,18 @@ void Screen::resizeImage(int new_lines, int new_columns)
       addHistLine();
       scrollUp(0, 1);
     }
+  }
+
+  // Preserve the last character's coordinates, not its flattened index,
+  // because changing the row stride changes the index of retained cells.
+  int lastPosX = -1;
+  int lastPosY = -1;
+  bool lastPosWide = false;
+  if (m_lastPos >= 0)
+  {
+    lastPosY = m_lastPos / m_columns;
+    lastPosX = m_lastPos % m_columns;
+    lastPosWide = (lastPosX + 1) < m_columns && m_image[m_lastPos + 1].m_character == 0;
   }
 
   // make new image
@@ -679,6 +691,17 @@ void Screen::resizeImage(int new_lines, int new_columns)
   m_line_wrapped = newwrapped;
   m_lines = new_lines;
   m_columns = new_columns;
+  // Composition applies to the last displayed character. Invalidate it when
+  // resizing discarded that cell (or the trailing half of a wide character).
+  if (lastPosX >= 0 && lastPosX < m_columns && lastPosY >= 0 && lastPosY < m_lines &&
+      (!lastPosWide || (lastPosX + 1) < m_columns))
+  {
+    m_lastPos = loc(lastPosX, lastPosY);
+  }
+  else
+  {
+    m_lastPos = -1;
+  }
   m_cursorX = std::min(m_cursorX, m_columns - 1);
   m_cursorY = std::min(m_cursorY, m_lines - 1);
 

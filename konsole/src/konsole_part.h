@@ -95,7 +95,7 @@ signals:
 
     void doneSession(TESession*);
     void sessionDestroyed();
-    void configureRequest(TEWidget*,int,int x,int y);
+    void configureRequest(TerminalDisplay*,int,int x,int y);
     void updateTitle(TESession*);
     void enableMasterModeConnections();
 
@@ -155,7 +155,7 @@ signals:
   	bool doCloseStream();
 
     TQWidget* parentWidget;
-    TEWidget* te;
+    TerminalDisplay* te;
     TESession* se;
     ColorSchemaList* colors;
     KRootPixmap* rootxpm;

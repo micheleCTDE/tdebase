@@ -43,7 +43,7 @@
   konsole/twin session management, parts stuff, config, menues
   are all in bad need for a complete rewrite.
 
-  While the emulation core (Emulation, Vt102Emulation, Screen, TEWidget)
+  While the emulation core (Emulation, Vt102Emulation, Screen, TerminalDisplay)
   are pretty stable, the upper level material has certainly drifted.
 
   Everything related to Sessions, Configuration has to be redesigned.
@@ -357,8 +357,8 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
     if (te) te->setFrameStyle( TQFrame::NoFrame );
   }
   if (!scrollbaron) {
-    n_scroll = TEWidget::SCRNONE;
-    if (te) te->setScrollbarLocation(TEWidget::SCRNONE);
+    n_scroll = TerminalDisplay::SCRNONE;
+    if (te) te->setScrollbarLocation(TerminalDisplay::SCRNONE);
   }
 
 //  connect(tdeApp, TQ_SIGNAL(tdedisplayFontChanged()), this, TQ_SLOT(slotFontChanged()));
@@ -1348,7 +1348,7 @@ void KonsoleApp::setColLin(int columns, int lines)
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-void KonsoleApp::configureRequest(TEWidget* _te, int state, int x, int y)
+void KonsoleApp::configureRequest(TerminalDisplay* _te, int state, int x, int y)
 {
    if (!m_menuCreated)
       makeGUI();
@@ -1641,8 +1641,8 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
        XChangeProperty(tqt_xdisplay(), winId(), kde_wm_transparent_to_desktop, XA_INTEGER, 32, PropModeReplace, (unsigned char *) "TRUE", 1L);
      }
 
-     TQPtrList<TEWidget> tes = activeTEs();
-     for (TEWidget *_te = tes.first(); _te; _te = tes.next()) {
+     TQPtrList<TerminalDisplay> tes = activeTEs();
+     for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next()) {
        _te->setWordCharacters(s_word_seps);
        _te->setTerminalSizeHint( config->readBoolEntry("TerminalSizeHint",false) );
        _te->setFrameStyle( b_framevis?(TQFrame::WinPanel|TQFrame::Sunken):TQFrame::NoFrame );
@@ -1674,9 +1674,9 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
    {
       n_defaultKeytab=KeyTrans::find(config->readEntry("keytab","default"))->numb(); // act. the keytab for this session
       b_fullscreen = config->readBoolEntry("Fullscreen",false);
-      n_scroll   = TQMIN(config->readUnsignedNumEntry("scrollbar",TEWidget::SCRRIGHT),2);
+      n_scroll   = TQMIN(config->readUnsignedNumEntry("scrollbar",TerminalDisplay::SCRRIGHT),2);
       n_tabbar   = TQMIN(config->readUnsignedNumEntry("tabbar",TabBottom),2);
-      n_bell = TQMIN(config->readUnsignedNumEntry("bellmode",TEWidget::BELLSYSTEM),3);
+      n_bell = TQMIN(config->readUnsignedNumEntry("bellmode",TerminalDisplay::BELLSYSTEM),3);
 
       // Options that should be applied to all sessions /////////////
 
@@ -1740,8 +1740,8 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
 
       // The scrollbar location only needs to be changed when the given
       // profile scrollbar entry differs from the konsolerc scrollbar entry.
-      TQPtrList<TEWidget> tes = activeTEs();
-      for (TEWidget *_te = tes.first(); _te; _te = tes.next()) {
+      TQPtrList<TerminalDisplay> tes = activeTEs();
+      for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next()) {
         if (_te->getScrollbarLocation() != n_scroll)
            _te->setScrollbarLocation(n_scroll);
       }
@@ -1792,7 +1792,7 @@ void KonsoleApp::bookmarks_menu_check()
   addBookmark->setEnabled( state );
 }
 
-void KonsoleApp::pixmap_menu_activated(int item, TEWidget* tewidget)
+void KonsoleApp::pixmap_menu_activated(int item, TerminalDisplay* tewidget)
 {
   if (!tewidget)
     tewidget=te;
@@ -1847,8 +1847,8 @@ void KonsoleApp::slotSelectScrollbar() {
    if (m_menuCreated)
       n_scroll = selectScrollbar->currentItem();
 
-   TQPtrList<TEWidget> tes = activeTEs();
-   for (TEWidget *_te = tes.first(); _te; _te = tes.next())
+   TQPtrList<TerminalDisplay> tes = activeTEs();
+   for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next())
      _te->setScrollbarLocation(n_scroll);
    activateSession(); // maybe helps in bg
 }
@@ -2004,7 +2004,7 @@ void KonsoleApp::slotToggleMenubar() {
   updateRMBMenu();
 }
 
-void KonsoleApp::initTEWidget(TEWidget* new_te, TEWidget* default_te)
+void KonsoleApp::initTerminalDisplay(TerminalDisplay* new_te, TerminalDisplay* default_te)
 {
   new_te->setWordCharacters(default_te->wordCharacters());
   new_te->setTerminalSizeHint(default_te->isTerminalSizeHint());
@@ -2023,7 +2023,7 @@ void KonsoleApp::initTEWidget(TEWidget* new_te, TEWidget* default_te)
   new_te->setMinimumSize(150,70);
 }
 
-void KonsoleApp::createSessionTab(TEWidget *widget, const TQIconSet &iconSet,
+void KonsoleApp::createSessionTab(TerminalDisplay *widget, const TQIconSet &iconSet,
                                const TQString &text, int index)
 {
   switch(m_tabViewMode) {
@@ -2836,7 +2836,7 @@ void KonsoleApp::newSession(int i)
   {
     // TODO: "type" isn't passed properly
     KonsoleApp* konsole = new KonsoleApp(name(), b_histEnabled, !menubar->isHidden(), n_tabbar != TabNone, b_framevis,
-                                   n_scroll != TEWidget::SCRNONE, 0, false, 0);
+                                   n_scroll != TerminalDisplay::SCRNONE, 0, false, 0);
     konsole->newSession();
     konsole->enableFullScripting(b_fullScripting);
     konsole->enableFixedSize(b_fixedSize);
@@ -2859,7 +2859,7 @@ void KonsoleApp::newSessionTabbar(int i)
   {
     // TODO: "type" isn't passed properly
     KonsoleApp* konsole = new KonsoleApp(name(), b_histEnabled, !menubar->isHidden(), n_tabbar != TabNone, b_framevis,
-                                   n_scroll != TEWidget::SCRNONE, 0, false, 0);
+                                   n_scroll != TerminalDisplay::SCRNONE, 0, false, 0);
     konsole->newSession();
     konsole->enableFullScripting(b_fullScripting);
     konsole->enableFixedSize(b_fixedSize);
@@ -2951,13 +2951,13 @@ TQString KonsoleApp::newSession(TDESimpleConfig *co, TQString program, const TQS
   if (sessions.count()==1 && n_tabbar!=TabNone)
     tabwidget->setTabBarHidden( false );
 
-  TEWidget* te_old = te;
-  te=new TEWidget(tabwidget);
+  TerminalDisplay* te_old = te;
+  te=new TerminalDisplay(tabwidget);
 
-  connect( te, TQ_SIGNAL(configureRequest(TEWidget*, int, int, int)),
-           this, TQ_SLOT(configureRequest(TEWidget*,int,int,int)) );
+  connect( te, TQ_SIGNAL(configureRequest(TerminalDisplay*, int, int, int)),
+           this, TQ_SLOT(configureRequest(TerminalDisplay*,int,int,int)) );
   if (te_old) {
-    initTEWidget(te, te_old);
+    initTerminalDisplay(te, te_old);
   }
   else {
     readProperties(TDEGlobal::config(), "", true);
@@ -3640,7 +3640,7 @@ void KonsoleApp::resetScreenSessions()
 
 // --| Schema support |-------------------------------------------------------
 
-void KonsoleApp::setSchema(int numb, TEWidget* tewidget)
+void KonsoleApp::setSchema(int numb, TerminalDisplay* tewidget)
 {
   ColorSchema* s = colors->find(numb);
   if (!s)
@@ -3682,7 +3682,7 @@ void KonsoleApp::setEncoding(int index)
   }
 }
 
-void KonsoleApp::setSchema(ColorSchema* s, TEWidget* tewidget)
+void KonsoleApp::setSchema(ColorSchema* s, TerminalDisplay* tewidget)
 {
   if (!s) return;
   if (!tewidget) tewidget=te;
@@ -3737,7 +3737,7 @@ void KonsoleApp::detachSession(TESession* _se) {
 
   TDERadioAction *ra = session2action.find(_se);
   ra->unplug(m_view);
-  TEWidget* se_widget = _se->widget();
+  TerminalDisplay* se_widget = _se->widget();
   session2action.remove(_se);
   action2session.remove(ra);
   int sessionIndex = sessions.findRef(_se);
@@ -3777,7 +3777,7 @@ void KonsoleApp::detachSession(TESession* _se) {
 
   // TODO: "type" isn't passed properly
   KonsoleApp* konsole = new KonsoleApp(name(), b_histEnabled, !menubar->isHidden(), n_tabbar != TabNone, b_framevis,
-                                 n_scroll != TEWidget::SCRNONE, 0, false, 0);
+                                 n_scroll != TerminalDisplay::SCRNONE, 0, false, 0);
   konsole->enableFullScripting(b_fullScripting);
   // TODO; Make this work: konsole->enableFixedSize(b_fixedSize);
   konsole->resize(size());
@@ -3821,16 +3821,16 @@ void KonsoleApp::attachSession(TESession* session)
   if (b_dynamicTabHide && sessions.count()==1 && n_tabbar!=TabNone)
     tabwidget->setTabBarHidden(false);
 
-  TEWidget* se_widget = session->widget();
+  TerminalDisplay* se_widget = session->widget();
 
-  te=new TEWidget(tabwidget);
+  te=new TerminalDisplay(tabwidget);
 
-  connect( te, TQ_SIGNAL(configureRequest(TEWidget*, int, int, int)),
-           this, TQ_SLOT(configureRequest(TEWidget*,int,int,int)) );
+  connect( te, TQ_SIGNAL(configureRequest(TerminalDisplay*, int, int, int)),
+           this, TQ_SLOT(configureRequest(TerminalDisplay*,int,int,int)) );
 
   te->resize(se_widget->size());
   te->setSize(se_widget->Columns(), se_widget->Lines());
-  initTEWidget(te, se_widget);
+  initTerminalDisplay(te, se_widget);
   session->changeWidget(te);
   te->setFocus();
   createSessionTab(te, SmallIconSet(session->IconName()), session->Title());
@@ -4281,8 +4281,8 @@ void KonsoleApp::slotPrint()
 void KonsoleApp::toggleBidi()
 {
   b_bidiEnabled=!b_bidiEnabled;
-  TQPtrList<TEWidget> tes = activeTEs();
-  for (TEWidget *_te = tes.first(); _te; _te = tes.next()) {
+  TQPtrList<TerminalDisplay> tes = activeTEs();
+  for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next()) {
     _te->setBidiEnabled(b_bidiEnabled);
     _te->repaint();
   }
@@ -4374,9 +4374,9 @@ bool KonsoleFind::reg_exp() const
 //  kvh - 03/10/2005 - We don't do this anymore...
 void KonsoleApp::slotFontChanged()
 {
-  TEWidget *oldTe = te;
-  TQPtrList<TEWidget> tes = activeTEs();
-  for (TEWidget *_te = tes.first(); _te; _te = tes.next()) {
+  TerminalDisplay *oldTe = te;
+  TQPtrList<TerminalDisplay> tes = activeTEs();
+  for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next()) {
     te = _te;
 //    setFont(n_font);
   }
@@ -4449,9 +4449,9 @@ void KonsoleApp::enableFixedSize(bool b)
     }
 }
 
-TQPtrList<TEWidget> KonsoleApp::activeTEs()
+TQPtrList<TerminalDisplay> KonsoleApp::activeTEs()
 {
-   TQPtrList<TEWidget> ret;
+   TQPtrList<TerminalDisplay> ret;
    if (sessions.count()>0)
      for (TESession *_se = sessions.first(); _se; _se = sessions.next())
         ret.append(_se->widget());

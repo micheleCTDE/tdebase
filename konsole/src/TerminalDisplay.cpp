@@ -18,7 +18,7 @@
     02110-1301  USA.
 */
 
-/*! \class TEWidget
+/*! \class TerminalDisplay
 
     \brief Visible screen contents
 
@@ -53,7 +53,7 @@
 
 #include "config.h"
 #include "Screen.h"
-#include "TEWidget.h"
+#include "TerminalDisplay.h"
 #include "konsole_wcwidth.h"
 
 #include <tqapplication.h>
@@ -153,8 +153,8 @@ bool draw_translucent_background_colors = false;	// FIXME move to a GUI configur
 // scroll increment used when dragging selection at top/bottom of window.
 
 // static
-bool TEWidget::s_antialias = true;
-bool TEWidget::s_standalone = false;
+bool TerminalDisplay::s_antialias = true;
+bool TerminalDisplay::s_standalone = false;
 
 /* ------------------------------------------------------------------------- */
 /*                                                                           */
@@ -192,26 +192,26 @@ static const ColorEntry base_color_table[TABLE_COLORS] =
    IBMPC (rgb) Black   Blue    Green   Cyan    Red     Magenta Yellow  White
 */
 
-void TEWidget::setDefaultBackColor(const TQColor& color)
+void TerminalDisplay::setDefaultBackColor(const TQColor& color)
 {
   defaultBgColor = color;
   if (tqAlpha(blend_color) != 0xff && !backgroundPixmap())
     setBackgroundColor(getDefaultBackColor());
 }
 
-TQColor TEWidget::getDefaultBackColor()
+TQColor TerminalDisplay::getDefaultBackColor()
 {
   if (defaultBgColor.isValid())
     return defaultBgColor;
   return color_table[DEFAULT_BACK_COLOR].m_color;
 }
 
-const ColorEntry* TEWidget::getColorTable() const
+const ColorEntry* TerminalDisplay::getColorTable() const
 {
   return color_table;
 }
 
-void TEWidget::setColorTable(const ColorEntry table[])
+void TerminalDisplay::setColorTable(const ColorEntry table[])
 {
   for (int i = 0; i < TABLE_COLORS; i++) color_table[i] = table[i];
   const TQPixmap* pm = backgroundPixmap();
@@ -234,12 +234,12 @@ void TEWidget::setColorTable(const ColorEntry table[])
 
 //FIXME: add backgroundPixmapChanged.
 
-void TEWidget::fontChange(const TQFont &)
+void TerminalDisplay::fontChange(const TQFont &)
 {
   TQFontMetrics fm(font());
   font_h = fm.height() + m_lineSpacing;
 
-  // waba TEWidget 1.123:
+  // waba TerminalDisplay 1.123:
   // "Base character width on widest ASCII character. This prevents too wide
   //  characters in the presence of double wide (e.g. Japanese) characters."
   // Get the width from representative normal width characters
@@ -280,20 +280,20 @@ void TEWidget::fontChange(const TQFont &)
   update();
 }
 
-void TEWidget::biggerFont(void) {
+void TerminalDisplay::biggerFont(void) {
     TQFont f = getVTFont();
     f.setPointSize( f.pointSize() + 1 );
     setVTFont( f );
 }
 
-void TEWidget::smallerFont(void) {
+void TerminalDisplay::smallerFont(void) {
     TQFont f = getVTFont();
     if ( f.pointSize() < 6 ) return;      // A minimum size
     f.setPointSize( f.pointSize() - 1 );
     setVTFont( f );
 }
 
-void TEWidget::setVTFont(const TQFont& f)
+void TerminalDisplay::setVTFont(const TQFont& f)
 {
   TQFont font = f;
 
@@ -309,7 +309,7 @@ void TEWidget::setVTFont(const TQFont& f)
   }
 }
 
-void TEWidget::setFont(const TQFont &)
+void TerminalDisplay::setFont(const TQFont &)
 {
   // ignore font change request if not coming from konsole itself
 }
@@ -320,7 +320,7 @@ void TEWidget::setFont(const TQFont &)
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-TEWidget::TEWidget(TQWidget *parent, const char *name)
+TerminalDisplay::TerminalDisplay(TQWidget *parent, const char *name)
 :TQFrame(parent,name,TQt::WNoAutoErase)
 ,font_h(1)
 ,font_w(1)
@@ -419,7 +419,7 @@ TEWidget::TEWidget(TQWidget *parent, const char *name)
 
 //FIXME: make proper destructor
 // Here's a start (David)
-TEWidget::~TEWidget()
+TerminalDisplay::~TerminalDisplay()
 {
   tqApp->removeEventFilter( this );
   if (image) free(image);
@@ -547,7 +547,7 @@ static void drawLineChar(TQPainter& paint, int x, int y, int w, int h, uchar cod
 
 }
 
-void TEWidget::drawTextFixed(TQPainter &paint, int x, int y,
+void TerminalDisplay::drawTextFixed(TQPainter &paint, int x, int y,
                              TQString& str, const Character *attr)
 {
   TQString drawstr;
@@ -590,7 +590,7 @@ void TEWidget::drawTextFixed(TQPainter &paint, int x, int y,
     attributed string draw primitive
 */
 
-void TEWidget::drawAttrStr(TQPainter &paint, TQRect rect,
+void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
                            TQString& str, const Character *attr, bool pm, bool clear)
 {
   int a = font_a + m_lineSpacing / 2;
@@ -788,7 +788,7 @@ void TEWidget::drawAttrStr(TQPainter &paint, TQRect rect,
 /*!
     Set XIM Position
 */
-void TEWidget::setCursorPos(const int curx, const int cury)
+void TerminalDisplay::setCursorPos(const int curx, const int cury)
 {
     TQPoint tL  = contentsRect().topLeft();
     int    tLx = tL.x();
@@ -812,7 +812,7 @@ void TEWidget::setCursorPos(const int curx, const int cury)
     The size of the new image may or may not match the size of the widget.
 */
 
-void TEWidget::setImage(const Character* const newimg, int lines, int columns)
+void TerminalDisplay::setImage(const Character* const newimg, int lines, int columns)
 {
   if (!image)
      updateImageSize(); // Create image
@@ -980,7 +980,7 @@ void TEWidget::setImage(const Character* const newimg, int lines, int columns)
   }
 }
 
-void TEWidget::setBlinkingCursor(bool blink)
+void TerminalDisplay::setBlinkingCursor(bool blink)
 {
   hasBlinkingCursor=blink;
   if (blink && !blinkCursorT->isActive()) blinkCursorT->start(1000);
@@ -1002,7 +1002,7 @@ void TEWidget::setBlinkingCursor(bool blink)
     image is used and the painting bound by the PaintEvent box.
 */
 
-void TEWidget::paintEvent( TQPaintEvent* pe )
+void TerminalDisplay::paintEvent( TQPaintEvent* pe )
 {
   const TQPixmap* pm = backgroundPixmap();
   TQPainter paint;
@@ -1067,7 +1067,7 @@ void TEWidget::paintEvent( TQPaintEvent* pe )
   setUpdatesEnabled(true);
 }
 
-void TEWidget::print(TQPainter &paint, bool friendly, bool exact)
+void TerminalDisplay::print(TQPainter &paint, bool friendly, bool exact)
 {
    bool save_fixed_font = fixed_font;
    bool save_blinking = blinking;
@@ -1103,7 +1103,7 @@ void TEWidget::print(TQPainter &paint, bool friendly, bool exact)
    blinking = save_blinking;
 }
 
-void TEWidget::paintContents(TQPainter &paint, const TQRect &rect, bool pm)
+void TerminalDisplay::paintContents(TQPainter &paint, const TQRect &rect, bool pm)
 {
   TQPoint tL  = contentsRect().topLeft();
   int    tLx = tL.x();
@@ -1170,7 +1170,7 @@ void TEWidget::paintContents(TQPainter &paint, const TQRect &rect, bool pm)
   delete [] disstrU;
 }
 
-void TEWidget::blinkEvent()
+void TerminalDisplay::blinkEvent()
 {
   blinking = !blinking;
   isBlinkEvent = true;
@@ -1178,7 +1178,7 @@ void TEWidget::blinkEvent()
   isBlinkEvent = false;
 }
 
-void TEWidget::blinkCursorEvent()
+void TerminalDisplay::blinkCursorEvent()
 {
   cursorBlinking = !cursorBlinking;
   repaint(cursorRect, true);
@@ -1190,12 +1190,12 @@ void TEWidget::blinkCursorEvent()
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-void TEWidget::resizeEvent(TQResizeEvent*)
+void TerminalDisplay::resizeEvent(TQResizeEvent*)
 {
   updateImageSize();
 }
 
-void TEWidget::propagateSize()
+void TerminalDisplay::propagateSize()
 {
   if (isFixedSize)
   {
@@ -1209,7 +1209,7 @@ void TEWidget::propagateSize()
      updateImageSize();
 }
 
-void TEWidget::updateImageSize()
+void TerminalDisplay::updateImageSize()
 {
   Character* oldimg = image;
   int oldlin = lines;
@@ -1240,30 +1240,31 @@ void TEWidget::updateImageSize()
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-void TEWidget::scrollChanged(int)
+void TerminalDisplay::scrollChanged(int)
 {
   emit changedHistoryCursor(scrollbar->value()); //expose
 }
 
-void TEWidget::setScroll(int cursor, int slines)
+void TerminalDisplay::setScroll(int cursor, int slines)
 {
-  //kdDebug(1211)<<"TEWidget::setScroll() disconnect()"<<endl;
+  //kdDebug(1211)<<"TerminalDisplay::setScroll() disconnect()"<<endl;
   disconnect(scrollbar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollChanged(int)));
-  //kdDebug(1211)<<"TEWidget::setScroll() setRange()"<<endl;
+  //kdDebug(1211)<<"TerminalDisplay::setScroll() setRange()"<<endl;
   scrollbar->setRange(0,slines);
-  //kdDebug(1211)<<"TEWidget::setScroll() setSteps()"<<endl;
+  //kdDebug(1211)<<"TerminalDisplay::setScroll() setSteps()"<<endl;
   scrollbar->setSteps(1,lines);
   scrollbar->setValue(cursor);
   connect(scrollbar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollChanged(int)));
-  //kdDebug(1211)<<"TEWidget::setScroll() done"<<endl;
+  //kdDebug(1211)<<"TerminalDisplay::setScroll() done"<<endl;
 }
 
-void TEWidget::setScrollbarLocation(int loc)
+void TerminalDisplay::setScrollbarLocation(int loc)
 {
   if (scrollLoc == loc) return; // quickly
   bY = bX = 1;
   scrollLoc = loc;
-  calcGeometry();
+  if (isFixedSize || !image)
+     calcGeometry();
   propagateSize();
   update();
 }
@@ -1287,10 +1288,10 @@ void TEWidget::setScrollbarLocation(int loc)
     whenever the mouse has left the text area.
 
     Two reasons to do so:
-    1) QT does not allow the `grabMouse' to confine-to the TEWidget.
+    1) QT does not allow the `grabMouse' to confine-to the TerminalDisplay.
        Thus a `XGrapPointer' would have to be used instead.
     2) Even if so, this would not help too much, since the text area
-       of the TEWidget is normally not identical with it's bounds.
+       of the TerminalDisplay is normally not identical with it's bounds.
 
     The disadvantage of the current handling is, that the mouse can visibly
     leave the bounds of the widget and is then moved back. Because of the
@@ -1301,7 +1302,7 @@ void TEWidget::setScrollbarLocation(int loc)
 /*!
 */
 
-void TEWidget::mousePressEvent(TQMouseEvent* ev)
+void TerminalDisplay::mousePressEvent(TQMouseEvent* ev)
 {
 //printf("press [%d,%d] %d\n",ev->x()/font_w,ev->y()/font_h,ev->button());
 
@@ -1373,7 +1374,7 @@ void TEWidget::mousePressEvent(TQMouseEvent* ev)
   }
 }
 
-void TEWidget::mouseMoveEvent(TQMouseEvent* ev)
+void TerminalDisplay::mouseMoveEvent(TQMouseEvent* ev)
 {
   // for auto-hiding the cursor, we need mouseTracking
   if (ev->state() == TQt::NoButton ) return;
@@ -1405,12 +1406,12 @@ void TEWidget::mouseMoveEvent(TQMouseEvent* ev)
   extendSelection( ev->pos() );
 }
 
-void TEWidget::setSelectionEnd()
+void TerminalDisplay::setSelectionEnd()
 {
   extendSelection( configureRequestPoint );
 }
 
-void TEWidget::extendSelection( TQPoint pos )
+void TerminalDisplay::extendSelection( TQPoint pos )
 {
   //if ( !contentsRect().contains(ev->pos()) ) return;
   TQPoint tL  = contentsRect().topLeft();
@@ -1591,7 +1592,7 @@ void TEWidget::extendSelection( TQPoint pos )
     emit extendSelectionSignal( here.x()+offset, here.y() );
 }
 
-void TEWidget::mouseReleaseEvent(TQMouseEvent* ev)
+void TerminalDisplay::mouseReleaseEvent(TQMouseEvent* ev)
 {
 //printf("release [%d,%d] %d\n",ev->x()/font_w,ev->y()/font_h,ev->button());
   if ( ev->button() == TQt::LeftButton)
@@ -1637,7 +1638,7 @@ void TEWidget::mouseReleaseEvent(TQMouseEvent* ev)
   }
 }
 
-void TEWidget::mouseDoubleClickEvent(TQMouseEvent* ev)
+void TerminalDisplay::mouseDoubleClickEvent(TQMouseEvent* ev)
 {
   if ( ev->button() != TQt::LeftButton) return;
 
@@ -1695,7 +1696,7 @@ void TEWidget::mouseDoubleClickEvent(TQMouseEvent* ev)
   TQTimer::singleShot(TQApplication::doubleClickInterval(),this,TQ_SLOT(tripleClickTimeout()));
 }
 
-void TEWidget::wheelEvent( TQWheelEvent* ev )
+void TerminalDisplay::wheelEvent( TQWheelEvent* ev )
 {
   if (ev->orientation() != TQt::Vertical)
     return;
@@ -1738,12 +1739,12 @@ void TEWidget::wheelEvent( TQWheelEvent* ev )
   }
 }
 
-void TEWidget::tripleClickTimeout()
+void TerminalDisplay::tripleClickTimeout()
 {
   possibleTripleClick=false;
 }
 
-void TEWidget::mouseTripleClickEvent(TQMouseEvent* ev)
+void TerminalDisplay::mouseTripleClickEvent(TQMouseEvent* ev)
 {
   TQPoint tL  = contentsRect().topLeft();
   int    tLx = tL.x();
@@ -1785,19 +1786,19 @@ void TEWidget::mouseTripleClickEvent(TQMouseEvent* ev)
   iPntSel.ry() += scrollbar->value();
 }
 
-void TEWidget::focusInEvent( TQFocusEvent * )
+void TerminalDisplay::focusInEvent( TQFocusEvent * )
 {
   repaint(cursorRect, true);  // *do* erase area, to get rid of the
                               // hollow cursor rectangle.
 }
 
 
-void TEWidget::focusOutEvent( TQFocusEvent * )
+void TerminalDisplay::focusOutEvent( TQFocusEvent * )
 {
   repaint(cursorRect, true);  // don't erase area
 }
 
-bool TEWidget::focusNextPrevChild( bool next )
+bool TerminalDisplay::focusNextPrevChild( bool next )
 {
   if (next)
     return false; // This disables changing the active part in konqueror
@@ -1806,7 +1807,7 @@ bool TEWidget::focusNextPrevChild( bool next )
 }
 
 
-int TEWidget::charClass(uint16_t ch) const
+int TerminalDisplay::charClass(uint16_t ch) const
 {
     TQChar qch=TQChar(ch);
     if ( qch.isSpace() ) return ' ';
@@ -1818,12 +1819,12 @@ int TEWidget::charClass(uint16_t ch) const
     return 1;
 }
 
-void TEWidget::setWordCharacters(TQString wc)
+void TerminalDisplay::setWordCharacters(TQString wc)
 {
 	word_characters = wc;
 }
 
-void TEWidget::setMouseMarks(bool on)
+void TerminalDisplay::setMouseMarks(bool on)
 {
   mouse_marks = on;
   setCursor( mouse_marks ? TQt::ibeamCursor : TQt::arrowCursor );
@@ -1837,7 +1838,7 @@ void TEWidget::setMouseMarks(bool on)
 
 #undef KeyPress
 
-void TEWidget::emitText(TQString text)
+void TerminalDisplay::emitText(TQString text)
 {
   if (!text.isEmpty()) {
     TQKeyEvent e(TQEvent::KeyPress, 0,-1,0, text);
@@ -1845,7 +1846,7 @@ void TEWidget::emitText(TQString text)
   }
 }
 
-void TEWidget::emitSelection(bool useXselection,bool appendReturn)
+void TerminalDisplay::emitSelection(bool useXselection,bool appendReturn)
 // Paste Clipboard by simulating keypress events
 {
   TQApplication::clipboard()->setSelectionMode( useXselection );
@@ -1867,7 +1868,7 @@ void TEWidget::emitSelection(bool useXselection,bool appendReturn)
   TQApplication::clipboard()->setSelectionMode( false );
 }
 
-void TEWidget::setSelection(const TQString& t)
+void TerminalDisplay::setSelection(const TQString& t)
 {
   // Disconnect signal while WE set the clipboard
   TQClipboard *cb = TQApplication::clipboard();
@@ -1882,22 +1883,22 @@ void TEWidget::setSelection(const TQString& t)
                      this, TQ_SLOT(onClearSelection()) );
 }
 
-void TEWidget::copyClipboard()
+void TerminalDisplay::copyClipboard()
 {
   emit copySelectionSignal();
 }
 
-void TEWidget::pasteClipboard()
+void TerminalDisplay::pasteClipboard()
 {
   emitSelection(false,false);
 }
 
-void TEWidget::pasteSelection()
+void TerminalDisplay::pasteSelection()
 {
   emitSelection(true,false);
 }
 
-void TEWidget::onClearSelection()
+void TerminalDisplay::onClearSelection()
 {
   emit clearSelectionSignal();
 }
@@ -1922,12 +1923,12 @@ void TEWidget::onClearSelection()
 // For auto-hide, we need to get keypress-events, but we only get them when
 // we have focus.
 
-void TEWidget::doScroll(int lines)
+void TerminalDisplay::doScroll(int lines)
 {
   scrollbar->setValue(scrollbar->value()+lines);
 }
 
-bool TEWidget::eventFilter( TQObject *obj, TQEvent *e )
+bool TerminalDisplay::eventFilter( TQObject *obj, TQEvent *e )
 {
   if ( (e->type() == TQEvent::Accel ||
        e->type() == TQEvent::AccelAvailable ) && tqApp->focusWidget() == this )
@@ -1941,7 +1942,7 @@ bool TEWidget::eventFilter( TQObject *obj, TQEvent *e )
   {
     TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
 
-    actSel=0; // Key stroke implies a screen update, so TEWidget won't
+    actSel=0; // Key stroke implies a screen update, so TerminalDisplay won't
               // know where the current selection is.
 
     if (hasBlinkingCursor) {
@@ -1968,7 +1969,7 @@ bool TEWidget::eventFilter( TQObject *obj, TQEvent *e )
   return TQFrame::eventFilter( obj, e );
 }
 
-void TEWidget::imStartEvent( TQIMEvent */*e*/ )
+void TerminalDisplay::imStartEvent( TQIMEvent */*e*/ )
 {
   m_imStart = m_cursorCol;
   m_imStartLine = m_cursorLine;
@@ -1978,7 +1979,7 @@ void TEWidget::imStartEvent( TQIMEvent */*e*/ )
   m_isIMEdit = m_isIMSel = false;
 }
 
-void TEWidget::imComposeEvent( TQIMEvent *e )
+void TerminalDisplay::imComposeEvent( TQIMEvent *e )
 {
   TQString text = TQString::null;
   if ( m_imPreeditLength > 0 ) {
@@ -2002,7 +2003,7 @@ void TEWidget::imComposeEvent( TQIMEvent *e )
   }
 }
 
-void TEWidget::imEndEvent( TQIMEvent *e )
+void TerminalDisplay::imEndEvent( TQIMEvent *e )
 {
   TQString text = TQString::null;
   if ( m_imPreeditLength > 0 ) {
@@ -2030,8 +2031,8 @@ void TEWidget::imEndEvent( TQIMEvent *e )
 }
 
 // Override any Ctrl+<key> accelerator when pressed with the keyboard
-// focus in TEWidget, so that the key will be passed to the terminal instead.
-bool TEWidget::event( TQEvent *e )
+// focus in TerminalDisplay, so that the key will be passed to the terminal instead.
+bool TerminalDisplay::event( TQEvent *e )
 {
   if ( e->type() == TQEvent::AccelOverride )
   {
@@ -2063,7 +2064,7 @@ bool TEWidget::event( TQEvent *e )
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-void TEWidget::frameChanged()
+void TerminalDisplay::frameChanged()
 {
   propagateSize();
   update();
@@ -2075,12 +2076,12 @@ void TEWidget::frameChanged()
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-void TEWidget::setBellMode(int mode)
+void TerminalDisplay::setBellMode(int mode)
 {
   m_bellMode=mode;
 }
 
-void TEWidget::Bell(bool visibleSession, TQString message)
+void TerminalDisplay::Bell(bool visibleSession, TQString message)
 {
   if (bellTimer.isActive())
           return;
@@ -2113,7 +2114,7 @@ void TEWidget::Bell(bool visibleSession, TQString message)
   }
 }
 
-void TEWidget::swapColorTable()
+void TerminalDisplay::swapColorTable()
 {
   ColorEntry color = color_table[1];
   color_table[1]=color_table[0];
@@ -2128,7 +2129,7 @@ void TEWidget::swapColorTable()
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-void TEWidget::clearImage()
+void TerminalDisplay::clearImage()
 // initialize the image
 // for internal use only
 {
@@ -2145,7 +2146,7 @@ void TEWidget::clearImage()
 
 // Create Image ///////////////////////////////////////////////////////
 
-void TEWidget::calcGeometry()
+void TerminalDisplay::calcGeometry()
 {
   scrollbar->resize(TQApplication::style().pixelMetric(TQStyle::PM_ScrollBarExtent),
                     contentsRect().height());
@@ -2179,14 +2180,14 @@ void TEWidget::calcGeometry()
      columns = contentWidth / font_w;
 
      if (columns<1) {
-       kdDebug(1211) << "TEWidget::calcGeometry: columns=" << columns << endl;
+       kdDebug(1211) << "TerminalDisplay::calcGeometry: columns=" << columns << endl;
        columns=1;
      }
      lines = contentHeight / font_h;
   }
 }
 
-void TEWidget::makeImage()
+void TerminalDisplay::makeImage()
 {
   calcGeometry();
   image_size=lines*columns;
@@ -2197,7 +2198,7 @@ void TEWidget::makeImage()
 }
 
 // calculate the needed size
-void TEWidget::setSize(int cols, int lins)
+void TerminalDisplay::setSize(int cols, int lins)
 {
   int frw = width() - contentsRect().width();
   int frh = height() - contentsRect().height();
@@ -2206,7 +2207,7 @@ void TEWidget::setSize(int cols, int lins)
   updateGeometry();
 }
 
-void TEWidget::setFixedSize(int cols, int lins)
+void TerminalDisplay::setFixedSize(int cols, int lins)
 {
   isFixedSize = true;
   columns = cols;
@@ -2220,12 +2221,12 @@ void TEWidget::setFixedSize(int cols, int lins)
   TQFrame::setFixedSize(m_size);
 }
 
-TQSize TEWidget::sizeHint() const
+TQSize TerminalDisplay::sizeHint() const
 {
   return m_size;
 }
 
-void TEWidget::styleChange(TQStyle &)
+void TerminalDisplay::styleChange(TQStyle &)
 {
     propagateSize();
 }
@@ -2237,7 +2238,7 @@ void TEWidget::styleChange(TQStyle &)
 /*                                                                       */
 /* --------------------------------------------------------------------- */
 
-void TEWidget::dragEnterEvent(TQDragEnterEvent* e)
+void TerminalDisplay::dragEnterEvent(TQDragEnterEvent* e)
 {
   e->accept(TQTextDrag::canDecode(e) ||
       KURLDrag::canDecode(e));
@@ -2245,7 +2246,7 @@ void TEWidget::dragEnterEvent(TQDragEnterEvent* e)
 
 enum dropPopupOptions { paste, cd, cp, ln, mv };
 
-void TEWidget::dropEvent(TQDropEvent* event)
+void TerminalDisplay::dropEvent(TQDropEvent* event)
 {
    if (!m_drop)
    {
@@ -2308,7 +2309,7 @@ void TEWidget::dropEvent(TQDropEvent* event)
   }
 }
 
-void TEWidget::doDrag()
+void TerminalDisplay::doDrag()
 {
   dragInfo.state = diDragging;
   dragInfo.dragObject = new TQTextDrag(TQApplication::clipboard()->text(TQClipboard::Selection), this);
@@ -2316,7 +2317,7 @@ void TEWidget::doDrag()
   // Don't delete the TQTextDrag object.  Qt will delete it when it's done with it.
 }
 
-void TEWidget::drop_menu_activated(int item)
+void TerminalDisplay::drop_menu_activated(int item)
 {
    switch (item)
   {
@@ -2362,12 +2363,12 @@ void TEWidget::drop_menu_activated(int item)
    }
 }
 
-uint TEWidget::lineSpacing() const
+uint TerminalDisplay::lineSpacing() const
 {
   return m_lineSpacing;
 }
 
-void TEWidget::setLineSpacing(uint i)
+void TerminalDisplay::setLineSpacing(uint i)
 {
   m_lineSpacing = i;
   setVTFont(font()); // Trigger an update.
@@ -2375,4 +2376,4 @@ void TEWidget::setLineSpacing(uint i)
 
 }
 
-#include "TEWidget.moc"
+#include "TerminalDisplay.moc"

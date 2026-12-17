@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-12 18:16+0000\n"
+"POT-Creation-Date: 2026-12-17 18:12+0000\n"
 "PO-Revision-Date: 2026-11-01 15:05+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
@@ -816,17 +816,19 @@ msgstr "Pesquisa avançada do Google"
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_advanced.desktop:4
 msgid ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_images.desktop:3
@@ -847,11 +849,11 @@ msgstr "Google (Estou com sorte)"
 #: ebrowsing/plugins/ikws/searchproviders/google_lucky.desktop:6
 #, c-format
 msgid ""
-"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:3
@@ -1308,11 +1310,11 @@ msgstr "Documentação da API do TDE"
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
 #, c-format
 msgid ""
-"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
-"%2Ftrinity&q=\\{@}&ia=web"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
+"org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
 msgstr ""
-"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
-"%2Ftrinity&q=\\{@}&ia=web"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
+"org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/tdegw.desktop:3
@@ -1396,11 +1398,11 @@ msgstr "Wikimedia Commons"
 #: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:6
 #, c-format
 msgid ""
-"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
-"%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 msgstr ""
-"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
-"%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:3

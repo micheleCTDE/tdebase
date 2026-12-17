@@ -409,8 +409,8 @@ msgid ""
 "minicli. You can use any kind of DCOP call, just like using the command line "
 "'dcop' tool."
 msgstr ""
-"Prement Alt+Ctrl+W s'executarà una crida DCOP que mostrarà el minicli (Alt"
-"+F2). Podeu usar qualsevol tipus de crida DCOP, com si estiguéssiu usant "
+"Prement Alt+Ctrl+W s'executarà una crida DCOP que mostrarà el minicli "
+"(Alt+F2). Podeu usar qualsevol tipus de crida DCOP, com si estiguéssiu usant "
 "l'eina 'dcop' de la línia d'ordres."
 
 #. Name

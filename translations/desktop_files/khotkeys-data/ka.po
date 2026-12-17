@@ -260,8 +260,8 @@ msgstr "Simple_action"
 msgid ""
 "Launches KSnapShot in window capture mode when ALT+PrintScrn is pressed.\n"
 msgstr ""
-"გაუშვებს KSnapShot-ს ფანჯრის გადაღების რეჟიმში, როცა დააწვებით ღილაკებს Alt"
-"+PrintScrn.\n"
+"გაუშვებს KSnapShot-ს ფანჯრის გადაღების რეჟიმში, როცა დააწვებით ღილაკებს "
+"Alt+PrintScrn.\n"
 
 #. Name
 #: printscreen.khotkeys:43

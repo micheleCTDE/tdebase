@@ -505,8 +505,8 @@ msgid ""
 "in minicli (Alt+F2)."
 msgstr ""
 "Apăsând Win+E (Tux+E), va lansa browser-ul WWW și va deschide http://www."
-"trinitydesktop.org . Puteți rula tot felul de comenzi în minicli-uri (Alt"
-"+F2)."
+"trinitydesktop.org . Puteți rula tot felul de comenzi în minicli-uri "
+"(Alt+F2)."
 
 #. Name
 #: trinity2b1.khotkeys:371

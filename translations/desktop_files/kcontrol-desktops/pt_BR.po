@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-12 18:16+0000\n"
+"POT-Creation-Date: 2026-12-17 18:12+0000\n"
 "PO-Revision-Date: 2026-11-01 15:05+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
@@ -240,8 +240,8 @@ msgid ""
 "Crypto;Krypto;Cryptography;encryption;SSL;https;certificates;ciphers;TLS;"
 "secure;security;"
 msgstr ""
-"Cripto;Krypto;criptografia;criptografia;SSL;https;certificados;cifras; "
-"TLS;seguro;segurança;"
+"Cripto;Krypto;criptografia;criptografia;SSL;https;certificados;cifras; TLS;"
+"seguro;segurança;"
 
 #. Name
 #: css/kcmcss.desktop:12
@@ -393,7 +393,8 @@ msgstr "ArXiv"
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/arxiv.desktop:4
 msgid "https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
-msgstr "https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
+msgstr ""
+"https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ask.desktop:3
@@ -541,8 +542,8 @@ msgid ""
 "https://ctan.org/search?phrase=\\{@}"
 "&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
 msgstr ""
-"https://ctan.org/search?phrase=\\"
-"{@}&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
+"https://ctan.org/search?phrase=\\{@}"
+"&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/curlie.desktop:3
@@ -815,17 +816,19 @@ msgstr "Pesquisa avançada do Google"
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_advanced.desktop:4
 msgid ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\""
-"}&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\"
-"{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\""
-"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\""
-"}&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_images.desktop:3
@@ -846,11 +849,11 @@ msgstr "Google (Estou com sorte)"
 #: ebrowsing/plugins/ikws/searchproviders/google_lucky.desktop:6
 #, c-format
 msgid ""
-"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?q=\\"
-"{@}&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:3
@@ -903,8 +906,8 @@ msgid ""
 "https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\{@}"
 "&field_faceta_cerca_1=All"
 msgstr ""
-"https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\"
-"{@}&field_faceta_cerca_1=All"
+"https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\{@}"
+"&field_faceta_cerca_1=All"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:3
@@ -1307,8 +1310,8 @@ msgstr "Documentação da API do TDE"
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
 #, c-format
 msgid ""
-"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
-"%2Ftrinity&q=\\{@}&ia=web"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
+"org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
 msgstr ""
 "https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
 "org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
@@ -1395,11 +1398,11 @@ msgstr "Wikimedia Commons"
 #: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:6
 #, c-format
 msgid ""
-"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
-"%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 msgstr ""
-"https://commons.wikimedia.org/w/index.php?search=\\"
-"{@}&title=Special%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:3
@@ -1665,8 +1668,8 @@ msgstr "Configurações para o gerenciamento de energia do monitor"
 #: energy/energy.desktop:15
 msgid "energy;saver;apm;acpi;dpms;timeout;blanking;stand by;suspend;power;"
 msgstr ""
-"energia;economizador;APM;ACPI;dpms;tempo limite;desligamento;em "
-"espera;suspender;força;"
+"energia;economizador;APM;ACPI;dpms;tempo limite;desligamento;em espera;"
+"suspender;força;"
 
 #. Name
 #: filetypes/filetypes.desktop:12
@@ -1682,8 +1685,8 @@ msgstr "Configura associações de arquivos"
 #: filetypes/filetypes.desktop:16
 msgid "Filetypes;File Associations;Mime Types;File Patterns;Files;Pattern;"
 msgstr ""
-"tipos de arquivo;associações de arquivo;tipos MIME;padrões de "
-"arquivo;arquivos;padrão;"
+"tipos de arquivo;associações de arquivo;tipos MIME;padrões de arquivo;"
+"arquivos;padrão;"
 
 #. Name
 #: fonts/fonts.desktop:12 konqhtml/tdehtml_fonts.desktop:11
@@ -1994,9 +1997,8 @@ msgid ""
 "DoubleClick;mapping;right handed;left handed;"
 msgstr ""
 "Mouse;aceleração do mouse;limiar do mouse; botões do mouse;seleção;formato "
-"do cursor;dispositivos de entrada;mapeamento de "
-"botões;clique;ícones;retorno;ponteiros;arrastar;clique "
-"duplo;mapeamento;destro;canhoto;"
+"do cursor;dispositivos de entrada;mapeamento de botões;clique;ícones;retorno;"
+"ponteiros;arrastar;clique duplo;mapeamento;destro;canhoto;"
 
 #. Name
 #: input/touchpad.desktop:13
@@ -2093,11 +2095,11 @@ msgid ""
 "bookmarks;recent documents;quickbrowser;browser menu;menu;icons;tiles;"
 "applets;startup;highlight;handles;zooming icons;"
 msgstr ""
-"kicker;painel;kpanel;barra de tarefas;lançar aplicativos;localização;tamanho"
-";auto-ocultar;ocultar;botões; animação;fundo;temas;cache de "
-"menu;cache;oculto;menu TDE;favoritos;documentos recentes;navegador rápido; "
-"menu do navegador;menu;ícones;mosaicos;miniaplicativos;iniciar;realçar; "
-"manipuladores; ícones de ampliação;"
+"kicker;painel;kpanel;barra de tarefas;lançar aplicativos;localização;tamanho;"
+"auto-ocultar;ocultar;botões; animação;fundo;temas;cache de menu;cache;oculto;"
+"menu TDE;favoritos;documentos recentes;navegador rápido; menu do navegador;"
+"menu;ícones;mosaicos;miniaplicativos;iniciar;realçar; manipuladores; ícones "
+"de ampliação;"
 
 #. Name
 #: kicker/kicker_config_appearance.desktop:11 konq/fileappearance.desktop:11
@@ -2402,8 +2404,8 @@ msgid ""
 "application;start;launch;busy;cursor;feedback;mouse;pointer;rotating;"
 "spinning;disk;startup;program;report;"
 msgstr ""
-"aplicativo;iniciar;lançar;ocupado;cursor;retorno;mouse;ponteiro;rotacionar;ro"
-"tação;disco;inicializar;programa;relatório;"
+"aplicativo;iniciar;lançar;ocupado;cursor;retorno;mouse;ponteiro;rotacionar;"
+"rotação;disco;inicializar;programa;relatório;"
 
 #. Name
 #: locale/default/entry.desktop:2
@@ -2497,8 +2499,8 @@ msgstr "Redimensionar e girar a tela"
 #: randr/randr.desktop:13
 msgid "resize;rotate;display;color;depth;size;horizontal;vertical;"
 msgstr ""
-"redimensionar;rotacionar;display;cor;profundidade;tamanho;horizontal;vertical"
-";"
+"redimensionar;rotacionar;display;cor;profundidade;tamanho;horizontal;"
+"vertical;"
 
 #. Name
 #: randr/tderandrtray-autostart.desktop:2 randr/tderandrtray.desktop:2
@@ -2609,8 +2611,8 @@ msgstr ""
 msgid ""
 "style;styles;look;widget;icons;toolbars;text;highlight;apps;TDE applications;"
 msgstr ""
-"estilo;estilos;aparência;widget;ícones;barra de "
-"ferramentas;texto;realce;aplicativos;aplicativos do TDE;"
+"estilo;estilos;aparência;widget;ícones;barra de ferramentas;texto;realce;"
+"aplicativos;aplicativos do TDE;"
 
 #. Name
 #: taskbar/kcmtaskbar.desktop:11
@@ -2890,9 +2892,8 @@ msgid ""
 "tdm;display manager;xdm;users;login;greeting;Logo;styles;language;country;"
 "fonts;background;wallpapers;sessions;shutdown;restart;"
 msgstr ""
-"tdm;gerenciador de exibição; "
-"xdm;usuários;login;saudação;logo;estilos;linguagem;país;fontes; papéis de "
-"parede;sessões;desligar;reiniciar;"
+"tdm;gerenciador de exibição; xdm;usuários;login;saudação;logo;estilos;"
+"linguagem;país;fontes; papéis de parede;sessões;desligar;reiniciar;"
 
 #. Name
 #: usbview/kcmusb.desktop:10

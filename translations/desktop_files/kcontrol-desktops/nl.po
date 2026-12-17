@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-12 18:16+0000\n"
+"POT-Creation-Date: 2026-12-17 18:12+0000\n"
 "PO-Revision-Date: 2025-03-25 10:44+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://mirror.git.trinitydesktop.org/weblate/projects/"
@@ -859,17 +859,19 @@ msgstr "Google geavanceerd zoeken"
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_advanced.desktop:4
 msgid ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.nl/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.nl/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_images.desktop:3
@@ -890,11 +892,11 @@ msgstr "Google (Ik doe een gok)"
 #: ebrowsing/plugins/ikws/searchproviders/google_lucky.desktop:6
 #, c-format
 msgid ""
-"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.nl/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.nl/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:3
@@ -1411,8 +1413,8 @@ msgstr ""
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
 #, c-format
 msgid ""
-"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
-"%2Ftrinity&q=\\{@}&ia=web"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
+"org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
 msgstr ""
 
 #. Name
@@ -1506,8 +1508,8 @@ msgstr ""
 #: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:6
 #, c-format
 msgid ""
-"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
-"%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 msgstr ""
 
 #. Name
@@ -3169,11 +3171,12 @@ msgstr "Xinerama;dual head;multihead;monitor;beeldscherm;"
 
 #, fuzzy, c-format
 #~ msgid ""
-#~ "http://www.google.com/search?q=allintitle%3A\\{@}+world+factbook+site"
-#~ "%3Awww.cia.gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
+#~ "http://www.google.com/search?"
+#~ "q=allintitle%3A\\{@}+world+factbook+site%3Awww.cia."
+#~ "gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
 #~ msgstr ""
-#~ "http://www.google.nl/search?q=\\{@}&btnI=I%27m+Feeling"
-#~ "+Lucky&ie=UTF-8&oe=UTF-8"
+#~ "http://www.google.nl/search?q=\\{@}"
+#~ "&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 
 #~ msgid "CTAN Catalog"
 #~ msgstr "CTAN Catalogus"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-12 18:16+0000\n"
+"POT-Creation-Date: 2026-12-17 18:12+0000\n"
 "PO-Revision-Date: 2026-09-27 14:15+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
@@ -60,9 +60,9 @@ msgid ""
 "transparency;priority;duplex;full duplex;response time;Mixer;Volume;KMix;Mix;"
 "login;MIDI;synthesizer;music;"
 msgstr ""
-"aRts;Servitor de Sono;artsd;Audio;Sono;initio;transparentia de "
-"rete;transparentia;prioritate;duplex;full duplex;tempore de "
-"responsa;Miscitor;Volumine;KMix;Mix;accesso;MIDI;synthetisator;musica;"
+"aRts;Servitor de Sono;artsd;Audio;Sono;initio;transparentia de rete;"
+"transparentia;prioritate;duplex;full duplex;tempore de responsa;Miscitor;"
+"Volumine;KMix;Mix;accesso;MIDI;synthetisator;musica;"
 
 #. Name
 #: background/background.desktop:12
@@ -80,8 +80,8 @@ msgid ""
 "background;desktops;colors;colours;images;wallpapers;blending;balance;cache;"
 "multiple wallpapers;pixmap;"
 msgstr ""
-"fundo;scriptorios;colores;images;imagines;tapetes de "
-"papiro;mixtura;balancia;cache;multiple tapetes de papiro;pixmap;"
+"fundo;scriptorios;colores;images;imagines;tapetes de papiro;mixtura;balancia;"
+"cache;multiple tapetes de papiro;pixmap;"
 
 #. Name
 #: bell/bell.desktop:13
@@ -156,10 +156,9 @@ msgid ""
 "client;text editor;instant messenger;terminal emulator;web browser;file "
 "manager;URL;hyperlinks;"
 msgstr ""
-"applicationes predefinite;componentes;selector de "
-"componentes;ressources;e-posta;cliente de e-posta;editor de texto;messagero "
-"instantanee;emulator de terminal;navigator web;gerente de "
-"files;URL;hyperligamines;"
+"applicationes predefinite;componentes;selector de componentes;ressources;e-"
+"posta;cliente de e-posta;editor de texto;messagero instantanee;emulator de "
+"terminal;navigator web;gerente de files;URL;hyperligamines;"
 
 #. Name
 #: componentchooser/componentservices/kcm_browser.desktop:1
@@ -240,8 +239,8 @@ msgid ""
 "Crypto;Krypto;Cryptography;encryption;SSL;https;certificates;ciphers;TLS;"
 "secure;security;"
 msgstr ""
-"Crypto;Krypto;cryptographia;cryptation;SSL;https;certificatos;cifras;TLS;secu"
-"r;securitate;"
+"Crypto;Krypto;cryptographia;cryptation;SSL;https;certificatos;cifras;TLS;"
+"secur;securitate;"
 
 #. Name
 #: css/kcmcss.desktop:12
@@ -392,7 +391,8 @@ msgstr "ArXiv"
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/arxiv.desktop:4
 msgid "https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
-msgstr "https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
+msgstr ""
+"https://arxiv.org/search/?query=\\{terms,@}&searchtype=\\{type,\"all\"}"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/ask.desktop:3
@@ -539,8 +539,8 @@ msgid ""
 "https://ctan.org/search?phrase=\\{@}"
 "&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
 msgstr ""
-"https://ctan.org/search?phrase=\\"
-"{@}&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
+"https://ctan.org/search?phrase=\\{@}"
+"&ext=true&_PKG=&_AUTHORS=&_TOPICS=&_FILES=&FILES=on&_PORTAL=&max=16"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/curlie.desktop:3
@@ -815,17 +815,19 @@ msgstr "Google: cerca avantiate"
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_advanced.desktop:4
 msgid ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_images.desktop:3
@@ -846,11 +848,11 @@ msgstr "Google (Io me senti fortunate)"
 #: ebrowsing/plugins/ikws/searchproviders/google_lucky.desktop:6
 #, c-format
 msgid ""
-"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 msgstr ""
-"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/google_maps.desktop:3
@@ -903,8 +905,8 @@ msgid ""
 "https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\{@}"
 "&field_faceta_cerca_1=All"
 msgstr ""
-"https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\"
-"{@}&field_faceta_cerca_1=All"
+"https://www.enciclopedia.cat/cerca/gec?search_api_fulltext=\\{@}"
+"&field_faceta_cerca_1=All"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/hyperdictionary.desktop:3
@@ -1307,8 +1309,8 @@ msgstr "Documentation API de TDE"
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
 #, c-format
 msgid ""
-"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
-"%2Ftrinity&q=\\{@}&ia=web"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
+"org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
 msgstr ""
 "https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
 "org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
@@ -1395,11 +1397,11 @@ msgstr "Wikimedia Commons"
 #: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:6
 #, c-format
 msgid ""
-"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
-"%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 msgstr ""
-"https://commons.wikimedia.org/w/index.php?search=\\"
-"{@}&title=Special%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 
 #. Name
 #: ebrowsing/plugins/ikws/searchproviders/wikipedia_de.desktop:3
@@ -1682,8 +1684,8 @@ msgstr "Configura associationes de file"
 #: filetypes/filetypes.desktop:16
 msgid "Filetypes;File Associations;Mime Types;File Patterns;Files;Pattern;"
 msgstr ""
-"typos de file;associationes de files;typos MIME;patronos de "
-"files;files;patrono;"
+"typos de file;associationes de files;typos MIME;patronos de files;files;"
+"patrono;"
 
 #. Name
 #: fonts/fonts.desktop:12 konqhtml/tdehtml_fonts.desktop:11
@@ -1880,8 +1882,8 @@ msgid ""
 "OpenGL;DRI;GLX;3D;VideoCard;Hardware Acceleration;Graphics;X;X11;Xserver;X-"
 "Server;XFree86;Display;"
 msgstr ""
-"OpenGL;DRI;GLX;3D;placa video;acceleration de "
-"hardware;graphica;X;X11;Xserver;X-Server;XFree86;monstrator;"
+"OpenGL;DRI;GLX;3D;placa video;acceleration de hardware;graphica;X;X11;"
+"Xserver;X-Server;XFree86;monstrator;"
 
 #. Name
 #: info/partitions.desktop:13
@@ -1992,9 +1994,9 @@ msgid ""
 "DoubleClick;mapping;right handed;left handed;"
 msgstr ""
 "mus;acceleration del mus;limine del mus;buttones del mus;selection;forma del "
-"cursor;dispositivos de ingresso;assignation de "
-"buttones;clic;icones;retroaction;punctatores;traher;clic "
-"duple;assignation;destromane;sinistromane;"
+"cursor;dispositivos de ingresso;assignation de buttones;clic;icones;"
+"retroaction;punctatores;traher;clic duple;assignation;destromane;"
+"sinistromane;"
 
 #. Name
 #: input/touchpad.desktop:13
@@ -2091,12 +2093,11 @@ msgid ""
 "bookmarks;recent documents;quickbrowser;browser menu;menu;icons;tiles;"
 "applets;startup;highlight;handles;zooming icons;"
 msgstr ""
-"kicker;pannello;kpanel;barra de cargas;barra de initio;barra de "
-"lanceamento;position;grandor;occultation "
-"automatic;celar;buttones;animation;fundo;themas;cache de menu;cache;celate;"
-"Menu de TDE;marcatores de libro;documentos recente;navigator rapide;menu de "
-"navigator;menu;icones;mosaicos;applets;initio;evidentiar;manicos;icones "
-"ampliate;"
+"kicker;pannello;kpanel;barra de cargas;barra de initio;barra de lanceamento;"
+"position;grandor;occultation automatic;celar;buttones;animation;fundo;themas;"
+"cache de menu;cache;celate;Menu de TDE;marcatores de libro;documentos "
+"recente;navigator rapide;menu de navigator;menu;icones;mosaicos;applets;"
+"initio;evidentiar;manicos;icones ampliate;"
 
 #. Name
 #: kicker/kicker_config_appearance.desktop:11 konq/fileappearance.desktop:11
@@ -2278,8 +2279,8 @@ msgid ""
 "konqueror;kfm;browser;html;web;www;fonts;colours;colors;java;javascript;"
 "cursor;links;images;charsets;character sets;encoding;"
 msgstr ""
-"konqueror;kfm;navigator;html;web;www;fonts;color;color;java;javascript;cursor"
-";ligamines;imagines;charsets;conjuntos de characteres;codification;"
+"konqueror;kfm;navigator;html;web;www;fonts;color;color;java;javascript;"
+"cursor;ligamines;imagines;charsets;conjuntos de characteres;codification;"
 
 #. Name
 #: konqhtml/tdehtml_filter.desktop:10
@@ -2393,8 +2394,8 @@ msgid ""
 "application;start;launch;busy;cursor;feedback;mouse;pointer;rotating;"
 "spinning;disk;startup;program;report;"
 msgstr ""
-"application;initiar;lancear;occupate;cursor;notification;mus;punctator;rotant"
-"e;girante;disco;initio;programma;reportar;"
+"application;initiar;lancear;occupate;cursor;notification;mus;punctator;"
+"rotante;girante;disco;initio;programma;reportar;"
 
 #. Name
 #: locale/default/entry.desktop:2
@@ -2420,8 +2421,8 @@ msgid ""
 msgstr ""
 "lingua;traduction;formato numeric;moneta;tempore;data;formatos;locale;pais;"
 "conjuntos de characteres;conjuntos de characteres;symbolo decimal;separator "
-"de milles;symbolo;separator;signo;positive;negative;digitos "
-"fractional;septimana;initio de septimana;"
+"de milles;symbolo;separator;signo;positive;negative;digitos fractional;"
+"septimana;initio de septimana;"
 
 #. Name
 #: nics/nic.desktop:12
@@ -2488,8 +2489,8 @@ msgstr "Redimensiona e rota tu monstrator"
 #: randr/randr.desktop:13
 msgid "resize;rotate;display;color;depth;size;horizontal;vertical;"
 msgstr ""
-"redimensionar;rotar;monstrator;color;profunditate;dimension;horizontal;vertic"
-"al;"
+"redimensionar;rotar;monstrator;color;profunditate;dimension;horizontal;"
+"vertical;"
 
 #. Name
 #: randr/tderandrtray-autostart.desktop:2 randr/tderandrtray.desktop:2
@@ -2770,9 +2771,8 @@ msgid ""
 "SMB;SAMBA;SMB client;Windows network;LAN;Network;neighborhood;Server;"
 "Broadcast;WINS;Share;Login;Passwords;"
 msgstr ""
-"SMB;SAMBA;cliente SMB;rete "
-"Windows;LAN;rete;vicinitate;servitor;Broadcast;WINS;ressource "
-"compartite;accesso;contrasignos;"
+"SMB;SAMBA;cliente SMB;rete Windows;LAN;rete;vicinitate;servitor;Broadcast;"
+"WINS;ressource compartite;accesso;contrasignos;"
 
 #. Comment
 #: tdeio/uasprovider.desktop:4
@@ -2863,8 +2863,8 @@ msgstr "Configura como Konqueror se identifica"
 #: tdeio/useragent.desktop:16
 msgid "User Agent;Browser;Internet;WWW;Network;agent;bindings;server;login;"
 msgstr ""
-"agente de "
-"usator;navigator;Internet;WWW;rete;agente;associationes;servitor;accesso;"
+"agente de usator;navigator;Internet;WWW;rete;agente;associationes;servitor;"
+"accesso;"
 
 #. Name
 #: tdm/tdm.desktop:14
@@ -2882,9 +2882,8 @@ msgid ""
 "tdm;display manager;xdm;users;login;greeting;Logo;styles;language;country;"
 "fonts;background;wallpapers;sessions;shutdown;restart;"
 msgstr ""
-"tdm;gerente de "
-"accesso;xdm;usatores;accesso;salutation;logo;stilos;lingua;pais;fonts;fundo;"
-"tapetes de papiro;sessiones;extinguer;reinitiar;"
+"tdm;gerente de accesso;xdm;usatores;accesso;salutation;logo;stilos;lingua;"
+"pais;fonts;fundo;tapetes de papiro;sessiones;extinguer;reinitiar;"
 
 #. Name
 #: usbview/kcmusb.desktop:10
@@ -2983,11 +2982,13 @@ msgstr "Xinerama;dual head;multihead;monitor;"
 
 #, c-format
 #~ msgid ""
-#~ "http://www.google.com/search?q=allintitle%3A\\{@}+world+factbook+site"
-#~ "%3Awww.cia.gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
+#~ "http://www.google.com/search?"
+#~ "q=allintitle%3A\\{@}+world+factbook+site%3Awww.cia."
+#~ "gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
 #~ msgstr ""
-#~ "http://www.google.com/search?q=allintitle%3A\\{@}+world+factbook+site"
-#~ "%3Awww.cia.gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
+#~ "http://www.google.com/search?"
+#~ "q=allintitle%3A\\{@}+world+factbook+site%3Awww.cia."
+#~ "gov&ie=UTF-8&btnI=I%27m+Feeling+Lucky"
 
 #~ msgid ""
 #~ "http://search.cpan.org/search?mode=\\{mode,2,\"dist\"}&query=\\{query,q,1}"
@@ -2995,11 +2996,11 @@ msgstr "Xinerama;dual head;multihead;monitor;"
 #~ "http://search.cpan.org/search?mode=\\{mode,2,\"dist\"}&query=\\{query,q,1}"
 
 #~ msgid ""
-#~ "http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/&filename="
-#~ "\\{ at }"
+#~ "http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/"
+#~ "&filename=\\{ at }"
 #~ msgstr ""
-#~ "http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/&filename="
-#~ "\\{ at }"
+#~ "http://tug.ctan.org/cgi-bin/filenameSearch.py?action=/search/"
+#~ "&filename=\\{ at }"
 
 #~ msgid "CTAN Catalog"
 #~ msgstr "Catalogo CTAN"
@@ -3137,16 +3138,16 @@ msgstr "Xinerama;dual head;multihead;monitor;"
 
 #~ msgid ""
 #~ "http://www.detelefoongids.nl/tginl.dll?"
-#~ "action=white&type=search&resultsperpage=25&pagestart=1&source=searchcategory&name2="
-#~ "\\{1}&name=&initials=&city=\\{2}"
-#~ "&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription=&country=&catcode=&dcity="
-#~ "\\{2}&dname=\\{1}&dwhere=\\{2}&partnerid="
+#~ "action=white&type=search&resultsperpage=25&pagestart=1&source=searchcategory&name2=\\{1}"
+#~ "&name=&initials=&city=\\{2}"
+#~ "&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription=&country=&catcode=&dcity=\\{2}"
+#~ "&dname=\\{1}&dwhere=\\{2}&partnerid="
 #~ msgstr ""
 #~ "http://www.detelefoongids.nl/tginl.dll?"
-#~ "action=white&type=search&resultsperpage=25&pagestart=1&source=searchcategory&name2="
-#~ "\\{1}&name=&initials=&city=\\{2}"
-#~ "&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription=&country=&catcode=&dcity="
-#~ "\\{2}&dname=\\{1}&dwhere=\\{2}&partnerid="
+#~ "action=white&type=search&resultsperpage=25&pagestart=1&source=searchcategory&name2=\\{1}"
+#~ "&name=&initials=&city=\\{2}"
+#~ "&citycode=&zipcode4=&street=&area=conditional&areacode=&region=&subscription=&country=&catcode=&dcity=\\{2}"
+#~ "&dname=\\{1}&dwhere=\\{2}&partnerid="
 
 #~ msgid "Teletekst Search Provider"
 #~ msgstr "Fornitor de cerca Teletekst"
@@ -3193,11 +3194,11 @@ msgstr "Xinerama;dual head;multihead;monitor;"
 #~ "&svx=home_searchbox&sv=IS&lk=noframeso"
 
 #~ msgid ""
-#~ "http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}&exact="
-#~ "\\{exact,\"0\"}&words=\\{@}"
+#~ "http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}"
+#~ "&exact=\\{exact,\"0\"}&words=\\{@}"
 #~ msgstr ""
-#~ "http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}&exact="
-#~ "\\{exact,\"0\"}&words=\\{@}"
+#~ "http://sourceforge.net/search/?type_of_search=\\{type,\"soft\"}"
+#~ "&exact=\\{exact,\"0\"}&words=\\{@}"
 
 #~ msgid "Technorati"
 #~ msgstr "Technorati"
@@ -3234,11 +3235,11 @@ msgstr "Xinerama;dual head;multihead;monitor;"
 
 #, c-format
 #~ msgid ""
-#~ "http://vivisimo.com/search?query=\\{@}&se=Yahoo%2CAltaVista%2CMSN%2CFast"
-#~ "%2COD%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
+#~ "http://vivisimo.com/search?query=\\{@}"
+#~ "&se=Yahoo%2CAltaVista%2CMSN%2CFast%2COD%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
 #~ msgstr ""
-#~ "http://vivisimo.com/search?query=\\{@}&se=Yahoo%2CAltaVista%2CMSN%2CFast"
-#~ "%2COD%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
+#~ "http://vivisimo.com/search?query=\\{@}"
+#~ "&se=Yahoo%2CAltaVista%2CMSN%2CFast%2COD%2CExcite%2CDirectHit%2CLooksmart%2CEuroseek&x=49&y=16"
 
 #~ msgid "Voila"
 #~ msgstr "Voila"

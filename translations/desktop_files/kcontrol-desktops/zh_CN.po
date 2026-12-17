@@ -5,12 +5,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-12 18:16+0000\n"
+"POT-Creation-Date: 2026-12-17 18:12+0000\n"
 "PO-Revision-Date: 2026-11-02 21:54+0000\n"
 "Last-Translator: Toad114514 <xiaolan2332021@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://mirror.git."
-"trinitydesktop.org/weblate/projects/tdebase/kcontrol-desktop-files/zh_Hans/>"
-"\n"
+"trinitydesktop.org/weblate/projects/tdebase/kcontrol-desktop-files/zh_Hans/"
+">\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -189,8 +189,9 @@ msgid ""
 "This service allows you to configure your default file manager. All TDE "
 "applications which invoke a file manager application should honor this "
 "setting."
-msgstr "此服务允许您配置您的默认文件管理器。所有调用文件管理器的 TDE "
-"应用程序都遵从此设置。"
+msgstr ""
+"此服务允许您配置您的默认文件管理器。所有调用文件管理器的 TDE 应用程序都遵从此"
+"设置。"
 
 #. Name
 #: componentchooser/componentservices/kcm_kemail.desktop:1
@@ -816,11 +817,12 @@ msgstr "Google 高级搜索"
 #. Query
 #: ebrowsing/plugins/ikws/searchproviders/google_advanced.desktop:4
 msgid ""
-"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}&btnG=Google"
-"+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}&as_eq=\\{without,\"\"}&lr="
-"\\{lang,\"\"}&as_ft=\\{ft,\"i\"}&as_filetype=\\{filetype,\"\"}&as_qdr="
-"\\{date,\"all\"}&as_occt=\\{occ,\"any\"}&as_dt=\\{siteop,\"i\"}"
-"&as_sitesearch=\\{site}&safe=\\{safe,\"active\"}&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?as_q=\\{all,@}&num=\\{num,\"10\"}"
+"&btnG=Google+Search&as_epq=\\{exact,\"\"}&as_oq=\\{any,\"\"}"
+"&as_eq=\\{without,\"\"}&lr=\\{lang,\"\"}&as_ft=\\{ft,\"i\"}"
+"&as_filetype=\\{filetype,\"\"}&as_qdr=\\{date,\"all\"}&as_occt=\\{occ,"
+"\"any\"}&as_dt=\\{siteop,\"i\"}&as_sitesearch=\\{site}&safe=\\{safe,"
+"\"active\"}&ie=UTF-8&oe=UTF-8"
 msgstr ""
 
 #. Name
@@ -842,8 +844,8 @@ msgstr "Google (手气不错)"
 #: ebrowsing/plugins/ikws/searchproviders/google_lucky.desktop:6
 #, c-format
 msgid ""
-"http://www.google.com/search?q=\\{@}&btnI=I%27m+Feeling"
-"+Lucky&ie=UTF-8&oe=UTF-8"
+"http://www.google.com/search?q=\\{@}"
+"&btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8"
 msgstr ""
 
 #. Name
@@ -1313,8 +1315,8 @@ msgstr "TDE API 文档"
 #: ebrowsing/plugins/ikws/searchproviders/tdeapidocs.desktop:6
 #, c-format
 msgid ""
-"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop.org%2Fdocs"
-"%2Ftrinity&q=\\{@}&ia=web"
+"https://duckduckgo.com/?sites=https%3A%2F%2Fwww.trinitydesktop."
+"org%2Fdocs%2Ftrinity&q=\\{@}&ia=web"
 msgstr ""
 
 #. Name
@@ -1402,8 +1404,8 @@ msgstr ""
 #: ebrowsing/plugins/ikws/searchproviders/wikimedia_commons.desktop:6
 #, c-format
 msgid ""
-"https://commons.wikimedia.org/w/index.php?search=\\{@}&title=Special"
-"%3AMediaSearch&type=image"
+"https://commons.wikimedia.org/w/index.php?search=\\{@}"
+"&title=Special%3AMediaSearch&type=image"
 msgstr ""
 
 #. Name

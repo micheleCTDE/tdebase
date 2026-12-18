@@ -797,10 +797,22 @@ TQBitArray Screen::getCookedLineWrapped()
   return result;
 }
 
-void Screen::setScroll(const HistoryType &t)
+void Screen::setScroll(const HistoryType &t, bool copyPreviousScroll)
 {
   clearSelection();
-  m_hist = t.getScroll(m_hist);
+
+  if (copyPreviousScroll)
+  {
+    m_hist = t.getScroll(m_hist);
+  }
+  else
+  {
+    HistoryScroll *oldScroll = m_hist;
+    // Allocate a new history scroll first, since 't' could be owned by 'oldScroll'.
+    m_hist = t.getScroll(nullptr);
+    delete oldScroll;
+  }
+
   m_histCursor = m_hist->getLines();
 }
 

@@ -109,6 +109,13 @@ class Emulation : public TQObject
      */
     void setHistory(const HistoryType &history);
 
+    /**
+     * Clears the history of the primary screen without changing the visible
+     * screen, cursor position, rendition or modes. The alternate screen's
+     * history is not affected.
+     */
+    void clearHistory();
+
     /** Returns the history store used by this emulation. See setHistory(). */
     const HistoryType& history() const;
 

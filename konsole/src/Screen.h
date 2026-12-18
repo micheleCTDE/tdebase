@@ -402,8 +402,12 @@ class Screen
     /** Return the number of lines in the history buffer. */
     int getHistLines() const { return m_hist->getLines(); }
 
-    /** Sets the type of storage used to keep lines in the history. */
-    void setScroll(const HistoryType &t);
+    /**
+     * Sets the type of storage used to keep lines in the history.
+     * @p copyPreviousScroll: if true, existing history lines are copied
+     * into the new store. If false, the previous history is discarded.
+     */
+    void setScroll(const HistoryType &t, bool copyPreviousScroll = true);
 
     /** Returns the type of storage used to keep lines in the history. */
     const HistoryType& getScroll() const { return m_hist->getType(); }

@@ -159,6 +159,18 @@ const HistoryType& Emulation::history() const
   return m_screen[0]->getScroll();
 }
 
+void Emulation::clearHistory()
+{
+  // Always clear the primary screen's history, even when the
+  // alternate screen is currently active.
+  m_screen[0]->setScroll(m_screen[0]->getScroll(), false);
+
+  if (m_connected)
+  {
+    bufferedUpdate();
+  }
+}
+
 void Emulation::setCodec(const TQTextCodec *codec)
 {
   m_codec = codec;

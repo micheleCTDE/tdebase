@@ -341,12 +341,68 @@ void KickerConfig::configChanged(const TQString& configPath)
     emit extensionChanged(configPath);
 }
 
+static TQString positionLabel(int position)
+{
+    switch (position)
+    {
+        case KPanelExtension::Left:   return i18n("screen edge", "Left");
+        case KPanelExtension::Right:  return i18n("screen edge", "Right");
+        case KPanelExtension::Top:    return i18n("screen edge", "Top");
+        case KPanelExtension::Bottom: return i18n("screen edge", "Bottom");
+        default:                      return TQString::null;
+    }
+}
+
+// All child panels are called "Panel". If names repeat, add the screen edge
+// and, if several such panels share an edge, a number: "Panel (Bottom) #2".
+// The saved edge is used, not a change that is still pending in the dialog.
+TQString KickerConfig::extensionDisplayName(const ExtensionInfo* info) const
+{
+    int sameName = 0;
+    int sameEdge = 0;
+    int number = 0;
+    for (ExtensionInfoList::const_iterator it = m_extensionInfo.begin();
+         it != m_extensionInfo.end(); ++it)
+    {
+        if ((*it)->_name != info->_name)
+        {
+            continue;
+        }
+        ++sameName;
+        if ((*it)->_orig_position == info->_orig_position)
+        {
+            ++sameEdge;
+            if (*it == info)
+            {
+                number = sameEdge;
+            }
+        }
+    }
+
+    if (sameName < 2)
+    {
+        return info->_name;
+    }
+
+    TQString label = info->_name;
+    TQString edge = positionLabel(info->_orig_position);
+    if (!edge.isEmpty())
+    {
+        label = i18n("panel name (screen edge)", "%1 (%2)").arg(label, edge);
+    }
+    if (sameEdge > 1)
+    {
+        label = i18n("panel label #number", "%1 #%2").arg(label, TQString::number(number));
+    }
+    return label;
+}
+
 void KickerConfig::populateExtensionInfoList(TQComboBox* list)
 {
     list->clear();
     for (ExtensionInfoList::iterator it = m_extensionInfo.begin(); it != m_extensionInfo.end(); ++it)
     {
-       list->insertItem((*it)->_name);
+       list->insertItem(extensionDisplayName(*it));
     }
 }
 

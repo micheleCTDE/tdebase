@@ -62,6 +62,8 @@ HidingTab::HidingTab(TQWidget *parent, const char* name)
             TQ_SLOT(extensionAdded(ExtensionInfo*)));
     connect(KickerConfig::the(), TQ_SIGNAL(extensionRemoved(ExtensionInfo*)),
             TQ_SLOT(extensionRemoved(ExtensionInfo*)));
+    connect(KickerConfig::the(), TQ_SIGNAL(extensionChanged(const TQString&)),
+            TQ_SLOT(extensionChanged(const TQString&)));
     // position tab tells hiding tab about extension selections and vice versa
     connect(KickerConfig::the(), TQ_SIGNAL(positionPanelChanged(int)),
             TQ_SLOT(switchPanel(int)));
@@ -93,10 +95,10 @@ void HidingTab::updatePanelList()
     }
 }
 
-void HidingTab::extensionAdded(ExtensionInfo* info)
+void HidingTab::extensionAdded(ExtensionInfo*)
 {
-    m_panelList->insertItem(info->_name);
-    m_panelsGroupBox->setHidden(m_panelList->count() < 2);
+    // a panel with the same name changes the labels of the others too
+    updatePanelList();
 }
 
 void HidingTab::extensionRemoved(ExtensionInfo* info)
@@ -111,6 +113,17 @@ void HidingTab::extensionRemoved(ExtensionInfo* info)
     if (!m_panelInfo)
     {
         switchPanel(0);
+    }
+}
+
+void HidingTab::extensionChanged(const TQString& configPath)
+{
+    // a panel may have moved to another edge
+    updatePanelList();
+
+    if (m_panelInfo && m_panelInfo->_configPath == configPath)
+    {
+        panelPositionChanged(m_panelInfo->_position);
     }
 }
 
@@ -182,6 +195,7 @@ void HidingTab::save()
 {
     storeInfo();
     KickerConfig::the()->saveExtentionInfo();
+    updatePanelList();
 }
 
 void HidingTab::storeInfo()

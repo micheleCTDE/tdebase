@@ -188,16 +188,17 @@ void PositionTab::updatePanelList()
     }
 }
 
-void PositionTab::extensionAdded(ExtensionInfo* info)
+void PositionTab::extensionAdded(ExtensionInfo*)
 {
-    m_panelList->insertItem(info->_name);
-    m_panelsGroupBox->setHidden(m_panelList->count() < 2);
+    // a panel with the same name changes the labels of the others too
+    updatePanelList();
 }
 
 void PositionTab::save()
 {
     storeInfo();
     KickerConfig::the()->saveExtentionInfo();
+    updatePanelList();
 }
 
 void PositionTab::defaults()
@@ -658,6 +659,9 @@ void PositionTab::extensionAboutToChange(const TQString& configPath)
 
 void PositionTab::extensionChanged(const TQString& configPath)
 {
+    // a panel may have moved to another edge
+    updatePanelList();
+
     if (m_panelInfo && m_panelInfo->_configPath == configPath)
     {
         // show the new values without storing the old ones from the widgets

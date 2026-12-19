@@ -77,6 +77,7 @@ protected slots:
 
 private:
     KickerConfig(TQWidget *parent = nullptr, const char *name = nullptr);
+    TQString extensionDisplayName(const ExtensionInfo* info) const;
 
     static KickerConfig *m_self;
 

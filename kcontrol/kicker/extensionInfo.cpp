@@ -166,8 +166,10 @@ void ExtensionInfo::configChanged()
     // the original value and the currently set value, then it
     // must be a newly set value, external to the panel!
     int position = c.readNumEntry ("Position", 3);
-    if (position != _position && position != _orig_position)
+    if (position != _orig_position)
     {
+        // also if it equals a pending change: the panel list shows
+        // _orig_position as the edge the panel is really on
         _orig_position = _position = position;
     }
 

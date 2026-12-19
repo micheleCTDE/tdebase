@@ -48,6 +48,7 @@ protected slots:
     void storeInfo();
     void extensionAdded(ExtensionInfo*);
     void extensionRemoved(ExtensionInfo*);
+    void extensionChanged(const TQString&);
     void switchPanel(int);
 
 private:

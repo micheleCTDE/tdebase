@@ -55,7 +55,8 @@ KickerConfig::KickerConfig(TQWidget *parent, const char *name)
   : TQObject(parent, name),
     DCOPObject("KickerConfig"),
     configFileWatch(new KDirWatch(this)),
-    m_currentPanelIndex(0)
+    m_currentPanelIndex(0),
+    m_activeTabs(0)
 {
     m_screenNumber = tqt_xdisplay() ? DefaultScreen(tqt_xdisplay()) : 0;
 
@@ -282,12 +283,41 @@ void KickerConfig::removeExtensionInfo(ExtensionInfo* info)
     delete info;
 }
 
-void KickerConfig::refreshExtensionList()
+void KickerConfig::refreshExtensionList(bool reloadExisting)
 {
     // Read kickerrc through a private read-only object: reparsing kicker's
     // shared config object would write its unsaved changes to the file.
     TDEConfig config(configName(), true);
-    setupExtensionInfo(config, true);
+    if (reloadExisting && !m_extensionInfo.isEmpty())
+    {
+        // the main panel is not listed in Extensions2
+        m_extensionInfo.first()->load();
+    }
+    setupExtensionInfo(config, true, reloadExisting);
+}
+
+void KickerConfig::registerTab()
+{
+    // The Arrangement and Hiding tabs are registered while they exist, and
+    // the dialog deletes them when it is closed. So the first tab of a new
+    // dialog reloads all values from disk: changes discarded with Cancel
+    // must not come back. A tab opened later in the same dialog must not
+    // reload, or it would discard the changes made in the other tab.
+    if (m_activeTabs == 0)
+    {
+        refreshExtensionList(true);
+    }
+    ++m_activeTabs;
+}
+
+void KickerConfig::unregisterTab()
+{
+    // static: at shutdown a tab can be deleted after the singleton,
+    // and the() must not create a new one then
+    if (m_self && m_self->m_activeTabs > 0)
+    {
+        --m_self->m_activeTabs;
+    }
 }
 
 void KickerConfig::configChanged(const TQString& configPath)

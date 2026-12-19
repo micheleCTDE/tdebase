@@ -37,6 +37,8 @@ public:
     ~KickerConfig();
 
     void populateExtensionInfoList(TQComboBox* list);
+    void registerTab();
+    static void unregisterTab();
     void reloadExtensionInfo();
     void saveExtentionInfo();
     const ExtensionInfoList& extensionsInfo();
@@ -66,7 +68,7 @@ signals:
 protected:
     void init();
     void setupExtensionInfo(TDEConfig& c, bool checkExists, bool reloadIfExists = false);
-    void refreshExtensionList();
+    void refreshExtensionList(bool reloadExisting = false);
     void removeExtensionInfo(ExtensionInfo* info);
 
 protected slots:
@@ -82,6 +84,7 @@ private:
     ExtensionInfoList m_extensionInfo;
     int m_screenNumber;
     uint m_currentPanelIndex;
+    int m_activeTabs;
 };
 
 #endif // __main_h__

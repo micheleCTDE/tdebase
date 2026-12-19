@@ -58,6 +58,8 @@ PositionTab::PositionTab(TQWidget *parent, const char* name)
     m_panelPos(PosBottom),
     m_panelAlign(AlignLeft)
 {
+    KickerConfig::the()->registerTab();
+
     TQPixmap monitor(locate("data", "kcontrol/pics/monitor.png"));
     m_monitorImage->setPixmap(monitor);
     m_monitorImage->setFixedSize(m_monitorImage->sizeHint());
@@ -159,6 +161,7 @@ PositionTab::PositionTab(TQWidget *parent, const char* name)
 
 PositionTab::~PositionTab()
 {
+    KickerConfig::unregisterTab();
     delete m_desktopPreview;
 }
 

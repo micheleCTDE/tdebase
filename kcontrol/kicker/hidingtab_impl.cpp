@@ -37,6 +37,8 @@ HidingTab::HidingTab(TQWidget *parent, const char* name)
   : HidingTabBase(parent, name),
     m_panelInfo(nullptr)
 {
+    KickerConfig::the()->registerTab();
+
     // connections
     connect(m_manual,TQ_SIGNAL(toggled(bool)), TQ_SIGNAL(changed()));
     connect(m_automatic, TQ_SIGNAL(toggled(bool)), TQ_SIGNAL(changed()));
@@ -65,6 +67,11 @@ HidingTab::HidingTab(TQWidget *parent, const char* name)
             TQ_SLOT(switchPanel(int)));
     connect(m_panelList, TQ_SIGNAL(activated(int)),
             KickerConfig::the(), TQ_SIGNAL(hidingPanelChanged(int)));
+}
+
+HidingTab::~HidingTab()
+{
+    KickerConfig::unregisterTab();
 }
 
 void HidingTab::load()

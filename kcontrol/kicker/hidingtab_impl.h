@@ -56,6 +56,7 @@ private:
     // this is why storing enums vs strings can be a BAD thing
     int triggerComboToConfig(int trigger);
     int triggerConfigToCombo(int trigger);
+    void updatePanelList();
 
     KickerConfig* m_kcm;
     ExtensionInfo* m_panelInfo;

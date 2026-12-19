@@ -71,6 +71,7 @@ private:
     unsigned int m_panelPos;
     unsigned int m_panelAlign;
     void setPositionButtons();
+    void updatePanelList();
 };
 
 #endif

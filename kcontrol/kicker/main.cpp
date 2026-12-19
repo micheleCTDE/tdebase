@@ -91,6 +91,7 @@ KickerConfig::~KickerConfig()
 void KickerConfig::init()
 {
     disconnect(configFileWatch, TQ_SIGNAL(dirty(const TQString&)), this, TQ_SLOT(configChanged(const TQString&)));
+    disconnect(configFileWatch, TQ_SIGNAL(created(const TQString&)), this, TQ_SLOT(configChanged(const TQString&)));
     configFileWatch->stopScan();
     for (ExtensionInfoList::iterator it = m_extensionInfo.begin();
          it != m_extensionInfo.end();
@@ -103,13 +104,13 @@ void KickerConfig::init()
     TQString configpath = TDEGlobal::dirs()->findResource("config", configname);
     if (configpath.isEmpty())
        configpath = locateLocal("config", configname);
-    TDESharedConfig::Ptr config = TDESharedConfig::openConfig(configname);
+    // a private read-only copy, see refreshExtensionList()
+    TDEConfig config(configname, true);
 
     if (m_extensionInfo.isEmpty())
     {
         // our list is empty, so add the main kicker config
         m_extensionInfo.append(new ExtensionInfo(TQString::null, configname, configpath));
-        configFileWatch->addFile(configpath);
     }
     else
     {
@@ -125,10 +126,14 @@ void KickerConfig::init()
             }
         }
     }
+    configFileWatch->addFile(configpath);
 
-    setupExtensionInfo(*config, true, true);
+    setupExtensionInfo(config, true, true);
 
+    // TDEConfig saves kickerrc by writing a new file and renaming it over
+    // the old one, which KDirWatch reports as created() instead of dirty()
     connect(configFileWatch, TQ_SIGNAL(dirty(const TQString&)), this, TQ_SLOT(configChanged(const TQString&)));
+    connect(configFileWatch, TQ_SIGNAL(created(const TQString&)), this, TQ_SLOT(configChanged(const TQString&)));
     configFileWatch->startScan();
 }
 
@@ -198,6 +203,11 @@ void KickerConfig::setupExtensionInfo(TDEConfig& config, bool checkExists, bool 
         TQString df = TDEGlobal::dirs()->findResource("extensions", config.readEntry("DesktopFile"));
         TQString configname = config.readEntry("ConfigFile");
         TQString configpath = TDEGlobal::dirs()->findResource("config", configname);
+        if (configpath.isEmpty() && !configname.isEmpty())
+        {
+            // the panel has not written its own file yet: still use a unique path
+            configpath = locateLocal("config", configname);
+        }
 
         if (checkExists)
         {
@@ -238,20 +248,53 @@ void KickerConfig::setupExtensionInfo(TDEConfig& config, bool checkExists, bool 
             // don't remove the kickerrc!
             if (!(*extIt)->_configPath.endsWith(configName()))
             {
-                emit extensionRemoved(*extIt);
-                m_extensionInfo.remove(*extIt);
+                removeExtensionInfo(*extIt);
             }
         }
     }
+}
+
+void KickerConfig::removeExtensionInfo(ExtensionInfo* info)
+{
+    int index = m_extensionInfo.findIndex(info);
+    if (index < 0)
+    {
+        return;
+    }
+
+    // keep the shared selection on the same panel, or fall back to the main panel
+    if (static_cast<uint>(index) == m_currentPanelIndex)
+    {
+        m_currentPanelIndex = 0;
+    }
+    else if (static_cast<uint>(index) < m_currentPanelIndex)
+    {
+        --m_currentPanelIndex;
+    }
+
+    configFileWatch->removeFile(info->_configPath);
+
+    // Remove the entry before notifying the tabs, so that they rebuild their
+    // lists without it, and delete it only afterwards, so that they can still
+    // compare it with the panel they show.
+    m_extensionInfo.remove(info);
+    emit extensionRemoved(info);
+    delete info;
+}
+
+void KickerConfig::refreshExtensionList()
+{
+    // Read kickerrc through a private read-only object: reparsing kicker's
+    // shared config object would write its unsaved changes to the file.
+    TDEConfig config(configName(), true);
+    setupExtensionInfo(config, true);
 }
 
 void KickerConfig::configChanged(const TQString& configPath)
 {
     if (configPath.endsWith(configName()))
     {
-        TDESharedConfig::Ptr config = TDESharedConfig::openConfig(configName());
-        config->reparseConfiguration();
-        setupExtensionInfo(*config, true);
+        refreshExtensionList();
     }
 
     // find the extension and change it
@@ -302,6 +345,9 @@ void KickerConfig::saveExtentionInfo()
 
 void KickerConfig::jumpToPanel(const TQString& panelConfig)
 {
+    // the panel may be so new that KDirWatch has not reported it yet
+    refreshExtensionList();
+
     ExtensionInfoList::iterator it = m_extensionInfo.begin();
     int index = 0;
     for (; it != m_extensionInfo.end(); ++it, ++index)

@@ -69,10 +69,21 @@ HidingTab::HidingTab(TQWidget *parent, const char* name)
 
 void HidingTab::load()
 {
+    updatePanelList();
+    switchPanel(KickerConfig::the()->currentPanelIndex());
+}
+
+// Rebuild the "Settings for:" list and keep the panel shown in this tab selected.
+void HidingTab::updatePanelList()
+{
     KickerConfig::the()->populateExtensionInfoList(m_panelList);
     m_panelsGroupBox->setHidden(m_panelList->count() < 2);
 
-    switchPanel(KickerConfig::the()->currentPanelIndex());
+    int index = KickerConfig::the()->extensionsInfo().findIndex(m_panelInfo);
+    if (index >= 0)
+    {
+        m_panelList->setCurrentItem(index);
+    }
 }
 
 void HidingTab::extensionAdded(ExtensionInfo* info)
@@ -83,42 +94,33 @@ void HidingTab::extensionAdded(ExtensionInfo* info)
 
 void HidingTab::extensionRemoved(ExtensionInfo* info)
 {
-    int count = m_panelList->count();
-    int extensionCount = KickerConfig::the()->extensionsInfo().count();
-    int index = 0;
-    for (; index < count && index < extensionCount; ++index)
+    if (m_panelInfo == info)
     {
-        if (KickerConfig::the()->extensionsInfo()[index] == info)
-        {
-            break;
-        }
+        // the panel shown in this tab is gone, show the main panel instead
+        m_panelInfo = nullptr;
     }
 
-    bool isCurrentlySelected = index == m_panelList->currentItem();
-    m_panelList->removeItem(index);
-    m_panelsGroupBox->setHidden(m_panelList->count() < 2);
-
-    if (isCurrentlySelected)
+    updatePanelList();
+    if (!m_panelInfo)
     {
-        m_panelList->setCurrentItem(0);
+        switchPanel(0);
     }
 }
 
 void HidingTab::switchPanel(int panelItem)
 {
-    blockSignals(true);
-    ExtensionInfo* panelInfo = (KickerConfig::the()->extensionsInfo())[panelItem];
-
-    if (!panelInfo)
+    const ExtensionInfoList& list = KickerConfig::the()->extensionsInfo();
+    if (list.isEmpty())
     {
-        m_panelList->setCurrentItem(0);
-        panelInfo = (KickerConfig::the()->extensionsInfo())[panelItem];
-
-        if (!panelInfo)
-        {
-            return;
-        }
+        return;
     }
+    if (panelItem < 0 || panelItem >= static_cast<int>(list.count()))
+    {
+        panelItem = 0;
+    }
+
+    blockSignals(true);
+    ExtensionInfo* panelInfo = list[panelItem];
 
     if (m_panelInfo)
     {

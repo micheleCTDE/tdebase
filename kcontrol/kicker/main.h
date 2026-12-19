@@ -66,6 +66,8 @@ signals:
 protected:
     void init();
     void setupExtensionInfo(TDEConfig& c, bool checkExists, bool reloadIfExists = false);
+    void refreshExtensionList();
+    void removeExtensionInfo(ExtensionInfo* info);
 
 protected slots:
     void configChanged(const TQString&);

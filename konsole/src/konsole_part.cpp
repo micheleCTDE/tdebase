@@ -479,7 +479,7 @@ void konsolePart::makeGUI()
   selectionEnd->plug(m_popupMenu);
 
   TDEAction *copyClipboard = new TDEAction(i18n("&Copy"), "edit-copy", 0,
-                                        te, TQ_SLOT(copyClipboard()), actions, "edit_copy");
+                                        te, TQ_SLOT(copyToClipboard()), actions, "edit_copy");
   copyClipboard->plug(m_popupMenu);
 
   TDEAction *selectAll = new TDEAction(i18n("Select &All"), TQt::CTRL+TQt::SHIFT+TQt::Key_A,
@@ -487,7 +487,7 @@ void konsolePart::makeGUI()
   selectAll->plug(m_popupMenu);
 
   TDEAction *pasteClipboard = new TDEAction(i18n("&Paste"), "edit-paste", 0,
-                                        te, TQ_SLOT(pasteClipboard()), actions, "edit_paste");
+                                        te, TQ_SLOT(pasteFromClipboard()), actions, "edit_paste");
   pasteClipboard->plug(m_popupMenu);
 
   if (m_signals)
@@ -529,7 +529,7 @@ void konsolePart::applySettingsToGUI()
   if (selectLineSpacing)
      selectLineSpacing->setCurrentItem(te->lineSpacing());
   if (blinkingCursor)
-     blinkingCursor->setChecked(te->blinkingCursor());
+     blinkingCursor->setChecked(te->blinkingCursorEnabled());
   if (metaAsAlt)
      metaAsAlt->setChecked(b_metaAsAlt);
   if (m_schema)
@@ -637,10 +637,10 @@ void konsolePart::readProperties()
   }
 
   te->setBellMode(n_bell);
-  te->setBlinkingCursor(config->readBoolEntry("BlinkingCursor",false));
+  te->setBlinkingCursorEnabled(config->readBoolEntry("BlinkingCursor",false));
   te->setFrameStyle( b_framevis?(TQFrame::WinPanel|TQFrame::Sunken):TQFrame::NoFrame );
   te->setLineSpacing( config->readUnsignedNumEntry( "LineSpacing", 0 ) );
-  te->setScrollbarLocation(n_scroll);
+  te->setScrollBarPosition(n_scroll);
   te->setWordCharacters(s_word_seps);
 
   delete config;
@@ -648,7 +648,7 @@ void konsolePart::readProperties()
   config = new TDEConfig("konsolerc",true);
   config->setDesktopGroup();
   b_selectAllHistory = config->readBoolEntry("SelectAllHistory",true);
-  te->setTerminalSizeHint( config->readBoolEntry("TerminalSizeHint",true) );
+  te->setShowTerminalSizeHint( config->readBoolEntry("TerminalSizeHint",true) );
   delete config;
 }
 
@@ -661,7 +661,7 @@ void konsolePart::saveProperties()
     config->writeEntry("use_konsole_settings", m_useKonsoleSettings->isChecked());
   } else {
     config->writeEntry("bellmode",n_bell);
-    config->writeEntry("BlinkingCursor", te->blinkingCursor());
+    config->writeEntry("BlinkingCursor", te->blinkingCursorEnabled());
     config->writeEntry("defaultfont", (se->widget())->getVTFont());
     config->writeEntry("history", se->history().getSize());
     config->writeEntry("historyenabled", b_histEnabled);
@@ -706,7 +706,7 @@ void konsolePart::slotSelectScrollbar()
 {
   if ( ! se ) return;
   n_scroll = selectScrollbar->currentItem();
-  te->setScrollbarLocation(n_scroll);
+  te->setScrollBarPosition(n_scroll);
 }
 
 void konsolePart::slotSelectFont() {
@@ -721,12 +721,12 @@ void konsolePart::slotSelectFont() {
 
 void konsolePart::biggerFont(void) {
     if ( !se ) return;
-    te->biggerFont();
+    te->increaseFontSize();
 }
 
 void konsolePart::smallerFont(void) {
     if ( !se ) return;
-    te->smallerFont();
+    te->decreaseFontSize();
 }
 
 void konsolePart::updateKeytabMenu()
@@ -946,7 +946,7 @@ void konsolePart::slotSelectLineSpacing()
 
 void konsolePart::slotBlinkingCursor()
 {
-  te->setBlinkingCursor(blinkingCursor->isChecked());
+  te->setBlinkingCursorEnabled(blinkingCursor->isChecked());
 }
 
 void konsolePart::slotToggleMetaAsAltMode()

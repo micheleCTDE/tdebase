@@ -56,29 +56,29 @@ public:
     TerminalDisplay(TQWidget *parent=nullptr, const char *name=nullptr);
     virtual ~TerminalDisplay();
 
-    void setBlendColor(const TQRgb color) { blend_color = color; }
+    void setBlendColor(const TQRgb color) { m_blendColor = color; }
 
     void setDefaultBackColor(const TQColor& color);
     TQColor getDefaultBackColor();
 
-    const ColorEntry* getColorTable() const;
+    const ColorEntry* colorTable() const;
     void              setColorTable(const ColorEntry table[]);
 
-    void setScrollbarLocation(int loc);
-    int  getScrollbarLocation() { return scrollLoc; }
+    void setScrollBarPosition(int loc);
+    int  scrollBarPosition() { return m_scrollBarPosition; }
     enum { SCRNONE=0, SCRLEFT=1, SCRRIGHT=2 };
 
     void setScroll(int cursor, int lines);
     void doScroll(int lines);
 
-    bool blinkingCursor() { return hasBlinkingCursor; }
-    void setBlinkingCursor(bool blink);
+    bool blinkingCursorEnabled() { return m_allowBlinkingCursor; }
+    void setBlinkingCursorEnabled(bool blink);
 
-    void setCtrlDrag(bool enable) { ctrldrag=enable; }
-    bool ctrlDrag() { return ctrldrag; }
+    void setCtrlRequiredForDrag(bool enable) { m_ctrlRequiredForDrag=enable; }
+    bool ctrlRequiredForDrag() { return m_ctrlRequiredForDrag; }
 
-    void setCutToBeginningOfLine(bool enable) { cuttobeginningofline=enable; }
-    bool cutToBeginningOfLine() { return cuttobeginningofline; }
+    void setCutToBeginningOfLine(bool enable) { m_cutToBeginningOfLine=enable; }
+    bool cutToBeginningOfLine() { return m_cutToBeginningOfLine; }
 
     void setLineSpacing(uint);
     uint lineSpacing() const;
@@ -91,11 +91,11 @@ public:
 
     void setCursorPos(const int curx, const int cury);
 
-    int  Lines()   { return lines;   }
-    int  Columns() { return columns; }
+    int  lines()   { return m_lines;   }
+    int  columns() { return m_columns; }
 
-    int  fontHeight()   { return font_h;   }
-    int  fontWidth()    { return font_w; }
+    int  fontHeight()   { return m_fontHeight;   }
+    int  fontWidth()    { return m_fontWidth; }
     
     void calcGeometry();
     void propagateSize();
@@ -105,12 +105,12 @@ public:
     TQSize sizeHint() const;
 
     void setWordCharacters(TQString wc);
-    TQString wordCharacters() { return word_characters; }
+    TQString wordCharacters() { return m_wordCharacters; }
 
     void setBellMode(int mode);
     int bellMode() { return m_bellMode; }
     enum { BELLSYSTEM=0, BELLNOTIFY=1, BELLVISUAL=2, BELLNONE=3 };
-    void Bell(bool visibleSession, TQString message);
+    void bell(bool visibleSession, TQString message);
 
     void setSelection(const TQString &t);
 
@@ -130,35 +130,35 @@ public:
     void setVTFont(const TQFont& font);
 
     /** Changes font size by 1 point */
-    void biggerFont();
-    void smallerFont();
+    void increaseFontSize();
+    void decreaseFontSize();
 
-    void setMouseMarks(bool on);
-    static void setAntialias( bool enable ) { s_antialias = enable; }
-    static bool antialias()                 { return s_antialias;   }
+    void setUsesMouseTracking(bool on);
+    static void setAntialias( bool enable ) { s_antialiasText = enable; }
+    static bool antialias()                 { return s_antialiasText;   }
     static void setStandalone( bool standalone ) { s_standalone = standalone; }
     static bool standalone()                { return s_standalone;   }
 
-    void setTerminalSizeHint(bool on) { terminalSizeHint=on; }
-    bool isTerminalSizeHint() { return terminalSizeHint; }
-    void setTerminalSizeStartup(bool on) { terminalSizeStartup=on; }
+    void setShowTerminalSizeHint(bool on) { m_showTerminalSizeHint=on; }
+    bool showTerminalSizeHint() { return m_showTerminalSizeHint; }
+    void setTerminalSizeStartup(bool on) { m_terminalSizeStartup=on; }
 
-    void setBidiEnabled(bool set) { bidiEnabled=set; }
-    bool isBidiEnabled() { return bidiEnabled; }
+    void setBidiEnabled(bool set) { m_bidiEnabled=set; }
+    bool isBidiEnabled() { return m_bidiEnabled; }
     
-    void print(TQPainter &paint, bool friendly, bool exact);
+    void printContent(TQPainter &paint, bool friendly, bool exact);
 
-    void setRim(int rim) { rimX=rim; rimY=rim; }
+    void setRimWidth(int rim) { m_rimX=rim; m_rimY=rim; }
 
-    void setScreen(int num, Screen *scr) { screen_num = num & 0x01; screen = scr; }
+    void setScreen(int num, Screen *scr) { m_screenIndex = num & 0x01; m_screen = scr; }
 
 public slots:
 
     void setSelectionEnd();
-    void copyClipboard();
-    void pasteClipboard();
-    void pasteSelection();
-    void setBracketedPasteMode(bool on) { bracketed_paste_mode = on; }
+    void copyToClipboard();
+    void pasteFromClipboard();
+    void pasteFromX11Selection();
+    void setBracketedPasteMode(bool on) { m_bracketedPasteMode = on; }
     void onClearSelection();
 
 signals:
@@ -176,7 +176,7 @@ signals:
     void extendSelectionSignal( const int x, const int y );
     void endSelectionSignal(const bool preserve_line_breaks);
     void isBusySelecting(bool);
-    void testIsSelected(const int x, const int y, bool &selected /* result */);
+    void checkIsSelected(const int x, const int y, bool &selected /* result */);
     void sendStringToEmu(const char*);
 
 protected:
@@ -186,14 +186,14 @@ protected:
     bool eventFilter( TQObject *, TQEvent * );
     bool event( TQEvent * );
 
-    void drawTextFixed(TQPainter &paint, int x, int y,
+    void drawCharacters(TQPainter &paint, int x, int y,
                        TQString& str, const Character *attr);
 
-    void drawAttrStr(TQPainter &paint, TQRect rect,
+    void drawTextFragment(TQPainter &paint, TQRect rect,
                      TQString& str, const Character *attr, bool pm, bool clear);
     void paintEvent( TQPaintEvent * );
 
-    void paintContents(TQPainter &paint, const TQRect &rect, bool pm=false);
+    void drawTerminalContents(TQPainter &paint, const TQRect &rect, bool pm=false);
 
     void resizeEvent(TQResizeEvent*);
 
@@ -216,11 +216,11 @@ protected:
     void doDrag();
     enum DragState { diNone, diPending, diDragging };
 
-    struct _dragInfo {
+    struct DragInfo {
       DragState       state;
       TQPoint          start;
       TQTextDrag       *dragObject;
-    } dragInfo;
+    } m_dragInfo;
 
     virtual int charClass(uint16_t) const;
 
@@ -234,100 +234,101 @@ protected:
 
 protected slots:
 
-    void scrollChanged(int value);
-    void blinkEvent();
+    void scrollBarValueChanged(int value);
+    void blinkTextEvent();
     void blinkCursorEvent();
 
 private:
 
 //    TQChar (*fontMap)(TQChar); // possible vt100 font extension
 
-    bool fixed_font; // has fixed pitch
-    int  font_h;     // height
-    int  font_w;     // width
-    int  font_a;     // ascend
+    bool m_fixedFont; // has fixed pitch
+    int  m_fontHeight;     // height
+    int  m_fontWidth;     // width
+    int  m_fontAscent;     // ascend
 
-    int bX;    // offset
-    int bY;    // offset
+    int m_contentLeft;    // offset
+    int m_contentTop;    // offset
 
     // Required to handle mouse wheel events correctly in all cases
-		int screen_num;    // Screen number (0 or 1)
-		Screen *screen;  // Pointer to current screen. No ownership!!
+		int m_screenIndex;    // Screen number (0 or 1)
+		Screen *m_screen;  // Pointer to current screen. No ownership!!
 
-    int lines;
-    int columns;
-    int contentHeight;
-    int contentWidth;
-    Character *image; // [lines][columns]
-    int image_size;
+    int m_lines;
+    int m_columns;
+    int m_contentHeight;
+    int m_contentWidth;
+    Character *m_image; // [m_lines][m_columns]
+    int m_imageSize;
     TQBitArray m_line_wrapped;
 
-    ColorEntry color_table[TABLE_COLORS];
-    TQColor defaultBgColor;
+    ColorEntry m_colorTable[TABLE_COLORS];
+    TQColor m_defaultBgColor;
 
-    bool resizing;
-    bool terminalSizeHint,terminalSizeStartup;
-    bool bidiEnabled;
-    bool mouse_marks;
-    bool bracketed_paste_mode;
+    bool m_resizing;
+    bool m_showTerminalSizeHint;
+		bool m_terminalSizeStartup;
+    bool m_bidiEnabled;
+    bool m_usesMouseTracking;
+    bool m_bracketedPasteMode;
 
     void makeImage();
 
-    TQPoint iPntSel; // initial selection point
-    TQPoint pntSel; // current selection point
-    TQPoint tripleSelBegin; // help avoid flicker
-    int    actSel; // selection state
-    bool    word_selection_mode;
-    bool    line_selection_mode;
-    bool    preserve_line_breaks;
-    bool    column_selection_mode;
+    TQPoint m_iPntSel; // initial selection point
+    TQPoint m_pntSel; // current selection point
+    TQPoint m_tripleSelBegin; // help avoid flicker
+    int    m_actSel; // selection state
+    bool    m_wordSelectionMode;
+    bool    m_lineSelectionMode;
+    bool    m_preserveLineBreaks;
+    bool    m_columnSelectionMode;
 
-    TQClipboard*    cb;
-    TQScrollBar* scrollbar;
-    int         scrollLoc;
-    TQString     word_characters;
-    TQTimer      bellTimer; //used to rate-limit bell events.  started when a bell event occurs,
+    TQClipboard*    m_clipboard;
+    TQScrollBar* m_scrollBar;
+    int         m_scrollBarPosition;
+    TQString     m_wordCharacters;
+    TQTimer      m_bellTimer; //used to rate-limit bell events.  started when a bell event occurs,
                            //and prevents further bell events until it stops
     int         m_bellMode;
 
-    bool blinking;   // hide text in paintEvent
-    bool hasBlinker; // has characters to blink
-    bool cursorBlinking;     // hide cursor in paintEvent
-    bool hasBlinkingCursor;  // has blinking cursor enabled
-    bool ctrldrag;           // require Ctrl key for drag
-    bool cuttobeginningofline; // triple click only selects forward
-    bool isBlinkEvent; // paintEvent due to blinking.
-    bool isPrinting; // Paint job is intended for printer
-    bool printerFriendly; // paint printer friendly, save ink
-    bool printerBold; // Use a bold font instead of overstrike for bold
-    bool isFixedSize; //Columns / lines are locked.
-    TQTimer* blinkT;  // active when hasBlinker
-    TQTimer* blinkCursorT;  // active when hasBlinkingCursor
+    bool m_textBlinking;   // hide text in paintEvent
+    bool m_hasTextBlinker; // has characters to blink
+    bool m_cursorBlinking;     // hide cursor in paintEvent
+    bool m_allowBlinkingCursor;  // has blinking cursor enabled
+    bool m_ctrlRequiredForDrag;           // require Ctrl key for drag
+    bool m_cutToBeginningOfLine; // triple click only selects forward
+    bool m_isBlinkEvent; // paintEvent due to blinking.
+    bool m_isPrinting; // Paint job is intended for printer
+    bool m_printerFriendly; // paint printer friendly, save ink
+    bool m_printerBold; // Use a bold font instead of overstrike for bold
+    bool m_isFixedSize; //Columns / lines are locked.
+    TQTimer* m_blinkTextTimer;  // active when has a character to blink
+    TQTimer* m_blinkCursorTimer;  // active when blinking cursor is allowed
 
     TDEPopupMenu* m_drop;
-    TQString dropText;
-    int m_dnd_file_count;
+    TQString m_dropText;
+    int m_dndFileCount;
 
-    bool possibleTripleClick;  // is set in mouseDoubleClickEvent and deleted
+    bool m_possibleTripleClick;  // is set in mouseDoubleClickEvent and deleted
                                // after TQApplication::doubleClickInterval() delay
 
-    static bool s_antialias;   // do we antialias or not
+    static bool s_antialiasText;   // do we antialias or not
     static bool s_standalone;  // are we part of a standalone konsole?
 
-    TQFrame *mResizeWidget;
-    TQLabel *mResizeLabel;
-    TQTimer *mResizeTimer;
+    TQFrame *m_resizeWidget;
+    TQLabel *m_resizeLabel;
+    TQTimer *m_resizeTimer;
 
     uint m_lineSpacing;
 
-    TQRect       cursorRect; //for quick changing of cursor
+    TQRect       m_cursorRect; //for quick changing of cursor
 
-    TQPoint configureRequestPoint;  // remember right mouse button click position
-    bool colorsSwapped; // true during visual bell
+    TQPoint m_configureRequestPoint;  // remember right mouse button click position
+    bool m_colorsSwapped; // true during visual bell
 
     // the rim should normally be 1, 0 only when running in full screen mode.
-    int rimX;      // left/right rim width
-    int rimY;      // top/bottom rim high
+    int m_rimX;      // left/right rim width
+    int m_rimY;      // top/bottom rim high
     TQSize m_size;
 
     TQString m_imPreeditText;
@@ -342,12 +343,12 @@ private:
     bool m_isIMEdit;
     bool m_isIMSel;
 
-    TQRgb blend_color;
+    TQRgb m_blendColor;
  
 private slots:
-    void drop_menu_activated(int item);
-    void swapColorTable();
-    void tripleClickTimeout();  // resets possibleTripleClick
+    void dropMenuActivated(int item);
+    void swapFGBGColors();
+    void tripleClickTimeout();  // resets m_possibleTripleClick
 };
 
 }

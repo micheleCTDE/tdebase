@@ -1088,8 +1088,8 @@ void Vt102Emulation::onKeyPress(TQKeyEvent *ev)
   {
     switch(cmd) // ... and execute if found.
     {
-      case CMD_scrollPageUp   : m_gui->doScroll(-m_gui->Lines()/2); return;
-      case CMD_scrollPageDown : m_gui->doScroll(+m_gui->Lines()/2); return;
+      case CMD_scrollPageUp   : m_gui->doScroll(-m_gui->lines()/2); return;
+      case CMD_scrollPageDown : m_gui->doScroll(+m_gui->lines()/2); return;
       case CMD_scrollLineUp   : m_gui->doScroll(-1);                return;
       case CMD_scrollLineDown : m_gui->doScroll(+1);                return;
       case CMD_scrollLock     : toggleScrollLock();                 return;
@@ -1101,8 +1101,8 @@ void Vt102Emulation::onKeyPress(TQKeyEvent *ev)
     {
       case TQt::Key_Down     : m_gui->doScroll(+1); return;
       case TQt::Key_Up       : m_gui->doScroll(-1); return;
-      case TQt::Key_PageUp   : m_gui->doScroll(-m_gui->Lines()/2); return;
-      case TQt::Key_PageDown : m_gui->doScroll( m_gui->Lines()/2); return;
+      case TQt::Key_PageUp   : m_gui->doScroll(-m_gui->lines()/2); return;
+      case TQt::Key_PageDown : m_gui->doScroll( m_gui->lines()/2); return;
     }
   }
 
@@ -1319,7 +1319,7 @@ void Vt102Emulation::setMode(int m)
     case MODE_Mouse1006:
       if (m_connected)
       {
-        m_gui->setMouseMarks(false);
+        m_gui->setUsesMouseTracking(false);
       }
       break;
 
@@ -1353,7 +1353,7 @@ void Vt102Emulation::resetMode(int m)
     case MODE_Mouse1006:
       if (m_connected)
       {
-        m_gui->setMouseMarks(!(getMode(MODE_Mouse1000) || getMode(MODE_Mouse1006)));
+        m_gui->setUsesMouseTracking(!(getMode(MODE_Mouse1000) || getMode(MODE_Mouse1006)));
       }
       break;
 

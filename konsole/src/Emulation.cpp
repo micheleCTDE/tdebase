@@ -49,8 +49,8 @@ Emulation::Emulation(TerminalDisplay *w)
     m_bracketedPasteMode(false),
     m_findPos(-1)
 {
-  m_screen[0] = new Screen(m_gui->Lines(), m_gui->Columns());
-  m_screen[1] = new Screen(m_gui->Lines(), m_gui->Columns());
+  m_screen[0] = new Screen(m_gui->lines(), m_gui->columns());
+  m_screen[1] = new Screen(m_gui->lines(), m_gui->columns());
   m_currentScreen = m_screen[0];
 
   TQObject::connect(&m_bulk_timer1, TQ_SIGNAL(timeout()), this, TQ_SLOT(showBulk()));
@@ -84,7 +84,7 @@ void Emulation::connectGUI()
           this, TQ_SLOT(clearSelection()) );
   TQObject::connect(m_gui, TQ_SIGNAL(isBusySelecting(bool)),
           this, TQ_SLOT(isBusySelecting(bool)) );
-  TQObject::connect(m_gui, TQ_SIGNAL(testIsSelected(const int, const int, bool &)),
+  TQObject::connect(m_gui, TQ_SIGNAL(checkIsSelected(const int, const int, bool &)),
           this, TQ_SLOT(checkIsSelected(const int, const int, bool &)) );
 }
 
@@ -106,7 +106,7 @@ void Emulation::disconnectGUI()
           this, TQ_SLOT(clearSelection()) );
   TQObject::disconnect(m_gui, TQ_SIGNAL(isBusySelecting(bool)),
           this, TQ_SLOT(isBusySelecting(bool)) );
-  TQObject::disconnect(m_gui, TQ_SIGNAL(testIsSelected(const int, const int, bool &)),
+  TQObject::disconnect(m_gui, TQ_SIGNAL(checkIsSelected(const int, const int, bool &)),
           this, TQ_SLOT(checkIsSelected(const int, const int, bool &)) );
 }
 
@@ -351,6 +351,7 @@ void Emulation::checkIsSelected(const int x, const int y, bool &selected)
 {
   if (!m_connected)
   {
+		selected = false;
     return;
   }
   selected = m_currentScreen->isSelected(x, y);

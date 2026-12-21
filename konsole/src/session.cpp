@@ -120,7 +120,7 @@ void TESession::setPty(TEPty *_sh)
            this, TQ_SIGNAL( forkedChild() ));
 
   //kdDebug(1211)<<"TESession ctor() sh->setSize()"<<endl;
-  sh->setSize(te->Lines(),te->Columns()); // not absolutely nessesary
+  sh->setSize(te->lines(),te->columns()); // not absolutely nessesary
   sh->useUtf8(em->utf8());
   //kdDebug(1211)<<"TESession ctor() connecting"<<endl;
   connect( sh,TQ_SIGNAL(block_in(const char*,int)),this,TQ_SLOT(onRcvBlock(const char*,int)) );
@@ -159,7 +159,7 @@ void TESession::changeWidget(TerminalDisplay* w)
   em->changeGUI(w);
   font_h = te->fontHeight();
   font_w = te->fontWidth();
-  sh->setSize(te->Lines(),te->Columns()); // not absolutely nessesary
+  sh->setSize(te->lines(),te->columns()); // not absolutely nessesary
 
   te->setDefaultBackColor(modifiedBackground);
 
@@ -276,7 +276,7 @@ void TESession::monitorTimerDone()
 void TESession::notifySessionState(int state)
 {
   if (state==NOTIFYBELL) {
-    te->Bell(em->isConnected(),i18n("Bell in session '%1'").arg(title));
+    te->bell(em->isConnected(),i18n("Bell in session '%1'").arg(title));
   } else if (state==NOTIFYACTIVITY) {
     if (monitorSilence) {
       monitorTimer->start(silence_seconds*1000,true);
@@ -791,7 +791,7 @@ void TESession::onRcvBlock( const char* buf, int len )
 
 void TESession::print( TQPainter &paint, bool friendly, bool exact )
 {
-    te->print(paint, friendly, exact);
+    te->printContent(paint, friendly, exact);
 }
 
 TQString TESession::schema()

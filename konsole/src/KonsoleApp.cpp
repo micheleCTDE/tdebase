@@ -358,7 +358,7 @@ KonsoleApp::KonsoleApp(const char* name, int histon, bool menubaron, bool tabbar
   }
   if (!scrollbaron) {
     n_scroll = TerminalDisplay::SCRNONE;
-    if (te) te->setScrollbarLocation(TerminalDisplay::SCRNONE);
+    if (te) te->setScrollBarPosition(TerminalDisplay::SCRNONE);
   }
 
 //  connect(tdeApp, TQ_SIGNAL(tdedisplayFontChanged()), this, TQ_SLOT(slotFontChanged()));
@@ -1644,10 +1644,10 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
      TQPtrList<TerminalDisplay> tes = activeTEs();
      for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next()) {
        _te->setWordCharacters(s_word_seps);
-       _te->setTerminalSizeHint( config->readBoolEntry("TerminalSizeHint",false) );
+       _te->setShowTerminalSizeHint( config->readBoolEntry("TerminalSizeHint",false) );
        _te->setFrameStyle( b_framevis?(TQFrame::WinPanel|TQFrame::Sunken):TQFrame::NoFrame );
-       _te->setBlinkingCursor(config->readBoolEntry("BlinkingCursor",false));
-       _te->setCtrlDrag(config->readBoolEntry("CtrlDrag",true));
+       _te->setBlinkingCursorEnabled(config->readBoolEntry("BlinkingCursor",false));
+       _te->setCtrlRequiredForDrag(config->readBoolEntry("CtrlDrag",true));
        _te->setCutToBeginningOfLine(config->readBoolEntry("CutToBeginningOfLine",false));
        _te->setLineSpacing( config->readUnsignedNumEntry( "LineSpacing", 0 ) );
        _te->setBidiEnabled(b_bidiEnabled);
@@ -1723,7 +1723,7 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
 
         te->setColorTable(sch->table()); //FIXME: set twice here to work around a bug
         te->setColorTable(sch->table());
-        te->setScrollbarLocation(n_scroll);
+        te->setScrollBarPosition(n_scroll);
         te->setBellMode(n_bell);
       }
 
@@ -1742,8 +1742,8 @@ void KonsoleApp::readProperties(TDEConfig* config, const TQString &schema, bool 
       // profile scrollbar entry differs from the konsolerc scrollbar entry.
       TQPtrList<TerminalDisplay> tes = activeTEs();
       for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next()) {
-        if (_te->getScrollbarLocation() != n_scroll)
-           _te->setScrollbarLocation(n_scroll);
+        if (_te->scrollBarPosition() != n_scroll)
+           _te->setScrollBarPosition(n_scroll);
       }
    }
 
@@ -1760,7 +1760,7 @@ void KonsoleApp::applySettingsToGUI()
    if (m_options)
    {
 //      setFont();
-      notifySize(te->Columns(), te->Lines());
+      notifySize(te->columns(), te->lines());
       selectTabbar->setCurrentItem(n_tabbar);
       showMenubar->setChecked(!menuBar()->isHidden());
       selectScrollbar->setCurrentItem(n_scroll);
@@ -1849,7 +1849,7 @@ void KonsoleApp::slotSelectScrollbar() {
 
    TQPtrList<TerminalDisplay> tes = activeTEs();
    for (TerminalDisplay *_te = tes.first(); _te; _te = tes.next())
-     _te->setScrollbarLocation(n_scroll);
+     _te->setScrollBarPosition(n_scroll);
    activateSession(); // maybe helps in bg
 }
 
@@ -2007,17 +2007,17 @@ void KonsoleApp::slotToggleMenubar() {
 void KonsoleApp::initTerminalDisplay(TerminalDisplay* new_te, TerminalDisplay* default_te)
 {
   new_te->setWordCharacters(default_te->wordCharacters());
-  new_te->setTerminalSizeHint(default_te->isTerminalSizeHint());
+  new_te->setShowTerminalSizeHint(default_te->showTerminalSizeHint());
   new_te->setTerminalSizeStartup(false);
   new_te->setFrameStyle(b_framevis?(TQFrame::WinPanel|TQFrame::Sunken):TQFrame::NoFrame);
-  new_te->setBlinkingCursor(default_te->blinkingCursor());
-  new_te->setCtrlDrag(default_te->ctrlDrag());
+  new_te->setBlinkingCursorEnabled(default_te->blinkingCursorEnabled());
+  new_te->setCtrlRequiredForDrag(default_te->ctrlRequiredForDrag());
   new_te->setCutToBeginningOfLine(default_te->cutToBeginningOfLine());
   new_te->setLineSpacing(default_te->lineSpacing());
   new_te->setBidiEnabled(b_bidiEnabled);
 
   new_te->setVTFont(default_te->font());
-  new_te->setScrollbarLocation(n_scroll);
+  new_te->setScrollBarPosition(n_scroll);
   new_te->setBellMode(default_te->bellMode());
 
   new_te->setMinimumSize(150,70);
@@ -2245,7 +2245,7 @@ void KonsoleApp::setImageSize(int columns, int lines)
 void KonsoleApp::changeColumns(int columns)
 {
   if (b_allowResize) {
-    setColLin(columns,te->Lines());
+    setColLin(columns,te->lines());
     te->update();
   }
 }
@@ -2261,7 +2261,7 @@ void KonsoleApp::slotSelectSize() {
     case 2: setColLin(80,25); break;
     case 3: setColLin(80,40); break;
     case 4: setColLin(80,52); break;
-    case 6: SizeDialog dlg(te->Columns(), te->Lines(), this);
+    case 6: SizeDialog dlg(te->columns(), te->lines(), this);
             if (dlg.exec())
               setColLin(dlg.columns(),dlg.lines());
             break;
@@ -2688,7 +2688,7 @@ void KonsoleApp::activateSession(TESession *s)
 
   if (rootxpms[te])
     rootxpms[te]->start();
-  notifySize(te->Columns(), te->Lines()); // set menu items
+  notifySize(te->columns(), te->lines()); // set menu items
   se->setConnect(true);
   updateTitle();
   if (!m_menuCreated)
@@ -2962,7 +2962,7 @@ TQString KonsoleApp::newSession(TDESimpleConfig *co, TQString program, const TQS
   else {
     readProperties(TDEGlobal::config(), "", true);
     te->setVTFont(font);
-    te->setScrollbarLocation(n_scroll);
+    te->setScrollBarPosition(n_scroll);
     te->setBellMode(n_bell);
   }
 
@@ -3829,7 +3829,7 @@ void KonsoleApp::attachSession(TESession* session)
            this, TQ_SLOT(configureRequest(TerminalDisplay*,int,int,int)) );
 
   te->resize(se_widget->size());
-  te->setSize(se_widget->Columns(), se_widget->Lines());
+  te->setSize(se_widget->columns(), se_widget->lines());
   initTerminalDisplay(te, se_widget);
   session->changeWidget(te);
   te->setFocus();
@@ -4385,13 +4385,13 @@ void KonsoleApp::slotFontChanged()
 
 void KonsoleApp::biggerFont(void) {
     if ( !se ) return;
-    te->biggerFont();
+    te->increaseFontSize();
     activateSession();
 }
 
 void KonsoleApp::smallerFont(void) {
     if ( !se ) return;
-    te->smallerFont();
+    te->decreaseFontSize();
     activateSession();
 }
 

@@ -227,10 +227,10 @@ private slots:
   void showTip();
 
   void slotSetSelectionEnd() { te->setSelectionEnd(); }
-  void slotCopyClipboard() { te->copyClipboard(); }
+  void slotCopyClipboard() { te->copyToClipboard(); }
   void slotSelectAll() { if (se) se->getEmulation()->selectAll(b_selectAllHistory); }
-  void slotPasteClipboard() { te->pasteClipboard(); }
-  void slotPasteSelection() { te->pasteSelection(); }
+  void slotPasteClipboard() { te->pasteFromClipboard(); }
+  void slotPasteSelection() { te->pasteFromX11Selection(); }
 
   void listSessions();
   void switchToSession();

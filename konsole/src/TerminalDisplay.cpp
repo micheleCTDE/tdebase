@@ -40,8 +40,8 @@
 */
 
 /* FIXME:
-   - 'image' may also be used uninitialized (it isn't in fact) in resizeEvent
-   - 'font_a' not used in mouse events
+   - 'm_image' may also be used uninitialized (it isn't in fact) in resizeEvent
+   - 'm_fontAscent' not used in mouse events
    - add destructor
 */
 
@@ -87,7 +87,7 @@
 #include <tqtimer.h>
 
 #ifndef loc
-#define loc(X,Y) ((Y)*columns+(X))
+#define loc(X,Y) ((Y)*m_columns+(X))
 #endif
 
 #define SCRWIDTH 16 // width of the scrollbar
@@ -153,7 +153,7 @@ bool draw_translucent_background_colors = false;	// FIXME move to a GUI configur
 // scroll increment used when dragging selection at top/bottom of window.
 
 // static
-bool TerminalDisplay::s_antialias = true;
+bool TerminalDisplay::s_antialiasText = true;
 bool TerminalDisplay::s_standalone = false;
 
 /* ------------------------------------------------------------------------- */
@@ -194,39 +194,39 @@ static const ColorEntry base_color_table[TABLE_COLORS] =
 
 void TerminalDisplay::setDefaultBackColor(const TQColor& color)
 {
-  defaultBgColor = color;
-  if (tqAlpha(blend_color) != 0xff && !backgroundPixmap())
+  m_defaultBgColor = color;
+  if (tqAlpha(m_blendColor) != 0xff && !backgroundPixmap())
     setBackgroundColor(getDefaultBackColor());
 }
 
 TQColor TerminalDisplay::getDefaultBackColor()
 {
-  if (defaultBgColor.isValid())
-    return defaultBgColor;
-  return color_table[DEFAULT_BACK_COLOR].m_color;
+  if (m_defaultBgColor.isValid())
+    return m_defaultBgColor;
+  return m_colorTable[DEFAULT_BACK_COLOR].m_color;
 }
 
-const ColorEntry* TerminalDisplay::getColorTable() const
+const ColorEntry* TerminalDisplay::colorTable() const
 {
-  return color_table;
+  return m_colorTable;
 }
 
 void TerminalDisplay::setColorTable(const ColorEntry table[])
 {
-  for (int i = 0; i < TABLE_COLORS; i++) color_table[i] = table[i];
+  for (int i = 0; i < TABLE_COLORS; i++) m_colorTable[i] = table[i];
   const TQPixmap* pm = backgroundPixmap();
   if (!pm)
   {
-    if (!argb_visual || (tqAlpha(blend_color) == 0xff))
+    if (!argb_visual || (tqAlpha(m_blendColor) == 0xff))
       setBackgroundColor(getDefaultBackColor());
     else
     {
-      float alpha = tqAlpha(blend_color) / 255.;
-      int pixel = tqAlpha(blend_color) << 24 |
-                  int(tqRed(blend_color) * alpha) << 16 |
-                  int(tqGreen(blend_color) * alpha) << 8  |
-                  int(tqBlue(blend_color) * alpha);
-      setBackgroundColor(TQColor(blend_color, pixel));
+      float alpha = tqAlpha(m_blendColor) / 255.;
+      int pixel = tqAlpha(m_blendColor) << 24 |
+                  int(tqRed(m_blendColor) * alpha) << 16 |
+                  int(tqGreen(m_blendColor) * alpha) << 8  |
+                  int(tqBlue(m_blendColor) * alpha);
+      setBackgroundColor(TQColor(m_blendColor, pixel));
     }
   }
   update();
@@ -237,36 +237,36 @@ void TerminalDisplay::setColorTable(const ColorEntry table[])
 void TerminalDisplay::fontChange(const TQFont &)
 {
   TQFontMetrics fm(font());
-  font_h = fm.height() + m_lineSpacing;
+  m_fontHeight = fm.height() + m_lineSpacing;
 
   // waba TerminalDisplay 1.123:
   // "Base character width on widest ASCII character. This prevents too wide
   //  characters in the presence of double wide (e.g. Japanese) characters."
   // Get the width from representative normal width characters
-  font_w = tqRound((double)fm.width(REPCHAR)/(double)strlen(REPCHAR));
+  m_fontWidth = tqRound((double)fm.width(REPCHAR)/(double)strlen(REPCHAR));
 
-  fixed_font = true;
+  m_fixedFont = true;
   int fw = fm.width(REPCHAR[0]);
   for(unsigned int i=1; i< strlen(REPCHAR); i++){
     if (fw != fm.width(REPCHAR[i])){
-      fixed_font = false;
+      m_fixedFont = false;
       break;
   }
   }
 
-  if (font_w>200) // don't trust unrealistic value, fallback to TQFontMetrics::maxWidth()
-    font_w=fm.maxWidth();
-  if (font_w<1)
-    font_w=1;
+  if (m_fontWidth>200) // don't trust unrealistic value, fallback to TQFontMetrics::maxWidth()
+    m_fontWidth=fm.maxWidth();
+  if (m_fontWidth<1)
+    m_fontWidth=1;
 
-  font_a = fm.ascent();
+  m_fontAscent = fm.ascent();
 //printf("font: %s\n", font().toString().latin1());
 //printf("fixed: %s\n", font().fixedPitch() ? "yes" : "no");
-//printf("fixed_font: %d\n", fixed_font);
-//printf("font_h: %d\n",font_h);
-//printf("font_w: %d\n",font_w);
+//printf("m_fixedFont: %d\n", m_fixedFont);
+//printf("m_fontHeight: %d\n",m_fontHeight);
+//printf("m_fontWidth: %d\n",m_fontWidth);
 //printf("fw: %d\n",fw);
-//printf("font_a: %d\n",font_a);
+//printf("m_fontAscent: %d\n",m_fontAscent);
 //printf("rawname: %s\n",font().rawName().ascii());
 
 /*
@@ -275,18 +275,18 @@ void TerminalDisplay::fontChange(const TQFont &)
 #endif
 */
 
-  emit changedFontMetricSignal( font_h, font_w );
+  emit changedFontMetricSignal( m_fontHeight, m_fontWidth );
   propagateSize();
   update();
 }
 
-void TerminalDisplay::biggerFont(void) {
+void TerminalDisplay::increaseFontSize(void) {
     TQFont f = getVTFont();
     f.setPointSize( f.pointSize() + 1 );
     setVTFont( f );
 }
 
-void TerminalDisplay::smallerFont(void) {
+void TerminalDisplay::decreaseFontSize(void) {
     TQFont f = getVTFont();
     if ( f.pointSize() < 6 ) return;      // A minimum size
     f.setPointSize( f.pointSize() - 1 );
@@ -302,7 +302,7 @@ void TerminalDisplay::setVTFont(const TQFont& f)
   TQFontMetrics metrics(f);
   if ( metrics.height() < height() && metrics.maxWidth() < width() )
   {
-    if (!s_antialias)
+    if (!s_antialiasText)
         font.setStyleStrategy( TQFont::NoAntialias );
     TQFrame::setFont(font);
     fontChange(font);
@@ -322,48 +322,48 @@ void TerminalDisplay::setFont(const TQFont &)
 
 TerminalDisplay::TerminalDisplay(TQWidget *parent, const char *name)
 :TQFrame(parent,name,TQt::WNoAutoErase)
-,font_h(1)
-,font_w(1)
-,font_a(1)
-,screen_num(0)
-,screen(nullptr)
-,lines(1)
-,columns(1)
-,contentHeight(1)
-,contentWidth(1)
-,image(nullptr)
-,resizing(false)
-,terminalSizeHint(false)
-,terminalSizeStartup(true)
-,bidiEnabled(false)
-,bracketed_paste_mode(false)
-,actSel(0)
-,word_selection_mode(false)
-,line_selection_mode(false)
-,preserve_line_breaks(true)
-,column_selection_mode(false)
-,scrollLoc(SCRNONE)
-,word_characters(":@-./_~")
+,m_fontHeight(1)
+,m_fontWidth(1)
+,m_fontAscent(1)
+,m_screenIndex(0)
+,m_screen(nullptr)
+,m_lines(1)
+,m_columns(1)
+,m_contentHeight(1)
+,m_contentWidth(1)
+,m_image(nullptr)
+,m_resizing(false)
+,m_showTerminalSizeHint(false)
+,m_terminalSizeStartup(true)
+,m_bidiEnabled(false)
+,m_bracketedPasteMode(false)
+,m_actSel(0)
+,m_wordSelectionMode(false)
+,m_lineSelectionMode(false)
+,m_preserveLineBreaks(true)
+,m_columnSelectionMode(false)
+,m_scrollBarPosition(SCRNONE)
+,m_wordCharacters(":@-./_~")
 ,m_bellMode(BELLSYSTEM)
-,blinking(false)
-,cursorBlinking(false)
-,hasBlinkingCursor(false)
-,ctrldrag(false)
-,cuttobeginningofline(false)
-,isBlinkEvent(false)
-,isPrinting(false)
-,printerFriendly(false)
-,printerBold(false)
-,isFixedSize(false)
+,m_textBlinking(false)
+,m_cursorBlinking(false)
+,m_allowBlinkingCursor(false)
+,m_ctrlRequiredForDrag(false)
+,m_cutToBeginningOfLine(false)
+,m_isBlinkEvent(false)
+,m_isPrinting(false)
+,m_printerFriendly(false)
+,m_printerBold(false)
+,m_isFixedSize(false)
 ,m_drop(nullptr)
-,possibleTripleClick(false)
-,mResizeWidget(nullptr)
-,mResizeLabel(nullptr)
-,mResizeTimer(nullptr)
+,m_possibleTripleClick(false)
+,m_resizeWidget(nullptr)
+,m_resizeLabel(nullptr)
+,m_resizeTimer(nullptr)
 ,m_lineSpacing(0)
-,colorsSwapped(false)
-,rimX(1)
-,rimY(1)
+,m_colorsSwapped(false)
+,m_rimX(1)
+,m_rimY(1)
 ,m_imPreeditText(TQString::null)
 ,m_imPreeditLength(0)
 ,m_imStart(0)
@@ -375,27 +375,27 @@ TerminalDisplay::TerminalDisplay(TQWidget *parent, const char *name)
 ,m_cursorCol(0)
 ,m_isIMEdit(false)
 ,m_isIMSel(false)
-,blend_color(tqRgba(0,0,0,0xff))
+,m_blendColor(tqRgba(0,0,0,0xff))
 {
   // The offsets are not yet calculated.
   // Do not calculate these too often to be more smoothly when resizing
   // konsole in opaque mode.
-  bY = bX = 1;
+  m_contentTop = m_contentLeft = 1;
 
-  cb = TQApplication::clipboard();
-  TQObject::connect( (TQObject*)cb, TQ_SIGNAL(selectionChanged()),
+  m_clipboard = TQApplication::clipboard();
+  TQObject::connect( (TQObject*)m_clipboard, TQ_SIGNAL(selectionChanged()),
                     this, TQ_SLOT(onClearSelection()) );
 
-  scrollbar = new TQScrollBar(this);
-  scrollbar->setCursor( TQt::arrowCursor );
-  connect(scrollbar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollChanged(int)));
+  m_scrollBar = new TQScrollBar(this);
+  m_scrollBar->setCursor( TQt::arrowCursor );
+  connect(m_scrollBar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollBarValueChanged(int)));
 
-  blinkT   = new TQTimer(this);
-  connect(blinkT, TQ_SIGNAL(timeout()), this, TQ_SLOT(blinkEvent()));
-  blinkCursorT   = new TQTimer(this);
-  connect(blinkCursorT, TQ_SIGNAL(timeout()), this, TQ_SLOT(blinkCursorEvent()));
+  m_blinkTextTimer   = new TQTimer(this);
+  connect(m_blinkTextTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(blinkTextEvent()));
+  m_blinkCursorTimer   = new TQTimer(this);
+  connect(m_blinkCursorTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(blinkCursorEvent()));
 
-  setMouseMarks(true);
+  setUsesMouseTracking(true);
   setColorTable(base_color_table); // init color table
 
   tqApp->installEventFilter( this ); //FIXME: see below
@@ -403,7 +403,7 @@ TerminalDisplay::TerminalDisplay(TQWidget *parent, const char *name)
 
   // Init DnD ////////////////////////////////////////////////////////////////
   setAcceptDrops(true); // attempt
-  dragInfo.state = diNone;
+  m_dragInfo.state = diNone;
 
   setFocusPolicy( TQWidget::WheelFocus );
 
@@ -422,7 +422,7 @@ TerminalDisplay::TerminalDisplay(TQWidget *parent, const char *name)
 TerminalDisplay::~TerminalDisplay()
 {
   tqApp->removeEventFilter( this );
-  if (image) free(image);
+  if (m_image) free(m_image);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -547,7 +547,7 @@ static void drawLineChar(TQPainter& paint, int x, int y, int w, int h, uchar cod
 
 }
 
-void TerminalDisplay::drawTextFixed(TQPainter &paint, int x, int y,
+void TerminalDisplay::drawCharacters(TQPainter &paint, int x, int y,
                              TQString& str, const Character *attr)
 {
   TQString drawstr;
@@ -557,14 +557,14 @@ void TerminalDisplay::drawTextFixed(TQPainter &paint, int x, int y,
   {
     drawstr = str.at(i);
     // Add double of the width if next c is 0;
-    if ((attr+nc+1)->m_character) // This may access image[image_size] See makeImage()
+    if ((attr+nc+1)->m_character) // This may access m_image[m_imageSize] See makeImage()
     {
-      w = font_w;
+      w = m_fontWidth;
       nc++;
     }
     else
     {
-      w = font_w*2;
+      w = m_fontWidth*2;
       nc+=2;
     }
 
@@ -574,13 +574,13 @@ void TerminalDisplay::drawTextFixed(TQPainter &paint, int x, int y,
         uchar code = drawstr[0].cell();
         if (LineChars[code])
         {
-            drawLineChar(paint, x, y, w, font_h, code);
+            drawLineChar(paint, x, y, w, m_fontHeight, code);
             x += w;
             continue;
         }
     }
 
-    paint.drawText(x,y, w, font_h, TQt::AlignHCenter | TQt::DontClip, drawstr, -1);
+    paint.drawText(x,y, w, m_fontHeight, TQt::AlignHCenter | TQt::DontClip, drawstr, -1);
     x += w;
   }
 }
@@ -590,35 +590,35 @@ void TerminalDisplay::drawTextFixed(TQPainter &paint, int x, int y,
     attributed string draw primitive
 */
 
-void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
+void TerminalDisplay::drawTextFragment(TQPainter &paint, TQRect rect,
                            TQString& str, const Character *attr, bool pm, bool clear)
 {
-  int a = font_a + m_lineSpacing / 2;
-  TQColor fColor = printerFriendly ? TQt::black : attr->m_fgColor.color(color_table);
-  TQColor bColor = attr->m_bgColor.color(color_table);
+  int a = m_fontAscent + m_lineSpacing / 2;
+  TQColor fColor = m_printerFriendly ? TQt::black : attr->m_fgColor.color(m_colorTable);
+  TQColor bColor = attr->m_bgColor.color(m_colorTable);
   TQString drawstr;
 
-  if ((attr->m_rendition & RE_CURSOR) && !isPrinting)
-    cursorRect = rect;
+  if ((attr->m_rendition & RE_CURSOR) && !m_isPrinting)
+    m_cursorRect = rect;
 
   // Paint background
-  if (!printerFriendly)
+  if (!m_printerFriendly)
   {
-    if (attr->isTransparent(color_table))
+    if (attr->isTransparent(m_colorTable))
     {
       if (pm)
         paint.setBackgroundMode( TQt::TransparentMode );
-      if (clear || (blinking && (attr->m_rendition & RE_BLINK))) {
+      if (clear || (m_textBlinking && (attr->m_rendition & RE_BLINK))) {
         erase(rect);
       }
     }
     else
     {
-      if (pm || clear || (blinking && (attr->m_rendition & RE_BLINK)) ||
-          (attr->m_bgColor == CharacterColor(COLOR_SPACE_DEFAULT, colorsSwapped ? DEFAULT_FORE_COLOR : DEFAULT_BACK_COLOR)) )
+      if (pm || clear || (m_textBlinking && (attr->m_rendition & RE_BLINK)) ||
+          (attr->m_bgColor == CharacterColor(COLOR_SPACE_DEFAULT, m_colorsSwapped ? DEFAULT_FORE_COLOR : DEFAULT_BACK_COLOR)) )
       {
         // draw background colors with 75% opacity
-        if ( draw_translucent_background_colors && argb_visual && tqAlpha(blend_color) < 0xff )
+        if ( draw_translucent_background_colors && argb_visual && tqAlpha(m_blendColor) < 0xff )
         {
           TQRgb col = bColor.rgb();
 
@@ -626,10 +626,10 @@ void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
           TQ_UINT8 dalpha = 255 - salpha;
 
           int a, r, g, b;
-          a = TQMIN( (tqAlpha (col) * salpha) / 255 + (tqAlpha (blend_color) * dalpha) / 255, 255 );
-          r = TQMIN( (tqRed   (col) * salpha) / 255 + (tqRed   (blend_color) * dalpha) / 255, 255 );
-          g = TQMIN( (tqGreen (col) * salpha) / 255 + (tqGreen (blend_color) * dalpha) / 255, 255 );
-          b = TQMIN( (tqBlue  (col) * salpha) / 255 + (tqBlue  (blend_color) * dalpha) / 255, 255 );
+          a = TQMIN( (tqAlpha (col) * salpha) / 255 + (tqAlpha (m_blendColor) * dalpha) / 255, 255 );
+          r = TQMIN( (tqRed   (col) * salpha) / 255 + (tqRed   (m_blendColor) * dalpha) / 255, 255 );
+          g = TQMIN( (tqGreen (col) * salpha) / 255 + (tqGreen (m_blendColor) * dalpha) / 255, 255 );
+          b = TQMIN( (tqBlue  (col) * salpha) / 255 + (tqBlue  (m_blendColor) * dalpha) / 255, 255 );
 
           col = a << 24 | r << 16 | g << 8 | b;
           int pixel = a << 24 | (r * a / 255) << 16 | (g * a / 255) << 8 | (b * a / 255);
@@ -645,23 +645,23 @@ void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
     if ( m_isIMEdit && !tmpStr.isEmpty() ) { // imput method edit area background color
       TQRect tmpRect = rect;
       if ( str != m_imPreeditText ) {  // ugly hack
-        tmpRect.setLeft( tmpRect.left() + font_w );
-        tmpRect.setWidth( tmpRect.width() + font_w );
+        tmpRect.setLeft( tmpRect.left() + m_fontWidth );
+        tmpRect.setWidth( tmpRect.width() + m_fontWidth );
       }
 
       paint.fillRect( tmpRect, TQt::darkCyan );  // currently use hard code color
     }
 
     if ( m_isIMSel && !tmpStr.isEmpty() ) { // imput method selection background color
-      int x = rect.left() + ( font_w * (m_imSelStart - m_imStart) );
+      int x = rect.left() + ( m_fontWidth * (m_imSelStart - m_imStart) );
       int y = rect.top();
-      int w = font_w * (m_imSelEnd - m_imSelStart);
-      int h = font_h;
+      int w = m_fontWidth * (m_imSelEnd - m_imSelStart);
+      int h = m_fontHeight;
 
       TQRect tmpRect = TQRect( x, y, w, h );
       if ( str != m_imPreeditText ) {  // ugly hack
-        tmpRect.setLeft( tmpRect.left() + font_w );
-        tmpRect.setWidth( tmpRect.width() + font_w );
+        tmpRect.setLeft( tmpRect.left() + m_fontWidth );
+        tmpRect.setWidth( tmpRect.width() + m_fontWidth );
       }
 
       paint.fillRect( tmpRect, TQt::darkGray );   // currently use hard code color
@@ -669,13 +669,13 @@ void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
   }
 
   // Paint cursor
-  if ((attr->m_rendition & RE_CURSOR) && !isPrinting) {
+  if ((attr->m_rendition & RE_CURSOR) && !m_isPrinting) {
     paint.setBackgroundMode( TQt::TransparentMode );
-    int h = font_h - m_lineSpacing;
+    int h = m_fontHeight - m_lineSpacing;
     TQRect r(rect.x(),rect.y()+m_lineSpacing/2,rect.width(),h);
     if (hasFocus())
     {
-       if (!cursorBlinking)
+       if (!m_cursorBlinking)
        {
           paint.fillRect(r, fColor);
           fColor = bColor;
@@ -688,17 +688,17 @@ void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
     }
   }
 
-  if (!(blinking && (attr->m_rendition & RE_BLINK)))
+  if (!(m_textBlinking && (attr->m_rendition & RE_BLINK)))
   {
     // ### Disabled for now, since it causes problems with characters
     // that use the full width and/or height of the character cells.
-    //bool shadow = ( !isPrinting && tqAlpha(blend_color) < 0xff
+    //bool shadow = ( !m_isPrinting && tqAlpha(m_blendColor) < 0xff
     //		    && tqGray( fColor.rgb() ) > 64 );
     bool shadow = false;
     paint.setPen(fColor);
     int x = rect.x();
     
-    if (attr->isBold(color_table) && printerBold)
+    if (attr->isBold(m_colorTable) && m_printerBold)
     {
       // When printing we use a bold font for bold
       paint.save();
@@ -707,18 +707,18 @@ void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
       paint.setFont(f);
     }
 
-    if(!fixed_font)
+    if(!m_fixedFont)
     {
       // The meaning of y differs between different versions of TQPainter::drawText!!
       int y = rect.y(); // top of rect
 
       if ( shadow ) {
         paint.setPen( TQt::black );
-        drawTextFixed(paint, x+1, y+1, str, attr);
+        drawCharacters(paint, x+1, y+1, str, attr);
         paint.setPen(fColor);
       }
 
-      drawTextFixed(paint, x, y, str, attr);
+      drawCharacters(paint, x, y, str, attr);
     }
     else
     {
@@ -727,36 +727,36 @@ void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
 
       if ( shadow ) {
         paint.setPen( TQt::black );
-        paint.drawText(x+1,y+1, str, -1, bidiEnabled ? TQPainter::Auto : TQPainter::LTR );
+        paint.drawText(x+1,y+1, str, -1, m_bidiEnabled ? TQPainter::Auto : TQPainter::LTR );
         paint.setPen(fColor);
       }
 
-      paint.drawText(x,y, str, -1, bidiEnabled ? TQPainter::Auto : TQPainter::LTR );
+      paint.drawText(x,y, str, -1, m_bidiEnabled ? TQPainter::Auto : TQPainter::LTR );
     }
 
-    if (attr->isBold(color_table) && isPrinting)
+    if (attr->isBold(m_colorTable) && m_isPrinting)
     {
       // When printing we use a bold font for bold
       paint.restore();
     }
 
-    if ( attr->isBold(color_table) && !printerBold)
+    if ( attr->isBold(m_colorTable) && !m_printerBold)
     {
       paint.setClipRect(rect);
       // On screen we use overstrike for bold
       paint.setBackgroundMode( TQt::TransparentMode );
       int x = rect.x()+1;
-      if(!fixed_font)
+      if(!m_fixedFont)
       {
         // The meaning of y differs between different versions of TQPainter::drawText!!
         int y = rect.y(); // top of rect
-        drawTextFixed(paint, x, y, str, attr);
+        drawCharacters(paint, x, y, str, attr);
       }
       else
       {
         // The meaning of y differs between different versions of TQPainter::drawText!!
         int y = rect.y()+a; // baseline
-        if (bidiEnabled)
+        if (m_bidiEnabled)
           paint.drawText(x,y, str, -1);
         else
           paint.drawText(x,y, str, -1, TQPainter::LTR);
@@ -766,13 +766,13 @@ void TerminalDisplay::drawAttrStr(TQPainter &paint, TQRect rect,
     if (attr->m_rendition & RE_UNDERLINE)
     {
       TQColor ulColor;
-      if (printerFriendly)
+      if (m_printerFriendly)
       {
         ulColor = TQt::black;
       }
       else if (attr->m_ulColor.isValid())
       {
-        ulColor = attr->m_ulColor.color(color_table);
+        ulColor = attr->m_ulColor.color(m_colorTable);
       }
       else
       {
@@ -795,12 +795,12 @@ void TerminalDisplay::setCursorPos(const int curx, const int cury)
     int    tLy = tL.y();
 
     int xpos, ypos;
-    ypos = bY + tLy + font_h*(cury-1) + font_a;
-    xpos = bX + tLx + font_w*curx;
+    ypos = m_contentTop + tLy + m_fontHeight*(cury-1) + m_fontAscent;
+    xpos = m_contentLeft + tLx + m_fontWidth*curx;
     /* The hasFocus() check is to avoid crashes in QXIMInputContext on some systems.
     See http://lists.kde.org/?l=kde-core-devel&m=115770546313922&w=2 . */
     if (hasFocus())
-      setMicroFocusHint(xpos, ypos, 0, font_h);
+      setMicroFocusHint(xpos, ypos, 0, m_fontHeight);
     // fprintf(stderr, "x/y = %d/%d\txpos/ypos = %d/%d\n", curx, cury, xpos, ypos);
     m_cursorLine = cury;
     m_cursorCol = curx;
@@ -814,7 +814,7 @@ void TerminalDisplay::setCursorPos(const int curx, const int cury)
 
 void TerminalDisplay::setImage(const Character* const newimg, int lines, int columns)
 {
-  if (!image)
+  if (!m_image)
      updateImageSize(); // Create image
 
   int y,x,len;
@@ -826,22 +826,22 @@ void TerminalDisplay::setImage(const Character* const newimg, int lines, int col
   TQPoint tL  = contentsRect().topLeft();
   int    tLx = tL.x();
   int    tLy = tL.y();
-  hasBlinker = false;
+  m_hasTextBlinker = false;
 
   CharacterColor cf;       // undefined
   CharacterColor cb;       // undefined
   CharacterColor cu;       // undefined
   int   cr  = -1; // undefined
 
-  int lins = TQMIN(this->lines,  TQMAX(0,lines  ));
-  int cols = TQMIN(this->columns,TQMAX(0,columns));
+  int lins = TQMIN(this->m_lines,  TQMAX(0,lines  ));
+  int cols = TQMIN(this->m_columns,TQMAX(0,columns));
   TQChar *disstrU = new TQChar[cols];
   char *dirtyMask = (char *) malloc(cols+2);
 
 //{ static int cnt = 0; printf("setImage %d\n",cnt++); }
   for (y = 0; y < lins; y++)
   {
-    const Character*       lcl = &image[y*this->columns];
+    const Character*       lcl = &m_image[y*this->m_columns];
     const Character* const ext = &newimg[y*columns];
 
     // The dirty mask indicates which characters need repainting. We also
@@ -865,10 +865,10 @@ void TerminalDisplay::setImage(const Character* const newimg, int lines, int col
     }
     dirtyMask++; // Position correctly
 
-    if (!resizing) // not while resizing, we're expecting a paintEvent
+    if (!m_resizing) // not while resizing, we're expecting a paintEvent
     for (x = 0; x < cols; x++)
     {
-      hasBlinker |= (ext[x].m_rendition & RE_BLINK);
+      m_hasTextBlinker |= (ext[x].m_rendition & RE_BLINK);
       // Start drawing if this character or the next one differs.
       // We also take the next one into account to handle the situation
       // where characters exceed their cell width.
@@ -919,77 +919,77 @@ void TerminalDisplay::setImage(const Character* const newimg, int lines, int col
             m_isIMSel = true;
 	}
 
-        bool save_fixed_font = fixed_font;
+        bool save_fixed_font = m_fixedFont;
         if (lineDraw)
-           fixed_font = false;
+           m_fixedFont = false;
         if (doubleWidth)
-           fixed_font = false;
-        drawAttrStr(paint,
-                    TQRect(bX+tLx+font_w*x,bY+tLy+font_h*y,font_w*len,font_h),
+           m_fixedFont = false;
+        drawTextFragment(paint,
+                    TQRect(m_contentLeft+tLx+m_fontWidth*x,m_contentTop+tLy+m_fontHeight*y,m_fontWidth*len,m_fontHeight),
                     unistr, &ext[x], pm, true);
-        fixed_font = save_fixed_font;
+        m_fixedFont = save_fixed_font;
         x += len - 1;
       }
     }
 
     dirtyMask--; // Set back
 
-    // finally, make `image' become `newimg'.
+    // finally, make `m_image' become `newimg'.
     memcpy((void*)lcl,(const void*)ext,cols*sizeof(Character));
   }
   drawFrame( &paint );
   paint.end();
   setUpdatesEnabled(true);
-  if ( hasBlinker && !blinkT->isActive()) blinkT->start(1000); // 1000 ms
-  if (!hasBlinker && blinkT->isActive()) { blinkT->stop(); blinking = false; }
+  if ( m_hasTextBlinker && !m_blinkTextTimer->isActive()) m_blinkTextTimer->start(1000); // 1000 ms
+  if (!m_hasTextBlinker && m_blinkTextTimer->isActive()) { m_blinkTextTimer->stop(); m_textBlinking = false; }
   free(dirtyMask);
   delete [] disstrU;
 
-  if (resizing && terminalSizeHint)
+  if (m_resizing && m_showTerminalSizeHint)
   {
-     if (terminalSizeStartup) {
-       terminalSizeStartup=false;
+     if (m_terminalSizeStartup) {
+       m_terminalSizeStartup=false;
        return;
      }
-     if (!mResizeWidget)
+     if (!m_resizeWidget)
      {
-        mResizeWidget = new TQFrame(this);
+        m_resizeWidget = new TQFrame(this);
         TQFont f = TDEGlobalSettings::generalFont();
         int fs = f.pointSize();
         if (fs == -1)
            fs = TQFontInfo(f).pointSize();
         f.setPointSize((fs*3)/2);
         f.setBold(true);
-        mResizeWidget->setFont(f);
-        mResizeWidget->setFrameShape((TQFrame::Shape) (TQFrame::Box|TQFrame::Raised));
-        mResizeWidget->setMidLineWidth(4);
-        TQBoxLayout *l = new TQVBoxLayout( mResizeWidget, 10);
-        mResizeLabel = new TQLabel(i18n("Size: XXX x XXX"), mResizeWidget);
-        l->addWidget(mResizeLabel, 1, AlignCenter);
-        mResizeWidget->setMinimumWidth(mResizeLabel->fontMetrics().width(i18n("Size: XXX x XXX"))+20);
-        mResizeWidget->setMinimumHeight(mResizeLabel->sizeHint().height()+20);
-        mResizeTimer = new TQTimer(this);
-        connect(mResizeTimer, TQ_SIGNAL(timeout()), mResizeWidget, TQ_SLOT(hide()));
+        m_resizeWidget->setFont(f);
+        m_resizeWidget->setFrameShape((TQFrame::Shape) (TQFrame::Box|TQFrame::Raised));
+        m_resizeWidget->setMidLineWidth(4);
+        TQBoxLayout *l = new TQVBoxLayout( m_resizeWidget, 10);
+        m_resizeLabel = new TQLabel(i18n("Size: XXX x XXX"), m_resizeWidget);
+        l->addWidget(m_resizeLabel, 1, AlignCenter);
+        m_resizeWidget->setMinimumWidth(m_resizeLabel->fontMetrics().width(i18n("Size: XXX x XXX"))+20);
+        m_resizeWidget->setMinimumHeight(m_resizeLabel->sizeHint().height()+20);
+        m_resizeTimer = new TQTimer(this);
+        connect(m_resizeTimer, TQ_SIGNAL(timeout()), m_resizeWidget, TQ_SLOT(hide()));
      }
      TQString sizeStr = i18n("Size: %1 x %2").arg(columns).arg(lines);
-     mResizeLabel->setText(sizeStr);
-     mResizeWidget->move((width()-mResizeWidget->width())/2,
-                         (height()-mResizeWidget->height())/2+20);
-     mResizeWidget->show();
-     mResizeTimer->start(1000, true);
+     m_resizeLabel->setText(sizeStr);
+     m_resizeWidget->move((width()-m_resizeWidget->width())/2,
+                         (height()-m_resizeWidget->height())/2+20);
+     m_resizeWidget->show();
+     m_resizeTimer->start(1000, true);
   }
 }
 
-void TerminalDisplay::setBlinkingCursor(bool blink)
+void TerminalDisplay::setBlinkingCursorEnabled(bool blink)
 {
-  hasBlinkingCursor=blink;
-  if (blink && !blinkCursorT->isActive()) blinkCursorT->start(1000);
-  if (!blink && blinkCursorT->isActive()) {
-    blinkCursorT->stop();
-    if (cursorBlinking)
+  m_allowBlinkingCursor=blink;
+  if (blink && !m_blinkCursorTimer->isActive()) m_blinkCursorTimer->start(1000);
+  if (!blink && m_blinkCursorTimer->isActive()) {
+    m_blinkCursorTimer->stop();
+    if (m_cursorBlinking)
       blinkCursorEvent();
     else
-      cursorBlinking = false;
+      m_cursorBlinking = false;
   }
 }
 
@@ -1018,25 +1018,25 @@ void TerminalDisplay::paintEvent( TQPaintEvent* pe )
 
   TQRect rect = pe->rect().intersect(contentsRect());
 
-  paintContents(paint, rect, pm);
+  drawTerminalContents(paint, rect, pm);
 
   drawFrame( &paint );
 
   // Since we're using TQt::WNoAutoErase, we have to make sure that
   // every single pixel is painted by the paint event.
   // To do this, we must figure out which pixels are left in the
-  // area between the terminal image and the frame border.
+  // area between the terminal m_image and the frame border.
 
   // Calculate the contents rect excluding scroll bar.
   TQRect innerRect = contentsRect();
-  if( scrollLoc != SCRNONE )
-    innerRect.setWidth( innerRect.width() - scrollbar->width() );
+  if( m_scrollBarPosition != SCRNONE )
+    innerRect.setWidth( innerRect.width() - m_scrollBar->width() );
 
   innerRect.setWidth( innerRect.width() + 3 );
   innerRect.setHeight( innerRect.height() );
 
   // Calculate the emulation rect (area needed for actual terminal contents)
-  TQRect emurect( contentsRect().topLeft(), TQSize( columns * font_w + 2 * rimX, lines * font_h + 2 * rimY ));
+  TQRect emurect( contentsRect().topLeft(), TQSize( m_columns * m_fontWidth + 2 * m_rimX, m_lines * m_fontHeight + 2 * m_rimY ));
 
   // Now erase() the remaining pixels on all sides of the emulation
 
@@ -1067,17 +1067,17 @@ void TerminalDisplay::paintEvent( TQPaintEvent* pe )
   setUpdatesEnabled(true);
 }
 
-void TerminalDisplay::print(TQPainter &paint, bool friendly, bool exact)
+void TerminalDisplay::printContent(TQPainter &paint, bool friendly, bool exact)
 {
-   bool save_fixed_font = fixed_font;
-   bool save_blinking = blinking;
-   fixed_font = false;
-   blinking = false;
+   bool save_fixed_font = m_fixedFont;
+   bool save_blinking = m_textBlinking;
+   m_fixedFont = false;
+   m_textBlinking = false;
    paint.setFont(font());
 
-   isPrinting = true;
-   printerFriendly = friendly;
-   printerBold = !exact;
+   m_isPrinting = true;
+   m_printerFriendly = friendly;
+   m_printerBold = !exact;
 
    if (exact)
    {
@@ -1086,38 +1086,38 @@ void TerminalDisplay::print(TQPainter &paint, bool friendly, bool exact)
 
      TQPainter pm_paint;
      pm_paint.begin(&pm, this);
-     paintContents(pm_paint, contentsRect(), true);
+     drawTerminalContents(pm_paint, contentsRect(), true);
      pm_paint.end();
      paint.drawPixmap(0, 0, pm);
    }
    else
    {
-     paintContents(paint, contentsRect(), true);
+     drawTerminalContents(paint, contentsRect(), true);
    }
 
-   printerFriendly = false;
-   isPrinting = false;
-   printerBold = false;
+   m_printerFriendly = false;
+   m_isPrinting = false;
+   m_printerBold = false;
 
-   fixed_font = save_fixed_font;
-   blinking = save_blinking;
+   m_fixedFont = save_fixed_font;
+   m_textBlinking = save_blinking;
 }
 
-void TerminalDisplay::paintContents(TQPainter &paint, const TQRect &rect, bool pm)
+void TerminalDisplay::drawTerminalContents(TQPainter &paint, const TQRect &rect, bool pm)
 {
   TQPoint tL  = contentsRect().topLeft();
   int    tLx = tL.x();
   int    tLy = tL.y();
 
-  int lux = TQMIN(columns-1, TQMAX(0,(rect.left()   - tLx - bX ) / font_w));
-  int luy = TQMIN(lines-1,   TQMAX(0,(rect.top()    - tLy - bY  ) / font_h));
-  int rlx = TQMIN(columns-1, TQMAX(0,(rect.right()  - tLx - bX ) / font_w));
-  int rly = TQMIN(lines-1,   TQMAX(0,(rect.bottom() - tLy - bY  ) / font_h));
+  int lux = TQMIN(m_columns-1, TQMAX(0,(rect.left()   - tLx - m_contentLeft ) / m_fontWidth));
+  int luy = TQMIN(m_lines-1,   TQMAX(0,(rect.top()    - tLy - m_contentTop  ) / m_fontHeight));
+  int rlx = TQMIN(m_columns-1, TQMAX(0,(rect.right()  - tLx - m_contentLeft ) / m_fontWidth));
+  int rly = TQMIN(m_lines-1,   TQMAX(0,(rect.bottom() - tLy - m_contentTop  ) / m_fontHeight));
 
-  TQChar *disstrU = new TQChar[columns];
+  TQChar *disstrU = new TQChar[m_columns];
   for (int y = luy; y <= rly; y++)
   {
-    TQ_UINT16 c = image[loc(lux,y)].m_character;
+    TQ_UINT16 c = m_image[loc(lux,y)].m_character;
     int x = lux;
     if(!c && x)
       x--; // Search for start of multi-col char
@@ -1125,44 +1125,44 @@ void TerminalDisplay::paintContents(TQPainter &paint, const TQRect &rect, bool p
     {
       int len = 1;
       int p = 0;
-      c = image[loc(x,y)].m_character;
+      c = m_image[loc(x,y)].m_character;
       if (c)
          disstrU[p++] = c; //fontMap(c);
       bool lineDraw = isLineChar(c);
-      bool doubleWidth = (image[loc(x,y)+1].m_character == 0);
-      CharacterColor cf = image[loc(x,y)].m_fgColor;
-      CharacterColor cb = image[loc(x,y)].m_bgColor;
-      CharacterColor cu = image[loc(x,y)].m_ulColor;
-      int   cr = image[loc(x,y)].m_rendition;
+      bool doubleWidth = (m_image[loc(x,y)+1].m_character == 0);
+      CharacterColor cf = m_image[loc(x,y)].m_fgColor;
+      CharacterColor cb = m_image[loc(x,y)].m_bgColor;
+      CharacterColor cu = m_image[loc(x,y)].m_ulColor;
+      int   cr = m_image[loc(x,y)].m_rendition;
       while (x+len <= rlx &&
-             image[loc(x+len,y)].m_fgColor == cf &&
-             image[loc(x+len,y)].m_bgColor == cb &&
-             image[loc(x+len,y)].m_ulColor == cu &&
-             image[loc(x+len,y)].m_rendition == cr &&
-             (image[loc(x+len,y)+1].m_character == 0) == doubleWidth &&
-             isLineChar( c = image[loc(x+len,y)].m_character) == lineDraw) // Assignment!
+             m_image[loc(x+len,y)].m_fgColor == cf &&
+             m_image[loc(x+len,y)].m_bgColor == cb &&
+             m_image[loc(x+len,y)].m_ulColor == cu &&
+             m_image[loc(x+len,y)].m_rendition == cr &&
+             (m_image[loc(x+len,y)+1].m_character == 0) == doubleWidth &&
+             isLineChar( c = m_image[loc(x+len,y)].m_character) == lineDraw) // Assignment!
       {
         if (c)
           disstrU[p++] = c; //fontMap(c);
-        if (doubleWidth) // assert((image[loc(x+len,y)+1].m_character == 0)), see above if condition
+        if (doubleWidth) // assert((m_image[loc(x+len,y)+1].m_character == 0)), see above if condition
           len++; // Skip trailing part of multi-column char
         len++;
       }
-      if ((x+len < columns) && (!image[loc(x+len,y)].m_character))
+      if ((x+len < m_columns) && (!m_image[loc(x+len,y)].m_character))
         len++; // Adjust for trailing part of multi-column char
 
-      if (!isBlinkEvent || (cr & RE_BLINK))
+      if (!m_isBlinkEvent || (cr & RE_BLINK))
       {
-         bool save_fixed_font = fixed_font;
+         bool save_fixed_font = m_fixedFont;
          if (lineDraw)
-            fixed_font = false;
+            m_fixedFont = false;
          if (doubleWidth)
-            fixed_font = false;
+            m_fixedFont = false;
          TQString unistr(disstrU,p);
-         drawAttrStr(paint,
-                TQRect(bX+tLx+font_w*x,bY+tLy+font_h*y,font_w*len,font_h),
-                unistr, &image[loc(x,y)], pm, !(isBlinkEvent || isPrinting));
-         fixed_font = save_fixed_font;
+         drawTextFragment(paint,
+                TQRect(m_contentLeft+tLx+m_fontWidth*x,m_contentTop+tLy+m_fontHeight*y,m_fontWidth*len,m_fontHeight),
+                unistr, &m_image[loc(x,y)], pm, !(m_isBlinkEvent || m_isPrinting));
+         m_fixedFont = save_fixed_font;
       }
       x += len - 1;
     }
@@ -1170,18 +1170,18 @@ void TerminalDisplay::paintContents(TQPainter &paint, const TQRect &rect, bool p
   delete [] disstrU;
 }
 
-void TerminalDisplay::blinkEvent()
+void TerminalDisplay::blinkTextEvent()
 {
-  blinking = !blinking;
-  isBlinkEvent = true;
+  m_textBlinking = !m_textBlinking;
+  m_isBlinkEvent = true;
   repaint(false);
-  isBlinkEvent = false;
+  m_isBlinkEvent = false;
 }
 
 void TerminalDisplay::blinkCursorEvent()
 {
-  cursorBlinking = !cursorBlinking;
-  repaint(cursorRect, true);
+  m_cursorBlinking = !m_cursorBlinking;
+  repaint(m_cursorRect, true);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -1197,31 +1197,31 @@ void TerminalDisplay::resizeEvent(TQResizeEvent*)
 
 void TerminalDisplay::propagateSize()
 {
-  if (isFixedSize)
+  if (m_isFixedSize)
   {
-     setSize(columns, lines);
+     setSize(m_columns, m_lines);
      TQFrame::setFixedSize(sizeHint());
      parentWidget()->adjustSize();
      parentWidget()->setFixedSize(parentWidget()->sizeHint());
      return;
   }
-  if (image)
+  if (m_image)
      updateImageSize();
 }
 
 void TerminalDisplay::updateImageSize()
 {
-  Character* oldimg = image;
-  int oldlin = lines;
-  int oldcol = columns;
+  Character* oldimg = m_image;
+  int oldlin = m_lines;
+  int oldcol = m_columns;
   makeImage();
   // we copy the old image to reduce flicker
-  int lins = TQMIN(oldlin,lines);
-  int cols = TQMIN(oldcol,columns);
+  int lins = TQMIN(oldlin,m_lines);
+  int cols = TQMIN(oldcol,m_columns);
   if (oldimg)
   {
     for (int lin = 0; lin < lins; lin++)
-      memcpy((void*)&image[columns*lin],
+      memcpy((void*)&m_image[m_columns*lin],
              (void*)&oldimg[oldcol*lin],cols*sizeof(Character));
     free(oldimg); //FIXME: try new,delete
   }
@@ -1229,9 +1229,9 @@ void TerminalDisplay::updateImageSize()
   //NOTE: control flows from the back through the chest right into the eye.
   //      `emu' will call back via `setImage'.
 
-  resizing = (oldlin!=lines) || (oldcol!=columns);
-  emit changedContentSizeSignal(contentHeight, contentWidth); // expose resizeEvent
-  resizing = false;
+  m_resizing = (oldlin!=m_lines) || (oldcol!=m_columns);
+  emit changedContentSizeSignal(m_contentHeight, m_contentWidth); // expose resizeEvent
+  m_resizing = false;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -1240,31 +1240,31 @@ void TerminalDisplay::updateImageSize()
 /*                                                                           */
 /* ------------------------------------------------------------------------- */
 
-void TerminalDisplay::scrollChanged(int)
+void TerminalDisplay::scrollBarValueChanged(int)
 {
-  emit changedHistoryCursor(scrollbar->value()); //expose
+  emit changedHistoryCursor(m_scrollBar->value()); //expose
 }
 
 void TerminalDisplay::setScroll(int cursor, int slines)
 {
   //kdDebug(1211)<<"TerminalDisplay::setScroll() disconnect()"<<endl;
-  disconnect(scrollbar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollChanged(int)));
+  disconnect(m_scrollBar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollBarValueChanged(int)));
   //kdDebug(1211)<<"TerminalDisplay::setScroll() setRange()"<<endl;
-  scrollbar->setRange(0,slines);
+  m_scrollBar->setRange(0,slines);
   //kdDebug(1211)<<"TerminalDisplay::setScroll() setSteps()"<<endl;
-  scrollbar->setSteps(1,lines);
-  scrollbar->setValue(cursor);
-  connect(scrollbar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollChanged(int)));
+  m_scrollBar->setSteps(1,m_lines);
+  m_scrollBar->setValue(cursor);
+  connect(m_scrollBar, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(scrollBarValueChanged(int)));
   //kdDebug(1211)<<"TerminalDisplay::setScroll() done"<<endl;
 }
 
-void TerminalDisplay::setScrollbarLocation(int loc)
+void TerminalDisplay::setScrollBarPosition(int loc)
 {
-  if (scrollLoc == loc) return; // quickly
-  bY = bX = 1;
-  scrollLoc = loc;
-  if (isFixedSize || !image)
-     calcGeometry();
+  if (m_scrollBarPosition == loc) return; // quickly
+  m_contentTop = m_contentLeft = 1;
+  m_scrollBarPosition = loc;
+  if (m_isFixedSize || !m_image)
+    calcGeometry();
   propagateSize();
   update();
 }
@@ -1304,9 +1304,9 @@ void TerminalDisplay::setScrollbarLocation(int loc)
 
 void TerminalDisplay::mousePressEvent(TQMouseEvent* ev)
 {
-//printf("press [%d,%d] %d\n",ev->x()/font_w,ev->y()/font_h,ev->button());
+//printf("press [%d,%d] %d\n",ev->x()/m_fontWidth,ev->y()/m_fontHeight,ev->button());
 
-  if ( possibleTripleClick && (ev->button()==TQt::LeftButton) ) {
+  if ( m_possibleTripleClick && (ev->button()==TQt::LeftButton) ) {
     mouseTripleClickEvent(ev);
     return;
   }
@@ -1316,61 +1316,61 @@ void TerminalDisplay::mousePressEvent(TQMouseEvent* ev)
   int    tLx = tL.x();
   int    tLy = tL.y();
 
-  TQPoint pos = TQPoint((ev->x()-tLx-bX+(font_w/2))/font_w,(ev->y()-tLy-bY)/font_h);
+  TQPoint pos = TQPoint((ev->x()-tLx-m_contentLeft+(m_fontWidth/2))/m_fontWidth,(ev->y()-tLy-m_contentTop)/m_fontHeight);
 
-//printf("press top left [%d,%d] by=%d\n",tLx,tLy, bY);
+//printf("press top left [%d,%d] by=%d\n",tLx,tLy, m_contentTop);
   if ( ev->button() == TQt::LeftButton)
   {
-    line_selection_mode = false;
-    word_selection_mode = false;
+    m_lineSelectionMode = false;
+    m_wordSelectionMode = false;
 
     emit isBusySelecting(true); // Keep it steady...
     // Drag only when the Control key is hold
     bool selected = false;
-    // The receiver of the testIsSelected() signal will adjust
+    // The receiver of the checkIsSelected() signal will adjust
     // 'selected' accordingly.
-    emit testIsSelected(pos.x(), pos.y(), selected);
-    if ((!ctrldrag || ev->state() & ControlButton) && selected ) {
+    emit checkIsSelected(pos.x(), pos.y(), selected);
+    if ((!m_ctrlRequiredForDrag || ev->state() & ControlButton) && selected ) {
       // The user clicked inside selected text
-      dragInfo.state = diPending;
-      dragInfo.start = ev->pos();
+      m_dragInfo.state = diPending;
+      m_dragInfo.start = ev->pos();
     }
     else {
       // No reason to ever start a drag event
-      dragInfo.state = diNone;
+      m_dragInfo.state = diNone;
 
-      preserve_line_breaks = !( ( ev->state() & ControlButton ) && !(ev->state() & AltButton) );
-      column_selection_mode = (ev->state() & AltButton) && (ev->state() & ControlButton);
+      m_preserveLineBreaks = !( ( ev->state() & ControlButton ) && !(ev->state() & AltButton) );
+      m_columnSelectionMode = (ev->state() & AltButton) && (ev->state() & ControlButton);
 
-      if (mouse_marks || (ev->state() & ShiftButton))
+      if (m_usesMouseTracking || (ev->state() & ShiftButton))
       {
         emit clearSelectionSignal();
-        pos.ry() += scrollbar->value();
-        iPntSel = pntSel = pos;
-        actSel = 1; // left mouse button pressed but nothing selected yet.
+        pos.ry() += m_scrollBar->value();
+        m_iPntSel = m_pntSel = pos;
+        m_actSel = 1; // left mouse button pressed but nothing selected yet.
         grabMouse(   /*crossCursor*/  ); // handle with care!
       }
       else
       {
-        emit mouseSignal( mouseButton(0, ev->state()), (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 0 );
+        emit mouseSignal( mouseButton(0, ev->state()), (ev->x()-tLx-m_contentLeft)/m_fontWidth +1, (ev->y()-tLy-m_contentTop)/m_fontHeight +1 +m_scrollBar->value() -m_scrollBar->maxValue(), 0 );
       }
     }
   }
   else if ( ev->button() == TQt::MidButton )
   {
-    if ( mouse_marks || (!mouse_marks && (ev->state() & ShiftButton)) )
+    if ( m_usesMouseTracking || (!m_usesMouseTracking && (ev->state() & ShiftButton)) )
       emitSelection(true,ev->state() & ControlButton);
     else
-      emit mouseSignal( mouseButton(1, ev->state()), (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 0 );
+      emit mouseSignal( mouseButton(1, ev->state()), (ev->x()-tLx-m_contentLeft)/m_fontWidth +1, (ev->y()-tLy-m_contentTop)/m_fontHeight +1 +m_scrollBar->value() -m_scrollBar->maxValue(), 0 );
   }
   else if ( ev->button() == TQt::RightButton )
   {
-    if (mouse_marks || (ev->state() & ShiftButton)) {
-      configureRequestPoint = TQPoint( ev->x(), ev->y() );
+    if (m_usesMouseTracking || (ev->state() & ShiftButton)) {
+      m_configureRequestPoint = TQPoint( ev->x(), ev->y() );
       emit configureRequest( this, ev->state()&(ShiftButton|ControlButton), ev->x(), ev->y() );
     }
     else
-      emit mouseSignal( mouseButton(2, ev->state()), (ev->x()-tLx-bX)/font_w +1, (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 0 );
+      emit mouseSignal( mouseButton(2, ev->state()), (ev->x()-tLx-m_contentLeft)/m_fontWidth +1, (ev->y()-tLy-m_contentTop)/m_fontHeight +1 +m_scrollBar->value() -m_scrollBar->maxValue(), 0 );
   }
 }
 
@@ -1379,26 +1379,26 @@ void TerminalDisplay::mouseMoveEvent(TQMouseEvent* ev)
   // for auto-hiding the cursor, we need mouseTracking
   if (ev->state() == TQt::NoButton ) return;
 
-  if (dragInfo.state == diPending) {
+  if (m_dragInfo.state == diPending) {
     // we had a mouse down, but haven't confirmed a drag yet
     // if the mouse has moved sufficiently, we will confirm
 
    int distance = TDEGlobalSettings::dndEventDelay();
-   if ( ev->x() > dragInfo.start.x() + distance || ev->x() < dragInfo.start.x() - distance ||
-        ev->y() > dragInfo.start.y() + distance || ev->y() < dragInfo.start.y() - distance) {
+   if ( ev->x() > m_dragInfo.start.x() + distance || ev->x() < m_dragInfo.start.x() - distance ||
+        ev->y() > m_dragInfo.start.y() + distance || ev->y() < m_dragInfo.start.y() - distance) {
       // we've left the drag square, we can start a real drag operation now
       emit isBusySelecting(false); // Ok.. we can breath again.
       emit clearSelectionSignal();
       doDrag();
     }
     return;
-  } else if (dragInfo.state == diDragging) {
+  } else if (m_dragInfo.state == diDragging) {
     // this isn't technically needed because mouseMoveEvent is suppressed during
     // Qt drag operations, replaced by dragMoveEvent
     return;
   }
 
-  if (actSel == 0) return;
+  if (m_actSel == 0) return;
 
  // don't extend selection while pasting
   if (ev->state() & TQt::MidButton) return;
@@ -1408,7 +1408,7 @@ void TerminalDisplay::mouseMoveEvent(TQMouseEvent* ev)
 
 void TerminalDisplay::setSelectionEnd()
 {
-  extendSelection( configureRequestPoint );
+  extendSelection( m_configureRequestPoint );
 }
 
 void TerminalDisplay::extendSelection( TQPoint pos )
@@ -1417,7 +1417,7 @@ void TerminalDisplay::extendSelection( TQPoint pos )
   TQPoint tL  = contentsRect().topLeft();
   int    tLx = tL.x();
   int    tLy = tL.y();
-  int    scroll = scrollbar->value();
+  int    scroll = m_scrollBar->value();
 
   // we're in the process of moving the mouse with the left button pressed
   // the mouse cursor will kept caught within the bounds of the text in
@@ -1425,32 +1425,32 @@ void TerminalDisplay::extendSelection( TQPoint pos )
 
   // Adjust position within text area bounds. See FIXME above.
   TQPoint oldpos = pos;
-  if ( pos.x() < tLx+bX )                  pos.setX( tLx+bX );
-  if ( pos.x() > tLx+bX+columns*font_w-1 ) pos.setX( tLx+bX+columns*font_w );
-  if ( pos.y() < tLy+bY )                   pos.setY( tLy+bY );
-  if ( pos.y() > tLy+bY+lines*font_h-1 )    pos.setY( tLy+bY+lines*font_h-1 );
+  if ( pos.x() < tLx+m_contentLeft )                  pos.setX( tLx+m_contentLeft );
+  if ( pos.x() > tLx+m_contentLeft+m_columns*m_fontWidth-1 ) pos.setX( tLx+m_contentLeft+m_columns*m_fontWidth );
+  if ( pos.y() < tLy+m_contentTop )                   pos.setY( tLy+m_contentTop );
+  if ( pos.y() > tLy+m_contentTop+m_lines*m_fontHeight-1 )    pos.setY( tLy+m_contentTop+m_lines*m_fontHeight-1 );
 
   // check if we produce a mouse move event by this
   if ( pos != oldpos ) cursor().setPos(mapToGlobal(pos));
 
-  if ( pos.y() == tLy+bY+lines*font_h-1 )
+  if ( pos.y() == tLy+m_contentTop+m_lines*m_fontHeight-1 )
   {
-    scrollbar->setValue(scrollbar->value()+yMouseScroll); // scrollforward
+    m_scrollBar->setValue(m_scrollBar->value()+yMouseScroll); // scrollforward
   }
-  if ( pos.y() == tLy+bY )
+  if ( pos.y() == tLy+m_contentTop )
   {
-    scrollbar->setValue(scrollbar->value()-yMouseScroll); // scrollback
+    m_scrollBar->setValue(m_scrollBar->value()-yMouseScroll); // scrollback
   }
 
-  TQPoint here = TQPoint((pos.x()-tLx-bX+(font_w/2))/font_w,(pos.y()-tLy-bY)/font_h);
+  TQPoint here = TQPoint((pos.x()-tLx-m_contentLeft+(m_fontWidth/2))/m_fontWidth,(pos.y()-tLy-m_contentTop)/m_fontHeight);
   TQPoint ohere;
-  TQPoint iPntSelCorr = iPntSel;
-  iPntSelCorr.ry() -= scrollbar->value();
-  TQPoint pntSelCorr = pntSel;
-  pntSelCorr.ry() -= scrollbar->value();
+  TQPoint iPntSelCorr = m_iPntSel;
+  iPntSelCorr.ry() -= m_scrollBar->value();
+  TQPoint pntSelCorr = m_pntSel;
+  pntSelCorr.ry() -= m_scrollBar->value();
   bool swapping = false;
 
-  if ( word_selection_mode )
+  if ( m_wordSelectionMode )
   {
     // Extend to word boundaries
     int i;
@@ -1465,19 +1465,19 @@ void TerminalDisplay::extendSelection( TQPoint pos )
     // Find left (left_not_right ? from here : from start)
     TQPoint left = left_not_right ? here : iPntSelCorr;
     i = loc(left.x(),left.y());
-    if (i>=0 && i<=image_size) {
-      selClass = charClass(image[i].m_character);
-      while ( ((left.x()>0) || (left.y()>0 && m_line_wrapped[left.y()-1])) && charClass(image[i-1].m_character) == selClass )
-      { i--; if (left.x()>0) left.rx()--; else {left.rx()=columns-1; left.ry()--;} }
+    if (i>=0 && i<=m_imageSize) {
+      selClass = charClass(m_image[i].m_character);
+      while ( ((left.x()>0) || (left.y()>0 && m_line_wrapped[left.y()-1])) && charClass(m_image[i-1].m_character) == selClass )
+      { i--; if (left.x()>0) left.rx()--; else {left.rx()=m_columns-1; left.ry()--;} }
     }
 
     // Find left (left_not_right ? from start : from here)
     TQPoint right = left_not_right ? iPntSelCorr : here;
     i = loc(right.x(),right.y());
-    if (i>=0 && i<=image_size) {
-      selClass = charClass(image[i].m_character);
-      while( ((right.x()<columns-1) || (right.y()<lines-1 && m_line_wrapped[right.y()])) && charClass(image[i+1].m_character) == selClass )
-      { i++; if (right.x()<columns-1) right.rx()++; else {right.rx()=0; right.ry()++; } }
+    if (i>=0 && i<=m_imageSize) {
+      selClass = charClass(m_image[i].m_character);
+      while( ((right.x()<m_columns-1) || (right.y()<m_lines-1 && m_line_wrapped[right.y()])) && charClass(m_image[i+1].m_character) == selClass )
+      { i++; if (right.x()<m_columns-1) right.rx()++; else {right.rx()=0; right.ry()++; } }
     }
 
     // Pick which is start (ohere) and which is extension (here)
@@ -1492,7 +1492,7 @@ void TerminalDisplay::extendSelection( TQPoint pos )
     ohere.rx()++;
   }
 
-  if ( line_selection_mode )
+  if ( m_lineSelectionMode )
   {
     // Extend to complete line
     bool above_not_below = ( here.y() < iPntSelCorr.y() );
@@ -1502,11 +1502,11 @@ void TerminalDisplay::extendSelection( TQPoint pos )
 
     while (above.y()>0 && m_line_wrapped[above.y()-1])
       above.ry()--;
-    while (below.y()<lines-1 && m_line_wrapped[below.y()])
+    while (below.y()<m_lines-1 && m_line_wrapped[below.y()])
       below.ry()++;
 
     above.setX(0);
-    below.setX(columns-1);
+    below.setX(m_columns-1);
 
     // Pick which is start (ohere) and which is extension (here)
     if ( above_not_below )
@@ -1519,14 +1519,14 @@ void TerminalDisplay::extendSelection( TQPoint pos )
     }
 
     TQPoint newSelBegin = TQPoint( ohere.x(), ohere.y() );
-    swapping = !(tripleSelBegin==newSelBegin);
-    tripleSelBegin = newSelBegin;
+    swapping = !(m_tripleSelBegin==newSelBegin);
+    m_tripleSelBegin = newSelBegin;
 
     ohere.rx()++;
   }
 
   int offset = 0;
-  if ( !word_selection_mode && !line_selection_mode )
+  if ( !m_wordSelectionMode && !m_lineSelectionMode )
   {
     int i;
     int selClass;
@@ -1542,16 +1542,16 @@ void TerminalDisplay::extendSelection( TQPoint pos )
 
     // Find left (left_not_right ? from start : from here)
     TQPoint right = left_not_right ? iPntSelCorr : here;
-    if ( right.x() > 0 && !column_selection_mode )
+    if ( right.x() > 0 && !m_columnSelectionMode )
     {
       i = loc(right.x(),right.y());
-      if (i>=0 && i<=image_size) {
-        selClass = charClass(image[i-1].m_character);
+      if (i>=0 && i<=m_imageSize) {
+        selClass = charClass(m_image[i-1].m_character);
         if (selClass == ' ')
         {
-          while ( right.x() < columns-1 && charClass(image[i+1].m_character) == selClass && (right.y()<lines-1) && !m_line_wrapped[right.y()])
+          while ( right.x() < m_columns-1 && charClass(m_image[i+1].m_character) == selClass && (right.y()<m_lines-1) && !m_line_wrapped[right.y()])
           { i++; right.rx()++; }
-          if (right.x() < columns-1)
+          if (right.x() < m_columns-1)
             right = left_not_right ? iPntSelCorr : here;
           else
             right.rx()++;  // will be balanced later because of offset=-1;
@@ -1570,23 +1570,23 @@ void TerminalDisplay::extendSelection( TQPoint pos )
     }
   }
 
-  if ((here == pntSelCorr) && (scroll == scrollbar->value())) return; // not moved
+  if ((here == pntSelCorr) && (scroll == m_scrollBar->value())) return; // not moved
 
   if (here == ohere) return; // It's not left, it's not right.
 
-  if ( actSel < 2 || swapping )
+  if ( m_actSel < 2 || swapping )
   {
-    if ( column_selection_mode && !line_selection_mode && !word_selection_mode )
+    if ( m_columnSelectionMode && !m_lineSelectionMode && !m_wordSelectionMode )
       emit beginSelectionSignal( ohere.x(), ohere.y(), true );
     else
       emit beginSelectionSignal( ohere.x()-1-offset, ohere.y(), false );
   }
 
-  actSel = 2; // within selection
-  pntSel = here;
-  pntSel.ry() += scrollbar->value();
+  m_actSel = 2; // within selection
+  m_pntSel = here;
+  m_pntSel.ry() += m_scrollBar->value();
 
-  if ( column_selection_mode && !line_selection_mode && !word_selection_mode )
+  if ( m_columnSelectionMode && !m_lineSelectionMode && !m_wordSelectionMode )
     emit extendSelectionSignal( here.x(), here.y() );
   else
     emit extendSelectionSignal( here.x()+offset, here.y() );
@@ -1594,20 +1594,20 @@ void TerminalDisplay::extendSelection( TQPoint pos )
 
 void TerminalDisplay::mouseReleaseEvent(TQMouseEvent* ev)
 {
-//printf("release [%d,%d] %d\n",ev->x()/font_w,ev->y()/font_h,ev->button());
+//printf("release [%d,%d] %d\n",ev->x()/m_fontWidth,ev->y()/m_fontHeight,ev->button());
   if ( ev->button() == TQt::LeftButton)
   {
     emit isBusySelecting(false); // Ok.. we can breath again.
-    if(dragInfo.state == diPending)
+    if(m_dragInfo.state == diPending)
     {
       // We had a drag event pending but never confirmed.  Kill selection
       emit clearSelectionSignal();
     }
     else
     {
-      if ( actSel > 1 )
-          emit endSelectionSignal(preserve_line_breaks);
-      actSel = 0;
+      if ( m_actSel > 1 )
+          emit endSelectionSignal(m_preserveLineBreaks);
+      m_actSel = 0;
 
       //FIXME: emits a release event even if the mouse is
       //       outside the range. The procedure used in `mouseMoveEvent'
@@ -1617,23 +1617,23 @@ void TerminalDisplay::mouseReleaseEvent(TQMouseEvent* ev)
       int    tLx = tL.x();
       int    tLy = tL.y();
 
-      if (!mouse_marks && !(ev->state() & ShiftButton))
+      if (!m_usesMouseTracking && !(ev->state() & ShiftButton))
         emit mouseSignal( mouseButton(0, ev->state()), // left button release
-                        (ev->x()-tLx-bX)/font_w + 1,
-                        (ev->y()-tLy-bY)/font_h + 1 +scrollbar->value() -scrollbar->maxValue(), 2);
+                        (ev->x()-tLx-m_contentLeft)/m_fontWidth + 1,
+                        (ev->y()-tLy-m_contentTop)/m_fontHeight + 1 +m_scrollBar->value() -m_scrollBar->maxValue(), 2);
       releaseMouse();
     }
-    dragInfo.state = diNone;
+    m_dragInfo.state = diNone;
   }
-  if ( !mouse_marks && ((ev->button() == TQt::RightButton && !(ev->state() & ShiftButton))
+  if ( !m_usesMouseTracking && ((ev->button() == TQt::RightButton && !(ev->state() & ShiftButton))
                         || ev->button() == TQt::MidButton) ) {
     TQPoint tL  = contentsRect().topLeft();
     int    tLx = tL.x();
     int    tLy = tL.y();
 
     emit mouseSignal( mouseButton(ev->button() == TQt::MidButton ? 1 : 2, ev->state()),
-                      (ev->x()-tLx-bX)/font_w +1,
-                      (ev->y()-tLy-bY)/font_h +1 +scrollbar->value() -scrollbar->maxValue(), 2 );
+                      (ev->x()-tLx-m_contentLeft)/m_fontWidth +1,
+                      (ev->y()-tLy-m_contentTop)/m_fontHeight +1 +m_scrollBar->value() -m_scrollBar->maxValue(), 2 );
     releaseMouse();
   }
 }
@@ -1645,14 +1645,14 @@ void TerminalDisplay::mouseDoubleClickEvent(TQMouseEvent* ev)
   TQPoint tL  = contentsRect().topLeft();
   int    tLx = tL.x();
   int    tLy = tL.y();
-  TQPoint pos = TQPoint((ev->x()-tLx-bX)/font_w,(ev->y()-tLy-bY)/font_h);
+  TQPoint pos = TQPoint((ev->x()-tLx-m_contentLeft)/m_fontWidth,(ev->y()-tLy-m_contentTop)/m_fontHeight);
 
   // pass on double click as two clicks.
-  if (!mouse_marks && !(ev->state() & ShiftButton))
+  if (!m_usesMouseTracking && !(ev->state() & ShiftButton))
   {
     // Send just _ONE_ click event, since the first click of the double click
     // was already sent by the click handler!
-    emit mouseSignal( mouseButton(0, ev->state()), pos.x()+1, pos.y()+1 +scrollbar->value() -scrollbar->maxValue(), 0 ); // left button
+    emit mouseSignal( mouseButton(0, ev->state()), pos.x()+1, pos.y()+1 +m_scrollBar->value() -m_scrollBar->maxValue(), 0 ); // left button
     return;
   }
 
@@ -1661,38 +1661,38 @@ void TerminalDisplay::mouseDoubleClickEvent(TQMouseEvent* ev)
   TQPoint bgnSel = pos;
   TQPoint endSel = pos;
   int i = loc(bgnSel.x(),bgnSel.y());
-  iPntSel = bgnSel;
-  iPntSel.ry() += scrollbar->value();
+  m_iPntSel = bgnSel;
+  m_iPntSel.ry() += m_scrollBar->value();
 
-  word_selection_mode = true;
+  m_wordSelectionMode = true;
 
   // find word boundaries...
-  int selClass = charClass(image[i].m_character);
+  int selClass = charClass(m_image[i].m_character);
   {
     // set the start...
      int x = bgnSel.x();
-     while ( ((x>0) || (bgnSel.y()>0 && m_line_wrapped[bgnSel.y()-1])) && charClass(image[i-1].m_character) == selClass )
-     { i--; if (x>0) x--; else {x=columns-1; bgnSel.ry()--;} }
+     while ( ((x>0) || (bgnSel.y()>0 && m_line_wrapped[bgnSel.y()-1])) && charClass(m_image[i-1].m_character) == selClass )
+     { i--; if (x>0) x--; else {x=m_columns-1; bgnSel.ry()--;} }
      bgnSel.setX(x);
      emit beginSelectionSignal( bgnSel.x(), bgnSel.y(), false );
 
      // set the end...
      i = loc( endSel.x(), endSel.y() );
      x = endSel.x();
-     while( ((x<columns-1) || (endSel.y()<lines-1 && m_line_wrapped[endSel.y()])) && charClass(image[i+1].m_character) == selClass )
-     { i++; if (x<columns-1) x++; else {x=0; endSel.ry()++; } }
+     while( ((x<m_columns-1) || (endSel.y()<m_lines-1 && m_line_wrapped[endSel.y()])) && charClass(m_image[i+1].m_character) == selClass )
+     { i++; if (x<m_columns-1) x++; else {x=0; endSel.ry()++; } }
      endSel.setX(x);
 
      // In word selection mode don't select @ (64) if at end of word.
-     if ( ( TQChar( image[i].m_character ) == '@' ) && ( ( endSel.x() - bgnSel.x() ) > 0 ) )
+     if ( ( TQChar( m_image[i].m_character ) == '@' ) && ( ( endSel.x() - bgnSel.x() ) > 0 ) )
        endSel.setX( x - 1 );
 
-     actSel = 2; // within selection
+     m_actSel = 2; // within selection
      emit extendSelectionSignal( endSel.x(), endSel.y() );
-     emit endSelectionSignal(preserve_line_breaks);
+     emit endSelectionSignal(m_preserveLineBreaks);
    }
 
-  possibleTripleClick=true;
+  m_possibleTripleClick=true;
   TQTimer::singleShot(TQApplication::doubleClickInterval(),this,TQ_SLOT(tripleClickTimeout()));
 }
 
@@ -1703,21 +1703,21 @@ void TerminalDisplay::wheelEvent( TQWheelEvent* ev )
 
   if (ev->state() & ControlButton) {
       if (ev->delta() > 0) {
-          biggerFont();
+          increaseFontSize();
       }
       else {
-          smallerFont();
+          decreaseFontSize();
       }
       ev->accept();
       return;
   }
 
-  if ( mouse_marks )
+  if ( m_usesMouseTracking )
   {
-		if (!screen || screen->hasScroll() || (scrollbar->maxValue() == 0 && screen_num == 0))
+		if (!m_screen || m_screen->hasScroll() || (m_scrollBar->maxValue() == 0 && m_screenIndex == 0))
 		{
 		  // Send event to scroll bar
-    	TQApplication::sendEvent(scrollbar, ev);
+    	TQApplication::sendEvent(m_scrollBar, ev);
     }
 		else
 		{
@@ -1734,14 +1734,14 @@ void TerminalDisplay::wheelEvent( TQWheelEvent* ev )
     TQPoint tL  = contentsRect().topLeft();
     int    tLx = tL.x();
     int    tLy = tL.y();
-    TQPoint pos = TQPoint((ev->x()-tLx-bX)/font_w,(ev->y()-tLy-bY)/font_h);
-    emit mouseSignal( mouseButton(ev->delta() > 0 ? 4 : 5, ev->state()), pos.x() + 1, pos.y() + 1 +scrollbar->value() -scrollbar->maxValue(), 0 );
+    TQPoint pos = TQPoint((ev->x()-tLx-m_contentLeft)/m_fontWidth,(ev->y()-tLy-m_contentTop)/m_fontHeight);
+    emit mouseSignal( mouseButton(ev->delta() > 0 ? 4 : 5, ev->state()), pos.x() + 1, pos.y() + 1 +m_scrollBar->value() -m_scrollBar->maxValue(), 0 );
   }
 }
 
 void TerminalDisplay::tripleClickTimeout()
 {
-  possibleTripleClick=false;
+  m_possibleTripleClick=false;
 }
 
 void TerminalDisplay::mouseTripleClickEvent(TQMouseEvent* ev)
@@ -1749,53 +1749,53 @@ void TerminalDisplay::mouseTripleClickEvent(TQMouseEvent* ev)
   TQPoint tL  = contentsRect().topLeft();
   int    tLx = tL.x();
   int    tLy = tL.y();
-  iPntSel = TQPoint((ev->x()-tLx-bX)/font_w,(ev->y()-tLy-bY)/font_h);
+  m_iPntSel = TQPoint((ev->x()-tLx-m_contentLeft)/m_fontWidth,(ev->y()-tLy-m_contentTop)/m_fontHeight);
 
   emit clearSelectionSignal();
 
-  line_selection_mode = true;
-  word_selection_mode = false;
+  m_lineSelectionMode = true;
+  m_wordSelectionMode = false;
 
-  actSel = 2; // within selection
+  m_actSel = 2; // within selection
   emit isBusySelecting(true); // Keep it steady...
 
-  while (iPntSel.y()>0 && m_line_wrapped[iPntSel.y()-1])
-    iPntSel.ry()--;
-  if (cuttobeginningofline) {
+  while (m_iPntSel.y()>0 && m_line_wrapped[m_iPntSel.y()-1])
+    m_iPntSel.ry()--;
+  if (m_cutToBeginningOfLine) {
     // find word boundary start
-    int i = loc(iPntSel.x(),iPntSel.y());
-    int selClass = charClass(image[i].m_character);
-    int x = iPntSel.x();
-    while ( ((x>0) || (iPntSel.y()>0 && m_line_wrapped[iPntSel.y()-1])) && charClass(image[i-1].m_character) == selClass )
-    { i--; if (x>0) x--; else {x=columns-1; iPntSel.ry()--;} }
+    int i = loc(m_iPntSel.x(),m_iPntSel.y());
+    int selClass = charClass(m_image[i].m_character);
+    int x = m_iPntSel.x();
+    while ( ((x>0) || (m_iPntSel.y()>0 && m_line_wrapped[m_iPntSel.y()-1])) && charClass(m_image[i-1].m_character) == selClass )
+    { i--; if (x>0) x--; else {x=m_columns-1; m_iPntSel.ry()--;} }
 
-    emit beginSelectionSignal( x, iPntSel.y(), false );
-    tripleSelBegin = TQPoint( x, iPntSel.y() );
+    emit beginSelectionSignal( x, m_iPntSel.y(), false );
+    m_tripleSelBegin = TQPoint( x, m_iPntSel.y() );
   }
   else {
-    emit beginSelectionSignal( 0, iPntSel.y(), false );
-    tripleSelBegin = TQPoint( 0, iPntSel.y() );
+    emit beginSelectionSignal( 0, m_iPntSel.y(), false );
+    m_tripleSelBegin = TQPoint( 0, m_iPntSel.y() );
   }
 
-  while (iPntSel.y()<lines-1 && m_line_wrapped[iPntSel.y()])
-    iPntSel.ry()++;
-  emit extendSelectionSignal( columns-1, iPntSel.y() );
+  while (m_iPntSel.y()<m_lines-1 && m_line_wrapped[m_iPntSel.y()])
+    m_iPntSel.ry()++;
+  emit extendSelectionSignal( m_columns-1, m_iPntSel.y() );
 
-  emit endSelectionSignal(preserve_line_breaks);
+  emit endSelectionSignal(m_preserveLineBreaks);
 
-  iPntSel.ry() += scrollbar->value();
+  m_iPntSel.ry() += m_scrollBar->value();
 }
 
 void TerminalDisplay::focusInEvent( TQFocusEvent * )
 {
-  repaint(cursorRect, true);  // *do* erase area, to get rid of the
+  repaint(m_cursorRect, true);  // *do* erase area, to get rid of the
                               // hollow cursor rectangle.
 }
 
 
 void TerminalDisplay::focusOutEvent( TQFocusEvent * )
 {
-  repaint(cursorRect, true);  // don't erase area
+  repaint(m_cursorRect, true);  // don't erase area
 }
 
 bool TerminalDisplay::focusNextPrevChild( bool next )
@@ -1812,7 +1812,7 @@ int TerminalDisplay::charClass(uint16_t ch) const
     TQChar qch=TQChar(ch);
     if ( qch.isSpace() ) return ' ';
 
-    if ( qch.isLetterOrNumber() || word_characters.contains(qch, false) )
+    if ( qch.isLetterOrNumber() || m_wordCharacters.contains(qch, false) )
     return 'a';
 
     // Everything else is weird
@@ -1821,13 +1821,13 @@ int TerminalDisplay::charClass(uint16_t ch) const
 
 void TerminalDisplay::setWordCharacters(TQString wc)
 {
-	word_characters = wc;
+	m_wordCharacters = wc;
 }
 
-void TerminalDisplay::setMouseMarks(bool on)
+void TerminalDisplay::setUsesMouseTracking(bool on)
 {
-  mouse_marks = on;
-  setCursor( mouse_marks ? TQt::ibeamCursor : TQt::arrowCursor );
+  m_usesMouseTracking = on;
+  setCursor( m_usesMouseTracking ? TQt::ibeamCursor : TQt::arrowCursor );
 }
 
 /* ------------------------------------------------------------------------- */
@@ -1854,7 +1854,7 @@ void TerminalDisplay::emitSelection(bool useXselection,bool appendReturn)
   if ( ! text.isEmpty() )
   {
     text.replace("\n", "\r");
-    if (bracketed_paste_mode)
+    if (m_bracketedPasteMode)
     {
       text.prepend("\033[200~");
       text.append("\033[201~");
@@ -1883,17 +1883,17 @@ void TerminalDisplay::setSelection(const TQString& t)
                      this, TQ_SLOT(onClearSelection()) );
 }
 
-void TerminalDisplay::copyClipboard()
+void TerminalDisplay::copyToClipboard()
 {
   emit copySelectionSignal();
 }
 
-void TerminalDisplay::pasteClipboard()
+void TerminalDisplay::pasteFromClipboard()
 {
   emitSelection(false,false);
 }
 
-void TerminalDisplay::pasteSelection()
+void TerminalDisplay::pasteFromX11Selection()
 {
   emitSelection(true,false);
 }
@@ -1925,7 +1925,7 @@ void TerminalDisplay::onClearSelection()
 
 void TerminalDisplay::doScroll(int lines)
 {
-  scrollbar->setValue(scrollbar->value()+lines);
+  m_scrollBar->setValue(m_scrollBar->value()+lines);
 }
 
 bool TerminalDisplay::eventFilter( TQObject *obj, TQEvent *e )
@@ -1942,15 +1942,15 @@ bool TerminalDisplay::eventFilter( TQObject *obj, TQEvent *e )
   {
     TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
 
-    actSel=0; // Key stroke implies a screen update, so TerminalDisplay won't
+    m_actSel=0; // Key stroke implies a m_screen update, so TerminalDisplay won't
               // know where the current selection is.
 
-    if (hasBlinkingCursor) {
-      blinkCursorT->start(1000);
-      if (cursorBlinking)
+    if (m_allowBlinkingCursor) {
+      m_blinkCursorTimer->start(1000);
+      if (m_cursorBlinking)
         blinkCursorEvent();
       else
-        cursorBlinking = false;
+        m_cursorBlinking = false;
     }
 
     emit keyPressedSignal(ke);
@@ -1958,12 +1958,12 @@ bool TerminalDisplay::eventFilter( TQObject *obj, TQEvent *e )
   }
   if ( e->type() == TQEvent::Enter )
   {
-    TQObject::disconnect( (TQObject*)cb, TQ_SIGNAL(dataChanged()),
+    TQObject::disconnect( (TQObject*)m_clipboard, TQ_SIGNAL(dataChanged()),
       this, TQ_SLOT(onClearSelection()) );
   }
   if ( e->type() == TQEvent::Leave )
   {
-    TQObject::connect( (TQObject*)cb, TQ_SIGNAL(dataChanged()),
+    TQObject::connect( (TQObject*)m_clipboard, TQ_SIGNAL(dataChanged()),
       this, TQ_SLOT(onClearSelection()) );
   }
   return TQFrame::eventFilter( obj, e );
@@ -2021,7 +2021,7 @@ void TerminalDisplay::imEndEvent( TQIMEvent *e )
   int tLx = tL.x();
   int tLy = tL.y();
 
-  TQRect repaintRect = TQRect( bX+tLx, bY+tLy+font_h*m_imStartLine,
+  TQRect repaintRect = TQRect( m_contentLeft+tLx, m_contentTop+tLy+m_fontHeight*m_imStartLine,
                              contentsRect().width(), contentsRect().height() );
   m_imStart = 0;
   m_imPreeditLength = 0;
@@ -2081,9 +2081,9 @@ void TerminalDisplay::setBellMode(int mode)
   m_bellMode=mode;
 }
 
-void TerminalDisplay::Bell(bool visibleSession, TQString message)
+void TerminalDisplay::bell(bool visibleSession, TQString message)
 {
-  if (bellTimer.isActive())
+  if (m_bellTimer.isActive())
           return;
 
   //minimum delay in milliseconds between each bell event
@@ -2097,29 +2097,29 @@ void TerminalDisplay::Bell(bool visibleSession, TQString message)
   if (m_bellMode==BELLNONE) return;
 
   if (m_bellMode==BELLSYSTEM) {
-    bellTimer.start(BELLSYSTEM_DELAY,true);
+    m_bellTimer.start(BELLSYSTEM_DELAY,true);
     KNotifyClient::beep();
   } else if (m_bellMode==BELLNOTIFY) {
-    bellTimer.start(BELLNOTIFY_DELAY,true);
+    m_bellTimer.start(BELLNOTIFY_DELAY,true);
 
     if (visibleSession)
       KNotifyClient::event(winId(), "BellVisible", message);
     else
       KNotifyClient::event(winId(), "BellInvisible", message);
   } else if (m_bellMode==BELLVISUAL) {
-    bellTimer.start(BELLVISUAL_DELAY,true);
+    m_bellTimer.start(BELLVISUAL_DELAY,true);
     
-    swapColorTable();
-    TQTimer::singleShot(200,this,TQ_SLOT(swapColorTable()));
+    swapFGBGColors();
+    TQTimer::singleShot(200,this,TQ_SLOT(swapFGBGColors()));
   }
 }
 
-void TerminalDisplay::swapColorTable()
+void TerminalDisplay::swapFGBGColors()
 {
-  ColorEntry color = color_table[1];
-  color_table[1]=color_table[0];
-  color_table[0]= color;
-  colorsSwapped = !colorsSwapped;
+  ColorEntry color = m_colorTable[1];
+  m_colorTable[1]=m_colorTable[0];
+  m_colorTable[0]= color;
+  m_colorsSwapped = !m_colorsSwapped;
   update();
 }
 
@@ -2133,14 +2133,14 @@ void TerminalDisplay::clearImage()
 // initialize the image
 // for internal use only
 {
-  // We initialize image[image_size] too. See makeImage()
-  for (int i = 0; i <= image_size; i++)
+  // We initialize m_image[m_imageSize] too. See makeImage()
+  for (int i = 0; i <= m_imageSize; i++)
   {
-    image[i].m_character = ' ';
-    image[i].m_fgColor = CharacterColor(COLOR_SPACE_DEFAULT,DEFAULT_FORE_COLOR);
-    image[i].m_bgColor = CharacterColor(COLOR_SPACE_DEFAULT,DEFAULT_BACK_COLOR);
-    image[i].m_ulColor = CharacterColor();
-    image[i].m_rendition = DEFAULT_RENDITION;
+    m_image[i].m_character = ' ';
+    m_image[i].m_fgColor = CharacterColor(COLOR_SPACE_DEFAULT,DEFAULT_FORE_COLOR);
+    m_image[i].m_bgColor = CharacterColor(COLOR_SPACE_DEFAULT,DEFAULT_BACK_COLOR);
+    m_image[i].m_ulColor = CharacterColor();
+    m_image[i].m_rendition = DEFAULT_RENDITION;
   }
 }
 
@@ -2148,52 +2148,52 @@ void TerminalDisplay::clearImage()
 
 void TerminalDisplay::calcGeometry()
 {
-  scrollbar->resize(TQApplication::style().pixelMetric(TQStyle::PM_ScrollBarExtent),
+  m_scrollBar->resize(TQApplication::style().pixelMetric(TQStyle::PM_ScrollBarExtent),
                     contentsRect().height());
-  switch(scrollLoc)
+  switch(m_scrollBarPosition)
   {
     case SCRNONE :
-     bX = rimX;
-     contentWidth = contentsRect().width() - 2 * rimX;
-     scrollbar->hide();
+     m_contentLeft = m_rimX;
+     m_contentWidth = contentsRect().width() - 2 * m_rimX;
+     m_scrollBar->hide();
      break;
     case SCRLEFT :
-     bX = rimX+scrollbar->width();
-     contentWidth = contentsRect().width() - 2 * rimX - scrollbar->width();
-     scrollbar->move(contentsRect().topLeft());
-     scrollbar->show();
+     m_contentLeft = m_rimX+m_scrollBar->width();
+     m_contentWidth = contentsRect().width() - 2 * m_rimX - m_scrollBar->width();
+     m_scrollBar->move(contentsRect().topLeft());
+     m_scrollBar->show();
      break;
     case SCRRIGHT:
-     bX = rimX;
-     contentWidth = contentsRect().width()  - 2 * rimX - scrollbar->width();
-     scrollbar->move(contentsRect().topRight() - TQPoint(scrollbar->width()-1,0));
-     scrollbar->show();
+     m_contentLeft = m_rimX;
+     m_contentWidth = contentsRect().width()  - 2 * m_rimX - m_scrollBar->width();
+     m_scrollBar->move(contentsRect().topRight() - TQPoint(m_scrollBar->width()-1,0));
+     m_scrollBar->show();
      break;
   }
 
   //FIXME: support 'rounding' styles
-  bY = rimY;
-  contentHeight = contentsRect().height() - 2 * rimY + /* mysterious */ 1;
+  m_contentTop = m_rimY;
+  m_contentHeight = contentsRect().height() - 2 * m_rimY + /* mysterious */ 1;
 
-  if (!isFixedSize)
+  if (!m_isFixedSize)
   {
-     columns = contentWidth / font_w;
+     m_columns = m_contentWidth / m_fontWidth;
 
-     if (columns<1) {
-       kdDebug(1211) << "TerminalDisplay::calcGeometry: columns=" << columns << endl;
-       columns=1;
+     if (m_columns<1) {
+       kdDebug(1211) << "TerminalDisplay::calcGeometry: m_columns=" << m_columns << endl;
+       m_columns=1;
      }
-     lines = contentHeight / font_h;
+     m_lines = m_contentHeight / m_fontHeight;
   }
 }
 
 void TerminalDisplay::makeImage()
 {
   calcGeometry();
-  image_size=lines*columns;
+  m_imageSize=m_lines*m_columns;
   // We over-commit 1 character so that we can be more relaxed in dealing with
-  // certain boundary conditions: image[image_size] is a valid but unused position
-  image = (Character*) malloc((image_size+1)*sizeof(Character));
+  // certain boundary conditions: m_image[m_imageSize] is a valid but unused position
+  m_image = (Character*) malloc((m_imageSize+1)*sizeof(Character));
   clearImage();
 }
 
@@ -2202,19 +2202,19 @@ void TerminalDisplay::setSize(int cols, int lins)
 {
   int frw = width() - contentsRect().width();
   int frh = height() - contentsRect().height();
-  int scw = (scrollLoc==SCRNONE?0:scrollbar->width());
-  m_size = TQSize(font_w*cols + 2*rimX + frw + scw, font_h*lins + 2*rimY + frh + /* mysterious */ 1);
+  int scw = (m_scrollBarPosition==SCRNONE?0:m_scrollBar->width());
+  m_size = TQSize(m_fontWidth*cols + 2*m_rimX + frw + scw, m_fontHeight*lins + 2*m_rimY + frh + /* mysterious */ 1);
   updateGeometry();
 }
 
 void TerminalDisplay::setFixedSize(int cols, int lins)
 {
-  isFixedSize = true;
-  columns = cols;
-  lines = lins;
-  if (image)
+  m_isFixedSize = true;
+  m_columns = cols;
+  m_lines = lins;
+  if (m_image)
   {
-     free(image);
+     free(m_image);
      makeImage();
   }
   setSize(cols, lins);
@@ -2257,7 +2257,7 @@ void TerminalDisplay::dropEvent(TQDropEvent* event)
       m_drop->insertItem( "cp", cp );
       m_drop->insertItem( "ln", ln );
       m_drop->insertItem( "mv", mv );
-      connect(m_drop, TQ_SIGNAL(activated(int)), TQ_SLOT(drop_menu_activated(int)));
+      connect(m_drop, TQ_SIGNAL(activated(int)), TQ_SLOT(dropMenuActivated(int)));
    };
     // The current behaviour when url(s) are dropped is
     // * if there is only ONE url and if it's a LOCAL one, ask for paste or cd/cp/ln/mv
@@ -2265,8 +2265,8 @@ void TerminalDisplay::dropEvent(TQDropEvent* event)
     // * in all other cases, just paste
     //   (for non-local ones, or for a list of URLs, 'cd' is nonsense)
   KURL::List urllist;
-  m_dnd_file_count = 0;
-  dropText = "";
+  m_dndFileCount = 0;
+  m_dropText = "";
   bool justPaste = true;
 
   if(KURLDrag::decode(event, urllist)) {
@@ -2278,8 +2278,8 @@ void TerminalDisplay::dropEvent(TQDropEvent* event)
       m_drop->setItemEnabled( ln, true );
 
       for ( it = urllist.begin(); it != urllist.end(); ++it ) {
-        if(m_dnd_file_count++ > 0) {
-          dropText += " ";
+        if(m_dndFileCount++ > 0) {
+          m_dropText += " ";
 	  m_drop->setItemEnabled(cd,false);
         }
         KURL url = TDEIO::NetAccess::mostLocalURL( *it, nullptr );
@@ -2296,51 +2296,51 @@ void TerminalDisplay::dropEvent(TQDropEvent* event)
         }
         if (urllist.count()>1)
           KRun::shellQuote(tmp);
-        dropText += tmp;
+        m_dropText += tmp;
       }
 
       if (!justPaste) m_drop->popup(mapToGlobal(event->pos()));
     }
   }
-  if(justPaste && TQTextDrag::decode(event, dropText)) {
-    kdDebug(1211) << "Drop:" << dropText.local8Bit() << "\n";
-    emit sendStringToEmu(dropText.local8Bit());
+  if(justPaste && TQTextDrag::decode(event, m_dropText)) {
+    kdDebug(1211) << "Drop:" << m_dropText.local8Bit() << "\n";
+    emit sendStringToEmu(m_dropText.local8Bit());
     // Paste it
   }
 }
 
 void TerminalDisplay::doDrag()
 {
-  dragInfo.state = diDragging;
-  dragInfo.dragObject = new TQTextDrag(TQApplication::clipboard()->text(TQClipboard::Selection), this);
-  dragInfo.dragObject->dragCopy();
+  m_dragInfo.state = diDragging;
+  m_dragInfo.dragObject = new TQTextDrag(TQApplication::clipboard()->text(TQClipboard::Selection), this);
+  m_dragInfo.dragObject->dragCopy();
   // Don't delete the TQTextDrag object.  Qt will delete it when it's done with it.
 }
 
-void TerminalDisplay::drop_menu_activated(int item)
+void TerminalDisplay::dropMenuActivated(int item)
 {
    switch (item)
   {
    case paste:
-      if (m_dnd_file_count==1)
-        KRun::shellQuote(dropText);
-      emit sendStringToEmu(dropText.local8Bit());
+      if (m_dndFileCount==1)
+        KRun::shellQuote(m_dropText);
+      emit sendStringToEmu(m_dropText.local8Bit());
       setActiveWindow();
       break;
    case cd:
      emit sendStringToEmu("cd ");
       struct stat statbuf;
-      if ( ::stat( TQFile::encodeName( dropText ), &statbuf ) == 0 )
+      if ( ::stat( TQFile::encodeName( m_dropText ), &statbuf ) == 0 )
       {
          if ( !S_ISDIR(statbuf.st_mode) )
          {
             KURL url;
-            url.setPath( dropText );
-            dropText = url.directory( true, false ); // remove filename
+            url.setPath( m_dropText );
+            m_dropText = url.directory( true, false ); // remove filename
          }
       }
-      KRun::shellQuote(dropText);
-      emit sendStringToEmu(dropText.local8Bit());
+      KRun::shellQuote(m_dropText);
+      emit sendStringToEmu(m_dropText.local8Bit());
       emit sendStringToEmu("\n");
       setActiveWindow();
       break;
@@ -2355,9 +2355,9 @@ void TerminalDisplay::drop_menu_activated(int item)
      break;
    }
    if (item>cd && item<=mv) {
-      if (m_dnd_file_count==1)
-        KRun::shellQuote(dropText);
-      emit sendStringToEmu(dropText.local8Bit());
+      if (m_dndFileCount==1)
+        KRun::shellQuote(m_dropText);
+      emit sendStringToEmu(m_dropText.local8Bit());
       emit sendStringToEmu(" .\n");
       setActiveWindow();
    }

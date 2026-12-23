@@ -361,7 +361,7 @@ void B2Client::init()
 
     widget()->setBackgroundMode(NoBackground);
 
-    // Set button pointers to NULL so we know what has been created
+    // Set button pointers to nullptr so we know what has been created
     for (int i = 0; i < BtnCount; i++)
         button[i] = nullptr;
 

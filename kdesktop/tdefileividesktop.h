@@ -41,7 +41,7 @@ class KShadowEngine;
 
 /**
  * This class replaces KFileIVI in the desktop only.
- * If the shadow object is NULL, then the class should behave almost identical
+ * If the shadow object is a null pointer, then the class should behave almost identical
  * to its parent.
  * @since 3.2
  */

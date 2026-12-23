@@ -207,12 +207,12 @@ public:
 
 	/**
 	* Returns the color schema read from the given path,
-	* or NULL if no color schema with the given path is found.
+	* or nullptr if no color schema with the given path is found.
 	*/
 	ColorSchema *find(const TQString & path);
 	/**
 	* Returns the serial number of the color schema
-	* with the given serial number, or NULL if there is none.
+	* with the given serial number, or nullptr if there is none.
 	*/
 	ColorSchema *find(int);
 	ColorSchema *findAny(const TQString& path)

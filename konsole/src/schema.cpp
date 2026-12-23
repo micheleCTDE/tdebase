@@ -43,7 +43,7 @@
 ** destroyed as the list is checked, there may be gaps in the serial
 ** m_numbers and m_numb may be .. whatever. The default schema always has
 ** m_number 0, the rest may vary. Use find(int) to find a schema with
-** a particular m_number, but remember that find may return NULL.
+** a particular m_number, but remember that find may return nullptr.
 */
 
 #include <stdio.h>

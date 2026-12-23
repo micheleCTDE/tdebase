@@ -66,11 +66,11 @@ static bool parseLine(const char *line, TQString &ps, TQString &fname, bool &isA
          b[constFileMaxLen+1];
 
     char *slash1=const_cast<char*>(strchr(line, '/')),
-         *space1=slash1 ? (char*)findSpace(slash1) : nullptr, //strchr(slash1, ' ') : NULL,
+         *space1=slash1 ? (char*)findSpace(slash1) : nullptr, //strchr(slash1, ' ') : nullptr,
          *ob=slash1 ? strchr(slash1, '(') : nullptr,
          *cb=ob ? strchr(ob, ')') : nullptr,
          *slash2=space1 && !ob && !cb ? strchr(space1, '/') : nullptr,
-         *space2=slash2 ? (char*)findSpace(slash2) : nullptr, // strchr(slash2, ' ') : NULL,
+         *space2=slash2 ? (char*)findSpace(slash2) : nullptr, // strchr(slash2, ' ') : nullptr,
          *semic=cb || space2 ? strchr(cb ? cb : space2, ';') : nullptr;
 
     if(semic && space1-slash1<constMaxLen)

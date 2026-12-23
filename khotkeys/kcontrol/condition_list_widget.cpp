@@ -179,11 +179,11 @@ void Condition_list_widget::new_selected( int type_P )
         {
         case TYPE_ACTIVE_WINDOW: // Active_window_condition
             dlg = new Active_window_condition_dialog(
-                new Active_window_condition( new Windowdef_list( "" ), parent_cond )); // CHECKME NULL
+                new Active_window_condition( new Windowdef_list( "" ), parent_cond )); // CHECKME null pointer
           break;
         case TYPE_EXISTING_WINDOW: // Existing_window_condition
             dlg = new Existing_window_condition_dialog(
-                new Existing_window_condition( new Windowdef_list( "" ), parent_cond )); // CHECKME NULL
+                new Existing_window_condition( new Windowdef_list( "" ), parent_cond )); // CHECKME null pointer
           break;
         case TYPE_NOT: // Not_condition
             condition = new Not_condition( parent_cond );
@@ -329,7 +329,7 @@ Condition_list_item* Condition_list_widget::create_listview_item( Condition* con
         ? static_cast< Condition_list_base* >( parent2_P->condition()) : nullptr ) : condition_P;
     assert( !copy_P || !parent2_P || dynamic_cast< Condition_list_base* >( parent2_P->condition()));
 // CHECKME uz by nemelo byt treba
-/*    if( after_P == NULL )
+/*    if( after_P == nullptr )
         {
         if( !parent1_P )
             return new Condition_list_item( parent2_P, new_win );
@@ -419,7 +419,7 @@ Condition* Active_window_condition_dialog::edit_condition()
 void Active_window_condition_dialog::accept()
     {
     KDialogBase::accept();
-    condition = new Active_window_condition( widget->get_data(), nullptr ); // CHECKME NULL ?
+    condition = new Active_window_condition( widget->get_data(), nullptr ); // CHECKME nullptr?
     }
 
 // Existing_window_condition_dialog
@@ -442,7 +442,7 @@ Condition* Existing_window_condition_dialog::edit_condition()
 void Existing_window_condition_dialog::accept()
     {
     KDialogBase::accept();
-    condition = new Existing_window_condition( widget->get_data(), nullptr ); // CHECKME NULL ?
+    condition = new Existing_window_condition( widget->get_data(), nullptr ); // CHECKME nullptr?
     }
 
 } // namespace KHotKeys

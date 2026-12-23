@@ -164,7 +164,7 @@ Windowdef_list_item* Windowdef_list_widget::create_listview_item( Windowdef* win
     {
     Windowdef* new_win = copy_P ? window_P->copy() : window_P;
 // CHECKME uz by nemelo byt treba
-/*    if( after_P == NULL )
+/*    if( after_P == nullptr )
         {
         if( !parent1_P )
             return new Windowdef_list_item( parent2_P, new_win );
@@ -230,7 +230,7 @@ Windowdef* Windowdef_simple_dialog::edit_windowdef()
 void Windowdef_simple_dialog::accept()
     {
     KDialogBase::accept();
-    window = widget->get_data(); // CHECKME NULL ?
+    window = widget->get_data(); // CHECKME nullptr?
     }
 
 

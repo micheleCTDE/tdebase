@@ -123,7 +123,7 @@ void Kbd::ungrab_shortcut( const TDEShortcut& shortcut_P )
 #if 0
         // CHECKME workaround for TDEGlobalAccel::disconnectItem() not working
         kga->setItemEnabled( ' ' + TQString::number( keycode_P ), false );
-        // kga->disconnectItem( ' ' + TQString::number( keycode_P ), NULL, NULL );
+        // kga->disconnectItem( ' ' + TQString::number( keycode_P ), nullptr, nullptr );
         kga->removeItem( ' ' + TQString::number( keycode_P ));
 #endif
         kga->remove( ' ' + shortcut_P.toStringInternal());

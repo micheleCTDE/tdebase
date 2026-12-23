@@ -259,7 +259,7 @@ Boolean qmotif_event_dispatcher( XEvent *event )
 /*!
   Creates QXtEventLoop, which allows Qt and Xt/Motif integration.
 
-  If \a context is NULL, QXtEventLoop creates a default application context
+  If \a context is nullptr, QXtEventLoop creates a default application context
   itself. The context is accessible through applicationContext().
 
   All arguments passed to this function (\a applicationClass, \a

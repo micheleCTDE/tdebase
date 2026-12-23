@@ -215,7 +215,7 @@ class TDE_EXPORT Keyboard_input_gesture_action_data
 inline
 const Condition_list* Action_data_base::conditions() const
     {
-//    assert( _conditions != NULL );
+//    assert( _conditions != nullptr );
     return _conditions;
     }
     
@@ -313,14 +313,14 @@ Action_data::Action_data( Action_data_group* parent_P, const TQString& name_P,
 inline
 const Trigger_list* Action_data::triggers() const
     {
-//    assert( _triggers != NULL );
+//    assert( _triggers != nullptr );
     return _triggers;
     }
     
 inline
 const Action_list* Action_data::actions() const
     {
-//    assert( _actions != NULL );
+//    assert( _actions != nullptr );
     return _actions;
     }
 

@@ -80,7 +80,7 @@ void KSMClient::resetState()
 
 /*
  * This fakes SmsGenerateClientID() in case we can't read our own hostname.
- * In this case SmsGenerateClientID() returns NULL, but we really want a
+ * In this case SmsGenerateClientID() returns a null pointer, but we really want a
  * client ID, so we fake one.
  */
 static KStaticDeleter<TQString> smy_addr;

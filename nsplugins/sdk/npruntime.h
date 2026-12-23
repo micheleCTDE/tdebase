@@ -249,7 +249,7 @@ typedef void *NPIdentifier;
     methods and properties can be identified by either strings or
     integers (i.e. foo["bar"] vs foo[1]). NPIdentifiers can be
     compared using ==.  In case of any errors, the requested
-    NPIdentifier(s) will be NULL.
+    NPIdentifier(s) will be null.
 */
 NPIdentifier NPN_GetStringIdentifier(const NPUTF8 *name);
 void NPN_GetStringIdentifiers(const NPUTF8 **names, int32_t nameCount,
@@ -308,7 +308,7 @@ typedef bool (*NPRemovePropertyFunctionPtr)(NPObject *npobj,
     NPObject instance after the invalidate callback has been
     called will result in undefined behavior, even if the native code
     is still retaining those NPObject instances.  (The runtime
-    will typically return immediately, with 0 or NULL, from an attempt
+    will typically return immediately, with zero or a null value, from an attempt
     to dispatch to a NPObject, but this behavior should not be
     depended upon.)
 */

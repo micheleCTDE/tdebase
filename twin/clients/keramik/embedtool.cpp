@@ -180,7 +180,7 @@ void KeramikEmbedder::writeIndex()
 	stream << "\t\t\tfor ( int i = 0; i < " << index->count() << "; i++ ) {\n";
 	stream << "\t\t\t\tTQImage *img = new TQImage( (uchar*)image_db[i].data,\n";
 	stream << "\t\t\t\t\t\timage_db[i].width, image_db[i].height,\n";
-	stream << "\t\t\t\t\t\t32, NULL, 0, TQImage::LittleEndian );\n\n";
+	stream << "\t\t\t\t\t\t32, nullptr, 0, TQImage::LittleEndian );\n\n";
 	stream << "\t\t\t\tif ( image_db[i].alpha )\n";
 	stream << "\t\t\t\t\timg->setAlphaBuffer( true );\n\n";
 	stream << "\t\t\t\tdb->insert( image_db[i].name, img );\n";
@@ -196,13 +196,13 @@ void KeramikEmbedder::writeIndex()
 	stream << "\t\t}\n\n";
 	stream << "\t\tstatic void release() {\n";
 	stream << "\t\t\tif ( m_inst ) delete m_inst;\n";
-	stream << "\t\t\tm_inst = NULL;\n";
+	stream << "\t\t\tm_inst = nullptr;\n";
 	stream << "\t\t}\n\n";
 	stream << "\t\tTQImage *image( const TQString &name ) const {\n";
 	stream << "\t\t\treturn db->find( name );\n";
 	stream << "\t\t}\n\n";
 	stream << "\t}; // class KeramikImageDb\n\n";
-	stream << "\tKeramikImageDb *KeramikImageDb::m_inst = NULL;\n\n";
+	stream << "\tKeramikImageDb *KeramikImageDb::m_inst = nullptr;\n\n";
 }
 
 int main( int argv, char **argc )

@@ -540,11 +540,11 @@ bool Client::sameAppWindowRoleMatch( const Client* c1, const Client* c2, bool ac
 
  Client::transient_for_id is the value of the WM_TRANSIENT_FOR property, after
  possibly being adjusted by KWin. Client::transient_for points to the Client
- this Client is transient for, or is NULL. If Client::transient_for_id is
+ this Client is transient for, or is nullptr. If Client::transient_for_id is
  poiting to the root window, the window is considered to be transient
  for the whole window group, as suggested in NETWM 7.3.
 
- In the case of group transient window, Client::transient_for is NULL,
+ In the case of group transient window, Client::transient_for is nullptr,
  and Client::groupTransient() returns true. Such window is treated as
  if it were transient for every window in its window group that has been
  mapped _before_ it (or, to be exact, was added to the same group before it).
@@ -566,7 +566,7 @@ bool Client::sameAppWindowRoleMatch( const Client* c1, const Client* c2, bool ac
 
  In other words:
  - non-transient windows     : isTransient() == false
- - normal transients         : transientFor() != NULL
+ - normal transients         : transientFor() != nullptr
  - group transients          : groupTransient() == true
 
  - list of mainwindows       : mainClients()  (call once and loop over the result)
@@ -1083,7 +1083,7 @@ void Client::checkGroup( Group* set_group, bool force )
 // used by Workspace::findClientLeaderGroup()
 void Client::changeClientLeaderGroup( Group* gr )
     {
-    // transientFor() != NULL are in the group of their mainwindow, so keep them there
+    // transientFor() != nullptr are in the group of their mainwindow, so keep them there
     if( transientFor() )
         return;
     // also don't change the group for window which have group set

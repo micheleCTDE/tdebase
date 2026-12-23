@@ -245,7 +245,7 @@ Action_list_item* Action_list_widget::create_listview_item( Action* action_P,
     {
     Action* new_win = copy_P ? action_P->copy( nullptr ) : action_P;
 // CHECKME uz by nemelo byt treba
-/*    if( after_P == NULL )
+/*    if( after_P == nullptr )
         {
         if( !parent1_P )
             return new Action_list_item( parent2_P, new_win );
@@ -321,7 +321,7 @@ Action* Command_url_action_dialog::edit_action()
 void Command_url_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( nullptr ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME nullptr?
     }
 
 // Menuentry_action_dialog
@@ -343,7 +343,7 @@ Action* Menuentry_action_dialog::edit_action()
 void Menuentry_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( nullptr ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME nullptr?
     }
 
 // Dcop_action_dialog
@@ -365,7 +365,7 @@ Action* Dcop_action_dialog::edit_action()
 void Dcop_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( nullptr ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME nullptr?
     }
 
 // Keyboard_input_action_dialog
@@ -387,7 +387,7 @@ Action* Keyboard_input_action_dialog::edit_action()
 void Keyboard_input_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = widget->get_data( nullptr ); // CHECKME NULL ?
+    action = widget->get_data( nullptr ); // CHECKME nullptr?
     }
 
 // Activate_window_action_dialog
@@ -409,7 +409,7 @@ Action* Activate_window_action_dialog::edit_action()
 void Activate_window_action_dialog::accept()
     {
     KDialogBase::accept();
-    action = new Activate_window_action( nullptr, widget->get_data()); // CHECKME NULL ?
+    action = new Activate_window_action( nullptr, widget->get_data()); // CHECKME nullptr?
     }
 
 // Waiting_action_dialog

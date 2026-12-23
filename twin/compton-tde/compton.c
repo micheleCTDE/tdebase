@@ -745,7 +745,7 @@ determine_evmask(session_t *ps, Window wid, win_evmode_t mode) {
  *
  * @param ps current session
  * @param wid window ID
- * @return struct _win object of the found window, NULL if not found
+ * @return struct _win object of the found window, a null pointer if not found
  */
 static win *
 find_toplevel2(session_t *ps, Window wid) {
@@ -780,7 +780,7 @@ find_toplevel2(session_t *ps, Window wid) {
  * to true.
  *
  * @param ps current session
- * @return struct _win of currently focused window, NULL if not found
+ * @return struct _win of currently focused window, a null pointer if not found
  */
 static win *
 recheck_focus(session_t *ps) {
@@ -1378,7 +1378,7 @@ xr_build_picture(session_t *ps, int wid, int hei,
  * @param y y pos
  * @param wid width
  * @param hei height
- * @param blur_kerns blur kernels, ending with a NULL, guaranteed to have at
+ * @param blur_kerns blur kernels, ending with a null pointer, guaranteed to have at
  *                    least one kernel
  * @param reg_clip a clipping region to be applied on intermediate buffers
  *
@@ -6392,7 +6392,7 @@ get_cfg(session_t *ps, int argc, char *const *argv, bool first_pass) {
     { "glx-reinit-on-root-change", no_argument, NULL, 732 },
     { "greyscale-background", no_argument, NULL, 733 },
     { "greyscale-background-exclude", required_argument, NULL, 734 },
-    // Must terminate with a NULL entry
+    // Must terminate with a null pointer entry
     { NULL, 0, NULL, 0 },
   };
 

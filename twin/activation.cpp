@@ -221,7 +221,7 @@ void Workspace::setActiveClient( Client* c, allowed_t )
     ++set_active_client_recursion;
     updateFocusMousePosition( TQCursor::pos());
     if( active_client )
-        { // note that this may call setActiveClient( NULL ), therefore the recursion counter
+        { // note that this may call setActiveClient( nullptr ), therefore the recursion counter
         active_client->setActive( false, !c || !c->isModal() || c != active_client->transientFor() );
         }
     active_client = c;

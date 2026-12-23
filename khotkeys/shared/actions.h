@@ -129,9 +129,9 @@ class TDE_EXPORT Keyboard_input_action
         virtual void cfg_write( TDEConfig& cfg_P ) const;
         virtual void execute();
         const TQString& input() const;
-        // send to specific window: dest_window != NULL
-        // send to active window: dest_window == NULL && activeWindow() == true
-        // send to action window: dest_window == NULL && activeWindow() == false
+        // send to specific window: dest_window != nullptr
+        // send to active window: dest_window == nullptr && activeWindow() == true
+        // send to action window: dest_window == nullptr && activeWindow() == false
         const Windowdef_list* dest_window() const;
         bool activeWindow() const;
         virtual TQString description() const;

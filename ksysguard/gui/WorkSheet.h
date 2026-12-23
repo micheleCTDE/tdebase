@@ -73,7 +73,7 @@ class WorkSheet : public TQWidget, public KSGRD::SensorBoard
                                       const TQString &sensorDescr,
                                       uint rows, uint columns );
     //Returns the sensor at position row,column.
-    //Return NULL if invalid row or column
+    //Return nullptr if the row or column is invalid
     KSGRD::SensorDisplay *display( uint row, uint column );
 
     void settings();

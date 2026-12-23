@@ -107,18 +107,18 @@ void Actions_listview_widget::delete_action()
 //    while( TQListViewItem* child = current_action()->firstChild())
 //        delete child;
 //    TQListViewItem* nw = current_action()->itemAbove();
-//    if( nw == NULL )
+//    if( nw == nullptr )
 //        nw = current_action()->itemBelow();
     delete saved_current_item;
     saved_current_item = nullptr;
     recent_item = nullptr;
-//    if( nw != NULL )
+//    if( nw != nullptr )
 //        {
 //        saved_current_item = static_cast< Action_listview_item* >( nw );
 //        actions_listview->setSelected( nw, true );
 //        }
 //    else
-//        saved_current_item = NULL;
+//        saved_current_item = nullptr;
     }
 
 void Actions_listview_widget::item_moved( TQListViewItem* item_P, TQListViewItem*, TQListViewItem* )

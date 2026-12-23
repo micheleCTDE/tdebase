@@ -807,7 +807,7 @@ void KCMStyle::loadStyle( TDEConfig& config )
 	TQString cfgStyle = config.readEntry( "widgetStyle", defaultStyle );
 
 	// Select the current style
-	// Do not use cbStyle->listBox() as this may be NULL for some styles when
+	// Do not use cbStyle->listBox() as this may be nullptr for some styles when
 	// they use QPopupMenus for the drop-down list!
 
 	// ##### Since Trolltech likes to seemingly copy & paste code,

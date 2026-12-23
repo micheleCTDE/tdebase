@@ -184,7 +184,7 @@ static int mandoc_name_count = 0; /* Don't break on the first Nm */
 
 static char *stralloc(int len)
 {
-  /* allocate enough for len + NULL */
+  /* allocate enough for len + the NUL terminator */
   char *news = new char [len+1];
 #ifdef SIMPLE_MAN2HTML
   if (!news)
@@ -193,7 +193,7 @@ static char *stralloc(int len)
     exit(EXIT_FAILURE);
   }
 #else
-// modern compilers do not return a NULL pointer for a new
+// modern compilers do not return a null pointer for a new
 #endif
   return news;
 }
@@ -981,7 +981,7 @@ static void out_html(const char *c)
                   exit(1);
               }
 #else
-// modern compiler do not return a NULL for a new
+// modern compiler do not return a null pointer for a new
 #endif       
               memcpy(h, buffer, buffmax);
               delete [] buffer;

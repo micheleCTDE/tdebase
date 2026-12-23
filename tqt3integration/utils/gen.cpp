@@ -430,7 +430,7 @@ void generateTQtCpp()
             false /*static*/, false /*orig type*/, false /*ignore deref*/, 0 /*ignore level*/ );
         stream << "\n" + makeIndent( 12 ) + ")\n";
         stream << makeIndent( 12 ) + "lib.resolve(\"" + (*it).name + "\");\n";
-        stream << makeIndent( 8 ) + "if( tqttde_" + (*it).name + " == NULL )\n";
+        stream << makeIndent( 8 ) + "if( !tqttde_" + (*it).name + " )\n";
         stream << makeIndent( 12 ) + "return;\n";
         }
     stream <<
@@ -500,7 +500,7 @@ void generateTQtTDE()
         stream << "\n";
         stream <<
 "    {\n"
-"    if( tqt_xdisplay() != NULL )\n"
+"    if( tqt_xdisplay() )\n"
 "        XSync( tqt_xdisplay(), False );\n";
         TQString parent_arg;
         for( TQValueList< Arg >::ConstIterator it2 = function.args.begin();
@@ -543,7 +543,7 @@ void generateTQtTDE()
                 else
                     {
                     if( arg.needs_deref )
-                        stream << "( " << arg.name << " != NULL ? *" << arg.name << " : " << arg.type << "())";
+                        stream << "( " << arg.name << " ? *" << arg.name << " : " << arg.type << "())";
                     else
                         stream << arg.name;
                     }
@@ -616,7 +616,7 @@ void generateTQtTDE()
                     else
                         {
                         if( arg.needs_deref )
-                            stream << "( " << arg.name << " != NULL ? *" << arg.name << " : " << arg.name << "_dummy )";
+                            stream << "( " << arg.name << " ? *" << arg.name << " : " << arg.name << "_dummy )";
                         else
                             stream << arg.name;
                         }
@@ -629,7 +629,7 @@ void generateTQtTDE()
                 {
                 const Arg& arg = (*it2);
                 if( arg.out_argument && (!(arg.back_conversion).isNull()) )
-                    stream << "    if( " << arg.name << " != NULL )\n"
+                    stream << "    if( " << arg.name << " )\n"
                         << makeIndent( 8 ) << "*" << arg.name << " = " << arg.back_conversion << "( " << arg.name + "_dummy );\n";
                 }
             }

@@ -930,7 +930,7 @@ void KonqViewManager::clear()
 
   kdDebug(1202) << "deleting mainFrame " << endl;
   KonqFrameBase* frame = m_pMainWindow->childFrame();
-  m_pMainWindow->removeChildFrame( frame ); // will set childFrame() to NULL
+  m_pMainWindow->removeChildFrame( frame ); // will set childFrame() to nullptr
   delete frame;
 
   m_pDocContainer = nullptr;

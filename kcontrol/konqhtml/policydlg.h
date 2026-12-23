@@ -75,7 +75,7 @@ public:
     * value is not null.
     *
     * @param state @p true to enable the line-edit, otherwise disabled.
-    * @param text  the text to be set in the line-edit. Default is NULL.
+    * @param text  the text to be set in the line-edit. Default is a null TQString.
     */
     void setDisableEdit( bool /*state*/, const TQString& text = TQString::null );
 

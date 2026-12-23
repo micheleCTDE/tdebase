@@ -576,7 +576,7 @@ typedef struct _options_t {
   char *config_file;
   /// Path to write PID to.
   char *write_pid_path;
-  /// The display name we used. NULL means we are using the value of the
+  /// The display name we used. A null pointer means we are using the value of the
   /// <code>DISPLAY</code> environment variable.
   char *display;
   /// Safe representation of display name.
@@ -1913,7 +1913,7 @@ fds_poll(session_t *ps, struct timeval *ptv) {
 /**
  * Wrapper of XFree() for convenience.
  *
- * Because a NULL pointer cannot be passed to XFree(), its man page says.
+ * Because a null pointer cannot be passed to XFree(), its man page says.
  */
 static inline void
 cxfree(void *data) {
@@ -1959,7 +1959,7 @@ find_win(session_t *ps, Window id) {
  * Find out the WM frame of a client window using existing data.
  *
  * @param id window ID
- * @return struct _win object of the found window, NULL if not found
+ * @return struct _win object of the found window, null if not found
  */
 static inline win *
 find_toplevel(session_t *ps, Window id) {
@@ -2016,7 +2016,7 @@ win_is_focused_real(session_t *ps, const win *w) {
 /**
  * Find out the currently focused window.
  *
- * @return struct _win object of the found window, NULL if not found
+ * @return struct _win object of the found window, null if not found
  */
 static inline win *
 find_focused(session_t *ps) {

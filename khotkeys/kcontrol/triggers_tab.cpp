@@ -125,18 +125,18 @@ void Triggers_tab::new_selected( int type_P )
         {
         case TYPE_SHORTCUT_TRIGGER: // Shortcut_trigger
             dlg = new Shortcut_trigger_dialog(
-                new Shortcut_trigger( nullptr, TDEShortcut())); // CHECKME NULL ?
+                new Shortcut_trigger( nullptr, TDEShortcut())); // CHECKME nullptr?
           break;
         case TYPE_GESTURE_TRIGGER: // Gesture trigger
             dlg = new Gesture_trigger_dialog(
-                new Gesture_trigger( nullptr, TQString::null )); // CHECKME NULL ?
+                new Gesture_trigger( nullptr, TQString::null )); // CHECKME nullptr?
           break;
         case TYPE_WINDOW_TRIGGER: // Window trigger
             dlg = new Window_trigger_dialog( new Window_trigger( nullptr, new Windowdef_list( "" ),
-                0 )); // CHECKME NULL ?
+                0 )); // CHECKME nullptr?
           break;
         case TYPE_VOICE_TRIGGER: // Voice trigger
-			dlg = new Voice_trigger_dialog( new Voice_trigger(nullptr,TQString::null,VoiceSignature(),VoiceSignature())); // CHECKME NULL ?
+			dlg = new Voice_trigger_dialog( new Voice_trigger(nullptr,TQString::null,VoiceSignature(),VoiceSignature())); // CHECKME nullptr?
 			break;
         }
     if( dlg )
@@ -183,8 +183,8 @@ void Triggers_tab::current_changed( TQListViewItem* item_P )
 Trigger_list_item* Triggers_tab::create_listview_item( Trigger* trigger_P,
     TQListView* parent_P, TQListViewItem* after_P, bool copy_P )
     {
-    Trigger* new_trg = copy_P ? trigger_P->copy( nullptr ) : trigger_P; // CHECKME NULL ?
-// CHECKME uz by nemelo byt treba    if( after_P == NULL )
+    Trigger* new_trg = copy_P ? trigger_P->copy( nullptr ) : trigger_P; // CHECKME nullptr?
+// CHECKME uz by nemelo byt treba    if( after_P == nullptr )
 //        return new Trigger_list_item( parent_P, new_trg );
 //    else
         return new Trigger_list_item( parent_P, after_P, new_trg );
@@ -285,7 +285,7 @@ Trigger* Shortcut_trigger_dialog::edit_trigger()
 void Shortcut_trigger_dialog::accept()
     {
     KDialogBase::accept();
-    trigger = widget->get_data( nullptr ); // CHECKME NULL ?
+    trigger = widget->get_data( nullptr ); // CHECKME nullptr?
     }
 
 // Window_trigger_dialog
@@ -308,7 +308,7 @@ Trigger* Window_trigger_dialog::edit_trigger()
 void Window_trigger_dialog::accept()
     {
     KDialogBase::accept();
-    trigger = widget->get_data( nullptr ); // CHECKME NULL ?
+    trigger = widget->get_data( nullptr ); // CHECKME nullptr?
     }
 
 // Gesture_trigger_dialog
@@ -329,7 +329,7 @@ Gesture_trigger_dialog::Gesture_trigger_dialog( Gesture_trigger* trigger_P )
 Trigger* Gesture_trigger_dialog::edit_trigger()
     {
     if( exec())
-        return new Gesture_trigger( nullptr, _page->getGesture()); // CHECKME NULL?
+        return new Gesture_trigger( nullptr, _page->getGesture()); // CHECKME nullptr?
     else
         return nullptr;
     }

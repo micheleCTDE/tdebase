@@ -40,10 +40,10 @@ class TDE_EXPORT DocumentManager : public TQObject
     /** Returns a pointer to the document indexed by n in the managers internal list.
     */
     class Document *document (uint n = 0);
-    /** Returns a pointer to the currently active document or NULL if no document is open.
+    /** Returns a pointer to the currently active document or nullptr if no document is open.
     */
     class Document *activeDocument ();
-    /** Returns a pointer to the document with the given ID or NULL if no such document exists.
+    /** Returns a pointer to the document with the given ID or nullptr if no such document exists.
     */
     class Document *documentWithID (uint id);
 

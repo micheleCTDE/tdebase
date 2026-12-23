@@ -984,7 +984,7 @@ void Workspace::updateToolWindows( bool also_hide )
             (*it)->hideClient( true );
         updateToolWindowsTimer.stop();
         }
-    else // setActiveClient() is after called with NULL client, quickly followed
+    else // setActiveClient() is after called with a nullptr client, quickly followed
         {    // by setting a new client, which would result in flickering
         updateToolWindowsTimer.start( 50, true );
         }

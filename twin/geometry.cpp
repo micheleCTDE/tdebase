@@ -224,7 +224,7 @@ TQRect Workspace::clientArea( clientAreaOption opt, int screen, int desktop ) co
     if( desktop == NETWinInfo::OnAllDesktops || desktop == 0 )
         desktop = currentDesktop();
     TQDesktopWidget *desktopwidget = kapp->desktop();
-    TQRect sarea = screenarea // may be NULL during KWin initialization
+    TQRect sarea = screenarea // may be nullptr during KWin initialization
         ? screenarea[ desktop ][ screen ]
         : desktopwidget->screenGeometry( screen );
     TQRect warea = workarea[ desktop ].isNull()
@@ -689,7 +689,7 @@ void Workspace::updateTopMenuGeometry( Client* c )
         c->checkWorkspacePosition();
         return;
         }
-    // c == NULL - update all, including topmenu_space
+    // c == nullptr - update all, including topmenu_space
     TQRect area;
     area = clientArea( MaximizeFullArea, TQPoint( 0, 0 ), 1 ); // HACK desktop ?
     area.setHeight( topMenuHeight());
